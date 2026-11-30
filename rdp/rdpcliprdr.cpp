@@ -4,11 +4,13 @@
  */
 
 #include <QBuffer>
+#include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
 #include <QImage>
 #include <QMimeData>
 #include <QStringDecoder>
+#include <QTimer>
 #include <QUrl>
 #include <QtEndian>
 
@@ -471,6 +473,8 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
 
     qDeleteAll(kclip->m_serverFormats);
     kclip->m_serverFormats.clear();
+    kclip->m_formatListGeneration++;
+    kclip->m_formatDataRetries = 0;
 
     if (formatList->numFormats < 1) {
         return onSendClientFormatListResponse(cliprdr, true);
@@ -603,6 +607,14 @@ UINT RdpClipboard::onServerFormatDataResponse(CliprdrClientContext *cliprdr, con
 
     if (!cliprdr || !formatDataResponse) {
         return ERROR_INVALID_PARAMETER;
+    }
+
+    // Windows servers regularly fail a request sent right after their format
+    // list, then serve the same format a few milliseconds later. Ask again
+    // shortly instead of dropping the copy.
+    if (formatDataResponse->common.msgFlags & CB_RESPONSE_FAIL) {
+        kclip->scheduleFormatDataRetry(kclip->m_requestedFormatId);
+        return CHANNEL_RC_OK;
     }
 
     CLIPRDR_FORMAT *format = nullptr;
@@ -760,6 +772,31 @@ UINT RdpClipboard::onServerFileContentsRequest(CliprdrClientContext *cliprdr, co
     return kclip->sendFileContentsResponse(fileContentsRequest->streamId, {}, false);
 }
 
+void RdpClipboard::scheduleFormatDataRetry(UINT32 formatId)
+{
+    static constexpr int retryDelaysMs[] = {50, 150, 400, 1000};
+
+    if (m_formatDataRetries >= int(std::size(retryDelaysMs))) {
+        qCWarning(KRDC) << "Server failed to provide clipboard format" << formatId << "after" << m_formatDataRetries << "retries";
+        return;
+    }
+
+    const int delay = retryDelaysMs[m_formatDataRetries++];
+    const quint32 generation = m_formatListGeneration;
+    qCDebug(KRDC) << "Server failed to provide clipboard format" << formatId << "- retrying in" << delay << "ms";
+
+    // The channel thread has no event loop; run the timer on the GUI thread.
+    QTimer::singleShot(delay, QCoreApplication::instance(), [guard = m_retryGuard, generation, formatId]() {
+        std::lock_guard lock(guard->mutex);
+        RdpClipboard *kclip = guard->owner;
+        // A newer copy on the server supersedes this one and has its own request.
+        if (!kclip || kclip->m_formatListGeneration != generation) {
+            return;
+        }
+        onSendClientFormatDataRequest(kclip->m_cliprdr, formatId);
+    });
+}
+
 void RdpClipboard::publishReceivedFiles()
 {
     const char *basePath = ClipboardGetDelegate(m_clipboard)->basePath;
@@ -794,6 +831,8 @@ RdpClipboard::RdpClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr)
 {
     m_krdp = krdp;
     m_clipboard = ClipboardCreate();
+    m_retryGuard = std::make_shared<RetryGuard>();
+    m_retryGuard->owner = this;
 
     // CF_DIBV5 is our canonical image payload. Register Qt-backed
     // synthesizers so a single stored DIBV5 also answers CF_DIB and "PNG"
@@ -826,6 +865,12 @@ RdpClipboard::RdpClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr)
 
 RdpClipboard::~RdpClipboard()
 {
+    {
+        // Waits for a retry that is running right now, and disarms pending ones
+        std::lock_guard lock(m_retryGuard->mutex);
+        m_retryGuard->owner = nullptr;
+    }
+
     qDeleteAll(m_serverFormats);
     m_serverFormats.clear();
 
