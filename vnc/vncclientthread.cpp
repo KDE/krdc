@@ -15,7 +15,10 @@
 #include <QTimer>
 #include <QUrl>
 #include <cerrno>
+#include <cstddef>
+#include <cstdint>
 #include <cstring>
+#include <limits>
 #include <netdb.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
@@ -195,15 +198,15 @@ rfbBool VncClientThread::newclient()
     setClientColorDepth(cl, colorDepth());
 
     const int width = cl->width, height = cl->height, depth = cl->format.bitsPerPixel;
-    const int size = width * height * (depth / 8);
-    if (size <= 0) {
+    const std::uint64_t size = static_cast<std::uint64_t>(width) * static_cast<std::uint64_t>(height) * static_cast<std::uint64_t>(depth / 8);
+    if (width <= 0 || height <= 0 || depth <= 0 || size == 0 || size > static_cast<std::uint64_t>(std::numeric_limits<int>::max())) {
         return false;
     }
     if (frameBuffer)
         delete[] frameBuffer; // do not leak if we get a new framebuffer size
     frameBuffer = new uint8_t[size];
     cl->frameBuffer = frameBuffer;
-    memset(cl->frameBuffer, '\0', size);
+    memset(cl->frameBuffer, '\0', static_cast<std::size_t>(size));
 
     switch (quality()) {
     case RemoteView::High:
