@@ -619,6 +619,13 @@ void RemoteView::localClipboardChanged()
         }
     }
 
+    // A change can advertise text yet yield none, e.g. an offer that can no
+    // longer be read, and is then followed by the real content. Forwarding it
+    // would only clear the remote clipboard.
+    if (data->hasText() && data->text().isEmpty() && !data->hasUrls() && !data->hasHtml() && !data->hasImage()) {
+        return;
+    }
+
     handleLocalClipboardChanged(data);
 }
 
