@@ -330,6 +330,11 @@ UINT RdpClipboard::onSendClientFormatList(CliprdrClientContext *cliprdr)
 
     for (UINT32 index = 0; index < numFormats; index++) {
         UINT32 formatId = pFormatIds[index];
+        // WinPR reports its internal CF_RAW format for an empty clipboard;
+        // the protocol announces that as an empty format list instead.
+        if (formatId == CF_RAW) {
+            continue;
+        }
         if (haveUnicodeText && ((formatId == CF_TEXT) || (formatId == CF_OEMTEXT) || (formatId == CF_LOCALE))) {
             continue;
         }
