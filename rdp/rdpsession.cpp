@@ -450,13 +450,22 @@ int RdpSession::logonErrorInfo(freerdp *rdp, UINT32 data, UINT32 type)
     if (!rdp || !rdp->context)
         return -1;
 
-    qCDebug(KRDC) << "Logon Error" << type;
-    /* ignore LOGON_MSG_SESSION_CONTINUE message */
-    if (type == LOGON_MSG_SESSION_CONTINUE)
+    qCDebug(KRDC) << "Logon Error" << typeString << dataString;
+    switch (type) {
+    case LOGON_MSG_SESSION_CONTINUE:
+    case LOGON_MSG_BUMP_OPTIONS:
+    case LOGON_MSG_RECONNECT_OPTIONS:
+    case LOGON_MSG_SESSION_BUSY_OPTIONS:
+    case LOGON_MSG_DISCONNECT_REFUSED:
+    case LOGON_MSG_NO_PERMISSION:
+        // Allow the user to interact with the remote Winlogon screen.
         return 0;
-
-    Q_EMIT session->onLogonError(typeString + QStringLiteral(" ") + dataString);
-    return 1;
+    case LOGON_MSG_SESSION_TERMINATE:
+    case ERROR_CODE_ACCESS_DENIED:
+    default:
+        Q_EMIT session->onLogonError(typeString + QStringLiteral(" ") + dataString);
+        return 1;
+    }
 }
 
 BOOL RdpSession::presentGatewayMessage(freerdp *instance, UINT32 type, BOOL isDisplayMandatory, BOOL isConsentMandatory, size_t length, const WCHAR *message)
