@@ -4,13 +4,11 @@
  */
 
 #include <QBuffer>
-#include <QCoreApplication>
 #include <QDir>
 #include <QFileInfo>
 #include <QImage>
 #include <QMimeData>
 #include <QStringDecoder>
-#include <QTimer>
 #include <QUrl>
 #include <QtEndian>
 
@@ -471,10 +469,11 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
         return ERROR_INVALID_PARAMETER;
     }
 
+    std::lock_guard lock(kclip->m_formatDataMutex);
+    kclip->m_formatDataRetryDeadline = QDeadlineTimer::Forever;
+    kclip->m_formatDataRetries = 0;
     qDeleteAll(kclip->m_serverFormats);
     kclip->m_serverFormats.clear();
-    kclip->m_formatListGeneration++;
-    kclip->m_formatDataRetries = 0;
 
     if (formatList->numFormats < 1) {
         return onSendClientFormatListResponse(cliprdr, true);
@@ -609,17 +608,22 @@ UINT RdpClipboard::onServerFormatDataResponse(CliprdrClientContext *cliprdr, con
         return ERROR_INVALID_PARAMETER;
     }
 
-    // Windows servers regularly fail a request sent right after their format
-    // list, then serve the same format a few milliseconds later. Ask again
-    // shortly instead of dropping the copy.
-    if (formatDataResponse->common.msgFlags & CB_RESPONSE_FAIL) {
-        kclip->scheduleFormatDataRetry(kclip->m_requestedFormatId);
-        return CHANNEL_RC_OK;
+    UINT32 requestedFormatId;
+    {
+        std::lock_guard lock(kclip->m_formatDataMutex);
+        requestedFormatId = kclip->m_requestedFormatId;
+
+        // Windows servers can fail a request sent right after their format
+        // list and serve the same format a few milliseconds later.
+        if (formatDataResponse->common.msgFlags & CB_RESPONSE_FAIL) {
+            kclip->scheduleFormatDataRetry(requestedFormatId);
+            return CHANNEL_RC_OK;
+        }
     }
 
     CLIPRDR_FORMAT *format = nullptr;
     for (auto tmpFormat : kclip->m_serverFormats) {
-        if (kclip->m_requestedFormatId == tmpFormat->formatId) {
+        if (requestedFormatId == tmpFormat->formatId) {
             format = tmpFormat;
         }
     }
@@ -782,19 +786,17 @@ void RdpClipboard::scheduleFormatDataRetry(UINT32 formatId)
     }
 
     const int delay = retryDelaysMs[m_formatDataRetries++];
-    const quint32 generation = m_formatListGeneration;
+    m_formatDataRetryDeadline.setRemainingTime(delay, Qt::PreciseTimer);
     qCDebug(KRDC) << "Server failed to provide clipboard format" << formatId << "- retrying in" << delay << "ms";
+}
 
-    // The channel thread has no event loop; run the timer on the GUI thread.
-    QTimer::singleShot(delay, QCoreApplication::instance(), [guard = m_retryGuard, generation, formatId]() {
-        std::lock_guard lock(guard->mutex);
-        RdpClipboard *kclip = guard->owner;
-        // A newer copy on the server supersedes this one and has its own request.
-        if (!kclip || kclip->m_formatListGeneration != generation) {
-            return;
-        }
-        onSendClientFormatDataRequest(kclip->m_cliprdr, formatId);
-    });
+void RdpClipboard::retryFormatDataRequest()
+{
+    std::unique_lock lock(m_formatDataMutex, std::try_to_lock);
+    if (lock && m_formatDataRetryDeadline.hasExpired()) {
+        m_formatDataRetryDeadline = QDeadlineTimer::Forever;
+        onSendClientFormatDataRequest(m_cliprdr, m_requestedFormatId);
+    }
 }
 
 void RdpClipboard::publishReceivedFiles()
@@ -831,8 +833,6 @@ RdpClipboard::RdpClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr)
 {
     m_krdp = krdp;
     m_clipboard = ClipboardCreate();
-    m_retryGuard = std::make_shared<RetryGuard>();
-    m_retryGuard->owner = this;
 
     // CF_DIBV5 is our canonical image payload. Register Qt-backed
     // synthesizers so a single stored DIBV5 also answers CF_DIB and "PNG"
@@ -865,12 +865,6 @@ RdpClipboard::RdpClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr)
 
 RdpClipboard::~RdpClipboard()
 {
-    {
-        // Waits for a retry that is running right now, and disarms pending ones
-        std::lock_guard lock(m_retryGuard->mutex);
-        m_retryGuard->owner = nullptr;
-    }
-
     qDeleteAll(m_serverFormats);
     m_serverFormats.clear();
 

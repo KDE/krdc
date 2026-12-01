@@ -1820,6 +1820,12 @@ void RdpSession::run()
 
     HANDLE handles[MAXIMUM_WAIT_OBJECTS] = {};
     while (!freerdp_shall_disconnect_context(m_context.rdp)) {
+        // Run retries here so they finish before FreeRDP can close the channel,
+        // including during redirection in freerdp_check_event_handles().
+        if (m_clipboard) {
+            m_clipboard->retryFormatDataRequest();
+        }
+
         handles[0] = timer;
         auto count = freerdp_get_event_handles(m_context.rdp, &handles[1], ARRAYSIZE(handles) - 1);
 
