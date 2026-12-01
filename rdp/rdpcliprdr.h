@@ -5,10 +5,10 @@
 
 #pragma once
 
-#include <QString>
+#include <QByteArray>
+#include <QDeadlineTimer>
+#include <QList>
 
-#include <atomic>
-#include <memory>
 #include <mutex>
 
 #include <freerdp/client/client_cliprdr_file.h>
@@ -25,6 +25,7 @@ public:
     ~RdpClipboard();
 
     bool sendClipboard(const QMimeData *data);
+    void retryFormatDataRequest();
 
     static UINT onSendClientFormatList(CliprdrClientContext *cliprdr);
     static UINT onSendClientFormatListResponse(CliprdrClientContext *cliprdr, bool ok);
@@ -50,25 +51,18 @@ private:
     void publishReceivedFiles();
     void scheduleFormatDataRetry(UINT32 formatId);
 
-    // Shared with retry timers running on the GUI thread, so a timer that
-    // fires after this object is gone finds owner == nullptr.
-    struct RetryGuard {
-        std::mutex mutex;
-        RdpClipboard *owner = nullptr;
-    };
-    std::shared_ptr<RetryGuard> m_retryGuard;
-
     RdpContext *m_krdp;
 
     wClipboard *m_clipboard = nullptr;
     CliprdrFileContext *m_fileContext = nullptr;
-    // Written by retries on the GUI thread too
-    std::atomic<UINT32> m_requestedFormatId = 0;
     QList<CLIPRDR_FORMAT *> m_serverFormats;
     CliprdrClientContext *m_cliprdr = nullptr;
     UINT32 m_clipboardCapabilities = 0;
-    // Bumped for every server format list; retries for an older list are dropped.
-    std::atomic<quint32> m_formatListGeneration = 0;
+
+    // Serialize retries on the session thread with the CLIPRDR callbacks.
+    std::mutex m_formatDataMutex;
+    UINT32 m_requestedFormatId = 0;
+    QDeadlineTimer m_formatDataRetryDeadline{QDeadlineTimer::Forever};
     int m_formatDataRetries = 0;
     static constexpr quint64 s_fileChunkSize = 4 * 1024 * 1024;
 };
