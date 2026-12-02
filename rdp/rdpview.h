@@ -55,6 +55,7 @@ public:
     void showLocalCursor(LocalCursorState state) override;
     bool scaling() const override;
     void enableScaling(bool scale) override;
+    qreal currentZoom() const override;
     void switchFullscreen(bool on) override;
     void setFullscreenMinimized(bool minimized) override;
 
@@ -78,6 +79,7 @@ protected:
     void paintEvent(QPaintEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
     void handleKeyEvent(QKeyEvent *event) override;
+    bool typeCharacter(char32_t character) override;
     void handleWheelEvent(QWheelEvent *event) override;
     void handleMouseEvent(QMouseEvent *event) override;
     void handleLocalClipboardChanged(const QMimeData *data) override;

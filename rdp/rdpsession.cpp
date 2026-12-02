@@ -1578,6 +1578,29 @@ const QImage *RdpSession::videoBuffer() const
     return &m_videoBuffer;
 }
 
+bool RdpSession::sendUnicodeCharacter(char32_t character)
+{
+    rdpSettings *settings = m_context.rdp->settings;
+    if (!freerdp_settings_get_bool(settings, FreeRDP_UnicodeInput)) {
+        return false;
+    }
+
+    if (m_needKeyStateSync) {
+        m_needKeyStateSync = false;
+        syncKeyState();
+    }
+
+    auto input = m_context.rdp->input;
+    const QString units = QString::fromUcs4(&character, 1);
+    for (const QChar unit : units) {
+        if (!freerdp_input_send_unicode_keyboard_event(input, 0, unit.unicode())
+            || !freerdp_input_send_unicode_keyboard_event(input, KBD_FLAGS_RELEASE, unit.unicode())) {
+            return false;
+        }
+    }
+    return true;
+}
+
 bool RdpSession::sendEvent(QEvent *event, QWidget *source)
 {
     return sendEvent(event, source, QRect{0, 0, m_size.width(), m_size.height()});

@@ -124,10 +124,8 @@ HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
 {
     m_hostConfigured = m_configGroup.hasKey("showConfigAgain");
 
-    // Previous versions of KRDC had an invalid default value for "scaleFactor" of 0.
-    // This doesn't make any sense, see MainWindow::setFactor where it divides it by 100.
-    // See BUG: 485094 which is caused by this being set to 0.
-    if (m_configGroup.readEntry("scaleFactor").toInt() < 100) {
+    // Obsolete, replaced by "zoomFactor"
+    if (m_configGroup.hasKey("scaleFactor")) {
         m_configGroup.deleteEntry("scaleFactor");
     }
 }
@@ -222,14 +220,14 @@ void HostPreferences::setWindowedScale(bool scale)
     m_configGroup.writeEntry("windowedScale", scale);
 }
 
-int HostPreferences::scaleFactor()
+int HostPreferences::zoomFactor()
 {
-    return m_configGroup.readEntry("scaleFactor", 100);
+    return m_configGroup.readEntry("zoomFactor", 100);
 }
 
-void HostPreferences::setScaleFactor(int factor)
+void HostPreferences::setZoomFactor(int percent)
 {
-    m_configGroup.writeEntry("scaleFactor", factor);
+    m_configGroup.writeEntry("zoomFactor", percent);
 }
 
 bool HostPreferences::showLocalCursor()

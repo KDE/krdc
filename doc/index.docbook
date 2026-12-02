@@ -199,8 +199,9 @@ Connection</guimenuitem></menuchoice> to open the connection page.</para></step>
 <guilabel>Connect to:</guilabel>.</para></step>
 <step><para>Enter the server address in the form
 <userinput>[username@]host[:port]</userinput>, then press
-<keycap>Enter</keycap> or click the arrow button next to the address.
-The protocol is already selected, so do not prepend it to this field.</para></step>
+<keycap>Enter</keycap> or click <guibutton>Connect</guibutton>.
+An address that starts with a protocol, such as
+<userinput>rdp://megan</userinput>, selects that protocol.</para></step>
 <step><para>Review the host settings if prompted, and enter the credentials
 required by the server. Each connection opens in a tab.</para></step>
 </procedure>
@@ -237,8 +238,11 @@ The default port is 5900.</para></listitem></varlistentry>
 
 <para>The connection page also lists bookmarks, connection history, and
 <acronym>VNC</acronym> services advertised on the local network through Zeroconf.
-Typing in the address field filters this list. You can select a listed connection
-and use <guimenuitem>Connect</guimenuitem> from its context menu.
+Typing in the address field filters this list. Double-click a listed connection
+to connect, or use <guimenuitem>Connect</guimenuitem> from its context menu.
+From the address field, press <keycap>Down</keycap> to move into the list, then
+<keycap>Enter</keycap> to connect or the <keycap>Menu</keycap> key for the
+context menu. Right-click the column headers to choose which columns are shown.
 The <guilabel>Remote Desktops</guilabel> panel provides another way to find saved
 and discovered connections.</para>
 </sect1>
@@ -330,7 +334,11 @@ unavailable depending on the protocol and connection state.</para>
 </screenshot>
 </para>
 
-<para>From left to right, the toolbar contains the following buttons:</para>
+<para>From left to right, the toolbar contains the following buttons. The
+<guimenu>Session</guimenu> menu holds the same controls, along with
+<guimenuitem>Show Local Cursor</guimenuitem>, which shows a local mouse pointer to
+help track its position over the remote desktop, and
+<guimenuitem>Host Settings…</guimenuitem> for the current connection.</para>
 
 <variablelist>
 <varlistentry>
@@ -339,17 +347,23 @@ unavailable depending on the protocol and connection state.</para>
 The new connection opens in a tab, so you can keep other sessions open.</para></listitem>
 </varlistentry>
 <varlistentry>
-<term><guibutton>Full Screen</guibutton></term>
-<listitem><para>Display the remote desktop in full screen. The button changes to
-<guibutton>Window Mode</guibutton>, which returns to the normal window.
-In full screen, use the floating toolbar to access session controls.
-<guimenuitem>Stick Toolbar</guimenuitem> keeps it visible, and
-<guimenuitem>Minimize Full Screen Window</guimenuitem> gives access to your local desktop.</para></listitem>
-</varlistentry>
-<varlistentry>
-<term><guibutton>Screenshot</guibutton></term>
-<listitem><para>Copy an image of the remote desktop to the local clipboard.
-Paste it into an image editor or another application to save it.</para></listitem>
+<term><guibutton>Zoom</guibutton></term>
+<listitem><para>Choose how large the remote desktop is shown. The button shows
+the current zoom level and opens the zoom menu; the buttons on either side of it
+zoom out and in. <guimenuitem>Fit to Window</guimenuitem> scales the
+remote desktop to the available window area; &krdc; remembers separate choices
+for window and full screen modes. <guimenuitem>Zoom In</guimenuitem>,
+<guimenuitem>Zoom Out</guimenuitem> and <guimenuitem>Actual Size</guimenuitem>
+show it at a fixed size instead, from 25% to 400%, which &krdc; remembers for
+each host. Zooming only changes the displayed image size and adds scroll bars
+when needed. It never changes the remote resolution: when that follows the window,
+as with <acronym>SPICE</acronym> and with the <acronym>RDP</acronym> resolution
+<guilabel>Current Window Size</guilabel>, it keeps matching the window.
+The shortcuts are <keycombo action="simul">&Ctrl;<keycap>+</keycap></keycombo>,
+<keycombo action="simul">&Ctrl;<keycap>-</keycap></keycombo> and
+<keycombo action="simul">&Ctrl;<keycap>0</keycap></keycombo>. While shortcuts go to
+the remote desktop, they zoom its applications instead; press the host key first
+to zoom the remote desktop itself.</para></listitem>
 </varlistentry>
 <varlistentry>
 <term><guibutton>View Only</guibutton></term>
@@ -358,22 +372,47 @@ Clipboard sharing is also suppressed while this option is enabled.
 Click the button again to resume controlling the remote desktop.</para></listitem>
 </varlistentry>
 <varlistentry>
+<term><guibutton>Send Shortcuts to Remote Desktop</guibutton></term>
+<listitem><para>Shows whether keyboard shortcuts go to the remote desktop. Click it
+to use the next shortcut on your own computer, like pressing the host key, and
+again to send shortcuts to the remote desktop. See
+<xref linkend="keyboard-input"/>.</para></listitem>
+</varlistentry>
+<varlistentry>
+<term><guibutton>Send Keys</guibutton></term>
+<listitem><para><guimenuitem>Type Clipboard Text</guimenuitem> types the text on
+your clipboard on the remote desktop, for login screens and other places where
+pasting does not work. A line break at the end is left out, and &krdc; asks first
+when the text has several lines, as each line break presses <keycap>Enter</keycap>.
+<acronym>VNC</acronym>, and <acronym>RDP</acronym> servers that accept Unicode
+input, can type any character. Otherwise only the characters of a US keyboard
+can be typed, and the remote desktop must use that layout.</para>
+<para>The other entries send a key combination that your own computer would otherwise
+handle: <keycombo action="simul">&Ctrl;&Alt;<keycap>Del</keycap></keycombo>,
+<keycap>Meta</keycap> or <keycap>Print</keycap>. The
+<guisubmenu>Virtual Terminal</guisubmenu> submenu sends
+<keycombo action="simul">&Ctrl;&Alt;<keycap>F1</keycap></keycombo> to
+<keycap>F12</keycap>, which switch consoles on Linux. You can assign shortcuts to these in
+<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure Keyboard Shortcuts…</guimenuitem></menuchoice>.</para></listitem>
+</varlistentry>
+<varlistentry>
 <term><guibutton>Clipboard Sharing</guibutton></term>
 <listitem><para>Enable or disable clipboard exchange between your computer and the
 remote desktop. Supported content depends on the protocol and server.
 Clipboard exchange requires <guibutton>View Only</guibutton> to be turned off.</para></listitem>
 </varlistentry>
 <varlistentry>
-<term><guibutton>Local Cursor</guibutton></term>
-<listitem><para>Show a local mouse pointer to help track its position over the remote
-desktop. Click the button again to turn this option off.</para></listitem>
+<term><guibutton>Screenshot</guibutton></term>
+<listitem><para>Copy an image of the remote desktop to the local clipboard.
+Paste it into an image editor or another application to save it.</para></listitem>
 </varlistentry>
 <varlistentry>
-<term><guibutton>Scale</guibutton></term>
-<listitem><para>Scale the remote image to fit the available window area.
-Turn this option off to view the desktop without scaling. &krdc; remembers
-separate scaling choices for window and full screen modes. This changes the
-displayed image size, rather than the remote desktop resolution.</para></listitem>
+<term><guibutton>Full Screen</guibutton></term>
+<listitem><para>Display the remote desktop in full screen. The button changes to
+<guibutton>Exit Full Screen</guibutton>, which returns to the normal window.
+In full screen, a floating toolbar at the top of the screen holds the same
+controls. <guimenuitem>Keep Toolbar Visible</guimenuitem> stops it from hiding, and
+<guimenuitem>Minimize Full Screen Window</guimenuitem> gives access to your local desktop.</para></listitem>
 </varlistentry>
 <varlistentry>
 <term><guibutton>Disconnect</guibutton></term>
@@ -393,7 +432,12 @@ including the shortcuts of &krdc;.</para>
 <para>To use a shortcut on your own computer, press the
 <firstterm>host key</firstterm> (right &Ctrl; by default) and then the
 shortcut. To cancel, press the host key again or click the remote
-desktop.</para>
+desktop. The <guibutton>Send Shortcuts to Remote Desktop</guibutton> button
+on the toolbar shows which way shortcuts go and does the same as the host
+key. Menus and toolbar tooltips show the shortcuts of &krdc;, and the tooltips
+remind you to press the host key first during a session. You can change the
+shortcuts in
+<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure Keyboard Shortcuts…</guimenuitem></menuchoice>.</para>
 
 <para>Desktop shortcuts such as
 <keycombo action="simul">&Alt;&Tab;</keycombo> are only sent in full screen
@@ -425,7 +469,7 @@ Open it again from the <guimenu>Bookmarks</guimenu> menu or the connection list.
 successful connections are recorded under
 <menuchoice><guimenu>Bookmarks</guimenu><guimenuitem>History</guimenuitem></menuchoice>
 and appear in the connection list. Right-click a saved entry in the list to
-connect, rename it, change its settings, or delete it.</para>
+connect, rename it, change its settings, mark it as a favorite, or delete it.</para>
 
 <para>For a bookmarked connection, the settings dialog can also edit its
 <guilabel>Name:</guilabel> and <guilabel>URL:</guilabel>. Use a complete URL such

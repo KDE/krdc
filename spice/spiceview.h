@@ -62,6 +62,7 @@ public:
     HostPreferences *hostPreferences() override;
 
     void enableScaling(bool scale) override;
+    qreal currentZoom() const override;
     void showLocalCursor(LocalCursorState state) override;
 
     void handleDevicePixelRatioChange() override;
@@ -116,6 +117,8 @@ private:
     // on the next auth failure.
     bool m_walletPasswordUsed;
     std::optional<SpiceFileConnection> m_fileConnection;
+    // Sets the factors for the zoom while not scaling
+    void applyZoomFactors();
     qreal m_horizontalFactor;
     qreal m_verticalFactor;
 

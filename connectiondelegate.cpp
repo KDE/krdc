@@ -10,9 +10,11 @@
 #include <KIconLoader>
 #include <KLocalizedString>
 
+#include <QApplication>
 #include <QDateTime>
 #include <QIcon>
 #include <QMetaType>
+#include <QStyle>
 
 ConnectionDelegate::ConnectionDelegate(QObject *parent)
     : QStyledItemDelegate(parent)
@@ -56,6 +58,9 @@ void ConnectionDelegate::paint(QPainter *painter, const QStyleOptionViewItem &op
             Qt::CheckState checkState = static_cast<Qt::CheckState>(value.toInt());
             QIcon favIcon = QIcon::fromTheme(QStringLiteral("bookmarks"));
             QIcon::Mode mode = (checkState == Qt::Checked) ? QIcon::Active : QIcon::Disabled;
+            // Show the selection like the other columns
+            QStyle *style = option.widget ? option.widget->style() : QApplication::style();
+            style->drawPrimitive(QStyle::PE_PanelItemViewItem, &option, painter, option.widget);
             favIcon.paint(painter, option.rect, option.decorationAlignment, mode);
         }
     } else {

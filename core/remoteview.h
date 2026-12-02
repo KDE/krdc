@@ -200,6 +200,32 @@ public:
     virtual bool supportsClipboardSharing() const;
 
     /**
+     * Returns the zoom used while @ref scaling() is false, where 1.0 shows the
+     * remote desktop at its actual size.
+     * @see setZoomFactor()
+     */
+    qreal zoomFactor() const;
+
+    /**
+     * Returns the displayed size relative to the actual size, also while fitting
+     * the window. The default implementation returns 1.0 while scaling.
+     */
+    virtual qreal currentZoom() const;
+
+    /**
+     * Sends a combination this computer would otherwise handle, such as Ctrl+Alt+Del.
+     * Supports Delete, Print and F1 to F12.
+     */
+    void sendKeyCombination(QKeyCombination combination);
+
+    /**
+     * Types @p text as if on a keyboard, for places where pasting does not work.
+     * \n presses Enter and \t Tab.
+     * @return the number of characters that could not be typed
+     */
+    int typeText(const QString &text);
+
+    /**
      * Whether shortcuts go to the remote desktop instead of the application.
      * True while connected, not view-only and not released by the user.
      * @see keyboardReleased()
@@ -325,14 +351,12 @@ public Q_SLOTS:
     virtual void enableScaling(bool scale);
 
     /**
-     * Sets scaling factor for the view. If remote view has width R and
-     * the window has width W, then scaling factor (float, range 0-1) set the
-     * remote view width A to be: A = (R-W)*factor + W. For factor = 0, A=W,
-     * so no scalling, for factor=1, A=R.
-     *
-     * @param factor scaling factor in the range 0-1
+     * Sets the zoom used while @ref scaling() is false. It changes the displayed
+     * size, never the remote resolution.
+     * @param factor 1.0 for the actual size
+     * @see zoomFactor()
      */
-    virtual void setScaleFactor(float factor);
+    void setZoomFactor(qreal factor);
 
     /**
      * Enables/disables the view-only mode.
@@ -465,6 +489,23 @@ Q_SIGNALS:
 protected:
     RemoteView(QWidget *parent = nullptr);
 
+    /** A key as Qt reports it on X11 and Wayland. */
+    struct NativeKey {
+        Qt::Key key;
+        quint32 scanCode; // XKB keycode (evdev + 8)
+        quint32 keysym; // X11 keysym
+        Qt::KeyboardModifier modifier; // for modifier keys
+    };
+    /** Finds the US keyboard key for @p character and whether it needs Shift. */
+    static bool usKeyboardKey(char32_t character, NativeKey *key, bool *shift);
+    /** Presses @p keys in order and releases them in reverse. */
+    void sendKeys(const QList<NativeKey> &keys);
+    /**
+     * Types one character of @ref typeText(), returning false if it cannot. The
+     * default presses US keyboard keys: ASCII only, and the remote must use that layout.
+     */
+    virtual bool typeCharacter(char32_t character);
+
     virtual bool startConnection() = 0;
     virtual void startQuittingConnection() = 0;
 
@@ -524,7 +565,7 @@ protected:
     bool m_viewOnly;
     bool m_scale;
     QUrl m_url;
-    qreal m_factor;
+    qreal m_zoom;
     QClipboard *m_clipboard;
     quint64 m_clipboardSourceId;
     QMap<int, ModifierKey> m_modifiers;
@@ -549,6 +590,8 @@ protected:
     LocalCursorState m_localCursorState;
 
 private:
+    // The keys sendKeyCombination() can press
+    static const NativeKey *nativeKey(Qt::Key key);
     void forwardKeyEvent(QKeyEvent *event);
     void flushPendingHostKey();
     void setKeyboardGrabbed(bool grab);

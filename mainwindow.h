@@ -35,6 +35,7 @@ class TabbedViewWidget;
 class QDockWidget;
 class QScrollArea;
 class QModelIndex;
+class QActionGroup;
 class QTableView;
 
 class MainWindow : public KXmlGuiWindow
@@ -50,10 +51,10 @@ public:
 
 public Q_SLOTS:
     void newConnection(const QUrl &newUrl = QUrl(), bool switchFullscreenWhenConnected = false, const QString &tabName = QString());
-    void setFactor(int scale);
 
 protected:
     void closeEvent(QCloseEvent *event) override;
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void changeEvent(QEvent *event) override;
     void saveProperties(KConfigGroup &group) override;
     void applyMainWindowSettings(const KConfigGroup &group) override;
@@ -89,11 +90,20 @@ private Q_SLOTS:
     void selectFromRemoteDesktopsModel(const QModelIndex &index);
     void createDockWidget();
     void showConnectionContextMenu(const QPoint &pos);
+    void showConnectionColumnsMenu(const QPoint &pos);
     void saveConnectionListSort(const int logicalindex, const Qt::SortOrder order);
     void handleConnectionError(RemoteView *view, const ConnectionError &error);
 
 private:
     void applyFullscreenState(bool fullscreen);
+    void updateFullscreenAction(bool fullscreen);
+    // Send Keys and capturing shortcuts
+    void updateKeyboardActions();
+    void typeClipboardText();
+    void updateZoomStatus();
+    // Shows the remote desktop at a fixed @p zoom, turning off Fit to Window
+    void setZoom(qreal zoom);
+    void zoomStep(bool zoomIn);
     void setupActions();
     void loadAllPlugins();
     void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString(), const QString &bookmarkName = QString());
@@ -151,13 +161,10 @@ private:
     KConfigGroup m_windowedAutoSaveGroup;
     MinimizePixel *m_minimizePixel = nullptr;
 
-    OverlayMessage *m_keyboardHint = nullptr;
+    OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations
     bool m_keyboardHintShown = false; // host key hint is shown once per run
     int m_insertTabIndex = -1; // where newConnection() puts its tab, for reconnecting in place
-
-Q_SIGNALS:
-    void scaleUpdated(bool scale); // scale state has changed
-    void factorUpdated(int factor); // factor havlue has changed
+    QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
 };
 
 #include <QApplication>

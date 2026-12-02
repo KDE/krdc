@@ -44,9 +44,9 @@ public:
     bool windowedScale();
     void setWindowedScale(bool scale);
 
-    /** Value from 100->200 (translates to 1x->2x) which scales the view. This only has an effect if scaling is enabled. */
-    int scaleFactor();
-    void setScaleFactor(int factor);
+    /** Zoom in percent when not scaling; 100 is the actual size */
+    int zoomFactor();
+    void setZoomFactor(int percent);
 
     bool showLocalCursor();
     void setShowLocalCursor(bool show);

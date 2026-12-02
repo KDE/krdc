@@ -55,10 +55,11 @@ Qt::ItemFlags RemoteDesktopsModel::flags(const QModelIndex &index) const
 {
     if (!index.isValid())
         return Qt::NoItemFlags;
+    // Selectable, so the keyboard can move through the list
     if (index.column() == RemoteDesktopsModel::Favorite) {
-        return Qt::ItemIsEnabled | Qt::ItemIsUserCheckable;
+        return Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable;
     }
-    return Qt::ItemIsEnabled;
+    return Qt::ItemIsEnabled | Qt::ItemIsSelectable;
 }
 
 bool RemoteDesktopsModel::setData(const QModelIndex &index, const QVariant &value, int role)
@@ -162,6 +163,9 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
 
 QVariant RemoteDesktopsModel::headerData(int section, Qt::Orientation orientation, int role) const
 {
+    if (orientation == Qt::Horizontal && section == RemoteDesktopsModel::Favorite && (role == Qt::ToolTipRole || role == Qt::AccessibleTextRole)) {
+        return i18nc("Header of the connections list, whether the connection is a favorite", "Favorite");
+    }
     if (orientation == Qt::Horizontal && role == Qt::DisplayRole) {
         switch (section) {
         case RemoteDesktopsModel::Favorite:
@@ -195,9 +199,10 @@ void RemoteDesktopsModel::removeAllItemsFromSources(RemoteDesktop::Sources sourc
 
 void RemoteDesktopsModel::bookmarksChanged()
 {
+    // Begin first, so views can still read the old rows
+    beginResetModel();
     removeAllItemsFromSources(RemoteDesktop::Bookmarks | RemoteDesktop::History);
     buildModelFromBookmarkGroup(m_manager->root());
-    beginResetModel();
     endResetModel();
 }
 
@@ -270,6 +275,7 @@ void RemoteDesktopsModel::servicesChanged()
     // redo list because it is easier than finding and removing one that disappeared
     const QList<KDNSSD::RemoteService::Ptr> services = zeroconfBrowser->services();
     QUrl url;
+    beginResetModel();
     removeAllItemsFromSources(RemoteDesktop::Zeroconf);
     for (const KDNSSD::RemoteService::Ptr &service : services) {
         url.setScheme(m_protocols[service->type()].toLower());
@@ -288,7 +294,6 @@ void RemoteDesktopsModel::servicesChanged()
             remoteDesktops.append(item);
         }
     }
-    beginResetModel();
     endResetModel();
 }
 #endif

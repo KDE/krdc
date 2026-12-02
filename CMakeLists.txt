@@ -196,7 +196,6 @@ target_sources(krdc PRIVATE
     remotedesktopsmodel.cpp
     systemtrayicon.cpp
     tabbedviewwidget.cpp
-    factorwidget.cpp
     overlaymessage.cpp
     mainwindow.cpp
     main.cpp

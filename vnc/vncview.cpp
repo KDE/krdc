@@ -106,8 +106,8 @@ void VncView::scaleResize(int w, int h)
     if (m_scale) {
         const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
 
-        m_verticalFactor = static_cast<qreal>(h) / frameSize.height() * m_factor;
-        m_horizontalFactor = static_cast<qreal>(w) / frameSize.width() * m_factor;
+        m_verticalFactor = static_cast<qreal>(h) / frameSize.height();
+        m_horizontalFactor = static_cast<qreal>(w) / frameSize.width();
 
         if (Settings::keepAspectRatio()) {
             m_verticalFactor = m_horizontalFactor = qMin(m_verticalFactor, m_horizontalFactor);
@@ -231,6 +231,11 @@ bool VncView::supportsViewOnly() const
 bool VncView::supportsClipboardSharing() const
 {
     return true;
+}
+
+qreal VncView::currentZoom() const
+{
+    return m_horizontalFactor;
 }
 
 void VncView::requestPassword(bool includingUsername)
@@ -392,7 +397,9 @@ void VncView::updateImage(int x, int y, int w, int h)
     }
 
     const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
-    if ((y == 0 && x == 0) && (frameSize != size())) {
+    if (y == 0 && x == 0 && frameSize != m_frameSize) {
+        // Only on resolution changes; the view size also depends on the zoom
+        m_frameSize = frameSize;
         qCDebug(KRDC) << "Updating framebuffer size";
         if (m_scale) {
             setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
@@ -400,10 +407,8 @@ void VncView::updateImage(int x, int y, int w, int h)
                 scaleResize(parentWidget()->width(), parentWidget()->height());
         } else {
             qCDebug(KRDC) << "Resizing: " << m_frame.width() << m_frame.height();
-            resize(frameSize);
-            setMaximumSize(frameSize); // This is a hack to force Qt to center the view in the scroll area
-            setMinimumSize(frameSize);
-            Q_EMIT framebufferSizeChanged(frameSize.width(), frameSize.height());
+            applyZoom();
+            Q_EMIT framebufferSizeChanged(width(), height());
         }
     }
 
@@ -438,14 +443,19 @@ void VncView::enableScaling(bool scale)
         if (parentWidget())
             scaleResize(parentWidget()->width(), parentWidget()->height());
     } else {
-        m_verticalFactor = 1.0;
-        m_horizontalFactor = 1.0;
-
-        const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
-        setMaximumSize(frameSize); // This is a hack to force Qt to center the view in the scroll area
-        setMinimumSize(frameSize);
-        resize(frameSize);
+        applyZoom();
     }
+}
+
+void VncView::applyZoom()
+{
+    m_verticalFactor = m_zoom;
+    m_horizontalFactor = m_zoom;
+
+    const QSize size = (QSizeF(m_frame.size() / m_frame.devicePixelRatio()) * m_zoom).toSize();
+    setMaximumSize(size); // This is a hack to force Qt to center the view in the scroll area
+    setMinimumSize(size);
+    resize(size);
 }
 
 void VncView::setCut(const QString &text)
@@ -574,6 +584,23 @@ void VncView::handleKeyEvent(QKeyEvent *e)
     if (k) {
         vncThread.keyEvent(k, pressed);
     }
+}
+
+bool VncView::typeCharacter(char32_t character)
+{
+    // Other characters go as their keysym; the server maps them to its layout
+    if (RemoteView::typeCharacter(character)) {
+        return true;
+    }
+    if (!QChar::isPrint(character)) {
+        return false;
+    }
+
+    // Latin-1 keysyms match the code point, the rest are offset Unicode keysyms
+    const rfbKeySym keysym = character < 0x100 ? character : 0x01000000 | character;
+    vncThread.keyEvent(keysym, true);
+    vncThread.keyEvent(keysym, false);
+    return true;
 }
 
 void VncView::handleLocalClipboardChanged(const QMimeData *data)

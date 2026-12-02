@@ -11,6 +11,7 @@
 
 #include <QApplication>
 #include <QBitmap>
+#include <QCursor>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QStyle>
@@ -161,10 +162,19 @@ void FloatingToolBar::hideAndDestroy()
 
 void FloatingToolBar::hide()
 {
-    if (underMouse())
+    // Not underMouse(): it stays set after a popup opened from this toolbar closes elsewhere
+    if (rect().contains(mapFromGlobal(QCursor::pos())))
         return;
 
-    // Delay the hide() if an open popup is parented to this toolbar
+    // Delay the hide() while a popup is open, such as a toolbar button's menu
+    if (QApplication::activePopupWidget()) {
+        if (!d->sticky) {
+            d->autoHideTimer->start(autoHideTimeout);
+        }
+        return;
+    }
+
+    // or a window parented to this toolbar
     const auto topLevels = QApplication::topLevelWidgets();
     for (QWidget *w : topLevels) {
         if (w != this && w->isVisible() && w->parentWidget() && isAncestorOf(w->parentWidget())) {

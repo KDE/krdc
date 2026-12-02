@@ -271,17 +271,26 @@ void SpiceView::enableScaling(bool scale)
             scaleResize(parentWidget()->width(), parentWidget()->height());
     } else {
         if (!m_frame.isNull()) {
-            const qreal dpr = devicePixelRatioF();
-            m_horizontalFactor = 1.0 / dpr;
-            m_verticalFactor = 1.0 / dpr;
-            const QSize logicalSize(qRound(m_frame.width() / dpr), qRound(m_frame.height() / dpr));
-            resize(logicalSize);
+            applyZoomFactors();
+            resize(qRound(m_frame.width() * m_horizontalFactor), qRound(m_frame.height() * m_verticalFactor));
         } else {
             m_horizontalFactor = 1.0;
             m_verticalFactor = 1.0;
         }
     }
     update();
+}
+
+void SpiceView::applyZoomFactors()
+{
+    // factor = zoom/dpr, so srcRect = dstRect * dpr / zoom covers the full physical frame
+    m_horizontalFactor = m_zoom / devicePixelRatioF();
+    m_verticalFactor = m_horizontalFactor;
+}
+
+qreal SpiceView::currentZoom() const
+{
+    return m_horizontalFactor * devicePixelRatioF();
 }
 
 void SpiceView::showLocalCursor(LocalCursorState state)
@@ -307,13 +316,12 @@ void SpiceView::scaleResize(int w, int h)
             m_verticalFactor = static_cast<qreal>(h) / m_frame.height();
             resize(w, h);
         } else {
-            // Non-scaling: factor = 1/dpr so srcRect covers the full physical frame.
-            m_horizontalFactor = 1.0 / dpr;
-            m_verticalFactor = 1.0 / dpr;
+            applyZoomFactors();
         }
         update();
 
         // Queue monitor config after first frame so server renders at our viewport size.
+        // Zoom only changes the displayed size, the resolution follows the viewport.
         if (!m_firstFrame && w > 0 && h > 0 && m_mainChannel && !m_quitFlag) {
             const QSize physicalRequest(qRound(w * dpr), qRound(h * dpr));
             if (physicalRequest != m_lastSentPhysicalSize) {
@@ -411,12 +419,7 @@ void SpiceView::handleKeyEvent(QKeyEvent *event)
     if (m_viewOnly || !m_inputsChannel)
         return;
 
-    quint32 evdevScancode;
-    if (QGuiApplication::platformName() == QStringLiteral("xcb")) { // check if X11
-        evdevScancode = event->nativeScanCode();
-    } else { // wayland probably
-        evdevScancode = event->nativeScanCode() - x11WaylandEvdevOffset;
-    }
+    const quint32 evdevScancode = event->nativeScanCode() - x11WaylandEvdevOffset;
 
     if (evdevScancode >= evdevToXtKbdMap.size()) {
         qCWarning(KRDC) << "Scancode out of range:" << evdevScancode;
@@ -993,6 +996,7 @@ void SpiceView::onDisplayPrimary(QImage frame)
         m_firstFrame = false;
         setMinimumSize(0, 0);
         setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
+        // Unzoomed: the guest agent sizes the desktop to the window, which a zoomed window would grow
         Q_EMIT framebufferSizeChanged(logicalSize.width(), logicalSize.height());
     }
 
@@ -1004,12 +1008,10 @@ void SpiceView::onDisplayPrimary(QImage frame)
         m_verticalFactor = static_cast<qreal>(vpH) / m_frame.height();
         resize(vpW, vpH);
     } else {
-        // Non-scaling: widget is logical size; factor = 1/dpr so that
-        // srcRect = dstRect * dpr covers the full physical frame.
-        m_horizontalFactor = 1.0 / dpr;
-        m_verticalFactor = 1.0 / dpr;
+        // Non-scaling: widget is the logical size times the zoom
+        applyZoomFactors();
         if (sizeChanged)
-            resize(logicalSize);
+            resize(qRound(m_frame.width() * m_horizontalFactor), qRound(m_frame.height() * m_verticalFactor));
         // Do NOT emit framebufferSizeChanged on subsequent frames — the window
         // must not chase the server framebuffer; the server chases the window
         // (via monitor config).  Chasing in both directions causes oscillation.

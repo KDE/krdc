@@ -33,6 +33,7 @@ public:
     bool supportsLocalCursor() const override;
     bool supportsViewOnly() const override;
     bool supportsClipboardSharing() const override;
+    qreal currentZoom() const override;
 
     HostPreferences *hostPreferences() override;
 
@@ -51,12 +52,16 @@ protected:
     void paintEvent(QPaintEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
     void handleKeyEvent(QKeyEvent *event) override;
+    bool typeCharacter(char32_t character) override;
     void handleWheelEvent(QWheelEvent *event) override;
     void handleMouseEvent(QMouseEvent *event) override;
     void handleLocalClipboardChanged(const QMimeData *data) override;
     void handleDevicePixelRatioChange() override;
 
 private:
+    // Sizes the view for the zoom while not scaling
+    void applyZoom();
+
     VncClientThread vncThread;
     bool m_initDone;
     int m_buttonMask;
@@ -65,6 +70,7 @@ private:
     bool m_savePassword = false;
     qreal m_horizontalFactor;
     qreal m_verticalFactor;
+    QSize m_frameSize; // the logical frame size the view was last laid out for
     int m_wheelRemainderV;
     int m_wheelRemainderH;
     int m_scrollMultiplier;

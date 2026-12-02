@@ -29,6 +29,7 @@
 #include <qt6keychain/keychain.h>
 
 #include <atomic>
+#include <cstring>
 #include <memory>
 #include <utility>
 
@@ -72,6 +73,105 @@ static bool isHostKey(const QKeyEvent *event)
     return hostKey && event->nativeVirtualKey() == hostKey->keysym;
 }
 
+const RemoteView::NativeKey *RemoteView::nativeKey(Qt::Key key)
+{
+    static const NativeKey keys[] = {
+        {Qt::Key_Control, 37, 0xffe3, Qt::ControlModifier}, // Control_L
+        {Qt::Key_Alt, 64, 0xffe9, Qt::AltModifier}, // Alt_L
+        {Qt::Key_Shift, 50, 0xffe1, Qt::ShiftModifier}, // Shift_L
+        {Qt::Key_Meta, 133, 0xffeb, Qt::MetaModifier}, // Super_L
+        {Qt::Key_Delete, 119, 0xffff, Qt::NoModifier},
+        {Qt::Key_Print, 107, 0xff61, Qt::NoModifier},
+        {Qt::Key_F1, 67, 0xffbe, Qt::NoModifier},
+        {Qt::Key_F2, 68, 0xffbf, Qt::NoModifier},
+        {Qt::Key_F3, 69, 0xffc0, Qt::NoModifier},
+        {Qt::Key_F4, 70, 0xffc1, Qt::NoModifier},
+        {Qt::Key_F5, 71, 0xffc2, Qt::NoModifier},
+        {Qt::Key_F6, 72, 0xffc3, Qt::NoModifier},
+        {Qt::Key_F7, 73, 0xffc4, Qt::NoModifier},
+        {Qt::Key_F8, 74, 0xffc5, Qt::NoModifier},
+        {Qt::Key_F9, 75, 0xffc6, Qt::NoModifier},
+        {Qt::Key_F10, 76, 0xffc7, Qt::NoModifier},
+        {Qt::Key_F11, 95, 0xffc8, Qt::NoModifier},
+        {Qt::Key_F12, 96, 0xffc9, Qt::NoModifier},
+    };
+    for (const NativeKey &entry : keys) {
+        if (entry.key == key) {
+            return &entry;
+        }
+    }
+    return nullptr;
+}
+
+bool RemoteView::usKeyboardKey(char32_t character, NativeKey *key, bool *shift)
+{
+    // Characters of each key row, without and with Shift, and the evdev code of its first key
+    static const struct {
+        const char *unshifted;
+        const char *shifted;
+        quint32 firstCode;
+    } rows[] = {
+        {"1234567890-=", "!@#$%^&*()_+", 2},
+        {"qwertyuiop[]", "QWERTYUIOP{}", 16},
+        {"asdfghjkl;'`", "ASDFGHJKL:\"~", 30},
+        {"\\", "|", 43},
+        {"zxcvbnm,./", "ZXCVBNM<>?", 44},
+    };
+    constexpr quint32 xkbOffset = 8;
+
+    *shift = false;
+    switch (character) {
+    case U'\n':
+        *key = {Qt::Key_Return, 28 + xkbOffset, 0xff0d, Qt::NoModifier};
+        return true;
+    case U'\t':
+        *key = {Qt::Key_Tab, 15 + xkbOffset, 0xff09, Qt::NoModifier};
+        return true;
+    case U' ':
+        *key = {Qt::Key_Space, 57 + xkbOffset, 0x20, Qt::NoModifier};
+        return true;
+    default:
+        break;
+    }
+    if (character == 0 || character > 0x7f) {
+        return false;
+    }
+
+    const char c = static_cast<char>(character);
+    for (const auto &row : rows) {
+        for (const bool shifted : {false, true}) {
+            const char *characters = shifted ? row.shifted : row.unshifted;
+            if (const char *found = strchr(characters, c)) {
+                // Qt names letter keys by their capital; ASCII keysyms match the character
+                const auto qtKey = static_cast<Qt::Key>(QChar::toUpper(character));
+                *key = {qtKey, row.firstCode + quint32(found - characters) + xkbOffset, character, Qt::NoModifier};
+                *shift = shifted;
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
+void RemoteView::sendKeys(const QList<NativeKey> &keys)
+{
+    if (m_status != Connected || m_viewOnly) {
+        return;
+    }
+
+    Qt::KeyboardModifiers modifiers;
+    for (const NativeKey &key : keys) {
+        modifiers |= key.modifier;
+        QKeyEvent event(QEvent::KeyPress, key.key, modifiers, key.scanCode, key.keysym, 0);
+        handleKeyEvent(&event);
+    }
+    for (auto it = keys.crbegin(); it != keys.crend(); ++it) {
+        QKeyEvent event(QEvent::KeyRelease, it->key, modifiers, it->scanCode, it->keysym, 0);
+        handleKeyEvent(&event);
+        modifiers &= ~it->modifier;
+    }
+}
+
 // Tags clipboard data krdc sets with the RemoteView that received it
 static constexpr const char s_clipboardSourceMime[] = "application/x-krdc-source-view";
 
@@ -104,7 +204,7 @@ RemoteView::RemoteView(QWidget *parent)
     , m_port(0)
     , m_viewOnly(false)
     , m_scale(false)
-    , m_factor(0.)
+    , m_zoom(1.0)
     , m_clipboard(nullptr)
     , m_localCursorState(CursorOff)
 #ifdef USE_SSH_TUNNEL
@@ -233,6 +333,61 @@ bool RemoteView::supportsViewOnly() const
 bool RemoteView::supportsClipboardSharing() const
 {
     return false;
+}
+
+qreal RemoteView::zoomFactor() const
+{
+    return m_zoom;
+}
+
+qreal RemoteView::currentZoom() const
+{
+    return scaling() ? 1.0 : m_zoom;
+}
+
+void RemoteView::sendKeyCombination(QKeyCombination combination)
+{
+    QList<NativeKey> keys;
+    for (const Qt::Key modifier : {Qt::Key_Control, Qt::Key_Alt, Qt::Key_Shift, Qt::Key_Meta}) {
+        const NativeKey *native = nativeKey(modifier);
+        if (combination.keyboardModifiers() & native->modifier) {
+            keys << *native;
+        }
+    }
+    const NativeKey *key = nativeKey(combination.key());
+    if (!key) {
+        qCWarning(KRDC) << "Cannot send key" << combination.key();
+        return;
+    }
+    keys << *key;
+    sendKeys(keys);
+}
+
+int RemoteView::typeText(const QString &text)
+{
+    if (m_status != Connected || m_viewOnly) {
+        return text.size();
+    }
+
+    int skipped = 0;
+    const auto characters = text.toUcs4();
+    for (const char32_t character : characters) {
+        if (!typeCharacter(character)) {
+            ++skipped;
+        }
+    }
+    return skipped;
+}
+
+bool RemoteView::typeCharacter(char32_t character)
+{
+    NativeKey key;
+    bool shift;
+    if (!usKeyboardKey(character, &key, &shift)) {
+        return false;
+    }
+    sendKeys(shift ? QList<NativeKey>{*nativeKey(Qt::Key_Shift), key} : QList<NativeKey>{key});
+    return true;
 }
 
 QString RemoteView::host()
@@ -410,9 +565,12 @@ void RemoteView::enableScaling(bool scale)
     m_scale = scale;
 }
 
-void RemoteView::setScaleFactor(float factor)
+void RemoteView::setZoomFactor(qreal factor)
 {
-    m_factor = factor;
+    m_zoom = factor;
+    if (!scaling()) {
+        enableScaling(false); // applies the zoom
+    }
 }
 
 void RemoteView::switchFullscreen(bool on)
@@ -573,8 +731,10 @@ QCursor RemoteView::localDefaultCursor() const
 void RemoteView::focusInEvent(QFocusEvent *event)
 {
     m_hasFocus = true;
-    // Coming back recaptures the keyboard
-    setKeyboardReleased(false);
+    // Recapture the keyboard, except when a menu closes: it may have released it
+    if (event->reason() != Qt::PopupFocusReason) {
+        setKeyboardReleased(false);
+    }
     updateKeyboardGrab();
 
     QWidget::focusInEvent(event);

@@ -145,6 +145,11 @@ public:
 
     bool sendEvent(QEvent *event, QWidget *source);
     bool sendEvent(QEvent *event, QWidget *source, const QRect &remoteRect);
+    /**
+     * Types @p character with a Unicode keyboard event, independent of the keyboard layout.
+     * Returns false if the server does not accept Unicode input.
+     */
+    bool sendUnicodeCharacter(char32_t character);
     bool syncKeyState();
 
     void initializeClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr);

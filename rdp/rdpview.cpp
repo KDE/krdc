@@ -99,6 +99,7 @@ void RdpView::scaleResize(int w, int h)
     resize(sizeHint());
 
     if (m_session) {
+        // Zoom only changes the displayed size, the resolution follows the window
         m_session->sendResizeEvent(QSize(w, h) * m_session->outputScale());
     }
 }
@@ -116,7 +117,7 @@ QSize RdpView::sizeHint() const
         return remoteSize.scaled(parentWidget()->size(), Qt::KeepAspectRatio);
     }
 
-    return remoteSize / m_session->outputScale();
+    return remoteSize * (m_zoom / m_session->outputScale());
 }
 
 void RdpView::startQuittingConnection()
@@ -727,6 +728,25 @@ void RdpView::enableScaling(bool scale)
     update();
 }
 
+bool RdpView::typeCharacter(char32_t character)
+{
+    // Unicode input works on any layout, if the server supports it. Enter and Tab are keys, not text.
+    if (m_session && character != U'\n' && character != U'\t' && QChar::isPrint(character) && m_session->sendUnicodeCharacter(character)) {
+        return true;
+    }
+    return RemoteView::typeCharacter(character);
+}
+
+qreal RdpView::currentZoom() const
+{
+    if (!m_session) {
+        return RemoteView::currentZoom();
+    }
+
+    const QSize remoteSize = m_fullscreenMonitorRect.isEmpty() ? m_session->size() : m_fullscreenMonitorRect.size();
+    return remoteSize.isEmpty() ? 1.0 : width() * m_session->outputScale() / remoteSize.width();
+}
+
 void RdpView::switchFullscreen(bool on)
 {
     if (m_hostPreferences->resolution() != RdpHostPreferences::Resolution::AllScreens) {
@@ -822,14 +842,14 @@ void RdpView::paintEvent(QPaintEvent *event)
         return;
     }
 
-    auto scaledImage = image;
-    const qreal outputScale = m_session->outputScale();
-    scaledImage.setDevicePixelRatio(outputScale);
-
-    if (m_hostPreferences->scaleToSize()) {
-        painter.drawImage(QPoint{0, 0}, scaledImage.scaled(size() * outputScale, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    if (m_hostPreferences->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
+        // Scale while drawing, so only the repainted area is processed
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        painter.drawImage(QRectF(rect()), image, QRectF(image.rect()));
     } else {
-        painter.drawImage(QPoint{0, 0}, scaledImage);
+        auto unscaledImage = image;
+        unscaledImage.setDevicePixelRatio(m_session->outputScale());
+        painter.drawImage(QPoint{0, 0}, unscaledImage);
     }
     painter.end();
 }
