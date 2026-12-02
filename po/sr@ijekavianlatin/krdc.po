@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 00:59+0000\n"
+"POT-Creation-Date: 2026-12-02 01:06+0000\n"
 "PO-Revision-Date: 2026-11-19 17:02+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -1067,73 +1067,73 @@ msgstr "Kada se prečice površi, kao što je Alt+Tab, šalju udaljenoj površi.
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "Taster koji oslobađa tastaturu od udaljene površi."
 
-#: core/remoteview.cpp:851
+#: core/remoteview.cpp:858
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Unesite SSH lozinku."
 
-#: core/remoteview.cpp:872
+#: core/remoteview.cpp:879
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Ne mogu da postavim SSH tunel na portu %1."
 
-#: core/remoteview.cpp:875
+#: core/remoteview.cpp:882
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH server nije dostupan"
 
-#: core/remoteview.cpp:876
+#: core/remoteview.cpp:883
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH server nije prihvatio vezu na portu %1."
 
-#: core/remoteview.cpp:878
+#: core/remoteview.cpp:885
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Provjerite da li je SSH server pokrenut i da li osluškuje na portu %1."
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "Provjerite ime domaćina i da li je računar dostupan iz ove mreže."
 
-#: core/remoteview.cpp:880
+#: core/remoteview.cpp:887
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Provjerite da nijedan zaštitni zid ne blokira SSH veze."
 
-#: core/remoteview.cpp:884
+#: core/remoteview.cpp:891
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH prijava nije uspjela"
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:892
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH server nije prihvatio prijavu."
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:893
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH server nije prihvatio prijavu za „%1“."
 
-#: core/remoteview.cpp:888
+#: core/remoteview.cpp:895
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Provjerite SSH korisničko ime u postavkama domaćina, i lozinku."
 
-#: core/remoteview.cpp:889
+#: core/remoteview.cpp:896
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1143,7 +1143,7 @@ msgstr ""
 "Ako koristite autentifikaciju ključem, dodajte ključ u svoj SSH agent "
 "naredbom ssh-add i provjerite da li je ovlašćen na serveru."
 
-#: core/remoteview.cpp:890
+#: core/remoteview.cpp:897
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1152,14 +1152,14 @@ msgstr ""
 "Ako SSH server ne dozvoljava prijavljivanje lozinkom, postavite "
 "autentifikaciju ključem."
 
-#: core/remoteview.cpp:894
+#: core/remoteview.cpp:901
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "Ne mogu da otvorim nijedan slobodan lokalni port za tunel na ovom računaru."
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2476,7 +2476,7 @@ msgstr ""
 "poslata tom carstvu. Ostavite ovo isključeno ako se podrazumijevano carstvo "
 "ne odnosi na ovu vezu."
 
-#: rdp/rdpsession.cpp:1407
+#: rdp/rdpsession.cpp:1416
 #, kde-format
 msgctxt "@label"
 msgid ""

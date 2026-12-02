@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 00:59+0000\n"
+"POT-Creation-Date: 2026-12-02 01:06+0000\n"
 "PO-Revision-Date: 2024-04-22 16:04\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -1006,73 +1006,73 @@ msgstr "当 Alt+Tab 等桌面快捷键发送到远程桌面时。"
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "用于从远程桌面释放键盘的按键。"
 
-#: core/remoteview.cpp:851
+#: core/remoteview.cpp:858
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "请输入 SSH 密码。"
 
-#: core/remoteview.cpp:872
+#: core/remoteview.cpp:879
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "无法建立端口 %1 上的 SSH 隧道。"
 
-#: core/remoteview.cpp:875
+#: core/remoteview.cpp:882
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH 服务器无法访问"
 
-#: core/remoteview.cpp:876
+#: core/remoteview.cpp:883
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH 服务器没有在端口 %1 上接受连接。"
 
-#: core/remoteview.cpp:878
+#: core/remoteview.cpp:885
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "请确保 SSH 服务器正在运行，并监听 %1 端口。"
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "请检查主机名，并确认该计算机可从当前网络访问。"
 
-#: core/remoteview.cpp:880
+#: core/remoteview.cpp:887
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "检查是否有防火墙阻止了 SSH 连接。"
 
-#: core/remoteview.cpp:884
+#: core/remoteview.cpp:891
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH 登录失败"
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:892
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH 服务器没有接受登录。"
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:893
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH 服务器拒绝了“%1”的登录请求。"
 
-#: core/remoteview.cpp:888
+#: core/remoteview.cpp:895
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "请检查主机设置中的 SSH 用户名和密码。"
 
-#: core/remoteview.cpp:889
+#: core/remoteview.cpp:896
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1082,20 +1082,20 @@ msgstr ""
 "如果使用密钥认证，请使用 ssh-add 将密钥添加到 SSH 代理中，并确保该密钥已在服"
 "务器上获得授权。"
 
-#: core/remoteview.cpp:890
+#: core/remoteview.cpp:897
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr "如果 SSH 服务器不允许密码登录，请设置密钥认证。"
 
-#: core/remoteview.cpp:894
+#: core/remoteview.cpp:901
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr "无法在此计算机上为隧道打开任何可用的本地端口。"
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2373,7 +2373,7 @@ msgstr ""
 "启用此选项后，将使用 Kerberos 配置中的默认域作为备用登录后缀。桌面和网关登录"
 "名可能会发送到该域。如果默认域与此连接无关，请取消勾选此选项。"
 
-#: rdp/rdpsession.cpp:1407
+#: rdp/rdpsession.cpp:1416
 #, kde-format
 msgctxt "@label"
 msgid ""

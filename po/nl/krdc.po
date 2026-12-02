@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 00:59+0000\n"
+"POT-Creation-Date: 2026-12-02 01:06+0000\n"
 "PO-Revision-Date: 2026-11-20 18:23+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -1070,36 +1070,36 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "Toets die het toetsenbord loskoppelt van het externe bureaublad."
 
-#: core/remoteview.cpp:851
+#: core/remoteview.cpp:858
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Voer het SSH-wachtwoord in."
 
-#: core/remoteview.cpp:872
+#: core/remoteview.cpp:879
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "De SSH-tunnel op poort %1 kon niet worden opgezet."
 
-#: core/remoteview.cpp:875
+#: core/remoteview.cpp:882
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH-server niet bereikbaar"
 
-#: core/remoteview.cpp:876
+#: core/remoteview.cpp:883
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "De SSH-server weigerde een verbinding op poort %1."
 
-#: core/remoteview.cpp:878
+#: core/remoteview.cpp:885
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Zorg ervoor dat de SSH-server actief is en luistert op poort %1."
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1107,31 +1107,31 @@ msgid ""
 msgstr ""
 "Controleer de hostnaam en of de computer vanuit dit netwerk bereikbaar is."
 
-#: core/remoteview.cpp:880
+#: core/remoteview.cpp:887
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Controleer of er geen firewall is die SSH-verbindingen blokkeert."
 
-#: core/remoteview.cpp:884
+#: core/remoteview.cpp:891
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH-aanmelding is mislukt"
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:892
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "De SSH-server heeft de aanmelding niet geaccepteerd."
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:893
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "De SSH-server heeft de aanmelding voor “%1” niet geaccepteerd."
 
-#: core/remoteview.cpp:888
+#: core/remoteview.cpp:895
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1139,7 +1139,7 @@ msgstr ""
 "Controleer de SSH-gebruikersnaam in de hostinstellingen, evenals het "
 "wachtwoord."
 
-#: core/remoteview.cpp:889
+#: core/remoteview.cpp:896
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1150,7 +1150,7 @@ msgstr ""
 "SSH-agent met `ssh-add` en zorg ervoor dat deze op de server is "
 "geautoriseerd."
 
-#: core/remoteview.cpp:890
+#: core/remoteview.cpp:897
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1159,7 +1159,7 @@ msgstr ""
 "Als de SSH-server geen aanmelden met wachtwoord toestaat, stel dan "
 "authenticatie via sleutels in."
 
-#: core/remoteview.cpp:894
+#: core/remoteview.cpp:901
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1167,7 +1167,7 @@ msgstr ""
 "Er kon op deze computer geen vrije lokale poort worden geopend voor de "
 "tunnel."
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2484,7 +2484,7 @@ msgstr ""
 "verzonden. Laat dit uitgeschakeld als het standaarddomein geen verband houdt "
 "met deze verbinding."
 
-#: rdp/rdpsession.cpp:1407
+#: rdp/rdpsession.cpp:1416
 #, kde-format
 msgctxt "@label"
 msgid ""

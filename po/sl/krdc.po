@@ -1,6 +1,6 @@
 # Slovenian translation of krdc
 # Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007 Free Software Foundation, Inc.
-# $Id: krdc.po 1754949 2026-12-01 01:45:20Z scripty $
+# $Id: krdc.po 1755015 2026-12-02 01:52:23Z scripty $
 # $Source$
 #
 # Andrej Vernekar <andrej.vernekar@moj.net>, 2002, 2007, 2008.
@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 00:59+0000\n"
+"POT-Creation-Date: 2026-12-02 01:06+0000\n"
 "PO-Revision-Date: 2026-11-29 15:50+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -1068,36 +1068,36 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "Tipka, ki sprosti tipkovnico z oddaljenega namizja."
 
-#: core/remoteview.cpp:851
+#: core/remoteview.cpp:858
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Prosim vnesite geslo za SSH."
 
-#: core/remoteview.cpp:872
+#: core/remoteview.cpp:879
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "SSH-tunela na vratih %1 ni bilo mogoče vzpostaviti."
 
-#: core/remoteview.cpp:875
+#: core/remoteview.cpp:882
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "Strežnik SSH ni dosegljiv"
 
-#: core/remoteview.cpp:876
+#: core/remoteview.cpp:883
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "Strežnik SSH ni sprejel povezave na vratih %1."
 
-#: core/remoteview.cpp:878
+#: core/remoteview.cpp:885
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Prepričajte se, da strežnik SSH deluje in posluša na vratih %1."
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1106,37 +1106,37 @@ msgstr ""
 "Preverite ime gostitelja in se prepričajte, da je računalnik iz tega omrežja "
 "dosegljiv."
 
-#: core/remoteview.cpp:880
+#: core/remoteview.cpp:887
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Preverite, da noben vdorobran ne blokira povezav SSH."
 
-#: core/remoteview.cpp:884
+#: core/remoteview.cpp:891
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Prijava prek SSH ni uspela"
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:892
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "Strežnik SSH ni sprejel prijave."
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:893
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "Strežnik SSH ni sprejel prijave za \"%1\"."
 
-#: core/remoteview.cpp:888
+#: core/remoteview.cpp:895
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Preverite uporabniško ime za SSH v nastavitvah gostitelja ter geslo."
 
-#: core/remoteview.cpp:889
+#: core/remoteview.cpp:896
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1146,7 +1146,7 @@ msgstr ""
 "Če uporabljate avtentikacijo s ključem, dodajte ključ v svoj agent SSH z "
 "ukazom `ssh-add` in poskrbite, da je na strežniku pooblaščen."
 
-#: core/remoteview.cpp:890
+#: core/remoteview.cpp:897
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1155,7 +1155,7 @@ msgstr ""
 "Če strežnik SSH ne dovoljuje prijave z geslom, vzpostavite avtentikacijo s "
 "ključi."
 
-#: core/remoteview.cpp:894
+#: core/remoteview.cpp:901
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1163,7 +1163,7 @@ msgstr ""
 "Na tem računalniku za tunel ni bilo mogoče odpreti nobenih prostih lokalnih "
 "vrat."
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2472,7 +2472,7 @@ msgstr ""
 "prek prehoda se lahko pošljejo v ta realm. Pustite neoznačeno, če privzet "
 "realm ni povezan s to povezavo."
 
-#: rdp/rdpsession.cpp:1407
+#: rdp/rdpsession.cpp:1416
 #, kde-format
 msgctxt "@label"
 msgid ""

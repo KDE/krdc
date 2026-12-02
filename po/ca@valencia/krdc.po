@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-01 00:59+0000\n"
+"POT-Creation-Date: 2026-12-02 01:06+0000\n"
 "PO-Revision-Date: 2026-11-25 21:03+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -1059,37 +1059,37 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "La tecla que allibera el teclat de l'escriptori remot."
 
-#: core/remoteview.cpp:851
+#: core/remoteview.cpp:858
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Introduïu la contrasenya de SSH."
 
-#: core/remoteview.cpp:872
+#: core/remoteview.cpp:879
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "No s'ha pogut configurar el túnel SSH en el port %1."
 
-#: core/remoteview.cpp:875
+#: core/remoteview.cpp:882
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "No es pot accedir al servidor SSH"
 
-#: core/remoteview.cpp:876
+#: core/remoteview.cpp:883
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "El servidor SSH no accepta una connexió en el port %1."
 
-#: core/remoteview.cpp:878
+#: core/remoteview.cpp:885
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 "Assegureu-vos que el servidor SSH s'estiga executant i escolte en el port %1."
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1098,31 +1098,31 @@ msgstr ""
 "Comproveu el nom de l'amfitrió, i que l'ordinador siga accessible des d'esta "
 "xarxa."
 
-#: core/remoteview.cpp:880
+#: core/remoteview.cpp:887
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Comproveu que cap tallafoc bloquege les connexions SSH."
 
-#: core/remoteview.cpp:884
+#: core/remoteview.cpp:891
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "No s'ha pogut fer l'inici de la sessió SSH"
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:892
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "El servidor SSH no accepta l'inici de sessió."
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:893
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "El servidor SSH no accepta l'inici de sessió de «%1»."
 
-#: core/remoteview.cpp:888
+#: core/remoteview.cpp:895
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1130,7 +1130,7 @@ msgstr ""
 "Comproveu el nom d'usuari i la contrasenya SSH en la configuració de "
 "l'amfitrió."
 
-#: core/remoteview.cpp:889
+#: core/remoteview.cpp:896
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1140,7 +1140,7 @@ msgstr ""
 "Si utilitzeu l'autenticació amb clau, afegiu la clau al vostre agent SSH amb "
 "«ssh-add» i assegureu-vos que estiga autoritzat al servidor."
 
-#: core/remoteview.cpp:890
+#: core/remoteview.cpp:897
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1149,14 +1149,14 @@ msgstr ""
 "Si el servidor SSH no permet l'inici de sessió amb contrasenya, configureu "
 "l'autenticació amb clau."
 
-#: core/remoteview.cpp:894
+#: core/remoteview.cpp:901
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "No s'ha pogut obrir cap port local lliure per al túnel en este ordinador."
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2471,7 +2471,7 @@ msgstr ""
 "Deixeu-la sense marcar si el reialme predeterminat no té relació amb esta "
 "connexió."
 
-#: rdp/rdpsession.cpp:1407
+#: rdp/rdpsession.cpp:1416
 #, kde-format
 msgctxt "@label"
 msgid ""
