@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 03:14+0000\n"
-"PO-Revision-Date: 2026-05-16 14:42+0200\n"
+"PO-Revision-Date: 2026-11-29 18:20+0100\n"
 "Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
@@ -23,7 +23,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -301,29 +301,28 @@ msgstr[0] "Vor einem Jahr"
 msgstr[1] "Vor %1 Jahren"
 
 #: connectionstatuswidget.cpp:63
-#, fuzzy, kde-format
-#| msgid "Show start page"
+#, kde-format
 msgctxt "@info:status connection step"
 msgid "Not started"
-msgstr "Startseite anzeigen"
+msgstr "Nicht gestartet"
 
 #: connectionstatuswidget.cpp:66
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Done"
-msgstr ""
+msgstr "Abgeschlossen"
 
 #: connectionstatuswidget.cpp:69
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Failed"
-msgstr ""
+msgstr "Fehlgeschlagen"
 
 #: connectionstatuswidget.cpp:72
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Information"
-msgstr ""
+msgstr "Information"
 
 #: connectionstatuswidget.cpp:244
 #, kde-format
@@ -332,15 +331,13 @@ msgid "Diagnostic information copied to the clipboard"
 msgstr ""
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "Verbindung zu %1 wird aufgebaut"
 
 #: connectionstatuswidget.cpp:252
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "Verbindung zu %1 wird aufgebaut"
@@ -349,13 +346,13 @@ msgstr "Verbindung zu %1 wird aufgebaut"
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Abbrechen"
 
 #: connectionstatuswidget.cpp:329
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
-msgstr ""
+msgstr "In Bearbeitung"
 
 #: connectionstatuswidget.cpp:405
 #, kde-format
@@ -364,11 +361,10 @@ msgid "Looking up the server address"
 msgstr ""
 
 #: connectionstatuswidget.cpp:407
-#, fuzzy, kde-format
-#| msgid "Connect via SSH tunnel"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
-msgstr "Über SSH-Tunnel verbinden"
+msgstr "SSH-Tunnel wird geöffnet"
 
 #: connectionstatuswidget.cpp:409
 #, kde-format
@@ -377,31 +373,28 @@ msgid "Opening a network connection"
 msgstr ""
 
 #: connectionstatuswidget.cpp:411
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Securing the connection"
-msgstr "Verbindungsaufbau zu %1"
+msgstr "Die Verbindung wird gesichert"
 
 #: connectionstatuswidget.cpp:413
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
-msgstr ""
+msgstr "Anmeldung läuft"
 
 #: connectionstatuswidget.cpp:415
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Starting the remote session"
-msgstr "Entfernte Sitzungssperre verhindern"
+msgstr "Die entfernte Sitzung wird gestartet"
 
 #: connectionstatuswidget.cpp:417
-#, fuzzy, kde-format
-#| msgid "Reconnecting."
+#, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
-msgstr "Es wird erneut verbunden."
+msgstr "Es wird erneut verbunden"
 
 #: connectionstatuswidget.cpp:427
 #, kde-format
@@ -410,11 +403,10 @@ msgid "Server address resolved"
 msgstr ""
 
 #: connectionstatuswidget.cpp:429
-#, fuzzy, kde-format
-#| msgid "SSH tunnel options"
+#, kde-format
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
-msgstr "Einstellungen für SSH-Tunnel"
+msgstr "SSH-Tunnel aufgebaut"
 
 #: connectionstatuswidget.cpp:431
 #, kde-format
@@ -423,32 +415,28 @@ msgid "Network connection established"
 msgstr ""
 
 #: connectionstatuswidget.cpp:433
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Connection secured"
-msgstr "Verbindung abgelehnt"
+msgstr "Verbindung gesichert"
 
 #: connectionstatuswidget.cpp:436
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
-msgstr ""
+msgstr "Zugriff gewährt"
 
 #: connectionstatuswidget.cpp:438
-#, fuzzy, kde-format
-#| msgid "KDE Remote Desktop Client started"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Remote session started"
-msgstr "Client für Verbindung zu entferntem Rechner gestartet"
+msgstr "Entfernte Sitzung gestartet"
 
 #: connectionstatuswidget.cpp:448
-#, fuzzy, kde-format
-#| msgid "Connected to %1"
+#, kde-format
 msgctxt "@info"
 msgid "Resolved to %1."
-msgstr "Verbunden mit %1"
+msgstr "Aufgelöst zu %1."
 
 #: connectionstatuswidget.cpp:460
 #, kde-format
@@ -460,35 +448,31 @@ msgstr ""
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
-msgstr ""
+msgstr "%1 aufgelöst zu %2"
 
 #: connectionstatuswidget.cpp:500
-#, fuzzy, kde-format
-#| msgid "Connect to a NX Remote Desktop"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
-msgstr "Zu einer NX-Arbeitsfläche verbinden"
+msgstr "Verbindung zum Dienst für entfernte Arbeitsflächen wird aufgebaut"
 
 #: connectionstatuswidget.cpp:507
-#, fuzzy, kde-format
-#| msgid "Authenticating at %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
-msgstr "Authentifizierung an %1"
+msgstr "Authentifizierung läuft"
 
 #: connectionstatuswidget.cpp:511
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
-msgstr "Entfernte Sitzungssperre verhindern"
+msgstr "Sitzung wird vorbereitet"
 
 #: connectionstatuswidget.cpp:515
-#, fuzzy, kde-format
-#| msgid "Connected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
-msgstr "Verbunden."
+msgstr "Verbunden"
 
 #: connectionstatuswidget.cpp:548
 #, kde-format
@@ -497,11 +481,10 @@ msgid "Connection dropped, reconnecting: %1"
 msgstr ""
 
 #: connectionstatuswidget.cpp:548
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnected"
-msgstr "Die Verbindung ist wieder hergestellt."
+msgstr "Erneut verbunden"
 
 #: connectionstatuswidget.cpp:561
 #, kde-format
@@ -510,15 +493,13 @@ msgid "KRDC keeps trying until the connection is back."
 msgstr ""
 
 #: connectionstatuswidget.cpp:565
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 interrupted"
-msgstr "Verbindung zu %1 wird aufgebaut"
+msgstr "Verbindung zu %1 unterbrochen"
 
 #: connectionstatuswidget.cpp:567
-#, fuzzy, kde-format
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Disconnect"
 msgstr "Verbindung trennen"
@@ -536,40 +517,34 @@ msgid "Session with %1 ended"
 msgstr ""
 
 #: connectionstatuswidget.cpp:660
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
-msgstr "Verbindung zu %1 wird aufgebaut"
+msgstr "Verbindung zu %1 verloren"
 
 #: connectionstatuswidget.cpp:662
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Could not Connect"
+#, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
-msgstr "Verbindung nicht möglich"
+msgstr "Verbindung zu %1 nicht möglich"
 
 #: connectionstatuswidget.cpp:668
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect"
-msgstr "Die Verbindung ist wieder hergestellt."
+msgstr "Neu verbinden"
 
 #: connectionstatuswidget.cpp:668
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@action:button"
 msgid "Connect Again"
-msgstr "Verbindung"
+msgstr "Erneut verbinden"
 
 #: connectionstatuswidget.cpp:673
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit Address"
-msgstr "Gehe zu Adresse"
+msgstr "Adresse bearbeiten"
 
 #: connectionstatuswidget.cpp:676
 #, kde-format
@@ -578,8 +553,7 @@ msgid "Edit Host Settings…"
 msgstr ""
 
 #: connectionstatuswidget.cpp:678
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close Tab"
 msgstr "Unterfenster schließen"
@@ -594,14 +568,13 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Hide details"
-msgstr ""
+msgstr "Details ausblenden"
 
 #: connectionstatuswidget.cpp:721
-#, fuzzy, kde-format
-#| msgid "Show tabs"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show details"
-msgstr "Reiter anzeigen"
+msgstr "Details anzeigen"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -616,25 +589,22 @@ msgid "Looking up the host name"
 msgstr ""
 
 #: core/connectionerror.cpp:19
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Connecting to the server"
-msgstr "Die Verbindung zum Server ist abgebrochen."
+msgstr "Verbindung zum Server wird hergestellt"
 
 #: core/connectionerror.cpp:21
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Securing the connection"
-msgstr "Verbindungsaufbau zu %1"
+msgstr "Die Verbindung wird gesichert"
 
 #: core/connectionerror.cpp:23
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Logging in"
-msgstr ""
+msgstr "Anmeldung läuft"
 
 #: core/connectionerror.cpp:25
 #, fuzzy, kde-format
@@ -661,7 +631,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Unknown"
-msgstr ""
+msgstr "Unbekannt"
 
 #: core/connectionerror.cpp:45
 #, fuzzy, kde-format
@@ -968,13 +938,13 @@ msgstr "Verbinden"
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Name:"
-msgstr ""
+msgstr "Name:"
 
 #: core/hostpreferences.cpp:356
 #, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "URL:"
-msgstr ""
+msgstr "Adresse (URL):"
 
 #: core/hostpreferences.cpp:398
 #, kde-format
@@ -2336,19 +2306,19 @@ msgstr ""
 #: rdp/rdppreferences.ui:1127
 #, kde-format
 msgid "Kerberos"
-msgstr ""
+msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #: rdp/rdppreferences.ui:1137
 #, kde-format
 msgid "NTLM"
-msgstr ""
+msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
 #: rdp/rdppreferences.ui:1147
 #, kde-format
 msgid "U2U"
-msgstr ""
+msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1172
@@ -2496,7 +2466,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
-msgstr ""
+msgstr "Zugriff verweigert"
 
 #: rdp/rdpview.cpp:484
 #, kde-format
@@ -2807,17 +2777,16 @@ msgstr ""
 "><i>Beispiel: rdpserver:3389 (rechner:port)</i></html>"
 
 #: rdp/sharedfolderfield.cpp:18
-#, fuzzy, kde-format
-#| msgid "Show start page"
+#, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Not shared"
-msgstr "Startseite anzeigen"
+msgstr "Nicht freigegeben"
 
 #: rdp/sharedfolderfield.cpp:20
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Removable drives"
-msgstr ""
+msgstr "Wechselmedien"
 
 #: rdp/sharedfolderfield.cpp:22
 #, kde-format
@@ -2826,55 +2795,56 @@ msgid ""
 "USB drives and memory cards, including ones plugged in during the session. "
 "Network shares are not included."
 msgstr ""
+"USB-Laufwerke und Speicherkarten, inklusive während der Sitzung eingesteckte "
+"Speicher. Netzwerkfreigaben sind nicht enthalten."
 
 #: rdp/sharedfolderfield.cpp:33
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Downloads"
-msgstr ""
+msgstr "Downloads"
 
 #: rdp/sharedfolderfield.cpp:34
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Documents"
-msgstr ""
+msgstr "Dokumente"
 
 #: rdp/sharedfolderfield.cpp:36
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Other Folder…"
-msgstr ""
+msgstr "Anderer Ordner …"
 
 #: rdp/sharedfolderfield.cpp:65
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 a stored value"
 msgid "%1 (not supported)"
-msgstr ""
+msgstr "%1 (nicht unterstützt)"
 
 #: rdp/sharedfolderfield.cpp:69
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: rdp/sharedfolderfield.cpp:102
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Shared Folder"
-msgstr ""
+msgstr "Freigegebenen Ordner auswählen"
 
 #: rdp/smartcardreaderfield.cpp:33
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
 msgid "%1 (not detected)"
-msgstr ""
+msgstr "%1 (nicht erkannt)"
 
 #: rdp/smartcardreaderfield.cpp:50
-#, fuzzy, kde-format
-#| msgid "Show start page"
+#, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "Not shared"
-msgstr "Startseite anzeigen"
+msgstr "Nicht freigegeben"
 
 #: rdp/smartcardreaderfield.cpp:51
 #, kde-format
@@ -2978,7 +2948,7 @@ msgstr ""
 #: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:275
 #, kde-format
 msgid "Network"
-msgstr ""
+msgstr "Netzwerk"
 
 #: spice/spiceview.cpp:90
 #, kde-format
