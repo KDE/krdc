@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:06+0000\n"
+"POT-Creation-Date: 2026-12-03 01:01+0000\n"
 "PO-Revision-Date: 2026-11-19 04:52-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -212,19 +212,19 @@ msgstr ""
 "combinada com outras teclas, ela funciona normalmente."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:209 core/remoteview.cpp:53
+#: config/general.ui:209 core/remoteview.cpp:54
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Ctrl direito"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:214 core/remoteview.cpp:54
+#: config/general.ui:214 core/remoteview.cpp:55
 #, kde-format
 msgid "Right Alt"
 msgstr "Alt direito"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:219 core/remoteview.cpp:55
+#: config/general.ui:219 core/remoteview.cpp:56
 #, kde-format
 msgid "Right Meta"
 msgstr "Meta direito"
@@ -300,13 +300,13 @@ msgstr "Configurar…"
 msgid "Remove"
 msgstr "Remover"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:360 mainwindow.cpp:960
-#: mainwindow.cpp:976
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:559 mainwindow.cpp:1171
+#: mainwindow.cpp:1187
 #, kde-format
 msgid "Unusable URL"
 msgstr "URL inutilizável"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:976
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1187
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "O host selecionado não pode ser gerenciado."
@@ -327,7 +327,7 @@ msgstr "Configuração geral"
 msgid "Hosts"
 msgstr "Hosts"
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:298
+#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:296
 #, kde-format
 msgid "Host Configuration"
 msgstr "Configuração do host"
@@ -342,40 +342,40 @@ msgstr "Plugins"
 msgid "Plugin Configuration"
 msgstr "Configuração do plugin"
 
-#: connectiondelegate.cpp:34
+#: connectiondelegate.cpp:36
 #, kde-format
 msgid "Less than a minute ago"
 msgstr "Há menos de um minuto"
 
-#: connectiondelegate.cpp:35
+#: connectiondelegate.cpp:37
 #, kde-format
 msgid "A minute ago"
 msgid_plural "%1 minutes ago"
 msgstr[0] "Um minuto atrás"
 msgstr[1] "%1 minutos atrás"
 
-#: connectiondelegate.cpp:37
+#: connectiondelegate.cpp:39
 #, kde-format
 msgid "An hour ago"
 msgid_plural "%1 hours ago"
 msgstr[0] "Uma hora atrás"
 msgstr[1] "%1 horas atrás"
 
-#: connectiondelegate.cpp:41
+#: connectiondelegate.cpp:43
 #, kde-format
 msgid "Yesterday"
 msgid_plural "%1 days ago"
 msgstr[0] "Ontem"
 msgstr[1] "%1 dias atrás"
 
-#: connectiondelegate.cpp:43
+#: connectiondelegate.cpp:45
 #, kde-format
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
 msgstr[0] "Um mês atrás"
 msgstr[1] "%1 meses atrás"
 
-#: connectiondelegate.cpp:44
+#: connectiondelegate.cpp:46
 #, kde-format
 msgid "A year ago"
 msgid_plural "%1 years ago"
@@ -1009,13 +1009,13 @@ msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
 msgstr "Conecte-se à rede ou VPN em que o computador remoto se encontra."
 
-#: core/hostpreferences.cpp:296
+#: core/hostpreferences.cpp:294
 #, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
 msgstr "Conectar a %1"
 
-#: core/hostpreferences.cpp:303
+#: core/hostpreferences.cpp:301
 #, kde-format
 msgid ""
 "Note that settings might only apply when you connect next time to this host."
@@ -1023,30 +1023,30 @@ msgstr ""
 "Observe que as configurações apenas podem ser aplicadas na próxima conexão a "
 "este host."
 
-#: core/hostpreferences.cpp:326
+#: core/hostpreferences.cpp:324 mainwindow.cpp:1880
 #, kde-format
 msgctxt "@action:button"
 msgid "Connect"
 msgstr "Conectar"
 
-#: core/hostpreferences.cpp:340
+#: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Name:"
 msgstr "Nome:"
 
-#: core/hostpreferences.cpp:346
+#: core/hostpreferences.cpp:344
 #, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "URL:"
 msgstr "URL:"
 
-#: core/hostpreferences.cpp:388
+#: core/hostpreferences.cpp:386
 #, kde-format
 msgid "Show this dialog again for this host"
 msgstr "Mostrar este diálogo novamente para este host"
 
-#: core/hostpreferences.cpp:411
+#: core/hostpreferences.cpp:409
 #, kde-format
 msgctxt "@action:button"
 msgid "All Settings…"
@@ -1072,30 +1072,30 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "Tecla que libera o teclado da área de trabalho remota."
 
-#: core/remoteview.cpp:858
+#: core/remoteview.cpp:1018
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Indique a senha de SSH."
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:1039
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Não foi possível estabelecer o túnel SSH na porta %1."
 
-#: core/remoteview.cpp:882
+#: core/remoteview.cpp:1042
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "Servidor SSH inacessível"
 
-#: core/remoteview.cpp:883
+#: core/remoteview.cpp:1043
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "O servidor SSH não aceitou uma conexão na porta %1."
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:1045
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1103,7 +1103,7 @@ msgstr ""
 "Certifique-se de que o servidor SSH esteja em execução e escutando na porta "
 "%1."
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:1046
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1112,38 +1112,38 @@ msgstr ""
 "Verifique o nome do host e se o computador está acessível a partir desta "
 "rede."
 
-#: core/remoteview.cpp:887
+#: core/remoteview.cpp:1047
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Verifique se nenhum firewall bloqueia conexões SSH."
 
-#: core/remoteview.cpp:891
+#: core/remoteview.cpp:1051
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Falha no login SSH"
 
-#: core/remoteview.cpp:892
+#: core/remoteview.cpp:1052
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "O servidor SSH não aceitou o login."
 
-#: core/remoteview.cpp:893
+#: core/remoteview.cpp:1053
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "O servidor SSH não aceitou o login para “%1”."
 
-#: core/remoteview.cpp:895
+#: core/remoteview.cpp:1055
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 "Verifique o nome de usuário SSH nas configurações do host, bem como a senha."
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:1056
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1154,7 +1154,7 @@ msgstr ""
 "usando o comando ssh-add e certifique-se de que ela esteja autorizada no "
 "servidor."
 
-#: core/remoteview.cpp:897
+#: core/remoteview.cpp:1057
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1163,14 +1163,14 @@ msgstr ""
 "Se o servidor SSH não permitir logins por senha, configure a autenticação "
 "por chave."
 
-#: core/remoteview.cpp:901
+#: core/remoteview.cpp:1061
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "Não foi possível abrir uma porta local livre para o túnel neste computador."
 
-#: core/remoteview.cpp:903
+#: core/remoteview.cpp:1063
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1234,7 +1234,7 @@ msgid "&Session"
 msgstr "&Sessão"
 
 #. i18n: ectx: ToolBar (krdc_remote_view_toolbar)
-#: krdcui.rc:22
+#: krdcui.rc:29
 #, kde-format
 msgid "Remote View Toolbar"
 msgstr "Barra de ferramentas de visualização remota"
@@ -1342,88 +1342,201 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "URLs para conectar no início"
 
-#: mainwindow.cpp:124
+#: mainwindow.cpp:106
+#, fuzzy, kde-format
+#| msgid "Remote Desktops"
+msgctxt "@label"
+msgid "Remote desktops"
+msgstr "Áreas de trabalho remotas"
+
+#: mainwindow.cpp:140
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
+#| msgid "%1 (%2)"
+msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: mainwindow.cpp:142
+#, fuzzy, kde-format
+#| msgid ""
+#| "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+msgctxt "@info:tooltip"
+msgid "In a remote desktop session, the shortcut goes to the remote desktop."
+msgstr ""
+"Quando atalhos da área de trabalho, como Alt+Tab, são enviados para a área "
+"de trabalho remota."
+
+#: mainwindow.cpp:143
+#, kde-format
+msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+msgid "In a remote desktop session, press %1 first."
+msgstr ""
+
+#: mainwindow.cpp:212
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Cliente de área de trabalho remota do KDE iniciado"
 
-#: mainwindow.cpp:129 mainwindow.cpp:146 mainwindow.cpp:1425
-#: mainwindow.cpp:1523
+#: mainwindow.cpp:217 mainwindow.cpp:234 mainwindow.cpp:1836
+#: mainwindow.cpp:1962
 #, kde-format
 msgid "New Connection"
 msgstr "Nova conexão"
 
-#: mainwindow.cpp:154
+#: mainwindow.cpp:242
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Copiar captura de tela para a área de transferência"
 
-#: mainwindow.cpp:155
+#: mainwindow.cpp:243
 #, kde-format
 msgid "Screenshot"
 msgstr "Captura de tela"
 
-#: mainwindow.cpp:161 mainwindow.cpp:695
-#, kde-format
-msgid "Switch to Full Screen Mode"
-msgstr "Alternar para o modo de tela cheia"
-
-#: mainwindow.cpp:162 mainwindow.cpp:696
-#, kde-format
-msgid "Full Screen"
-msgstr "Tela cheia"
-
-#: mainwindow.cpp:171
+#: mainwindow.cpp:257
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Minimizar a janela de tela cheia"
 
-#: mainwindow.cpp:178
+#: mainwindow.cpp:258
+#, kde-format
+msgctxt "@action:button Minimize the full screen window"
+msgid "Minimize"
+msgstr ""
+
+#: mainwindow.cpp:265
 #, kde-format
 msgid "View Only"
 msgstr "Somente ver"
 
-#: mainwindow.cpp:184
+#: mainwindow.cpp:267
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Watch the remote desktop without sending it keyboard or mouse input"
+msgstr ""
+
+#: mainwindow.cpp:272
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Compartilhamento de área de transferência"
 
-#: mainwindow.cpp:189
+#: mainwindow.cpp:274
+#, fuzzy, kde-format
+#| msgid "Key that releases the keyboard from the remote desktop."
+msgctxt "@info:tooltip"
+msgid "Share the clipboard between this computer and the remote desktop"
+msgstr "Tecla que libera o teclado da área de trabalho remota."
+
+#: mainwindow.cpp:278
 #, kde-format
 msgid "Disconnect"
 msgstr "Desconectar"
 
-#: mainwindow.cpp:197
+#: mainwindow.cpp:286
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Mostrar o cursor local"
 
-#: mainwindow.cpp:198
+#: mainwindow.cpp:287
 #, kde-format
 msgid "Local Cursor"
 msgstr "Cursor local"
 
-#: mainwindow.cpp:204
-#, kde-format
-msgid "Scale Remote Screen to Fit Window Size"
+#: mainwindow.cpp:293
+#, fuzzy, kde-format
+#| msgid "Switch to Window Mode"
+msgid "Fit to Window"
+msgstr "Alternar para o modo em janela"
+
+#: mainwindow.cpp:294
+#, fuzzy, kde-format
+#| msgid "Scale Remote Screen to Fit Window Size"
+msgctxt "@info:tooltip"
+msgid "Scale the remote desktop to fit the window"
 msgstr "Escalonar a tela remota ajustando-a ao tamanho da janela"
 
-#: mainwindow.cpp:205
+#: mainwindow.cpp:305
 #, kde-format
-msgid "Scale"
-msgstr "Escala"
+msgid "Zoom In"
+msgstr ""
 
-#: mainwindow.cpp:208
+#: mainwindow.cpp:309
 #, kde-format
-msgid "Scaling Factor"
-msgstr "Fator de escala"
+msgid "Zoom Out"
+msgstr ""
 
-#: mainwindow.cpp:219
+#: mainwindow.cpp:315
+#, fuzzy, kde-format
+#| msgid "Scale to Size:"
+msgid "Actual Size"
+msgstr "Ajustar ao tamanho:"
+
+#: mainwindow.cpp:322
+#, kde-format
+msgid "Zoom"
+msgstr ""
+
+#: mainwindow.cpp:335
+#, fuzzy, kde-format
+#| msgid "Connect to a VNC Remote Desktop"
+msgid "Send Shortcuts to Remote Desktop"
+msgstr "Conectar a uma área de trabalho remota VNC"
+
+#: mainwindow.cpp:336
+#, kde-format
+msgctxt "@action:button"
+msgid "Capture Shortcuts"
+msgstr ""
+
+#: mainwindow.cpp:354
+#, kde-format
+msgid "Send Key Combination"
+msgstr ""
+
+#: mainwindow.cpp:355
+#, kde-format
+msgctxt "@action:button Send a key combination to the remote desktop"
+msgid "Send Keys"
+msgstr ""
+
+#: mainwindow.cpp:361
+#, kde-format
+msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
+msgid "Send %1"
+msgstr ""
+
+#: mainwindow.cpp:373
+#, kde-format
+msgid "Type Clipboard Text"
+msgstr ""
+
+#: mainwindow.cpp:374
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Type the text on the clipboard, for login screens and other places where "
+"pasting does not work"
+msgstr ""
+
+#: mainwindow.cpp:383
+#, kde-format
+msgid "Virtual Terminal"
+msgstr ""
+
+#: mainwindow.cpp:391 mainwindow.cpp:1209 mainwindow.cpp:1334
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Edit Host Settings…"
+msgid "Host Settings…"
+msgstr "Editar configurações do host…"
+
+#: mainwindow.cpp:404
 #, kde-format
 msgid "Bookmarks"
 msgstr "Favoritos"
 
-#: mainwindow.cpp:319
+#: mainwindow.cpp:518
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1433,12 +1546,12 @@ msgstr ""
 "O arquivo pode estar danificado ou estar em um formato que o KRDC não "
 "suporta."
 
-#: mainwindow.cpp:320
+#: mainwindow.cpp:519
 #, kde-format
 msgid "Load failed"
 msgstr "Carregamento falhou"
 
-#: mainwindow.cpp:327
+#: mainwindow.cpp:526
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1450,12 +1563,12 @@ msgstr ""
 "Use o formato [nome_de_usuário@]host[:porta], por exemplo: "
 "usuario@192.168.1.10:5900"
 
-#: mainwindow.cpp:329
+#: mainwindow.cpp:528
 #, kde-format
 msgid "Malformed URL"
 msgstr "URL inválida"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:558
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1464,27 +1577,27 @@ msgstr ""
 "Nenhum plugin instalado consegue lidar com o protocolo “%1”.\n"
 "Protocolos compatíveis: %2"
 
-#: mainwindow.cpp:585
+#: mainwindow.cpp:782
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Conectando a %1"
 
-#: mainwindow.cpp:589
+#: mainwindow.cpp:786
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Autenticando em %1"
 
-#: mainwindow.cpp:593
+#: mainwindow.cpp:790
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Preparando conexão para %1"
 
-#: mainwindow.cpp:597
+#: mainwindow.cpp:794
 #, kde-format
 msgid "Connected to %1"
 msgstr "Conectado a %1"
 
-#: mainwindow.cpp:603
+#: mainwindow.cpp:800
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1493,84 +1606,115 @@ msgstr ""
 "Os atalhos levam à área de trabalho remota. Pressione %1 para usar um deles "
 "neste computador."
 
-#: mainwindow.cpp:732
-#, kde-format
-msgid "Switch to Window Mode"
-msgstr "Alternar para o modo em janela"
+#: mainwindow.cpp:839
+#, fuzzy, kde-format
+#| msgid "Copy Screenshot to Clipboard"
+msgctxt "@info"
+msgid "Screenshot copied to the clipboard."
+msgstr "Copiar captura de tela para a área de transferência"
 
-#: mainwindow.cpp:733
-#, kde-format
-msgid "Window Mode"
-msgstr "Modo em janela"
+#: mainwindow.cpp:948
+#, fuzzy, kde-format
+#| msgid "Switch to Full Screen Mode"
+msgid "Exit Full Screen Mode"
+msgstr "Alternar para o modo de tela cheia"
 
-#: mainwindow.cpp:960
+#: mainwindow.cpp:949
+#, fuzzy, kde-format
+#| msgid "Full Screen"
+msgctxt "@action:button"
+msgid "Exit Full Screen"
+msgstr "Tela cheia"
+
+#: mainwindow.cpp:952
+#, fuzzy, kde-format
+#| msgid "Full Screen"
+msgid "Full Screen Mode"
+msgstr "Tela cheia"
+
+#: mainwindow.cpp:953
+#, fuzzy, kde-format
+#| msgid "Full Screen"
+msgctxt "@action:button"
+msgid "Full Screen"
+msgstr "Tela cheia"
+
+#: mainwindow.cpp:1171
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "O endereço fornecido não pode ser manipulado por este tipo de conexão."
 
-#: mainwindow.cpp:995
+#: mainwindow.cpp:1207
 #, kde-format
 msgid "Connect"
 msgstr "Conectar"
 
-#: mainwindow.cpp:996
-#, kde-format
-msgid "Rename"
+#: mainwindow.cpp:1208
+#, fuzzy, kde-format
+#| msgid "Rename"
+msgid "Rename…"
 msgstr "Renomear"
 
-#: mainwindow.cpp:997
+#: mainwindow.cpp:1212
 #, kde-format
-msgid "Settings"
-msgstr "Configurações"
+msgctxt "@action:inmenu"
+msgid "Favorite"
+msgstr ""
 
-#: mainwindow.cpp:998
+#: mainwindow.cpp:1216
 #, kde-format
 msgid "Delete"
 msgstr "Excluir"
 
-#: mainwindow.cpp:1001 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:1219 remotedesktopsmodel.cpp:109
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Favoritos"
 
-#: mainwindow.cpp:1001 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:1219 remotedesktopsmodel.cpp:111
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "Histórico"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1235
 #, kde-format
 msgid "Rename %1"
 msgstr "Renomear %1"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1235
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Renomear %1 para"
 
-#: mainwindow.cpp:1020
+#: mainwindow.cpp:1244
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Deseja realmente excluir %1?"
 
-#: mainwindow.cpp:1020
+#: mainwindow.cpp:1244
 #, kde-format
 msgid "Delete %1"
 msgstr "Excluir %1"
 
-#: mainwindow.cpp:1044
+#: mainwindow.cpp:1257
+#, kde-format
+msgctxt "@title:menu"
+msgid "Columns"
+msgstr ""
+
+#: mainwindow.cpp:1333
 #, kde-format
 msgid "Add Bookmark"
 msgstr "Adicionar favorito"
 
-#: mainwindow.cpp:1045
+#: mainwindow.cpp:1336
 #, kde-format
 msgid "Close Tab"
 msgstr "Fechar aba"
 
-#: mainwindow.cpp:1092
+#: mainwindow.cpp:1386
 #, kde-format
 msgctxt "@info"
 msgid "Keyboard released for one shortcut. Click the remote desktop to cancel."
@@ -1578,7 +1722,7 @@ msgstr ""
 "Teclado liberado para um atalho. Clique na área de trabalho remota para "
 "cancelar."
 
-#: mainwindow.cpp:1094
+#: mainwindow.cpp:1388
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1588,33 +1732,145 @@ msgstr ""
 "Teclado liberado para um atalho. Pressione %1 ou clique na área de trabalho "
 "remota para cancelar."
 
-#: mainwindow.cpp:1175
-#, kde-format
-msgid "Stick Toolbar"
-msgstr "Pregar barra de ferramentas"
+#: mainwindow.cpp:1458
+#, fuzzy, kde-format
+#| msgid "Filter"
+msgctxt "@action:button zoom level"
+msgid "Fit"
+msgstr "Filtro"
 
-#: mainwindow.cpp:1293
+#: mainwindow.cpp:1459
+#, kde-format
+msgctxt "@action:button zoom level, %1 is a percentage"
+msgid "%1%"
+msgstr ""
+
+#: mainwindow.cpp:1461
+#, kde-format
+msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
+msgid "Zoom: %1"
+msgstr ""
+
+#: mainwindow.cpp:1482
+#, kde-format
+msgid "Keep Toolbar Visible"
+msgstr ""
+
+#: mainwindow.cpp:1581
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+msgctxt "@info:tooltip"
+msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
+msgstr ""
+"Os atalhos levam à área de trabalho remota. Pressione %1 para usar um deles "
+"neste computador."
+
+#: mainwindow.cpp:1583
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+msgid ""
+"Shortcuts go to the remote desktop. Click or press %1 to use one on this "
+"computer."
+msgstr ""
+"Os atalhos levam à área de trabalho remota. Pressione %1 para usar um deles "
+"neste computador."
+
+#: mainwindow.cpp:1586
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"The next shortcut works on this computer. Click to send shortcuts to the "
+"remote desktop again."
+msgstr ""
+
+#: mainwindow.cpp:1588
+#, fuzzy, kde-format
+#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+msgctxt "@info:tooltip"
+msgid ""
+"Send shortcuts such as Ctrl+C to the remote desktop instead of this "
+"application"
+msgstr ""
+"Os atalhos são enviados para a área de trabalho remota enquanto ela estiver "
+"em foco."
+
+#: mainwindow.cpp:1607
+#, kde-format
+msgctxt "@info"
+msgid "The clipboard contains no text."
+msgstr ""
+
+#: mainwindow.cpp:1615
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The text has %1 line. Typing it presses Enter after each line, which can run "
+"commands."
+msgid_plural ""
+"The text has %1 lines. Typing it presses Enter after each line, which can "
+"run commands."
+msgstr[0] ""
+msgstr[1] ""
+
+#: mainwindow.cpp:1618
+#, kde-format
+msgctxt "@title:window"
+msgid "Type Clipboard Text"
+msgstr ""
+
+#: mainwindow.cpp:1619
+#, fuzzy, kde-format
+#| msgid "Type"
+msgctxt "@action:button"
+msgid "Type Text"
+msgstr "Tipo"
+
+#: mainwindow.cpp:1634
+#, kde-format
+msgctxt "@info"
+msgid ""
+"%1 character could not be typed, because the remote desktop has no key for "
+"it."
+msgid_plural ""
+"%1 characters could not be typed, because the remote desktop has no key for "
+"them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: mainwindow.cpp:1704
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 "Tem certeza de que deseja sair do cliente de área de trabalho remota do KDE?"
 
-#: mainwindow.cpp:1294
+#: mainwindow.cpp:1705
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Confirmar saída"
 
-#: mainwindow.cpp:1449
+#: mainwindow.cpp:1860
 #, kde-format
 msgid "Connect to:"
 msgstr "Conectar a:"
 
-#: mainwindow.cpp:1453
+#: mainwindow.cpp:1862
+#, fuzzy, kde-format
+#| msgid "Protocol:"
+msgctxt "@label:listbox"
+msgid "Protocol"
+msgstr "Protocolo:"
+
+#: mainwindow.cpp:1867
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Digite aqui para conectar a um endereço e filtrar a lista."
 
-#: mainwindow.cpp:1464
+#: mainwindow.cpp:1878
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -1623,28 +1879,31 @@ msgstr ""
 "Digite aqui um nome DNS ou IP. Limpe a linha para obter uma lista de métodos "
 "de conexão."
 
-#: mainwindow.cpp:1467
-#, kde-format
-msgid "Goto Address"
-msgstr "Vá para o endereço"
+#: mainwindow.cpp:1881
+#, fuzzy, kde-format
+#| msgctxt "@info connection stage"
+#| msgid "Connecting to the server"
+msgctxt "@info:tooltip"
+msgid "Connect to the address"
+msgstr "Conectando ao servidor"
 
-#: mainwindow.cpp:1559
+#: mainwindow.cpp:1998
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Áreas de trabalho remotas"
 
-#: mainwindow.cpp:1588
+#: mainwindow.cpp:2025
 #, kde-format
 msgid "Filter"
 msgstr "Filtro"
 
-#: mainwindow.cpp:1641
+#: mainwindow.cpp:2078
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "O computador remoto pode ter sido desligado ou reiniciado."
 
-#: mainwindow.cpp:1645
+#: mainwindow.cpp:2082
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2501,67 +2760,67 @@ msgstr ""
 "Emissor: %5\n"
 "Impressão digital: %6\n"
 
-#: rdp/rdpview.cpp:296
+#: rdp/rdpview.cpp:297
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "Acessar o gateway e o sistema requer uma senha e nome de usuário."
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Acessar o sistema requer uma senha e nome de usuário."
 
-#: rdp/rdpview.cpp:352
+#: rdp/rdpview.cpp:353
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Acessar o gateway %1 requer uma senha e nome de usuário."
 
-#: rdp/rdpview.cpp:373
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "O certificado para este gateway é desconhecido. Deseja continuar?"
 
-#: rdp/rdpview.cpp:374
+#: rdp/rdpview.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "O certificado para este sistema é desconhecido. Deseja continuar?"
 
-#: rdp/rdpview.cpp:375
+#: rdp/rdpview.cpp:376
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Verificar certificado"
 
-#: rdp/rdpview.cpp:380 rdp/rdpview.cpp:412
+#: rdp/rdpview.cpp:381 rdp/rdpview.cpp:413
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Lembrar deste certificado"
 
-#: rdp/rdpview.cpp:405
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "O certificado para este gateway foi alterado. Deseja continuar?"
 
-#: rdp/rdpview.cpp:406
+#: rdp/rdpview.cpp:407
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "O certificado para este sistema foi alterado. Deseja continuar?"
 
-#: rdp/rdpview.cpp:407
+#: rdp/rdpview.cpp:408
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "O certificado foi alterado"
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2575,13 +2834,13 @@ msgstr ""
 "Novo certificado:\n"
 "%2"
 
-#: rdp/rdpview.cpp:460
+#: rdp/rdpview.cpp:461
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "As credenciais para “%1” não foram aceitas."
 
-#: rdp/rdpview.cpp:463
+#: rdp/rdpview.cpp:464
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
@@ -2589,37 +2848,37 @@ msgstr ""
 "Verifique as credenciais do gateway de área de trabalho remota nas "
 "configurações do host."
 
-#: rdp/rdpview.cpp:479
+#: rdp/rdpview.cpp:480
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "Esta conta não pode realizar login remotamente."
 
-#: rdp/rdpview.cpp:480
+#: rdp/rdpview.cpp:481
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "“%1” não pode realizar login remotamente."
 
-#: rdp/rdpview.cpp:482 rdp/rdpview.cpp:575 rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:483 rdp/rdpview.cpp:576 rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "Acesso negado"
 
-#: rdp/rdpview.cpp:485
+#: rdp/rdpview.cpp:486
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr "O gateway ou o computador remoto recusou este login."
 
-#: rdp/rdpview.cpp:491
+#: rdp/rdpview.cpp:492
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr "Verifique se a conta está bloqueada, desativada ou expirada."
 
-#: rdp/rdpview.cpp:493
+#: rdp/rdpview.cpp:494
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2629,7 +2888,7 @@ msgstr ""
 "Peça ao administrador do computador remoto que adicione a conta ao grupo de "
 "usuários da área de trabalho remota ou faça login com uma conta diferente."
 
-#: rdp/rdpview.cpp:501
+#: rdp/rdpview.cpp:502
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
@@ -2637,13 +2896,13 @@ msgstr ""
 "A senha deve ser alterada antes de poder ser usada para realizar login "
 "remotamente."
 
-#: rdp/rdpview.cpp:502
+#: rdp/rdpview.cpp:503
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "Senha expirada"
 
-#: rdp/rdpview.cpp:504
+#: rdp/rdpview.cpp:505
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2653,31 +2912,31 @@ msgstr ""
 "Altere a senha fazendo login localmente no computador remoto ou solicite ao "
 "administrador dele que a redefina."
 
-#: rdp/rdpview.cpp:509
+#: rdp/rdpview.cpp:510
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "Não foi possível contatar o controlador de domínio Kerberos."
 
-#: rdp/rdpview.cpp:511
+#: rdp/rdpview.cpp:512
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "Verifique o domínio que você informou ao fazer login."
 
-#: rdp/rdpview.cpp:512
+#: rdp/rdpview.cpp:513
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Conecte-se à rede ou à VPN do domínio."
 
-#: rdp/rdpview.cpp:517 spice/spiceview.cpp:964 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:518 spice/spiceview.cpp:967 vnc/vncview.cpp:305
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "Nenhum endereço IP foi encontrado para este nome."
 
-#: rdp/rdpview.cpp:528
+#: rdp/rdpview.cpp:529
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
@@ -2685,7 +2944,7 @@ msgstr ""
 "O servidor e o KRDC não conseguiram chegar a um acordo sobre um protocolo de "
 "segurança."
 
-#: rdp/rdpview.cpp:531
+#: rdp/rdpview.cpp:532
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2695,7 +2954,7 @@ msgstr ""
 "Falha ao iniciar sessão no gateway, ou o servidor e o KRDC não conseguiram "
 "chegar a um acordo sobre um protocolo de segurança."
 
-#: rdp/rdpview.cpp:535
+#: rdp/rdpview.cpp:536
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2705,7 +2964,7 @@ msgstr ""
 "O NTLM está desativado para este host. Ative-o nas configurações do host, a "
 "menos que seja possível contatar o controlador de domínio."
 
-#: rdp/rdpview.cpp:538
+#: rdp/rdpview.cpp:539
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2716,19 +2975,19 @@ msgstr ""
 "“Any” (Qualquer um). É possível que o servidor não ofereça suporte ao nível "
 "selecionado."
 
-#: rdp/rdpview.cpp:542
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr "O servidor exige autenticação em nível de rede (NLA, sigla em inglês)."
 
-#: rdp/rdpview.cpp:543
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "Habilite a NLA nas configurações de segurança deste host."
 
-#: rdp/rdpview.cpp:561
+#: rdp/rdpview.cpp:562
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2738,13 +2997,13 @@ msgstr ""
 "Verifique as configurações do gateway de área de trabalho remota para este "
 "host. O gateway “%1” pode estar inacessível ou rejeitando a conexão."
 
-#: rdp/rdpview.cpp:568
+#: rdp/rdpview.cpp:569
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "O computador remoto não concluiu a inicialização da sessão a tempo."
 
-#: rdp/rdpview.cpp:569
+#: rdp/rdpview.cpp:570
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2754,13 +3013,13 @@ msgstr ""
 "O computador remoto pode ainda estar sendo iniciado ou estar sob carga "
 "intensa. Aguarde um instante e tente conectar novamente."
 
-#: rdp/rdpview.cpp:574
+#: rdp/rdpview.cpp:575
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "O gateway não permite que esta conta se conecte a “%1”."
 
-#: rdp/rdpview.cpp:577
+#: rdp/rdpview.cpp:578
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2769,7 +3028,7 @@ msgstr ""
 "Tente usar o nome completo do computador. Pode ser que o gateway só o "
 "reconheça por esse nome."
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:579
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2779,13 +3038,13 @@ msgstr ""
 "Solicite ao administrador do gateway que permita esta conta e este "
 "computador em sua política de autorização de recursos."
 
-#: rdp/rdpview.cpp:582
+#: rdp/rdpview.cpp:583
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "O gateway não permite que este dispositivo se conecte."
 
-#: rdp/rdpview.cpp:584
+#: rdp/rdpview.cpp:585
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2795,13 +3054,13 @@ msgstr ""
 "Solicite ao administrador do gateway que verifique a política de autorização "
 "de conexão dele."
 
-#: rdp/rdpview.cpp:587
+#: rdp/rdpview.cpp:588
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "O gateway não conseguiu alcançar “%1”."
 
-#: rdp/rdpview.cpp:589
+#: rdp/rdpview.cpp:590
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2811,61 +3070,61 @@ msgstr ""
 "Certifique-se de que o computador remoto esteja em execução e de que o "
 "gateway consiga acessá-lo por meio deste nome."
 
-#: rdp/rdpview.cpp:593
+#: rdp/rdpview.cpp:594
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "Aceitou a conexão, mas recusou-se a iniciar uma sessão."
 
-#: rdp/rdpview.cpp:594
+#: rdp/rdpview.cpp:595
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "Sessão recusada"
 
-#: rdp/rdpview.cpp:598
+#: rdp/rdpview.cpp:599
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr "O servidor não aceitou as opções selecionadas para este host."
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:602
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "Um administrador ou outro programa desconectou esta sessão."
 
-#: rdp/rdpview.cpp:604
+#: rdp/rdpview.cpp:605
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "Um administrador encerrou esta sessão."
 
-#: rdp/rdpview.cpp:607
+#: rdp/rdpview.cpp:608
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "A sessão foi desconectada do computador remoto."
 
-#: rdp/rdpview.cpp:614
+#: rdp/rdpview.cpp:615
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr "Desconectado porque outra pessoa se conectou a esta sessão."
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:616
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr "Reconecte-se para retomar a sessão. Isso desconecta o outro usuário."
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:619
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "A sessão foi encerrada após um longo período de inatividade."
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:620
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2875,13 +3134,13 @@ msgstr ""
 "Reconecte-se para continuar. O limite de tempo de inatividade é definido "
 "pelo administrador do servidor."
 
-#: rdp/rdpview.cpp:633
+#: rdp/rdpview.cpp:634
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "O computador remoto relatou um problema durante o login."
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:635
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2891,7 +3150,7 @@ msgstr ""
 "Verifique se este usuário pode fazer login no computador remoto e se a "
 "sessão não está ocupada."
 
-#: rdp/rdpview.cpp:1020
+#: rdp/rdpview.cpp:1040
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3021,44 +3280,50 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr "Todos os leitores"
 
-#: remotedesktopsmodel.cpp:112
+#: remotedesktopsmodel.cpp:113
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Zeroconf"
 msgstr "Zeroconf"
 
-#: remotedesktopsmodel.cpp:114
+#: remotedesktopsmodel.cpp:115
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "None"
 msgstr "Nenhum"
 
-#: remotedesktopsmodel.cpp:130
+#: remotedesktopsmodel.cpp:131
 #, kde-format
 msgctxt "Remove the selected url from the bookarks menu"
 msgid "Remove the bookmark for %1."
 msgstr "Remover o favorito de %1."
 
-#: remotedesktopsmodel.cpp:132
+#: remotedesktopsmodel.cpp:133
 #, kde-format
 msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "Marcar o %1 como favorito."
 
-#: remotedesktopsmodel.cpp:170
+#: remotedesktopsmodel.cpp:167
+#, kde-format
+msgctxt "Header of the connections list, whether the connection is a favorite"
+msgid "Favorite"
+msgstr ""
+
+#: remotedesktopsmodel.cpp:174
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "Área de trabalho remota"
 
-#: remotedesktopsmodel.cpp:172
+#: remotedesktopsmodel.cpp:176
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "Última conexão"
 
-#: remotedesktopsmodel.cpp:174
+#: remotedesktopsmodel.cpp:178
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3066,13 +3331,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "Visitas"
 
-#: remotedesktopsmodel.cpp:176
+#: remotedesktopsmodel.cpp:180
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "Criado"
 
-#: remotedesktopsmodel.cpp:178
+#: remotedesktopsmodel.cpp:182
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -3138,7 +3403,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Abre um novo arquivo .vv para esta máquina virtual."
 
-#: spice/spiceview.cpp:883
+#: spice/spiceview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3148,18 +3413,18 @@ msgstr ""
 "O servidor rejeitou a senha contida no arquivo de conexão; é possível que "
 "ela tenha expirado. Abra um novo arquivo ou insira a senha."
 
-#: spice/spiceview.cpp:885
+#: spice/spiceview.cpp:888
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "A autenticação é necessária para conectar-se a <b>%1</b>."
 
-#: spice/spiceview.cpp:955
+#: spice/spiceview.cpp:958
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "O handshake TLS falhou."
 
-#: spice/spiceview.cpp:956
+#: spice/spiceview.cpp:959
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3169,13 +3434,13 @@ msgstr ""
 "Verifique se o servidor aceita TLS apenas em uma porta separada e se o seu "
 "certificado é confiável."
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:962
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "O servidor rejeitou a conexão SPICE."
 
-#: spice/spiceview.cpp:960
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3185,7 +3450,7 @@ msgstr ""
 "Verifique se esta porta pertence a um servidor SPICE com uma versão de "
 "protocolo compatível."
 
-#: spice/spiceview.cpp:970
+#: spice/spiceview.cpp:973
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3380,24 +3645,24 @@ msgstr "Média qualidade (DSL, Cabo, Internet rápida)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Baixa qualidade (Modem, ISDN, Internet lenta)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:272
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Acessar o sistema requer uma senha."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:272
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Falha de autenticação. Tente novamente."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:324
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "A autenticação com o servidor VNC falhou devido ao excesso de tentativas de "
 "autenticação."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:327
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3407,20 +3672,20 @@ msgstr ""
 "Aguarde alguns minutos. O servidor bloqueia os acessos por um tempo após "
 "várias tentativas malsucedidas."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:328
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Em seguida, conecte-se novamente e digite a senha com cuidado."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:334
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "O servidor exige um método de autenticação que o KRDC não suporta."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:336
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3448,6 +3713,24 @@ msgid ""
 msgstr ""
 "<html>Digite o endereço aqui.<br /><i>Exemplo: vncserver:1 (host:porta / "
 "tela)</i></html>"
+
+#~ msgid "Scale"
+#~ msgstr "Escala"
+
+#~ msgid "Scaling Factor"
+#~ msgstr "Fator de escala"
+
+#~ msgid "Window Mode"
+#~ msgstr "Modo em janela"
+
+#~ msgid "Settings"
+#~ msgstr "Configurações"
+
+#~ msgid "Stick Toolbar"
+#~ msgstr "Pregar barra de ferramentas"
+
+#~ msgid "Goto Address"
+#~ msgstr "Vá para o endereço"
 
 #~ msgid ""
 #~ "Automatically grab all keys when entering fullscreen mode and release "
@@ -3767,9 +4050,6 @@ msgstr ""
 
 #~ msgid "Available NX Sessions"
 #~ msgstr "Sessões NX disponíveis"
-
-#~ msgid "Type"
-#~ msgstr "Tipo"
 
 #~ msgid "Colour Depth"
 #~ msgstr "Profundidade de cor"

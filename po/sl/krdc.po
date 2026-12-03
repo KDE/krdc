@@ -1,6 +1,6 @@
 # Slovenian translation of krdc
 # Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007 Free Software Foundation, Inc.
-# $Id: krdc.po 1755015 2026-12-02 01:52:23Z scripty $
+# $Id: krdc.po 1755070 2026-12-03 01:47:17Z scripty $
 # $Source$
 #
 # Andrej Vernekar <andrej.vernekar@moj.net>, 2002, 2007, 2008.
@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-02 01:06+0000\n"
+"POT-Creation-Date: 2026-12-03 01:01+0000\n"
 "PO-Revision-Date: 2026-11-29 15:50+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -202,19 +202,19 @@ msgstr ""
 "kombinaciji z drugimi tipkami deluje kot običajno."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:209 core/remoteview.cpp:53
+#: config/general.ui:209 core/remoteview.cpp:54
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Desna Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:214 core/remoteview.cpp:54
+#: config/general.ui:214 core/remoteview.cpp:55
 #, kde-format
 msgid "Right Alt"
 msgstr "Desna Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:219 core/remoteview.cpp:55
+#: config/general.ui:219 core/remoteview.cpp:56
 #, kde-format
 msgid "Right Meta"
 msgstr "Desna Meta"
@@ -290,13 +290,13 @@ msgstr "Konfiguriraj…"
 msgid "Remove"
 msgstr "Odstrani"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:360 mainwindow.cpp:960
-#: mainwindow.cpp:976
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:559 mainwindow.cpp:1171
+#: mainwindow.cpp:1187
 #, kde-format
 msgid "Unusable URL"
 msgstr "Neuporaben URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:976
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1187
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Izbranega gostitelja ni mogoče obravnavati."
@@ -317,7 +317,7 @@ msgstr "Splošne nastavitve"
 msgid "Hosts"
 msgstr "Gostitelji"
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:298
+#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:296
 #, kde-format
 msgid "Host Configuration"
 msgstr "Nastavitve gostiteljev"
@@ -332,12 +332,12 @@ msgstr "Vstavki"
 msgid "Plugin Configuration"
 msgstr "Nastavitve vstavkov"
 
-#: connectiondelegate.cpp:34
+#: connectiondelegate.cpp:36
 #, kde-format
 msgid "Less than a minute ago"
 msgstr "Pred manj kot minuto"
 
-#: connectiondelegate.cpp:35
+#: connectiondelegate.cpp:37
 #, kde-format
 msgid "A minute ago"
 msgid_plural "%1 minutes ago"
@@ -346,7 +346,7 @@ msgstr[1] "Pred %1 minutama"
 msgstr[2] "Pred %1 minutami"
 msgstr[3] "Pred %1 minut"
 
-#: connectiondelegate.cpp:37
+#: connectiondelegate.cpp:39
 #, kde-format
 msgid "An hour ago"
 msgid_plural "%1 hours ago"
@@ -355,7 +355,7 @@ msgstr[1] "Pred %1 urama"
 msgstr[2] "Pred %1 urami"
 msgstr[3] "Pred %1 urami"
 
-#: connectiondelegate.cpp:41
+#: connectiondelegate.cpp:43
 #, kde-format
 msgid "Yesterday"
 msgid_plural "%1 days ago"
@@ -364,7 +364,7 @@ msgstr[1] "Pred %1 dnevoma"
 msgstr[2] "Pred %1 dnevi"
 msgstr[3] "Pred %1 dnevi"
 
-#: connectiondelegate.cpp:43
+#: connectiondelegate.cpp:45
 #, kde-format
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
@@ -373,7 +373,7 @@ msgstr[1] "Pred %1 mesecema"
 msgstr[2] "Pred %1 meseci"
 msgstr[3] "Pred %1 meseci"
 
-#: connectiondelegate.cpp:44
+#: connectiondelegate.cpp:46
 #, kde-format
 msgid "A year ago"
 msgid_plural "%1 years ago"
@@ -1006,13 +1006,13 @@ msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
 msgstr "Povežite se v omrežje ali VPN, v katerem je oddaljeni računalnik."
 
-#: core/hostpreferences.cpp:296
+#: core/hostpreferences.cpp:294
 #, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
 msgstr "Poveži z %1"
 
-#: core/hostpreferences.cpp:303
+#: core/hostpreferences.cpp:301
 #, kde-format
 msgid ""
 "Note that settings might only apply when you connect next time to this host."
@@ -1020,30 +1020,30 @@ msgstr ""
 "Zapomnite si, da bodo nastavitve morda uveljavljene šele, ko se naslednjič "
 "povežete s tem gostiteljem."
 
-#: core/hostpreferences.cpp:326
+#: core/hostpreferences.cpp:324 mainwindow.cpp:1880
 #, kde-format
 msgctxt "@action:button"
 msgid "Connect"
 msgstr "Poveži"
 
-#: core/hostpreferences.cpp:340
+#: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Name:"
 msgstr "Ime:"
 
-#: core/hostpreferences.cpp:346
+#: core/hostpreferences.cpp:344
 #, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "URL:"
 msgstr "URL:"
 
-#: core/hostpreferences.cpp:388
+#: core/hostpreferences.cpp:386
 #, kde-format
 msgid "Show this dialog again for this host"
 msgstr "Spet prikaži to pogovorno okno za tega gostitelja"
 
-#: core/hostpreferences.cpp:411
+#: core/hostpreferences.cpp:409
 #, kde-format
 msgctxt "@action:button"
 msgid "All Settings…"
@@ -1068,36 +1068,36 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "Tipka, ki sprosti tipkovnico z oddaljenega namizja."
 
-#: core/remoteview.cpp:858
+#: core/remoteview.cpp:1018
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Prosim vnesite geslo za SSH."
 
-#: core/remoteview.cpp:879
+#: core/remoteview.cpp:1039
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "SSH-tunela na vratih %1 ni bilo mogoče vzpostaviti."
 
-#: core/remoteview.cpp:882
+#: core/remoteview.cpp:1042
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "Strežnik SSH ni dosegljiv"
 
-#: core/remoteview.cpp:883
+#: core/remoteview.cpp:1043
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "Strežnik SSH ni sprejel povezave na vratih %1."
 
-#: core/remoteview.cpp:885
+#: core/remoteview.cpp:1045
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Prepričajte se, da strežnik SSH deluje in posluša na vratih %1."
 
-#: core/remoteview.cpp:886
+#: core/remoteview.cpp:1046
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1106,37 +1106,37 @@ msgstr ""
 "Preverite ime gostitelja in se prepričajte, da je računalnik iz tega omrežja "
 "dosegljiv."
 
-#: core/remoteview.cpp:887
+#: core/remoteview.cpp:1047
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Preverite, da noben vdorobran ne blokira povezav SSH."
 
-#: core/remoteview.cpp:891
+#: core/remoteview.cpp:1051
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Prijava prek SSH ni uspela"
 
-#: core/remoteview.cpp:892
+#: core/remoteview.cpp:1052
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "Strežnik SSH ni sprejel prijave."
 
-#: core/remoteview.cpp:893
+#: core/remoteview.cpp:1053
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "Strežnik SSH ni sprejel prijave za \"%1\"."
 
-#: core/remoteview.cpp:895
+#: core/remoteview.cpp:1055
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Preverite uporabniško ime za SSH v nastavitvah gostitelja ter geslo."
 
-#: core/remoteview.cpp:896
+#: core/remoteview.cpp:1056
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1146,7 +1146,7 @@ msgstr ""
 "Če uporabljate avtentikacijo s ključem, dodajte ključ v svoj agent SSH z "
 "ukazom `ssh-add` in poskrbite, da je na strežniku pooblaščen."
 
-#: core/remoteview.cpp:897
+#: core/remoteview.cpp:1057
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1155,7 +1155,7 @@ msgstr ""
 "Če strežnik SSH ne dovoljuje prijave z geslom, vzpostavite avtentikacijo s "
 "ključi."
 
-#: core/remoteview.cpp:901
+#: core/remoteview.cpp:1061
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1163,7 +1163,7 @@ msgstr ""
 "Na tem računalniku za tunel ni bilo mogoče odpreti nobenih prostih lokalnih "
 "vrat."
 
-#: core/remoteview.cpp:903
+#: core/remoteview.cpp:1063
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1227,7 +1227,7 @@ msgid "&Session"
 msgstr "&Seja"
 
 #. i18n: ectx: ToolBar (krdc_remote_view_toolbar)
-#: krdcui.rc:22
+#: krdcui.rc:29
 #, kde-format
 msgid "Remote View Toolbar"
 msgstr "Orodna vrstica za oddaljeni prikaz"
@@ -1336,88 +1336,200 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "URL-ji za povezavo po zagonu"
 
-#: mainwindow.cpp:124
+#: mainwindow.cpp:106
+#, fuzzy, kde-format
+#| msgid "Remote Desktops"
+msgctxt "@label"
+msgid "Remote desktops"
+msgstr "Oddaljena namizja"
+
+#: mainwindow.cpp:140
+#, fuzzy, kde-format
+#| msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
+#| msgid "%1 (%2)"
+msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
+msgid "%1 (%2)"
+msgstr "%1 (%2)"
+
+#: mainwindow.cpp:142
+#, fuzzy, kde-format
+#| msgid ""
+#| "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+msgctxt "@info:tooltip"
+msgid "In a remote desktop session, the shortcut goes to the remote desktop."
+msgstr ""
+"Ko se bližnjice na namizju, kot je Alt+Tab, pošljejo na oddaljeno namizje."
+
+#: mainwindow.cpp:143
+#, kde-format
+msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+msgid "In a remote desktop session, press %1 first."
+msgstr ""
+
+#: mainwindow.cpp:212
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Zagnan odjemalec za oddaljena namizja"
 
-#: mainwindow.cpp:129 mainwindow.cpp:146 mainwindow.cpp:1425
-#: mainwindow.cpp:1523
+#: mainwindow.cpp:217 mainwindow.cpp:234 mainwindow.cpp:1836
+#: mainwindow.cpp:1962
 #, kde-format
 msgid "New Connection"
 msgstr "Nova povezava"
 
-#: mainwindow.cpp:154
+#: mainwindow.cpp:242
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Kopiraj zaslonsko sliko na odložišče"
 
-#: mainwindow.cpp:155
+#: mainwindow.cpp:243
 #, kde-format
 msgid "Screenshot"
 msgstr "Zaslonska slika"
 
-#: mainwindow.cpp:161 mainwindow.cpp:695
-#, kde-format
-msgid "Switch to Full Screen Mode"
-msgstr "Preklopi v celozaslonski način"
-
-#: mainwindow.cpp:162 mainwindow.cpp:696
-#, kde-format
-msgid "Full Screen"
-msgstr "Cel zaslon"
-
-#: mainwindow.cpp:171
+#: mainwindow.cpp:257
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Skrči celozaslonsko okno"
 
-#: mainwindow.cpp:178
+#: mainwindow.cpp:258
+#, kde-format
+msgctxt "@action:button Minimize the full screen window"
+msgid "Minimize"
+msgstr ""
+
+#: mainwindow.cpp:265
 #, kde-format
 msgid "View Only"
 msgstr "Samo za pogled"
 
-#: mainwindow.cpp:184
+#: mainwindow.cpp:267
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Watch the remote desktop without sending it keyboard or mouse input"
+msgstr ""
+
+#: mainwindow.cpp:272
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Deljenje odložišča"
 
-#: mainwindow.cpp:189
+#: mainwindow.cpp:274
+#, fuzzy, kde-format
+#| msgid "Key that releases the keyboard from the remote desktop."
+msgctxt "@info:tooltip"
+msgid "Share the clipboard between this computer and the remote desktop"
+msgstr "Tipka, ki sprosti tipkovnico z oddaljenega namizja."
+
+#: mainwindow.cpp:278
 #, kde-format
 msgid "Disconnect"
 msgstr "Prekini povezavo"
 
-#: mainwindow.cpp:197
+#: mainwindow.cpp:286
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Prikaži krajevno kazalko"
 
-#: mainwindow.cpp:198
+#: mainwindow.cpp:287
 #, kde-format
 msgid "Local Cursor"
 msgstr "Krajevna kazalka"
 
-#: mainwindow.cpp:204
-#, kde-format
-msgid "Scale Remote Screen to Fit Window Size"
+#: mainwindow.cpp:293
+#, fuzzy, kde-format
+#| msgid "Switch to Window Mode"
+msgid "Fit to Window"
+msgstr "Preklopi v okenski način"
+
+#: mainwindow.cpp:294
+#, fuzzy, kde-format
+#| msgid "Scale Remote Screen to Fit Window Size"
+msgctxt "@info:tooltip"
+msgid "Scale the remote desktop to fit the window"
 msgstr "Prilagodi velikost oddaljenega namizja velikosti okna"
 
-#: mainwindow.cpp:205
+#: mainwindow.cpp:305
 #, kde-format
-msgid "Scale"
-msgstr "Umeri"
+msgid "Zoom In"
+msgstr ""
 
-#: mainwindow.cpp:208
+#: mainwindow.cpp:309
 #, kde-format
-msgid "Scaling Factor"
-msgstr "Faktor"
+msgid "Zoom Out"
+msgstr ""
 
-#: mainwindow.cpp:219
+#: mainwindow.cpp:315
+#, fuzzy, kde-format
+#| msgid "Scale to Size:"
+msgid "Actual Size"
+msgstr "Umeri na velikost:"
+
+#: mainwindow.cpp:322
+#, kde-format
+msgid "Zoom"
+msgstr ""
+
+#: mainwindow.cpp:335
+#, fuzzy, kde-format
+#| msgid "Connect to a VNC Remote Desktop"
+msgid "Send Shortcuts to Remote Desktop"
+msgstr "Poveži se z oddaljenim namizjem VNC"
+
+#: mainwindow.cpp:336
+#, kde-format
+msgctxt "@action:button"
+msgid "Capture Shortcuts"
+msgstr ""
+
+#: mainwindow.cpp:354
+#, kde-format
+msgid "Send Key Combination"
+msgstr ""
+
+#: mainwindow.cpp:355
+#, kde-format
+msgctxt "@action:button Send a key combination to the remote desktop"
+msgid "Send Keys"
+msgstr ""
+
+#: mainwindow.cpp:361
+#, kde-format
+msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
+msgid "Send %1"
+msgstr ""
+
+#: mainwindow.cpp:373
+#, kde-format
+msgid "Type Clipboard Text"
+msgstr ""
+
+#: mainwindow.cpp:374
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Type the text on the clipboard, for login screens and other places where "
+"pasting does not work"
+msgstr ""
+
+#: mainwindow.cpp:383
+#, kde-format
+msgid "Virtual Terminal"
+msgstr ""
+
+#: mainwindow.cpp:391 mainwindow.cpp:1209 mainwindow.cpp:1334
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Edit Host Settings…"
+msgid "Host Settings…"
+msgstr "Uredi nastavitve gostitelja…"
+
+#: mainwindow.cpp:404
 #, kde-format
 msgid "Bookmarks"
 msgstr "Zaznamki"
 
-#: mainwindow.cpp:319
+#: mainwindow.cpp:518
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1426,12 +1538,12 @@ msgstr ""
 "Podatkov o povezavi iz \"%1\" ni mogoče naložiti.\n"
 "Datoteka je morda poškodovana ali pa je v obliki, ki je KRDC ne podpira."
 
-#: mainwindow.cpp:320
+#: mainwindow.cpp:519
 #, kde-format
 msgid "Load failed"
 msgstr "Nalaganje ni uspelo"
 
-#: mainwindow.cpp:327
+#: mainwindow.cpp:526
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1443,12 +1555,12 @@ msgstr ""
 "Uporabite obliko [uporabniško_ime@]gostitelj[:vrata], na primer: "
 "user@192.168.1.10:5900"
 
-#: mainwindow.cpp:329
+#: mainwindow.cpp:528
 #, kde-format
 msgid "Malformed URL"
 msgstr "Napačno oblikovan URL"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:558
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1457,27 +1569,27 @@ msgstr ""
 "Noben nameščen vtičnik ne podpira protokola “%1”.\n"
 "Podprti protokoli: %2"
 
-#: mainwindow.cpp:585
+#: mainwindow.cpp:782
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Povezovanje s %1"
 
-#: mainwindow.cpp:589
+#: mainwindow.cpp:786
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Overjanje z %1"
 
-#: mainwindow.cpp:593
+#: mainwindow.cpp:790
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Pripravljanje povezave do %1"
 
-#: mainwindow.cpp:597
+#: mainwindow.cpp:794
 #, kde-format
 msgid "Connected to %1"
 msgstr "Povezan z %1"
 
-#: mainwindow.cpp:603
+#: mainwindow.cpp:800
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1486,84 +1598,115 @@ msgstr ""
 "Bližnjice vodijo do oddaljenega namizja. Pritisnite %1, če želite eno od "
 "njih uporabiti na tem računalniku."
 
-#: mainwindow.cpp:732
-#, kde-format
-msgid "Switch to Window Mode"
-msgstr "Preklopi v okenski način"
+#: mainwindow.cpp:839
+#, fuzzy, kde-format
+#| msgid "Copy Screenshot to Clipboard"
+msgctxt "@info"
+msgid "Screenshot copied to the clipboard."
+msgstr "Kopiraj zaslonsko sliko na odložišče"
 
-#: mainwindow.cpp:733
-#, kde-format
-msgid "Window Mode"
-msgstr "Okenski način"
+#: mainwindow.cpp:948
+#, fuzzy, kde-format
+#| msgid "Switch to Full Screen Mode"
+msgid "Exit Full Screen Mode"
+msgstr "Preklopi v celozaslonski način"
 
-#: mainwindow.cpp:960
+#: mainwindow.cpp:949
+#, fuzzy, kde-format
+#| msgid "Full Screen"
+msgctxt "@action:button"
+msgid "Exit Full Screen"
+msgstr "Cel zaslon"
+
+#: mainwindow.cpp:952
+#, fuzzy, kde-format
+#| msgid "Full Screen"
+msgid "Full Screen Mode"
+msgstr "Cel zaslon"
+
+#: mainwindow.cpp:953
+#, fuzzy, kde-format
+#| msgid "Full Screen"
+msgctxt "@action:button"
+msgid "Full Screen"
+msgstr "Cel zaslon"
+
+#: mainwindow.cpp:1171
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Vnesenega naslova ni mogoče obdelati s to vrsto povezave."
 
-#: mainwindow.cpp:995
+#: mainwindow.cpp:1207
 #, kde-format
 msgid "Connect"
 msgstr "Poveži"
 
-#: mainwindow.cpp:996
-#, kde-format
-msgid "Rename"
+#: mainwindow.cpp:1208
+#, fuzzy, kde-format
+#| msgid "Rename"
+msgid "Rename…"
 msgstr "Preimenuj"
 
-#: mainwindow.cpp:997
+#: mainwindow.cpp:1212
 #, kde-format
-msgid "Settings"
-msgstr "Nastavitve"
+msgctxt "@action:inmenu"
+msgid "Favorite"
+msgstr ""
 
-#: mainwindow.cpp:998
+#: mainwindow.cpp:1216
 #, kde-format
 msgid "Delete"
 msgstr "Izbriši"
 
-#: mainwindow.cpp:1001 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:1219 remotedesktopsmodel.cpp:109
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Zaznamki"
 
-#: mainwindow.cpp:1001 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:1219 remotedesktopsmodel.cpp:111
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "Zgodovina"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1235
 #, kde-format
 msgid "Rename %1"
 msgstr "Preimenuj %1"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1235
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Preimenuj %1 v"
 
-#: mainwindow.cpp:1020
+#: mainwindow.cpp:1244
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Ali ste prepričani, da želite izbrisati %1?"
 
-#: mainwindow.cpp:1020
+#: mainwindow.cpp:1244
 #, kde-format
 msgid "Delete %1"
 msgstr "Izbriši %1"
 
-#: mainwindow.cpp:1044
+#: mainwindow.cpp:1257
+#, kde-format
+msgctxt "@title:menu"
+msgid "Columns"
+msgstr ""
+
+#: mainwindow.cpp:1333
 #, kde-format
 msgid "Add Bookmark"
 msgstr "Dodaj zaznamek"
 
-#: mainwindow.cpp:1045
+#: mainwindow.cpp:1336
 #, kde-format
 msgid "Close Tab"
 msgstr "Zapri zavihek"
 
-#: mainwindow.cpp:1092
+#: mainwindow.cpp:1386
 #, kde-format
 msgctxt "@info"
 msgid "Keyboard released for one shortcut. Click the remote desktop to cancel."
@@ -1571,7 +1714,7 @@ msgstr ""
 "Tipkovnica je bila sproščena za eno bližnjico. Kliknite na oddaljeno namizje "
 "za preklic."
 
-#: mainwindow.cpp:1094
+#: mainwindow.cpp:1388
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1581,34 +1724,148 @@ msgstr ""
 "Tipkovnica je sproščena za eno bližnjico. Za preklic pritisnite %1 ali "
 "kliknite na oddaljeno namizje."
 
-#: mainwindow.cpp:1175
-#, kde-format
-msgid "Stick Toolbar"
-msgstr "Obdrži orodno vrstico"
+#: mainwindow.cpp:1458
+#, fuzzy, kde-format
+#| msgid "Filter"
+msgctxt "@action:button zoom level"
+msgid "Fit"
+msgstr "Filter"
 
-#: mainwindow.cpp:1293
+#: mainwindow.cpp:1459
+#, kde-format
+msgctxt "@action:button zoom level, %1 is a percentage"
+msgid "%1%"
+msgstr ""
+
+#: mainwindow.cpp:1461
+#, kde-format
+msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
+msgid "Zoom: %1"
+msgstr ""
+
+#: mainwindow.cpp:1482
+#, kde-format
+msgid "Keep Toolbar Visible"
+msgstr ""
+
+#: mainwindow.cpp:1581
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+msgctxt "@info:tooltip"
+msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
+msgstr ""
+"Bližnjice vodijo do oddaljenega namizja. Pritisnite %1, če želite eno od "
+"njih uporabiti na tem računalniku."
+
+#: mainwindow.cpp:1583
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+msgid ""
+"Shortcuts go to the remote desktop. Click or press %1 to use one on this "
+"computer."
+msgstr ""
+"Bližnjice vodijo do oddaljenega namizja. Pritisnite %1, če želite eno od "
+"njih uporabiti na tem računalniku."
+
+#: mainwindow.cpp:1586
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"The next shortcut works on this computer. Click to send shortcuts to the "
+"remote desktop again."
+msgstr ""
+
+#: mainwindow.cpp:1588
+#, fuzzy, kde-format
+#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+msgctxt "@info:tooltip"
+msgid ""
+"Send shortcuts such as Ctrl+C to the remote desktop instead of this "
+"application"
+msgstr "Bližnjice se pošljejo na oddaljeno namizje, ko je to v fokusu."
+
+#: mainwindow.cpp:1607
+#, kde-format
+msgctxt "@info"
+msgid "The clipboard contains no text."
+msgstr ""
+
+#: mainwindow.cpp:1615
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The text has %1 line. Typing it presses Enter after each line, which can run "
+"commands."
+msgid_plural ""
+"The text has %1 lines. Typing it presses Enter after each line, which can "
+"run commands."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: mainwindow.cpp:1618
+#, kde-format
+msgctxt "@title:window"
+msgid "Type Clipboard Text"
+msgstr ""
+
+#: mainwindow.cpp:1619
+#, fuzzy, kde-format
+#| msgid "Type"
+msgctxt "@action:button"
+msgid "Type Text"
+msgstr "Vrsta"
+
+#: mainwindow.cpp:1634
+#, kde-format
+msgctxt "@info"
+msgid ""
+"%1 character could not be typed, because the remote desktop has no key for "
+"it."
+msgid_plural ""
+"%1 characters could not be typed, because the remote desktop has no key for "
+"them."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: mainwindow.cpp:1704
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 "Ali ste prepričani da želite končati KDE-jevega odjemalca za oddaljena "
 "namizja?"
 
-#: mainwindow.cpp:1294
+#: mainwindow.cpp:1705
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Potrdite izhod"
 
-#: mainwindow.cpp:1449
+#: mainwindow.cpp:1860
 #, kde-format
 msgid "Connect to:"
 msgstr "Poveži se z:"
 
-#: mainwindow.cpp:1453
+#: mainwindow.cpp:1862
+#, fuzzy, kde-format
+#| msgid "Protocol:"
+msgctxt "@label:listbox"
+msgid "Protocol"
+msgstr "Protokol:"
+
+#: mainwindow.cpp:1867
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Vnesite za povezavo z naslovom ali filtriranje seznama."
 
-#: mainwindow.cpp:1464
+#: mainwindow.cpp:1878
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -1617,28 +1874,31 @@ msgstr ""
 "Vnesite naslov IP ali ime DNS. Počistite vrstico, da dobite seznam načinov "
 "za povezavo."
 
-#: mainwindow.cpp:1467
-#, kde-format
-msgid "Goto Address"
-msgstr "Pojdi na naslov"
+#: mainwindow.cpp:1881
+#, fuzzy, kde-format
+#| msgctxt "@info connection stage"
+#| msgid "Connecting to the server"
+msgctxt "@info:tooltip"
+msgid "Connect to the address"
+msgstr "Povezovanje s strežnikom"
 
-#: mainwindow.cpp:1559
+#: mainwindow.cpp:1998
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Oddaljena namizja"
 
-#: mainwindow.cpp:1588
+#: mainwindow.cpp:2025
 #, kde-format
 msgid "Filter"
 msgstr "Filter"
 
-#: mainwindow.cpp:1641
+#: mainwindow.cpp:2078
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "Oddaljeni računalnik se je morda izklopil ali znova zagnal."
 
-#: mainwindow.cpp:1645
+#: mainwindow.cpp:2082
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2488,68 +2748,68 @@ msgstr ""
 "Izdajatelj: %5\n"
 "Prstni odtis: %6\n"
 
-#: rdp/rdpview.cpp:296
+#: rdp/rdpview.cpp:297
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr ""
 "Za dostop do prehoda in tega sistema sta potrebna uporabniško ime in geslo."
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Za dostop do tega sistema sta potrebna uporabniško ime in geslo."
 
-#: rdp/rdpview.cpp:352
+#: rdp/rdpview.cpp:353
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Dostop do prehoda %1 zahteva uporabniško ime in geslo."
 
-#: rdp/rdpview.cpp:373
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Potrdilo za ta prehod ni znano. Ali želite nadaljevati?"
 
-#: rdp/rdpview.cpp:374
+#: rdp/rdpview.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Potrdilo za ta sistem ni znano. Želite nadaljevati?"
 
-#: rdp/rdpview.cpp:375
+#: rdp/rdpview.cpp:376
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Preveri potrdilo"
 
-#: rdp/rdpview.cpp:380 rdp/rdpview.cpp:412
+#: rdp/rdpview.cpp:381 rdp/rdpview.cpp:413
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Zaponi si to potrdilo"
 
-#: rdp/rdpview.cpp:405
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Potrdilo za ta prehod je spremenjeno. Ali želite nadaljevati?"
 
-#: rdp/rdpview.cpp:406
+#: rdp/rdpview.cpp:407
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Potrdilo za ta sistem je spremenjeno. Želite nadaljevati?"
 
-#: rdp/rdpview.cpp:407
+#: rdp/rdpview.cpp:408
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Potrdilo se je spremenilo"
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2563,50 +2823,50 @@ msgstr ""
 "Novo potrdilo:\n"
 "%2"
 
-#: rdp/rdpview.cpp:460
+#: rdp/rdpview.cpp:461
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "Poverilnice za \"%1\" niso bili sprejete."
 
-#: rdp/rdpview.cpp:463
+#: rdp/rdpview.cpp:464
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr "Preverite poverilnice za prehod RD v nastavitvah gostitelja."
 
-#: rdp/rdpview.cpp:479
+#: rdp/rdpview.cpp:480
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "S tem računom se ne sme prijavljati na daljavo."
 
-#: rdp/rdpview.cpp:480
+#: rdp/rdpview.cpp:481
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "“%1” se morda ne more prijaviti na daljavo."
 
-#: rdp/rdpview.cpp:482 rdp/rdpview.cpp:575 rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:483 rdp/rdpview.cpp:576 rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "Dostop zavrnjen"
 
-#: rdp/rdpview.cpp:485
+#: rdp/rdpview.cpp:486
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr "Prehod ali oddaljeni računalnik je zavrnil to prijavo."
 
-#: rdp/rdpview.cpp:491
+#: rdp/rdpview.cpp:492
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr ""
 "Preverite, ali je račun zaklenjen, onemogočen ali mu je potekla veljavnost."
 
-#: rdp/rdpview.cpp:493
+#: rdp/rdpview.cpp:494
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2617,7 +2877,7 @@ msgstr ""
 "»Uporabniki oddaljenega namizja« (Remote Desktop Users), ali pa se prijavite "
 "z drugim računom."
 
-#: rdp/rdpview.cpp:501
+#: rdp/rdpview.cpp:502
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
@@ -2625,13 +2885,13 @@ msgstr ""
 "Geslo je treba spremeniti, preden ga je mogoče uporabiti za oddaljeno "
 "prijavo."
 
-#: rdp/rdpview.cpp:502
+#: rdp/rdpview.cpp:503
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "Geslo je poteklo"
 
-#: rdp/rdpview.cpp:504
+#: rdp/rdpview.cpp:505
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2641,37 +2901,37 @@ msgstr ""
 "Spremenite geslo tako, da se lokalno prijavite na oddaljeni računalnik, ali "
 "pa prosite njegovega skrbnika, da ga ponastavi."
 
-#: rdp/rdpview.cpp:509
+#: rdp/rdpview.cpp:510
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "Do krmilnika domene Kerberos ni bilo mogoče vzpostaviti povezave."
 
-#: rdp/rdpview.cpp:511
+#: rdp/rdpview.cpp:512
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "Preverite domeno, ki ste jo vnesli ob prijavi."
 
-#: rdp/rdpview.cpp:512
+#: rdp/rdpview.cpp:513
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Povežite se z omrežjem ali VPN-om domene."
 
-#: rdp/rdpview.cpp:517 spice/spiceview.cpp:964 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:518 spice/spiceview.cpp:967 vnc/vncview.cpp:305
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "Za to ime ni bil najden noben naslov IP."
 
-#: rdp/rdpview.cpp:528
+#: rdp/rdpview.cpp:529
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr "Strežnik in KRDC se nista mogla dogovoriti o varnostnem protokolu."
 
-#: rdp/rdpview.cpp:531
+#: rdp/rdpview.cpp:532
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2681,7 +2941,7 @@ msgstr ""
 "Prijava v prehod ni uspela ali pa se strežnik in KRDC nista mogla dogovoriti "
 "o varnostnem protokolu."
 
-#: rdp/rdpview.cpp:535
+#: rdp/rdpview.cpp:536
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2691,7 +2951,7 @@ msgstr ""
 "Za tega gostitelja je NTLM onemogočen. Omogočite ga v nastavitvah "
 "gostitelja, razen če je mogoče vzpostaviti povezavo z domenskim krmilnikom."
 
-#: rdp/rdpview.cpp:538
+#: rdp/rdpview.cpp:539
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2701,19 +2961,19 @@ msgstr ""
 "V nastavitvah gostitelja nastavite varnostno raven TLS na "
 "»Any« (Katerakoli). Strežnik morda ne podpira izbrane ravni."
 
-#: rdp/rdpview.cpp:542
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr "Strežnik zahteva preverjanje pristnosti na ravni omrežja (NLA)."
 
-#: rdp/rdpview.cpp:543
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "Omogočite NLA v varnostnih nastavitvah za tega gostitelja."
 
-#: rdp/rdpview.cpp:561
+#: rdp/rdpview.cpp:562
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2723,13 +2983,13 @@ msgstr ""
 "Preverite nastavitve prehoda RD za tega gostitelja. Prehod “%1” je morda "
 "nedosegljiv ali pa zavrača povezavo."
 
-#: rdp/rdpview.cpp:568
+#: rdp/rdpview.cpp:569
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "Oddaljeni računalnik ni pravočasno dokončal vzpostavljanja seje."
 
-#: rdp/rdpview.cpp:569
+#: rdp/rdpview.cpp:570
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2739,13 +2999,13 @@ msgstr ""
 "Oddaljeni računalnik se morda še zaganja ali pa je močno obremenjen. "
 "Počakajte minuto in se nato znova povežite."
 
-#: rdp/rdpview.cpp:574
+#: rdp/rdpview.cpp:575
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "Prehod ne dovoljuje, da bi se ta račun povezal z “%1”."
 
-#: rdp/rdpview.cpp:577
+#: rdp/rdpview.cpp:578
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2754,7 +3014,7 @@ msgstr ""
 "Poskusite uporabiti polno ime računalnika. Prehodni strežnik ga morda pozna "
 "le pod tem imenom."
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:579
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2764,13 +3024,13 @@ msgstr ""
 "Prosite skrbnika prehoda, da v svojem pravilniku o pooblastilih za vire "
 "omogoči ta račun in računalnik."
 
-#: rdp/rdpview.cpp:582
+#: rdp/rdpview.cpp:583
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "Prehod ne dovoli povezave te naprave."
 
-#: rdp/rdpview.cpp:584
+#: rdp/rdpview.cpp:585
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2780,13 +3040,13 @@ msgstr ""
 "Prosite skrbnika prehoda, naj preveri njegov pravilnik o avtorizaciji "
 "povezave."
 
-#: rdp/rdpview.cpp:587
+#: rdp/rdpview.cpp:588
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "Prehod ni mogel doseči “%1”."
 
-#: rdp/rdpview.cpp:589
+#: rdp/rdpview.cpp:590
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2796,49 +3056,49 @@ msgstr ""
 "Prepričajte se, da oddaljeni računalnik deluje in da ga prehod lahko doseže "
 "pod tem imenom."
 
-#: rdp/rdpview.cpp:593
+#: rdp/rdpview.cpp:594
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "Sprejel je povezavo, nato pa zavrnil začetek seje."
 
-#: rdp/rdpview.cpp:594
+#: rdp/rdpview.cpp:595
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "Seja zavrnjena"
 
-#: rdp/rdpview.cpp:598
+#: rdp/rdpview.cpp:599
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr "Strežnik ni sprejel možnosti, izbranih za tega gostitelja."
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:602
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "Skrbnik ali drug program je prekinil to sejo."
 
-#: rdp/rdpview.cpp:604
+#: rdp/rdpview.cpp:605
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "Skrbnik je to sejo odjavil."
 
-#: rdp/rdpview.cpp:607
+#: rdp/rdpview.cpp:608
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "Povezava seje z oddaljenim računalnikom je bila prekinjena."
 
-#: rdp/rdpview.cpp:614
+#: rdp/rdpview.cpp:615
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr "Povezava je prekinjena, ker se je na to sejo povezal nekdo drug."
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:616
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
@@ -2846,13 +3106,13 @@ msgstr ""
 "Ponovno vzpostavite povezavo, da prevzamete sejo. S tem boste prekinili "
 "povezavo z drugim uporabnikom."
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:619
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "Seja je bila zaprta, ker je bila predolgo nedejavna."
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:620
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2862,13 +3122,13 @@ msgstr ""
 "Za nadaljevanje znova vzpostavite povezavo. Časovno omejitev nedejavnosti "
 "določi skrbnik strežnika."
 
-#: rdp/rdpview.cpp:633
+#: rdp/rdpview.cpp:634
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "Oddaljeni računalnik je prijavil težavo med prijavo."
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:635
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2878,7 +3138,7 @@ msgstr ""
 "Preverite, ali se lahko ta uporabnik prijavi v oddaljeni računalnik in ali "
 "seja ni zasedena."
 
-#: rdp/rdpview.cpp:1020
+#: rdp/rdpview.cpp:1040
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3007,44 +3267,50 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr "Vsi bralniki"
 
-#: remotedesktopsmodel.cpp:112
+#: remotedesktopsmodel.cpp:113
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Zeroconf"
 msgstr "Zeroconf"
 
-#: remotedesktopsmodel.cpp:114
+#: remotedesktopsmodel.cpp:115
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "None"
 msgstr "Brez"
 
-#: remotedesktopsmodel.cpp:130
+#: remotedesktopsmodel.cpp:131
 #, kde-format
 msgctxt "Remove the selected url from the bookarks menu"
 msgid "Remove the bookmark for %1."
 msgstr "Odstrani zaznamek za %1."
 
-#: remotedesktopsmodel.cpp:132
+#: remotedesktopsmodel.cpp:133
 #, kde-format
 msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "Zaznamuj %1."
 
-#: remotedesktopsmodel.cpp:170
+#: remotedesktopsmodel.cpp:167
+#, kde-format
+msgctxt "Header of the connections list, whether the connection is a favorite"
+msgid "Favorite"
+msgstr ""
+
+#: remotedesktopsmodel.cpp:174
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "Oddaljeno namizje"
 
-#: remotedesktopsmodel.cpp:172
+#: remotedesktopsmodel.cpp:176
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "Zadnja povezava"
 
-#: remotedesktopsmodel.cpp:174
+#: remotedesktopsmodel.cpp:178
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3052,13 +3318,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "Obiski"
 
-#: remotedesktopsmodel.cpp:176
+#: remotedesktopsmodel.cpp:180
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "Ustvarjena"
 
-#: remotedesktopsmodel.cpp:178
+#: remotedesktopsmodel.cpp:182
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -3123,7 +3389,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Odpri novo datoteko .vv za ta virtualni stroj."
 
-#: spice/spiceview.cpp:883
+#: spice/spiceview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3133,18 +3399,18 @@ msgstr ""
 "Strežnik je zavrnil geslo v datoteki za povezavo, ki je morda poteklo. "
 "Odprite novo datoteko ali vnesite geslo."
 
-#: spice/spiceview.cpp:885
+#: spice/spiceview.cpp:888
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Potrebna je avtentikacija za povezavo z <b>%1</b>."
 
-#: spice/spiceview.cpp:955
+#: spice/spiceview.cpp:958
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "Vzpostavitev povezave TLS ni uspela."
 
-#: spice/spiceview.cpp:956
+#: spice/spiceview.cpp:959
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3154,13 +3420,13 @@ msgstr ""
 "Preverite, ali strežnik sprejema TLS samo na ločenih vratih in ali je "
 "njegovo potrdilo zaupanja vredno."
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:962
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Strežnik je zavrnil povezavo SPICE."
 
-#: spice/spiceview.cpp:960
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3170,7 +3436,7 @@ msgstr ""
 "Preverite, ali ta vrata pripadajo strežniku SPICE z združljivo različico "
 "protokola."
 
-#: spice/spiceview.cpp:970
+#: spice/spiceview.cpp:973
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3363,22 +3629,22 @@ msgstr "Srednja kakovost (DSL, kabelski modem, hiter internet)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Nizka kakovost (modem, ISDN, počasen internet)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:272
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Dostop do sistem zahteva geslo."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:272
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Overitev ni uspela. Poskusite znova."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:324
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "Overjanje VNC ni uspelo zaradi preštevilnih poskusov overitve."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:327
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3388,20 +3654,20 @@ msgstr ""
 "Počakajte nekaj minut. Strežnik po več neuspelih poskusih za določen čas "
 "onemogoči prijave."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:328
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Nato se znova povežite in previdno vnesite geslo."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:334
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Strežnik zahteva metodo avtentikacije, ki je KRDC ne podpira."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:336
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3429,6 +3695,24 @@ msgid ""
 msgstr ""
 "<html>Sem vnesite naslov.<br /><i>Primer: strežnik_vnc:1 (gostitelj:vrata / "
 "zaslon)</i></html>"
+
+#~ msgid "Scale"
+#~ msgstr "Umeri"
+
+#~ msgid "Scaling Factor"
+#~ msgstr "Faktor"
+
+#~ msgid "Window Mode"
+#~ msgstr "Okenski način"
+
+#~ msgid "Settings"
+#~ msgstr "Nastavitve"
+
+#~ msgid "Stick Toolbar"
+#~ msgstr "Obdrži orodno vrstico"
+
+#~ msgid "Goto Address"
+#~ msgstr "Pojdi na naslov"
 
 #~ msgid ""
 #~ "Automatically grab all keys when entering fullscreen mode and release "
@@ -3748,9 +4032,6 @@ msgstr ""
 
 #~ msgid "Available NX Sessions"
 #~ msgstr "Razpoložljive seje NX"
-
-#~ msgid "Type"
-#~ msgstr "Vrsta"
 
 #~ msgid "Colour Depth"
 #~ msgstr "Barvna globina"
