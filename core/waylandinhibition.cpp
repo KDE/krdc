@@ -63,7 +63,7 @@ public:
 
     void startInhibition(QWindow *window)
     {
-        if (m_inhibitions.contains(window)) {
+        if (!isInitialized() || m_inhibitions.contains(window)) {
             return;
         }
         QPlatformNativeInterface *nativeInterface = qGuiApp->platformNativeInterface();
