@@ -96,6 +96,7 @@ private Q_SLOTS:
 
 private:
     void applyFullscreenState(bool fullscreen);
+    void updateNewConnectionTabCloseButton();
     void updateFullscreenAction(bool fullscreen);
     // Send Keys and capturing shortcuts
     void updateKeyboardActions();

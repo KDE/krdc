@@ -57,6 +57,8 @@
 #include <QScrollBar>
 #include <QSortFilterProxyModel>
 #include <QStatusBar>
+#include <QStyle>
+#include <QTabBar>
 #include <QTabWidget>
 #include <QTableView>
 #include <QTextDocument>
@@ -213,8 +215,10 @@ MainWindow::MainWindow(QWidget *parent)
 
     updateActionStatus(); // disable remote view actions
 
-    if (Settings::openSessions().count() == 0) // just create a new connection tab if there are no open sessions
+    if (Settings::openSessions().count() == 0) { // just create a new connection tab if there are no open sessions
         m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
+        updateNewConnectionTabCloseButton();
+    }
 
     if (Settings::rememberSessions()) // give some time to create and show the window first
         QTimer::singleShot(100, this, &MainWindow::restoreOpenSessions);
@@ -1017,8 +1021,8 @@ void MainWindow::disconnectHost()
 
     if (view) {
         closeRemoteView(view);
-    } else if (m_tabWidget->currentWidget() != m_newConnectionWidget) {
-        // An error tab, whose session is already gone
+    } else {
+        // An error tab, whose session is already gone, or the new connection page
         closeTab(m_tabWidget->currentIndex());
     }
 }
@@ -1066,6 +1070,10 @@ void MainWindow::closeTab(int index)
     QWidget *widget = m_tabWidget->widget(index);
     bool isNewConnectionPage = widget == m_newConnectionWidget;
 
+    if (isNewConnectionPage && m_tabWidget->count() == 1) {
+        return;
+    }
+
     if (!isNewConnectionPage) {
         RemoteView *view = m_remoteViewMap.take(widget);
         if (view) {
@@ -1087,6 +1095,24 @@ void MainWindow::closeTab(int index)
     // if the newConnectionWidget is the only tab and we are fullscreen, switch to window mode
     if (isFullScreen() && m_tabWidget->count() == 1 && m_tabWidget->currentWidget() == m_newConnectionWidget) {
         switchFullscreen();
+    }
+
+    updateNewConnectionTabCloseButton();
+    updateActionStatus();
+}
+
+void MainWindow::updateNewConnectionTabCloseButton()
+{
+    const int index = m_tabWidget->indexOf(m_newConnectionWidget);
+    if (index < 0) {
+        return;
+    }
+
+    QTabBar *tabBar = m_tabWidget->tabBar();
+    const auto side = static_cast<QTabBar::ButtonPosition>(tabBar->style()->styleHint(QStyle::SH_TabBar_CloseButtonPosition, nullptr, tabBar));
+    if (QWidget *closeButton = tabBar->tabButton(index, side)) {
+        // The page is reopened whenever the last tab closes
+        closeButton->setVisible(m_tabWidget->count() > 1);
     }
 }
 
@@ -1547,8 +1573,17 @@ void MainWindow::updateActionStatus()
 
     actionCollection()->action(QStringLiteral("take_screenshot"))->setEnabled(enabled);
     actionCollection()->action(QStringLiteral("host_settings"))->setEnabled(enabled);
-    // Error tabs can still be closed
-    actionCollection()->action(QStringLiteral("disconnect"))->setEnabled(!onNewConnectionPage && m_tabWidget->count() > 0);
+    // Error tabs and the new connection page have no session, so the action only closes them
+    QAction *disconnectAction = actionCollection()->action(QStringLiteral("disconnect"));
+    if (view) {
+        disconnectAction->setText(i18n("Disconnect"));
+        disconnectAction->setIcon(QIcon::fromTheme(QStringLiteral("network-disconnect")));
+    } else {
+        disconnectAction->setText(i18n("Close Tab"));
+        disconnectAction->setIcon(QIcon::fromTheme(QStringLiteral("tab-close")));
+    }
+    // The new connection page is reopened whenever the last tab closes
+    disconnectAction->setEnabled(onNewConnectionPage ? m_tabWidget->count() > 1 : m_tabWidget->count() > 0);
 
     setActionStatus(actionCollection()->action(QStringLiteral("view_only")), enabled, view ? view->supportsViewOnly() : true, view ? view->viewOnly() : false);
 
@@ -1667,6 +1702,7 @@ void MainWindow::updateConfiguration()
     m_tabWidget->tabBar()->setHidden((m_tabWidget->count() <= 1 && !Settings::showTabBar()) || isFullScreen());
     m_tabWidget->setTabPosition((QTabWidget::TabPosition)Settings::tabPosition());
     m_tabWidget->setTabsClosable(Settings::tabCloseButton());
+    updateNewConnectionTabCloseButton();
 
     disconnect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab); // just be sure it is not connected twice
     if (Settings::tabMiddleClick())
@@ -1961,6 +1997,7 @@ void MainWindow::newConnectionPage(bool clearInput)
     else {
         const int index = m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
         m_tabWidget->setCurrentIndex(index);
+        updateNewConnectionTabCloseButton();
     }
     if (clearInput) {
         m_addressInput->clear();
