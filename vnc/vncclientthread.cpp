@@ -565,7 +565,8 @@ void VncClientThread::run()
         m_failureSet = false;
     }
     while (!isInterruptionRequested()) {
-        const int i = WaitForMessage(cl, 500);
+        // WaitForMessage only checks the socket, which may be idle while libvncclient has buffered input.
+        const int i = cl->buffered > 0 ? 1 : WaitForMessage(cl, 500);
         if (isInterruptionRequested() || i < 0) {
             break;
         }
