@@ -1891,11 +1891,13 @@ void RdpSession::initializeDisplay(RdpContext *krdp, DispClientContext *disp)
     if (!krdp || !disp) {
         return;
     }
-    m_display = std::make_unique<RdpDisplay>(krdp, disp);
+    std::lock_guard lock(m_displayMutex);
+    m_display = std::make_unique<RdpDisplay>(krdp, disp, m_requestedDisplaySize);
 }
 
 void RdpSession::destroyDisplay()
 {
+    std::lock_guard lock(m_displayMutex);
     if (m_display) {
         m_display.reset(nullptr);
     }
@@ -1907,7 +1909,13 @@ bool RdpSession::sendResizeEvent(const QSize newSize)
     // Sending it for a fixed-size or multi-monitor session replaces the
     // negotiated monitor layout with NumMonitors=1. Dynamic resize is only
     // enabled and meaningful for MatchWindow sessions.
-    if (!m_display || !m_preferences || m_preferences->resolution() != RdpHostPreferences::Resolution::MatchWindow) {
+    if (!newSize.isValid() || !m_preferences || m_preferences->resolution() != RdpHostPreferences::Resolution::MatchWindow) {
+        return false;
+    }
+
+    std::lock_guard lock(m_displayMutex);
+    m_requestedDisplaySize = newSize;
+    if (!m_display) {
         return false;
     }
 
