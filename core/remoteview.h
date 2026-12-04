@@ -13,6 +13,7 @@
 #include "krdccore_export.h"
 
 #include <QClipboard>
+#include <QHash>
 #include <QMap>
 #include <QPointer>
 #include <QUrl>
@@ -33,6 +34,8 @@
 struct ModifierKey {
     quint32 nativeScanCode;
     quint32 nativeVirtualKey;
+    // Pressed by KRDC for a key typed elsewhere, see sendTypedKey()
+    bool synthesized = false;
 };
 
 class HostPreferences;
@@ -228,24 +231,30 @@ public:
     int typeText(const QString &text);
 
     /**
-     * Whether shortcuts go to the remote desktop instead of the application.
-     * True while connected, not view-only and not released by the user.
-     * @see keyboardReleased()
+     * Whether every key, including shortcuts, goes to the remote desktop.
+     * True while connected, not view-only and the view has keyboard focus.
+     * @see keyboardCapturedChanged()
      */
     bool keyboardCaptured() const;
 
     /**
-     * Whether the user released the keyboard, so shortcuts work locally.
-     * @see setKeyboardReleased()
+     * Sends a key typed on another widget, such as the session's tab, after
+     * the view took focus. Presses Shift on the remote desktop if the key was
+     * typed with it.
      */
-    bool keyboardReleased() const;
+    void sendTypedKey(QKeyEvent *event);
 
     /**
      * Display name of the host key, empty if it is disabled.
      */
     static QString hostKeyName();
 
-    /** Sets the action whose shortcuts stay local during capture if the host key is disabled. */
+    /**
+     * Whether the key event is for the host key, false if it is disabled.
+     */
+    static bool isHostKey(const QKeyEvent *event);
+
+    /** Sets the action whose shortcuts stay local while captured if the host key is disabled. */
     void setFocusControlsAction(QAction *action);
 
     /**
@@ -374,14 +383,6 @@ public Q_SLOTS:
     virtual void setViewOnly(bool viewOnly);
 
     /**
-     * Releases or recaptures the keyboard. The user toggles this with the
-     * host key; focusing or clicking the view recaptures it.
-     * @param released true to handle shortcuts locally
-     * @see keyboardReleased()
-     */
-    void setKeyboardReleased(bool released);
-
-    /**
      * Called to let the backend know it when
      * we switch from/to fullscreen.
      * @param on true when switching to fullscreen,
@@ -457,11 +458,16 @@ Q_SIGNALS:
     void reconnectingChanged(bool reconnecting, const QString &details);
 
     /**
-     * Emitted when the keyboard is released or recaptured.
-     * @param released true if shortcuts are handled locally
-     * @see setKeyboardReleased()
+     * Emitted when keys start or stop going to the remote desktop.
+     * @see keyboardCaptured()
      */
-    void keyboardReleasedChanged(bool released);
+    void keyboardCapturedChanged(bool captured);
+
+    /**
+     * Emitted when the user taps the host key while the keyboard is captured.
+     * The receiver releases the keyboard by moving focus out of the view.
+     */
+    void keyboardReleaseRequested();
 
     /**
      * Emitted when the status of the view changed.
@@ -524,7 +530,8 @@ protected:
      */
     virtual bool hasInputFocus() const;
     /**
-     * Updates the grab that sends desktop shortcuts to the remote desktop.
+     * Updates whether the keyboard is captured, and the grab that sends
+     * desktop shortcuts to the remote desktop while it is.
      */
     void updateKeyboardGrab();
     virtual void handleKeyEvent(QKeyEvent *event) = 0;
@@ -563,6 +570,8 @@ protected:
     QCursor localDefaultCursor() const;
 
     void unpressModifiers();
+    // Releases keys other than modifiers that are still down on the remote desktop
+    void unpressKeys();
 
     QString m_host;
     int m_port;
@@ -602,11 +611,17 @@ private:
     void setKeyboardGrabbed(bool grab);
 
     bool m_hasFocus = false;
-    bool m_keyboardReleased = false;
+    bool m_keyboardCaptured = false; // last state reported by keyboardCapturedChanged()
     bool m_keyboardIsGrabbed = false;
     QPointer<QAction> m_focusControlsAction;
     // Host key press, held back until we know if it is a tap or a modifier
     std::unique_ptr<QKeyEvent> m_pendingHostKey;
+    struct PressedKey {
+        int key;
+        quint32 nativeVirtualKey;
+    };
+    // Keys other than modifiers that are down on the remote desktop, by scan code
+    QHash<quint32, PressedKey> m_pressedKeys;
 
 #ifdef USE_SSH_TUNNEL
 private:

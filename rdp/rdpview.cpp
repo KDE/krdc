@@ -941,13 +941,7 @@ bool RdpView::eventFilter(QObject *watched, QEvent *event)
     if (isMonitorWindow && (event->type() == QEvent::WindowActivate || event->type() == QEvent::WindowDeactivate)) {
         // Monitor windows show the same session, so capture the keyboard
         // there too. Deferred because the active window is not updated yet.
-        const bool activated = event->type() == QEvent::WindowActivate;
-        QTimer::singleShot(0, this, [this, activated]() {
-            if (activated) {
-                setKeyboardReleased(false);
-            }
-            updateKeyboardGrab();
-        });
+        QTimer::singleShot(0, this, &RdpView::updateKeyboardGrab);
     }
     return RemoteView::eventFilter(watched, event);
 }
@@ -1047,6 +1041,7 @@ void RdpView::createMonitorWindows()
             RemoteView::event(event);
         });
         connect(view, &RdpMonitorView::focusLost, this, [this]() {
+            unpressKeys();
             unpressModifiers();
         });
         view->setRemoteCursor(m_remoteCursor);

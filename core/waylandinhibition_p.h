@@ -8,6 +8,9 @@
 
 #include "shortcutinhibition_p.h"
 
+#include <QWidget>
+#include <QWindow>
+
 #include <memory>
 
 class ShortcutsInhibitManager;
@@ -16,14 +19,17 @@ class ShortcutsInhibitor;
 class WaylandInhibition : public ShortcutInhibition
 {
 public:
-    explicit WaylandInhibition(QWindow *window);
+    // Inhibits shortcuts for the window that holds the widget when enabled
+    explicit WaylandInhibition(QWidget *widget);
     ~WaylandInhibition() override;
     bool shortcutsAreInhibited() const override;
     void enableInhibition() override;
     void disableInhibition() override;
 
 private:
-    QWindow *const m_window;
+    QWidget *const m_widget;
+    // Set while enabled. Only a key for the manager, which also drops it if the window is gone.
+    QWindow *m_window = nullptr;
     std::shared_ptr<ShortcutsInhibitManager> m_manager;
 };
 

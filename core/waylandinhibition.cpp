@@ -61,34 +61,42 @@ public:
         }
     }
 
-    void startInhibition(QWindow *window)
+    // A surface can only have one inhibitor, so the views of a window share it.
+    // Returns false if it could not be created.
+    bool startInhibition(QWindow *window)
     {
-        if (!isInitialized() || m_inhibitions.contains(window)) {
-            return;
+        if (auto it = m_inhibitions.find(window); it != m_inhibitions.end()) {
+            ++it->users;
+            return true;
+        }
+        if (!isInitialized()) {
+            return false;
         }
         QPlatformNativeInterface *nativeInterface = qGuiApp->platformNativeInterface();
         if (!nativeInterface) {
-            return;
+            return false;
         }
         auto seat = static_cast<wl_seat *>(nativeInterface->nativeResourceForIntegration("wl_seat"));
         auto surface = static_cast<wl_surface *>(nativeInterface->nativeResourceForWindow("surface", window));
         if (!seat || !surface) {
-            return;
+            return false;
         }
-        m_inhibitions[window].reset(new ShortcutsInhibitor(inhibit_shortcuts(surface, seat)));
-    }
-
-    bool isInhibited(QWindow *window) const
-    {
-        return m_inhibitions.contains(window);
+        m_inhibitions.insert(window, {QSharedPointer<ShortcutsInhibitor>(new ShortcutsInhibitor(inhibit_shortcuts(surface, seat))), 1});
+        return true;
     }
 
     void stopInhibition(QWindow *window)
     {
-        m_inhibitions.remove(window);
+        if (auto it = m_inhibitions.find(window); it != m_inhibitions.end() && --it->users <= 0) {
+            m_inhibitions.erase(it);
+        }
     }
 
-    QHash<QWindow *, QSharedPointer<ShortcutsInhibitor>> m_inhibitions;
+    struct Inhibition {
+        QSharedPointer<ShortcutsInhibitor> inhibitor;
+        int users = 0;
+    };
+    QHash<QWindow *, Inhibition> m_inhibitions;
 };
 
 static std::shared_ptr<ShortcutsInhibitManager> theManager()
@@ -102,26 +110,38 @@ static std::shared_ptr<ShortcutsInhibitManager> theManager()
     return ret;
 }
 
-WaylandInhibition::WaylandInhibition(QWindow *window)
+WaylandInhibition::WaylandInhibition(QWidget *widget)
     : ShortcutInhibition()
-    , m_window(window)
+    , m_widget(widget)
     , m_manager(theManager())
 {
 }
 
-WaylandInhibition::~WaylandInhibition() = default;
+WaylandInhibition::~WaylandInhibition()
+{
+    disableInhibition();
+}
 
 bool WaylandInhibition::shortcutsAreInhibited() const
 {
-    return m_manager->isInhibited(m_window);
+    return m_window != nullptr;
 }
 
 void WaylandInhibition::enableInhibition()
 {
-    m_manager->startInhibition(m_window);
+    if (m_window) {
+        return;
+    }
+    QWindow *window = m_widget->window()->windowHandle();
+    if (window && m_manager->startInhibition(window)) {
+        m_window = window;
+    }
 }
 
 void WaylandInhibition::disableInhibition()
 {
-    m_manager->stopInhibition(m_window);
+    if (m_window) {
+        m_manager->stopInhibition(m_window);
+        m_window = nullptr;
+    }
 }

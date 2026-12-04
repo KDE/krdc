@@ -69,10 +69,28 @@ static const HostKey *configuredHostKey()
     }
 }
 
-static bool isHostKey(const QKeyEvent *event)
+bool RemoteView::isHostKey(const QKeyEvent *event)
 {
     const HostKey *hostKey = configuredHostKey();
     return hostKey && event->nativeVirtualKey() == hostKey->keysym;
+}
+
+static bool isModifierKey(int key)
+{
+    switch (key) {
+    case Qt::Key_Shift:
+    case Qt::Key_Control:
+    case Qt::Key_Meta:
+    case Qt::Key_Alt:
+    case Qt::Key_AltGr:
+    case Qt::Key_Super_L:
+    case Qt::Key_Super_R:
+    case Qt::Key_Hyper_L:
+    case Qt::Key_Hyper_R:
+        return true;
+    default:
+        return false;
+    }
 }
 
 const RemoteView::NativeKey *RemoteView::nativeKey(Qt::Key key)
@@ -228,7 +246,7 @@ RemoteView::RemoteView(QWidget *parent)
 
 #ifdef HAVE_WAYLAND
     if (qGuiApp->platformName() == QLatin1String("wayland")) {
-        m_inhibition.reset(new WaylandInhibition(window()->windowHandle()));
+        m_inhibition.reset(new WaylandInhibition(this));
     }
 #endif
 }
@@ -311,7 +329,6 @@ void RemoteView::setStatus(RemoteView::RemoteStatus s)
     m_status = s;
     if (m_status != Connected) {
         m_pendingHostKey.reset();
-        setKeyboardReleased(false);
     }
     updateKeyboardGrab();
     Q_EMIT statusChanged(m_status);
@@ -478,7 +495,8 @@ void RemoteView::setViewOnly(bool viewOnly)
     if (viewOnly) {
         setCursor(localDefaultCursor());
         m_pendingHostKey.reset();
-        setKeyboardReleased(false);
+        unpressKeys();
+        unpressModifiers();
     } else {
         showLocalCursor(m_localCursorState);
     }
@@ -487,48 +505,17 @@ void RemoteView::setViewOnly(bool viewOnly)
 
 bool RemoteView::keyboardCaptured() const
 {
-    return m_status == Connected && !m_viewOnly && !m_keyboardReleased;
-}
-
-bool RemoteView::keyboardReleased() const
-{
-    return m_keyboardReleased;
-}
-
-void RemoteView::setKeyboardReleased(bool released)
-{
-    if (m_keyboardReleased == released) {
-        return;
-    }
-    m_keyboardReleased = released;
-    // Don't count a host key that is still held as a new tap
-    m_pendingHostKey.reset();
-
-    if (released) {
-        // Don't leave modifiers stuck on the remote desktop
-        unpressModifiers();
-    }
-    updateKeyboardGrab();
-    Q_EMIT keyboardReleasedChanged(released);
+    return m_status == Connected && !m_viewOnly && hasInputFocus();
 }
 
 void RemoteView::updateKeyboardGrab()
 {
-    bool grab = keyboardCaptured() && hasInputFocus();
-    if (grab) {
-        switch (Settings::systemShortcuts()) {
-        case Settings::EnumSystemShortcuts::Remote:
-            break;
-        case Settings::EnumSystemShortcuts::FullScreen:
-            grab = window()->isFullScreen();
-            break;
-        default:
-            grab = false;
-            break;
-        }
+    const bool captured = keyboardCaptured();
+    setKeyboardGrabbed(captured);
+    if (m_keyboardCaptured != captured) {
+        m_keyboardCaptured = captured;
+        Q_EMIT keyboardCapturedChanged(captured);
     }
-
-    setKeyboardGrabbed(grab);
 }
 
 bool RemoteView::hasInputFocus() const
@@ -583,14 +570,8 @@ void RemoteView::setZoomFactor(qreal factor)
 void RemoteView::switchFullscreen(bool on)
 {
     Q_UNUSED(on);
-    // The view moves to another window, so grab again
+    // The view may move to another window, so grab again
     setKeyboardGrabbed(false);
-#ifdef HAVE_WAYLAND
-    // fullscreen mode moves the widget to a temporary window, reinitialize inhibitor
-    if (qGuiApp->platformName() == QLatin1String("wayland")) {
-        m_inhibition.reset(new WaylandInhibition(window()->windowHandle()));
-    }
-#endif
     updateKeyboardGrab();
 }
 
@@ -738,10 +719,6 @@ QCursor RemoteView::localDefaultCursor() const
 void RemoteView::focusInEvent(QFocusEvent *event)
 {
     m_hasFocus = true;
-    // Recapture the keyboard, except when a menu closes: it may have released it
-    if (event->reason() != Qt::PopupFocusReason) {
-        setKeyboardReleased(false);
-    }
     updateKeyboardGrab();
 
     QWidget::focusInEvent(event);
@@ -755,6 +732,7 @@ void RemoteView::focusOutEvent(QFocusEvent *event)
 
     // A held-back host key was never sent, just drop it
     m_pendingHostKey.reset();
+    unpressKeys();
     unpressModifiers();
 
     QWidget::focusOutEvent(event);
@@ -766,7 +744,7 @@ bool RemoteView::event(QEvent *event)
     case QEvent::KeyPress:
     case QEvent::KeyRelease: {
         auto keyEvent = static_cast<QKeyEvent *>(event);
-        if (m_status == Connected && isHostKey(keyEvent)) {
+        if (keyboardCaptured() && isHostKey(keyEvent)) {
             if (m_pendingHostKey && keyEvent->isAutoRepeat()) {
                 return true;
             }
@@ -778,7 +756,8 @@ bool RemoteView::event(QEvent *event)
             }
             if (m_pendingHostKey) {
                 // Tapped
-                setKeyboardReleased(!m_keyboardReleased);
+                m_pendingHostKey.reset();
+                Q_EMIT keyboardReleaseRequested();
                 return true;
             }
         } else {
@@ -843,10 +822,6 @@ bool RemoteView::eventFilter(QObject *obj, QEvent *event)
     } else if (event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonDblClick || event->type() == QEvent::Wheel) {
         // Host key + click: send it as a modifier
         flushPendingHostKey();
-        if (event->type() != QEvent::Wheel) {
-            // A click recaptures the keyboard
-            setKeyboardReleased(false);
-        }
     }
 
     return QWidget::eventFilter(obj, event);
@@ -855,30 +830,47 @@ bool RemoteView::eventFilter(QObject *obj, QEvent *event)
 void RemoteView::forwardKeyEvent(QKeyEvent *event)
 {
     const int key = event->key();
-    switch (key) {
-    case Qt::Key_Shift:
-    case Qt::Key_Control:
-    case Qt::Key_Meta:
-    case Qt::Key_Alt:
-    case Qt::Key_AltGr:
-    case Qt::Key_Super_L:
-    case Qt::Key_Super_R:
-    case Qt::Key_Hyper_L:
-    case Qt::Key_Hyper_R:
+    if (isModifierKey(key)) {
         if (event->type() == QEvent::KeyPress) {
             ModifierKey modifierToAdd = {event->nativeScanCode(), event->nativeVirtualKey()};
             m_modifiers[key] = modifierToAdd;
-        } else if (m_modifiers.contains(key)) {
-            m_modifiers.remove(key);
+        } else if (const auto pressed = m_modifiers.constFind(key); pressed != m_modifiers.cend()) {
+            const ModifierKey modifier = *pressed;
+            m_modifiers.erase(pressed);
+            if (modifier.synthesized) {
+                // Release the key KRDC pressed, which may be the other one of a left/right pair
+                QKeyEvent release(QEvent::KeyRelease, key, event->modifiers(), modifier.nativeScanCode, modifier.nativeVirtualKey, 0);
+                handleKeyEvent(&release);
+                return;
+            }
         } else {
             unpressModifiers();
         }
-        break;
-    default:
-        break;
+    } else if (const quint32 scanCode = event->nativeScanCode()) {
+        if (event->type() == QEvent::KeyPress) {
+            m_pressedKeys.insert(scanCode, {key, event->nativeVirtualKey()});
+        } else if (!m_pressedKeys.remove(scanCode)) {
+            // Pressed while focus was elsewhere, such as Enter on the session's tab
+            return;
+        }
     }
 
     handleKeyEvent(event);
+}
+
+void RemoteView::sendTypedKey(QKeyEvent *event)
+{
+    if (!keyboardCaptured()) {
+        return;
+    }
+    // The Shift press went to the other widget, so the remote desktop needs its own
+    if (event->modifiers().testFlag(Qt::ShiftModifier) && !m_modifiers.contains(Qt::Key_Shift)) {
+        const NativeKey *shift = nativeKey(Qt::Key_Shift);
+        QKeyEvent press(QEvent::KeyPress, Qt::Key_Shift, Qt::ShiftModifier, shift->scanCode, shift->keysym, 0);
+        handleKeyEvent(&press);
+        m_modifiers[Qt::Key_Shift] = {shift->scanCode, shift->keysym, true};
+    }
+    forwardKeyEvent(event);
 }
 
 void RemoteView::flushPendingHostKey()
@@ -969,6 +961,15 @@ void RemoteView::remoteClipboardChanged(QMimeData *data)
 
     data->setData(QLatin1String(s_clipboardSourceMime), QByteArray::number(m_clipboardSourceId));
     m_clipboard->setMimeData(data, QClipboard::Clipboard);
+}
+
+void RemoteView::unpressKeys()
+{
+    const auto keys = std::exchange(m_pressedKeys, {});
+    for (auto it = keys.cbegin(); it != keys.cend(); ++it) {
+        QKeyEvent event(QEvent::KeyRelease, it->key, Qt::NoModifier, it.key(), it->nativeVirtualKey, 0, QString(), false, 1, QInputDevice::primaryKeyboard());
+        handleKeyEvent(&event);
+    }
 }
 
 void RemoteView::unpressModifiers()

@@ -363,7 +363,7 @@ The shortcuts are <keycombo action="simul">&Ctrl;<keycap>+</keycap></keycombo>,
 <keycombo action="simul">&Ctrl;<keycap>-</keycap></keycombo> and
 <keycombo action="simul">&Ctrl;<keycap>0</keycap></keycombo>.
 <keycombo action="simul">&Ctrl;<keycap>9</keycap></keycombo> toggles
-<guimenuitem>Fit to Window</guimenuitem>. Press the host key first when the
+<guimenuitem>Fit to Window</guimenuitem>. Tap the host key first when the
 remote desktop has focus.</para></listitem>
 </varlistentry>
 <varlistentry>
@@ -373,10 +373,9 @@ Clipboard sharing is also suppressed while this option is enabled.
 Click the button again to resume controlling the remote desktop.</para></listitem>
 </varlistentry>
 <varlistentry>
-<term><guibutton>Send Shortcuts to Remote Desktop</guibutton></term>
-<listitem><para>Shows whether keyboard shortcuts go to the remote desktop. Click it
-to use the next shortcut on your own computer, like pressing the host key, and
-again to send shortcuts to the remote desktop. See
+<term><guibutton>Keyboard</guibutton></term>
+<listitem><para>Checked while your keys go to the remote desktop, which is while
+it has focus. Its tooltip says where keys go. Click it to switch. See
 <xref linkend="keyboard-input"/>.</para></listitem>
 </varlistentry>
 <varlistentry>
@@ -431,22 +430,36 @@ what happens to the remote session depends on the server.</para></listitem>
 <sect1 id="keyboard-input">
 <title>Keyboard shortcuts</title>
 
-<para>While a remote desktop has focus, &krdc; sends keyboard shortcuts to it.
-To use a shortcut on your own computer, press the
-<firstterm>host key</firstterm> (right &Ctrl; by default) and then the
-shortcut. To cancel, press the host key again or click the remote
-desktop. The <guibutton>Send Shortcuts to Remote Desktop</guibutton> button
-on the toolbar shows which way shortcuts go and does the same as the host
-key. Menus and toolbar tooltips show the shortcuts of &krdc;, and the tooltips
-remind you to press the host key first during a session. You can change the
-shortcuts in
-<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure Keyboard Shortcuts…</guimenuitem></menuchoice>.</para>
+<para>While the remote desktop has focus, every key goes to it, including
+shortcuts such as <keycombo action="simul">&Alt;&Tab;</keycombo> and those of
+&krdc;. Otherwise every key works on your own computer. The
+<guibutton>Keyboard</guibutton> button on the toolbar is checked in the first
+case, and a short message says which applies whenever it changes. Your system may still keep a
+few shortcuts for itself.</para>
 
-<para>To focus &krdc;'s controls, including the floating toolbar in full screen
-mode, tap the host key and press
-<keycombo action="simul">&Ctrl;&Alt;<keycap>Home</keycap></keycombo> by default.
-If the host key is disabled, press the shortcut directly. To change it, look
-for <guimenuitem>Focus Session Controls</guimenuitem> in the shortcut settings.</para>
+<para>Tap the <firstterm>host key</firstterm> (right &Ctrl; by default) to switch
+the keyboard between the remote desktop and your own computer. Tapping it moves
+focus to the <guibutton>Keyboard</guibutton> button, and tapping it again
+anywhere in &krdc; moves focus back to the remote desktop of the current tab.
+For example, tap the host key, press <keycombo action="simul">&Ctrl;&Tab;</keycombo>
+to switch tabs, and tap the host key again. Held with other keys, the host key
+works like any other key.</para>
+
+<para>You can also click the remote desktop, type on its tab, press
+<keycap>Enter</keycap> there, or move focus to it with &Tab; or <keycap>F6</keycap>.
+Click outside it to use the keyboard on your own computer. When you switch back
+to &krdc; from another window, focus waits on the session's tab, so you can tap
+the host key, type or click to continue.</para>
+
+<para>Menus and toolbar tooltips show the shortcuts of &krdc;, and the tooltips
+remind you to tap the host key first while the remote desktop has focus. You can
+change the shortcuts in
+<menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure Keyboard Shortcuts…</guimenuitem></menuchoice>,
+and the host key in the general settings. If the host key is disabled, press
+<keycombo action="simul">&Ctrl;&Alt;<keycap>Home</keycap></keycombo> instead
+to focus &krdc;'s controls, including the floating toolbar in full screen mode.
+To change that shortcut, look for <guimenuitem>Focus Session Controls</guimenuitem>
+in the shortcut settings.</para>
 
 <para>Use <keycap>F6</keycap> and <keycombo action="simul">&Shift;<keycap>F6</keycap></keycombo>
 to move between areas of the window, and &Tab; and
@@ -459,10 +472,6 @@ or <menuchoice><guimenu>File</guimenu><guimenuitem>Go to Address</guimenuitem></
 to focus the address field. To switch tabs, use <keycombo action="simul">&Ctrl;&Tab;</keycombo>
 or <keycombo action="simul">&Ctrl;&Shift;&Tab;</keycombo>. The <guimenu>Session</guimenu>
 menu also has <guimenuitem>Next Tab</guimenuitem> and <guimenuitem>Previous Tab</guimenuitem>.</para>
-
-<para>Desktop shortcuts such as
-<keycombo action="simul">&Alt;&Tab;</keycombo> are only sent in full screen
-mode. You can change this and the host key in the general settings.</para>
 </sect1>
 
 <sect1 id="bookmarks">

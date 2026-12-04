@@ -74,6 +74,7 @@
 #include <array>
 #include <memory>
 #include <optional>
+#include <functional>
 #include <utility>
 
 namespace
@@ -181,14 +182,77 @@ protected:
         const QString toolTip =
             i18nc("@info:tooltip %1 is the tooltip of an action, %2 its shortcut", "%1 (%2)", action->toolTip(), action->shortcut().toString(QKeySequence::NativeText))
             + QLatin1Char('\n')
-            + (hostKey.isEmpty() ? i18nc("@info:tooltip", "In a remote desktop session, the shortcut goes to the remote desktop.")
-                                 : i18nc("@info:tooltip %1 is the name of a key, such as Right Ctrl", "In a remote desktop session, press %1 first.", hostKey));
+            + (hostKey.isEmpty() ? i18nc("@info:tooltip", "While the remote desktop has focus, the shortcut goes to it.")
+                                 : i18nc("@info:tooltip %1 is the name of a key, such as Right Ctrl", "While the remote desktop has focus, tap %1 first.", hostKey));
         QToolTip::showText(static_cast<QHelpEvent *>(event)->globalPos(), toolTip, button);
         return true;
     }
 
 private:
     QWidget *m_window;
+};
+
+// Notices taps of the host key in a window: a press and release with no other key or click in between.
+// The view handles taps itself while it has focus; this lets them work everywhere else.
+class HostKeyTaps : public QObject
+{
+public:
+    HostKeyTaps(QWidget *window, std::function<void()> tapped)
+        : QObject(window)
+        , m_window(window)
+        , m_tapped(std::move(tapped))
+    {
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        switch (event->type()) {
+        case QEvent::ShortcutOverride:
+        case QEvent::KeyPress:
+        case QEvent::KeyRelease: {
+            // Only the first delivery, not the copies propagated to parents
+            QWidget *receiver = QApplication::focusWidget() ? QApplication::focusWidget() : QApplication::activeWindow();
+            if (watched != receiver || !receiver || receiver->window() != m_window) {
+                break;
+            }
+            const auto *keyEvent = static_cast<QKeyEvent *>(event);
+            if (!RemoteView::isHostKey(keyEvent)) {
+                // A shortcut takes its key before the KeyPress, but not before the ShortcutOverride
+                if (event->type() != QEvent::KeyRelease) {
+                    m_pending = false;
+                }
+                break;
+            }
+            if (keyEvent->isAutoRepeat() || event->type() == QEvent::ShortcutOverride) {
+                break;
+            }
+            if (event->type() == QEvent::KeyPress) {
+                // With another modifier down it is a combination
+                const Qt::KeyboardModifiers own = keyEvent->key() == Qt::Key_Control ? Qt::ControlModifier
+                    : keyEvent->key() == Qt::Key_Alt                                 ? Qt::AltModifier
+                    : keyEvent->key() == Qt::Key_Meta                                ? Qt::MetaModifier
+                                                                                     : Qt::NoModifier;
+                m_pending = (keyEvent->modifiers() & ~(own | Qt::KeypadModifier)) == Qt::NoModifier;
+            } else if (std::exchange(m_pending, false)) {
+                m_tapped();
+            }
+            break;
+        }
+        case QEvent::MouseButtonPress:
+        case QEvent::Wheel:
+            m_pending = false;
+            break;
+        default:
+            break;
+        }
+        return false;
+    }
+
+private:
+    QWidget *m_window;
+    std::function<void()> m_tapped;
+    bool m_pending = false;
 };
 }
 
@@ -205,14 +269,12 @@ MainWindow::MainWindow(QWidget *parent)
 {
     loadAllPlugins();
 
-    // Migrate GrabAllKeysOnFullscreen to SystemShortcuts
+    // Every key goes to the remote desktop while it has focus, so these settings are gone
     KConfigGroup generalGroup = Settings::self()->config()->group(QStringLiteral("General"));
-    if (generalGroup.hasKey("GrabAllKeysOnFullscreen")) {
-        if (!generalGroup.readEntry("GrabAllKeysOnFullscreen", true) && !generalGroup.hasKey("SystemShortcuts")) {
-            Settings::setSystemShortcuts(Settings::EnumSystemShortcuts::Local);
-        }
+    if (generalGroup.hasKey("GrabAllKeysOnFullscreen") || generalGroup.hasKey("SystemShortcuts")) {
         generalGroup.deleteEntry("GrabAllKeysOnFullscreen");
-        Settings::self()->save();
+        generalGroup.deleteEntry("SystemShortcuts");
+        generalGroup.sync();
     }
 
     setupActions();
@@ -250,7 +312,14 @@ MainWindow::MainWindow(QWidget *parent)
     }
 
     qApp->installEventFilter(new ShortcutToolTips(this));
-    connect(qApp, &QApplication::focusChanged, this, &MainWindow::updateKeyboardHint);
+    // Tapping the host key outside the remote desktop sends keys to it again
+    qApp->installEventFilter(new HostKeyTaps(this, [this]() {
+        RemoteView *view = currentRemoteView();
+        if (view && !view->keyboardCaptured() && view->status() == RemoteView::Connected && !view->viewOnly() && !QApplication::activePopupWidget()) {
+            view->setFocus(Qt::ShortcutFocusReason);
+        }
+    }));
+    connect(qApp, &QApplication::focusChanged, this, &MainWindow::updateKeyboardState);
 
     connect(m_tabWidget, &QTabWidget::currentChanged, this, &MainWindow::tabChanged);
 
@@ -274,7 +343,7 @@ MainWindow::MainWindow(QWidget *parent)
 
 MainWindow::~MainWindow()
 {
-    disconnect(qApp, &QApplication::focusChanged, this, &MainWindow::updateKeyboardHint);
+    disconnect(qApp, &QApplication::focusChanged, this, &MainWindow::updateKeyboardState);
 }
 
 void MainWindow::setupActions()
@@ -430,19 +499,21 @@ void MainWindow::setupActions()
     zoomMenu->addAction(zoomOutAction);
     zoomMenu->addAction(actualSizeAction);
 
-    // Checked while shortcuts go to the remote desktop; unchecking it is like tapping the host key
+    // Checked while keys go to the remote desktop, which is while it has focus. Its tooltip says where keys go.
     QAction *captureAction = actionCollection()->addAction(QStringLiteral("capture_shortcuts"));
     captureAction->setCheckable(true);
     captureAction->setIcon(QIcon::fromTheme(QStringLiteral("preferences-desktop-keyboard-shortcut")));
-    captureAction->setText(i18n("Send Shortcuts to Remote Desktop"));
-    captureAction->setIconText(i18nc("@action:button", "Capture Shortcuts"));
+    captureAction->setText(i18n("Send Keyboard to Remote Desktop"));
+    captureAction->setIconText(i18nc("@action:button", "Keyboard"));
     connect(captureAction, &QAction::triggered, this, [this](bool capture) {
-        if (RemoteView *view = currentRemoteView()) {
-            view->setKeyboardReleased(!capture);
-            if (capture) {
-                view->setFocus();
+        if (capture) {
+            if (RemoteView *view = currentRemoteView()) {
+                view->setFocus(Qt::OtherFocusReason);
             }
+        } else {
+            releaseSessionKeyboard();
         }
+        updateKeyboardActions();
     });
 
     // Icon only on toolbars with text beside icons, so the toolbar fits small windows
@@ -511,16 +582,6 @@ void MainWindow::setupActions()
     connect(m_bookmarkManager, &BookmarkManager::openUrl, this, &MainWindow::newConnection);
     connect(m_bookmarkManager, &BookmarkManager::editBookmark, this, [this](const QString &address, const QString &name, const QUrl &url) {
         showSettingsDialog(url.toString(), address, name);
-    });
-
-    // Releasing the keyboard is only good for one shortcut
-    connect(actionCollection(), &KActionCollection::actionTriggered, this, [this, captureAction, focusControlsAction](QAction *action) {
-        if (action == captureAction || action == focusControlsAction) {
-            return; // These actions handle keyboard release themselves.
-        }
-        if (RemoteView *view = currentRemoteView()) {
-            view->setKeyboardReleased(false);
-        }
     });
 }
 
@@ -694,8 +755,12 @@ void MainWindow::openConnection(const QUrl &newUrl,
 
     connect(view, &RemoteView::framebufferSizeChanged, this, &MainWindow::resizeTabWidget);
     connect(view, &RemoteView::statusChanged, this, &MainWindow::statusChanged);
-    connect(view, &RemoteView::keyboardReleasedChanged, this, &MainWindow::updateKeyboardHint);
-    connect(view, &RemoteView::keyboardReleasedChanged, this, &MainWindow::updateKeyboardActions);
+    connect(view, &RemoteView::keyboardCapturedChanged, this, &MainWindow::updateKeyboardState);
+    connect(view, &RemoteView::keyboardReleaseRequested, this, [this, view]() {
+        if (view == currentRemoteView()) {
+            releaseSessionKeyboard();
+        }
+    });
     connect(view, &RemoteView::disconnected, this, &MainWindow::disconnectHost);
     connect(view, &RemoteView::connectionError, this, [this, view](const ConnectionError &error) {
         handleConnectionError(view, error);
@@ -905,28 +970,6 @@ void MainWindow::statusChanged(RemoteView::RemoteStatus status)
         iconName = QStringLiteral("krdc");
         message = i18n("Connected to %1", host);
 
-        if (!m_keyboardHintShown && view == currentRemoteView() && view->keyboardCaptured()) {
-            m_keyboardHintShown = true;
-            const QString hostKey = RemoteView::hostKeyName();
-            const auto shortcuts = actionCollection()->action(QStringLiteral("focus_session_controls"))->shortcuts();
-            const auto firstShortcut = std::find_if(shortcuts.cbegin(), shortcuts.cend(), [](const QKeySequence &shortcut) {
-                return !shortcut.isEmpty();
-            });
-            QString hint;
-            if (firstShortcut != shortcuts.cend()) {
-                const QString shortcut = firstShortcut->toString(QKeySequence::NativeText);
-                hint = hostKey.isEmpty() ? i18nc("@info", "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls.", shortcut)
-                                         : i18nc("@info %1 is a key such as Right Ctrl, %2 is a shortcut",
-                                                 "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls.",
-                                                 hostKey,
-                                                 shortcut);
-            } else {
-                hint = hostKey.isEmpty() ? i18nc("@info", "Shortcuts go to the remote desktop.")
-                                         : i18nc("@info %1 is a key such as Right Ctrl", "Tap %1 to use a shortcut on this computer.", hostKey);
-            }
-            m_overlayMessage->showMessage(hint, 8000);
-        }
-
         // when started with command line fullscreen argument
         if (m_switchFullscreenWhenConnected) {
             m_switchFullscreenWhenConnected = false;
@@ -946,8 +989,8 @@ void MainWindow::statusChanged(RemoteView::RemoteStatus status)
 
     m_tabWidget->setTabIcon(m_tabWidget->indexOf(m_remoteViewMap.key(view)), QIcon::fromTheme(iconName));
     if (view == currentRemoteView()) {
-        // Shortcuts are only captured while connected
-        updateKeyboardActions();
+        // The keyboard is only captured while connected
+        updateKeyboardState();
     }
     if (Settings::showStatusBar())
         statusBar()->showMessage(message);
@@ -991,6 +1034,10 @@ void MainWindow::applyFullscreenState(bool fullscreen)
     }
     m_fullscreenActive = fullscreen;
     QScopedValueRollback<bool> updatingFullscreen(m_updatingFullscreen, true);
+
+    // Keys go to the remote desktop while it has focus, so only give it focus if it had it
+    RemoteView *currentView = currentRemoteView();
+    const bool keyboardLocal = currentView && currentView->status() == RemoteView::Connected && !currentView->viewOnly() && !currentView->keyboardCaptured();
 
     if (!fullscreen) {
         // Leaving full screen mode
@@ -1057,7 +1104,11 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         updateFullscreenAction(true);
         showRemoteViewToolbar();
     }
-    focusCurrentPage(Qt::OtherFocusReason);
+    if (keyboardLocal) {
+        releaseSessionKeyboard();
+    } else {
+        focusCurrentPage(Qt::OtherFocusReason);
+    }
     updateActionStatus();
 }
 
@@ -1130,9 +1181,6 @@ void MainWindow::focusNextArea(bool forward)
 
 void MainWindow::focusSessionControls()
 {
-    if (RemoteView *view = currentRemoteView()) {
-        view->setKeyboardReleased(true);
-    }
     // An RDP session can also request this from a secondary full-screen window.
     if (!isActiveWindow()) {
         activateWindow();
@@ -1157,6 +1205,56 @@ void MainWindow::focusSessionControls()
     focusNextArea(true);
 }
 
+void MainWindow::releaseSessionKeyboard()
+{
+    // An RDP session can also request this from a secondary full-screen window.
+    if (!isActiveWindow()) {
+        activateWindow();
+    }
+    // The full-screen toolbar slides in when one of its buttons takes focus
+    QAction *captureAction = actionCollection()->action(QStringLiteral("capture_shortcuts"));
+    if (QToolBar *toolbar = sessionToolbar(); toolbar && toolbar->isVisible()) {
+        if (QWidget *button = toolbar->widgetForAction(captureAction); button && button->isVisible()) {
+            button->setFocus(Qt::ShortcutFocusReason);
+            return;
+        }
+    }
+    if (QWidget *anchor = sessionFocusAnchor()) {
+        anchor->setFocus(Qt::ShortcutFocusReason);
+    }
+}
+
+QWidget *MainWindow::sessionFocusAnchor() const
+{
+    QTabBar *tabBar = m_tabWidget->tabBar();
+    return tabBar->isVisible() ? tabBar : m_tabWidget->currentWidget();
+}
+
+QString MainWindow::keyboardLocalMessage() const
+{
+    const QString hostKey = RemoteView::hostKeyName();
+    return hostKey.isEmpty() ? i18nc("@info", "Keys go to this computer. Click the remote desktop to send keys to it.")
+                             : i18nc("@info %1 is the name of a key, such as Right Ctrl",
+                                     "Keys go to this computer. Tap %1 or click the remote desktop to send keys to it.",
+                                     hostKey);
+}
+
+QString MainWindow::keyboardCapturedMessage() const
+{
+    const QString hostKey = RemoteView::hostKeyName();
+    if (!hostKey.isEmpty()) {
+        return i18nc("@info %1 is the name of a key, such as Right Ctrl", "Keys go to the remote desktop. Tap %1 to use them on this computer.", hostKey);
+    }
+    const auto shortcuts = actionCollection()->action(QStringLiteral("focus_session_controls"))->shortcuts();
+    const auto shortcut = std::find_if(shortcuts.cbegin(), shortcuts.cend(), [](const QKeySequence &shortcut) {
+        return !shortcut.isEmpty();
+    });
+    if (shortcut != shortcuts.cend()) {
+        return i18nc("@info %1 is a shortcut", "Keys go to the remote desktop. Press %1 to use them on this computer.", shortcut->toString(QKeySequence::NativeText));
+    }
+    return i18nc("@info", "Keys go to the remote desktop. Click outside it to use them on this computer.");
+}
+
 void MainWindow::minimizeFullScreen()
 {
     for (RemoteView *view : std::as_const(m_remoteViewMap)) {
@@ -1175,6 +1273,8 @@ QScrollArea *MainWindow::createScrollArea(QWidget *parent, RemoteView *remoteVie
     scrollArea->setFrameStyle(QFrame::NoFrame);
     scrollArea->setBackgroundColor(Settings::backgroundColor());
     scrollArea->setWidget(remoteView);
+    // Typing here goes to the session, see eventFilter()
+    scrollArea->installEventFilter(this);
 
     return scrollArea;
 }
@@ -1248,7 +1348,7 @@ void MainWindow::detachRemoteView(RemoteView *view)
         switchFullscreen();
     }
     updateActionStatus();
-    updateKeyboardHint();
+    updateKeyboardState();
 }
 
 void MainWindow::closeRemoteView(RemoteView *view)
@@ -1576,6 +1676,26 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
             }
         }
     }
+    // Typing on a session's tab, or its page while tabs are hidden, sends the keys to it.
+    // Enter only moves focus into it. Other keys keep working as usual.
+    if (event->type() == QEvent::KeyPress && (watched == m_tabWidget->tabBar() || watched == m_tabWidget->currentWidget())
+        && static_cast<QWidget *>(watched)->hasFocus()) {
+        auto *keyEvent = static_cast<QKeyEvent *>(event);
+        RemoteView *view = currentRemoteView();
+        if (view && view->status() == RemoteView::Connected && !view->viewOnly()) {
+            const auto modifiers = keyEvent->modifiers() & ~(Qt::KeypadModifier | Qt::GroupSwitchModifier);
+            const bool enter = (keyEvent->key() == Qt::Key_Return || keyEvent->key() == Qt::Key_Enter) && modifiers == Qt::NoModifier;
+            const QString text = keyEvent->text();
+            const bool typing = (modifiers & ~Qt::ShiftModifier) == Qt::NoModifier && !text.isEmpty() && text.at(0).isPrint();
+            if (enter || typing) {
+                view->setFocus(Qt::OtherFocusReason);
+                if (typing) {
+                    view->sendTypedKey(keyEvent);
+                }
+                return true;
+            }
+        }
+    }
     if (event->type() == QEvent::KeyPress && watched == m_tabWidget->tabBar()
         && (m_tabWidget->tabPosition() == QTabWidget::West || m_tabWidget->tabPosition() == QTabWidget::East)) {
         const auto *keyEvent = static_cast<QKeyEvent *>(event);
@@ -1675,16 +1795,31 @@ void MainWindow::clipboardSharing(bool clipboardSharing)
     saveHostPrefs();
 }
 
-void MainWindow::updateKeyboardHint()
+void MainWindow::updateKeyboardState()
 {
-    const RemoteView *view = currentRemoteView();
-    if (view && view->hasFocus() && view->keyboardReleased()) {
+    updateKeyboardActions();
+
+    // Announce what the user did, not menus or other windows taking focus for a while
+    RemoteView *view = currentRemoteView();
+    const bool captured = view && view->keyboardCaptured();
+    if (!isActiveWindow() || QApplication::activePopupWidget() || captured == m_keyboardAnnouncedCaptured) {
+        return;
+    }
+    m_keyboardAnnouncedCaptured = captured;
+    const bool parked = std::exchange(m_keyboardParked, false);
+
+    if (captured) {
+        m_overlayMessage->showMessage(keyboardCapturedMessage(), 4000);
+    } else if (view && view->status() == RemoteView::Connected && !view->viewOnly()) {
         const QString hostKey = RemoteView::hostKeyName();
-        m_overlayMessage->showMessage(
-            hostKey.isEmpty() ? i18nc("@info", "Keyboard released for one shortcut. Click the remote desktop to cancel.")
-                              : i18nc("@info %1 is the name of a key, such as Right Ctrl",
-                                      "Keyboard released for one shortcut. Press %1 or click the remote desktop to cancel.",
-                                      hostKey));
+        QString message;
+        if (parked) {
+            message = hostKey.isEmpty() ? i18nc("@info", "Type or click to send keys to the remote desktop.")
+                                        : i18nc("@info %1 is the name of a key, such as Right Ctrl", "Tap %1, type or click to send keys to the remote desktop.", hostKey);
+        } else {
+            message = keyboardLocalMessage();
+        }
+        m_overlayMessage->showMessage(message, 4000);
     } else {
         m_overlayMessage->hide();
     }
@@ -1888,16 +2023,12 @@ void MainWindow::updateKeyboardActions()
     const bool captured = view && view->keyboardCaptured();
     captureAction->setEnabled(enabled && view->status() == RemoteView::Connected);
     captureAction->setChecked(captured);
-    const QString hostKey = RemoteView::hostKeyName();
     if (captured) {
-        captureAction->setToolTip(hostKey.isEmpty() ? i18nc("@info:tooltip", "Shortcuts go to the remote desktop. Click to use one on this computer.")
-                                                    : i18nc("@info:tooltip %1 is the name of a key, such as Right Ctrl",
-                                                            "Shortcuts go to the remote desktop. Click or press %1 to use one on this computer.",
-                                                            hostKey));
-    } else if (enabled && view->keyboardReleased()) {
-        captureAction->setToolTip(i18nc("@info:tooltip", "The next shortcut works on this computer. Click to send shortcuts to the remote desktop again."));
+        captureAction->setToolTip(keyboardCapturedMessage());
     } else {
-        captureAction->setToolTip(i18nc("@info:tooltip", "Send shortcuts such as Ctrl+C to the remote desktop instead of this application"));
+        captureAction->setToolTip(captureAction->isEnabled()
+                                      ? keyboardLocalMessage()
+                                      : i18nc("@info:tooltip", "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop while it has focus"));
     }
 }
 
@@ -2006,7 +2137,7 @@ void MainWindow::updateConfiguration()
     for (RemoteView *view : std::as_const(m_remoteViewMap)) {
         view->updateConfiguration();
     }
-    updateKeyboardHint();
+    updateKeyboardState();
 }
 
 void MainWindow::quit(bool systemEvent)
@@ -2089,6 +2220,16 @@ void MainWindow::changeEvent(QEvent *event)
             applyFullscreenState(nowFullScreen);
         }
     } else if (event->type() == QEvent::ActivationChange) {
+        // Don't capture the keyboard again when the window comes back, so Alt+Tab keeps
+        // working until the user types or clicks into the session.
+        if (!isActiveWindow()) {
+            RemoteView *view = currentRemoteView();
+            QWidget *anchor = sessionFocusAnchor();
+            if (view && anchor && focusWidget() == view && view->status() == RemoteView::Connected && !view->viewOnly()) {
+                anchor->setFocus(Qt::ActiveWindowFocusReason);
+                m_keyboardParked = true;
+            }
+        }
         // Some window managers restore a minimized full-screen window by
         // activating it without exposing a useful WindowStateChange. Check
         // on the next event-loop iteration, once the active state is final.
@@ -2147,7 +2288,7 @@ void MainWindow::tabChanged(int index)
     setCaption(tabTitle == i18n("New Connection") ? QString() : tabTitle);
 
     updateActionStatus();
-    updateKeyboardHint();
+    updateKeyboardState();
 }
 
 QWidget *MainWindow::newConnectionWidget()

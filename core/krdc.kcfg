@@ -27,17 +27,8 @@
     <entry name="FullscreenOnConnect" type="Bool">
       <default>false</default>
     </entry>
-    <entry name="SystemShortcuts" type="Enum">
-      <label>When desktop shortcuts such as Alt+Tab are sent to the remote desktop.</label>
-      <choices>
-        <choice name="Local"/>
-        <choice name="FullScreen"/>
-        <choice name="Remote"/>
-      </choices>
-      <default>FullScreen</default>
-    </entry>
     <entry name="HostKey" type="Enum">
-      <label>Key that releases the keyboard from the remote desktop.</label>
+      <label>Key that switches the keyboard between the remote desktop and this computer.</label>
       <choices>
         <choice name="RightCtrl"/>
         <choice name="RightAlt"/>

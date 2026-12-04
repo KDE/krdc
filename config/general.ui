@@ -150,7 +150,7 @@
       <item row="0" column="0" colspan="2">
        <widget class="QLabel" name="keyboardLabel">
         <property name="text">
-         <string>Shortcuts are sent to the remote desktop while it has focus.</string>
+         <string>While the remote desktop has focus, every key goes to it, including shortcuts such as Alt+Tab.</string>
         </property>
         <property name="wordWrap">
          <bool>true</bool>
@@ -158,38 +158,6 @@
        </widget>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="systemShortcutsLabel">
-        <property name="text">
-         <string>Send system shortcuts like Alt+Tab:</string>
-        </property>
-        <property name="buddy">
-         <cstring>kcfg_SystemShortcuts</cstring>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QComboBox" name="kcfg_SystemShortcuts">
-        <property name="toolTip">
-         <string>Also send desktop shortcuts such as Alt+Tab or Meta. Your system may still keep some for itself.</string>
-        </property>
-        <item>
-         <property name="text">
-          <string>Never</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Only in full screen mode</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Always</string>
-         </property>
-        </item>
-       </widget>
-      </item>
-      <item row="2" column="0">
        <widget class="QLabel" name="hostKeyLabel">
         <property name="text">
          <string>Host key:</string>
@@ -199,10 +167,10 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="1">
+      <item row="1" column="1">
        <widget class="QComboBox" name="kcfg_HostKey">
         <property name="toolTip">
-         <string>Press this key to use the next shortcut on this computer. Combined with other keys it works as normal.</string>
+         <string>Tap this key to switch the keyboard between the remote desktop and this computer. Combined with other keys it works as normal.</string>
         </property>
         <item>
          <property name="text">

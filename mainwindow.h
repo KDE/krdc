@@ -84,7 +84,8 @@ private Q_SLOTS:
     void showLocalCursor(bool showLocalCursor);
     void scale(bool scale);
     void updateActionStatus();
-    void updateKeyboardHint();
+    // Updates the keyboard actions and announces when keys start or stop going to the remote desktop
+    void updateKeyboardState();
     void updateConfiguration();
     void tabChanged(int index);
     QWidget *newConnectionWidget();
@@ -101,6 +102,14 @@ private:
     QToolBar *sessionToolbar() const;
     void focusNextArea(bool forward);
     void focusSessionControls();
+    // Releases the keyboard by moving focus from the remote desktop to the Keyboard button
+    void releaseSessionKeyboard();
+    // Where focus waits for the user to come back to the session: its tab, or the page if tabs are hidden
+    QWidget *sessionFocusAnchor() const;
+    // What to say when keys go to the remote desktop, with how to get them back
+    QString keyboardCapturedMessage() const;
+    // What to say when keys go to this computer, with how to send them to the remote desktop
+    QString keyboardLocalMessage() const;
     void focusCurrentPage(Qt::FocusReason reason);
     void showConnectionContextMenu(QTableView *table, const QContextMenuEvent &event);
     void addConnectionListOptions(QMenu &menu);
@@ -171,7 +180,8 @@ private:
     MinimizePixel *m_minimizePixel = nullptr;
 
     OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations
-    bool m_keyboardHintShown = false; // host key hint is shown once per run
+    bool m_keyboardAnnouncedCaptured = false; // whether the last keyboard message said keys go to the remote desktop
+    bool m_keyboardParked = false; // focus left the remote desktop because the window was deactivated
     int m_insertTabIndex = -1; // where newConnection() puts its tab, for reconnecting in place
     QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
 };
