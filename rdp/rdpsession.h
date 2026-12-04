@@ -7,6 +7,7 @@
 
 #include <atomic>
 #include <memory>
+#include <mutex>
 #include <thread>
 
 #include <QHash>
@@ -248,7 +249,11 @@ private:
     } m_context;
 
     std::unique_ptr<RdpClipboard> m_clipboard;
+    // Shared between the GUI and FreeRDP threads.
+    std::mutex m_displayMutex;
     std::unique_ptr<RdpDisplay> m_display;
+    // Handed to the display channel once it connects.
+    QSize m_requestedDisplaySize;
     std::unique_ptr<RdpGraphics> m_graphics;
 #ifdef HAVE_RDPDR_HOTPLUG
     std::unique_ptr<RdpRemovableDrives> m_removableDrives;

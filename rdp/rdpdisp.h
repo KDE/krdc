@@ -14,6 +14,7 @@ struct RdpContext;
 /* Simple timer implementation: QTimers can only be used with threads started with QThread */
 #include <atomic>
 #include <chrono>
+#include <mutex>
 #include <thread>
 
 class RdpDisplayTimer
@@ -54,19 +55,26 @@ class RdpDisplay : public QObject
     Q_OBJECT
 
 public:
-    RdpDisplay(RdpContext *krdp, DispClientContext *dispctx);
+    RdpDisplay(RdpContext *krdp, DispClientContext *dispctx, const QSize requestedSize);
     ~RdpDisplay();
 
     static UINT onDisplayControlCaps(DispClientContext *disp, UINT32 maxNumMonitors, UINT32 maxMonitorAreaFactorA, UINT32 maxMonitorAreaFactorB);
 
+    // Held until the server sends its caps, which Windows does only after logon.
     bool sendResizeEvent(const QSize newSize);
 
 private:
+    void onCapsReceived();
+    QSize desktopSize() const;
+
     RdpContext *m_krdp;
     DispClientContext *m_dispctx = nullptr;
     RdpDisplayTimer m_updateTimer;
 
-    QSize m_lastSize;
+    std::mutex m_mutex;
+    bool m_capsReceived = false;
+    QSize m_requestedSize;
+    QSize m_lastSentSize;
     UINT16 m_lastSentDesktopOrientation = 0;
     UINT32 m_lastSentDesktopScaleFactor = 0;
     UINT32 m_lastSentDeviceScaleFactor = 0;
