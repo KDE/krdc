@@ -284,7 +284,11 @@ as Authors, publish date, the abstract, and Keywords -->
 >[nomusuari@]servidor[:port]</userinput
 >, després premeu <keycap
 >Retorn</keycap
-> o feu clic al botó de fletxa al costat de l'adreça. El protocol ja està seleccionat, així que no l'anteposeu a aquest camp.</para
+> o feu clic al botó <guibutton
+>Connecta</guibutton
+>. Una adreça que comenci per un protocol, com <userinput
+>rdp://megan</userinput
+>, selecciona aquest protocol.</para
 ></step>
 <step
 ><para
@@ -362,7 +366,17 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >La pàgina de connexió també llista les adreces d'interès, l'historial de connexions i els serveis <acronym
 >VNC</acronym
-> anunciats a la xarxa local mitjançant Zeroconf. Escriure en el camp d'adreça filtra aquesta llista. Podeu seleccionar una connexió llistada i utilitzar <guimenuitem
+> anunciats a la xarxa local mitjançant Zeroconf. Escriure en el camp d'adreça filtra aquesta llista. Feu doble clic en una connexió llistada per connectar-se, o utilitzeu <guimenuitem
+>Connecta</guimenuitem
+> des del seu menú contextual. Des del camp d'adreça, premeu <keycap
+>&Down;</keycap
+> per a moure's dins la llista, després <keycap
+>Retorn</keycap
+> per connectar-vos o la tecla <keycap
+>Menu</keycap
+> per al menú contextual. Feu clic amb el botó dret a les capçaleres de la columna per a triar quines columnes es mostren. El plafó <guilabel
+>Escriptoris remotes</guilabel
+> proporciona una altra manera de trobar les connexions desades i descobertes.Podeu seleccionar una connexió llistada i utilitzar <guimenuitem
 >Connecta</guimenuitem
 > des del seu menú contextual. El plafó <guilabel
 >Escriptoris remots</guilabel
@@ -470,7 +484,13 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->D'esquerra a dreta, la barra d'eines conté els botons següents:</para>
+>D'esquerra a dreta, la barra d'eines conté els botons següents. El menú <guimenu
+>Sessió</guimenu
+> conté els mateixos controls, juntament amb <guimenuitem
+>Mostra el cursor local</guimenuitem
+>, que mostra un punter del ratolí local per ajudar a fer un seguiment de la seva posició sobre l'escriptori remot, i <guimenuitem
+>Configuració del servidor…</guimenuitem
+> per a la connexió actual.</para>
 
 <variablelist>
 <varlistentry>
@@ -486,27 +506,37 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Pantalla completa</guibutton
+>Zoom</guibutton
 ></term>
 <listitem
 ><para
->Mostra l'escriptori remot a pantalla completa. El botó canvia al <guibutton
->Mode de finestra</guibutton
->, que torna a la finestra normal. A pantalla completa utilitzeu la barra d'eines flotant per accedir als controls de sessió. <guimenuitem
->Enganxa la barra d'eines</guimenuitem
-> la manté visible, i <guimenuitem
->Minimitza la finestra de pantalla completa</guimenuitem
-> dona accés a l'escriptori local.</para
-></listitem>
-</varlistentry>
-<varlistentry>
-<term
-><guibutton
->Captura de pantalla</guibutton
-></term>
-<listitem
-><para
->Copia una imatge de l'escriptori remot al porta-retalls local. Enganxeu-lo a un editor d'imatges o a una altra aplicació per a desar-lo.</para
+>Trieu la mida que es mostra de l'escriptori remot. El botó mostra el nivell d'ampliació actual i obre el menú de zoom; els seus botons a banda i banda redueixen i amplien. <guimenuitem
+>Ajusta a la finestra</guimenuitem
+> escala l'escriptori remot a l'àrea de la finestra disponible; el &krdc; recorda opcions separades per als modes de finestra i pantalla completa. <guimenuitem
+>Amplia</guimenuitem
+>, <guimenuitem
+>Redueix</guimenuitem
+> i <guimenuitem
+>Mida real</guimenuitem
+> la mostra a una mida fixa, des del 25% al 400%, la qual el &krdc; recorda per a cada servidor. El zoom només canvia la mida de la imatge que es mostra i afegeix barres de desplaçament quan cal. Mai canvia la resolució remota: quan això segueix la finestra, com amb la <guilabel
+>Mida actual de la finestra</guilabel
+> amb la resolució <acronym
+>SPICE</acronym
+> i la <acronym
+>RDP</acronym
+>, es manté coincident amb la finestra. Les dreceres són <keycombo action="simul"
+>&Ctrl;<keycap
+>+</keycap
+></keycombo
+>, <keycombo action="simul"
+>&Ctrl;<keycap
+>-</keycap
+></keycombo
+> i <keycombo action="simul"
+>&Ctrl;<keycap
+>0</keycap
+></keycombo
+>. Mentre que les dreceres van a l'escriptori remot, fan zoom a les seves aplicacions; primer premeu la tecla de servidor per a fer zoom a l'escriptori remot.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -517,6 +547,58 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 >Observa l'escriptori remot sense enviar l'entrada del teclat ni la del ratolí. La compartició del porta-retalls també se suprimeix mentre aquesta opció està activada. Torneu a fer clic al botó per a reprendre el control de l'escriptori remot.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Enviament de dreceres a l'escriptori remot</guibutton
+></term>
+<listitem
+><para
+>Mostra si les dreceres de teclat van a l'escriptori remot. Feu-hi clic per utilitzar la drecera següent del vostre ordinador, com prémer la tecla de servidor, i de nou per enviar dreceres a l'escriptori remot. Vegeu <xref linkend="keyboard-input"/>.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Enviament de tecles</guibutton
+></term>
+<listitem
+><para
+><guimenuitem
+>Teclegeu text del porta-retalls</guimenuitem
+> escriu el text del porta-retalls a l'escriptori remot, per a les pantalles d'inici de sessió i altres llocs on l'enganxament no funciona. No inclou un salt de línia al final, i abans el &krdc; preguntarà quan el text tingui diverses línies, ja que cada salt de línia prem <keycap
+>Retorn</keycap
+>. Els servidors <acronym
+>VNC</acronym
+> i <acronym
+>RDP</acronym
+> que accepten l'entrada Unicode, poden escriure qualsevol caràcter. En cas contrari, només es poden escriure els caràcters d'un teclat nord-americà US, i l'escriptori remot ha d'utilitzar aquesta disposició.</para>
+<para
+>Les altres entrades envien una combinació de tecles que el vostre propi ordinador gestiona d'una altra manera: <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Supr</keycap
+></keycombo
+>, <keycap
+>Meta</keycap
+> o <keycap
+>Impr Pant</keycap
+>. El submenú <guisubmenu
+>Terminal Virtual</guisubmenu
+> envia <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>F1</keycap
+></keycombo
+> a <keycap
+>F12</keycap
+>, que commuta les consoles al Linux. Podeu assignar dreceres a aquestes en <menuchoice
+><guimenu
+>Configuració</guimenu
+><guimenuitem
+>Configura les dreceres de teclat…</guimenuitem
+></menuchoice
+>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -534,21 +616,27 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Cursor local</guibutton
+>Captura de pantalla</guibutton
 ></term>
 <listitem
 ><para
->Mostra un punter de ratolí local per ajudar a fer un seguiment de la seva posició a l'escriptori remot. Torneu a fer clic al botó per a desactivar aquesta opció.</para
+>Copia una imatge de l'escriptori remot al porta-retalls local. Enganxeu-lo a un editor d'imatges o a una altra aplicació per a desar-lo.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
 <term
 ><guibutton
->Escala</guibutton
+>Pantalla completa</guibutton
 ></term>
 <listitem
 ><para
->Escala la imatge remota per a ajustar-la a l'àrea de finestra disponible. Desactiveu aquesta opció per a veure l'escriptori sense escalar. El &krdc; recorda les opcions d'escalat separades per als modes de finestra i pantalla completa. Això canvia la mida de la imatge que es mostra, en lloc de la resolució de l'escriptori remot.</para
+>Mostra l'escriptori remot a pantalla completa. El botó canvia a <guibutton
+>Surt del mode de pantalla completa</guibutton
+>, que torna a la finestra normal. A pantalla completa, hi ha una barra d'eines flotant a la part superior de la pantalla que té els mateixos controls. <guimenuitem
+>Mantén visible la barra d'eines</guimenuitem
+> atura la seva ocultació, i <guimenuitem
+>Minimitza la finestra de pantalla completa</guimenuitem
+> dona accés a l'escriptori local.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -574,7 +662,15 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >Per utilitzar una drecera al vostre ordinador, premeu la <firstterm
 >tecla de servidor</firstterm
-> (&Ctrl; dreta de manera predeterminada) i després la drecera. Per cancel·lar, torneu a prémer la tecla de servidor o feu clic a l'escriptori remot.</para>
+> (&Ctrl; dreta de manera predeterminada) i després la drecera. Per cancel·lar, torneu a prémer la tecla de servidor o feu clic a l'escriptori remot. El botó <guibutton
+>Envia dreceres a l'escriptori remot</guibutton
+> de la barra d'eines mostra la manera com van les dreceres i fa el mateix que la tecla de servidor. Els menús i els consells d'eina de la barra d'eines mostren les dreceres del &krdc;, i els consells d'eina us recorden que primer premeu la tecla de servidor durant una sessió. Podeu canviar les dreceres a <menuchoice
+><guimenu
+>Configuració</guimenu
+><guimenuitem
+>Configura les dreceres de teclat…</guimenuitem
+></menuchoice
+>.</para>
 
 <para
 >Les dreceres d'escriptori com ara <keycombo action="simul"
@@ -622,7 +718,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ><guimenuitem
 >Historial</guimenuitem
 ></menuchoice
-> i apareixen a la llista de connexions. Feu clic amb el botó dret a una entrada desada a la llista per a connectar-la, canviar-ne el nom, canviar-ne la configuració o suprimir-la.</para>
+> i apareixen a la llista de connexions. Feu clic amb el botó dret a una entrada desada a la llista per a connectar-la, canviar-ne el nom, canviar-ne la configuració, marcar-la com a preferida o suprimir-la.</para>
 
 <para
 >Per a una connexió de les adreces d'interès, el diàleg de configuració també pot editar el seu <guilabel

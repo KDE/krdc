@@ -296,9 +296,13 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Insira o endereço do servidor no formato <userinput
 >[nome_de_usuário@]host[:porta]</userinput
-> e, em seguida, pressione <keycap
+>, depois pressione <keycap
 >Enter</keycap
-> ou clique no botão de seta ao lado do endereço. O protocolo já está selecionado, portanto, não o inclua no início deste campo.</para
+> ou clique em <guibutton
+>Conectar</guibutton
+>. Um endereço que começa com um protocolo, como <userinput
+>rdp://megan</userinput
+>, seleciona esse protocolo.</para
 ></step>
 <step
 ><para
@@ -376,11 +380,17 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >A página de conexões também lista favoritos, histórico de conexões e serviços <acronym
 >VNC</acronym
-> anunciados na rede local via Zeroconf. Digitar no campo de endereço filtra essa lista. Você pode selecionar uma conexão listada e usar a opção <guimenuitem
+> anunciados na rede local por meio do Zeroconf. Digitar no campo de endereço filtra essa lista. Clique duas vezes em uma conexão listada para conectar-se, ou selecione <guimenuitem
 >Conectar</guimenuitem
-> no menu de contexto. O painel <guilabel
+> no menu de contexto correspondente. No campo de endereço, pressione a tecla <keycap
+>Seta para baixo</keycap
+> para acessar a lista; em seguida, pressione <keycap
+>Enter</keycap
+> para conectar-se ou a tecla <keycap
+>Menu</keycap
+> para abrir o menu de contexto. Clique com o botão direito nos cabeçalhos das colunas para escolher quais colunas serão exibidas. O painel <guilabel
 >Áreas de trabalho remotas</guilabel
-> oferece outra maneira de encontrar conexões salvas e descobertas.</para>
+> oferece outra forma de encontrar conexões salvas ou detectadas.</para>
 </sect1>
 
 <sect1 id="connection">
@@ -484,7 +494,13 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Da esquerda para a direita, a barra de ferramentas contém os seguintes botões:</para>
+>Da esquerda para a direita, a barra de ferramentas contém os seguintes botões. O menu <guimenu
+>Sessão</guimenu
+> reúne os mesmos controles, além de <guimenuitem
+>Mostrar cursor local</guimenuitem
+> — que exibe um ponteiro de mouse local para ajudar a acompanhar sua posição sobre a área de trabalho remota — e <guimenuitem
+>Configurações do host…</guimenuitem
+> para a conexão atual.</para>
 
 <variablelist>
 <varlistentry>
@@ -500,27 +516,37 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Tela cheia</guibutton
+>Zoom</guibutton
 ></term>
 <listitem
 ><para
->Exiba a área de trabalho remota em tela cheia. O botão muda para <guibutton
->Modo de janela</guibutton
->, que retorna à janela normal. Em tela cheia, use a barra de ferramentas flutuante para acessar os controles da sessão. A opção <guimenuitem
->Fixar barra de ferramentas</guimenuitem
-> a mantém visível, e <guimenuitem
->Minimizar janela em tela cheia</guimenuitem
-> permite acessar sua área de trabalho local.</para
-></listitem>
-</varlistentry>
-<varlistentry>
-<term
-><guibutton
->Captura de tela</guibutton
-></term>
-<listitem
-><para
->Copia uma imagem da área de trabalho remota para a área de transferência local. Cole-a em um editor de imagens ou em outro aplicativo para salvá-la.</para
+>Escolha o tamanho de exibição da área de trabalho remota. O botão exibe o nível de zoom atual e abre o menu de zoom; os botões em ambos os lados servem para reduzir ou ampliar a visualização. A opção <guimenuitem
+>Ajustar à Janela</guimenuitem
+> redimensiona a área de trabalho remota para ocupar a área disponível na janela; o &krdc; memoriza configurações distintas para os modos de janela e tela cheia. As opções <guimenuitem
+>Ampliar</guimenuitem
+>, <guimenuitem
+>Reduzir</guimenuitem
+> e <guimenuitem
+>Tamanho real</guimenuitem
+> exibem a área de trabalho em um tamanho fixo — variando de 25% a 400% —, configuração que o &krdc; armazena individualmente para cada host. O zoom altera apenas o tamanho da imagem exibida e adiciona barras de rolagem, quando necessário. Ele nunca altera a resolução remota: nos casos em que a resolução acompanha a janela — como no protocolo <acronym
+>SPICE</acronym
+> ou ao utilizar a opção <guilabel
+>Tamanho real da janela</guilabel
+> no <acronym
+>RDP</acronym
+> —, ela permanece ajustada à janela. Os atalhos são <keycombo action="simul"
+>&Ctrl;<keycap
+>+</keycap
+></keycombo
+>, <keycombo action="simul"
+>&Ctrl;<keycap
+>-</keycap
+></keycombo
+> e <keycombo action="simul"
+>&Ctrl;<keycap
+>0</keycap
+></keycombo
+>. Embora esses atalhos sejam enviados para a área de trabalho remota, eles acabam afetando o zoom dos aplicativos nela contidos; para aplicar o zoom à própria área de trabalho remota, pressione primeiro a tecla de host.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -531,6 +557,58 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 >Visualiza a área de trabalho remota sem enviar comandos de teclado ou mouse. O compartilhamento da área de transferência também é desativado enquanto essa opção estiver habilitada. Clique no botão novamente para retomar o controle da área de trabalho remota.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Enviar atalhos para a área de trabalho remota</guibutton
+></term>
+<listitem
+><para
+>Indica se os atalhos de teclado são enviados para a área de trabalho remota. Clique para usar o próximo atalho no seu próprio computador — como ao pressionar a tecla de host — e clique novamente para enviar os atalhos para a área de trabalho remota. Consulte <xref linkend="keyboard-input"/>.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Enviar teclas</guibutton
+></term>
+<listitem
+><para
+><guimenuitem
+>Digitar texto da área de transferência</guimenuitem
+> digita o conteúdo da sua área de transferência na área de trabalho remota — útil para telas de login e outros locais onde a operação de colar não funciona. Uma quebra de linha ao final é omitida; além disso, o &krdc; solicita confirmação caso o texto contenha várias linhas, uma vez que cada quebra de linha equivale a pressionar a tecla <keycap
+>Enter</keycap
+>. Servidores <acronym
+>VNC</acronym
+> e <acronym
+>RDP</acronym
+> que aceitam entrada Unicode permitem a digitação de qualquer caractere. Caso contrário, apenas caracteres presentes em um teclado com layout dos EUA podem ser digitados, e a área de trabalho remota deve estar configurada com esse mesmo layout.</para>
+<para
+>As outras opções enviam uma combinação de teclas que, de outra forma, seria processada pelo seu próprio computador: <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Del</keycap
+></keycombo
+>, <keycap
+>Meta</keycap
+> ou <keycap
+>Print</keycap
+>. O submenu <guisubmenu
+>Terminal virtual</guisubmenu
+> envia as combinações de <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>F1</keycap
+></keycombo
+> a <keycap
+>F12</keycap
+>, que alternam entre os consoles no Linux. Você pode atribuir atalhos a essas opções em <menuchoice
+><guimenu
+>Configurações</guimenu
+><guimenuitem
+>Configurar atalhos de teclado…</guimenuitem
+></menuchoice
+>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -548,21 +626,27 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Cursor local</guibutton
+>Captura de tela</guibutton
 ></term>
 <listitem
 ><para
->Mostra um ponteiro do mouse local para ajudar a acompanhar sua posição na área de trabalho remota. Clique no botão novamente para desativar essa opção.</para
+>Copia uma imagem da área de trabalho remota para a área de transferência local. Cole-a em um editor de imagens ou em outro aplicativo para salvá-la.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
 <term
 ><guibutton
->Escalonar</guibutton
+>Tela cheia</guibutton
 ></term>
 <listitem
 ><para
->Redimensiona a imagem remota para caber na área disponível da janela. Desative esta opção para visualizar a área de trabalho sem redimensionamento. O &krdc; memoriza configurações de redimensionamento distintas para os modos de janela e tela cheia. Isso altera o tamanho da imagem exibida, e não a resolução da área de trabalho remota.</para
+>Exibe a área de trabalho remota em tela cheia. O botão muda para <guibutton
+>Sair da tela cheia</guibutton
+>, o que retorna à janela normal. No modo de tela cheia, uma barra de ferramentas flutuante na parte superior da tela contém os mesmos controles. A opção <guimenuitem
+>Manter barra de ferramentas visível</guimenuitem
+> impede que ela seja ocultada, e <guimenuitem
+>Minimizar janela em tela cheia</guibutton
+> permite acessar sua área de trabalho local.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -586,9 +670,17 @@ as Authors, publish date, the abstract, and Keywords -->
 >Enquanto uma área de trabalho remota estiver em foco, todos os atalhos de teclado são enviados para ela, incluindo os atalhos do &krdc;.</para>
 
 <para
->Para usar um atalho em seu próprio computador, pressione a <firstterm
+>Para usar um atalho no seu próprio computador, pressione a <firstterm
 >tecla host</firstterm
-> (&Ctrl; direito, por padrão) e, em seguida, o atalho. Para cancelar, pressione a tecla host novamente ou clique na área de trabalho remota.</para>
+> (por padrão, a tecla &Ctrl; direita) e, em seguida, o atalho. Para cancelar, pressione a tecla host novamente ou clique na área de trabalho remota. O botão <guibutton
+>Enviar atalhos para a área de trabalho remota</guibutton
+>, presente na barra de ferramentas, indica para onde os atalhos são direcionados e desempenha a mesma função que a tecla host. Os menus e as dicas de ferramentas exibem os atalhos do &krdc;; além disso, as dicas de ferramentas lembram você de pressionar a tecla host primeiro durante uma sessão. Você pode alterar os atalhos em <menuchoice
+><guimenu
+>Configurações</guimenu
+><guimenuitem
+>Configurar atalhos de teclado…</guimenuitem
+></menuchoice
+>.</para>
 
 <para
 >Atalhos de área de trabalho, como <keycombo action="simul"
@@ -636,7 +728,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ><guimenuitem
 >Histórico</guimenuitem
 ></menuchoice
-> e aparecem na lista de conexões. Clique com o botão direito em um item salvo na lista para conectar, renomear, alterar as configurações ou excluí-lo.</para>
+> e aparecem na lista de conexões. Clique com o botão direito em um item salvo na lista para conectar, renomear, alterar as configurações, marcá-lo como favorito ou excluí-lo.</para>
 
 <para
 >Para uma conexão salva nos favoritos, a caixa de diálogo de configurações também permite editar seu <guilabel

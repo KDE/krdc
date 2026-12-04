@@ -280,11 +280,15 @@ as Authors, publish date, the abstract, and Keywords -->
 ></step>
 <step
 ><para
->Voer het serveradres in in de vorm <userinput
+>Voer het serveradres in volgens de indeling <userinput
 >[gebruikersnaam@]host[:poort]</userinput
 > en druk vervolgens op <keycap
 >Enter</keycap
-> of klik op de pijlknop naast het adres. Het protocol is al geselecteerd; voeg dit dus niet toe aan het begin van het veld.</para
+> of klik op <guibutton
+>Verbinden</guibutton
+>. Een adres dat begint met een protocol, zoals <userinput
+>rdp://megan</userinput
+>, selecteert dat specifieke protocol.</para
 ></step>
 <step
 ><para
@@ -362,11 +366,17 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >De verbindingspagina toont ook bladwijzers, de verbindingsgeschiedenis en <acronym
 >VNC</acronym
->-diensten die via Zeroconf op het lokale netwerk worden aangeboden. Door in het adresveld te typen, filtert u deze lijst. U kunt een verbinding uit de lijst selecteren en de optie <guimenuitem
+>-diensten die via Zeroconf op het lokale netwerk worden aangeboden. Door tekst in het adresveld te typen, kunt u deze lijst filteren. Dubbelklik op een verbinding in de lijst om verbinding te maken, of kies <guimenuitem
 >Verbinden</guimenuitem
-> in het contextmenu gebruiken. Het paneel <guilabel
->Extern bureaublad</guilabel
-> biedt een andere manier om opgeslagen en gevonden verbindingen te vinden.</para>
+> in het contextmenu. Druk in het adresveld op de toets <keycap
+>Pijl-omlaag</keycap
+> om naar de lijst te gaan; druk vervolgens op <keycap
+>Enter</keycap
+> om verbinding te maken of op de toets <keycap
+>Menu</keycap
+> om het contextmenu te openen. Klik met de rechtermuisknop op de kolomkoppen om te bepalen welke kolommen worden weergegeven. Het paneel <guilabel
+>Externe bureaubladen</guilabel
+> biedt een andere manier om opgeslagen en gevonden verbindingen terug te vinden.</para>
 </sect1>
 
 <sect1 id="connection">
@@ -470,7 +480,13 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Van links naar rechts bevat de werkbalk de volgende knoppen:</para>
+>Van links naar rechts bevat de werkbalk de volgende knoppen. Het menu <guimenu
+>Sessie</guimenu
+> bevat dezelfde bedieningselementen, evenals <guimenuitem
+>Lokale cursor tonen</guimenuitem
+> — waarmee een lokale muisaanwijzer wordt weergegeven om de positie ervan op het externe bureaublad beter te kunnen volgen — en <guimenuitem
+>Hostinstellingen…</guimenuitem
+> voor de huidige verbinding.</para>
 
 <variablelist>
 <varlistentry>
@@ -486,27 +502,37 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Volledig scherm</guibutton
+>Zoomen</guibutton
 ></term>
 <listitem
 ><para
->Geef het externe bureaublad op volledig scherm weer. De knop verandert in <guibutton
->Venstermodus</guibutton
->; hiermee keert u terug naar de normale vensterweergave. Gebruik in de modus voor volledig scherm de zwevende werkbalk voor toegang tot de sessiebediening. Met <guimenuitem
->Werkbalk vastzetten</guimenuitem
-> blijft de werkbalk zichtbaar, en met <guimenuitem
->Venster voor volledig scherm minimaliseren</guimenuitem
-> krijgt u toegang tot uw lokale bureaublad.</para
-></listitem>
-</varlistentry>
-<varlistentry>
-<term
-><guibutton
->Schermafdruk</guibutton
-></term>
-<listitem
-><para
->Kopieer een afbeelding van het extern bureaublad naar het lokale klembord. Plak deze in een afbeeldingseditor of een andere toepassing om de afbeelding op te slaan.</para
+>Bepaal hoe groot het externe bureaublad wordt weergegeven. De knop toont het huidige zoomniveau en opent het zoommenu; de knoppen aan weerszijden ervan dienen om uit en in te zoomen. <guimenuitem
+>Passend in venster</guimenuitem
+> schaalt het externe bureaublad naar de beschikbare vensterruimte; &krdc; onthoudt afzonderlijke instellingen voor de venstermodus en de modus voor volledig scherm. <guimenuitem
+>Inzoomen</guimenuitem
+>, <guimenuitem
+>Uitzoomen</guimenuitem
+> en <guimenuitem
+>Werkelijke grootte</guimenuitem
+> tonen het bureaublad op een vaste schaal, variërend van 25% tot 400%. &krdc; onthoudt deze instelling per host. In- of uitzoomen verandert enkel de grootte van de weergegeven afbeelding en voegt waar nodig schuifbalken toe. De resolutie van het externe systeem wordt hierdoor nooit gewijzigd: in gevallen waarbij de resolutie het venster volgt — zoals bij <acronym
+>SPICE</acronym
+> of bij de <acronym
+>RDP</acronym
+>-instelling <guilabel
+>Huidige venstergrootte</guilabel
+> — blijft de resolutie altijd overeenstemmen met de venstergrootte. De sneltoetsen zijn <keycombo action="simul"
+>&Ctrl;<keycap
+>+</keycap
+></keycombo
+>, <keycombo action="simul"
+>&Ctrl;<keycap
+>-</keycap
+></keycombo
+> en <keycombo action="simul"
+>&Ctrl;<keycap
+>0</keycap
+></keycombo
+>. Omdat sneltoetsen worden doorgegeven aan het externe bureaublad, zullen ze in de praktijk in- of uitzoomen op de applicaties binnen dat bureaublad; druk eerst op de 'host-toets' (host key) als u wilt in- of uitzoomen op het externe bureaublad zelf.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -517,6 +543,58 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 >Bekijk het externe bureaublad zonder toetsenbord- of muisinvoer te verzenden. Ook het delen van het klembord is uitgeschakeld zolang deze optie actief is. Klik nogmaals op de knop om de besturing van het externe bureaublad te hervatten.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Sneltoetsen verzenden naar het bureaublad op afstand</guibutton
+></term>
+<listitem
+><para
+>Geeft aan of sneltoetsen naar het externe bureaublad worden doorgestuurd. Klik hierop om de volgende sneltoets op uw eigen computer te gebruiken (vergelijkbaar met het indrukken van de 'host-toets'), en klik nogmaals om sneltoetsen weer naar het externe bureaublad te sturen. Zie <xref linkend="keyboard-input"/>.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Toetsen verzenden</guibutton
+></term>
+<listitem
+><para
+><guimenuitem
+>Tekst van klembord typen</guimenuitem
+> typt de tekst die op uw klembord staat in het externe bureaublad; dit is handig voor inlogschermen en andere situaties waarin plakken niet werkt. Een regeleinde aan het einde wordt weggelaten. Als de tekst uit meerdere regels bestaat, vraagt ​​&krdc; eerst om bevestiging, aangezien elk regeleinde overeenkomt met het indrukken van de toets <keycap
+>Enter</keycap
+>. Bij <acronym
+>VNC</acronym
+>- en <acronym
+>RDP</acronym
+>-servers die Unicode-invoer ondersteunen, kunnen alle tekens worden getypt. In andere gevallen kunnen alleen tekens van een Amerikaans (US) toetsenbord worden ingevoerd, en moet het externe bureaublad ook die toetsenbordindeling gebruiken.</para>
+<para
+>De overige opties sturen een toetscombinatie die anders door uw eigen computer zou worden verwerkt: <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Del</keycap
+></keycombo
+>, <keycap
+>Meta</keycap
+> of <keycap
+>Print</keycap
+>. Het submenu <guisubmenu
+>Virtuele terminal</guisubmenu
+> verstuurt <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>F1</keycap
+></keycombo
+> tot en met <keycap
+>F12</keycap
+>, waarmee in Linux tussen consoles kan worden geschakeld. U kunt hiervoor sneltoetsen instellen via <menuchoice
+><guimenu
+>Instellingen</guimenu
+><guimenuitem
+>Sneltoetsen configureren…</guimenuitem
+></menuchoice
+>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -534,21 +612,27 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Lokale muisaanwijzer</guibutton
+>Schermafdruk</guibutton
 ></term>
 <listitem
 ><para
->Toon een lokale muisaanwijzer om de positie ervan op het externe bureaublad te kunnen volgen. Klik nogmaals op de knop om deze optie uit te schakelen.</para
+>Kopieer een afbeelding van het extern bureaublad naar het lokale klembord. Plak deze in een afbeeldingseditor of een andere toepassing om de afbeelding op te slaan.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
 <term
 ><guibutton
->Schaal</guibutton
+>Volledig scherm</guibutton
 ></term>
 <listitem
 ><para
->Schaal de externe afbeelding zodat deze in het beschikbare venstergebied past. Schakel deze optie uit om het bureaublad zonder schaling te bekijken. &krdc; onthoudt aparte schaalinstellingen voor de venster- en de volledig-schermmodus. Dit wijzigt de grootte van de weergegeven afbeelding, niet de resolutie van het externe bureaublad.</para
+>Geef het externe bureaublad weer in volledig scherm. De knop verandert in <guibutton
+>Volledig scherm verlaten</guibutton
+>; hiermee keert u terug naar het normale venster. In de modus voor volledig scherm bevat een zwevende werkbalk bovenaan het scherm dezelfde bedieningselementen. Met <guimenuitem
+>Werkbalk zichtbaar houden</guimenuitem
+> voorkomt u dat deze wordt verborgen, en met <guimenuitem
+>Venster voor volledig scherm minimaliseren</guimenuitem
+> krijgt u toegang tot uw lokale bureaublad.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -574,7 +658,15 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >Om een ​​sneltoets op uw eigen computer te gebruiken, drukt u op de <firstterm
 >host-toets</firstterm
-> (standaard de rechter &Ctrl;-toets) en vervolgens op de sneltoets. Om dit te annuleren, drukt u nogmaals op de host-toets of klikt u op het externe bureaublad.</para>
+> (standaard de rechter &Ctrl;-toets) en vervolgens op de sneltoets zelf. Om dit te annuleren, drukt u nogmaals op de host-toets of klikt u in het venster van het externe bureaublad. De knop <guibutton
+>Sneltoetsen naar extern bureaublad sturen</guibutton
+> op de werkbalk geeft aan naar welke kant de sneltoetsen worden gestuurd en heeft dezelfde functie als de host-toets. In menu's en bij de tooltips op de werkbalk worden de sneltoetsen van &krdc; getoond; de tooltips herinneren u er bovendien aan dat u tijdens een sessie eerst op de host-toets moet drukken. U kunt de sneltoetsen aanpassen via <menuchoice
+><guimenu
+>Instellingen</guimenu
+><guimenuitem
+>Sneltoetsen configureren…</guimenuitem
+></menuchoice
+>.</para>
 
 <para
 >Sneltoetsen zoals <keycombo action="simul"
@@ -622,7 +714,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ><guimenuitem
 >Geschiedenis</guimenuitem
 ></menuchoice
-> en verschijnen ze in de verbindingslijst. Klik met de rechtermuisknop op een opgeslagen item in de lijst om verbinding te maken, de naam te wijzigen, de instellingen aan te passen of het item te verwijderen.</para>
+> en verschijnen ze in de verbindingslijst. Klik met de rechtermuisknop op een opgeslagen item in de lijst om verbinding te maken, de naam te wijzigen, de instellingen aan te passen, te markeren als favoriet of het item te verwijderen.</para>
 
 <para
 >Bij een opgeslagen verbinding kunt u in het instellingendialoogvenster ook de <guilabel
