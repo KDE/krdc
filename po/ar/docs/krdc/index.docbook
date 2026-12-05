@@ -298,7 +298,11 @@ as Authors, publish date, the abstract, and Keywords -->
 >[username@]host[:port]</userinput
 >، ثم اضغط <keycap
 >Enter</keycap
-> أو انقر زر السهم بجانب العنوان. الميفاق محدد مسبقاً، لذا لا تضفه في بداية هذا الحقل.</para
+> أو انقر <guibutton
+>اتصل</guibutton
+>. العنوان الذي يبدأ ببروتوكول، مثل <userinput
+>rdp://megan</userinput
+>، يختار ذلك البروتوكول.</para
 ></step>
 <step
 ><para
@@ -374,11 +378,17 @@ as Authors, publish date, the abstract, and Keywords -->
 </variablelist>
 
 <para
->تعرض صفحة الاتصال أيضاً الإشارات المرجعية وسجل الاتصالات وخدمات <acronym
+>تعرض صفحة الاتصال أيضًا العلامات وتاريخ الاتصال وخدمات <acronym
 >VNC</acronym
-> المعلن عنها على الشبكة المحلية عبر Zeroconf. الكتابة في حقل العنوان ترشّح هذه القائمة. يمكنك تحديد اتصال مدرج واستخدام <guimenuitem
+> المعلنة على الشبكة المحلية عبر Zeroconf. الكتابة في حقل العنوان تُرشّح هذه القائمة. انقر نقرًا مزدوجًا على اتصال مدرج للاتصال، أو استخدم <guimenuitem
 >اتصل</guimenuitem
-> من قائمته السياقية. توفر لوحة <guilabel
+> من قائمته السياقية. من حقل العنوان، اضغط <keycap
+>Down</keycap
+> للانتقال إلى القائمة، ثم <keycap
+>Enter</keycap
+> للاتصال أو مفتاح <keycap
+>Menu</keycap
+> للقائمة السياقية. انقر بزر الفأرة الأيمن على رؤوس الأعمدة لاختيار الأعمدة المعروضة. توفر لوحة <guilabel
 >أسطح المكتب البعيدة</guilabel
 > طريقة أخرى للعثور على الاتصالات المحفوظة والمكتشفة.</para>
 </sect1>
@@ -484,7 +494,13 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->من اليسار إلى اليمين، يحتوي شريط الأدوات على الأزرار التالية:</para>
+>من اليسار إلى اليمين، تحتوي شريط الأدوات على الأزرار التالية. تحتوي قائمة <guimenu
+>الجلسة</guimenu
+> على نفس عناصر التحكم، إلى جانب <guimenuitem
+>أظهر المؤشر المحلي</guimenuitem
+>، الذي يعرض مؤشر فأرة محليًا للمساعدة في تتبع موضعه فوق سطح المكتب البعيد، و<guimenuitem
+>إعدادات المضيف…</guimenuitem
+> للاتصال الحالي.</para>
 
 <variablelist>
 <varlistentry>
@@ -500,27 +516,37 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->ملء الشاشة</guibutton
+>التكبير</guibutton
 ></term>
 <listitem
 ><para
->اعرض سطح المكتب البعيد بملء الشاشة. يتغير الزر إلى <guibutton
->وضع النافذة</guibutton
->، الذي يعيدك إلى النافذة العادية. في ملء الشاشة، استخدم شريط الأدوات العائم للوصول إلى عناصر التحكم في الجلسة. يُبقي <guimenuitem
->تثبيت شريط الأدوات</guimenuitem
-> ظاهرًا، ويمنحك <guimenuitem
->تصغير نافذة ملء الشاشة</guimenuitem
-> إمكانية الوصول إلى سطح مكتبك المحلي.</para
-></listitem>
-</varlistentry>
-<varlistentry>
-<term
-><guibutton
->لقطة شاشة</guibutton
-></term>
-<listitem
-><para
->انسخ صورة لسطح المكتب البعيد إلى الحافظة المحلية. الصقها في محرر صور أو تطبيق آخر لحفظها.</para
+>اختر حجم عرض سطح المكتب البعيد. يعرض الزر مستوى التكبير الحالي ويفتح قائمة التكبير؛ أما الزران على جانبيه فيصغّران ويكبّران. يضبط <guimenuitem
+>ملاءمة النافذة</guimenuitem
+> سطح المكتب البعيد على مساحة النافذة المتاحة؛ ويتذكر &krdc; خيارات منفصلة لوضعي النافذة وملء الشاشة. تعرضه <guimenuitem
+>كبّر</guimenuitem
+> و<guimenuitem
+>صغّر</guimenuitem
+> و<guimenuitem
+>الحجم الفعلي</guimenuitem
+> بحجم ثابت بدلًا من ذلك، من 25% إلى 400%، ويتذكرها &krdc; لكل مضيف. التكبير يغيّر فقط حجم الصورة المعروضة ويضيف أشرطة تمرير عند الحاجة. لا يغيّر أبدًا دقة العرض البعيدة: عندما تتبع تلك النافذة، كما هو الحال مع <acronym
+>SPICE</acronym
+> ومع دقة <acronym
+>RDP</acronym
+> <guilabel
+>حجم النافذة الحالي</guilabel
+>، فإنها تظل مطابقة للنافذة. الاختصارات هي <keycombo action="simul"
+>&Ctrl;<keycap
+>+</keycap
+></keycombo
+> و<keycombo action="simul"
+>&Ctrl;<keycap
+>-</keycap
+></keycombo
+> و<keycombo action="simul"
+>&Ctrl;<keycap
+>0</keycap
+></keycombo
+>. بينما تنتقل الاختصارات إلى سطح المكتب البعيد، فإنها تكبّر تطبيقاته بدلًا من ذلك؛ اضغط مفتاح المضيف أولًا لتكبير سطح المكتب البعيد نفسه.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -531,6 +557,58 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 >راقب سطح المكتب البعيد دون إرسال إدخال من لوحة المفاتيح أو الفأرة. تُعطَّل أيضًا مشاركة الحافظة أثناء تفعيل هذا الخيار. انقر الزر مرة أخرى لاستئناف التحكم في سطح المكتب البعيد.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>أرسل الاختصارات إلى سطح المكتب البعيد</guibutton
+></term>
+<listitem
+><para
+>يعرض ما إذا كانت اختصارات لوحة المفاتيح تنتقل إلى سطح المكتب البعيد. انقر عليه لاستخدام الاختصار التالي على حاسوبك، مثل الضغط على مفتاح المضيف، وانقر مرة أخرى لإرسال الاختصارات إلى سطح المكتب البعيد. انظر <xref linkend="keyboard-input"/>.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>أرسل المفاتيح</guibutton
+></term>
+<listitem
+><para
+><guimenuitem
+>اكتب نص الحافظة</guimenuitem
+> يكتب النص الموجود في حافظتك على سطح المكتب البعيد، لشاشات تسجيل الدخول والأماكن الأخرى التي لا يعمل فيها اللصق. يُستثنى فاصل السطر في النهاية، ويسأل &krdc; أولًا عندما يحتوي النص على عدة أسطر، لأن كل فاصل سطر يضغط <keycap
+>Enter</keycap
+>. يمكن لخوادم <acronym
+>VNC</acronym
+> و<acronym
+>RDP</acronym
+> التي تقبل إدخال Unicode كتابة أي حرف. وإلا فلا يمكن كتابة سوى أحرف لوحة مفاتيح أمريكية، ويجب أن يستخدم سطح المكتب البعيد ذلك التخطيط.</para>
+<para
+>ترسل الإدخالات الأخرى تركيبة مفاتيح كان حاسوبك سيتعامل معها بنفسه: <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Del</keycap
+></keycombo
+> أو <keycap
+>Meta</keycap
+> أو <keycap
+>Print</keycap
+>. ترسل القائمة الفرعية <guisubmenu
+>الطرفية الافتراضية</guisubmenu
+> <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>F1</keycap
+></keycombo
+> إلى <keycap
+>F12</keycap
+>، التي تبدّل وحدات التحكم في لينكس. يمكنك تعيين اختصارات لهذه في <menuchoice
+><guimenu
+>الإعدادات</guimenu
+><guimenuitem
+>اضبط اختصارات لوحة المفاتيح…</guimenuitem
+></menuchoice
+>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -548,21 +626,27 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->المؤشر المحلي</guibutton
+>لقطة شاشة</guibutton
 ></term>
 <listitem
 ><para
->اعرض مؤشر فأرة محليًا للمساعدة في تتبع موضعه على سطح المكتب البعيد. انقر الزر مرة أخرى لإيقاف هذا الخيار.</para
+>انسخ صورة لسطح المكتب البعيد إلى الحافظة المحلية. الصقها في محرر صور أو تطبيق آخر لحفظها.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
 <term
 ><guibutton
->تحجيم</guibutton
+>ملء الشاشة</guibutton
 ></term>
 <listitem
 ><para
->حجّم الصورة البعيدة لتناسب مساحة النافذة المتاحة. أوقف هذا الخيار لعرض سطح المكتب دون تحجيم. يتذكر كردس خيارات تحجيم منفصلة لوضعي النافذة وملء الشاشة. يغيّر هذا حجم الصورة المعروضة، وليس دقة سطح المكتب البعيد.</para
+>اعرض سطح المكتب البعيد بملء الشاشة. يتغير الزر إلى <guibutton
+>اخرج من ملء الشاشة</guibutton
+>، الذي يعود إلى النافذة العادية. في ملء الشاشة، يحتوي شريط أدوات عائم في أعلى الشاشة على نفس عناصر التحكم. يمنع <guimenuitem
+>أبقِ شريط الأدوات ظاهرًا</guimenuitem
+> إخفاءه، ويمنحك <guimenuitem
+>صغّر نافذة ملء الشاشة</guimenuitem
+> الوصول إلى سطح مكتبك المحلي.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -588,7 +672,15 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >لاستخدام اختصار على حاسوبك، اضغط <firstterm
 >مفتاح المضيف</firstterm
-> (يمين &Ctrl; مبدئيًا) ثم الاختصار. للإلغاء، اضغط مفتاح المضيف مجددًا أو انقر سطح المكتب البعيد.</para>
+> (يمين &Ctrl; مبدئيًا) ثم الاختصار. للإلغاء، اضغط مفتاح المضيف مرة أخرى أو انقر سطح المكتب البعيد. يعرض زر <guibutton
+>أرسل الاختصارات إلى سطح المكتب البعيد</guibutton
+> على شريط الأدوات اتجاه انتقال الاختصارات ويفعل نفس ما يفعله مفتاح المضيف. تعرض القوائم وتلميحات شريط الأدوات اختصارات &krdc;، وتذكّرك التلميحات بالضغط على مفتاح المضيف أولًا أثناء الجلسة. يمكنك تغيير الاختصارات في <menuchoice
+><guimenu
+>الإعدادات</guimenu
+><guimenuitem
+>اضبط اختصارات لوحة المفاتيح…</guimenuitem
+></menuchoice
+>.</para>
 
 <para
 >تُرسَل اختصارات سطح المكتب مثل <keycombo action="simul"
@@ -629,14 +721,14 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 >عند تفعيل <guilabel
->تذكر تاريخ الاتصال</guilabel
+>تذكّر تاريخ الاتصال</guilabel
 >، تُسجَّل الاتصالات الناجحة تحت <menuchoice
 ><guimenu
 >العلامات</guimenu
 ><guimenuitem
 >التاريخ</guimenuitem
 ></menuchoice
-> وتظهر في قائمة الاتصالات. انقر بزر الفأرة الأيمن على مدخلة محفوظة في القائمة للاتصال بها، أو إعادة تسميتها، أو تغيير إعداداتها، أو حذفها.</para>
+> وتظهر في قائمة الاتصالات. انقر بزر الفأرة الأيمن على إدخال محفوظ في القائمة للاتصال به أو إعادة تسميته أو تغيير إعداداته أو تمييزه كمفضل أو حذفه.</para>
 
 <para
 >بالنسبة لاتصال موسوم، يمكن لمحاورة الإعدادات أيضا تحرير <guilabel

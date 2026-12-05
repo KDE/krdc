@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:01+0000\n"
-"PO-Revision-Date: 2026-11-19 17:24+0400\n"
+"PO-Revision-Date: 2026-12-04 16:11+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -1313,33 +1313,28 @@ msgid "URLs to connect after startup"
 msgstr "عناوين جاهزة للإتصال بعد الإقلاع"
 
 #: mainwindow.cpp:108
-#, fuzzy, kde-format
-#| msgid "Remote desktop:"
+#, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
-msgstr "سطح المكتب بعيد:"
+msgstr "أسطح المكتب البعيدة"
 
 #: mainwindow.cpp:142
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
-#| msgid "%1 (%2)"
+#, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
 #: mainwindow.cpp:144
-#, fuzzy, kde-format
-#| msgid ""
-#| "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "In a remote desktop session, the shortcut goes to the remote desktop."
-msgstr "عندما تُرسَل اختصارات سطح المكتب مثل Alt+Tab إلى سطح المكتب البعيد."
+msgstr "في جلسة سطح مكتب بعيد، يذهب الاختصار إلى سطح المكتب البعيد."
 
 #: mainwindow.cpp:145
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "In a remote desktop session, press %1 first."
-msgstr ""
+msgstr "في جلسة سطح مكتب بعيد، اضغط %1 أولًا."
 
 #: mainwindow.cpp:214
 #, kde-format
@@ -1371,7 +1366,7 @@ msgstr "صغر النافذة التي تملأ الشاشة"
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
-msgstr ""
+msgstr "صغّر"
 
 #: mainwindow.cpp:269
 #, kde-format
@@ -1382,7 +1377,7 @@ msgstr "اعرض فقط"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
-msgstr ""
+msgstr "راقب سطح المكتب البعيد دون إرسال إدخال من لوحة المفاتيح أو الفأرة إليه"
 
 #: mainwindow.cpp:276
 #, kde-format
@@ -1390,11 +1385,10 @@ msgid "Clipboard Sharing"
 msgstr "مشاركة الحافظة"
 
 #: mainwindow.cpp:278
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
-msgstr "المفتاح الذي يحرّر لوحة المفاتيح من سطح المكتب البعيد."
+msgstr "شارك الحافظة بين هذا الحاسوب وسطح المكتب البعيد"
 
 #: mainwindow.cpp:282 mainwindow.cpp:1579
 #, kde-format
@@ -1412,72 +1406,68 @@ msgid "Local Cursor"
 msgstr "المؤشر المحلي"
 
 #: mainwindow.cpp:297
-#, fuzzy, kde-format
-#| msgid "Switch to Window Mode"
+#, kde-format
 msgid "Fit to Window"
-msgstr "بدل إلى نمط النافذة"
+msgstr "لائم إلى النّافذة"
 
 #: mainwindow.cpp:298
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
-msgstr "غيّر قياس الشاشة البعيدة لتناسب حجم النافذة"
+msgstr "حجّم سطح المكتب البعيد ليلائم النافذة"
 
 #: mainwindow.cpp:309
 #, kde-format
 msgid "Zoom In"
-msgstr ""
+msgstr "قرّب"
 
 #: mainwindow.cpp:313
 #, kde-format
 msgid "Zoom Out"
-msgstr ""
+msgstr "بعّد"
 
 #: mainwindow.cpp:319
-#, fuzzy, kde-format
-#| msgid "Scale to Size:"
+#, kde-format
 msgid "Actual Size"
-msgstr "حجّم إلى المقاس :"
+msgstr "الحجم الفعلي"
 
 #: mainwindow.cpp:326
 #, kde-format
 msgid "Zoom"
-msgstr ""
+msgstr "تكبير"
 
 #: mainwindow.cpp:339
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Send Shortcuts to Remote Desktop"
-msgstr "اتصل  بسطح المكتب VNC بعيد"
+msgstr "أرسل الاختصارات إلى سطح المكتب البعيد"
 
 #: mainwindow.cpp:340
 #, kde-format
 msgctxt "@action:button"
 msgid "Capture Shortcuts"
-msgstr ""
+msgstr "التقط الاختصارات"
 
 #: mainwindow.cpp:358
 #, kde-format
 msgid "Send Key Combination"
-msgstr ""
+msgstr "أرسل تركيبة مفاتيح"
 
 #: mainwindow.cpp:359
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
-msgstr ""
+msgstr "أرسل المفاتيح"
 
 #: mainwindow.cpp:365
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
-msgstr ""
+msgstr "أرسل %1"
 
 #: mainwindow.cpp:377
 #, kde-format
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "اكتب نص الحافظة"
 
 #: mainwindow.cpp:378
 #, kde-format
@@ -1486,18 +1476,18 @@ msgid ""
 "Type the text on the clipboard, for login screens and other places where "
 "pasting does not work"
 msgstr ""
+"اكتب النص الموجود في الحافظة، لشاشات الدخول والأماكن الأخرى التي لا يعمل "
+"فيها اللصق"
 
 #: mainwindow.cpp:387
 #, kde-format
 msgid "Virtual Terminal"
-msgstr ""
+msgstr "طرفية افتراضية"
 
 #: mainwindow.cpp:395 mainwindow.cpp:1235 mainwindow.cpp:1360
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgid "Host Settings…"
-msgstr "حرّر إعدادات المضيف…"
+msgstr "إعدادات المضيف…"
 
 #: mainwindow.cpp:408
 #, kde-format
@@ -1573,34 +1563,29 @@ msgstr ""
 "الحاسوب."
 
 #: mainwindow.cpp:843
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
-msgstr "انسخ لقطة الشاشة للحافظة"
+msgstr "نُسخت لقطة الشاشة إلى الحافظة."
 
 #: mainwindow.cpp:952
-#, fuzzy, kde-format
-#| msgid "Switch to Full Screen Mode"
+#, kde-format
 msgid "Exit Full Screen Mode"
-msgstr "بدل لنمط ملء الشاشة"
+msgstr "اخرج من وضع ملء الشاشة"
 
 #: mainwindow.cpp:953
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
-msgstr "ملء الشاشة"
+msgstr "أنهِ ملء الشاشة"
 
 #: mainwindow.cpp:956
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgid "Full Screen Mode"
-msgstr "ملء الشاشة"
+msgstr "وضع ملء الشاشة"
 
 #: mainwindow.cpp:957
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "ملء الشاشة"
@@ -1616,16 +1601,15 @@ msgid "Connect"
 msgstr "اتّصل"
 
 #: mainwindow.cpp:1234
-#, fuzzy, kde-format
-#| msgid "Rename"
+#, kde-format
 msgid "Rename…"
-msgstr "غيّر الاسم"
+msgstr "أعد التسمية…"
 
 #: mainwindow.cpp:1238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Favorite"
-msgstr ""
+msgstr "المفضّلة"
 
 #: mainwindow.cpp:1242
 #, kde-format
@@ -1668,7 +1652,7 @@ msgstr "احذف %1"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Columns"
-msgstr ""
+msgstr "الأعمدة"
 
 #: mainwindow.cpp:1359
 #, kde-format
@@ -1696,52 +1680,44 @@ msgstr ""
 "حُرّرت لوحة المفاتيح لاختصار واحد. اضغط %1 أو انقر سطح المكتب البعيد للإلغاء."
 
 #: mainwindow.cpp:1484
-#, fuzzy, kde-format
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
-msgstr "المرشّح"
+msgstr "ناسب"
 
 #: mainwindow.cpp:1485
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
-msgstr ""
+msgstr "%1%"
 
 #: mainwindow.cpp:1487
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
-msgstr ""
+msgstr "التّكبير: %1"
 
 #: mainwindow.cpp:1508
 #, kde-format
 msgid "Keep Toolbar Visible"
-msgstr ""
+msgstr "أبقِ شريط الأدوات ظاهرًا"
 
 #: mainwindow.cpp:1616
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
 msgstr ""
-"تذهب الاختصارات إلى سطح المكتب البعيد. اضغط %1 لاستخدام أحدها على هذا "
-"الحاسوب."
+"تذهب الاختصارات إلى سطح المكتب البعيد. انقر لاستخدام أحدها على هذا الحاسوب."
 
 #: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid ""
 "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
 "computer."
 msgstr ""
-"تذهب الاختصارات إلى سطح المكتب البعيد. اضغط %1 لاستخدام أحدها على هذا "
-"الحاسوب."
+"تذهب الاختصارات إلى سطح المكتب البعيد. انقر أو اضغط %1 لاستخدام أحدها على "
+"هذا الحاسوب."
 
 #: mainwindow.cpp:1621
 #, kde-format
@@ -1750,21 +1726,22 @@ msgid ""
 "The next shortcut works on this computer. Click to send shortcuts to the "
 "remote desktop again."
 msgstr ""
+"الاختصار التالي يعمل على هذا الحاسوب. انقر لإرسال الاختصارات إلى سطح المكتب "
+"البعيد مجددًا."
 
 #: mainwindow.cpp:1623
-#, fuzzy, kde-format
-#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Send shortcuts such as Ctrl+C to the remote desktop instead of this "
 "application"
-msgstr "تُرسَل الاختصارات إلى سطح المكتب البعيد عندما يكون التركيز عليه."
+msgstr "أرسل اختصارات مثل Ctrl+C إلى سطح المكتب البعيد بدلًا من هذا التطبيق"
 
 #: mainwindow.cpp:1642
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
-msgstr ""
+msgstr "الحافظة لا تحتوي على نص."
 
 #: mainwindow.cpp:1650
 #, kde-format
@@ -1776,24 +1753,29 @@ msgid_plural ""
 "The text has %1 lines. Typing it presses Enter after each line, which can "
 "run commands."
 msgstr[0] ""
+"لا يحتوي النص على أسطر. كتابته تضغط Enter بعد كل سطر، ما قد ينفذ أوامر."
 msgstr[1] ""
+"يحتوي النص على سطر واحد. كتابته تضغط Enter بعد كل سطر، ما قد ينفذ أوامر."
 msgstr[2] ""
+"يحتوي النص على سطرين. كتابته تضغط Enter بعد كل سطر، ما قد ينفذ أوامر."
 msgstr[3] ""
+"يحتوي النص على %1 أسطر. كتابته تضغط Enter بعد كل سطر، ما قد ينفذ أوامر."
 msgstr[4] ""
+"يحتوي النص على %1 سطرًا. كتابته تضغط Enter بعد كل سطر، ما قد ينفذ أوامر."
 msgstr[5] ""
+"يحتوي النص على %1 سطر. كتابته تضغط Enter بعد كل سطر، ما قد ينفذ أوامر."
 
 #: mainwindow.cpp:1653
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "اكتب نص الحافظة"
 
 #: mainwindow.cpp:1654
-#, fuzzy, kde-format
-#| msgid "Type"
+#, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
-msgstr "النوع"
+msgstr "اكتب النص"
 
 #: mainwindow.cpp:1669
 #, kde-format
@@ -1804,12 +1786,12 @@ msgid ""
 msgid_plural ""
 "%1 characters could not be typed, because the remote desktop has no key for "
 "them."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لم يمكن كتابة أي محرف، لأن سطح المكتب البعيد لا يملك مفتاحًا له."
+msgstr[1] "لم يمكن كتابة محرف واحد، لأن سطح المكتب البعيد لا يملك مفتاحًا له."
+msgstr[2] "لم يمكن كتابة محرفين، لأن سطح المكتب البعيد لا يملك مفتاحًا لهما."
+msgstr[3] "لم يمكن كتابة %1 محارف، لأن سطح المكتب البعيد لا يملك مفاتيح لها."
+msgstr[4] "لم يمكن كتابة %1 محرفًا، لأن سطح المكتب البعيد لا يملك مفاتيح لها."
+msgstr[5] "لم يمكن كتابة %1 محرف، لأن سطح المكتب البعيد لا يملك مفاتيح لها."
 
 #: mainwindow.cpp:1740
 #, kde-format
@@ -1827,11 +1809,10 @@ msgid "Connect to:"
 msgstr "متصل ب:"
 
 #: mainwindow.cpp:1898
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
-msgstr "الميفاق:"
+msgstr "الميفاق"
 
 #: mainwindow.cpp:1903
 #, kde-format
@@ -1846,12 +1827,10 @@ msgid ""
 msgstr "اكتب اسم IP أو DNS هنا. امحُ الخط للحصول على قائمة بطُرق الاتصال."
 
 #: mainwindow.cpp:1917
-#, fuzzy, kde-format
-#| msgctxt "@info connection stage"
-#| msgid "Connecting to the server"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
-msgstr "جاري الاتصال بالخادم"
+msgstr "اتصل بالعنوان"
 
 #: mainwindow.cpp:2035
 #, kde-format
@@ -3245,7 +3224,7 @@ msgstr "احفظه كعلامة %1."
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
-msgstr ""
+msgstr "المفضّلة"
 
 #: remotedesktopsmodel.cpp:174
 #, kde-format

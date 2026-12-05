@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:01+0000\n"
-"PO-Revision-Date: 2026-09-14 17:36+0200\n"
+"PO-Revision-Date: 2026-12-04 17:26+0100\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
 "Language: ia\n"
@@ -160,9 +160,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
 #: config/general.ui:177
-#, kde-format
+#, fuzzy, kde-format
 msgid "Never"
-msgstr ""
+msgstr "Jammais"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
 #: config/general.ui:182
@@ -175,7 +175,7 @@ msgstr "Commuta a modo de schermo plen "
 #: config/general.ui:187
 #, kde-format
 msgid "Always"
-msgstr ""
+msgstr "Sempre"
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
 #: config/general.ui:195
@@ -367,28 +367,28 @@ msgstr[0] "Un anno ante"
 msgstr[1] "%1 annos ante"
 
 #: connectionstatuswidget.cpp:63
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info:status connection step"
 msgid "Not started"
-msgstr ""
+msgstr "Non initiate"
 
 #: connectionstatuswidget.cpp:66
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Done"
-msgstr ""
+msgstr "Facite"
 
 #: connectionstatuswidget.cpp:69
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Failed"
-msgstr ""
+msgstr "Fallite"
 
 #: connectionstatuswidget.cpp:72
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Information"
-msgstr ""
+msgstr "Information"
 
 #: connectionstatuswidget.cpp:244
 #, kde-format
@@ -397,30 +397,28 @@ msgid "Diagnostic information copied to the clipboard"
 msgstr ""
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "Connectente a %1"
 
 #: connectionstatuswidget.cpp:252
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "Connectente a %1"
 
 #: connectionstatuswidget.cpp:268
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Cancella"
 
 #: connectionstatuswidget.cpp:329
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
-msgstr ""
+msgstr "In progresso..."
 
 #: connectionstatuswidget.cpp:405
 #, kde-format
@@ -452,7 +450,7 @@ msgstr "Preparante connexion per %1"
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
-msgstr ""
+msgstr "Accedente "
 
 #: connectionstatuswidget.cpp:415
 #, fuzzy, kde-format
@@ -462,8 +460,7 @@ msgid "Starting the remote session"
 msgstr "Preveni bloco de session remote"
 
 #: connectionstatuswidget.cpp:417
-#, fuzzy, kde-format
-#| msgid "Reconnecting."
+#, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
 msgstr "Reconnectente"
@@ -549,11 +546,10 @@ msgid "Preparing the session"
 msgstr "Preveni bloco de session remote"
 
 #: connectionstatuswidget.cpp:515
-#, fuzzy, kde-format
-#| msgid "Connected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
-msgstr "Connectite."
+msgstr "Connectite"
 
 #: connectionstatuswidget.cpp:548
 #, kde-format
@@ -562,11 +558,10 @@ msgid "Connection dropped, reconnecting: %1"
 msgstr ""
 
 #: connectionstatuswidget.cpp:548
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnected"
-msgstr "Disconnectite."
+msgstr "Reconnectite"
 
 #: connectionstatuswidget.cpp:561
 #, kde-format
@@ -575,15 +570,13 @@ msgid "KRDC keeps trying until the connection is back."
 msgstr ""
 
 #: connectionstatuswidget.cpp:565
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 interrupted"
-msgstr "Connectente a %1"
+msgstr "Connexion a %1 interrupte"
 
 #: connectionstatuswidget.cpp:567
-#, fuzzy, kde-format
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Disconnect"
 msgstr "Disconnecte"
@@ -601,40 +594,34 @@ msgid "Session with %1 ended"
 msgstr ""
 
 #: connectionstatuswidget.cpp:660
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
-msgstr "Connectente a %1"
+msgstr "Connexion a %1 perdite"
 
 #: connectionstatuswidget.cpp:662
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Could not Connect"
+#, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
-msgstr "Non pote connecter"
+msgstr "Non pote connecter a %1"
 
 #: connectionstatuswidget.cpp:668
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect"
-msgstr "Disconnectite."
+msgstr "Reconnecte"
 
 #: connectionstatuswidget.cpp:668
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@action:button"
 msgid "Connect Again"
-msgstr "Connexion"
+msgstr "Connecte novemente"
 
 #: connectionstatuswidget.cpp:673
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit Address"
-msgstr "Adresse de Goto (ubi vader)"
+msgstr "Edita adresse"
 
 #: connectionstatuswidget.cpp:676
 #, kde-format
@@ -659,7 +646,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Hide details"
-msgstr ""
+msgstr "Cela detalios"
 
 #: connectionstatuswidget.cpp:721
 #, fuzzy, kde-format
@@ -667,7 +654,7 @@ msgstr ""
 #| msgid "Your emails"
 msgctxt "@action:button"
 msgid "Show details"
-msgstr "g.sora@tiscali.it"
+msgstr "Monstra Detalios"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -682,12 +669,10 @@ msgid "Looking up the host name"
 msgstr ""
 
 #: core/connectionerror.cpp:19
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Connecting to the server"
-msgstr "Connexion perdite  al servitor."
+msgstr "Connectente al servitor"
 
 #: core/connectionerror.cpp:21
 #, fuzzy, kde-format
@@ -700,7 +685,7 @@ msgstr "Preparante connexion per %1"
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Logging in"
-msgstr ""
+msgstr "Accedente "
 
 #: core/connectionerror.cpp:25
 #, fuzzy, kde-format
@@ -724,10 +709,10 @@ msgid "Session ended remotely"
 msgstr ""
 
 #: core/connectionerror.cpp:33
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info connection stage"
 msgid "Unknown"
-msgstr ""
+msgstr "Incognite"
 
 #: core/connectionerror.cpp:45
 #, fuzzy, kde-format
@@ -764,11 +749,10 @@ msgid "Make sure the SSH server allows port forwarding."
 msgstr ""
 
 #: core/connectionerror.cpp:54
-#, fuzzy, kde-format
-#| msgid "Server not found."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not found"
-msgstr "Servitor non trovate."
+msgstr "Servitor non trovate"
 
 #: core/connectionerror.cpp:56
 #, kde-format
@@ -789,12 +773,10 @@ msgid "Try the IP address of the computer instead of its name."
 msgstr ""
 
 #: core/connectionerror.cpp:63
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Server not Found"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not reachable"
-msgstr "Servitor non trovate"
+msgstr "Servitor non attingibile"
 
 #: core/connectionerror.cpp:65 core/connectionerror.cpp:145
 #, kde-format
@@ -825,12 +807,10 @@ msgid "Check that no firewall blocks the connection."
 msgstr ""
 
 #: core/connectionerror.cpp:73
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Secure connection failed"
-msgstr "Connexion fallite"
+msgstr "Connexion secur fallite"
 
 #: core/connectionerror.cpp:75
 #, kde-format
@@ -848,11 +828,10 @@ msgid ""
 msgstr ""
 
 #: core/connectionerror.cpp:80
-#, fuzzy, kde-format
-#| msgid "VNC authentication failed."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Authentication failed"
-msgstr "Authentication de VNC falleva."
+msgstr "Authentication falleva"
 
 #: core/connectionerror.cpp:82
 #, kde-format
@@ -918,12 +897,10 @@ msgid ""
 msgstr ""
 
 #: core/connectionerror.cpp:104
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Could not find the server."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Closed by the server"
-msgstr "Non poteva trovar le servitor."
+msgstr "Claudite per le servitor"
 
 #: core/connectionerror.cpp:109
 #, kde-format
@@ -967,9 +944,7 @@ msgid ""
 msgstr ""
 
 #: core/connectionerror.cpp:133
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Connection refused"
 msgstr "Connexion refusate"
@@ -1009,11 +984,10 @@ msgid "Connect to the network or VPN the remote computer is on."
 msgstr ""
 
 #: core/hostpreferences.cpp:294
-#, fuzzy, kde-format
-#| msgid "Connected to %1"
+#, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
-msgstr "Connectite a %1"
+msgstr "Connecte a %1"
 
 #: core/hostpreferences.cpp:301
 #, kde-format
@@ -1024,8 +998,7 @@ msgstr ""
 "proxime vice a iste hospite."
 
 #: core/hostpreferences.cpp:324 mainwindow.cpp:1916
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Connect"
 msgstr "Connecte"
@@ -1390,7 +1363,7 @@ msgstr "Minimisa fenestra de schermo plen"
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
-msgstr ""
+msgstr "Minimisa"
 
 #: mainwindow.cpp:269
 #, kde-format
@@ -1444,25 +1417,24 @@ msgid "Scale the remote desktop to fit the window"
 msgstr "Scala schermo remote pro vader ben per dimension de fenestra"
 
 #: mainwindow.cpp:309
-#, kde-format
+#, fuzzy, kde-format
 msgid "Zoom In"
-msgstr ""
+msgstr "Zoom In (aggrandir)"
 
 #: mainwindow.cpp:313
-#, kde-format
+#, fuzzy, kde-format
 msgid "Zoom Out"
-msgstr ""
+msgstr "Zoom Out (Diminuer)"
 
 #: mainwindow.cpp:319
-#, fuzzy, kde-format
-#| msgid "Scale to Size:"
+#, kde-format
 msgid "Actual Size"
-msgstr "Scala a grandor:"
+msgstr "Dimension actual"
 
 #: mainwindow.cpp:326
 #, kde-format
 msgid "Zoom"
-msgstr ""
+msgstr "Zoom"
 
 #: mainwindow.cpp:339
 #, fuzzy, kde-format
@@ -1488,10 +1460,10 @@ msgid "Send Keys"
 msgstr ""
 
 #: mainwindow.cpp:365
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
-msgstr ""
+msgstr "Invia"
 
 #: mainwindow.cpp:377
 #, kde-format
@@ -1589,27 +1561,23 @@ msgid "Screenshot copied to the clipboard."
 msgstr "Copia instantanee de schermo a area de transferentia"
 
 #: mainwindow.cpp:952
-#, fuzzy, kde-format
-#| msgid "Switch to Full Screen Mode"
+#, kde-format
 msgid "Exit Full Screen Mode"
-msgstr "Commuta a modo de schermo plen "
+msgstr "Exi del modo de schermo integre"
 
 #: mainwindow.cpp:953
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
-msgstr "Schermo plen"
+msgstr "Exi del schermo integre"
 
 #: mainwindow.cpp:956
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgid "Full Screen Mode"
-msgstr "Schermo plen"
+msgstr "Modo de Schermo Integre"
 
 #: mainwindow.cpp:957
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Schermo plen"
@@ -1625,16 +1593,15 @@ msgid "Connect"
 msgstr "Connecte"
 
 #: mainwindow.cpp:1234
-#, fuzzy, kde-format
-#| msgid "Rename"
+#, kde-format
 msgid "Rename…"
-msgstr "Renomina"
+msgstr "Renomina…"
 
 #: mainwindow.cpp:1238
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@action:inmenu"
 msgid "Favorite"
-msgstr ""
+msgstr "Favorito"
 
 #: mainwindow.cpp:1242
 #, kde-format
@@ -1677,7 +1644,7 @@ msgstr "Dele %1 "
 #, kde-format
 msgctxt "@title:menu"
 msgid "Columns"
-msgstr ""
+msgstr "Columnas"
 
 #: mainwindow.cpp:1359
 #, kde-format
@@ -1704,11 +1671,10 @@ msgid ""
 msgstr ""
 
 #: mainwindow.cpp:1484
-#, fuzzy, kde-format
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
-msgstr "Filtro"
+msgstr "Adapta"
 
 #: mainwindow.cpp:1485
 #, kde-format
@@ -1720,7 +1686,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
-msgstr ""
+msgstr "Zoom: %1"
 
 #: mainwindow.cpp:1508
 #, kde-format
@@ -1817,11 +1783,10 @@ msgid "Connect to:"
 msgstr "Connecte a:"
 
 #: mainwindow.cpp:1898
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
-msgstr "Protocollo:"
+msgstr "Protocollo"
 
 #: mainwindow.cpp:1903
 #, kde-format
@@ -1880,7 +1845,7 @@ msgstr "Monstrator"
 #, fuzzy, kde-format
 #| msgid "Resolution"
 msgid "Resolution:"
-msgstr "Resolution"
+msgstr "Resolution:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
@@ -2105,10 +2070,9 @@ msgstr "Basse color (8 bit)"
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
 #: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
 #: vnc/vncpreferences.ui:237
-#, fuzzy, kde-format
-#| msgid "Local Cursor"
+#, kde-format
 msgid "Local Resources"
-msgstr "Cursor local"
+msgstr "Ressources local"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
 #: rdp/rdppreferences.ui:454
@@ -2153,10 +2117,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:530
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "Same as This Computer"
-msgstr "Sur iste computator"
+msgstr "Mesme como iste computator"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:535
@@ -2382,10 +2345,9 @@ msgstr "Turco (tr)"
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
 #: rdp/rdppreferences.ui:723
-#, fuzzy, kde-format
-#| msgid "Share Media:"
+#, kde-format
 msgid "Shared folder:"
-msgstr "Medios compartite"
+msgstr "Dossier compartite:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
 #: rdp/rdppreferences.ui:739
@@ -2412,7 +2374,7 @@ msgstr "Connexion"
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgid "Session:"
-msgstr "Sessiones"
+msgstr "Session"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
 #: rdp/rdppreferences.ui:780
@@ -2532,10 +2494,9 @@ msgstr "Securitate"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
 #: rdp/rdppreferences.ui:998
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgid "Protocols:"
-msgstr "Protocollo:"
+msgstr "Protocollos:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
 #: rdp/rdppreferences.ui:1007
@@ -2603,10 +2564,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
 #: rdp/rdppreferences.ui:1082
-#, fuzzy, kde-format
-#| msgid "any"
+#, kde-format
 msgid "Any"
-msgstr "ulle"
+msgstr "Ulle"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
 #: rdp/rdppreferences.ui:1087
@@ -2640,10 +2600,9 @@ msgstr "256 bit"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
 #: rdp/rdppreferences.ui:1115
-#, fuzzy, kde-format
-#| msgid "Authentication Package List:"
+#, kde-format
 msgid "Authentication packages:"
-msgstr "Lista de pacchetto de Authentication:"
+msgstr "Pacchettos de Authentication:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
@@ -2668,13 +2627,13 @@ msgstr ""
 #: rdp/rdppreferences.ui:1137
 #, kde-format
 msgid "NTLM"
-msgstr ""
+msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
 #: rdp/rdppreferences.ui:1147
 #, kde-format
 msgid "U2U"
-msgstr ""
+msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1172
@@ -2819,7 +2778,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
-msgstr ""
+msgstr "Accesso negate"
 
 #: rdp/rdpview.cpp:486
 #, kde-format
@@ -2848,12 +2807,10 @@ msgid "The password must be changed before it can be used to log in remotely."
 msgstr ""
 
 #: rdp/rdpview.cpp:503
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Password Problems"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
-msgstr "Problemas de contrasigno"
+msgstr "Contrasigno expirate"
 
 #: rdp/rdpview.cpp:505
 #, kde-format
@@ -3007,11 +2964,10 @@ msgid "It accepted the connection, then refused to start a session."
 msgstr ""
 
 #: rdp/rdpview.cpp:595
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
-msgstr "Sessiones"
+msgstr "Session refusate"
 
 #: rdp/rdpview.cpp:599
 #, kde-format
@@ -3133,7 +3089,7 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Not shared"
-msgstr ""
+msgstr "Non compartite"
 
 #: rdp/sharedfolderfield.cpp:20
 #, kde-format
@@ -3153,25 +3109,25 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Downloads"
-msgstr ""
+msgstr "Discargamentos"
 
 #: rdp/sharedfolderfield.cpp:34
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Documents"
-msgstr ""
+msgstr "Documentos"
 
 #: rdp/sharedfolderfield.cpp:36
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Other Folder…"
-msgstr ""
+msgstr "Altere Dossier..."
 
 #: rdp/sharedfolderfield.cpp:65
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 a stored value"
 msgid "%1 (not supported)"
-msgstr ""
+msgstr "%1 (Non supportate)"
 
 #: rdp/sharedfolderfield.cpp:69
 #, kde-format
@@ -3195,13 +3151,13 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "Not shared"
-msgstr ""
+msgstr "Non compartite"
 
 #: rdp/smartcardreaderfield.cpp:51
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
-msgstr ""
+msgstr "Tote lectores"
 
 #: remotedesktopsmodel.cpp:113
 #, kde-format
@@ -3228,10 +3184,10 @@ msgid "Bookmark %1."
 msgstr "Marcator de libro %1."
 
 #: remotedesktopsmodel.cpp:167
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
-msgstr ""
+msgstr "Favorito"
 
 #: remotedesktopsmodel.cpp:174
 #, kde-format
@@ -3305,7 +3261,7 @@ msgstr ""
 #: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:304
 #, kde-format
 msgid "Network"
-msgstr ""
+msgstr "Rete"
 
 #: spice/spiceview.cpp:90
 #, kde-format
@@ -3385,16 +3341,14 @@ msgid "Use Proxy from File?"
 msgstr ""
 
 #: spice/spiceviewfactory.cpp:203
-#, fuzzy, kde-format
-#| msgid "New RDP Connection…"
+#, kde-format
 msgid "New SPICE Connection…"
-msgstr "Nove Connexion RDP..."
+msgstr "Nove Connexion de SPICE..."
 
 #: spice/spiceviewfactory.cpp:208
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Connect to a SPICE Remote Desktop"
-msgstr "Connecte a un scriptorio remote de VNC"
+msgstr "Connecte a un scriptorio remote de SPICE"
 
 #: spice/spiceviewfactory.cpp:214
 #, fuzzy, kde-format
