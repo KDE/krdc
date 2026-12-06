@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:01+0000\n"
-"PO-Revision-Date: 2026-11-19 23:22+0100\n"
+"PO-Revision-Date: 2026-12-04 02:01+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -1332,35 +1332,28 @@ msgid "URLs to connect after startup"
 msgstr "URL k připojení při spuštění"
 
 #: mainwindow.cpp:108
-#, fuzzy, kde-format
-#| msgid "Remote Desktops"
+#, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr "Vzdálené plochy"
 
 #: mainwindow.cpp:142
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
-#| msgid "%1 (%2)"
+#, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
 #: mainwindow.cpp:144
-#, fuzzy, kde-format
-#| msgid ""
-#| "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "In a remote desktop session, the shortcut goes to the remote desktop."
-msgstr ""
-"Když jsou na vzdálenou plochu odeslány klávesové zkratky, jako je například "
-"Alt+Tab."
+msgstr "V sezení vzdálené plochy vede tato zkratka na vzdálenou plochu."
 
 #: mainwindow.cpp:145
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "In a remote desktop session, press %1 first."
-msgstr ""
+msgstr "V sezení vzdálené plochy nejprve stiskněte klávesu %1."
 
 #: mainwindow.cpp:214
 #, kde-format
@@ -1392,7 +1385,7 @@ msgstr "Minimalizovat celoobrazovkové okno"
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
-msgstr ""
+msgstr "Minimalizovat"
 
 #: mainwindow.cpp:269
 #, kde-format
@@ -1404,6 +1397,8 @@ msgstr "Pouze pohled"
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
+"Sledovat vzdálenou plochu, aniž byste na ni odesílali vstupy z klávesnice "
+"nebo myši"
 
 #: mainwindow.cpp:276
 #, kde-format
@@ -1411,11 +1406,10 @@ msgid "Clipboard Sharing"
 msgstr "Sdílení schránky"
 
 #: mainwindow.cpp:278
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
-msgstr "Klávesa, která odpojí klávesnici od vzdálené plochy."
+msgstr "Sdílet schránku mezi tímto počítačem a vzdálenou plochou"
 
 #: mainwindow.cpp:282 mainwindow.cpp:1579
 #, kde-format
@@ -1433,72 +1427,68 @@ msgid "Local Cursor"
 msgstr "Místní kurzor"
 
 #: mainwindow.cpp:297
-#, fuzzy, kde-format
-#| msgid "Switch to Window Mode"
+#, kde-format
 msgid "Fit to Window"
-msgstr "Přepnout do okna"
+msgstr "Přizpůsobit oknu"
 
 #: mainwindow.cpp:298
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
-msgstr "Přizpůsobit vzdálenou obrazovku velikosti okna"
+msgstr "Přizpůsobit velikost vzdálené plochy tak, aby se vešla do okna"
 
 #: mainwindow.cpp:309
 #, kde-format
 msgid "Zoom In"
-msgstr ""
+msgstr "Přiblížit"
 
 #: mainwindow.cpp:313
 #, kde-format
 msgid "Zoom Out"
-msgstr ""
+msgstr "Oddálit"
 
 #: mainwindow.cpp:319
-#, fuzzy, kde-format
-#| msgid "Scale to Size:"
+#, kde-format
 msgid "Actual Size"
-msgstr "Zvětšit na velikost:"
+msgstr "Skutečná velikost"
 
 #: mainwindow.cpp:326
 #, kde-format
 msgid "Zoom"
-msgstr ""
+msgstr "Zvětšení"
 
 #: mainwindow.cpp:339
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Send Shortcuts to Remote Desktop"
-msgstr "Připojit se na vzdálenou plochu VNC"
+msgstr "Odeslat zkratky na vzdálenou plochu"
 
 #: mainwindow.cpp:340
 #, kde-format
 msgctxt "@action:button"
 msgid "Capture Shortcuts"
-msgstr ""
+msgstr "Zachytit zkratky"
 
 #: mainwindow.cpp:358
 #, kde-format
 msgid "Send Key Combination"
-msgstr ""
+msgstr "Odeslat kombinaci kláves"
 
 #: mainwindow.cpp:359
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
-msgstr ""
+msgstr "Odeslat klávesy"
 
 #: mainwindow.cpp:365
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
-msgstr ""
+msgstr "Odeslat %1"
 
 #: mainwindow.cpp:377
 #, kde-format
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "Zadat text ze schránky"
 
 #: mainwindow.cpp:378
 #, kde-format
@@ -1507,18 +1497,18 @@ msgid ""
 "Type the text on the clipboard, for login screens and other places where "
 "pasting does not work"
 msgstr ""
+"Zadejte text ze schránky na přihlašovacích obrazovkách a v dalších "
+"případech, kdy vkládání nefunguje"
 
 #: mainwindow.cpp:387
 #, kde-format
 msgid "Virtual Terminal"
-msgstr ""
+msgstr "Virtuální terminál"
 
 #: mainwindow.cpp:395 mainwindow.cpp:1235 mainwindow.cpp:1360
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgid "Host Settings…"
-msgstr "Upravit nastavení hostitele…"
+msgstr "Nastavení hostitele…"
 
 #: mainwindow.cpp:408
 #, kde-format
@@ -1595,34 +1585,29 @@ msgstr ""
 "můžete použít na tomto počítači."
 
 #: mainwindow.cpp:843
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
-msgstr "Kopírovat snímek do schránky"
+msgstr "Snímek obrazovky byl zkopírován do schránky."
 
 #: mainwindow.cpp:952
-#, fuzzy, kde-format
-#| msgid "Switch to Full Screen Mode"
+#, kde-format
 msgid "Exit Full Screen Mode"
-msgstr "Přepnout do režimu na celou obrazovku"
+msgstr "Ukončit celoobrazovkový režim"
 
 #: mainwindow.cpp:953
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
-msgstr "Celá obrazovka"
+msgstr "Ukončit celoobrazovkový režim"
 
 #: mainwindow.cpp:956
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgid "Full Screen Mode"
-msgstr "Celá obrazovka"
+msgstr "Celoobrazovkový režim"
 
 #: mainwindow.cpp:957
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Celá obrazovka"
@@ -1638,16 +1623,15 @@ msgid "Connect"
 msgstr "Připojit"
 
 #: mainwindow.cpp:1234
-#, fuzzy, kde-format
-#| msgid "Rename"
+#, kde-format
 msgid "Rename…"
-msgstr "Přejmenovat"
+msgstr "Přejmenovat…"
 
 #: mainwindow.cpp:1238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Favorite"
-msgstr ""
+msgstr "Oblíbené"
 
 #: mainwindow.cpp:1242
 #, kde-format
@@ -1690,7 +1674,7 @@ msgstr "Smazat %1"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Columns"
-msgstr ""
+msgstr "Sloupce"
 
 #: mainwindow.cpp:1359
 #, kde-format
@@ -1721,52 +1705,45 @@ msgstr ""
 "na vzdálenou plochu, chcete-li akci zrušit."
 
 #: mainwindow.cpp:1484
-#, fuzzy, kde-format
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
-msgstr "Filtr"
+msgstr "Přizpůsobit"
 
 #: mainwindow.cpp:1485
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
-msgstr ""
+msgstr "%1%"
 
 #: mainwindow.cpp:1487
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
-msgstr ""
+msgstr "Zvětšení: %1"
 
 #: mainwindow.cpp:1508
 #, kde-format
 msgid "Keep Toolbar Visible"
-msgstr ""
+msgstr "Ponechat panel nástrojů viditelný"
 
 #: mainwindow.cpp:1616
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
 msgstr ""
-"Klávesové zkratky přejdou na vzdálenou plochu. Stisknutím klávesy %1 ji "
-"můžete použít na tomto počítači."
+"Zkratky vedou na vzdálenou plochu. Kliknutím jednu z nich na tomto počítači "
+"spustíte."
 
 #: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid ""
 "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
 "computer."
 msgstr ""
-"Klávesové zkratky přejdou na vzdálenou plochu. Stisknutím klávesy %1 ji "
-"můžete použít na tomto počítači."
+"Zkratky vedou na vzdálenou plochu. Kliknutím nebo stisknutím klávesy %1 "
+"můžete jednu z nich použít na tomto počítači."
 
 #: mainwindow.cpp:1621
 #, kde-format
@@ -1775,23 +1752,24 @@ msgid ""
 "The next shortcut works on this computer. Click to send shortcuts to the "
 "remote desktop again."
 msgstr ""
+"Tato zkratka funguje na tomto počítači. Kliknutím znovu odešlete zkratky na "
+"vzdálenou plochu."
 
 #: mainwindow.cpp:1623
-#, fuzzy, kde-format
-#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Send shortcuts such as Ctrl+C to the remote desktop instead of this "
 "application"
 msgstr ""
-"Klávesové zkratky se odesílají na vzdálenou plochu, pokud má aktivní "
-"zaměření."
+"Odesílat klávesové zkratky, jako je například Ctrl+C, na vzdálenou plochu "
+"namísto do této aplikace"
 
 #: mainwindow.cpp:1642
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
-msgstr ""
+msgstr "Schránka neobsahuje žádný text."
 
 #: mainwindow.cpp:1650
 #, kde-format
@@ -1803,20 +1781,26 @@ msgid_plural ""
 "The text has %1 lines. Typing it presses Enter after each line, which can "
 "run commands."
 msgstr[0] ""
+"Text má %1 řádek. Při psaní se po každém řádku stiskne klávesa Enter, což "
+"může spustit příkazy."
 msgstr[1] ""
+"Text má %1 řádky. Při psaní se po každém řádku stiskne klávesa Enter, což "
+"může spustit příkazy."
 msgstr[2] ""
+"Text má %1 řádků. Při psaní se po každém řádku stiskne klávesa Enter, což "
+"může spustit příkazy."
 
 #: mainwindow.cpp:1653
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "Zadat text ze schránky"
 
 #: mainwindow.cpp:1654
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
-msgstr ""
+msgstr "Zadat text"
 
 #: mainwindow.cpp:1669
 #, kde-format
@@ -1828,8 +1812,14 @@ msgid_plural ""
 "%1 characters could not be typed, because the remote desktop has no key for "
 "them."
 msgstr[0] ""
+"%1 znak nebylo možné zadat, protože vzdálená plocha pro něj nemá žádnou "
+"klávesu."
 msgstr[1] ""
+"%1 znaky nebylo možné zadat, protože vzdálená plocha pro něj nemá žádnou "
+"klávesu."
 msgstr[2] ""
+"%1 znaků nebylo možné zadat, protože vzdálená plocha pro něj nemá žádnou "
+"klávesu."
 
 #: mainwindow.cpp:1740
 #, kde-format
@@ -1847,11 +1837,10 @@ msgid "Connect to:"
 msgstr "Připojit se k:"
 
 #: mainwindow.cpp:1898
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
-msgstr "Protokol:"
+msgstr "Protokol"
 
 #: mainwindow.cpp:1903
 #, kde-format
@@ -1868,12 +1857,10 @@ msgstr ""
 "vymažte řádek."
 
 #: mainwindow.cpp:1917
-#, fuzzy, kde-format
-#| msgctxt "@info connection stage"
-#| msgid "Connecting to the server"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
-msgstr "Připojování k serveru"
+msgstr "Připojit se na adresu"
 
 #: mainwindow.cpp:2035
 #, kde-format
@@ -3292,7 +3279,7 @@ msgstr "Záložka %1."
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
-msgstr ""
+msgstr "Oblíbené"
 
 #: remotedesktopsmodel.cpp:174
 #, kde-format
