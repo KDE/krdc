@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kdenetwork-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 03:14+0000\n"
-"PO-Revision-Date: 2026-12-03 20:09+0300\n"
+"PO-Revision-Date: 2026-12-03 20:10+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -149,7 +149,7 @@ msgstr "Tam ekrana girerken tüm düğmeleri yakala"
 #: config/general.ui:138
 #, kde-format
 msgid "Default protocol:"
-msgstr "Öntanımlı protokol:"
+msgstr "Varsayılan protokol:"
 
 #. i18n: ectx: property (text), widget (QLineEdit, kcfg_DefaultProtocol)
 #: config/general.ui:145
@@ -725,7 +725,7 @@ msgid ""
 "Check the port in the address. The defaults are 3389 for RDP and 5900 for "
 "VNC and SPICE."
 msgstr ""
-"Adresteki kapıya bakın. Öntanımlı değerler, RDP için 3389 ve VNC/SPICE için "
+"Adresteki kapıya bakın. Varsayılan değerler, RDP için 3389 ve VNC/SPICE için "
 "5900 olarak tanımlıdır."
 
 #: core/connectionerror.cpp:68 core/connectionerror.cpp:146
@@ -746,7 +746,7 @@ msgctxt "@info"
 msgid ""
 "Review the security settings for this host, or reset them to their defaults."
 msgstr ""
-"Bu makine için olan güvenlik ayarlarını denetleyin veya onları öntanımlı "
+"Bu makine için olan güvenlik ayarlarını denetleyin veya onları varsayılan "
 "değerlerine sıfırlayın."
 
 #: core/connectionerror.cpp:76
@@ -805,7 +805,7 @@ msgid ""
 "or color depth, to their defaults."
 msgstr ""
 "Makine ayarlarında, grafik ivmelendirme veya renk derinliği gibi gelişmiş "
-"ayarları öntanımlı değerlerine sıfırlayın."
+"ayarları varsayılan değerlerine sıfırlayın."
 
 #: core/connectionerror.cpp:91
 #, kde-format
@@ -1267,12 +1267,15 @@ msgid "Screenshot"
 msgstr "Ekran Görüntüsü"
 
 #: mainwindow.cpp:148 mainwindow.cpp:680
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Exit Full Screen Mode"
 msgid "Switch to Full Screen Mode"
-msgstr "Tam Ekran Kipine Geç"
+msgstr "Tam Ekran Kipinden Çık"
 
 #: mainwindow.cpp:149 mainwindow.cpp:681
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Full Screen"
 msgid "Full Screen"
 msgstr "Tam Ekran"
 
@@ -1312,9 +1315,11 @@ msgid "Grab Keys"
 msgstr "Düğmeleri Yakala"
 
 #: mainwindow.cpp:189
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Scale the remote desktop to fit the window"
 msgid "Scale Remote Screen to Fit Window Size"
-msgstr "Uzak Ekranı Pencere Boyutuna Uydur"
+msgstr "Uzak masaüstünü, pencereye sığacak biçimde ölçeklendir"
 
 #: mainwindow.cpp:190
 #, kde-format
@@ -1392,9 +1397,10 @@ msgid "Connected to %1"
 msgstr "%1 konumuna bağlanıldı."
 
 #: mainwindow.cpp:727
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Fit to Window"
 msgid "Switch to Window Mode"
-msgstr "Pencere Kipine Geç"
+msgstr "Pencereye Sığdır"
 
 #: mainwindow.cpp:728
 #, kde-format
@@ -1412,9 +1418,10 @@ msgid "Connect"
 msgstr "Bağlan"
 
 #: mainwindow.cpp:993
-#, kde-format
+#, fuzzy, kde-format
+#| msgid "Rename…"
 msgid "Rename"
-msgstr "Yeniden Adlandır"
+msgstr "Yeniden Adlandır…"
 
 #: mainwindow.cpp:994
 #, kde-format
@@ -2347,7 +2354,7 @@ msgstr "U2U"
 #: rdp/rdppreferences.ui:1172
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
-msgstr ""
+msgstr "Eşlemsiz etki alanları için varsayılan Kerberos yetki alanını kullan"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1175
@@ -2358,6 +2365,10 @@ msgid ""
 "to that realm. Leave this unchecked if the default realm is unrelated to "
 "this connection."
 msgstr ""
+"Kerberos yapılandırmanızda varsayılan alanı kullanan alternatif bir oturum "
+"açma soneki için bunu etkinleştirin. Masaüstü ve ağ geçidi oturum açma "
+"adları bu alana gönderilebilir. Varsayılan alanın bu bağlantıyla ilgisi "
+"yoksa bunu işaretlemeden bırakın."
 
 #: rdp/rdpsession.cpp:1407
 #, kde-format
@@ -3298,17 +3309,25 @@ msgstr ""
 "<html>Adresi buraya girin.<br /><i>Örnek: vncsunucu:1 (makine:port / ekran)</"
 "i></html>"
 
-#~| msgid "&Keyboard layout:"
 #~ msgid "Keyboard"
 #~ msgstr "Klavye"
+
+#~ msgid "Shortcuts are sent to the remote desktop while it has focus."
+#~ msgstr "Kısayollar, odağa sahipken uzak masaüstüne gönderilirler."
 
 #~ msgid "Send system shortcuts like Alt+Tab:"
 #~ msgstr "Seçenek+Sekme gibi sistem kısayollarını gönder:"
 
+#~ msgid ""
+#~ "Also send desktop shortcuts such as Alt+Tab or Meta. Your system may "
+#~ "still keep some for itself."
+#~ msgstr ""
+#~ "Seçenek+Sekme veya Meta gibi masaüstü kısayollarını gönderin. Sisteminiz "
+#~ "bazılarını yine de kendisi için tutabilir."
+
 #~ msgid "Never"
 #~ msgstr "Asla"
 
-#~| msgid "Switch to Full Screen Mode"
 #~ msgid "Only in full screen mode"
 #~ msgstr "Yalnızca tam ekran kipindeyken"
 
@@ -3318,22 +3337,266 @@ msgstr ""
 #~ msgid "Host key:"
 #~ msgstr "Makine anahtarı:"
 
-#~| msgid "Right"
+#~ msgid ""
+#~ "Press this key to use the next shortcut on this computer. Combined with "
+#~ "other keys it works as normal."
+#~ msgstr ""
+#~ "Bu bilgisayarda bir sonraki kısayolu kullanmak için bu düğmeye basın. "
+#~ "Diğer düğmelerle birlikte kullanıldığında olağan bir biçimde çalışır."
+
 #~ msgid "Right Ctrl"
 #~ msgstr "Sağ Kontrol"
 
-#~| msgid "Right"
 #~ msgid "Right Alt"
 #~ msgstr "Sağ Seçenek"
 
-#~| msgid "Right"
 #~ msgid "Right Meta"
 #~ msgstr "Sağ Meta"
 
-#~| msgid "None"
 #~ msgctxt "@item:inlistbox no host key"
 #~ msgid "None"
 #~ msgstr "Yok"
+
+#~ msgid ""
+#~ "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+#~ msgstr ""
+#~ "Seçenek+Sekme gibi masaüstü kısayollarının uzak masaüstüne gönderildiği "
+#~ "zamanları belirtir."
+
+#~ msgid "Key that releases the keyboard from the remote desktop."
+#~ msgstr "Klavyeyi uzak masaüstünden serbest bırakan düğme"
+
+#~ msgctxt "@label"
+#~ msgid "Remote desktops"
+#~ msgstr "Uzak masaüstleri"
+
+#~ msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
+#~ msgid "%1 (%2)"
+#~ msgstr "%1 (%2)"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "In a remote desktop session, the shortcut goes to the remote desktop."
+#~ msgstr "Bir uzak masaüstü ortamında, kısayol uzak masaüstüne gider."
+
+#~ msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+#~ msgid "In a remote desktop session, press %1 first."
+#~ msgstr "Bir uzak masaüstü ortamında öncelikle %1 düğmesine basın."
+
+#~ msgctxt "@action:button Minimize the full screen window"
+#~ msgid "Minimize"
+#~ msgstr "Simge Durumuna Küçült"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid "Watch the remote desktop without sending it keyboard or mouse input"
+#~ msgstr "Klavye veya fare girişi göndermeksizin uzak masaüstünü izle"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid "Share the clipboard between this computer and the remote desktop"
+#~ msgstr "Panoyu bu bilgisayar ve uzak masaüstü arasında paylaştır"
+
+#~ msgid "Zoom In"
+#~ msgstr "Yakınlaştır"
+
+#~ msgid "Zoom Out"
+#~ msgstr "Uzaklaştır"
+
+#~ msgid "Actual Size"
+#~ msgstr "Özgün Boşut"
+
+#~ msgid "Zoom"
+#~ msgstr "Yakınlaştır"
+
+#~ msgid "Send Shortcuts to Remote Desktop"
+#~ msgstr "Kısayolları Uzak Masaüstüne Gönder"
+
+#~ msgctxt "@action:button"
+#~ msgid "Capture Shortcuts"
+#~ msgstr "Kısayolları Yakala"
+
+#~ msgid "Send Key Combination"
+#~ msgstr "Düğme Kombinasyonu Gönder"
+
+#~ msgctxt "@action:button Send a key combination to the remote desktop"
+#~ msgid "Send Keys"
+#~ msgstr "Düğmeler Gönder"
+
+#~ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
+#~ msgid "Send %1"
+#~ msgstr "%1 Gönder"
+
+#~ msgid "Type Clipboard Text"
+#~ msgstr "Panoya Metin Gir"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "Type the text on the clipboard, for login screens and other places where "
+#~ "pasting does not work"
+#~ msgstr ""
+#~ "Oturum açma ekranları ve bunun gibi yapıştırmanın çalışmadığı yerlerde "
+#~ "metni panoya girin."
+
+#~ msgid "Virtual Terminal"
+#~ msgstr "Sanal Uçbirim"
+
+#~ msgid "Host Settings…"
+#~ msgstr "Makine Ayarları…"
+
+#~ msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#~ msgid ""
+#~ "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#~ msgstr ""
+#~ "Kısayollar uzak masaüstüne gider. Bu bilgisayarda bir tane kullanmak için "
+#~ "%1 düğmesine basın."
+
+#~ msgctxt "@info"
+#~ msgid "Screenshot copied to the clipboard."
+#~ msgstr "Ekran görüntüsü panoya kopyalandı."
+
+#~ msgctxt "@action:button"
+#~ msgid "Exit Full Screen"
+#~ msgstr "Tam Ekrandan Çık"
+
+#~ msgid "Full Screen Mode"
+#~ msgstr "Tam Ekran Kipi"
+
+#~ msgctxt "@action:inmenu"
+#~ msgid "Favorite"
+#~ msgstr "Sık Kullanılanlara Ekle"
+
+#~ msgctxt "@title:menu"
+#~ msgid "Columns"
+#~ msgstr "Sütunlar"
+
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "Keyboard released for one shortcut. Click the remote desktop to cancel."
+#~ msgstr ""
+#~ "Klavye bir kısayol için serbest bırakıldı. İptal etmek için uzak "
+#~ "masaüstüne tıklayın."
+
+#~ msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#~ msgid ""
+#~ "Keyboard released for one shortcut. Press %1 or click the remote desktop "
+#~ "to cancel."
+#~ msgstr ""
+#~ "Klavye bir kısayol için serbest bırakıldı. İptal etmek için %1 düğmesine "
+#~ "basın veya uzak masaüstüne tıklayın."
+
+#~ msgctxt "@action:button zoom level"
+#~ msgid "Fit"
+#~ msgstr "Sığdır"
+
+#~ msgctxt "@action:button zoom level, %1 is a percentage"
+#~ msgid "%1%"
+#~ msgstr "%​%1"
+
+#~ msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
+#~ msgid "Zoom: %1"
+#~ msgstr "Yakınlaştırma: %1"
+
+#~ msgid "Keep Toolbar Visible"
+#~ msgstr "Araç Çubuğunu Görünür Tut"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "Shortcuts go to the remote desktop. Click to use one on this computer."
+#~ msgstr ""
+#~ "Kısayollar uzak masaüstüne gider. Bu bilgisayarda bir tane kullanmak için "
+#~ "tıklayın."
+
+#~ msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+#~ msgid ""
+#~ "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
+#~ "computer."
+#~ msgstr ""
+#~ "Kısayollar uzak masaüstüne gider. Bu bilgisayarda bir tane kullanmak için "
+#~ "tıklayın veya %1 düğmesine basın."
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "The next shortcut works on this computer. Click to send shortcuts to the "
+#~ "remote desktop again."
+#~ msgstr ""
+#~ "Sonraki kısayol bu bilgisayarda çalışacaktır. Kısayolları yine uzak "
+#~ "masaüstüne göndermek için tıklayın."
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "Send shortcuts such as Ctrl+C to the remote desktop instead of this "
+#~ "application"
+#~ msgstr ""
+#~ "Kontrol+C gibi kısayolları, bu uygulama yerine uzak masaüstüne gönder"
+
+#~ msgctxt "@info"
+#~ msgid "The clipboard contains no text."
+#~ msgstr "Panoda metin yok."
+
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "The text has %1 line. Typing it presses Enter after each line, which can "
+#~ "run commands."
+#~ msgid_plural ""
+#~ "The text has %1 lines. Typing it presses Enter after each line, which can "
+#~ "run commands."
+#~ msgstr[0] ""
+#~ "Metinde %1 satır var. Bunu girmek, her bir satırdan sonra Giriş düğmesine "
+#~ "basar, bu da komutlar çalıştırabilir."
+#~ msgstr[1] ""
+#~ "Metinde %1 satır var. Bunu girmek, her bir satırdan sonra Giriş düğmesine "
+#~ "basar, bu da komutlar çalıştırabilir."
+
+#~ msgctxt "@title:window"
+#~ msgid "Type Clipboard Text"
+#~ msgstr "Panoya Metin Gir"
+
+#~ msgctxt "@action:button"
+#~ msgid "Type Text"
+#~ msgstr "Metin Gir"
+
+#~ msgctxt "@info"
+#~ msgid ""
+#~ "%1 character could not be typed, because the remote desktop has no key "
+#~ "for it."
+#~ msgid_plural ""
+#~ "%1 characters could not be typed, because the remote desktop has no key "
+#~ "for them."
+#~ msgstr[0] ""
+#~ "%1 karakter girilemedi; çünkü uzak masaüstünde bunun için bir düğme yok."
+#~ msgstr[1] ""
+#~ "%1 karakter girilemedi; çünkü uzak masaüstünde bunun için bir düğme yok."
+
+#~ msgctxt "@label:listbox"
+#~ msgid "Protocol"
+#~ msgstr "Protokol"
+
+#~ msgctxt "@info:tooltip"
+#~ msgid "Connect to the address"
+#~ msgstr "Adrese bağlan"
+
+#~ msgctxt ""
+#~ "Header of the connections list, whether the connection is a favorite"
+#~ msgid "Favorite"
+#~ msgstr "Sık Kullanılan"
+
+#~ msgid "Scroll &multiplier:"
+#~ msgstr "&Sarma çarpanı:"
+
+#~ msgid ""
+#~ "Number of scroll events sent to the remote desktop for each mouse wheel "
+#~ "step."
+#~ msgstr ""
+#~ "Fare tekerleğinin her bir adımı için uzak masaüstüne gönderilen sarma "
+#~ "olaylarının sayısı"
+
+#~ msgid ""
+#~ "Number of scroll events sent to the remote desktop for each mouse wheel "
+#~ "step. Increase this if scrolling is too slow, for example with macOS "
+#~ "Screen Sharing."
+#~ msgstr ""
+#~ "Her fare tekerleği adımı için uzak masaüstüne gönderilen sarma "
+#~ "olaylarının sayısı. Sarma çok yavaşsa (örneğin, macOS Ekran Paylaşımı "
+#~ "ile) bunu artırın."
 
 #~ msgid "Remember password"
 #~ msgstr "Parolayı anımsa"
