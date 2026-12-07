@@ -15,7 +15,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-04 01:01+0000\n"
-"PO-Revision-Date: 2026-10-06 13:22+0300\n"
+"PO-Revision-Date: 2026-11-19 18:10+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
 "Language: fi\n"
@@ -377,42 +377,40 @@ msgstr[1] "%1 vuotta sitten"
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Not started"
-msgstr ""
+msgstr "Ei aloitettu"
 
 #: connectionstatuswidget.cpp:66
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Done"
-msgstr ""
+msgstr "Valmis"
 
 #: connectionstatuswidget.cpp:69
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Failed"
-msgstr ""
+msgstr "Epäonnistui"
 
 #: connectionstatuswidget.cpp:72
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Information"
-msgstr ""
+msgstr "Tietoa"
 
 #: connectionstatuswidget.cpp:244
 #, kde-format
 msgctxt "@info"
 msgid "Diagnostic information copied to the clipboard"
-msgstr ""
+msgstr "Diagnostinen tieto kopioitu leikepöydälle"
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "Yhdistetään palvelimeen %1"
 
 #: connectionstatuswidget.cpp:252
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "Yhdistetään palvelimeen %1"
@@ -421,178 +419,162 @@ msgstr "Yhdistetään palvelimeen %1"
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Peru"
 
 #: connectionstatuswidget.cpp:329
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
-msgstr ""
+msgstr "Meneillään"
 
 #: connectionstatuswidget.cpp:405
 #, kde-format
 msgctxt "@info connection step"
 msgid "Looking up the server address"
-msgstr ""
+msgstr "Etsitään palvelinosoitetta"
 
 #: connectionstatuswidget.cpp:407
-#, fuzzy, kde-format
-#| msgid "Connect via SSH tunnel"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
-msgstr "Yhdistä SSH-tunnelin kautta"
+msgstr "Avataan SSH-tunnelia"
 
 #: connectionstatuswidget.cpp:409
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening a network connection"
-msgstr ""
+msgstr "Avataan verkkoyhteys"
 
 #: connectionstatuswidget.cpp:411
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Securing the connection"
-msgstr "Valmistellaan yhdistämistä palvelimeen %1"
+msgstr "Salataan yhteyttä"
 
 #: connectionstatuswidget.cpp:413
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
-msgstr ""
+msgstr "Kirjaudutaan"
 
 # *** TARKISTA: Voisi olla myös ”etäistunnon lukitus”
 #: connectionstatuswidget.cpp:415
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Starting the remote session"
-msgstr "Estä istunnon etälukitus"
+msgstr "Käynnistetään etäistuntoa"
 
 #: connectionstatuswidget.cpp:417
-#, fuzzy, kde-format
-#| msgid "Reconnecting."
+#, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
-msgstr "Yhdistetään uudelleen."
+msgstr "Yhdistetään uudelleen"
 
 #: connectionstatuswidget.cpp:427
 #, kde-format
 msgctxt "@info connection step"
 msgid "Server address resolved"
-msgstr ""
+msgstr "Palvelinosoite ratkaistu"
 
 #: connectionstatuswidget.cpp:429
-#, fuzzy, kde-format
-#| msgid "SSH tunnel options"
+#, kde-format
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
-msgstr "SSH-tunnelin asetukset"
+msgstr "SSH-tunneli muodostettu"
 
 #: connectionstatuswidget.cpp:431
 #, kde-format
 msgctxt "@info connection step"
 msgid "Network connection established"
-msgstr ""
+msgstr "Verkkoyhteys muodostettu"
 
 #: connectionstatuswidget.cpp:433
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Connection secured"
-msgstr "Yhteys torjuttiin"
+msgstr "Yhteys salattu"
 
 #: connectionstatuswidget.cpp:436
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
-msgstr ""
+msgstr "Käyttölupa myönnetty"
 
 #: connectionstatuswidget.cpp:438
-#, fuzzy, kde-format
-#| msgid "KDE Remote Desktop Client started"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Remote session started"
-msgstr "KDE-etätyöpöytäasiakas käynnistettiin"
+msgstr "Etäistunto käynnistetty"
 
 #: connectionstatuswidget.cpp:448
-#, fuzzy, kde-format
-#| msgid "Connected to %1"
+#, kde-format
 msgctxt "@info"
 msgid "Resolved to %1."
-msgstr "Yhdistetty palvelimeen %1"
+msgstr "Osoitteeksi ratkaistu %1."
 
 #: connectionstatuswidget.cpp:460
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Local address lookup failed: %1"
-msgstr ""
+msgstr "Paikallinen osoitehaku epäonnistui: %1"
 
 #: connectionstatuswidget.cpp:468
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
-msgstr ""
+msgstr "%1 ratkesi osoitteeksi %2"
 
 #: connectionstatuswidget.cpp:500
-#, fuzzy, kde-format
-#| msgid "Connect to a NX Remote Desktop"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
-msgstr "Yhdistä NX-etätyöpöydälle"
+msgstr "Yhdistetään etätyöpöytäpalveluun"
 
 #: connectionstatuswidget.cpp:507
-#, fuzzy, kde-format
-#| msgid "Authenticating at %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
-msgstr "Tunnistaudutaan palvelimeen %1"
+msgstr "Tunnistaudutaan"
 
 # *** TARKISTA: Voisi olla myös ”etäistunnon lukitus”
 #: connectionstatuswidget.cpp:511
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
-msgstr "Estä istunnon etälukitus"
+msgstr "Valmistellaan istuntoa"
 
 #: connectionstatuswidget.cpp:515
-#, fuzzy, kde-format
-#| msgid "Connected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
-msgstr "Yhdistetty."
+msgstr "Yhdistetty"
 
 #: connectionstatuswidget.cpp:548
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connection dropped, reconnecting: %1"
-msgstr ""
+msgstr "Yhteys katkaistiin, yhdistetään uudelleen: %1"
 
 #: connectionstatuswidget.cpp:548
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnected"
-msgstr "Yhteys muodostettu uudelleen."
+msgstr "Yhdistetty uudelleen"
 
 #: connectionstatuswidget.cpp:561
 #, kde-format
 msgctxt "@info"
 msgid "KRDC keeps trying until the connection is back."
-msgstr ""
+msgstr "KRDC yrittää uudelleen, kunnes yhteys palaa."
 
 #: connectionstatuswidget.cpp:565
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 interrupted"
-msgstr "Yhdistetään palvelimeen %1"
+msgstr "Yhteys palvelimeen %1 keskeytyi"
 
 #: connectionstatuswidget.cpp:567
-#, fuzzy, kde-format
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Disconnect"
 msgstr "Katkaise yhteys"
@@ -601,59 +583,52 @@ msgstr "Katkaise yhteys"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
-msgstr ""
+msgstr "Epäonnistui, kun: %1"
 
 #: connectionstatuswidget.cpp:658
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
-msgstr ""
+msgstr "Istunto (%1) päättyi"
 
 #: connectionstatuswidget.cpp:660
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
-msgstr "Yhdistetään palvelimeen %1"
+msgstr "Yhteys palvelimeen %1 menetetty"
 
 #: connectionstatuswidget.cpp:662
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Could not Connect"
+#, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
-msgstr "Ei voitu yhdistää"
+msgstr "Ei voitu yhdistää palvelimeen %1"
 
 #: connectionstatuswidget.cpp:668
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect"
-msgstr "Yhteys muodostettu uudelleen."
+msgstr "Yhdistä uudelleen"
 
 #: connectionstatuswidget.cpp:668
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@action:button"
 msgid "Connect Again"
-msgstr "Yhteys"
+msgstr "Yhdistä uudelleen"
 
 #: connectionstatuswidget.cpp:673
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit Address"
-msgstr "Siirry osoitteeseen"
+msgstr "Muokkaa osoitetta"
 
 #: connectionstatuswidget.cpp:676
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit Host Settings…"
-msgstr ""
+msgstr "Muuta koneen asetuksia…"
 
 #: connectionstatuswidget.cpp:678
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close Tab"
 msgstr "Sulje välilehti"
@@ -662,95 +637,86 @@ msgstr "Sulje välilehti"
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy diagnostic information"
-msgstr ""
+msgstr "Kopioi diagnostiikkatiedot"
 
 #: connectionstatuswidget.cpp:721
 #, kde-format
 msgctxt "@action:button"
 msgid "Hide details"
-msgstr ""
+msgstr "Piilota yksityiskohdat"
 
 #: connectionstatuswidget.cpp:721
-#, fuzzy, kde-format
-#| msgctxt "EMAIL OF TRANSLATORS"
-#| msgid "Your emails"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show details"
-msgstr "teemu.rytilahti@kde-fi.org,,,translator@legisign.org"
+msgstr "Näytä yksityiskohdat"
 
 #: core/connectionerror.cpp:15
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Setting up the SSH tunnel"
-msgstr ""
+msgstr "Asetetaan SSH-tunnelia"
 
 #: core/connectionerror.cpp:17
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Looking up the host name"
-msgstr ""
+msgstr "Etsitään konenimeä"
 
 #: core/connectionerror.cpp:19
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Connecting to the server"
-msgstr "Palvelinyhteys katkesi."
+msgstr "Yhdistetään palvelimeen"
 
 #: core/connectionerror.cpp:21
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Securing the connection"
-msgstr "Valmistellaan yhdistämistä palvelimeen %1"
+msgstr "Salataan yhteyttä"
 
 #: core/connectionerror.cpp:23
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Logging in"
-msgstr ""
+msgstr "Kirjaudutaan"
 
 # *** TARKISTA: Voisi olla myös ”etäistunnon lukitus”
 #: core/connectionerror.cpp:25
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Starting the remote session"
-msgstr "Estä istunnon etälukitus"
+msgstr "Käynnistetään etäistuntoa"
 
 #: core/connectionerror.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Connection interrupted"
-msgstr "Yhteys torjuttiin"
+msgstr "Yhteys keskeytyi"
 
 #: core/connectionerror.cpp:29
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Session ended remotely"
-msgstr ""
+msgstr "Etäkone lopetti istunnon"
 
 #: core/connectionerror.cpp:33
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Unknown"
-msgstr ""
+msgstr "Tuntematon"
 
 #: core/connectionerror.cpp:45
-#, fuzzy, kde-format
-#| msgid "SSH Tunnel failure"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH tunnel failed"
-msgstr "SSH-tunnelivirhe"
+msgstr "SSH-tunneli epäonnistui"
 
 #: core/connectionerror.cpp:47
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH tunnel user name and port in the host settings."
-msgstr ""
+msgstr "Tarkista koneasetuksista SSH-tunnelin käyttäjätunnus ja portti."
 
 #: core/connectionerror.cpp:48
 #, kde-format
@@ -759,6 +725,8 @@ msgid ""
 "Log in with an SSH client in a terminal to confirm that the server is "
 "reachable and your credentials work."
 msgstr ""
+"Kirjaudu päätteessä SSH-asiakkaaseen ja varmista, että palvelimeen saa "
+"yhteyden ja todennustietosi toimivat."
 
 #: core/connectionerror.cpp:49
 #, kde-format
@@ -766,45 +734,43 @@ msgctxt "@info"
 msgid ""
 "If you use key authentication, add the key to your SSH agent with ssh-add."
 msgstr ""
+"Jos käytät avaintodennusta, lisää avain SSH-agenttiisi ssh-add-komennolla."
 
 #: core/connectionerror.cpp:50
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server allows port forwarding."
-msgstr ""
+msgstr "Varmista, että SSH-palvelin sallii porttiohjauksen."
 
 #: core/connectionerror.cpp:54
-#, fuzzy, kde-format
-#| msgid "Server not found."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not found"
-msgstr "Palvelinta ei löydetty."
+msgstr "Palvelinta ei löydy"
 
 #: core/connectionerror.cpp:56
 #, kde-format
 msgctxt "@info"
 msgid "Check the spelling of the address."
-msgstr ""
+msgstr "Tarkista osoitteen kirjoitusasu."
 
 #: core/connectionerror.cpp:57
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN the computer is on."
-msgstr ""
+msgstr "Yhdistä verkkoon tai VPN:ään, jossa kone on."
 
 #: core/connectionerror.cpp:58
 #, kde-format
 msgctxt "@info"
 msgid "Try the IP address of the computer instead of its name."
-msgstr ""
+msgstr "Kokeile nimen sijaan koneen IP-osoitetta."
 
 #: core/connectionerror.cpp:63
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Server not Found"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not reachable"
-msgstr "Palvelinta ei löytynyt"
+msgstr "Palvelin on tavoittamattomissa"
 
 #: core/connectionerror.cpp:65 core/connectionerror.cpp:145
 #, kde-format
@@ -812,13 +778,13 @@ msgctxt "@info"
 msgid ""
 "Make sure the remote computer is turned on, awake and connected to the "
 "network."
-msgstr ""
+msgstr "Varmista, että etäkone on käynnissä, hereillä ja yhdistetty verkkoon."
 
 #: core/connectionerror.cpp:66 core/connectionerror.cpp:135
 #, kde-format
 msgctxt "@info"
 msgid "Check that remote desktop sharing is enabled on the remote computer."
-msgstr ""
+msgstr "Tarkista, että etätyöpöytäjako on otettu etäkoneessa käyttöön."
 
 #: core/connectionerror.cpp:67 core/connectionerror.cpp:136
 #, kde-format
@@ -827,27 +793,27 @@ msgid ""
 "Check the port in the address. The defaults are 3389 for RDP and 5900 for "
 "VNC and SPICE."
 msgstr ""
+"Tarkista osoitteen portti. Oletukset ovat RDP:lle 3389 ja VNC:lle ja "
+"SPICElle 5900."
 
 #: core/connectionerror.cpp:68 core/connectionerror.cpp:146
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks the connection."
-msgstr ""
+msgstr "Tarkista, ettei palomuuri estä yhteydenottoa."
 
 #: core/connectionerror.cpp:73
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Secure connection failed"
-msgstr "Yhdistäminen epäonnistui"
+msgstr "Salattu yhteys epäonnistui"
 
 #: core/connectionerror.cpp:75
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Review the security settings for this host, or reset them to their defaults."
-msgstr ""
+msgstr "Tarkista koneen tietoturva-asetukset tai palauta ne oletuksiinsa."
 
 #: core/connectionerror.cpp:76
 #, kde-format
@@ -856,25 +822,30 @@ msgid ""
 "If the server certificate changed unexpectedly, confirm the change with the "
 "server administrator before accepting it."
 msgstr ""
+"Jos palvelinvarmenne on yllättäen muuttunut, pyydä järjestelmän ylläpitäjän "
+"vahvistus ennen muutoksen hyväksymistä."
 
 #: core/connectionerror.cpp:80
-#, fuzzy, kde-format
-#| msgid "VNC authentication failed."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Authentication failed"
-msgstr "VNC-tunnistautuminen epäonnistui."
+msgstr "Tunnistautuminen epäonnistui"
 
 #: core/connectionerror.cpp:82
 #, kde-format
 msgctxt "@info"
 msgid "Check the user name, password and domain, and that Caps Lock is off."
 msgstr ""
+"Tarkista käyttäjätunnus, salasana ja verkkoalue sekä ettei vaihtolukko ole "
+"käytössä."
 
 #: core/connectionerror.cpp:83
 #, kde-format
 msgctxt "@info"
 msgid "If you use a saved password, enter it again. It may be out of date."
 msgstr ""
+"Jos käytit tallennettua salasanaa, anna se uudelleen. Se voi olla "
+"vanhentunut."
 
 #: core/connectionerror.cpp:84
 #, kde-format
@@ -883,13 +854,13 @@ msgid ""
 "If the account is locked or expired, contact the administrator of the remote "
 "computer."
 msgstr ""
+"Jos tili on lukittu tai vanhentunut, ota yhteys etäkoneen ylläpitäjään."
 
 #: core/connectionerror.cpp:88
-#, fuzzy, kde-format
-#| msgid "Session Name"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Session setup failed"
-msgstr "Istunnon nimi"
+msgstr "Istunnon asetus epäonnistui"
 
 #: core/connectionerror.cpp:90
 #, kde-format
@@ -898,6 +869,8 @@ msgid ""
 "Reset advanced options in the host settings, such as graphics acceleration "
 "or color depth, to their defaults."
 msgstr ""
+"Palauta oletuksiinsa koneen lisäasetukset kuten grafiikkakiihdytys tai "
+"värisyvyys."
 
 #: core/connectionerror.cpp:91
 #, kde-format
@@ -906,18 +879,20 @@ msgid ""
 "Ask the administrator of the remote computer whether new sessions are "
 "allowed. The number of users may be limited."
 msgstr ""
+"Kysy etäkoneen ylläpitäjältä, sallitaanko uudet istunnot. Käyttäjien määrää "
+"voi olla rajoitettu."
 
 #: core/connectionerror.cpp:96
 #, kde-format
 msgctxt "@title connection error"
 msgid "Network connection interrupted"
-msgstr ""
+msgstr "Verkkoyhteys keskeytyi"
 
 #: core/connectionerror.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Check your network connection, then reconnect."
-msgstr ""
+msgstr "Tarkista verkkoyhteys ja yhdistä uudelleen."
 
 #: core/connectionerror.cpp:99
 #, kde-format
@@ -926,33 +901,32 @@ msgid ""
 "If the remote computer restarted or went to sleep, wait until it is back, "
 "then reconnect."
 msgstr ""
+"Jos etäkone käynnistettiin uudelleen tai siirtyi valmiustilaan, odota kunnes "
+"se on palannut ja yhdistä uudelleen."
 
 #: core/connectionerror.cpp:104
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Could not find the server."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Closed by the server"
-msgstr "Palvelinta ei löytynyt."
+msgstr "Palvelin sulki yhteyden"
 
 #: core/connectionerror.cpp:109
 #, kde-format
 msgctxt "@title connection error"
 msgid "Unexpected error"
-msgstr ""
+msgstr "Odottamaton virhe"
 
 #: core/connectionerror.cpp:118
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then closed it before the session started."
-msgstr ""
+msgstr "Se hyväksyi yhteyden mutta sulki sen ennen istunnon käynnistymistä."
 
 #: core/connectionerror.cpp:119
-#, fuzzy, kde-format
-#| msgid "VNC server closed connection."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server closed the connection"
-msgstr "VNC-palvelin sulki yhteyden."
+msgstr "Palvelin sulki yhteyden."
 
 #: core/connectionerror.cpp:121
 #, kde-format
@@ -961,12 +935,14 @@ msgid ""
 "If another viewer is connected, close it. Some servers allow only one at a "
 "time."
 msgstr ""
+"Jos toinen katselin on yhdistetty, sulje se. Jotkin palvelimet hyväksyvät "
+"vain yhden kerrallaan."
 
 #: core/connectionerror.cpp:122
 #, kde-format
 msgctxt "@info"
 msgid "Check that this port belongs to the remote desktop service you expect."
-msgstr ""
+msgstr "Tarkista, että portti kuuluu odotetulle etätyöpöytäpalvelulle."
 
 #: core/connectionerror.cpp:123
 #, kde-format
@@ -975,11 +951,11 @@ msgid ""
 "Check the access and security settings of the server, or its log, for why it "
 "closed the connection."
 msgstr ""
+"Tarkista palvelimen käyttölupa- ja tietoturva-asetukset tai katso sen "
+"lokista, miksi se sulki yhteyden."
 
 #: core/connectionerror.cpp:133
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Connection refused"
 msgstr "Yhteys torjuttiin"
@@ -988,42 +964,37 @@ msgstr "Yhteys torjuttiin"
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall on the remote computer rejects the connection."
-msgstr ""
+msgstr "Tarkista, ettei palomuuri tai etäkone torju yhteyttä."
 
 #: core/connectionerror.cpp:143
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Server not Found"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not responding"
-msgstr "Palvelinta ei löytynyt"
+msgstr "Palvelin ei vastaa"
 
 #: core/connectionerror.cpp:147 core/connectionerror.cpp:156
 #, kde-format
 msgctxt "@info"
 msgid "Check that the address is right."
-msgstr ""
+msgstr "Tarkista, että osoite on oikein."
 
 #: core/connectionerror.cpp:153
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Could not connect to the server."
+#, kde-format
 msgctxt "@title connection error"
 msgid "No route to the server"
-msgstr "Palvelimeen ei voitu yhdistää."
+msgstr "Ei reittiä palvelimeen"
 
 #: core/connectionerror.cpp:155
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
-msgstr ""
+msgstr "Yhdistä verkkoon tai VPN:ään, jossa kone on."
 
 #: core/hostpreferences.cpp:294
-#, fuzzy, kde-format
-#| msgid "Connected to %1"
+#, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
-msgstr "Yhdistetty palvelimeen %1"
+msgstr "Yhdistä palvelimeen %1"
 
 #: core/hostpreferences.cpp:301
 #, kde-format
@@ -1034,8 +1005,7 @@ msgstr ""
 "yhteyttä."
 
 #: core/hostpreferences.cpp:324 mainwindow.cpp:1916
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Connect"
 msgstr "Yhdistä"
@@ -1058,11 +1028,10 @@ msgid "Show this dialog again for this host"
 msgstr "Näytä tämä valintaikkuna uudelleen tälle verkkolaitteelle"
 
 #: core/hostpreferences.cpp:409
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgctxt "@action:button"
 msgid "All Settings…"
-msgstr "Asetukset"
+msgstr "Kaikki asetukset…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1092,65 +1061,62 @@ msgstr "Anna SSH-salasana"
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
-msgstr ""
+msgstr "SSH-tunnelia portissa %1 ei voitu asettaa."
 
 #: core/remoteview.cpp:1042
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
-msgstr ""
+msgstr "SSH-palvelinta ei tavoiteta"
 
 #: core/remoteview.cpp:1043
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The server refused the connection request."
+#, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
-msgstr "Palvelin torjui yhteyspyynnön."
+msgstr "SSH-palvelin ei hyväksy yhteyttä porttiin %1."
 
 #: core/remoteview.cpp:1045
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
-msgstr ""
+msgstr "Varmista, että SSH-palvelin on käynnissä ja kuuntelee porttia %1."
 
 #: core/remoteview.cpp:1046
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
-msgstr ""
+msgstr "Tarkista konenimi ja että tietokone on saavutettavissa tästä verkosta."
 
 #: core/remoteview.cpp:1047
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
-msgstr ""
+msgstr "Tarkista, ettei palomuuri torju SSH-yhteyksiä."
 
 #: core/remoteview.cpp:1051
-#, fuzzy, kde-format
-#| msgid "SSH Tunnel failure"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
-msgstr "SSH-tunnelivirhe"
+msgstr "SSH-kirjautuminen epäonnistui"
 
 #: core/remoteview.cpp:1052
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
-msgstr ""
+msgstr "SSH-palvelin ei hyväksynyt kirjautumista."
 
 #: core/remoteview.cpp:1053
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
-msgstr ""
+msgstr "SSH-palvelin ei hyväksynyt kirjautumista tunnuksella ”%1”."
 
 #: core/remoteview.cpp:1055
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
-msgstr ""
+msgstr "Tarkista koneen asetuksista SSH-käyttäjätunnus ja -salasana."
 
 #: core/remoteview.cpp:1056
 #, kde-format
@@ -1159,19 +1125,21 @@ msgid ""
 "If you use key authentication, add the key to your SSH agent with ssh-add, "
 "and make sure it is authorized on the server."
 msgstr ""
+"Jos käytät avaintodennusta, lisää avain SSH-agenttiisi ssh-add-komennolla ja "
+"varmista, että se on todennettu palvelimeen."
 
 #: core/remoteview.cpp:1057
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
-msgstr ""
+msgstr "Ellei SSH-palvelin salli salasanakirjautumisia, aseta avaintodennus."
 
 #: core/remoteview.cpp:1061
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
-msgstr ""
+msgstr "Koneelta ei voitu avata vapaata porttia tunnelia varten."
 
 #: core/remoteview.cpp:1063
 #, kde-format
@@ -1180,6 +1148,7 @@ msgid ""
 "Close other applications that open many network connections, then connect "
 "again."
 msgstr ""
+"Sulje monia verkkoyhteyksiä käyttävät muut sovellukset ja yhdistä uudelleen."
 
 #: core/sshtunnelthread.cpp:104
 #, kde-format
@@ -1540,6 +1509,8 @@ msgid ""
 "Unable to load connection data from “%1”.\n"
 "The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
+"Ei voitu lukea yhteystietoja tiedostosta ”%1”.\n"
+"Tiedosto voi olla vioittunut tai se on muodossa, jota KRDC ei tue."
 
 #: mainwindow.cpp:523
 #, kde-format
@@ -1553,6 +1524,9 @@ msgid ""
 "\n"
 "Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
+"”%1” ei ole kelvollinen osoite.\n"
+"\n"
+"Käytä muotoa [tunnus@]kone[:portti], esim. omanimi@192.168.1.10:5900"
 
 #: mainwindow.cpp:532
 #, kde-format
@@ -1565,6 +1539,8 @@ msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
 "Supported protocols: %2"
 msgstr ""
+"Yhteyskäytäntöä ”%1” käsittelevää liitännäistä ei ole asennettu.\n"
+"Tuetut yhteyskäytännöt: %2"
 
 #: mainwindow.cpp:786
 #, kde-format
@@ -1870,13 +1846,13 @@ msgstr "Suodatin"
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
-msgstr ""
+msgstr "Etäkone on voitu sammuttaa tai käynnistää uudelleen."
 
 #: mainwindow.cpp:2119
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
-msgstr ""
+msgstr "Suljettu ennen istunnon käynnistymistä"
 
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #. i18n: ectx: property (text), widget (QLabel, displayHeading)
@@ -2116,10 +2092,9 @@ msgstr "8 bittiä (”low color\")"
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
 #: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
 #: vnc/vncpreferences.ui:237
-#, fuzzy, kde-format
-#| msgid "Local Cursor"
+#, kde-format
 msgid "Local Resources"
-msgstr "Paikallinen kohdistin"
+msgstr "Paikalliset resurssit"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
 #: rdp/rdppreferences.ui:454
@@ -2164,10 +2139,9 @@ msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:530
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "Same as This Computer"
-msgstr "Tällä tietokoneella"
+msgstr "Sama kuin tämä tietokone"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:535
@@ -2393,16 +2367,15 @@ msgstr "Turkkilainen (tr)"
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
 #: rdp/rdppreferences.ui:723
-#, fuzzy, kde-format
-#| msgid "Share Media:"
+#, kde-format
 msgid "Shared folder:"
-msgstr "Jaa media:"
+msgstr "Jaettu kansio:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
 #: rdp/rdppreferences.ui:739
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
-msgstr ""
+msgstr "Tämän tietokoneen kansio, jota etäkone voi lukea ja johon kirjoittaa."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
 #: rdp/rdppreferences.ui:746
@@ -2420,17 +2393,15 @@ msgstr "Yhteys"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
 #: rdp/rdppreferences.ui:773
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgid "Session:"
-msgstr "Istunnot"
+msgstr "Istunto:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
 #: rdp/rdppreferences.ui:780
-#, fuzzy, kde-format
-#| msgid "Admin (or console) session"
+#, kde-format
 msgid "Connect to the console (admin) session"
-msgstr "Pääkäyttäjä- tai konsoli-istunto"
+msgstr "Yhdistä konsoli-istuntoon (ylläpitäjä-)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
 #: rdp/rdppreferences.ui:783
@@ -2439,14 +2410,15 @@ msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
 "instead of a new user session."
 msgstr ""
+"Yhdistä uuden käyttäjäistunnon sijaan ylläpitäjän etäkoneen hallintaan "
+"käyttämään istuntoon."
 
 # *** TARKISTA: Voisi olla myös ”etäistunnon lukitus”
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
 #: rdp/rdppreferences.ui:790
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgid "Keep the remote session from locking"
-msgstr "Estä istunnon etälukitus"
+msgstr "Pidä etäistunto lukituksen jälkeen"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
 #: rdp/rdppreferences.ui:793
@@ -2455,13 +2427,14 @@ msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
 "does not lock the session while it is idle."
 msgstr ""
+"Siirrä etäkoneen hiiriosoitinta muutaman minuutin välein, jottei etäkone "
+"lukitse istuntoa sen ollessa jouten."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
 #: rdp/rdppreferences.ui:819
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Connect through a Remote Desktop Gateway"
-msgstr "Yhdistä VNC-etätyöpöydälle"
+msgstr "Yhdistä etätyöpöytäyhdyskäytävän kautta"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
@@ -2518,11 +2491,9 @@ msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
 #: rdp/rdppreferences.ui:905
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgid "Connect through a proxy server"
-msgstr "Palvelinyhteys katkesi."
+msgstr "Yhdistä välityspalvelimen kautta"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
 #: rdp/rdppreferences.ui:946
@@ -2544,10 +2515,9 @@ msgstr "Tietoturva"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
 #: rdp/rdppreferences.ui:998
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgid "Protocols:"
-msgstr "Yhteyskäytäntö:"
+msgstr "Yhteyskäytännöt:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
 #: rdp/rdppreferences.ui:1007
@@ -2559,7 +2529,7 @@ msgstr "NLA"
 #: rdp/rdppreferences.ui:1010
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
-msgstr ""
+msgstr "Verkkotason tunnistautuminen (NLA): kirjaudu ennen etäistunnon alkua."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
 #: rdp/rdppreferences.ui:1017
@@ -2571,7 +2541,7 @@ msgstr "TLS"
 #: rdp/rdppreferences.ui:1020
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
-msgstr ""
+msgstr "TLS-salaus, kirjautuminen etäkoneeseen sen kirjautumisnäytöltä."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
 #: rdp/rdppreferences.ui:1027
@@ -2583,7 +2553,7 @@ msgstr "RDP"
 #: rdp/rdppreferences.ui:1030
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
-msgstr ""
+msgstr "Tavallinen RDP-salaus, vanhempi yhteyskäytäntöön rakennettu tapa."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
 #: rdp/rdppreferences.ui:1037
@@ -2598,6 +2568,8 @@ msgid ""
 "Extended Network Level Authentication, which also checks that the account "
 "may sign in before the session starts."
 msgstr ""
+"Laajennettu verkkotason tunnistautuminen (NLA), joka tarkistaa myös, voiko "
+"tilillä kirjautua ennen istunnon alkua."
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
 #: rdp/rdppreferences.ui:1062
@@ -2612,13 +2584,14 @@ msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
 "to older servers."
 msgstr ""
+"Heikoin hyväksyttävä TLS-salaus. Vanhemmat palvelimet voivat kieltäytyä "
+"paremmista tasoista."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
 #: rdp/rdppreferences.ui:1082
-#, fuzzy, kde-format
-#| msgid "any"
+#, kde-format
 msgid "Any"
-msgstr "mikä tahansa"
+msgstr "Mikä tahansa"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
 #: rdp/rdppreferences.ui:1087
@@ -2652,10 +2625,9 @@ msgstr "256-bittinen"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
 #: rdp/rdppreferences.ui:1115
-#, fuzzy, kde-format
-#| msgid "Authentication Package List:"
+#, kde-format
 msgid "Authentication packages:"
-msgstr "Todennuspakettiluettelo:"
+msgstr "Todennuspaketit:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
@@ -2669,24 +2641,27 @@ msgid ""
 "packages are explicitly forbidden. For Kerberos-only authentication (e.g. "
 "Active Directory Protected Users accounts), uncheck NTLM."
 msgstr ""
+"Valittuja paketteja voi käyttää CredSSP/NLA-neuvottelussa, valitsemattomat "
+"on kielletty. Vain Kerberos -tunnistautumisessa (esim. AD-suojatuilla "
+"käyttäjätileillä) poista NTLM käytöstä."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #: rdp/rdppreferences.ui:1127
 #, kde-format
 msgid "Kerberos"
-msgstr ""
+msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #: rdp/rdppreferences.ui:1137
 #, kde-format
 msgid "NTLM"
-msgstr ""
+msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
 #: rdp/rdppreferences.ui:1147
 #, kde-format
 msgid "U2U"
-msgstr ""
+msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1172
@@ -2721,12 +2696,11 @@ msgstr ""
 "Sormenjälki: %6\n"
 
 #: rdp/rdpview.cpp:297
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Access to this system requires a username and password."
+#, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
-msgstr "Järjestelmän käyttö vaatii käyttäjätunnuksen ja salasanan."
+msgstr ""
+"Järjestelmän ja yhdyskäytävän käyttö vaatii käyttäjätunnuksen ja salasanan."
 
 #: rdp/rdpview.cpp:298
 #, kde-format
@@ -2807,43 +2781,43 @@ msgstr ""
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
-msgstr ""
+msgstr "”%1”: käyttäjätietoja ei hyväksytty."
 
 #: rdp/rdpview.cpp:464
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
-msgstr ""
+msgstr "Tarkista koneasetuksista RD-yhdyskäytävän tunnistustiedot."
 
 #: rdp/rdpview.cpp:480
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
-msgstr ""
+msgstr "Tämä tili ei voi kirjautua etänä."
 
 #: rdp/rdpview.cpp:481
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
-msgstr ""
+msgstr "”%1” ei voi kirjautua etänä."
 
 #: rdp/rdpview.cpp:483 rdp/rdpview.cpp:576 rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
-msgstr ""
+msgstr "Pääsy kielletty"
 
 #: rdp/rdpview.cpp:486
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
-msgstr ""
+msgstr "Yhdyskäytävä tai etäkone torjui kirjautumisen."
 
 #: rdp/rdpview.cpp:492
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
-msgstr ""
+msgstr "Tarkista, onko tili lukittu, poistettu käytöstä tai vanhentunut."
 
 #: rdp/rdpview.cpp:494
 #, kde-format
@@ -2852,20 +2826,21 @@ msgid ""
 "Ask the administrator of the remote computer to add the account to the "
 "Remote Desktop Users group, or log in with a different account."
 msgstr ""
+"Pyydä etäkoneen ylläpitäjää lisäämään tili etätyöpöytäkäyttäjien ryhmään tai "
+"kirjaudu eri tilillä."
 
 #: rdp/rdpview.cpp:502
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr ""
+"Salasana täytyy vaihtaa, ennen kuin sitä voi käyttää etäkirjautumiseen."
 
 #: rdp/rdpview.cpp:503
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Password Problems"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
-msgstr "Salasanaongelmia"
+msgstr "Salasana vanhentunut"
 
 #: rdp/rdpview.cpp:505
 #, kde-format
@@ -2874,36 +2849,41 @@ msgid ""
 "Change the password by logging in locally on the remote computer, or ask its "
 "administrator to reset it."
 msgstr ""
+"Vaihda salasana kirjautumalla etäkoneeseen paikallisesti tai pyydä sen "
+"ylläpitäjää nollaamaan salasana."
 
+# ”Domain controller” olkoon ”kontrolleri”, kunnes jostakin löytyy oikea sana. TEPA ja Wikipedia eivät osanneet auttaa.
 #: rdp/rdpview.cpp:510
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
-msgstr ""
+msgstr "Kerberos-verkkoaluekontrolleria ei tavoiteta."
 
 #: rdp/rdpview.cpp:512
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
-msgstr ""
+msgstr "Tarkista antamasi verkkoalue kirjauduttaessa."
 
 #: rdp/rdpview.cpp:513
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
-msgstr ""
+msgstr "Yhdistä verkkoon tai verkkoalueen VPN:ään."
 
 #: rdp/rdpview.cpp:518 spice/spiceview.cpp:967 vnc/vncview.cpp:305
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
-msgstr ""
+msgstr "Nimelle ei löytynyt IP-osoitetta."
 
 #: rdp/rdpview.cpp:529
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr ""
+"Palvelin ja KRDC eivät päässeet yhteysymmärrykseen "
+"tietoturvayhteyskäytännöstä."
 
 #: rdp/rdpview.cpp:532
 #, kde-format
@@ -2912,6 +2892,8 @@ msgid ""
 "Logging in to the gateway failed, or the server and KRDC could not agree on "
 "a security protocol."
 msgstr ""
+"Yhdyskäytävään kirjautuminen epäonnistui tai palvelin ja KRDC eivät päässeet "
+"yhteysymmärrykseen tietoturvayhteyskäytännöstä."
 
 #: rdp/rdpview.cpp:536
 #, kde-format
@@ -2920,6 +2902,8 @@ msgid ""
 "NTLM is turned off for this host. Turn it on in the host settings unless the "
 "domain controller can be reached."
 msgstr ""
+"NTLM on poistettu koneelta käytöstä. Ota se koneen asetuksista käyttöön, "
+"ellei verkkoaluekontrolleria tavoiteta."
 
 #: rdp/rdpview.cpp:539
 #, kde-format
@@ -2928,18 +2912,20 @@ msgid ""
 "Set the TLS security level in the host settings to “Any”. The server may not "
 "support the level selected."
 msgstr ""
+"Aseta koneen asetuksista TLS-salaustasoksi ”Mikä tahansa”. Palvelin ei ehkä "
+"tue valittua tasoa."
 
 #: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
-msgstr ""
+msgstr "Palvelin vaatii palvelintason todennusta (NLA)."
 
 #: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
-msgstr ""
+msgstr "Ota tälle koneelle tietoturva-asetuksista käyttöön NLA"
 
 #: rdp/rdpview.cpp:562
 #, kde-format
@@ -2948,12 +2934,14 @@ msgid ""
 "Check the RD Gateway settings for this host. The gateway “%1” may be "
 "unreachable or reject the connection."
 msgstr ""
+"Tarkista koneen RD-yhdyskäytäväasetus. Yhdyskäytävä ”%1” voi olla "
+"saavuttamattomissa tai torjua yhteydenoton."
 
 #: rdp/rdpview.cpp:569
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
-msgstr ""
+msgstr "Etäkone ei saanut istuntoa käynnistettyä ajoissa."
 
 #: rdp/rdpview.cpp:570
 #, kde-format
@@ -2962,19 +2950,21 @@ msgid ""
 "The remote computer may still be starting up or be under heavy load. Wait a "
 "minute, then connect again."
 msgstr ""
+"Etäkone voi olla yhä käynnistymässä tai suorittaa raskasta kuormaa. Odota "
+"minuutti ja yhdistä uudelleen."
 
 #: rdp/rdpview.cpp:575
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
-msgstr ""
+msgstr "Yhdyskäytävä ei salli tämän tilin yhdistää koneeseen ”%1”."
 
 #: rdp/rdpview.cpp:578
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
-msgstr ""
+msgstr "Kokeile koneen täyttä nimeä. Yhdyskäytävä voi tuntea sen sillä."
 
 #: rdp/rdpview.cpp:579
 #, kde-format
@@ -2983,12 +2973,14 @@ msgid ""
 "Ask the administrator of the gateway to allow this account and computer in "
 "its resource authorization policy."
 msgstr ""
+"Pyydä yhdyskäytävän ylläpitäjää sallimaan tämä tili ja tietokone resurssin "
+"todennuskäytänteessään."
 
 #: rdp/rdpview.cpp:583
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
-msgstr ""
+msgstr "Yhdyskäytävä ei salli tämän laitteen ottavan yhteyttä."
 
 #: rdp/rdpview.cpp:585
 #, kde-format
@@ -2997,12 +2989,13 @@ msgid ""
 "Ask the administrator of the gateway to check its connection authorization "
 "policy."
 msgstr ""
+"Pyydä yhdyskäytävän ylläpitäjää tarkistamaan tunnistautumiskäytänteensä."
 
 #: rdp/rdpview.cpp:588
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
-msgstr ""
+msgstr "Yhdyskäytävä ei tavoittanut konetta ”%1”."
 
 #: rdp/rdpview.cpp:590
 #, kde-format
@@ -3011,61 +3004,64 @@ msgid ""
 "Make sure the remote computer is running, and that the gateway can reach it "
 "by this name."
 msgstr ""
+"Varmista, että etäkone on käynnissä ja että yhdyskäytävä tavoittaa sen tällä "
+"nimellä."
 
 #: rdp/rdpview.cpp:594
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
-msgstr ""
+msgstr "Se hyväksyi yhteyden mutta kieltäytyi käynnistämästä istuntoa."
 
 #: rdp/rdpview.cpp:595
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
-msgstr "Istunnot"
+msgstr "Istunto torjuttiin"
 
 #: rdp/rdpview.cpp:599
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
-msgstr ""
+msgstr "Palvelin ei hyväksynyt koneelle valittuja asetuksia."
 
 #: rdp/rdpview.cpp:602
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
-msgstr ""
+msgstr "Ylläpitäjä tai toinen ohjelma katkaisi yhteyden istuntoon."
 
 #: rdp/rdpview.cpp:605
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
-msgstr ""
+msgstr "Ylläpitäjä kirjasi tämän istunnon ulos."
 
 #: rdp/rdpview.cpp:608
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
-msgstr ""
+msgstr "Yhteys istuntoon katkaistiin etäkoneelta."
 
 #: rdp/rdpview.cpp:615
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
-msgstr ""
+msgstr "Yhteys katkaistiin, koska joku toinen yhdisti tähän istuntoon."
 
 #: rdp/rdpview.cpp:616
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr ""
+"Palauta istunto yhdistämällä uudelleen. Tämä katkaisee toisen käyttäjän "
+"yhteyden."
 
 #: rdp/rdpview.cpp:619
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
-msgstr ""
+msgstr "Istunto suljettiin sen oltua liian pitkään jouten."
 
 #: rdp/rdpview.cpp:620
 #, kde-format
@@ -3074,12 +3070,14 @@ msgid ""
 "Reconnect to continue. The idle time limit is set by the administrator of "
 "the server."
 msgstr ""
+"Jatka yhdistämällä uudelleen: palvelimen ylläpitäjän asettama "
+"joutoaikarajoitus."
 
 #: rdp/rdpview.cpp:634
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
-msgstr ""
+msgstr "Etäkone ilmoitti kirjauduttaessa ongelmasta."
 
 #: rdp/rdpview.cpp:635
 #, kde-format
@@ -3088,6 +3086,8 @@ msgid ""
 "Check that this user may log in to the remote computer, and that the session "
 "is not busy."
 msgstr ""
+"Tarkista, voiko tämä käyttäjä kirjautua etäkoneeseen ja ettei istuntoa ole "
+"varattu."
 
 #: rdp/rdpview.cpp:1040
 #, kde-format
@@ -3145,13 +3145,13 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Not shared"
-msgstr ""
+msgstr "Ei jaettu"
 
 #: rdp/sharedfolderfield.cpp:20
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Removable drives"
-msgstr ""
+msgstr "Siirrettävät asemat"
 
 #: rdp/sharedfolderfield.cpp:22
 #, kde-format
@@ -3160,42 +3160,44 @@ msgid ""
 "USB drives and memory cards, including ones plugged in during the session. "
 "Network shares are not included."
 msgstr ""
+"USB-asemat ja muistikortit, myös istunnon aikana kytketyt. Verkkojakoja ei "
+"lueta mukaan."
 
 #: rdp/sharedfolderfield.cpp:33
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Downloads"
-msgstr ""
+msgstr "Lataukset"
 
 #: rdp/sharedfolderfield.cpp:34
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Documents"
-msgstr ""
+msgstr "Tiedostot"
 
 #: rdp/sharedfolderfield.cpp:36
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Other Folder…"
-msgstr ""
+msgstr "Muu kansio…"
 
 #: rdp/sharedfolderfield.cpp:65
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 a stored value"
 msgid "%1 (not supported)"
-msgstr ""
+msgstr "%1 (ei tuettu)"
 
 #: rdp/sharedfolderfield.cpp:69
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: rdp/sharedfolderfield.cpp:102
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Shared Folder"
-msgstr ""
+msgstr "Valitse jaettu kansio"
 
 #: rdp/smartcardreaderfield.cpp:33
 #, kde-format
@@ -3323,7 +3325,7 @@ msgstr "Toista etäkoneen äänet tässä koneessa."
 #: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:304
 #, kde-format
 msgid "Network"
-msgstr ""
+msgstr "Verkko"
 
 #: spice/spiceview.cpp:90
 #, kde-format
@@ -3354,7 +3356,7 @@ msgstr "<b>%1</b> – yhdistäminen vaatii todennuksen."
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
-msgstr ""
+msgstr "TLS-kättely epäonnistui."
 
 #: spice/spiceview.cpp:959
 #, kde-format
@@ -3363,14 +3365,14 @@ msgid ""
 "Check whether the server accepts TLS only on a separate port, and that its "
 "certificate is trusted."
 msgstr ""
+"Tarkista, hyväksyykö palvelin TLS:n vain eri portista ja luotetaanko sen "
+"varmenteeseen."
 
 #: spice/spiceview.cpp:962
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The server refused the connection request."
+#, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
-msgstr "Palvelin torjui yhteyspyynnön."
+msgstr "Palvelin torjui SPICE-yhteyden."
 
 #: spice/spiceview.cpp:963
 #, kde-format
@@ -3379,6 +3381,8 @@ msgid ""
 "Check that this port belongs to a SPICE server with a compatible protocol "
 "version."
 msgstr ""
+"Tarkista, että portti kuuluu SPICE-palvelimelle, jonka yhteyskäytäntöversio "
+"on yhteensopiva."
 
 #: spice/spiceview.cpp:973
 #, kde-format
@@ -3387,6 +3391,8 @@ msgid ""
 "Make sure the virtual machine is running, and its SPICE display listens on "
 "this address."
 msgstr ""
+"Varmista, että virtuaalikone on käynnissä ja että sen SPICE-näkymä kuuntelee "
+"tätä osoitetta."
 
 #: spice/spiceviewfactory.cpp:174
 #, kde-format
@@ -3587,19 +3593,21 @@ msgid ""
 "Wait a few minutes. The server blocks logins for a while after several "
 "failed attempts."
 msgstr ""
+"Odota joitakin minuutteja. Palvelin torjuu kirjautumiset hetkeksi "
+"epäonnistuneiden kirjautumisyritysten jälkeen"
 
 #: vnc/vncview.cpp:328
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
-msgstr ""
+msgstr "Yhdistä sitten uudelleen ja syötä salasana huolella."
 
 #: vnc/vncview.cpp:334
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
-msgstr ""
+msgstr "Palvelin vaatii todennustapaa, jota KRDC ei tue."
 
 #: vnc/vncview.cpp:336
 #, kde-format
@@ -3608,6 +3616,8 @@ msgid ""
 "Configure the VNC server to use standard VNC password authentication, or "
 "connect through an SSH tunnel."
 msgstr ""
+"Aseta VNC-palvelin käyttämään tavallista VNC-salasanatodennusta tai yhdistä "
+"siihen SSH-tunnelin kautta."
 
 #: vnc/vncviewfactory.cpp:47
 #, kde-format
