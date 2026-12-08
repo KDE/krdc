@@ -51,7 +51,6 @@ void TestView::asyncConnect()
     setStatus(Connected);
     Q_EMIT framebufferSizeChanged(size.width(), size.height());
     Q_EMIT connected();
-    setFocus();
 }
 
 QSize TestView::framebufferSize()

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE gui SYSTEM "kpartgui.dtd">
-<gui name="krdc" version="16">
+<gui name="krdc" version="18">
 <MenuBar>
     <Menu name="file">
         <Action name="new_connection" />
+        <Action name="focus_address" />
     </Menu>
     <Menu noMerge="1" name="session"><text>&amp;Session</text>
+        <Action name="previous_tab" />
+        <Action name="next_tab" />
+        <Separator />
         <Action name="zoom" />
         <Action name="switch_fullscreen" />
         <Separator />

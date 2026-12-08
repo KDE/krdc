@@ -9,9 +9,14 @@
 #include "floatingtoolbar.h"
 #include "krdc_debug.h"
 
+#include <KLocalizedString>
+
+#include <QActionGroup>
 #include <QApplication>
 #include <QBitmap>
+#include <QContextMenuEvent>
 #include <QCursor>
+#include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QStyle>
@@ -78,7 +83,6 @@ FloatingToolBar::FloatingToolBar(QWidget *parent, QWidget *anchorWidget)
     : QToolBar(parent)
     , d(new FloatingToolBarPrivate(this))
 {
-    ;
     addWidget(d->offsetPlaceHolder);
 
     setMouseTracking(true);
@@ -89,14 +93,25 @@ FloatingToolBar::FloatingToolBar(QWidget *parent, QWidget *anchorWidget)
     connect(d->animTimer, &QTimer::timeout, this, &FloatingToolBar::animate);
 
     d->autoHideTimer = new QTimer(this);
+    d->autoHideTimer->setSingleShot(true);
     connect(d->autoHideTimer, &QTimer::timeout, this, &FloatingToolBar::hide);
+    connect(qApp, &QApplication::focusChanged, this, [this](QWidget *previous, QWidget *current) {
+        if (isAncestorOf(current)) {
+            if (!d->visible || d->animState == Hiding) {
+                showAndAnimate();
+            }
+            d->autoHideTimer->stop();
+        } else if (isAncestorOf(previous) && !d->sticky) {
+            d->autoHideTimer->start(autoHideTimeout);
+        }
+    });
 
-    // apply a filter to get notified when anchor changes geometry
     d->anchorWidget->installEventFilter(this);
 }
 
 FloatingToolBar::~FloatingToolBar()
 {
+    disconnect(qApp, &QApplication::focusChanged, this, nullptr);
     delete d;
 }
 
@@ -112,18 +127,25 @@ void FloatingToolBar::addAction(QAction *action)
 
 void FloatingToolBar::setSide(Side side)
 {
+    if (d->anchorSide == side) {
+        return;
+    }
     d->anchorSide = side;
 
     if (isVisible())
         d->reposition();
+    Q_EMIT orientationChanged(side);
 }
 
 void FloatingToolBar::setSticky(bool sticky)
 {
     d->sticky = sticky;
 
-    if (sticky)
+    if (sticky) {
         d->autoHideTimer->stop();
+    } else {
+        d->autoHideTimer->start(autoHideTimeout);
+    }
 }
 
 void FloatingToolBar::showAndAnimate()
@@ -135,13 +157,9 @@ void FloatingToolBar::showAndAnimate()
 
     show();
 
-    // force update for case when toolbar has not been built yet
     d->reposition();
-
-    // start scrolling in
     d->animTimer->start(20);
 
-    // This permits to show the toolbar for a while when going full screen.
     if (!d->sticky)
         d->autoHideTimer->start(initialAutoHideTimeout);
 }
@@ -151,26 +169,24 @@ void FloatingToolBar::hideAndDestroy()
     if (d->animState == Hiding)
         return;
 
-    // set parameters for sliding out
     d->animState = Hiding;
     d->toDelete = true;
     d->endPosition = d->getOuterPoint();
-
-    // start scrolling out
     d->animTimer->start(20);
 }
 
 void FloatingToolBar::hide()
 {
+    if (d->sticky || isAncestorOf(QApplication::focusWidget())) {
+        return;
+    }
     // Not underMouse(): it stays set after a popup opened from this toolbar closes elsewhere
     if (rect().contains(mapFromGlobal(QCursor::pos())))
         return;
 
     // Delay the hide() while a popup is open, such as a toolbar button's menu
     if (QApplication::activePopupWidget()) {
-        if (!d->sticky) {
-            d->autoHideTimer->start(autoHideTimeout);
-        }
+        d->autoHideTimer->start(autoHideTimeout);
         return;
     }
 
@@ -178,9 +194,7 @@ void FloatingToolBar::hide()
     const auto topLevels = QApplication::topLevelWidgets();
     for (QWidget *w : topLevels) {
         if (w != this && w->isVisible() && w->parentWidget() && isAncestorOf(w->parentWidget())) {
-            if (!d->sticky) {
-                d->autoHideTimer->start(autoHideTimeout);
-            }
+            d->autoHideTimer->start(autoHideTimeout);
             return;
         }
     }
@@ -203,8 +217,6 @@ void FloatingToolBar::hide()
         }
         d->animState = Hiding;
         d->endPosition = d->getOuterPoint() + diff;
-
-        // start scrolling out
         d->animTimer->start(20);
     }
 }
@@ -236,11 +248,33 @@ bool FloatingToolBar::eventFilter(QObject *obj, QEvent *e)
     return QToolBar::eventFilter(obj, e);
 }
 
+void FloatingToolBar::contextMenuEvent(QContextMenuEvent *event)
+{
+    QMenu menu(this);
+    auto *positionMenu = menu.addMenu(i18nc("@title:menu", "Move Toolbar"));
+    auto *sideActions = new QActionGroup(positionMenu);
+    const auto addPosition = [this, positionMenu, sideActions](const QString &text, Side side) {
+        auto *action = positionMenu->addAction(text, this, [this, side]() {
+            setSide(side);
+        });
+        sideActions->addAction(action);
+        action->setCheckable(true);
+        action->setChecked(d->anchorSide == side);
+    };
+    addPosition(i18nc("@action:inmenu", "&Top"), Top);
+    addPosition(i18nc("@action:inmenu", "&Bottom"), Bottom);
+    addPosition(i18nc("@action:inmenu", "&Left"), Left);
+    addPosition(i18nc("@action:inmenu", "&Right"), Right);
+    const QWidget *focus = QApplication::focusWidget();
+    const QPoint pos = event->reason() == QContextMenuEvent::Keyboard && isAncestorOf(focus) ? focus->mapToGlobal(focus->rect().center()) : event->globalPos();
+    menu.exec(pos);
+    event->accept();
+}
+
 void FloatingToolBar::paintEvent(QPaintEvent *e)
 {
     QToolBar::paintEvent(e);
 
-    // paint the internal pixmap over the widget
     QPainter p(this);
     p.setOpacity(d->opacity);
     p.drawImage(e->rect().topLeft(), d->backgroundPixmap.toImage(), e->rect());
@@ -275,15 +309,10 @@ void FloatingToolBar::mouseMoveEvent(QMouseEvent *e)
     bool LB = nX < (nY);
     Side side = LT ? (LB ? Left : Top) : (LB ? Bottom : Right);
 
-    // check if side changed
-    if (side == d->anchorSide)
-        return;
-
-    d->anchorSide = side;
-    d->reposition();
-    Q_EMIT orientationChanged((int)side);
-
-    QToolBar::mouseMoveEvent(e);
+    if (side != d->anchorSide) {
+        setSide(side);
+        QToolBar::mouseMoveEvent(e);
+    }
 }
 
 void FloatingToolBar::enterEvent(QEnterEvent *e)

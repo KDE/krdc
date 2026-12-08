@@ -273,8 +273,6 @@ bool RdpView::startConnection()
         return false;
     }
 
-    setFocus();
-
     return true;
 }
 

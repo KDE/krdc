@@ -147,14 +147,17 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
         }
         return item.url; // use the url for the tooltip
 
-    case 10001: // url for dockwidget
+    case UrlRole:
         return item.url;
 
-    case 10002: // filter
-        return QUrl::fromPercentEncoding(QString(item.url + item.title).toUtf8()); // return both user visible title and url data, percent encoded
+    case FilterTextRole:
+        return QUrl::fromPercentEncoding(QString(item.url + item.title).toUtf8());
 
-    case 10003: // title for dockwidget
+    case TitleRole:
         return item.title;
+
+    case SourceRole:
+        return static_cast<int>(item.source);
 
     default:
         return QVariant();

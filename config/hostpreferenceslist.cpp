@@ -23,17 +23,17 @@ HostPreferencesList::HostPreferencesList(QWidget *parent, MainWindow *mainWindow
 {
     hostList = new QListWidget(this);
     connect(hostList, &QListWidget::itemSelectionChanged, this, &HostPreferencesList::selectionChanged);
-    connect(hostList, &QListWidget::itemDoubleClicked, this, &HostPreferencesList::configureHost);
+    connect(hostList, &QListWidget::itemActivated, this, &HostPreferencesList::configureHost);
 
     configureButton = new QPushButton(this);
     configureButton->setEnabled(false);
-    configureButton->setText(i18n("Configure…"));
+    configureButton->setText(i18n("&Configure…"));
     configureButton->setIcon(QIcon::fromTheme(QLatin1String("configure")));
     connect(configureButton, &QPushButton::clicked, this, &HostPreferencesList::configureHost);
 
     removeButton = new QPushButton(this);
     removeButton->setEnabled(false);
-    removeButton->setText(i18n("Remove"));
+    removeButton->setText(i18n("&Remove"));
     removeButton->setIcon(QIcon::fromTheme(QLatin1String("list-remove")));
     connect(removeButton, &QPushButton::clicked, this, &HostPreferencesList::removeHost);
 

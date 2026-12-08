@@ -32,11 +32,14 @@ class RemoteView;
 class SystemTrayIcon;
 class TabbedViewWidget;
 
+class QContextMenuEvent;
 class QDockWidget;
+class QMenu;
 class QScrollArea;
 class QModelIndex;
 class QActionGroup;
 class QTableView;
+class QToolBar;
 
 class MainWindow : public KXmlGuiWindow
 {
@@ -75,7 +78,7 @@ private Q_SLOTS:
     void disconnectHost();
     void closeTab(int index);
     void openTabSettings(int index);
-    void tabContextMenu(const QPoint &point);
+    void tabContextMenu(int index, const QPoint &globalPos);
     void viewOnly(bool viewOnly);
     void clipboardSharing(bool clipboardSharing);
     void showLocalCursor(bool showLocalCursor);
@@ -87,15 +90,21 @@ private Q_SLOTS:
     QWidget *newConnectionWidget();
     void newConnectionPage(bool clearInput = true);
     void openFromRemoteDesktopsModel(const QModelIndex &index);
-    void selectFromRemoteDesktopsModel(const QModelIndex &index);
+    void fillAddressFromConnection(const QModelIndex &index);
     void createDockWidget();
-    void showConnectionContextMenu(const QPoint &pos);
     void showConnectionColumnsMenu(const QPoint &pos);
     void saveConnectionListSort(const int logicalindex, const Qt::SortOrder order);
     void handleConnectionError(RemoteView *view, const ConnectionError &error);
 
 private:
     void applyFullscreenState(bool fullscreen);
+    QToolBar *sessionToolbar() const;
+    void focusNextArea(bool forward);
+    void focusSessionControls();
+    void focusCurrentPage(Qt::FocusReason reason);
+    void showConnectionContextMenu(QTableView *table, const QContextMenuEvent &event);
+    void addConnectionListOptions(QMenu &menu);
+    void fillConnectionColumnsMenu(QMenu &menu);
     void updateNewConnectionTabCloseButton();
     void updateFullscreenAction(bool fullscreen);
     // Send Keys and capturing shortcuts
@@ -140,7 +149,6 @@ private:
     QMap<QWidget *, RemoteView *> m_remoteViewMap;
     QMap<int, RemoteViewFactory *> m_remoteViewFactories;
 
-    int m_currentRemoteView;
     bool m_switchFullscreenWhenConnected;
 
     SystemTrayIcon *m_systemTrayIcon;

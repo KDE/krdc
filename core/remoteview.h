@@ -14,6 +14,7 @@
 
 #include <QClipboard>
 #include <QMap>
+#include <QPointer>
 #include <QUrl>
 #include <QWidget>
 
@@ -37,6 +38,7 @@ struct ModifierKey {
 class HostPreferences;
 class KModifierKeyInfo;
 class KPasswordDialog;
+class QAction;
 class QKeyEvent;
 class QScreen;
 class QWindow;
@@ -242,6 +244,9 @@ public:
      * Display name of the host key, empty if it is disabled.
      */
     static QString hostKeyName();
+
+    /** Sets the action whose shortcuts stay local during capture if the host key is disabled. */
+    void setFocusControlsAction(QAction *action);
 
     /**
      * Returns the resolution of the remote framebuffer.
@@ -599,6 +604,7 @@ private:
     bool m_hasFocus = false;
     bool m_keyboardReleased = false;
     bool m_keyboardIsGrabbed = false;
+    QPointer<QAction> m_focusControlsAction;
     // Host key press, held back until we know if it is a tap or a modifier
     std::unique_ptr<QKeyEvent> m_pendingHostKey;
 

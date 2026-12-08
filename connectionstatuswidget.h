@@ -86,7 +86,7 @@ private:
     void log(const QString &event);
     QString diagnostics() const;
     void settleLayout();
-    void updateLinks();
+    void updateDetailsButton();
     void clearButtons();
     QPushButton *addButton(const QString &text, const QString &icon, void (ConnectionStatusWidget::*signal)());
 
@@ -108,7 +108,8 @@ private:
     QScrollArea *m_scrollArea;
     QWidget *m_errorExtras;
     QLabel *m_guidance;
-    QLabel *m_links;
+    QPushButton *m_detailsButton;
+    QPushButton *m_copyDiagnosticsButton;
     QWidget *m_details;
     QLabel *m_technicalDetails;
     QWidget *m_buttons;

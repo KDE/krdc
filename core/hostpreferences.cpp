@@ -14,6 +14,7 @@
 #include <KLocalizedString>
 #include <KMessageWidget>
 
+#include <QApplication>
 #include <QCheckBox>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -66,11 +67,8 @@ QuickRow quickRowOf(QWidget *field)
     return quickRow;
 }
 
-/**
- * Shows only @p rows of @p page, in a form of their own in @p layout, until @p allSettingsButton
- * is clicked. The rows keep their widgets, so nothing changes when they move back to the page.
- */
-void showQuickRows(QVBoxLayout *layout, QWidget *page, const QList<QuickRow> &rows, QPushButton *allSettingsButton)
+// Move the same fields between forms so their values survive expanding All Settings.
+void showQuickRows(QVBoxLayout *layout, QWidget *page, const QList<QuickRow> &rows, QPushButton *allSettingsButton, QLineEdit *nameField)
 {
     auto *quickForm = new QFormLayout;
     for (const QuickRow &row : rows) {
@@ -84,7 +82,7 @@ void showQuickRows(QVBoxLayout *layout, QWidget *page, const QList<QuickRow> &ro
     page->hide();
     alignLabelColumns(layout->parentWidget(), page);
 
-    QObject::connect(allSettingsButton, &QPushButton::clicked, page, [layout, page, rows, quickForm, allSettingsButton]() {
+    QObject::connect(allSettingsButton, &QPushButton::clicked, page, [layout, page, rows, quickForm, allSettingsButton, nameField]() {
         for (const QuickRow &row : rows) {
             if (row.label) {
                 quickForm->removeWidget(row.label);
@@ -94,6 +92,7 @@ void showQuickRows(QVBoxLayout *layout, QWidget *page, const QList<QuickRow> &ro
             row.form->setWidget(row.row, row.fieldRole, row.field);
         }
         page->show();
+        nameField->setFocus(Qt::OtherFocusReason);
         allSettingsButton->hide();
         alignLabelColumns(layout->parentWidget());
     });
@@ -289,6 +288,7 @@ void HostPreferences::addQuickSetting(QWidget *field)
 
 bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
 {
+    const QPointer<QWidget> previousFocus = QApplication::focusWidget();
     auto *dialog = new QDialog(parent);
     if (beforeConnecting) {
         dialog->setWindowTitle(i18nc("@title:window %1 is a host name", "Connect to %1", hostDisplayName(m_configGroup.name())));
@@ -321,7 +321,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     QPushButton *acceptButton = dialogButtonBox->button(QDialogButtonBox::Ok);
     acceptButton->setDefault(true);
     if (beforeConnecting) {
-        KGuiItem::assign(acceptButton, KGuiItem(i18nc("@action:button", "Connect"), QStringLiteral("network-connect")));
+        KGuiItem::assign(acceptButton, KGuiItem(i18nc("@action:button", "Co&nnect"), QStringLiteral("network-connect")));
     }
 
     // Everything but the host options; before connecting, the quick rows stand in for it.
@@ -335,13 +335,13 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     if (m_editConnectionDetails || beforeConnecting) {
         auto *connectionLayout = new QFormLayout;
         connectionNameLineEdit = new QLineEdit(m_connectionName, allSettings);
-        connectionLayout->addRow(i18nc("@label:textbox Name of a remote connection", "Name:"), connectionNameLineEdit);
+        connectionLayout->addRow(i18nc("@label:textbox Name of a remote connection", "Na&me:"), connectionNameLineEdit);
         allSettingsLayout->addLayout(connectionLayout);
         allSettingsLayout->addSpacing(allSettings->style()->pixelMetric(QStyle::PM_LayoutVerticalSpacing));
 
         if (m_editConnectionDetails) {
             connectionUrlLineEdit = new QLineEdit(m_connectionUrl.toDisplayString(QUrl::StripTrailingSlash), allSettings);
-            connectionLayout->addRow(i18nc("@label:textbox URL of a remote connection", "URL:"), connectionUrlLineEdit);
+            connectionLayout->addRow(i18nc("@label:textbox URL of a remote connection", "&URL:"), connectionUrlLineEdit);
 
             const auto updateAcceptButton = [acceptButton, this]() {
                 const QUrl url = QUrl::fromUserInput(connectionUrlLineEdit->text().trimmed());
@@ -383,7 +383,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     }
 
     showAgainCheckBox = new QCheckBox(body);
-    showAgainCheckBox->setText(i18n("Show this dialog again for this host"));
+    showAgainCheckBox->setText(i18n("Sho&w this dialog again for this host"));
     showAgainCheckBox->setChecked(showConfigAgain());
 
     // The empty label keeps the options in the field column.
@@ -403,20 +403,32 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     }
 
     auto *buttonLayout = new QHBoxLayout;
+    QWidget *lastSetting = showAgainCheckBox;
     if (quickRows.isEmpty()) {
         alignLabelColumns(body);
     } else {
-        auto *allSettingsButton = new QPushButton(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:button", "All Settings…"), dialog);
+        auto *allSettingsButton = new QPushButton(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:button", "&All Settings…"), dialog);
         allSettingsButton->setAutoDefault(false);
         buttonLayout->addWidget(allSettingsButton);
-        showQuickRows(layout, allSettings, quickRows, allSettingsButton);
+        showQuickRows(layout, allSettings, quickRows, allSettingsButton, connectionNameLineEdit);
+        QWidget::setTabOrder(showAgainCheckBox, allSettingsButton);
+        lastSetting = allSettingsButton;
     }
     buttonLayout->addStretch(1);
     buttonLayout->addWidget(dialogButtonBox);
     dialogLayout->addSpacing(dialog->style()->pixelMetric(QStyle::PM_LayoutVerticalSpacing));
     dialogLayout->addLayout(buttonLayout);
 
-    // Show dialog
+    // The buttons were created before the fields. Put them after the form in the focus chain.
+    QWidget::setTabOrder(lastSetting, acceptButton);
+    QWidget::setTabOrder(acceptButton, dialogButtonBox->button(QDialogButtonBox::Cancel));
+    for (QWidget *field = body->nextInFocusChain(); field != body; field = field->nextInFocusChain()) {
+        if (body->isAncestorOf(field) && field->isVisibleTo(dialog) && field->isEnabled() && (field->focusPolicy() & Qt::TabFocus)) {
+            field->setFocus(Qt::OtherFocusReason);
+            break;
+        }
+    }
+
     const QPointer<QDialog> guard(dialog);
     const bool accepted = dialog->exec() == QDialog::Accepted && guard;
     if (accepted) {
@@ -430,8 +442,10 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
         acceptConfig();
     }
 
-    // The widgets go with the dialog, so nothing may refer to them afterwards.
     delete guard.data();
+    if (previousFocus && previousFocus->isVisible() && previousFocus->isEnabled()) {
+        previousFocus->setFocus(Qt::OtherFocusReason);
+    }
 #ifdef USE_SSH_TUNNEL
     sshTunnelWidget = nullptr;
 #endif

@@ -361,9 +361,10 @@ as with <acronym>SPICE</acronym> and with the <acronym>RDP</acronym> resolution
 <guilabel>Current Window Size</guilabel>, it keeps matching the window.
 The shortcuts are <keycombo action="simul">&Ctrl;<keycap>+</keycap></keycombo>,
 <keycombo action="simul">&Ctrl;<keycap>-</keycap></keycombo> and
-<keycombo action="simul">&Ctrl;<keycap>0</keycap></keycombo>. While shortcuts go to
-the remote desktop, they zoom its applications instead; press the host key first
-to zoom the remote desktop itself.</para></listitem>
+<keycombo action="simul">&Ctrl;<keycap>0</keycap></keycombo>.
+<keycombo action="simul">&Ctrl;<keycap>9</keycap></keycombo> toggles
+<guimenuitem>Fit to Window</guimenuitem>. Press the host key first when the
+remote desktop has focus.</para></listitem>
 </varlistentry>
 <varlistentry>
 <term><guibutton>View Only</guibutton></term>
@@ -389,7 +390,10 @@ input, can type any character. Otherwise only the characters of a US keyboard
 can be typed, and the remote desktop must use that layout.</para>
 <para>The other entries send a key combination that your own computer would otherwise
 handle: <keycombo action="simul">&Ctrl;&Alt;<keycap>Del</keycap></keycombo>,
-<keycap>Meta</keycap> or <keycap>Print</keycap>. The
+<keycap>Meta</keycap> or <keycap>Print</keycap>. In &krdc;,
+<keycombo action="simul">&Ctrl;&Alt;<keycap>End</keycap></keycombo> sends
+<keycombo action="simul">&Ctrl;&Alt;<keycap>Del</keycap></keycombo> to the remote desktop.
+The
 <guisubmenu>Virtual Terminal</guisubmenu> submenu sends
 <keycombo action="simul">&Ctrl;&Alt;<keycap>F1</keycap></keycombo> to
 <keycap>F12</keycap>, which switch consoles on Linux. You can assign shortcuts to these in
@@ -403,7 +407,8 @@ Clipboard exchange requires <guibutton>View Only</guibutton> to be turned off.</
 </varlistentry>
 <varlistentry>
 <term><guibutton>Screenshot</guibutton></term>
-<listitem><para>Copy an image of the remote desktop to the local clipboard.
+<listitem><para>Copy an image of the remote desktop to the local clipboard with
+<keycombo action="simul">&Ctrl;&Shift;<keycap>S</keycap></keycombo>.
 Paste it into an image editor or another application to save it.</para></listitem>
 </varlistentry>
 <varlistentry>
@@ -426,10 +431,8 @@ what happens to the remote session depends on the server.</para></listitem>
 <sect1 id="keyboard-input">
 <title>Keyboard shortcuts</title>
 
-<para>While a remote desktop has focus, all keyboard shortcuts are sent to it,
-including the shortcuts of &krdc;.</para>
-
-<para>To use a shortcut on your own computer, press the
+<para>While a remote desktop has focus, &krdc; sends keyboard shortcuts to it.
+To use a shortcut on your own computer, press the
 <firstterm>host key</firstterm> (right &Ctrl; by default) and then the
 shortcut. To cancel, press the host key again or click the remote
 desktop. The <guibutton>Send Shortcuts to Remote Desktop</guibutton> button
@@ -438,6 +441,24 @@ key. Menus and toolbar tooltips show the shortcuts of &krdc;, and the tooltips
 remind you to press the host key first during a session. You can change the
 shortcuts in
 <menuchoice><guimenu>Settings</guimenu><guimenuitem>Configure Keyboard Shortcuts…</guimenuitem></menuchoice>.</para>
+
+<para>To focus &krdc;'s controls, including the floating toolbar in full screen
+mode, tap the host key and press
+<keycombo action="simul">&Ctrl;&Alt;<keycap>Home</keycap></keycombo> by default.
+If the host key is disabled, press the shortcut directly. To change it, look
+for <guimenuitem>Focus Session Controls</guimenuitem> in the shortcut settings.</para>
+
+<para>Use <keycap>F6</keycap> and <keycombo action="simul">&Shift;<keycap>F6</keycap></keycombo>
+to move between areas of the window, and &Tab; and
+<keycombo action="simul">&Shift;&Tab;</keycombo> to move between controls.
+With focus on a tab, a connection list, or the full screen toolbar, press the
+<keycap>Menu</keycap> key or <keycombo action="simul">&Shift;<keycap>F10</keycap></keycombo>
+for its context menu. The connection list menu also lets you sort the list and choose
+which columns to show. Use <keycombo action="simul">&Ctrl;<keycap>L</keycap></keycombo>
+or <menuchoice><guimenu>File</guimenu><guimenuitem>Go to Address</guimenuitem></menuchoice>
+to focus the address field. To switch tabs, use <keycombo action="simul">&Ctrl;&Tab;</keycombo>
+or <keycombo action="simul">&Ctrl;&Shift;&Tab;</keycombo>. The <guimenu>Session</guimenu>
+menu also has <guimenuitem>Next Tab</guimenuitem> and <guimenuitem>Previous Tab</guimenuitem>.</para>
 
 <para>Desktop shortcuts such as
 <keycombo action="simul">&Alt;&Tab;</keycombo> are only sent in full screen

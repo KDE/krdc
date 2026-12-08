@@ -189,7 +189,7 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     address->setTextFormat(Qt::PlainText);
     address->setText(displayUrl(url));
     address->setForegroundRole(QPalette::PlaceholderText);
-    address->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    address->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     columnLayout->addWidget(address);
 
     m_rowsLayout = new QVBoxLayout;
@@ -212,10 +212,16 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     m_guidance->setTextFormat(Qt::RichText);
     extrasLayout->addWidget(m_guidance);
     m_extrasLayout = extrasLayout;
-    m_links = new QLabel(m_errorExtras);
-    m_links->setTextFormat(Qt::RichText);
-    m_links->setTextInteractionFlags(Qt::LinksAccessibleByMouse | Qt::LinksAccessibleByKeyboard);
-    extrasLayout->addWidget(m_links);
+    auto *diagnosticActions = new QHBoxLayout;
+    m_detailsButton = new QPushButton(m_errorExtras);
+    m_copyDiagnosticsButton = new QPushButton(i18nc("@action:button", "Copy &diagnostic information"), m_errorExtras);
+    for (QPushButton *button : {m_detailsButton, m_copyDiagnosticsButton}) {
+        button->setFlat(true);
+        button->setAutoDefault(true);
+        diagnosticActions->addWidget(button);
+    }
+    diagnosticActions->addStretch();
+    extrasLayout->addLayout(diagnosticActions);
 
     m_details = new QWidget(m_errorExtras);
     auto *detailsLayout = new QVBoxLayout(m_details);
@@ -223,7 +229,7 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     m_technicalDetails = new QLabel(m_details);
     m_technicalDetails->setTextFormat(Qt::PlainText);
     m_technicalDetails->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-    m_technicalDetails->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_technicalDetails->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_technicalDetails->setWordWrap(true);
     m_technicalDetails->setFrameShape(QFrame::StyledPanel);
     m_technicalDetails->setMargin(8);
@@ -234,16 +240,19 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     extrasLayout->addWidget(m_details);
     m_errorExtras->hide();
 
-    connect(m_links, &QLabel::linkActivated, this, [this](const QString &link) {
-        if (link == QLatin1String("details")) {
-            m_details->setVisible(!m_details->isVisible());
-            updateLinks();
-            settleLayout();
-        } else if (link == QLatin1String("copy")) {
-            QGuiApplication::clipboard()->setText(diagnostics());
-            m_links->setText(i18nc("@info", "Diagnostic information copied to the clipboard"));
-            QTimer::singleShot(2500, m_links, [this]() {
-                updateLinks();
+    connect(m_detailsButton, &QPushButton::clicked, this, [this]() {
+        m_details->setVisible(m_details->isHidden());
+        updateDetailsButton();
+        settleLayout();
+    });
+    connect(m_copyDiagnosticsButton, &QPushButton::clicked, this, [this]() {
+        QGuiApplication::clipboard()->setText(diagnostics());
+        const QString text = m_copyDiagnosticsButton->text();
+        const QString copied = i18nc("@info", "Copied to Clipboard");
+        if (text != copied) {
+            m_copyDiagnosticsButton->setText(copied);
+            QTimer::singleShot(2500, m_copyDiagnosticsButton, [button = m_copyDiagnosticsButton, text]() {
+                button->setText(text);
             });
         }
     });
@@ -265,7 +274,7 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     addRow(ConnectionError::Stage::Authentication);
     addRow(ConnectionError::Stage::Session);
 
-    addButton(i18nc("@action:button", "Cancel"), QStringLiteral("dialog-cancel"), &ConnectionStatusWidget::cancelRequested);
+    addButton(i18nc("@action:button", "&Cancel"), QStringLiteral("dialog-cancel"), &ConnectionStatusWidget::cancelRequested);
 }
 
 ConnectionStatusWidget::~ConnectionStatusWidget()
@@ -564,7 +573,7 @@ void ConnectionStatusWidget::setReconnecting(bool reconnecting, const QString &d
 
     m_heading->setText(i18nc("@title", "Connection to %1 interrupted", m_url.host()));
     clearButtons();
-    addButton(i18nc("@action:button", "Disconnect"), QStringLiteral("network-disconnect"), &ConnectionStatusWidget::cancelRequested);
+    addButton(i18nc("@action:button", "&Disconnect"), QStringLiteral("network-disconnect"), &ConnectionStatusWidget::cancelRequested);
     settleLayout();
 }
 
@@ -648,10 +657,10 @@ void ConnectionStatusWidget::setError(const ConnectionError &error)
         details << error.details;
     }
     m_technicalDetails->setText(details.join(QLatin1Char('\n')));
-    updateLinks();
+    updateDetailsButton();
 
     failed->textLayout->addWidget(m_errorExtras);
-    m_extrasLayout->insertWidget(1, m_buttons); // after the steps to try, before the links
+    m_extrasLayout->insertWidget(1, m_buttons);
     m_errorExtras->show();
 
     if (ended) {
@@ -663,23 +672,22 @@ void ConnectionStatusWidget::setError(const ConnectionError &error)
     }
 
     clearButtons();
-    QPushButton *defaultButton = nullptr;
     if (error.actions & ConnectionError::Retry) {
-        defaultButton = addButton(afterConnecting ? i18nc("@action:button", "Reconnect") : i18nc("@action:button", "Connect Again"),
-                                  QStringLiteral("view-refresh"),
-                                  &ConnectionStatusWidget::retryRequested);
+        auto *retryButton = addButton(afterConnecting ? i18nc("@action:button", "&Reconnect") : i18nc("@action:button", "&Connect Again"),
+                                      QStringLiteral("view-refresh"),
+                                      &ConnectionStatusWidget::retryRequested);
+        retryButton->setDefault(true);
     }
     if (error.actions & ConnectionError::EditAddress) {
-        addButton(i18nc("@action:button", "Edit Address"), QStringLiteral("document-edit"), &ConnectionStatusWidget::editAddressRequested);
+        addButton(i18nc("@action:button", "Edit &Address"), QStringLiteral("document-edit"), &ConnectionStatusWidget::editAddressRequested);
     }
     if (error.actions & ConnectionError::EditSettings) {
-        addButton(i18nc("@action:button", "Edit Host Settings…"), QStringLiteral("configure"), &ConnectionStatusWidget::editSettingsRequested);
+        addButton(i18nc("@action:button", "Edit &Host Settings…"), QStringLiteral("configure"), &ConnectionStatusWidget::editSettingsRequested);
     }
-    addButton(i18nc("@action:button", "Close Tab"), QStringLiteral("tab-close"), &ConnectionStatusWidget::closeRequested);
-    if (defaultButton) {
-        defaultButton->setDefault(true);
-        defaultButton->setFocus();
-    }
+    auto *closeButton = addButton(i18nc("@action:button", "Close &Tab"), QStringLiteral("tab-close"), &ConnectionStatusWidget::closeRequested);
+    QWidget::setTabOrder(closeButton, m_detailsButton);
+    QWidget::setTabOrder(m_detailsButton, m_copyDiagnosticsButton);
+    QWidget::setTabOrder(m_copyDiagnosticsButton, m_technicalDetails);
     settleLayout();
 }
 
@@ -711,15 +719,10 @@ void ConnectionStatusWidget::settleLayout()
     }
 }
 
-void ConnectionStatusWidget::updateLinks()
+void ConnectionStatusWidget::updateDetailsButton()
 {
-    const QString copy = QStringLiteral("<a href=\"copy\">%1</a>").arg(i18nc("@action:button", "Copy diagnostic information"));
-    if (m_technicalDetails->text().isEmpty()) {
-        m_links->setText(copy);
-        return;
-    }
-    const QString details = m_details->isVisible() ? i18nc("@action:button", "Hide details") : i18nc("@action:button", "Show details");
-    m_links->setText(QStringLiteral("<a href=\"details\">%1</a> · %2").arg(details, copy));
+    m_detailsButton->setVisible(!m_technicalDetails->text().isEmpty());
+    m_detailsButton->setText(m_details->isHidden() ? i18nc("@action:button", "&Show details") : i18nc("@action:button", "&Hide details"));
 }
 
 void ConnectionStatusWidget::clearButtons()
@@ -733,8 +736,12 @@ void ConnectionStatusWidget::clearButtons()
 QPushButton *ConnectionStatusWidget::addButton(const QString &text, const QString &icon, void (ConnectionStatusWidget::*signal)())
 {
     auto *button = new QPushButton(QIcon::fromTheme(icon), text, this);
+    button->setAutoDefault(true);
     connect(button, &QPushButton::clicked, this, signal);
     m_buttonsLayout->addWidget(button);
+    if (m_buttonsLayout->count() == 1) {
+        setFocusProxy(button);
+    }
     return button;
 }
 

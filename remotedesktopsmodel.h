@@ -64,6 +64,14 @@ public:
         Created,
         Source
     };
+
+    enum DataRole {
+        UrlRole = 10001,
+        FilterTextRole,
+        TitleRole,
+        SourceRole,
+    };
+
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
     Qt::ItemFlags flags(const QModelIndex &index) const override;

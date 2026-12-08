@@ -47,6 +47,7 @@ public Q_SLOTS:
 protected:
     bool event(QEvent *e) override;
     bool eventFilter(QObject *o, QEvent *e) override;
+    void contextMenuEvent(QContextMenuEvent *event) override;
     void paintEvent(QPaintEvent *) override;
     void mousePressEvent(QMouseEvent *e) override;
     void mouseMoveEvent(QMouseEvent *e) override;

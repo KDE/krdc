@@ -13,6 +13,7 @@
 #include <KPasswordDialog>
 
 #include <KModifierKeyInfo>
+#include <QAction>
 #include <QApplication>
 #include <QBitmap>
 #include <QCryptographicHash>
@@ -28,6 +29,7 @@
 
 #include <qt6keychain/keychain.h>
 
+#include <algorithm>
 #include <atomic>
 #include <cstring>
 #include <memory>
@@ -540,6 +542,11 @@ QString RemoteView::hostKeyName()
     return hostKey ? hostKey->name.toString() : QString();
 }
 
+void RemoteView::setFocusControlsAction(QAction *action)
+{
+    m_focusControlsAction = action;
+}
+
 QPixmap RemoteView::takeScreenshot()
 {
     return grab();
@@ -804,6 +811,16 @@ bool RemoteView::event(QEvent *event)
 
 bool RemoteView::eventFilter(QObject *obj, QEvent *event)
 {
+    if (obj == this && event->type() == QEvent::KeyPress && !keyboardCaptured()) {
+        const auto *keyEvent = static_cast<QKeyEvent *>(event);
+        const int key = keyEvent->key();
+        const auto modifiers = keyEvent->modifiers();
+        const bool tabKey = key == Qt::Key_Tab || key == Qt::Key_Backtab;
+        if (tabKey && (modifiers & ~Qt::ShiftModifier) == Qt::NoModifier) {
+            focusNextPrevChild(key == Qt::Key_Tab && !modifiers.testFlag(Qt::ShiftModifier));
+            return true;
+        }
+    }
     if (m_viewOnly) {
         if (event->type() == QEvent::KeyPress || event->type() == QEvent::KeyRelease || event->type() == QEvent::MouseButtonDblClick
             || event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonRelease || event->type() == QEvent::Wheel
@@ -811,6 +828,15 @@ bool RemoteView::eventFilter(QObject *obj, QEvent *event)
             return true;
         }
     } else if (event->type() == QEvent::ShortcutOverride && keyboardCaptured()) {
+        if (!configuredHostKey() && m_focusControlsAction && m_focusControlsAction->isEnabled()) {
+            const auto key = static_cast<const QKeyEvent *>(event)->keyCombination();
+            // Let Qt handle the full sequence after matching the first chord here.
+            if (std::ranges::any_of(m_focusControlsAction->shortcuts(), [key](const QKeySequence &shortcut) {
+                    return !shortcut.isEmpty() && shortcut[0] == key;
+                })) {
+                return false;
+            }
+        }
         // Keep the key from triggering a local shortcut
         event->accept();
         return true;
