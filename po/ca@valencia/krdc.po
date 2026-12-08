@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 03:14+0000\n"
-"PO-Revision-Date: 2026-11-24 13:40+0100\n"
+"PO-Revision-Date: 2026-12-06 22:17+0100\n"
 "Last-Translator: Antoni Bella Pérez <antonibella5@yahoo.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca@valencia\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Accelerator-Marker: &\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.08.3\n"
 "X-Poedit-Language: Catalan\n"
 
 #, kde-format
@@ -116,7 +116,7 @@ msgid ""
 "same as the current screen resolution"
 msgstr ""
 "Esta opció canvia a pantalla completa només si la resolució de la connexió "
-"és la mateixa que la de la pantalla actual"
+"és la mateixa que la de la pantalla actual."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_FullscreenOnConnect)
 #: config/general.ui:119
@@ -132,7 +132,7 @@ msgid ""
 "when leaving fullscreen"
 msgstr ""
 "Captura automàticament totes les tecles en entrar al mode de pantalla "
-"completa i allibera-les en eixir-ne"
+"completa i allibera-les en eixir-ne."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_GrabAllKeysOnFullscreen)
 #: config/general.ui:129
@@ -326,7 +326,7 @@ msgstr "Informació"
 #, kde-format
 msgctxt "@info"
 msgid "Diagnostic information copied to the clipboard"
-msgstr "S'ha copiat la informació del diagnòstic en el porta-retalls"
+msgstr "S'ha copiat la informació del diagnòstic a dins del porta-retalls"
 
 #: connectionstatuswidget.cpp:251
 #, kde-format
@@ -813,7 +813,7 @@ msgid ""
 "allowed. The number of users may be limited."
 msgstr ""
 "Pregunteu a l'administrador de l'ordinador remot si es permeten sessions "
-"noves. El nombre d'usuaris pot ser limitat."
+"noves. El nombre d'usuaris pot estar limitat."
 
 #: core/connectionerror.cpp:96
 #, kde-format
@@ -887,7 +887,7 @@ msgid ""
 "closed the connection."
 msgstr ""
 "Comproveu la configuració d'accés i seguretat del servidor o el seu "
-"registre, per què ha tancat la connexió."
+"registre, per a saber per què ha tancat la connexió."
 
 #: core/connectionerror.cpp:133
 #, kde-format
@@ -911,7 +911,7 @@ msgstr "El servidor no respon"
 #, kde-format
 msgctxt "@info"
 msgid "Check that the address is right."
-msgstr "Comprova que l'adreça siga correcta."
+msgstr "Comproveu que l'adreça siga correcta."
 
 #: core/connectionerror.cpp:153
 #, kde-format
@@ -929,7 +929,7 @@ msgstr "Connecteu-vos amb la xarxa o VPN on està l'ordinador remot."
 #, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
-msgstr "Connecta a %1"
+msgstr "Connecteu a %1"
 
 #: core/hostpreferences.cpp:313
 #, kde-format
@@ -1053,7 +1053,7 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 "Si utilitzeu l'autenticació amb clau, afegiu la clau al vostre agent SSH amb "
-"«ssh-add» i assegureu-vos que estiga autoritzat al servidor."
+"«ssh-add» i assegureu-vos que estiga autoritzada al servidor."
 
 #: core/remoteview.cpp:765
 #, kde-format
@@ -1108,7 +1108,7 @@ msgstr "Túnel SSH"
 #: core/sshtunnelwidget.ui:35
 #, kde-format
 msgid "Connect via SSH tunnel"
-msgstr "Connecta a través de túnel SSH"
+msgstr "Connecta a través d'un túnel SSH"
 
 #. i18n: ectx: property (text), widget (QLabel, label_2)
 #: core/sshtunnelwidget.ui:42
@@ -1466,7 +1466,7 @@ msgstr "Afig una adreça d'interés"
 #: mainwindow.cpp:1042
 #, kde-format
 msgid "Close Tab"
-msgstr "Tanca pestanya"
+msgstr "Tanca la pestanya"
 
 #: mainwindow.cpp:1159
 #, kde-format
@@ -1621,7 +1621,7 @@ msgid ""
 "manually if you select Custom as desktop resolution above."
 msgstr ""
 "Esta és l'amplària de l'escriptori remot. Tan sols podreu canviar manualment "
-"este valor si trieu «A mida» com a resolució de l'escriptori, damunt."
+"este valor si trieu «Personalitzat» com a resolució de l'escriptori, damunt."
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
 #: rdp/rdppreferences.ui:171 spice/spicepreferences.ui:176
@@ -1639,7 +1639,7 @@ msgid ""
 "manually if you select Custom as desktop resolution above."
 msgstr ""
 "Esta és l'altura de l'escriptori remot. Tan sols podreu canviar manualment "
-"este valor si trieu «A mida» com a resolució de l'escriptori, a dalt."
+"este valor si trieu «Personalitzat» com a resolució de l'escriptori, a dalt."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
@@ -1667,7 +1667,7 @@ msgstr "Automàtic"
 #: rdp/rdppreferences.ui:261
 #, kde-format
 msgid "Do not scale"
-msgstr "No canvies l'escala"
+msgstr "Sense escalat"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #: rdp/rdppreferences.ui:266
@@ -2473,8 +2473,8 @@ msgstr "No s'han acceptat les credencials per a «%1»."
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr ""
-"Comproveu les credencials de la passarel·la de RD en la configuració de "
-"l'amfitrió."
+"Comproveu les credencials de la passarel·la d'escriptori remot a la "
+"configuració de l'amfitrió."
 
 #: rdp/rdpview.cpp:478
 #, kde-format
@@ -2588,7 +2588,7 @@ msgid ""
 "NTLM is turned off for this host. Turn it on in the host settings unless the "
 "domain controller can be reached."
 msgstr ""
-"El NTLM està desactivat per a este amfitrió. Activeu-lo a la configuració de "
+"NTLM està desactivat per a este amfitrió. Activeu-lo a la configuració de "
 "l'amfitrió llevat que es puga arribar fins al controlador de domini."
 
 #: rdp/rdpview.cpp:537
@@ -2620,8 +2620,8 @@ msgid ""
 "Check the RD Gateway settings for this host. The gateway “%1” may be "
 "unreachable or reject the connection."
 msgstr ""
-"Comproveu la configuració de la passarel·la de RD per a este amfitrió. La "
-"passarel·la «%1» pot ser inaccessible o rebutjar la connexió."
+"Comproveu la configuració de la passarel·la d'escriptori remot per a este "
+"amfitrió. La passarel·la «%1» pot ser inaccessible o rebutjar la connexió."
 
 #: rdp/rdpview.cpp:567
 #, kde-format
@@ -2719,7 +2719,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
-msgstr "Un administrador o un altre programa han desconnectat esta sessió."
+msgstr "Un administrador o un altre programa ha desconnectat esta sessió."
 
 #: rdp/rdpview.cpp:603
 #, kde-format
@@ -2925,7 +2925,7 @@ msgstr "Cap"
 #, kde-format
 msgctxt "Remove the selected url from the bookarks menu"
 msgid "Remove the bookmark for %1."
-msgstr "Elimina l'adreça d'interés %1."
+msgstr "Elimina l'adreça d'interés per a %1."
 
 #: remotedesktopsmodel.cpp:132
 #, kde-format
@@ -3045,7 +3045,7 @@ msgstr "Es requerix autenticació per a connectar-se a <b>%1</b>."
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
-msgstr "Ha fallat la negociació TSL."
+msgstr "Ha fallat la negociació TLS."
 
 #: spice/spiceview.cpp:956
 #, kde-format
@@ -3070,7 +3070,7 @@ msgid ""
 "Check that this port belongs to a SPICE server with a compatible protocol "
 "version."
 msgstr ""
-"Comproveu que este port pertanga a un servidor SPICE amb una versió de "
+"Comproveu que este port pertanya a un servidor SPICE amb una versió de "
 "protocol compatible."
 
 #: spice/spiceview.cpp:970
@@ -3217,7 +3217,7 @@ msgid ""
 msgstr ""
 "Utilitzeu-la per a especificar el rendiment de la vostra connexió. Cal "
 "tindre en compte que haureu de seleccionar la velocitat de l'enllaç més lent "
-"-encara que tingueu una connexió molt ràpida-, açò no vos ajudarà si "
+"-encara que tingueu una connexió molt ràpida-, açò no us ajudarà si "
 "l'ordinador remot utilitza un mòdem lent. Si es tria un nivell de qualitat "
 "massa alt en un enllaç lent, els temps de resposta seran més llargs. "
 "Escollir una qualitat més baixa augmentarà la latència en connexions d'alta "
@@ -3266,7 +3266,7 @@ msgid ""
 "Wait a few minutes. The server blocks logins for a while after several "
 "failed attempts."
 msgstr ""
-"Espera alguns minuts. El servidor bloqueja els inicis de sessió durant una "
+"Espereu alguns minuts. El servidor bloqueja els inicis de sessió durant una "
 "estona després de diversos intents fallits."
 
 #: vnc/vncview.cpp:321
