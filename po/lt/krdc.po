@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-26 03:14+0000\n"
-"PO-Revision-Date: 2026-11-06 14:30+0200\n"
+"PO-Revision-Date: 2026-12-08 19:45+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
 "Language: lt\n"
@@ -2070,8 +2070,7 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
 #: rdp/rdppreferences.ui:746
-#, fuzzy, kde-format
-#| msgid "Shared smartcard:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr "Bendrinama lustinė kortelė:"
@@ -2362,7 +2361,7 @@ msgstr "U2U"
 #: rdp/rdppreferences.ui:1172
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
-msgstr ""
+msgstr "Nesusietiems domenams naudoti numatytąją Kerberos sritį"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1175
@@ -2373,6 +2372,10 @@ msgid ""
 "to that realm. Leave this unchecked if the default realm is unrelated to "
 "this connection."
 msgstr ""
+"Įjunkite tai alternatyviai prisijungimo priesagai, kuri jūsų Kerberos "
+"konfigūracijoje naudoja numatytąją sritį. Darbalaukio ir tinklų sietuvo "
+"prisijungimo vardai gali būti išsiųsti į tą sritį. Palikite nepažymėtą, jei "
+"numatytoji sritis nesusijusi su šiuo ryšiu."
 
 #: rdp/rdpsession.cpp:1407
 #, kde-format
@@ -2905,17 +2908,13 @@ msgid "Choose Shared Folder"
 msgstr "Pasirinkite bendrinamą aplanką"
 
 #: rdp/smartcardreaderfield.cpp:33
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox shared folder, %1 a stored value"
-#| msgid "%1 (not supported)"
+#, kde-format
 msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
 msgid "%1 (not detected)"
-msgstr "%1 (nepalaikomas)"
+msgstr "%1 (neaptiktas)"
 
 #: rdp/smartcardreaderfield.cpp:50
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox shared folder"
-#| msgid "Not shared"
+#, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "Not shared"
 msgstr "Nebendrinamas"
@@ -2924,7 +2923,7 @@ msgstr "Nebendrinamas"
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
-msgstr ""
+msgstr "Visi skaitliai"
 
 #: remotedesktopsmodel.cpp:112
 #, kde-format
