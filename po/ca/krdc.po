@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:01+0000\n"
+"POT-Creation-Date: 2026-12-09 01:05+0000\n"
 "PO-Revision-Date: 2026-12-03 15:53+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -199,19 +199,19 @@ msgstr ""
 "Combinada amb altres tecles funciona normalment."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:209 core/remoteview.cpp:54
+#: config/general.ui:209 core/remoteview.cpp:56
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Ctrl dreta"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:214 core/remoteview.cpp:55
+#: config/general.ui:214 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Alt"
 msgstr "Alt dreta"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:219 core/remoteview.cpp:56
+#: config/general.ui:219 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Meta"
 msgstr "Meta dreta"
@@ -278,22 +278,24 @@ msgid "Right"
 msgstr "Dreta"
 
 #: config/hostpreferenceslist.cpp:30
-#, kde-format
-msgid "Configure…"
+#, fuzzy, kde-format
+#| msgid "Configure…"
+msgid "&Configure…"
 msgstr "Configura…"
 
 #: config/hostpreferenceslist.cpp:36
-#, kde-format
-msgid "Remove"
+#, fuzzy, kde-format
+#| msgid "Remove"
+msgid "&Remove"
 msgstr "Elimina"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:563 mainwindow.cpp:1197
-#: mainwindow.cpp:1213
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
+#: mainwindow.cpp:1418
 #, kde-format
 msgid "Unusable URL"
 msgstr "URL inservible"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1213
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1418
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "El servidor seleccionat no es pot gestionar."
@@ -393,257 +395,278 @@ msgctxt "@info:status connection step"
 msgid "Information"
 msgstr "Informació"
 
-#: connectionstatuswidget.cpp:244
-#, kde-format
-msgctxt "@info"
-msgid "Diagnostic information copied to the clipboard"
-msgstr "S'ha copiat la informació del diagnòstic al porta-retalls"
+#: connectionstatuswidget.cpp:217
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Copy diagnostic information"
+msgctxt "@action:button"
+msgid "Copy &diagnostic information"
+msgstr "Copia la informació dels diagnòstics"
 
 #: connectionstatuswidget.cpp:251
+#, fuzzy, kde-format
+#| msgid "Copy Screenshot to Clipboard"
+msgctxt "@info"
+msgid "Copied to Clipboard"
+msgstr "Copia la captura de pantalla al porta-retalls"
+
+#: connectionstatuswidget.cpp:260
 #, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "S'està connectant amb %1"
 
-#: connectionstatuswidget.cpp:252
+#: connectionstatuswidget.cpp:261
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "S'està connectant a %1"
 
-#: connectionstatuswidget.cpp:268
-#, kde-format
+#: connectionstatuswidget.cpp:277
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Cancel"
 msgctxt "@action:button"
-msgid "Cancel"
+msgid "&Cancel"
 msgstr "Cancel·la"
 
-#: connectionstatuswidget.cpp:329
+#: connectionstatuswidget.cpp:338
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
 msgstr "En curs"
 
-#: connectionstatuswidget.cpp:405
+#: connectionstatuswidget.cpp:414
 #, kde-format
 msgctxt "@info connection step"
 msgid "Looking up the server address"
 msgstr "S'està cercant l'adreça del servidor"
 
-#: connectionstatuswidget.cpp:407
+#: connectionstatuswidget.cpp:416
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
 msgstr "S'està obrint el túnel SSH"
 
-#: connectionstatuswidget.cpp:409
+#: connectionstatuswidget.cpp:418
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening a network connection"
 msgstr "S'està obrint la connexió de xarxa"
 
-#: connectionstatuswidget.cpp:411
+#: connectionstatuswidget.cpp:420
 #, kde-format
 msgctxt "@info connection step"
 msgid "Securing the connection"
 msgstr "S'està assegurant la connexió"
 
-#: connectionstatuswidget.cpp:413
+#: connectionstatuswidget.cpp:422
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
 msgstr "S'està iniciant la sessió"
 
-#: connectionstatuswidget.cpp:415
+#: connectionstatuswidget.cpp:424
 #, kde-format
 msgctxt "@info connection step"
 msgid "Starting the remote session"
 msgstr "S'està iniciant la sessió remota"
 
-#: connectionstatuswidget.cpp:417
+#: connectionstatuswidget.cpp:426
 #, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
 msgstr "S'està tornant a connectar"
 
-#: connectionstatuswidget.cpp:427
+#: connectionstatuswidget.cpp:436
 #, kde-format
 msgctxt "@info connection step"
 msgid "Server address resolved"
 msgstr "S'ha resolt l'adreça del servidor"
 
-#: connectionstatuswidget.cpp:429
+#: connectionstatuswidget.cpp:438
 #, kde-format
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
 msgstr "S'ha establert el túnel SSH"
 
-#: connectionstatuswidget.cpp:431
+#: connectionstatuswidget.cpp:440
 #, kde-format
 msgctxt "@info connection step"
 msgid "Network connection established"
 msgstr "S'ha establert la connexió de xarxa"
 
-#: connectionstatuswidget.cpp:433
+#: connectionstatuswidget.cpp:442
 #, kde-format
 msgctxt "@info connection step"
 msgid "Connection secured"
 msgstr "S'ha assegurat la connexió"
 
-#: connectionstatuswidget.cpp:436
+#: connectionstatuswidget.cpp:445
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
 msgstr "S'ha atorgat l'accés"
 
-#: connectionstatuswidget.cpp:438
+#: connectionstatuswidget.cpp:447
 #, kde-format
 msgctxt "@info connection step"
 msgid "Remote session started"
 msgstr "S'ha iniciat la sessió remota"
 
-#: connectionstatuswidget.cpp:448
+#: connectionstatuswidget.cpp:457
 #, kde-format
 msgctxt "@info"
 msgid "Resolved to %1."
 msgstr "S'ha resolt com a %1."
 
-#: connectionstatuswidget.cpp:460
+#: connectionstatuswidget.cpp:469
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Local address lookup failed: %1"
 msgstr "Ha fallat la cerca de l'adreça local: %1"
 
-#: connectionstatuswidget.cpp:468
+#: connectionstatuswidget.cpp:477
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
 msgstr "%1 ha resolt com a %2"
 
-#: connectionstatuswidget.cpp:500
+#: connectionstatuswidget.cpp:509
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
 msgstr "S'està connectant al servei d'escriptori remot"
 
-#: connectionstatuswidget.cpp:507
+#: connectionstatuswidget.cpp:516
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
 msgstr "S'està autenticant"
 
-#: connectionstatuswidget.cpp:511
+#: connectionstatuswidget.cpp:520
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
 msgstr "S'està preparant la sessió"
 
-#: connectionstatuswidget.cpp:515
+#: connectionstatuswidget.cpp:524
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "Connectat"
 
-#: connectionstatuswidget.cpp:548
+#: connectionstatuswidget.cpp:557
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connection dropped, reconnecting: %1"
 msgstr "Ha caigut la connexió, es torna a connectar: %1"
 
-#: connectionstatuswidget.cpp:548
+#: connectionstatuswidget.cpp:557
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnected"
 msgstr "S'ha tornat a connectar"
 
-#: connectionstatuswidget.cpp:561
+#: connectionstatuswidget.cpp:570
 #, kde-format
 msgctxt "@info"
 msgid "KRDC keeps trying until the connection is back."
 msgstr "El KRDC continua intentant-ho fins que torni la connexió."
 
-#: connectionstatuswidget.cpp:565
+#: connectionstatuswidget.cpp:574
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 interrupted"
 msgstr "S'ha interromput la connexió amb %1"
 
-#: connectionstatuswidget.cpp:567
-#, kde-format
+#: connectionstatuswidget.cpp:576
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Disconnect"
 msgctxt "@action:button"
-msgid "Disconnect"
+msgid "&Disconnect"
 msgstr "Desconnecta"
 
-#: connectionstatuswidget.cpp:577
+#: connectionstatuswidget.cpp:586
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr "Ha fallat mentre: %1"
 
-#: connectionstatuswidget.cpp:658
+#: connectionstatuswidget.cpp:667
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr "Ha finalitzat la sessió amb %1"
 
-#: connectionstatuswidget.cpp:660
+#: connectionstatuswidget.cpp:669
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "S'ha perdut la connexió amb %1"
 
-#: connectionstatuswidget.cpp:662
+#: connectionstatuswidget.cpp:671
 #, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "No s'ha pogut connectar amb %1"
 
-#: connectionstatuswidget.cpp:668
-#, kde-format
+#: connectionstatuswidget.cpp:676
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Reconnect"
 msgctxt "@action:button"
-msgid "Reconnect"
+msgid "&Reconnect"
 msgstr "Reconnecta"
 
-#: connectionstatuswidget.cpp:668
-#, kde-format
+#: connectionstatuswidget.cpp:676
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Connect Again"
 msgctxt "@action:button"
-msgid "Connect Again"
+msgid "&Connect Again"
 msgstr "Torna a connectar"
 
-#: connectionstatuswidget.cpp:673
-#, kde-format
+#: connectionstatuswidget.cpp:682
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Edit Address"
 msgctxt "@action:button"
-msgid "Edit Address"
+msgid "Edit &Address"
 msgstr "Edita l'adreça"
 
-#: connectionstatuswidget.cpp:676
-#, kde-format
+#: connectionstatuswidget.cpp:685
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Edit Host Settings…"
 msgctxt "@action:button"
-msgid "Edit Host Settings…"
+msgid "Edit &Host Settings…"
 msgstr "Edita la configuració del servidor…"
 
-#: connectionstatuswidget.cpp:678
-#, kde-format
+#: connectionstatuswidget.cpp:687
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Close Tab"
 msgctxt "@action:button"
-msgid "Close Tab"
+msgid "Close &Tab"
 msgstr "Tanca pestanya"
 
-#: connectionstatuswidget.cpp:716
-#, kde-format
+#: connectionstatuswidget.cpp:725
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Show details"
 msgctxt "@action:button"
-msgid "Copy diagnostic information"
-msgstr "Copia la informació dels diagnòstics"
-
-#: connectionstatuswidget.cpp:721
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide details"
-msgstr "Oculta els detalls"
-
-#: connectionstatuswidget.cpp:721
-#, kde-format
-msgctxt "@action:button"
-msgid "Show details"
+msgid "&Show details"
 msgstr "Mostra els detalls"
+
+#: connectionstatuswidget.cpp:725
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Hide details"
+msgctxt "@action:button"
+msgid "&Hide details"
+msgstr "Oculta els detalls"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1010,33 +1033,40 @@ msgstr ""
 "Cal tenir present que la configuració podria no funcionar fins que us "
 "connecteu de nou amb aquest servidor."
 
-#: core/hostpreferences.cpp:324 mainwindow.cpp:1916
-#, kde-format
+#: core/hostpreferences.cpp:324 mainwindow.cpp:2191
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Connect"
 msgctxt "@action:button"
-msgid "Connect"
+msgid "Co&nnect"
 msgstr "Connecta"
 
 #: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
-msgid "Name:"
-msgstr "Nom:"
+msgid "Na&me:"
+msgstr ""
 
 #: core/hostpreferences.cpp:344
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox URL of a remote connection"
+#| msgid "URL:"
 msgctxt "@label:textbox URL of a remote connection"
-msgid "URL:"
+msgid "&URL:"
 msgstr "URL:"
 
 #: core/hostpreferences.cpp:386
-#, kde-format
-msgid "Show this dialog again for this host"
+#, fuzzy, kde-format
+#| msgid "Show this dialog again for this host"
+msgid "Sho&w this dialog again for this host"
 msgstr "Mostra aquest diàleg una altra vegada per a aquest servidor"
 
-#: core/hostpreferences.cpp:409
-#, kde-format
+#: core/hostpreferences.cpp:410
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "All Settings…"
 msgctxt "@action:button"
-msgid "All Settings…"
+msgid "&All Settings…"
 msgstr "Tota la configuració…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
@@ -1058,30 +1088,30 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "Tecla que traspassa el teclat des de l'escriptori remot."
 
-#: core/remoteview.cpp:1018
+#: core/remoteview.cpp:1044
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Si us plau, introduïu la contrasenya del SSH."
 
-#: core/remoteview.cpp:1039
+#: core/remoteview.cpp:1065
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "No s'ha pogut configurar el túnel SSH en el port %1."
 
-#: core/remoteview.cpp:1042
+#: core/remoteview.cpp:1068
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "No es pot accedir al servidor SSH"
 
-#: core/remoteview.cpp:1043
+#: core/remoteview.cpp:1069
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "El servidor SSH no accepta una connexió al port %1."
 
-#: core/remoteview.cpp:1045
+#: core/remoteview.cpp:1071
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1089,7 +1119,7 @@ msgstr ""
 "Assegureu-vos que el servidor SSH s'estigui executant i escolti en el port "
 "%1."
 
-#: core/remoteview.cpp:1046
+#: core/remoteview.cpp:1072
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1098,31 +1128,31 @@ msgstr ""
 "Comproveu el nom de l'ordinador, i que l'ordinador sigui accessible des "
 "d'aquesta xarxa."
 
-#: core/remoteview.cpp:1047
+#: core/remoteview.cpp:1073
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Comproveu que cap tallafoc bloquegi les connexions SSH."
 
-#: core/remoteview.cpp:1051
+#: core/remoteview.cpp:1077
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Ha fallat l'inici de sessió SSH"
 
-#: core/remoteview.cpp:1052
+#: core/remoteview.cpp:1078
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "El servidor SSH no accepta l'inici de sessió."
 
-#: core/remoteview.cpp:1053
+#: core/remoteview.cpp:1079
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "El servidor SSH no accepta l'inici de sessió de «%1»."
 
-#: core/remoteview.cpp:1055
+#: core/remoteview.cpp:1081
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1130,7 +1160,7 @@ msgstr ""
 "Comproveu el nom d'usuari SSH a la configuració del servidor i la "
 "contrasenya."
 
-#: core/remoteview.cpp:1056
+#: core/remoteview.cpp:1082
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1140,7 +1170,7 @@ msgstr ""
 "Si utilitzeu l'autenticació amb clau, afegiu la clau al vostre agent SSH amb "
 "«ssh-add» i assegureu-vos que estigui autoritzat al servidor."
 
-#: core/remoteview.cpp:1057
+#: core/remoteview.cpp:1083
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1149,14 +1179,14 @@ msgstr ""
 "Si el servidor SSH no permet l'inici de sessió amb contrasenya, configureu "
 "l'autenticació amb clau."
 
-#: core/remoteview.cpp:1061
+#: core/remoteview.cpp:1087
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "No s'ha pogut obrir cap port local lliure per al túnel en aquest ordinador."
 
-#: core/remoteview.cpp:1063
+#: core/remoteview.cpp:1089
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1213,14 +1243,48 @@ msgstr "Port:"
 msgid "Tunnel via loopback address"
 msgstr "Túnel a través d'adreça de bucle tancat"
 
+#: floatingtoolbar.cpp:254
+#, fuzzy, kde-format
+#| msgid "Remote View Toolbar"
+msgctxt "@title:menu"
+msgid "Move Toolbar"
+msgstr "Barra d'eines de visualització remota"
+
+#: floatingtoolbar.cpp:264
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Top"
+msgstr ""
+
+#: floatingtoolbar.cpp:265
+#, fuzzy, kde-format
+#| msgid "Bottom"
+msgctxt "@action:inmenu"
+msgid "&Bottom"
+msgstr "Baix"
+
+#: floatingtoolbar.cpp:266
+#, fuzzy, kde-format
+#| msgid "Left"
+msgctxt "@action:inmenu"
+msgid "&Left"
+msgstr "Esquerra"
+
+#: floatingtoolbar.cpp:267
+#, fuzzy, kde-format
+#| msgid "Right"
+msgctxt "@action:inmenu"
+msgid "&Right"
+msgstr "Dreta"
+
 #. i18n: ectx: Menu (session)
-#: krdcui.rc:8
+#: krdcui.rc:9
 #, kde-format
 msgid "&Session"
 msgstr "&Sessió"
 
 #. i18n: ectx: ToolBar (krdc_remote_view_toolbar)
-#: krdcui.rc:29
+#: krdcui.rc:33
 #, kde-format
 msgid "Remote View Toolbar"
 msgstr "Barra d'eines de visualització remota"
@@ -1335,160 +1399,204 @@ msgctxt "@label"
 msgid "Remote desktops"
 msgstr "Escriptoris remots"
 
-#: mainwindow.cpp:142
+#: mainwindow.cpp:182
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:144
+#: mainwindow.cpp:184
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "In a remote desktop session, the shortcut goes to the remote desktop."
 msgstr "En una sessió d'escriptori remot, la drecera va a l'escriptori remot."
 
-#: mainwindow.cpp:145
+#: mainwindow.cpp:185
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "In a remote desktop session, press %1 first."
 msgstr "En una sessió d'escriptori remot, abans premeu %1."
 
-#: mainwindow.cpp:214
+#: mainwindow.cpp:236
+#, fuzzy, kde-format
+#| msgid "Connection"
+msgctxt "@label"
+msgid "Connection tabs"
+msgstr "Connexió"
+
+#: mainwindow.cpp:258
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "S'ha iniciat el client d'escriptori remot del KDE"
 
-#: mainwindow.cpp:219 mainwindow.cpp:238 mainwindow.cpp:1872
-#: mainwindow.cpp:1998
+#: mainwindow.cpp:263 mainwindow.cpp:283 mainwindow.cpp:2147
+#: mainwindow.cpp:2251
 #, kde-format
 msgid "New Connection"
 msgstr "Connexió nova"
 
-#: mainwindow.cpp:246
+#: mainwindow.cpp:291
+#, fuzzy, kde-format
+#| msgid "Goto Address"
+msgctxt "@action"
+msgid "Go to Address"
+msgstr "Ves a l'adreça"
+
+#: mainwindow.cpp:312
+#, kde-format
+msgctxt "@action"
+msgid "Next Tab"
+msgstr ""
+
+#: mainwindow.cpp:314
+#, kde-format
+msgctxt "@action"
+msgid "Previous Tab"
+msgstr ""
+
+#: mainwindow.cpp:329
+#, kde-format
+msgctxt "@action"
+msgid "Focus Next Area"
+msgstr ""
+
+#: mainwindow.cpp:330
+#, kde-format
+msgctxt "@action"
+msgid "Focus Previous Area"
+msgstr ""
+
+#: mainwindow.cpp:333
+#, kde-format
+msgctxt "@action"
+msgid "Focus Session Controls"
+msgstr ""
+
+#: mainwindow.cpp:342
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Copia la captura de pantalla al porta-retalls"
 
-#: mainwindow.cpp:247
+#: mainwindow.cpp:343
 #, kde-format
 msgid "Screenshot"
 msgstr "Captura de pantalla"
 
-#: mainwindow.cpp:261
+#: mainwindow.cpp:358
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Minimitza la finestra de pantalla completa"
 
-#: mainwindow.cpp:262
+#: mainwindow.cpp:359
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Minimitza"
 
-#: mainwindow.cpp:269
+#: mainwindow.cpp:366
 #, kde-format
 msgid "View Only"
 msgstr "Només visualitzar"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:368
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
 "Vigila l'escriptori remot sense enviar-hi l'entrada del teclat o del ratolí"
 
-#: mainwindow.cpp:276
+#: mainwindow.cpp:373
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Compartició del porta-retalls"
 
-#: mainwindow.cpp:278
+#: mainwindow.cpp:375
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr ""
 "Comparteix el porta-retalls entre aquest ordinador i l'escriptori remot"
 
-#: mainwindow.cpp:282 mainwindow.cpp:1579
+#: mainwindow.cpp:379 mainwindow.cpp:1856
 #, kde-format
 msgid "Disconnect"
 msgstr "Desconnecta"
 
-#: mainwindow.cpp:290
+#: mainwindow.cpp:387
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Mostra el cursor local"
 
-#: mainwindow.cpp:291
+#: mainwindow.cpp:388
 #, kde-format
 msgid "Local Cursor"
 msgstr "Cursor local"
 
-#: mainwindow.cpp:297
+#: mainwindow.cpp:394
 #, kde-format
 msgid "Fit to Window"
 msgstr "Ajusta a la finestra"
 
-#: mainwindow.cpp:298
+#: mainwindow.cpp:395
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
 msgstr "Escala l'escriptori remota per ajustar-lo a la finestra"
 
-#: mainwindow.cpp:309
+#: mainwindow.cpp:407
 #, kde-format
 msgid "Zoom In"
 msgstr "Amplia"
 
-#: mainwindow.cpp:313
+#: mainwindow.cpp:411
 #, kde-format
 msgid "Zoom Out"
 msgstr "Redueix"
 
-#: mainwindow.cpp:319
+#: mainwindow.cpp:417
 #, kde-format
 msgid "Actual Size"
 msgstr "Mida real"
 
-#: mainwindow.cpp:326
+#: mainwindow.cpp:424
 #, kde-format
 msgid "Zoom"
 msgstr "Zoom"
 
-#: mainwindow.cpp:339
+#: mainwindow.cpp:437
 #, kde-format
 msgid "Send Shortcuts to Remote Desktop"
 msgstr "Envia dreceres a l'escriptori remot"
 
-#: mainwindow.cpp:340
+#: mainwindow.cpp:438
 #, kde-format
 msgctxt "@action:button"
 msgid "Capture Shortcuts"
 msgstr "Captura dreceres"
 
-#: mainwindow.cpp:358
+#: mainwindow.cpp:456
 #, kde-format
 msgid "Send Key Combination"
 msgstr "Envia una combinació de tecles"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:457
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr "Envia tecles"
 
-#: mainwindow.cpp:365
+#: mainwindow.cpp:463
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "Envia %1"
 
-#: mainwindow.cpp:377
+#: mainwindow.cpp:475
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "Teclegeu el text al porta-retalls"
 
-#: mainwindow.cpp:378
+#: mainwindow.cpp:476
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1498,22 +1606,22 @@ msgstr ""
 "Escriviu el text al porta-retalls, per a les pantalles d'inici de sessió i "
 "altres llocs on no funciona l'enganxament"
 
-#: mainwindow.cpp:387
+#: mainwindow.cpp:486
 #, kde-format
 msgid "Virtual Terminal"
 msgstr "Terminal virtual"
 
-#: mainwindow.cpp:395 mainwindow.cpp:1235 mainwindow.cpp:1360
+#: mainwindow.cpp:494
 #, kde-format
 msgid "Host Settings…"
 msgstr "Configuració del servidor…"
 
-#: mainwindow.cpp:408
+#: mainwindow.cpp:508
 #, kde-format
 msgid "Bookmarks"
 msgstr "Adreces d'interès"
 
-#: mainwindow.cpp:522
+#: mainwindow.cpp:622
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1522,13 +1630,13 @@ msgstr ""
 "No s'han pogut carregar les dades de connexió des de «%1».\n"
 "El fitxer pot estar malmès o està en un format que el KRDC no admet."
 
-#: mainwindow.cpp:523
+#: mainwindow.cpp:623
 #, kde-format
 msgid "Load failed"
 msgstr "Ha fallat la càrrega"
 
 # skip-rule: t-2p_sp
-#: mainwindow.cpp:530
+#: mainwindow.cpp:630
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1540,12 +1648,12 @@ msgstr ""
 "Utilitzeu la forma [nomusuari@]host[:port], per exemple: "
 "usuari@192.168.1.10:5900"
 
-#: mainwindow.cpp:532
+#: mainwindow.cpp:632
 #, kde-format
 msgid "Malformed URL"
 msgstr "URL amb format incorrecte"
 
-#: mainwindow.cpp:562
+#: mainwindow.cpp:662
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1554,138 +1662,192 @@ msgstr ""
 "Cap connector instal·lat pot gestionar el protocol «%1».\n"
 "Protocols admesos: %2"
 
-#: mainwindow.cpp:786
+#: mainwindow.cpp:894
 #, kde-format
 msgid "Connecting to %1"
 msgstr "S'està connectant amb %1"
 
-#: mainwindow.cpp:790
+#: mainwindow.cpp:898
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Autenticant-se a %1"
 
-#: mainwindow.cpp:794
+#: mainwindow.cpp:902
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "S'està preparant la connexió a %1"
 
-#: mainwindow.cpp:798
+#: mainwindow.cpp:906
 #, kde-format
 msgid "Connected to %1"
 msgstr "Connectat a %1"
 
-#: mainwindow.cpp:804
-#, kde-format
-msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-msgid ""
-"Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#: mainwindow.cpp:918
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+msgctxt "@info"
+msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 msgstr ""
 "Les dreceres van a l'escriptori remot. Premeu %1 per a utilitzar-ne una en "
 "aquest ordinador."
 
-#: mainwindow.cpp:843
+#: mainwindow.cpp:920
+#, kde-format
+msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
+msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
+msgstr ""
+
+#: mainwindow.cpp:924
+#, fuzzy, kde-format
+#| msgid "Send Shortcuts to Remote Desktop"
+msgctxt "@info"
+msgid "Shortcuts go to the remote desktop."
+msgstr "Envia dreceres a l'escriptori remot"
+
+#: mainwindow.cpp:925
+#, kde-format
+msgctxt "@info %1 is a key such as Right Ctrl"
+msgid "Tap %1 to use a shortcut on this computer."
+msgstr ""
+
+#: mainwindow.cpp:964
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Captura de pantalla copiada al porta-retalls."
 
-#: mainwindow.cpp:952
+#: mainwindow.cpp:1069
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Surt del mode de pantalla completa"
 
-#: mainwindow.cpp:953
+#: mainwindow.cpp:1070
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Surt de pantalla completa"
 
-#: mainwindow.cpp:956
+#: mainwindow.cpp:1073
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Mode de pantalla completa"
 
-#: mainwindow.cpp:957
+#: mainwindow.cpp:1074
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Pantalla completa"
 
-#: mainwindow.cpp:1197
+#: mainwindow.cpp:1402
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "L'adreça introduïda no es pot gestionar amb aquest tipus de connexió."
 
-#: mainwindow.cpp:1233
-#, kde-format
-msgid "Connect"
+#: mainwindow.cpp:1454
+#, fuzzy, kde-format
+#| msgid "Connect"
+msgctxt "@action:inmenu"
+msgid "Co&nnect"
 msgstr "Connecta"
 
-#: mainwindow.cpp:1234
-#, kde-format
-msgid "Rename…"
+#: mainwindow.cpp:1455
+#, fuzzy, kde-format
+#| msgid "Rename…"
+msgctxt "@action:inmenu"
+msgid "&Rename…"
 msgstr "Reanomena…"
 
-#: mainwindow.cpp:1238
-#, kde-format
+#: mainwindow.cpp:1457 mainwindow.cpp:1621
+#, fuzzy, kde-format
+#| msgid "Host Settings…"
 msgctxt "@action:inmenu"
-msgid "Favorite"
+msgid "&Host Settings…"
+msgstr "Configuració del servidor…"
+
+#: mainwindow.cpp:1460
+#, fuzzy, kde-format
+#| msgctxt "@action:inmenu"
+#| msgid "Favorite"
+msgctxt "@action:inmenu"
+msgid "&Favorite"
 msgstr "Preferida"
 
-#: mainwindow.cpp:1242
-#, kde-format
-msgid "Delete"
+#: mainwindow.cpp:1464
+#, fuzzy, kde-format
+#| msgid "Delete"
+msgctxt "@action:inmenu"
+msgid "&Delete"
 msgstr "Suprimeix"
 
-#: mainwindow.cpp:1245 remotedesktopsmodel.cpp:109
-#, kde-format
-msgctxt "Where each displayed link comes from"
-msgid "Bookmarks"
-msgstr "Adreces d'interès"
-
-#: mainwindow.cpp:1245 remotedesktopsmodel.cpp:111
-#, kde-format
-msgctxt "Where each displayed link comes from"
-msgid "History"
-msgstr "Historial"
-
-#: mainwindow.cpp:1261
+#: mainwindow.cpp:1480
 #, kde-format
 msgid "Rename %1"
 msgstr "Reanomena %1"
 
-#: mainwindow.cpp:1261
+#: mainwindow.cpp:1480
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Reanomena %1 a"
 
-#: mainwindow.cpp:1270
+#: mainwindow.cpp:1489
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Esteu segur que voleu suprimir %1?"
 
-#: mainwindow.cpp:1270
+#: mainwindow.cpp:1489
 #, kde-format
 msgid "Delete %1"
 msgstr "Suprimeix %1"
 
-#: mainwindow.cpp:1283
+#: mainwindow.cpp:1498
 #, kde-format
 msgctxt "@title:menu"
-msgid "Columns"
+msgid "Sort &By"
+msgstr ""
+
+#: mainwindow.cpp:1516
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Descending"
+msgstr ""
+
+#: mainwindow.cpp:1522
+#, fuzzy, kde-format
+#| msgctxt "@title:menu"
+#| msgid "Columns"
+msgctxt "@title:menu"
+msgid "&Columns"
 msgstr "Columnes"
 
-#: mainwindow.cpp:1359
-#, kde-format
-msgid "Add Bookmark"
+#: mainwindow.cpp:1618
+#, fuzzy, kde-format
+#| msgid "Add Bookmark"
+msgctxt "@action:inmenu"
+msgid "Add &Bookmark"
 msgstr "Afegeix una adreça d'interès"
 
-#: mainwindow.cpp:1362 mainwindow.cpp:1582
+#: mainwindow.cpp:1638
 #, kde-format
-msgid "Close Tab"
+msgctxt "@action:inmenu"
+msgid "Move Tab &Backward"
+msgstr ""
+
+#: mainwindow.cpp:1639
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Move Tab &Forward"
+msgstr ""
+
+#: mainwindow.cpp:1641
+#, fuzzy, kde-format
+#| msgid "Close Tab"
+msgctxt "@action:inmenu"
+msgid "&Close Tab"
 msgstr "Tanca pestanya"
 
-#: mainwindow.cpp:1412
+#: mainwindow.cpp:1684
 #, kde-format
 msgctxt "@info"
 msgid "Keyboard released for one shortcut. Click the remote desktop to cancel."
@@ -1693,7 +1855,7 @@ msgstr ""
 "Teclat traspassat per a una drecera. Feu clic a l'escriptori remot per "
 "cancel·lar."
 
-#: mainwindow.cpp:1414
+#: mainwindow.cpp:1686
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1703,30 +1865,48 @@ msgstr ""
 "Teclat traspassat per a una drecera. Premeu %1 o feu clic a l'escriptori "
 "remot per cancel·lar."
 
-#: mainwindow.cpp:1484
+#: mainwindow.cpp:1756
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Ajusta"
 
-#: mainwindow.cpp:1485
+#: mainwindow.cpp:1757
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1487
+#: mainwindow.cpp:1759
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Zoom: %1"
 
-#: mainwindow.cpp:1508
+#: mainwindow.cpp:1774
+#, kde-format
+msgctxt "@label"
+msgid "Full screen session controls"
+msgstr ""
+
+#: mainwindow.cpp:1781
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Mantén visible la barra d'eines"
 
-#: mainwindow.cpp:1616
+#: mainwindow.cpp:1787
+#, fuzzy, kde-format
+#| msgid "Connection"
+msgctxt "@label:listbox"
+msgid "Connection tabs"
+msgstr "Connexió"
+
+#: mainwindow.cpp:1859
+#, kde-format
+msgid "Close Tab"
+msgstr "Tanca pestanya"
+
+#: mainwindow.cpp:1893
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
@@ -1734,7 +1914,7 @@ msgstr ""
 "Les dreceres van a l'escriptori remot. Feu clic per a utilitzar-ne una en "
 "aquest ordinador."
 
-#: mainwindow.cpp:1618
+#: mainwindow.cpp:1895
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1744,7 +1924,7 @@ msgstr ""
 "Les dreceres van a l'escriptori remot. Feu clic o premeu %1 per a utilitzar-"
 "ne una en aquest ordinador."
 
-#: mainwindow.cpp:1621
+#: mainwindow.cpp:1898
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1754,7 +1934,7 @@ msgstr ""
 "La drecera següent funciona en aquest ordinador. Feu clic per enviar les "
 "dreceres a l'escriptori remot una altra vegada."
 
-#: mainwindow.cpp:1623
+#: mainwindow.cpp:1900
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1764,13 +1944,13 @@ msgstr ""
 "Envia les dreceres com Ctrl+C a l'escriptori remot en lloc d'aquesta "
 "aplicació"
 
-#: mainwindow.cpp:1642
+#: mainwindow.cpp:1919
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "El porta-retalls no conté cap text."
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1927
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1786,19 +1966,19 @@ msgstr[1] ""
 "El text té %1 línies. En teclejar premeu Retorn després de cada línia, que "
 "pot executar ordres."
 
-#: mainwindow.cpp:1653
+#: mainwindow.cpp:1930
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "Teclegeu el text al porta-retalls"
 
-#: mainwindow.cpp:1654
+#: mainwindow.cpp:1931
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Teclegeu text"
 
-#: mainwindow.cpp:1669
+#: mainwindow.cpp:1946
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1814,33 +1994,35 @@ msgstr[1] ""
 "No s'han pogut escriure %1 caràcters, perquè l'escriptori remot no té cap "
 "tecla per aquests."
 
-#: mainwindow.cpp:1740
+#: mainwindow.cpp:2017
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Esteu segur que voleu tancar el client d'escriptori remot del KDE?"
 
-#: mainwindow.cpp:1741
+#: mainwindow.cpp:2018
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Confirma la sortida"
 
-#: mainwindow.cpp:1896
-#, kde-format
-msgid "Connect to:"
+#: mainwindow.cpp:2171
+#, fuzzy, kde-format
+#| msgid "Connect to:"
+msgctxt "@label:textbox"
+msgid "Connect &to:"
 msgstr "Connecta a:"
 
-#: mainwindow.cpp:1898
+#: mainwindow.cpp:2173
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protocol"
 
-#: mainwindow.cpp:1903
+#: mainwindow.cpp:2178
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Teclegeu aquí per a connectar amb una adreça i filtrar la llista."
 
-#: mainwindow.cpp:1914
+#: mainwindow.cpp:2189
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -1849,29 +2031,37 @@ msgstr ""
 "Teclegeu aquí una IP o un nom DNS. Buideu la línia per a obtenir una llista "
 "dels mètodes de connexió."
 
-#: mainwindow.cpp:1917
+#: mainwindow.cpp:2192
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Connecta a l'adreça"
 
-#: mainwindow.cpp:2035
+#: mainwindow.cpp:2284
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Escriptoris remots"
 
-#: mainwindow.cpp:2062
+#: mainwindow.cpp:2312
 #, kde-format
 msgid "Filter"
 msgstr "Filtre"
 
-#: mainwindow.cpp:2115
+#: mainwindow.cpp:2313
+#, fuzzy, kde-format
+#| msgctxt "@label"
+#| msgid "Remote desktops"
+msgctxt "@label:textbox"
+msgid "Filter remote desktops"
+msgstr "Escriptoris remots"
+
+#: mainwindow.cpp:2377
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "L'ordinador remot pot haver-se apagat o reiniciat."
 
-#: mainwindow.cpp:2119
+#: mainwindow.cpp:2381
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2730,7 +2920,7 @@ msgstr ""
 "Emissor: %5\n"
 "Empremta digital: %6\n"
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:295
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
@@ -2738,63 +2928,63 @@ msgstr ""
 "L'accés a la passarel·la i a aquest sistema requereix un nom d'usuari i una "
 "contrasenya."
 
-#: rdp/rdpview.cpp:298
+#: rdp/rdpview.cpp:296
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "L'accés al sistema requereix un nom d'usuari i una contrasenya."
 
-#: rdp/rdpview.cpp:353
+#: rdp/rdpview.cpp:351
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr ""
 "L'accés a la passarel·la %1 requereix un nom d'usuari i una contrasenya."
 
-#: rdp/rdpview.cpp:374
+#: rdp/rdpview.cpp:372
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr ""
 "El certificat per a aquesta passarel·la és desconegut. Voleu continuar?"
 
-#: rdp/rdpview.cpp:375
+#: rdp/rdpview.cpp:373
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "El certificat per a aquest sistema és desconegut. Voleu continuar?"
 
-#: rdp/rdpview.cpp:376
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Verifica el certificat"
 
-#: rdp/rdpview.cpp:381 rdp/rdpview.cpp:413
+#: rdp/rdpview.cpp:379 rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Recorda aquest certificat"
 
-#: rdp/rdpview.cpp:406
+#: rdp/rdpview.cpp:404
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "El certificat per a aquesta passarel·la ha canviat. Voleu continuar?"
 
-#: rdp/rdpview.cpp:407
+#: rdp/rdpview.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "El certificat per a aquest sistema ha canviat. Voleu continuar?"
 
-#: rdp/rdpview.cpp:408
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "El certificat ha canviat"
 
-#: rdp/rdpview.cpp:411
+#: rdp/rdpview.cpp:409
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2808,51 +2998,51 @@ msgstr ""
 "Certificat nou:\n"
 "%2"
 
-#: rdp/rdpview.cpp:461
+#: rdp/rdpview.cpp:459
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "No s'han acceptat les credencials per a «%1»."
 
-#: rdp/rdpview.cpp:464
+#: rdp/rdpview.cpp:462
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr ""
 "Comproveu les credencials de RD Gateway a la configuració del servidor."
 
-#: rdp/rdpview.cpp:480
+#: rdp/rdpview.cpp:478
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "Aquest compte no pot iniciar sessió remotament."
 
-#: rdp/rdpview.cpp:481
+#: rdp/rdpview.cpp:479
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "«%1» no pot iniciar la sessió remotament."
 
-#: rdp/rdpview.cpp:483 rdp/rdpview.cpp:576 rdp/rdpview.cpp:584
+#: rdp/rdpview.cpp:481 rdp/rdpview.cpp:574 rdp/rdpview.cpp:582
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "S'ha denegat l'accés"
 
-#: rdp/rdpview.cpp:486
+#: rdp/rdpview.cpp:484
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr ""
 "La passarel·la o l'ordinador remot han rebutjat aquest inici de sessió."
 
-#: rdp/rdpview.cpp:492
+#: rdp/rdpview.cpp:490
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr "Comproveu si el compte està bloquejat, desactivat o caducat."
 
-#: rdp/rdpview.cpp:494
+#: rdp/rdpview.cpp:492
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2862,7 +3052,7 @@ msgstr ""
 "Demaneu a l'administrador de l'ordinador remot que afegeixi el compte al "
 "grup d'usuaris d'escriptori remot o inicieu sessió amb un compte diferent."
 
-#: rdp/rdpview.cpp:502
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
@@ -2870,13 +3060,13 @@ msgstr ""
 "Cal canviar la contrasenya abans que es pugui utilitzar per iniciar sessió "
 "remotament."
 
-#: rdp/rdpview.cpp:503
+#: rdp/rdpview.cpp:501
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "La contrasenya ha caducat"
 
-#: rdp/rdpview.cpp:505
+#: rdp/rdpview.cpp:503
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2886,31 +3076,31 @@ msgstr ""
 "Canvieu la contrasenya iniciant sessió localment a l'ordinador remot o "
 "demaneu al seu administrador que la restableixi."
 
-#: rdp/rdpview.cpp:510
+#: rdp/rdpview.cpp:508
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "No s'ha pogut accedir al controlador del domini Kerberos."
 
-#: rdp/rdpview.cpp:512
+#: rdp/rdpview.cpp:510
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "Comproveu el domini que heu introduït en iniciar sessió."
 
-#: rdp/rdpview.cpp:513
+#: rdp/rdpview.cpp:511
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Connecteu a la xarxa o VPN del domini."
 
-#: rdp/rdpview.cpp:518 spice/spiceview.cpp:967 vnc/vncview.cpp:305
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:967 vnc/vncview.cpp:305
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "No s'ha trobat cap adreça IP per a aquest nom."
 
-#: rdp/rdpview.cpp:529
+#: rdp/rdpview.cpp:527
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
@@ -2918,7 +3108,7 @@ msgstr ""
 "El servidor i el KRDC no han pogut posar-se d'acord en un protocol de "
 "seguretat."
 
-#: rdp/rdpview.cpp:532
+#: rdp/rdpview.cpp:530
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2928,7 +3118,7 @@ msgstr ""
 "Ha fallat l'inici de sessió a la passarel·la, o el servidor i el KRDC no han "
 "pogut posar-se d'acord en un protocol de seguretat."
 
-#: rdp/rdpview.cpp:536
+#: rdp/rdpview.cpp:534
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2938,7 +3128,7 @@ msgstr ""
 "El NTLM està desactivat per a aquest servidor. Activeu-lo a la configuració "
 "del servidor llevat que es pugui arribar al controlador de domini."
 
-#: rdp/rdpview.cpp:539
+#: rdp/rdpview.cpp:537
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2948,7 +3138,7 @@ msgstr ""
 "Establiu el nivell de seguretat del TLS a la configuració del servidor a "
 "«Qualsevol». És possible que el servidor no admeti el nivell seleccionat."
 
-#: rdp/rdpview.cpp:543
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
@@ -2956,13 +3146,13 @@ msgstr ""
 "El servidor requereix Autenticació a nivell de xarxa (Network Level "
 "Authentication, NLA)."
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:542
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "Habiliteu NLA a la configuració de seguretat d'aquest servidor."
 
-#: rdp/rdpview.cpp:562
+#: rdp/rdpview.cpp:560
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2972,13 +3162,13 @@ msgstr ""
 "Comproveu la configuració del RD Gateway per a aquest servidor. La "
 "passarel·la «%1» pot ser inaccessible o rebutjar la connexió."
 
-#: rdp/rdpview.cpp:569
+#: rdp/rdpview.cpp:567
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "L'ordinador remot no ha acabat d'iniciar la sessió a temps."
 
-#: rdp/rdpview.cpp:570
+#: rdp/rdpview.cpp:568
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2988,13 +3178,13 @@ msgstr ""
 "L'ordinador remot encara pot estar iniciant-se o estar sota una càrrega "
 "intensa. Espereu un minut i després connecteu-vos de nou."
 
-#: rdp/rdpview.cpp:575
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "La passarel·la no permet que aquest compte es connecti a «%1»."
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:576
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3003,7 +3193,7 @@ msgstr ""
 "Proveu el nom complet de l'ordinador. La passarel·la només el pot conèixer "
 "amb aquest nom."
 
-#: rdp/rdpview.cpp:579
+#: rdp/rdpview.cpp:577
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3013,13 +3203,13 @@ msgstr ""
 "Demaneu a l'administrador de la passarel·la que permeti aquest compte i "
 "l'ordinador en la seva política d'autorització de recursos."
 
-#: rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:581
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "La passarel·la no permet que aquest dispositiu es connecti."
 
-#: rdp/rdpview.cpp:585
+#: rdp/rdpview.cpp:583
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3029,13 +3219,13 @@ msgstr ""
 "Demaneu a l'administrador de la passarel·la que comprovi la seva política "
 "d'autorització de connexions."
 
-#: rdp/rdpview.cpp:588
+#: rdp/rdpview.cpp:586
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "La passarel·la no ha pogut arribar a «%1»."
 
-#: rdp/rdpview.cpp:590
+#: rdp/rdpview.cpp:588
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3045,63 +3235,63 @@ msgstr ""
 "Assegureu-vos que l'ordinador remot s'estigui executant i que la passarel·la "
 "pugui arribar-hi amb aquest nom."
 
-#: rdp/rdpview.cpp:594
+#: rdp/rdpview.cpp:592
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "Ha acceptat la connexió i després ha refusat iniciar una sessió."
 
-#: rdp/rdpview.cpp:595
+#: rdp/rdpview.cpp:593
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "S'ha rebutjat la sessió"
 
-#: rdp/rdpview.cpp:599
+#: rdp/rdpview.cpp:597
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr ""
 "El servidor no ha acceptat les opcions seleccionades per a aquest servidor."
 
-#: rdp/rdpview.cpp:602
+#: rdp/rdpview.cpp:600
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "Un administrador o un altre programa han desconnectat aquesta sessió."
 
-#: rdp/rdpview.cpp:605
+#: rdp/rdpview.cpp:603
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "Un administrador ha desconnectat aquesta sessió."
 
-#: rdp/rdpview.cpp:608
+#: rdp/rdpview.cpp:606
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "La sessió s'ha desconnectat de l'ordinador remot."
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:613
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr "S'ha desconnectat perquè algú més s'ha connectat a aquesta sessió."
 
-#: rdp/rdpview.cpp:616
+#: rdp/rdpview.cpp:614
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr ""
 "Torneu a connectar per recuperar la sessió. Això desconnecta l'altre usuari."
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:617
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "La sessió s'ha tancat després d'estar inactiva durant massa temps."
 
-#: rdp/rdpview.cpp:620
+#: rdp/rdpview.cpp:618
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3111,13 +3301,13 @@ msgstr ""
 "Reconnecteu per continuar. El límit de temps d'inactivitat l'estableix "
 "l'administrador del servidor."
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "L'ordinador remot ha informat d'un problema en iniciar sessió."
 
-#: rdp/rdpview.cpp:635
+#: rdp/rdpview.cpp:633
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3127,7 +3317,7 @@ msgstr ""
 "Comproveu que aquest usuari pugui iniciar sessió a l'ordinador remot i que "
 "la sessió no estigui ocupada."
 
-#: rdp/rdpview.cpp:1040
+#: rdp/rdpview.cpp:1038
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3258,6 +3448,18 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr "Tots els lectors"
 
+#: remotedesktopsmodel.cpp:109
+#, kde-format
+msgctxt "Where each displayed link comes from"
+msgid "Bookmarks"
+msgstr "Adreces d'interès"
+
+#: remotedesktopsmodel.cpp:111
+#, kde-format
+msgctxt "Where each displayed link comes from"
+msgid "History"
+msgstr "Historial"
+
 #: remotedesktopsmodel.cpp:113
 #, kde-format
 msgctxt "Where each displayed link comes from"
@@ -3282,26 +3484,26 @@ msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "Adreça d'interès %1."
 
-#: remotedesktopsmodel.cpp:167
+#: remotedesktopsmodel.cpp:170
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
 msgstr "Preferida"
 
-#: remotedesktopsmodel.cpp:174
+#: remotedesktopsmodel.cpp:177
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "Escriptori remot"
 
-#: remotedesktopsmodel.cpp:176
+#: remotedesktopsmodel.cpp:179
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "Darrera connexió"
 
-#: remotedesktopsmodel.cpp:178
+#: remotedesktopsmodel.cpp:181
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3309,13 +3511,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "Visites"
 
-#: remotedesktopsmodel.cpp:180
+#: remotedesktopsmodel.cpp:183
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "Creat"
 
-#: remotedesktopsmodel.cpp:182
+#: remotedesktopsmodel.cpp:185
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -3691,6 +3893,14 @@ msgstr ""
 "<html>Introduïu l'adreça aquí.<br /><i>Exemple: vncserver:1 (servidor:port / "
 "pantalla)</i></html>"
 
+#~ msgctxt "@info"
+#~ msgid "Diagnostic information copied to the clipboard"
+#~ msgstr "S'ha copiat la informació del diagnòstic al porta-retalls"
+
+#~ msgctxt "@label:textbox Name of a remote connection"
+#~ msgid "Name:"
+#~ msgstr "Nom:"
+
 #~ msgid "Scale"
 #~ msgstr "Escala"
 
@@ -3705,9 +3915,6 @@ msgstr ""
 
 #~ msgid "Stick Toolbar"
 #~ msgstr "Enganxa la barra d'eines"
-
-#~ msgid "Goto Address"
-#~ msgstr "Ves a l'adreça"
 
 #~ msgid ""
 #~ "Automatically grab all keys when entering fullscreen mode and release "

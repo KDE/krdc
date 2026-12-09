@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdenetwork\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-04 01:01+0000\n"
+"POT-Creation-Date: 2026-12-09 01:05+0000\n"
 "PO-Revision-Date: 2026-10-02 01:11+0200\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -191,21 +191,21 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:209 core/remoteview.cpp:54
+#: config/general.ui:209 core/remoteview.cpp:56
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Ctrl"
 msgstr "오른쪽"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:214 core/remoteview.cpp:55
+#: config/general.ui:214 core/remoteview.cpp:57
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Alt"
 msgstr "오른쪽"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:219 core/remoteview.cpp:56
+#: config/general.ui:219 core/remoteview.cpp:58
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Meta"
@@ -274,22 +274,24 @@ msgid "Right"
 msgstr "오른쪽"
 
 #: config/hostpreferenceslist.cpp:30
-#, kde-format
-msgid "Configure…"
+#, fuzzy, kde-format
+#| msgid "Configure…"
+msgid "&Configure…"
 msgstr "설정…"
 
 #: config/hostpreferenceslist.cpp:36
-#, kde-format
-msgid "Remove"
+#, fuzzy, kde-format
+#| msgid "Remove"
+msgid "&Remove"
 msgstr "삭제"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:563 mainwindow.cpp:1197
-#: mainwindow.cpp:1213
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
+#: mainwindow.cpp:1418
 #, kde-format
 msgid "Unusable URL"
 msgstr "사용할 수 없는 URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1213
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1418
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "선택한 호스트를 처리할 수 없습니다."
@@ -384,104 +386,111 @@ msgctxt "@info:status connection step"
 msgid "Information"
 msgstr ""
 
-#: connectionstatuswidget.cpp:244
+#: connectionstatuswidget.cpp:217
 #, kde-format
-msgctxt "@info"
-msgid "Diagnostic information copied to the clipboard"
+msgctxt "@action:button"
+msgid "Copy &diagnostic information"
 msgstr ""
 
 #: connectionstatuswidget.cpp:251
+#, fuzzy, kde-format
+#| msgid "Copy Screenshot to Clipboard"
+msgctxt "@info"
+msgid "Copied to Clipboard"
+msgstr "클립보드에 스크린샷 복사하기"
+
+#: connectionstatuswidget.cpp:260
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "%1에 연결하는 중"
 
-#: connectionstatuswidget.cpp:252
+#: connectionstatuswidget.cpp:261
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "%1에 연결하는 중"
 
-#: connectionstatuswidget.cpp:268
+#: connectionstatuswidget.cpp:277
 #, kde-format
 msgctxt "@action:button"
-msgid "Cancel"
+msgid "&Cancel"
 msgstr ""
 
-#: connectionstatuswidget.cpp:329
+#: connectionstatuswidget.cpp:338
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
 msgstr ""
 
-#: connectionstatuswidget.cpp:405
+#: connectionstatuswidget.cpp:414
 #, kde-format
 msgctxt "@info connection step"
 msgid "Looking up the server address"
 msgstr ""
 
-#: connectionstatuswidget.cpp:407
+#: connectionstatuswidget.cpp:416
 #, fuzzy, kde-format
 #| msgid "Connect via SSH tunnel"
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
 msgstr "SSH 터널로 연결하기"
 
-#: connectionstatuswidget.cpp:409
+#: connectionstatuswidget.cpp:418
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening a network connection"
 msgstr ""
 
-#: connectionstatuswidget.cpp:411
+#: connectionstatuswidget.cpp:420
 #, fuzzy, kde-format
 #| msgid "Preparing connection to %1"
 msgctxt "@info connection step"
 msgid "Securing the connection"
 msgstr "%1(으)로의 연결 준비하는 중"
 
-#: connectionstatuswidget.cpp:413
+#: connectionstatuswidget.cpp:422
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
 msgstr ""
 
-#: connectionstatuswidget.cpp:415
+#: connectionstatuswidget.cpp:424
 #, fuzzy, kde-format
 #| msgid "Prevent remote session lock"
 msgctxt "@info connection step"
 msgid "Starting the remote session"
 msgstr "원격 세션 잠금 방지"
 
-#: connectionstatuswidget.cpp:417
+#: connectionstatuswidget.cpp:426
 #, fuzzy, kde-format
 #| msgid "Reconnecting."
 msgctxt "@info connection step"
 msgid "Reconnecting"
 msgstr "다시 연결 중."
 
-#: connectionstatuswidget.cpp:427
+#: connectionstatuswidget.cpp:436
 #, kde-format
 msgctxt "@info connection step"
 msgid "Server address resolved"
 msgstr ""
 
-#: connectionstatuswidget.cpp:429
+#: connectionstatuswidget.cpp:438
 #, fuzzy, kde-format
 #| msgid "SSH tunnel options"
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
 msgstr "SSH 터널 옵션"
 
-#: connectionstatuswidget.cpp:431
+#: connectionstatuswidget.cpp:440
 #, kde-format
 msgctxt "@info connection step"
 msgid "Network connection established"
 msgstr ""
 
-#: connectionstatuswidget.cpp:433
+#: connectionstatuswidget.cpp:442
 #, fuzzy, kde-format
 #| msgctxt "@title:dialog"
 #| msgid "Connection Refused"
@@ -489,119 +498,119 @@ msgctxt "@info connection step"
 msgid "Connection secured"
 msgstr "연결 거부됨"
 
-#: connectionstatuswidget.cpp:436
+#: connectionstatuswidget.cpp:445
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
 msgstr ""
 
-#: connectionstatuswidget.cpp:438
+#: connectionstatuswidget.cpp:447
 #, fuzzy, kde-format
 #| msgid "KDE Remote Desktop Client started"
 msgctxt "@info connection step"
 msgid "Remote session started"
 msgstr "KDE 원격 데스크톱 클라이언트 시작됨"
 
-#: connectionstatuswidget.cpp:448
+#: connectionstatuswidget.cpp:457
 #, fuzzy, kde-format
 #| msgid "Connected to %1"
 msgctxt "@info"
 msgid "Resolved to %1."
 msgstr "%1에 연결됨"
 
-#: connectionstatuswidget.cpp:460
+#: connectionstatuswidget.cpp:469
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Local address lookup failed: %1"
 msgstr ""
 
-#: connectionstatuswidget.cpp:468
+#: connectionstatuswidget.cpp:477
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
 msgstr ""
 
-#: connectionstatuswidget.cpp:500
+#: connectionstatuswidget.cpp:509
 #, fuzzy, kde-format
 #| msgid "Connect to a NX Remote Desktop"
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
 msgstr "NX 원격 데스크톱에 연결하기"
 
-#: connectionstatuswidget.cpp:507
+#: connectionstatuswidget.cpp:516
 #, fuzzy, kde-format
 #| msgid "Authenticating at %1"
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
 msgstr "%1에서 인증하는 중..."
 
-#: connectionstatuswidget.cpp:511
+#: connectionstatuswidget.cpp:520
 #, fuzzy, kde-format
 #| msgid "Prevent remote session lock"
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
 msgstr "원격 세션 잠금 방지"
 
-#: connectionstatuswidget.cpp:515
+#: connectionstatuswidget.cpp:524
 #, fuzzy, kde-format
 #| msgid "Connected."
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "연결됨."
 
-#: connectionstatuswidget.cpp:548
+#: connectionstatuswidget.cpp:557
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connection dropped, reconnecting: %1"
 msgstr ""
 
-#: connectionstatuswidget.cpp:548
+#: connectionstatuswidget.cpp:557
 #, fuzzy, kde-format
 #| msgid "Reconnected."
 msgctxt "@info diagnostic timeline"
 msgid "Reconnected"
 msgstr "다시 연결됨."
 
-#: connectionstatuswidget.cpp:561
+#: connectionstatuswidget.cpp:570
 #, kde-format
 msgctxt "@info"
 msgid "KRDC keeps trying until the connection is back."
 msgstr ""
 
-#: connectionstatuswidget.cpp:565
+#: connectionstatuswidget.cpp:574
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@title"
 msgid "Connection to %1 interrupted"
 msgstr "%1에 연결하는 중"
 
-#: connectionstatuswidget.cpp:567
+#: connectionstatuswidget.cpp:576
 #, fuzzy, kde-format
 #| msgid "Disconnect"
 msgctxt "@action:button"
-msgid "Disconnect"
+msgid "&Disconnect"
 msgstr "연결 끊기"
 
-#: connectionstatuswidget.cpp:577
+#: connectionstatuswidget.cpp:586
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr ""
 
-#: connectionstatuswidget.cpp:658
+#: connectionstatuswidget.cpp:667
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr ""
 
-#: connectionstatuswidget.cpp:660
+#: connectionstatuswidget.cpp:669
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "%1에 연결하는 중"
 
-#: connectionstatuswidget.cpp:662
+#: connectionstatuswidget.cpp:671
 #, fuzzy, kde-format
 #| msgctxt "@title:dialog"
 #| msgid "Could not Connect"
@@ -609,58 +618,55 @@ msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "연결할 수 없음"
 
-#: connectionstatuswidget.cpp:668
+#: connectionstatuswidget.cpp:676
 #, fuzzy, kde-format
 #| msgid "Reconnected."
 msgctxt "@action:button"
-msgid "Reconnect"
+msgid "&Reconnect"
 msgstr "다시 연결됨."
 
-#: connectionstatuswidget.cpp:668
+#: connectionstatuswidget.cpp:676
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@action:button"
-msgid "Connect Again"
+msgid "&Connect Again"
 msgstr "연결"
 
-#: connectionstatuswidget.cpp:673
+#: connectionstatuswidget.cpp:682
 #, fuzzy, kde-format
 #| msgid "Goto Address"
 msgctxt "@action:button"
-msgid "Edit Address"
+msgid "Edit &Address"
 msgstr "주소로 가기"
 
-#: connectionstatuswidget.cpp:676
-#, kde-format
+#: connectionstatuswidget.cpp:685
+#, fuzzy, kde-format
+#| msgid "Settings"
 msgctxt "@action:button"
-msgid "Edit Host Settings…"
-msgstr ""
+msgid "Edit &Host Settings…"
+msgstr "설정"
 
-#: connectionstatuswidget.cpp:678
+#: connectionstatuswidget.cpp:687
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:button"
-msgid "Close Tab"
+msgid "Close &Tab"
 msgstr "탭 닫기"
 
-#: connectionstatuswidget.cpp:716
-#, kde-format
-msgctxt "@action:button"
-msgid "Copy diagnostic information"
-msgstr ""
-
-#: connectionstatuswidget.cpp:721
-#, kde-format
-msgctxt "@action:button"
-msgid "Hide details"
-msgstr ""
-
-#: connectionstatuswidget.cpp:721
+#: connectionstatuswidget.cpp:725
 #, fuzzy, kde-format
 #| msgctxt "EMAIL OF TRANSLATORS"
 #| msgid "Your emails"
 msgctxt "@action:button"
-msgid "Show details"
+msgid "&Show details"
+msgstr "kde@peremen.name"
+
+#: connectionstatuswidget.cpp:725
+#, fuzzy, kde-format
+#| msgctxt "EMAIL OF TRANSLATORS"
+#| msgid "Your emails"
+msgctxt "@action:button"
+msgid "&Hide details"
 msgstr "kde@peremen.name"
 
 #: core/connectionerror.cpp:15
@@ -1015,35 +1021,38 @@ msgid ""
 "Note that settings might only apply when you connect next time to this host."
 msgstr "다음에 호스트에 연결할 때 설정이 적용됩니다."
 
-#: core/hostpreferences.cpp:324 mainwindow.cpp:1916
+#: core/hostpreferences.cpp:324 mainwindow.cpp:2191
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:button"
-msgid "Connect"
+msgid "Co&nnect"
 msgstr "연결"
 
 #: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
-msgid "Name:"
-msgstr "이름:"
+msgid "Na&me:"
+msgstr ""
 
 #: core/hostpreferences.cpp:344
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox URL of a remote connection"
+#| msgid "URL:"
 msgctxt "@label:textbox URL of a remote connection"
-msgid "URL:"
+msgid "&URL:"
 msgstr "URL:"
 
 #: core/hostpreferences.cpp:386
-#, kde-format
-msgid "Show this dialog again for this host"
+#, fuzzy, kde-format
+#| msgid "Show this dialog again for this host"
+msgid "Sho&w this dialog again for this host"
 msgstr "이 호스트에서 이 대화 상자 다시 표시"
 
-#: core/hostpreferences.cpp:409
+#: core/hostpreferences.cpp:410
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:button"
-msgid "All Settings…"
+msgid "&All Settings…"
 msgstr "설정"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
@@ -1065,24 +1074,24 @@ msgstr ""
 msgid "Key that releases the keyboard from the remote desktop."
 msgstr "원격 데스크톱의 데스크톱 환경을 지정할 수 있습니다."
 
-#: core/remoteview.cpp:1018
+#: core/remoteview.cpp:1044
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "SSH 암호를 입력하십시오."
 
-#: core/remoteview.cpp:1039
+#: core/remoteview.cpp:1065
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteview.cpp:1042
+#: core/remoteview.cpp:1068
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr ""
 
-#: core/remoteview.cpp:1043
+#: core/remoteview.cpp:1069
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The server refused the connection request."
@@ -1090,51 +1099,51 @@ msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "서버에서 연결 요청을 거부했습니다."
 
-#: core/remoteview.cpp:1045
+#: core/remoteview.cpp:1071
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1046
+#: core/remoteview.cpp:1072
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
 
-#: core/remoteview.cpp:1047
+#: core/remoteview.cpp:1073
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 
-#: core/remoteview.cpp:1051
+#: core/remoteview.cpp:1077
 #, fuzzy, kde-format
 #| msgid "SSH Tunnel failure"
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH 터널 실패"
 
-#: core/remoteview.cpp:1052
+#: core/remoteview.cpp:1078
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr ""
 
-#: core/remoteview.cpp:1053
+#: core/remoteview.cpp:1079
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr ""
 
-#: core/remoteview.cpp:1055
+#: core/remoteview.cpp:1081
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteview.cpp:1056
+#: core/remoteview.cpp:1082
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1142,20 +1151,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteview.cpp:1057
+#: core/remoteview.cpp:1083
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteview.cpp:1061
+#: core/remoteview.cpp:1087
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteview.cpp:1063
+#: core/remoteview.cpp:1089
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1210,14 +1219,48 @@ msgstr "포트:"
 msgid "Tunnel via loopback address"
 msgstr "루프백 주소를 사용한 터널"
 
+#: floatingtoolbar.cpp:254
+#, fuzzy, kde-format
+#| msgid "Remote View Toolbar"
+msgctxt "@title:menu"
+msgid "Move Toolbar"
+msgstr "원격 보기 도구 모음"
+
+#: floatingtoolbar.cpp:264
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Top"
+msgstr ""
+
+#: floatingtoolbar.cpp:265
+#, fuzzy, kde-format
+#| msgid "Bottom"
+msgctxt "@action:inmenu"
+msgid "&Bottom"
+msgstr "아래"
+
+#: floatingtoolbar.cpp:266
+#, fuzzy, kde-format
+#| msgid "Left"
+msgctxt "@action:inmenu"
+msgid "&Left"
+msgstr "왼쪽"
+
+#: floatingtoolbar.cpp:267
+#, fuzzy, kde-format
+#| msgid "Right"
+msgctxt "@action:inmenu"
+msgid "&Right"
+msgstr "오른쪽"
+
 #. i18n: ectx: Menu (session)
-#: krdcui.rc:8
+#: krdcui.rc:9
 #, kde-format
 msgid "&Session"
 msgstr "세션(&S)"
 
 #. i18n: ectx: ToolBar (krdc_remote_view_toolbar)
-#: krdcui.rc:29
+#: krdcui.rc:33
 #, kde-format
 msgid "Remote View Toolbar"
 msgstr "원격 보기 도구 모음"
@@ -1332,164 +1375,208 @@ msgctxt "@label"
 msgid "Remote desktops"
 msgstr "원격 데스크톱"
 
-#: mainwindow.cpp:142
+#: mainwindow.cpp:182
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr ""
 
-#: mainwindow.cpp:144
+#: mainwindow.cpp:184
 #, fuzzy, kde-format
 #| msgid "Here you can specify the desktop environment of the remote desktop."
 msgctxt "@info:tooltip"
 msgid "In a remote desktop session, the shortcut goes to the remote desktop."
 msgstr "원격 데스크톱의 데스크톱 환경을 지정할 수 있습니다."
 
-#: mainwindow.cpp:145
+#: mainwindow.cpp:185
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "In a remote desktop session, press %1 first."
 msgstr ""
 
-#: mainwindow.cpp:214
+#: mainwindow.cpp:236
+#, fuzzy, kde-format
+#| msgid "Connection"
+msgctxt "@label"
+msgid "Connection tabs"
+msgstr "연결"
+
+#: mainwindow.cpp:258
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE 원격 데스크톱 클라이언트 시작됨"
 
-#: mainwindow.cpp:219 mainwindow.cpp:238 mainwindow.cpp:1872
-#: mainwindow.cpp:1998
+#: mainwindow.cpp:263 mainwindow.cpp:283 mainwindow.cpp:2147
+#: mainwindow.cpp:2251
 #, kde-format
 msgid "New Connection"
 msgstr "새 연결"
 
-#: mainwindow.cpp:246
+#: mainwindow.cpp:291
+#, fuzzy, kde-format
+#| msgid "Goto Address"
+msgctxt "@action"
+msgid "Go to Address"
+msgstr "주소로 가기"
+
+#: mainwindow.cpp:312
+#, kde-format
+msgctxt "@action"
+msgid "Next Tab"
+msgstr ""
+
+#: mainwindow.cpp:314
+#, kde-format
+msgctxt "@action"
+msgid "Previous Tab"
+msgstr ""
+
+#: mainwindow.cpp:329
+#, kde-format
+msgctxt "@action"
+msgid "Focus Next Area"
+msgstr ""
+
+#: mainwindow.cpp:330
+#, kde-format
+msgctxt "@action"
+msgid "Focus Previous Area"
+msgstr ""
+
+#: mainwindow.cpp:333
+#, kde-format
+msgctxt "@action"
+msgid "Focus Session Controls"
+msgstr ""
+
+#: mainwindow.cpp:342
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "클립보드에 스크린샷 복사하기"
 
-#: mainwindow.cpp:247
+#: mainwindow.cpp:343
 #, kde-format
 msgid "Screenshot"
 msgstr "스크린샷"
 
-#: mainwindow.cpp:261
+#: mainwindow.cpp:358
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "전체 화면 창 최소화"
 
-#: mainwindow.cpp:262
+#: mainwindow.cpp:359
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr ""
 
-#: mainwindow.cpp:269
+#: mainwindow.cpp:366
 #, kde-format
 msgid "View Only"
 msgstr "보기 전용"
 
-#: mainwindow.cpp:271
+#: mainwindow.cpp:368
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
 
-#: mainwindow.cpp:276
+#: mainwindow.cpp:373
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "클립보드 공유"
 
-#: mainwindow.cpp:278
+#: mainwindow.cpp:375
 #, fuzzy, kde-format
 #| msgid "Here you can specify the desktop environment of the remote desktop."
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "원격 데스크톱의 데스크톱 환경을 지정할 수 있습니다."
 
-#: mainwindow.cpp:282 mainwindow.cpp:1579
+#: mainwindow.cpp:379 mainwindow.cpp:1856
 #, kde-format
 msgid "Disconnect"
 msgstr "연결 끊기"
 
-#: mainwindow.cpp:290
+#: mainwindow.cpp:387
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "로컬 커서 표시"
 
-#: mainwindow.cpp:291
+#: mainwindow.cpp:388
 #, kde-format
 msgid "Local Cursor"
 msgstr "로컬 커서"
 
-#: mainwindow.cpp:297
+#: mainwindow.cpp:394
 #, fuzzy, kde-format
 #| msgid "Switch to Window Mode"
 msgid "Fit to Window"
 msgstr "창 모드로 전환"
 
-#: mainwindow.cpp:298
+#: mainwindow.cpp:395
 #, fuzzy, kde-format
 #| msgid "Scale Remote Screen to Fit Window Size"
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
 msgstr "창 크기에 맞게 원격 화면 크기 조절하기"
 
-#: mainwindow.cpp:309
+#: mainwindow.cpp:407
 #, kde-format
 msgid "Zoom In"
 msgstr ""
 
-#: mainwindow.cpp:313
+#: mainwindow.cpp:411
 #, kde-format
 msgid "Zoom Out"
 msgstr ""
 
-#: mainwindow.cpp:319
+#: mainwindow.cpp:417
 #, fuzzy, kde-format
 #| msgid "Scale to Size:"
 msgid "Actual Size"
 msgstr "크기 조정:"
 
-#: mainwindow.cpp:326
+#: mainwindow.cpp:424
 #, kde-format
 msgid "Zoom"
 msgstr ""
 
-#: mainwindow.cpp:339
+#: mainwindow.cpp:437
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgid "Send Shortcuts to Remote Desktop"
 msgstr "VNC 원격 데스크톱에 연결하기"
 
-#: mainwindow.cpp:340
+#: mainwindow.cpp:438
 #, kde-format
 msgctxt "@action:button"
 msgid "Capture Shortcuts"
 msgstr ""
 
-#: mainwindow.cpp:358
+#: mainwindow.cpp:456
 #, kde-format
 msgid "Send Key Combination"
 msgstr ""
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:457
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr ""
 
-#: mainwindow.cpp:365
+#: mainwindow.cpp:463
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr ""
 
-#: mainwindow.cpp:377
+#: mainwindow.cpp:475
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:378
+#: mainwindow.cpp:476
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1497,35 +1584,35 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:387
+#: mainwindow.cpp:486
 #, kde-format
 msgid "Virtual Terminal"
 msgstr ""
 
-#: mainwindow.cpp:395 mainwindow.cpp:1235 mainwindow.cpp:1360
+#: mainwindow.cpp:494
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgid "Host Settings…"
 msgstr "설정"
 
-#: mainwindow.cpp:408
+#: mainwindow.cpp:508
 #, kde-format
 msgid "Bookmarks"
 msgstr "책갈피"
 
-#: mainwindow.cpp:522
+#: mainwindow.cpp:622
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
 "The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
 
-#: mainwindow.cpp:523
+#: mainwindow.cpp:623
 #, kde-format
 msgid "Load failed"
 msgstr "불러오기 실패"
 
-#: mainwindow.cpp:530
+#: mainwindow.cpp:630
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1533,160 +1620,206 @@ msgid ""
 "Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
 
-#: mainwindow.cpp:532
+#: mainwindow.cpp:632
 #, kde-format
 msgid "Malformed URL"
 msgstr "잘못된 URL"
 
-#: mainwindow.cpp:562
+#: mainwindow.cpp:662
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
 "Supported protocols: %2"
 msgstr ""
 
-#: mainwindow.cpp:786
+#: mainwindow.cpp:894
 #, kde-format
 msgid "Connecting to %1"
 msgstr "%1에 연결하는 중"
 
-#: mainwindow.cpp:790
+#: mainwindow.cpp:898
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "%1에서 인증하는 중..."
 
-#: mainwindow.cpp:794
+#: mainwindow.cpp:902
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "%1(으)로의 연결 준비하는 중"
 
-#: mainwindow.cpp:798
+#: mainwindow.cpp:906
 #, kde-format
 msgid "Connected to %1"
 msgstr "%1에 연결됨"
 
-#: mainwindow.cpp:804
+#: mainwindow.cpp:918
 #, kde-format
-msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-msgid ""
-"Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+msgctxt "@info"
+msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 msgstr ""
 
-#: mainwindow.cpp:843
+#: mainwindow.cpp:920
+#, kde-format
+msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
+msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
+msgstr ""
+
+#: mainwindow.cpp:924
+#, fuzzy, kde-format
+#| msgid "Connect to a VNC Remote Desktop"
+msgctxt "@info"
+msgid "Shortcuts go to the remote desktop."
+msgstr "VNC 원격 데스크톱에 연결하기"
+
+#: mainwindow.cpp:925
+#, kde-format
+msgctxt "@info %1 is a key such as Right Ctrl"
+msgid "Tap %1 to use a shortcut on this computer."
+msgstr ""
+
+#: mainwindow.cpp:964
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "클립보드에 스크린샷 복사하기"
 
-#: mainwindow.cpp:952
+#: mainwindow.cpp:1069
 #, fuzzy, kde-format
 #| msgid "Switch to Full Screen Mode"
 msgid "Exit Full Screen Mode"
 msgstr "전체 화면 모드로 전환"
 
-#: mainwindow.cpp:953
+#: mainwindow.cpp:1070
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "전체 화면"
 
-#: mainwindow.cpp:956
+#: mainwindow.cpp:1073
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Full Screen Mode"
 msgstr "전체 화면"
 
-#: mainwindow.cpp:957
+#: mainwindow.cpp:1074
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "전체 화면"
 
-#: mainwindow.cpp:1197
+#: mainwindow.cpp:1402
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "입력한 주소를 이 연결 형식으로 처리할 수 없습니다."
 
-#: mainwindow.cpp:1233
-#, kde-format
-msgid "Connect"
+#: mainwindow.cpp:1454
+#, fuzzy, kde-format
+#| msgid "Connect"
+msgctxt "@action:inmenu"
+msgid "Co&nnect"
 msgstr "연결"
 
-#: mainwindow.cpp:1234
+#: mainwindow.cpp:1455
 #, fuzzy, kde-format
 #| msgid "Rename"
-msgid "Rename…"
+msgctxt "@action:inmenu"
+msgid "&Rename…"
 msgstr "이름 바꾸기"
 
-#: mainwindow.cpp:1238
+#: mainwindow.cpp:1457 mainwindow.cpp:1621
+#, fuzzy, kde-format
+#| msgid "Settings"
+msgctxt "@action:inmenu"
+msgid "&Host Settings…"
+msgstr "설정"
+
+#: mainwindow.cpp:1460
 #, kde-format
 msgctxt "@action:inmenu"
-msgid "Favorite"
+msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1242
-#, kde-format
-msgid "Delete"
+#: mainwindow.cpp:1464
+#, fuzzy, kde-format
+#| msgid "Delete"
+msgctxt "@action:inmenu"
+msgid "&Delete"
 msgstr "삭제"
 
-#: mainwindow.cpp:1245 remotedesktopsmodel.cpp:109
-#, kde-format
-msgctxt "Where each displayed link comes from"
-msgid "Bookmarks"
-msgstr "책갈피"
-
-#: mainwindow.cpp:1245 remotedesktopsmodel.cpp:111
-#, kde-format
-msgctxt "Where each displayed link comes from"
-msgid "History"
-msgstr "과거 기록"
-
-#: mainwindow.cpp:1261
+#: mainwindow.cpp:1480
 #, kde-format
 msgid "Rename %1"
 msgstr "%1 이름 바꾸기"
 
-#: mainwindow.cpp:1261
+#: mainwindow.cpp:1480
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1의 이름을 다음으로 바꾸기"
 
-#: mainwindow.cpp:1270
+#: mainwindow.cpp:1489
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "%1을(를) 지우시겠습니까?"
 
-#: mainwindow.cpp:1270
+#: mainwindow.cpp:1489
 #, kde-format
 msgid "Delete %1"
 msgstr "%1 삭제"
 
-#: mainwindow.cpp:1283
+#: mainwindow.cpp:1498
 #, kde-format
 msgctxt "@title:menu"
-msgid "Columns"
+msgid "Sort &By"
 msgstr ""
 
-#: mainwindow.cpp:1359
+#: mainwindow.cpp:1516
 #, kde-format
-msgid "Add Bookmark"
+msgctxt "@action:inmenu"
+msgid "&Descending"
+msgstr ""
+
+#: mainwindow.cpp:1522
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Columns"
+msgstr ""
+
+#: mainwindow.cpp:1618
+#, fuzzy, kde-format
+#| msgid "Add Bookmark"
+msgctxt "@action:inmenu"
+msgid "Add &Bookmark"
 msgstr "책갈피 추가하기"
 
-#: mainwindow.cpp:1362 mainwindow.cpp:1582
+#: mainwindow.cpp:1638
 #, kde-format
-msgid "Close Tab"
+msgctxt "@action:inmenu"
+msgid "Move Tab &Backward"
+msgstr ""
+
+#: mainwindow.cpp:1639
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Move Tab &Forward"
+msgstr ""
+
+#: mainwindow.cpp:1641
+#, fuzzy, kde-format
+#| msgid "Close Tab"
+msgctxt "@action:inmenu"
+msgid "&Close Tab"
 msgstr "탭 닫기"
 
-#: mainwindow.cpp:1412
+#: mainwindow.cpp:1684
 #, kde-format
 msgctxt "@info"
 msgid "Keyboard released for one shortcut. Click the remote desktop to cancel."
 msgstr ""
 
-#: mainwindow.cpp:1414
+#: mainwindow.cpp:1686
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1694,37 +1827,55 @@ msgid ""
 "cancel."
 msgstr ""
 
-#: mainwindow.cpp:1484
+#: mainwindow.cpp:1756
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "필터"
 
-#: mainwindow.cpp:1485
+#: mainwindow.cpp:1757
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr ""
 
-#: mainwindow.cpp:1487
+#: mainwindow.cpp:1759
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr ""
 
-#: mainwindow.cpp:1508
+#: mainwindow.cpp:1774
+#, kde-format
+msgctxt "@label"
+msgid "Full screen session controls"
+msgstr ""
+
+#: mainwindow.cpp:1781
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1616
+#: mainwindow.cpp:1787
+#, fuzzy, kde-format
+#| msgid "Connection"
+msgctxt "@label:listbox"
+msgid "Connection tabs"
+msgstr "연결"
+
+#: mainwindow.cpp:1859
+#, kde-format
+msgid "Close Tab"
+msgstr "탭 닫기"
+
+#: mainwindow.cpp:1893
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1618
+#: mainwindow.cpp:1895
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1732,7 +1883,7 @@ msgid ""
 "computer."
 msgstr ""
 
-#: mainwindow.cpp:1621
+#: mainwindow.cpp:1898
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1740,7 +1891,7 @@ msgid ""
 "remote desktop again."
 msgstr ""
 
-#: mainwindow.cpp:1623
+#: mainwindow.cpp:1900
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1748,13 +1899,13 @@ msgid ""
 "application"
 msgstr ""
 
-#: mainwindow.cpp:1642
+#: mainwindow.cpp:1919
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1927
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1765,20 +1916,20 @@ msgid_plural ""
 "run commands."
 msgstr[0] ""
 
-#: mainwindow.cpp:1653
+#: mainwindow.cpp:1930
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:1654
+#: mainwindow.cpp:1931
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "종류"
 
-#: mainwindow.cpp:1669
+#: mainwindow.cpp:1946
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1789,34 +1940,36 @@ msgid_plural ""
 "them."
 msgstr[0] ""
 
-#: mainwindow.cpp:1740
+#: mainwindow.cpp:2017
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "KDE 원격 데스크톱 클라이언트를 종료하시겠습니까?"
 
-#: mainwindow.cpp:1741
+#: mainwindow.cpp:2018
 #, kde-format
 msgid "Confirm Quit"
 msgstr "종료 확인"
 
-#: mainwindow.cpp:1896
-#, kde-format
-msgid "Connect to:"
+#: mainwindow.cpp:2171
+#, fuzzy, kde-format
+#| msgid "Connect to:"
+msgctxt "@label:textbox"
+msgid "Connect &to:"
 msgstr "다음에 연결:"
 
-#: mainwindow.cpp:1898
+#: mainwindow.cpp:2173
 #, fuzzy, kde-format
 #| msgid "Protocol:"
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "프로토콜:"
 
-#: mainwindow.cpp:1903
+#: mainwindow.cpp:2178
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "주소를 입력하거나 과거 기록에서 검색할 수 있습니다."
 
-#: mainwindow.cpp:1914
+#: mainwindow.cpp:2189
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -1825,7 +1978,7 @@ msgstr ""
 "IP 주소나 도메인 이름을 입력하십시오. 줄 내용을 지우면 연결할 수 있는 방법을 "
 "볼 수 있습니다."
 
-#: mainwindow.cpp:1917
+#: mainwindow.cpp:2192
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Lost connection to the server."
@@ -1833,23 +1986,30 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "서버 연결이 끊어졌습니다."
 
-#: mainwindow.cpp:2035
+#: mainwindow.cpp:2284
 #, kde-format
 msgid "Remote Desktops"
 msgstr "원격 데스크톱"
 
-#: mainwindow.cpp:2062
+#: mainwindow.cpp:2312
 #, kde-format
 msgid "Filter"
 msgstr "필터"
 
-#: mainwindow.cpp:2115
+#: mainwindow.cpp:2313
+#, fuzzy, kde-format
+#| msgid "Remote Desktops"
+msgctxt "@label:textbox"
+msgid "Filter remote desktops"
+msgstr "원격 데스크톱"
+
+#: mainwindow.cpp:2377
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 
-#: mainwindow.cpp:2119
+#: mainwindow.cpp:2381
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2695,7 +2855,7 @@ msgstr ""
 "발급자: %5\n"
 "지문: %6\n"
 
-#: rdp/rdpview.cpp:297
+#: rdp/rdpview.cpp:295
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Access to this system requires a username and password."
@@ -2703,13 +2863,13 @@ msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "이 시스템에 접근하려면 사용자 이름과 암호가 필요합니다."
 
-#: rdp/rdpview.cpp:298
+#: rdp/rdpview.cpp:296
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "이 시스템에 접근하려면 사용자 이름과 암호가 필요합니다."
 
-#: rdp/rdpview.cpp:353
+#: rdp/rdpview.cpp:351
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Access to this system requires a username and password."
@@ -2717,7 +2877,7 @@ msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "이 시스템에 접근하려면 사용자 이름과 암호가 필요합니다."
 
-#: rdp/rdpview.cpp:374
+#: rdp/rdpview.cpp:372
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The certificate for this system is unknown. Do you wish to continue?"
@@ -2725,25 +2885,25 @@ msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "이 시스템의 인증서를 알 수 없습니다. 계속 진행하시겠습니까?"
 
-#: rdp/rdpview.cpp:375
+#: rdp/rdpview.cpp:373
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "이 시스템의 인증서를 알 수 없습니다. 계속 진행하시겠습니까?"
 
-#: rdp/rdpview.cpp:376
+#: rdp/rdpview.cpp:374
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "인증서 검증"
 
-#: rdp/rdpview.cpp:381 rdp/rdpview.cpp:413
+#: rdp/rdpview.cpp:379 rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "이 인증서 기억"
 
-#: rdp/rdpview.cpp:406
+#: rdp/rdpview.cpp:404
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid ""
@@ -2752,19 +2912,19 @@ msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "시스템 인증서가 변경되었습니다. 계속 진행하시겠습니까?"
 
-#: rdp/rdpview.cpp:407
+#: rdp/rdpview.cpp:405
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "시스템 인증서가 변경되었습니다. 계속 진행하시겠습니까?"
 
-#: rdp/rdpview.cpp:408
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "인증서가 변경됨"
 
-#: rdp/rdpview.cpp:411
+#: rdp/rdpview.cpp:409
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2778,49 +2938,49 @@ msgstr ""
 "새 인증서:\n"
 "%2"
 
-#: rdp/rdpview.cpp:461
+#: rdp/rdpview.cpp:459
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr ""
 
-#: rdp/rdpview.cpp:464
+#: rdp/rdpview.cpp:462
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr ""
 
-#: rdp/rdpview.cpp:480
+#: rdp/rdpview.cpp:478
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:481
+#: rdp/rdpview.cpp:479
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:483 rdp/rdpview.cpp:576 rdp/rdpview.cpp:584
+#: rdp/rdpview.cpp:481 rdp/rdpview.cpp:574 rdp/rdpview.cpp:582
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr ""
 
-#: rdp/rdpview.cpp:486
+#: rdp/rdpview.cpp:484
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr ""
 
-#: rdp/rdpview.cpp:492
+#: rdp/rdpview.cpp:490
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr ""
 
-#: rdp/rdpview.cpp:494
+#: rdp/rdpview.cpp:492
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2828,13 +2988,13 @@ msgid ""
 "Remote Desktop Users group, or log in with a different account."
 msgstr ""
 
-#: rdp/rdpview.cpp:502
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:503
+#: rdp/rdpview.cpp:501
 #, fuzzy, kde-format
 #| msgctxt "@title:dialog"
 #| msgid "Password Problems"
@@ -2842,7 +3002,7 @@ msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "암호 문제"
 
-#: rdp/rdpview.cpp:505
+#: rdp/rdpview.cpp:503
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2850,37 +3010,37 @@ msgid ""
 "administrator to reset it."
 msgstr ""
 
-#: rdp/rdpview.cpp:510
+#: rdp/rdpview.cpp:508
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:512
+#: rdp/rdpview.cpp:510
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr ""
 
-#: rdp/rdpview.cpp:513
+#: rdp/rdpview.cpp:511
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr ""
 
-#: rdp/rdpview.cpp:518 spice/spiceview.cpp:967 vnc/vncview.cpp:305
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:967 vnc/vncview.cpp:305
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr ""
 
-#: rdp/rdpview.cpp:529
+#: rdp/rdpview.cpp:527
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:532
+#: rdp/rdpview.cpp:530
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2888,7 +3048,7 @@ msgid ""
 "a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:536
+#: rdp/rdpview.cpp:534
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2896,7 +3056,7 @@ msgid ""
 "domain controller can be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:539
+#: rdp/rdpview.cpp:537
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2904,19 +3064,19 @@ msgid ""
 "support the level selected."
 msgstr ""
 
-#: rdp/rdpview.cpp:543
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr ""
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:542
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:562
+#: rdp/rdpview.cpp:560
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2924,13 +3084,13 @@ msgid ""
 "unreachable or reject the connection."
 msgstr ""
 
-#: rdp/rdpview.cpp:569
+#: rdp/rdpview.cpp:567
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr ""
 
-#: rdp/rdpview.cpp:570
+#: rdp/rdpview.cpp:568
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2938,20 +3098,20 @@ msgid ""
 "minute, then connect again."
 msgstr ""
 
-#: rdp/rdpview.cpp:575
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr ""
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:576
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
 msgstr ""
 
-#: rdp/rdpview.cpp:579
+#: rdp/rdpview.cpp:577
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2959,13 +3119,13 @@ msgid ""
 "its resource authorization policy."
 msgstr ""
 
-#: rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:581
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr ""
 
-#: rdp/rdpview.cpp:585
+#: rdp/rdpview.cpp:583
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2973,13 +3133,13 @@ msgid ""
 "policy."
 msgstr ""
 
-#: rdp/rdpview.cpp:588
+#: rdp/rdpview.cpp:586
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr ""
 
-#: rdp/rdpview.cpp:590
+#: rdp/rdpview.cpp:588
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2987,62 +3147,62 @@ msgid ""
 "by this name."
 msgstr ""
 
-#: rdp/rdpview.cpp:594
+#: rdp/rdpview.cpp:592
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr ""
 
-#: rdp/rdpview.cpp:595
+#: rdp/rdpview.cpp:593
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "세션"
 
-#: rdp/rdpview.cpp:599
+#: rdp/rdpview.cpp:597
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:602
+#: rdp/rdpview.cpp:600
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr ""
 
-#: rdp/rdpview.cpp:605
+#: rdp/rdpview.cpp:603
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr ""
 
-#: rdp/rdpview.cpp:608
+#: rdp/rdpview.cpp:606
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr ""
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:613
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr ""
 
-#: rdp/rdpview.cpp:616
+#: rdp/rdpview.cpp:614
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr ""
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:617
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr ""
 
-#: rdp/rdpview.cpp:620
+#: rdp/rdpview.cpp:618
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3050,13 +3210,13 @@ msgid ""
 "the server."
 msgstr ""
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr ""
 
-#: rdp/rdpview.cpp:635
+#: rdp/rdpview.cpp:633
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3064,7 +3224,7 @@ msgid ""
 "is not busy."
 msgstr ""
 
-#: rdp/rdpview.cpp:1040
+#: rdp/rdpview.cpp:1038
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3190,6 +3350,18 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr ""
 
+#: remotedesktopsmodel.cpp:109
+#, kde-format
+msgctxt "Where each displayed link comes from"
+msgid "Bookmarks"
+msgstr "책갈피"
+
+#: remotedesktopsmodel.cpp:111
+#, kde-format
+msgctxt "Where each displayed link comes from"
+msgid "History"
+msgstr "과거 기록"
+
 #: remotedesktopsmodel.cpp:113
 #, kde-format
 msgctxt "Where each displayed link comes from"
@@ -3214,26 +3386,26 @@ msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "책갈피에 %1을(를) 추가합니다."
 
-#: remotedesktopsmodel.cpp:167
+#: remotedesktopsmodel.cpp:170
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
 msgstr ""
 
-#: remotedesktopsmodel.cpp:174
+#: remotedesktopsmodel.cpp:177
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "원격 데스크톱"
 
-#: remotedesktopsmodel.cpp:176
+#: remotedesktopsmodel.cpp:179
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "마지막 연결"
 
-#: remotedesktopsmodel.cpp:178
+#: remotedesktopsmodel.cpp:181
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3241,13 +3413,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "연결 횟수"
 
-#: remotedesktopsmodel.cpp:180
+#: remotedesktopsmodel.cpp:183
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "최초 연결"
 
-#: remotedesktopsmodel.cpp:182
+#: remotedesktopsmodel.cpp:185
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -3600,6 +3772,10 @@ msgstr ""
 "<html>여기에 주소를 입력하십시오.<br /><i>예제: vncserver:1 (호스트:포트 / 화"
 "면)</i></html>"
 
+#~ msgctxt "@label:textbox Name of a remote connection"
+#~ msgid "Name:"
+#~ msgstr "이름:"
+
 #~ msgid "Scale"
 #~ msgstr "크기 조정"
 
@@ -3614,9 +3790,6 @@ msgstr ""
 
 #~ msgid "Stick Toolbar"
 #~ msgstr "도구 모음 붙이기"
-
-#~ msgid "Goto Address"
-#~ msgstr "주소로 가기"
 
 #~ msgid ""
 #~ "Automatically grab all keys when entering fullscreen mode and release "
