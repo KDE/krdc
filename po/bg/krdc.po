@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:05+0000\n"
-"PO-Revision-Date: 2026-12-06 15:00+0100\n"
+"PO-Revision-Date: 2026-12-09 16:19+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -261,7 +261,7 @@ msgstr "Горе"
 #: config/general.ui:277
 #, kde-format
 msgid "Bottom"
-msgstr "Долу"
+msgstr "Отдолу"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
 #: config/general.ui:282
@@ -276,16 +276,14 @@ msgid "Right"
 msgstr "Вдясно"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "Конфигуриране…"
+msgstr "&Конфигуриране…"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "Премахване"
+msgstr "&Премахване"
 
 #: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
 #: mainwindow.cpp:1418
@@ -394,19 +392,16 @@ msgid "Information"
 msgstr "Информация"
 
 #: connectionstatuswidget.cpp:217
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr "Копиране на диагностична информация"
+msgstr "Копиране на &диагностичната информация"
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Копиране снимката на екрана в системния буфер"
+msgstr "Копирано в клипборда"
 
 #: connectionstatuswidget.cpp:260
 #, kde-format
@@ -421,12 +416,10 @@ msgid "Connecting to %1"
 msgstr "Свързване с %1"
 
 #: connectionstatuswidget.cpp:277
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
-msgstr "Отказ"
+msgstr "&Отказ"
 
 #: connectionstatuswidget.cpp:338
 #, kde-format
@@ -579,12 +572,10 @@ msgid "Connection to %1 interrupted"
 msgstr "Прекъсната връзка с %1"
 
 #: connectionstatuswidget.cpp:576
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "Прекъсване на връзката"
+msgstr "&Прекъсване на връзката"
 
 #: connectionstatuswidget.cpp:586
 #, kde-format
@@ -611,60 +602,46 @@ msgid "Could not connect to %1"
 msgstr "Неуспешна връзка с %1"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Повторно свързване"
+msgstr "&Повторно свързване"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "Повторно свързване"
+msgstr "&Повторно свързване"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "Редактиране на адреса"
+msgstr "Редактиране на &адреса"
 
 #: connectionstatuswidget.cpp:685
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
-msgstr "Редактиране на настройките на хоста…"
+msgstr "Редактиране на настройките на &хоста…"
 
 #: connectionstatuswidget.cpp:687
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "Затваряне на раздела"
+msgstr "Затваряне на &раздела"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
-msgstr "Показване на подробности"
+msgstr "&Показване на подробности"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
-msgstr "Скриване на подробностите"
+msgstr "Скриване на под&робностите"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1031,40 +1008,33 @@ msgstr ""
 "свързване с този хост."
 
 #: core/hostpreferences.cpp:324 mainwindow.cpp:2191
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "Свързване"
+msgstr "Свързв&ане"
 
 #: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "Им&е:"
 
 #: core/hostpreferences.cpp:344
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr "URL:"
+msgstr "&URL:"
 
 #: core/hostpreferences.cpp:386
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "Показване на този диалогов прозорец отново за този хост"
+msgstr "Показване на този диалогов прозорец отново за този &хост"
 
 #: core/hostpreferences.cpp:410
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "Всички настройки…"
+msgstr "&Всички настройки…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1236,38 +1206,34 @@ msgid "Tunnel via loopback address"
 msgstr "Тунел чрез обратен адрес"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Remote View Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Лента с инструменти за отдалечен преглед"
+msgstr "Преместване на лентата с инструменти"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "&Отгоре"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "Долу"
+msgstr "&Отдолу"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "Вляво"
+msgstr "&Вляво"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "Вдясно"
+msgstr "&Вдясно"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1412,11 +1378,10 @@ msgid "In a remote desktop session, press %1 first."
 msgstr "В сесия за отдалечен работен плот първо натиснете %1."
 
 #: mainwindow.cpp:236
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "Връзка"
+msgstr "Раздели на връзките"
 
 #: mainwindow.cpp:258
 #, kde-format
@@ -1430,42 +1395,40 @@ msgid "New Connection"
 msgstr "Нова връзка"
 
 #: mainwindow.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
-msgstr "Редактиране на адреса"
+msgstr "Отиване до адрес"
 
 #: mainwindow.cpp:312
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Следващ раздел"
 
 #: mainwindow.cpp:314
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Предишен раздел"
 
 #: mainwindow.cpp:329
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Фокус върху следваща област"
 
 #: mainwindow.cpp:330
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Фокус върху предходна област"
 
 #: mainwindow.cpp:333
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Фокус върху контролите на сесията"
 
 #: mainwindow.cpp:342
 #, kde-format
@@ -1677,34 +1640,32 @@ msgid "Connected to %1"
 msgstr "Свързан с %1"
 
 #: mainwindow.cpp:918
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 msgstr ""
-"Клавишните комбинации се изпращат към отдалечения работен плот. Натиснете "
-"%1, за да използвате комбинация на този компютър."
+"Клавишните комбинации се изпращат към отдалечения работен плот. Натиснете %1 "
+"за управлението на KRDC."
 
 #: mainwindow.cpp:920
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
 msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
 msgstr ""
+"Докоснете %1 за използване на локален клавишен прекъсвач, например %2 за "
+"фокусиране на контролите на KRDC."
 
 #: mainwindow.cpp:924
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop."
-msgstr "Изпращане на клавишни комбинации до отдалеченото работно място"
+msgstr "Клавишните комбинации се изпращат до отдалеченото работно място."
 
 #: mainwindow.cpp:925
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl"
 msgid "Tap %1 to use a shortcut on this computer."
-msgstr ""
+msgstr "Докоснете %1 за използване на клавишна комбинация на този компютър."
 
 #: mainwindow.cpp:964
 #, kde-format
@@ -1740,40 +1701,34 @@ msgid "The entered address cannot be handled by this connection type."
 msgstr "Въведеният адрес не се поддържа от този тип връзка."
 
 #: mainwindow.cpp:1454
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "Свързване"
+msgstr "Свързв&ане"
 
 #: mainwindow.cpp:1455
-#, fuzzy, kde-format
-#| msgid "Rename…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "Преименуване…"
+msgstr "&Преименуване…"
 
 #: mainwindow.cpp:1457 mainwindow.cpp:1621
-#, fuzzy, kde-format
-#| msgid "Host Settings…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "Настройки на хоста…"
+msgstr "Настройки на хоста…&"
 
 #: mainwindow.cpp:1460
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Favorite"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr "Предпочитани"
+msgstr "&Любими"
 
 #: mainwindow.cpp:1464
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "Изтриване"
+msgstr "&Изтриване"
 
 #: mainwindow.cpp:1480
 #, kde-format
@@ -1799,47 +1754,43 @@ msgstr "Изтриване на %1"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "Сортиране &по"
 
 #: mainwindow.cpp:1516
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "&Низходящ ред"
 
 #: mainwindow.cpp:1522
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr "Колони"
+msgstr "&Колони"
 
 #: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "Добавяне на отметка"
+msgstr "Добавяне на &отметка"
 
 #: mainwindow.cpp:1638
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Преместване на раздела &назад"
 
 #: mainwindow.cpp:1639
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Преместване на раздела  &напред"
 
 #: mainwindow.cpp:1641
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "Затваряне на подпрозорец"
+msgstr "Затваряне на подпрозорец&"
 
 #: mainwindow.cpp:1684
 #, kde-format
@@ -1881,7 +1832,7 @@ msgstr "Мащабиране: %1"
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Контроли на сесията в цял екран"
 
 #: mainwindow.cpp:1781
 #, kde-format
@@ -1889,11 +1840,10 @@ msgid "Keep Toolbar Visible"
 msgstr "Постоянно показване на лентата с инструменти"
 
 #: mainwindow.cpp:1787
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "Връзка"
+msgstr "Раздели на връзките"
 
 #: mainwindow.cpp:1859
 #, kde-format
@@ -2000,11 +1950,10 @@ msgid "Confirm Quit"
 msgstr "Потвърждение на излизането"
 
 #: mainwindow.cpp:2171
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "Свързване с:"
+msgstr "Свързване &с:"
 
 #: mainwindow.cpp:2173
 #, kde-format
@@ -2043,12 +1992,10 @@ msgid "Filter"
 msgstr "Филтриране"
 
 #: mainwindow.cpp:2313
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Remote desktops"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Отдалечени работни плотове"
+msgstr "Филтриране на отдалечени работни плотове"
 
 #: mainwindow.cpp:2377
 #, kde-format
@@ -3863,11 +3810,3 @@ msgid ""
 msgstr ""
 "<html>Въведете адрес.<br /><i>Пример: vncserver:1 (хост:порт / екран)</i></"
 "html>"
-
-#~ msgctxt "@info"
-#~ msgid "Diagnostic information copied to the clipboard"
-#~ msgstr "Диагностичната информация е копирана в клипборда"
-
-#~ msgctxt "@label:textbox Name of a remote connection"
-#~ msgid "Name:"
-#~ msgstr "Име:"

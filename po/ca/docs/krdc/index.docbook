@@ -536,7 +536,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >&Ctrl;<keycap
 >0</keycap
 ></keycombo
->. Mentre que les dreceres van a l'escriptori remot, fan zoom a les seves aplicacions; primer premeu la tecla de servidor per a fer zoom a l'escriptori remot.</para
+>. <keycombo action="simul"
+>&Ctrl;<keycap
+>9</keycap
+></keycombo
+> commuta <guimenuitem
+>Ajusta a la finestra</guimenuitem
+>. Primer premeu la tecla de servidor quan l'escriptori remot tingui el focus.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -584,7 +590,15 @@ as Authors, publish date, the abstract, and Keywords -->
 >Meta</keycap
 > o <keycap
 >Impr Pant</keycap
->. El submenú <guisubmenu
+>. En el &krdc;, <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Fi</keycap
+></keycombo
+> envia <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Supr</keycap
+></keycombo
+> a l'escriptori remot. El submenú <guisubmenu
 >Terminal Virtual</guisubmenu
 > envia <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
@@ -620,7 +634,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Copia una imatge de l'escriptori remot al porta-retalls local. Enganxeu-lo a un editor d'imatges o a una altra aplicació per a desar-lo.</para
+>Copia una imatge de l'escriptori remot al porta-retalls local amb <keycombo action="simul"
+>&Ctrl;&Maj;<keycap
+>S</keycap
+></keycombo
+>. Enganxeu-lo a un editor d'imatges o a una altra aplicació per a desar-lo.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -657,10 +675,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >Dreceres de teclat</title>
 
 <para
->Mentre que un escriptori remot tingui el focus, s'hi envien totes les dreceres de teclat, incloses les dreceres del &krdc;.</para>
-
-<para
->Per utilitzar una drecera al vostre ordinador, premeu la <firstterm
+>Mentre un escriptori remot té el focus, el &krdc; hi envia les dreceres de teclat. Per utilitzar una drecera al vostre ordinador, premeu la <firstterm
 >tecla de servidor</firstterm
 > (&Ctrl; dreta de manera predeterminada) i després la drecera. Per cancel·lar, torneu a prémer la tecla de servidor o feu clic a l'escriptori remot. El botó <guibutton
 >Envia dreceres a l'escriptori remot</guibutton
@@ -670,6 +685,52 @@ as Authors, publish date, the abstract, and Keywords -->
 ><guimenuitem
 >Configura les dreceres de teclat…</guimenuitem
 ></menuchoice
+>.</para>
+
+<para
+>Per a enfocar els controls del &krdc;, inclosa la barra d'eines flotant en el mode de pantalla completa, premeu la tecla de servidor i premeu <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Inici</keycap
+></keycombo
+> de manera predeterminada. Si la tecla de servidor està desactivada, premeu la drecera directament. Per a canviar-lo, cerqueu <guimenuitem
+>Focus als controls de sessió</guimenuitem
+> a la configuració de la drecera.</para>
+
+<para
+>Useu <keycap
+>F6</keycap
+> i <keycombo action="simul"
+>&Maj;<keycap
+>F6</keycap
+></keycombo
+> per a mure's entre àrea de la finestra, i &Tab; i <keycombo action="simul"
+>&Maj;&Tab;</keycombo
+> per a mure's entre els controls. Amb el focus en una pestanya, una llista de connexions o la barra d'eines de pantalla completa, premeu la tecla <keycap
+>Menú</keycap
+> o <keycombo action="simul"
+>&Maj;<keycap
+>F10</keycap
+></keycombo
+> per al seu menú contextual. El menú de la llista de connexions també permet ordenar la llista i triar quines columnes mostrar. Useu <keycombo action="simul"
+>&Ctrl;<keycap
+>L</keycap
+></keycombo
+> o <menuchoice
+><guimenu
+>Fitxer</guimenu
+><guimenuitem
+>Ves a l'adreça</guimenuitem
+></menuchoice
+> per a enfocar el camp d'adreça. Per a canviar les pestanyes, useu <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> o <keycombo action="simul"
+>&Ctrl;&Maj;&Tab;</keycombo
+>. El menú de <guimenu
+>Sessió</guimenu
+> també té <guimenuitem
+>Pestanya següent</guimenuitem
+> i <guimenuitem
+>Pestanya anterior</guimenuitem
 >.</para>
 
 <para

@@ -528,11 +528,17 @@ as Authors, publish date, the abstract, and Keywords -->
 >&Ctrl;<keycap
 >-</keycap
 ></keycombo
-> en <keycombo action="simul"
+>, <keycombo action="simul"
 >&Ctrl;<keycap
 >0</keycap
 ></keycombo
->. Omdat sneltoetsen worden doorgegeven aan het externe bureaublad, zullen ze in de praktijk in- of uitzoomen op de applicaties binnen dat bureaublad; druk eerst op de 'host-toets' (host key) als u wilt in- of uitzoomen op het externe bureaublad zelf.</para
+> en <keycombo action="simul"
+>&Ctrl;<keycap
+>9</keycap
+></keycombo
+> schakelt <guimenuitem
+>In venster passen</guimenuitem
+> om. Druk eerst op de 'host-toets' (host key) als het externe bureaublad focus heeft.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -580,7 +586,15 @@ as Authors, publish date, the abstract, and Keywords -->
 >Meta</keycap
 > of <keycap
 >Print</keycap
->. Het submenu <guisubmenu
+>. In &krdc;, <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>End</keycap
+></keycombo
+> stuurt <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Del</keycap
+></keycombo
+> naar het externe bureaublad. Het submenu <guisubmenu
 >Virtuele terminal</guisubmenu
 > verstuurt <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
@@ -616,7 +630,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Kopieer een afbeelding van het extern bureaublad naar het lokale klembord. Plak deze in een afbeeldingseditor of een andere toepassing om de afbeelding op te slaan.</para
+>Kopieer een afbeelding van het extern bureaublad naar het lokale klembord met <keycombo action="simul"
+>&Ctrl;&Shift;<keycap
+>S</keycap
+></keycombo
+>. Plak deze in een afbeeldingseditor of een andere toepassing om de afbeelding op te slaan.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -653,10 +671,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >Sneltoetsen</title>
 
 <para
->Wanneer een extern bureaublad de focus heeft, worden alle sneltoetsen ernaartoe gestuurd, inclusief de sneltoetsen van &krdc;.</para>
-
-<para
->Om een ​​sneltoets op uw eigen computer te gebruiken, drukt u op de <firstterm
+>Terwijl een extern bureaublad focus heeft stuurt &krdc; er sneltoetsen naar toe. Om een ​​sneltoets op uw eigen computer te gebruiken, drukt u op de <firstterm
 >host-toets</firstterm
 > (standaard de rechter &Ctrl;-toets) en vervolgens op de sneltoets zelf. Om dit te annuleren, drukt u nogmaals op de host-toets of klikt u in het venster van het externe bureaublad. De knop <guibutton
 >Sneltoetsen naar extern bureaublad sturen</guibutton
@@ -666,6 +681,52 @@ as Authors, publish date, the abstract, and Keywords -->
 ><guimenuitem
 >Sneltoetsen configureren…</guimenuitem
 ></menuchoice
+>.</para>
+
+<para
+>Om de bedieningselementen van &krdc; – inclusief de zwevende werkbalk in de modus volledig scherm – te activeren, drukt u op de 'host-toets' (host key) in combinatie met <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Home</keycap
+></keycombo
+> (de standaardinstelling). Als de host-toets is uitgeschakeld, gebruikt u de sneltoetscombinatie direct. Om deze instelling te wijzigen, zoekt u naar <guimenuitem
+>Focus Session Controls</guimenuitem
+> (Focus op sessiebediening) in de instellingen voor sneltoetsen.</para>
+
+<para
+>Gebruik <keycap
+>F6</keycap
+> en <keycombo action="simul"
+>&Shift;<keycap
+>F6</keycap
+></keycombo
+> om tussen de verschillende onderdelen van het venster te navigeren, en &Tab; en <keycombo action="simul"
+>&Shift;&Tab;</keycombo
+> om tussen de bedieningselementen te schakelen. Wanneer de focus op een tabblad, een verbindingslijst of de werkbalk voor het volledige scherm ligt, kunt u op de <keycap
+>Menu</keycap
+>-toets drukken of de toetscombinatie <keycombo action="simul"
+>&Shift;<keycap
+>F10</keycap
+></keycombo
+> gebruiken om het contextmenu te openen. Via het menu van de verbindingslijst kunt u bovendien de lijst sorteren en bepalen welke kolommen worden weergegeven. Gebruik <keycombo action="simul"
+>&Ctrl;<keycap
+>L</keycap
+></keycombo
+> of kies <menuchoice
+><guimenu
+>Bestand</guimenu
+><guimenuitem
+>Naar adres gaan</guimenuitem
+></menuchoice
+> om de focus naar het adresveld te verplaatsen. Gebruik <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> of <keycombo action="simul"
+>&Ctrl;&Shift;&Tab;</keycombo
+> om tussen tabbladen te schakelen. Het menu <guimenu
+>Sessie</guimenu
+> bevat eveneens de opties <guimenuitem
+>Volgend tabblad</guimenuitem
+> en <guimenuitem
+>Vorig tabblad</guimenuitem
 >.</para>
 
 <para

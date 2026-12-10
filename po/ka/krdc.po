@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 08:04+0100\n"
+"PO-Revision-Date: 2026-12-09 06:00+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -273,16 +273,14 @@ msgid "Right"
 msgstr "მარჯვნივ"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "მორგება…"
+msgstr "&მორგება…"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "წაშლა"
+msgstr "&წაშლა"
 
 #: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
 #: mainwindow.cpp:1418
@@ -391,19 +389,16 @@ msgid "Information"
 msgstr "ინფორმაცია"
 
 #: connectionstatuswidget.cpp:217
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr "დიაგნოსტიკის ინფორმაციის კოპირება"
+msgstr "&დიაგნოსტიკის ინფორმაციის კოპირება"
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "ეკრანის ანაბეჭდის ბუფერში კოპირება"
+msgstr "დაკოპირდა გაცვლის ბუფერში"
 
 #: connectionstatuswidget.cpp:260
 #, kde-format
@@ -418,12 +413,10 @@ msgid "Connecting to %1"
 msgstr "%1-სთან დაკავშირება"
 
 #: connectionstatuswidget.cpp:277
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
-msgstr "გაუქმება"
+msgstr "&გაუქმება"
 
 #: connectionstatuswidget.cpp:338
 #, kde-format
@@ -576,12 +569,10 @@ msgid "Connection to %1 interrupted"
 msgstr "კავშირი %1-სთან შეწყდა"
 
 #: connectionstatuswidget.cpp:576
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "გათიშვა"
+msgstr "&გათიშვა"
 
 #: connectionstatuswidget.cpp:586
 #, kde-format
@@ -608,60 +599,46 @@ msgid "Could not connect to %1"
 msgstr "%1-სთან დაკავშირება შეუძლებელია"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "თავიდან დაკავშირება"
+msgstr "&თავიდან დაკავშირება"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "ხელახლა დაკავშირება"
+msgstr "&ხელახლა დაკავშირება"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "მისამართის ჩასწორება"
+msgstr "მის&ამართის ჩასწორება"
 
 #: connectionstatuswidget.cpp:685
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
-msgstr "ჰოსტის პარამეტრების ჩასწორება…"
+msgstr "&ჰოსტის პარამეტრების ჩასწორება…"
 
 #: connectionstatuswidget.cpp:687
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "ჩანართის დახურვა"
+msgstr "ჩანართის &დახურვა"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
-msgstr "დეტალების ჩვენება"
+msgstr "&დეტალების ჩვენება"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
-msgstr "დეტალების დამალვა"
+msgstr "&დეტალების დამალვა"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1029,40 +1006,33 @@ msgstr ""
 "გამოყენებული."
 
 #: core/hostpreferences.cpp:324 mainwindow.cpp:2191
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "დაკავშირება"
+msgstr "და&კავშირება"
 
 #: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "&სახელი:"
 
 #: core/hostpreferences.cpp:344
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr "URL:"
+msgstr "&URL:"
 
 #: core/hostpreferences.cpp:386
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "ამ ჰოსტისთვის ამ ფანჯრის კიდევ ერთხელ ჩვენება"
+msgstr "ამ ჰოსტისთვის ამ ფან&ჯრის კიდევ ერთხელ ჩვენება"
 
 #: core/hostpreferences.cpp:410
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "ყველა პარამეტრი…"
+msgstr "ყველ&ა პარამეტრი…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1233,38 +1203,34 @@ msgid "Tunnel via loopback address"
 msgstr "გვირაბი მარყუჟის მისამართის გავლით"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Remote View Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "ხელსაწყოთა ზოლის მოცილება"
+msgstr "ხელსაწყოთა ზოლის გადატანა"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "&ზედა"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "ქვედა"
+msgstr "ქ&ვედა"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "მარცხენა"
+msgstr "მარ&ცხენა"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "მარჯვნივ"
+msgstr "მა&რჯვენა"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1408,11 +1374,10 @@ msgid "In a remote desktop session, press %1 first."
 msgstr "დაშორებული სამუშაო მაგიდის სესიაში ჯერ დააჭირეთ ღილაკს %1."
 
 #: mainwindow.cpp:236
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "კავშირი"
+msgstr "კავშირის ჩანართები"
 
 #: mainwindow.cpp:258
 #, kde-format
@@ -1426,8 +1391,7 @@ msgid "New Connection"
 msgstr "ახალი შეერთება"
 
 #: mainwindow.cpp:291
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "მისამართზე გადასვლა"
@@ -1436,31 +1400,31 @@ msgstr "მისამართზე გადასვლა"
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "შემდეგი ჩანართი"
 
 #: mainwindow.cpp:314
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "წინა ჩანართი"
 
 #: mainwindow.cpp:329
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "ფოკუსი შემდეგ არეზე"
 
 #: mainwindow.cpp:330
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "ფოკუსი წინა არეზე"
 
 #: mainwindow.cpp:333
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "ფოკუსი სესიის კონტროლის ელემენტებზე"
 
 #: mainwindow.cpp:342
 #, kde-format
@@ -1671,34 +1635,32 @@ msgid "Connected to %1"
 msgstr "შეერთებული %1-სთან"
 
 #: mainwindow.cpp:918
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 msgstr ""
-"მალსახმობები, რომლებიც დაშორებულ სამუშაო მაგიდაზე გადავა. ამ კომპიუტერზე "
-"გამოსაყენებლად დააჭირეთ %1."
+"მალსახმობები, რომლებიც დაშორებულ სამუშაო მაგიდაზე გადავა. KRDC-ის კონტროლის "
+"ელემენტების გამოსაყენებლად დააჭირეთ %1."
 
 #: mainwindow.cpp:920
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
 msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
 msgstr ""
+"დაატყაპუნეთ %1-ზე ლოკალური მალსახმობის, როგორიცაა %2, ფოკუსის KRDC-ის "
+"კონტროლის ელემენტების გამოსაყენებლად."
 
 #: mainwindow.cpp:924
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop."
-msgstr "მალსახმობების გაგზავნა დაშორებულ სამუშაო მაგიდაზე"
+msgstr "მალსახმობების გაგზავნა დაშორებულ სამუშაო მაგიდაზე."
 
 #: mainwindow.cpp:925
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl"
 msgid "Tap %1 to use a shortcut on this computer."
-msgstr ""
+msgstr "დაატყაპუნეთ %1-ზე მალსახმობის ამ კომპიუტერზე გამოსაყენებლად."
 
 #: mainwindow.cpp:964
 #, kde-format
@@ -1734,40 +1696,34 @@ msgid "The entered address cannot be handled by this connection type."
 msgstr "შეყვანილი მისამართს ეს კავშირის ტიპი ვერ დაამუშავებს."
 
 #: mainwindow.cpp:1454
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "დაკავშირება"
+msgstr "და&კავშირება"
 
 #: mainwindow.cpp:1455
-#, fuzzy, kde-format
-#| msgid "Rename…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "სახელის გადარქმევა…"
+msgstr "&სახელის გადარქმევა…"
 
 #: mainwindow.cpp:1457 mainwindow.cpp:1621
-#, fuzzy, kde-format
-#| msgid "Host Settings…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "ჰოსტის მორგება…"
+msgstr "&ჰოსტის მორგება…"
 
 #: mainwindow.cpp:1460
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Favorite"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr "რჩეული"
+msgstr "&რჩეული"
 
 #: mainwindow.cpp:1464
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "წაშლა"
+msgstr "&წაშლა"
 
 #: mainwindow.cpp:1480
 #, kde-format
@@ -1793,47 +1749,43 @@ msgstr "%1-ის წაშლა"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "დალაგე&ბის პირობა"
 
 #: mainwindow.cpp:1516
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "&დაღმავალი"
 
 #: mainwindow.cpp:1522
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr "სვეტები"
+msgstr "&სვეტები"
 
 #: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "სანიშნის დამატება"
+msgstr "&სანიშნეს დამატება"
 
 #: mainwindow.cpp:1638
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "&ჩანართის გადატანა უკან"
 
 #: mainwindow.cpp:1639
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "ჩანართის გადატანა &წინ"
 
 #: mainwindow.cpp:1641
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "ჩანართის დახურვა"
+msgstr "&ჩანართის დახურვა"
 
 #: mainwindow.cpp:1684
 #, kde-format
@@ -1875,7 +1827,7 @@ msgstr "გადიდება: %1"
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "სრული ეკრანის სესიის კონტროლის ელემენტები"
 
 #: mainwindow.cpp:1781
 #, kde-format
@@ -1883,11 +1835,10 @@ msgid "Keep Toolbar Visible"
 msgstr "ხელსაწყოთა პანელის ხილულად დატოვება"
 
 #: mainwindow.cpp:1787
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "კავშირი"
+msgstr "კავშირის ჩანართები"
 
 #: mainwindow.cpp:1859
 #, kde-format
@@ -1994,11 +1945,10 @@ msgid "Confirm Quit"
 msgstr "გასვლის დადასტურება"
 
 #: mainwindow.cpp:2171
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "დაკავშირება:"
+msgstr "დაკავშირება ჰოს&ტთან:"
 
 #: mainwindow.cpp:2173
 #, kde-format
@@ -2037,12 +1987,10 @@ msgid "Filter"
 msgstr "ფილტრი"
 
 #: mainwindow.cpp:2313
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Remote desktops"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "დაშორებული სამუშაო მაგიდები"
+msgstr "დაშორებული სამუშაო მაგიდების გაფილტვრა"
 
 #: mainwindow.cpp:2377
 #, kde-format

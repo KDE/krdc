@@ -1,6 +1,6 @@
 # Slovenian translation of krdc
 # Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007 Free Software Foundation, Inc.
-# $Id: krdc.po 1755385 2026-12-09 01:52:27Z scripty $
+# $Id: krdc.po 1755420 2026-12-10 01:47:52Z scripty $
 # $Source$
 #
 # Andrej Vernekar <andrej.vernekar@moj.net>, 2002, 2007, 2008.
@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 10:53+0100\n"
+"PO-Revision-Date: 2026-12-09 09:09+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -281,14 +281,12 @@ msgid "Right"
 msgstr "Desno"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
 msgstr "Konfiguriraj…"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
 msgstr "Odstrani"
 
@@ -409,19 +407,16 @@ msgid "Information"
 msgstr "Informacije"
 
 #: connectionstatuswidget.cpp:217
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
 msgstr "Kopiraj diagnostične informacije"
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Kopiraj zaslonsko sliko na odložišče"
+msgstr "Kopirano na odložišče"
 
 #: connectionstatuswidget.cpp:260
 #, kde-format
@@ -436,9 +431,7 @@ msgid "Connecting to %1"
 msgstr "Povezovanje na %1"
 
 #: connectionstatuswidget.cpp:277
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
 msgstr "Prekliči"
@@ -594,12 +587,10 @@ msgid "Connection to %1 interrupted"
 msgstr "Povezava s %1 je prekinjena"
 
 #: connectionstatuswidget.cpp:576
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "Prekini povezavo"
+msgstr "Odklopi"
 
 #: connectionstatuswidget.cpp:586
 #, kde-format
@@ -626,57 +617,43 @@ msgid "Could not connect to %1"
 msgstr "Povezava z %1 ni uspela"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Ponovno vzpostavi povezavo"
+msgstr "Ponovno priklopi"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
 msgstr "Spet vzpostavi povezavo"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
 msgstr "Uredi naslov"
 
 #: connectionstatuswidget.cpp:685
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
 msgstr "Uredi nastavitve gostitelja…"
 
 #: connectionstatuswidget.cpp:687
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
 msgstr "Zapri zavihek"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
 msgstr "Pokaži podrobnosti"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
 msgstr "Skrij podrobnosti"
@@ -1044,9 +1021,7 @@ msgstr ""
 "povežete s tem gostiteljem."
 
 #: core/hostpreferences.cpp:324 mainwindow.cpp:2191
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
 msgstr "Poveži"
@@ -1055,26 +1030,21 @@ msgstr "Poveži"
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "I&me:"
 
 #: core/hostpreferences.cpp:344
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr "URL:"
+msgstr "&URL:"
 
 #: core/hostpreferences.cpp:386
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
 msgstr "Spet prikaži to pogovorno okno za tega gostitelja"
 
 #: core/hostpreferences.cpp:410
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
 msgstr "Vse nastavitve…"
@@ -1251,35 +1221,31 @@ msgid "Tunnel via loopback address"
 msgstr "Tunel z naslovom povratne zanke"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Remote View Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Orodna vrstica za oddaljeni prikaz"
+msgstr "Premakni orodno vrstico"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "Vrhu"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "Na dnu"
+msgstr "Dno"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "Levo"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
 msgstr "Desno"
@@ -1425,11 +1391,10 @@ msgid "In a remote desktop session, press %1 first."
 msgstr "V seji oddaljenega namizja najprej pritisnite %1."
 
 #: mainwindow.cpp:236
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "Povezava"
+msgstr "Zavihki povezave"
 
 #: mainwindow.cpp:258
 #, kde-format
@@ -1443,8 +1408,7 @@ msgid "New Connection"
 msgstr "Nova povezava"
 
 #: mainwindow.cpp:291
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Pojdi na naslov"
@@ -1453,31 +1417,31 @@ msgstr "Pojdi na naslov"
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Naslednji zavihek"
 
 #: mainwindow.cpp:314
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Prejšnji zavihek"
 
 #: mainwindow.cpp:329
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Osredotoči se na naslednje območje"
 
 #: mainwindow.cpp:330
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Osredotoči se na prejšnje območje"
 
 #: mainwindow.cpp:333
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Fokus na kontrolo seje"
 
 #: mainwindow.cpp:342
 #, kde-format
@@ -1511,7 +1475,7 @@ msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
 "Opazujte oddaljeno namizje, ne da bi nanj pošiljali vnose s tipkovnice ali "
-"miške."
+"miške"
 
 #: mainwindow.cpp:373
 #, kde-format
@@ -1689,34 +1653,32 @@ msgid "Connected to %1"
 msgstr "Povezan z %1"
 
 #: mainwindow.cpp:918
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 msgstr ""
-"Bližnjice vodijo do oddaljenega namizja. Pritisnite %1, če želite eno od "
-"njih uporabiti na tem računalniku."
+"Bližnjice veljajo za oddaljeno namizje. Pritisnite %1 za upravljanje "
+"programa KRDC."
 
 #: mainwindow.cpp:920
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
 msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
 msgstr ""
+"Tapnite %1 za uporabo lokalne bližnjice, na primer %2 za prenos fokusa na "
+"kontrolnike programa KRDC."
 
 #: mainwindow.cpp:924
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop."
-msgstr "Pošlji bližnjice na oddaljeno namizje"
+msgstr "Bližnjice vodijo do oddaljenega namizja."
 
 #: mainwindow.cpp:925
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl"
 msgid "Tap %1 to use a shortcut on this computer."
-msgstr ""
+msgstr "Tapnite %1, če želite uporabiti bližnjico na tem računalniku."
 
 #: mainwindow.cpp:964
 #, kde-format
@@ -1752,37 +1714,31 @@ msgid "The entered address cannot be handled by this connection type."
 msgstr "Vnesenega naslova ni mogoče obdelati s to vrsto povezave."
 
 #: mainwindow.cpp:1454
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Poveži"
 
 #: mainwindow.cpp:1455
-#, fuzzy, kde-format
-#| msgid "Rename…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Preimenuj…"
 
 #: mainwindow.cpp:1457 mainwindow.cpp:1621
-#, fuzzy, kde-format
-#| msgid "Host Settings…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Nastavitve gostitelja…"
 
 #: mainwindow.cpp:1460
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Favorite"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr "Priljubljeni"
 
 #: mainwindow.cpp:1464
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "Izbriši"
@@ -1811,25 +1767,22 @@ msgstr "Izbriši %1"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "Razvrsti po"
 
 #: mainwindow.cpp:1516
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "Padajoče"
 
 #: mainwindow.cpp:1522
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr "Stolpci"
 
 #: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Dodaj zaznamek"
@@ -1838,17 +1791,16 @@ msgstr "Dodaj zaznamek"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Premakni zavihek nazaj"
 
 #: mainwindow.cpp:1639
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Premakni zavihek naprej"
 
 #: mainwindow.cpp:1641
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Zapri zavihek"
@@ -1893,7 +1845,7 @@ msgstr "Povečava: %1"
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Kontrolniki seje v celozaslonskem načinu"
 
 #: mainwindow.cpp:1781
 #, kde-format
@@ -1901,11 +1853,10 @@ msgid "Keep Toolbar Visible"
 msgstr "Ohrani orodno vrstico vidno"
 
 #: mainwindow.cpp:1787
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "Povezava"
+msgstr "Zavihki povezave"
 
 #: mainwindow.cpp:1859
 #, kde-format
@@ -2024,8 +1975,7 @@ msgid "Confirm Quit"
 msgstr "Potrdite izhod"
 
 #: mainwindow.cpp:2171
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Poveži se z:"
@@ -2067,12 +2017,10 @@ msgid "Filter"
 msgstr "Filter"
 
 #: mainwindow.cpp:2313
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Remote desktops"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Oddaljena namizja"
+msgstr "Filtriraj oddaljena namizja"
 
 #: mainwindow.cpp:2377
 #, kde-format

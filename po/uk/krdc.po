@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-09 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 10:08+0200\n"
+"PO-Revision-Date: 2026-12-09 19:34+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -283,16 +283,14 @@ msgid "Right"
 msgstr "Праворуч"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "Налаштувати…"
+msgstr "&Налаштувати…"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "Вилучити"
+msgstr "Ви&лучити"
 
 #: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
 #: mainwindow.cpp:1418
@@ -411,19 +409,16 @@ msgid "Information"
 msgstr "Інформація"
 
 #: connectionstatuswidget.cpp:217
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr "Копіювати діагностичні відомості"
+msgstr "Копіювати діа&гностичні відомості"
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Скопіювати знімок у кишеню"
+msgstr "Скопійовано до буфера обміну"
 
 #: connectionstatuswidget.cpp:260
 #, kde-format
@@ -438,12 +433,10 @@ msgid "Connecting to %1"
 msgstr "Встановлення з'єднання з %1"
 
 #: connectionstatuswidget.cpp:277
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
-msgstr "Скасувати"
+msgstr "&Скасувати"
 
 #: connectionstatuswidget.cpp:338
 #, kde-format
@@ -596,12 +589,10 @@ msgid "Connection to %1 interrupted"
 msgstr "З'єднання з %1 перервано"
 
 #: connectionstatuswidget.cpp:576
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "Роз'єднати"
+msgstr "Ві&д'єднати"
 
 #: connectionstatuswidget.cpp:586
 #, kde-format
@@ -628,60 +619,46 @@ msgid "Could not connect to %1"
 msgstr "Не вдалося встановити з'єднання з %1"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Перез'єднатись"
+msgstr "З'&єднати знову"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "Встановити з'єднання знову"
+msgstr "Вс&тановити з'єднання знову"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "Редагувати адресу"
+msgstr "&Редагувати адресу"
 
 #: connectionstatuswidget.cpp:685
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
-msgstr "Редагувати параметри вузла…"
+msgstr "Редагувати параметри в&узла…"
 
 #: connectionstatuswidget.cpp:687
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "Закрити вкладку"
+msgstr "Закрити в&кладку"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
-msgstr "Показати подробиці"
+msgstr "Пок&азати подробиці"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
-msgstr "Приховати подробиці"
+msgstr "С&ховати подробиці"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1054,40 +1031,33 @@ msgstr ""
 "з’єднання з цим вузлом."
 
 #: core/hostpreferences.cpp:324 mainwindow.cpp:2191
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "З'єднатися"
+msgstr "З'&єднатися"
 
 #: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "Н&азва:"
 
 #: core/hostpreferences.cpp:344
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr "Адреса:"
+msgstr "&Адреса:"
 
 #: core/hostpreferences.cpp:386
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "Показувати це вікно знов для цього вузла"
+msgstr "По&казувати це вікно знов для цього вузла"
 
 #: core/hostpreferences.cpp:410
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "Усі параметри…"
+msgstr "&Усі параметри…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1262,38 +1232,34 @@ msgid "Tunnel via loopback address"
 msgstr "Тунель за допомогою закільцьованої адреси"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Address Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Пенал адреси"
+msgstr "Пересунути панель інструментів"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "В&гору"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "Внизу"
+msgstr "В&низ"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "Ліворуч"
+msgstr "&Ліворуч"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "Праворуч"
+msgstr "&Праворуч"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1438,11 +1404,10 @@ msgid "In a remote desktop session, press %1 first."
 msgstr "Спочатку натисніть %1 у сеансі віддаленої стільниці."
 
 #: mainwindow.cpp:236
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "З'єднання"
+msgstr "Вкладки з'єднань"
 
 #: mainwindow.cpp:258
 #, kde-format
@@ -1456,8 +1421,7 @@ msgid "New Connection"
 msgstr "Нове з'єднання"
 
 #: mainwindow.cpp:291
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Перейти до адреси"
@@ -1466,31 +1430,31 @@ msgstr "Перейти до адреси"
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Наступна вкладка"
 
 #: mainwindow.cpp:314
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Попередня вкладка"
 
 #: mainwindow.cpp:329
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Фокусувати наступну область"
 
 #: mainwindow.cpp:330
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Фокусувати попередню область"
 
 #: mainwindow.cpp:333
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Фокусувати елементи керування сеансом"
 
 #: mainwindow.cpp:342
 #, kde-format
@@ -1704,34 +1668,32 @@ msgid "Connected to %1"
 msgstr "З'єднано з %1"
 
 #: mainwindow.cpp:918
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 msgstr ""
 "Натискання комбінацій клавіш передаються віддаленій стільниці. Натисніть %1, "
-"щоб передавати їх системі на цьому комп'ютері."
+"щоб перейти до засобів керування KRDC."
 
 #: mainwindow.cpp:920
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
 msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
 msgstr ""
+"Натисніть %1, щоб скористатися локальним клавіатурним скороченням, зокрема "
+"%2 для фокусування засобів керування KRDC."
 
 #: mainwindow.cpp:924
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Shortcuts go to the remote desktop."
-msgstr "Надсилати скорочення на віддалену стільницю"
+msgstr "Скорочення надсилатимуться на віддалену стільницю."
 
 #: mainwindow.cpp:925
 #, kde-format
 msgctxt "@info %1 is a key such as Right Ctrl"
 msgid "Tap %1 to use a shortcut on this computer."
-msgstr ""
+msgstr "Натисніть %1, щоб скористатися скороченням на цьому комп'ютері."
 
 #: mainwindow.cpp:964
 #, kde-format
@@ -1767,40 +1729,34 @@ msgid "The entered address cannot be handled by this connection type."
 msgstr "Неможливо опрацювати введену адресу за цим типом з'єднання."
 
 #: mainwindow.cpp:1454
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "З'єднатися"
+msgstr "З'єд&натися"
 
 #: mainwindow.cpp:1455
-#, fuzzy, kde-format
-#| msgid "Rename…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "Перейменувати…"
+msgstr "Пере&йменувати…"
 
 #: mainwindow.cpp:1457 mainwindow.cpp:1621
-#, fuzzy, kde-format
-#| msgid "Host Settings…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "Параметри вузла…"
+msgstr "Параметри &вузла…"
 
 #: mainwindow.cpp:1460
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Favorite"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr "Додати до улюбленого"
+msgstr "Д&одати до улюблених"
 
 #: mainwindow.cpp:1464
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "Вилучити"
+msgstr "Ви&лучити"
 
 #: mainwindow.cpp:1480
 #, kde-format
@@ -1826,47 +1782,43 @@ msgstr "Вилучити %1"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "К&ритерій упорядковування"
 
 #: mainwindow.cpp:1516
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "&За спаданням"
 
 #: mainwindow.cpp:1522
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr "Стовпчики"
+msgstr "С&товпчики"
 
 #: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "Додати закладку"
+msgstr "&Додати закладку"
 
 #: mainwindow.cpp:1638
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Перейти на вкладку &назад"
 
 #: mainwindow.cpp:1639
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Перейти на вкладку &вперед"
 
 #: mainwindow.cpp:1641
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "Закрити вкладку"
+msgstr "З&акрити вкладку"
 
 #: mainwindow.cpp:1684
 #, kde-format
@@ -1908,7 +1860,7 @@ msgstr "Масштаб: %1"
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Засоби керування сеансом у повноекранному режимі"
 
 #: mainwindow.cpp:1781
 #, kde-format
@@ -1916,11 +1868,10 @@ msgid "Keep Toolbar Visible"
 msgstr "Зберігати видимість панелі інструментів"
 
 #: mainwindow.cpp:1787
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "З'єднання"
+msgstr "Вкладки з'єднань"
 
 #: mainwindow.cpp:1859
 #, kde-format
@@ -2038,11 +1989,10 @@ msgid "Confirm Quit"
 msgstr "Підтвердження виходу"
 
 #: mainwindow.cpp:2171
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "З'єднатися з:"
+msgstr "З'єдн&атися з:"
 
 #: mainwindow.cpp:2173
 #, kde-format
@@ -2083,12 +2033,10 @@ msgid "Filter"
 msgstr "Фільтр"
 
 #: mainwindow.cpp:2313
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Remote desktops"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Віддалені стільниці"
+msgstr "Фільтрувати віддалені стільниці"
 
 #: mainwindow.cpp:2377
 #, kde-format
