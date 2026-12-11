@@ -12,7 +12,6 @@
 #include <QDeadlineTimer>
 #include <QMutexLocker>
 #include <QPixmap>
-#include <QTimer>
 #include <QUrl>
 #include <cerrno>
 #include <cstddef>
@@ -296,11 +295,8 @@ char *VncClientThread::passwdHandler()
 {
     qCDebug(KRDC) << "password request";
 
-    // Never request a password during a reconnect attempt.
-    if (!m_keepalive.failed) {
-        passwordRequest();
-        m_passwordError = true;
-    }
+    passwordRequest();
+    m_passwordError = true;
     return strdup(m_password.toUtf8().constData());
 }
 
@@ -335,16 +331,12 @@ void VncClientThread::outputHandler(const char *format, va_list args)
 
     qCDebug(KRDC) << message;
 
-    // Process general authentication failures before more specific authentication
-    // failures. All authentication failures cancel any auto-reconnection that
-    // may be in progress.
+    // Process general authentication failures before more specific authentication failures.
     if (message.contains(QLatin1String("VNC connection failed: Authentication failed"))) {
-        m_keepalive.failed = false;
         setPendingFailure(FailureReason::AuthenticationFailed, message);
     }
     if ((message.contains(QLatin1String("VNC connection failed: Authentication failed, too many tries")))
         || (message.contains(QLatin1String("VNC connection failed: Too many authentication failures")))) {
-        m_keepalive.failed = false;
         setPendingFailure(FailureReason::TooManyAuthenticationTries, message);
     }
 
@@ -352,23 +344,13 @@ void VncClientThread::outputHandler(const char *format, va_list args)
         setPendingFailure(FailureReason::ServerClosedConnection, message);
     }
 
-    // If we are not going to attempt a reconnection, at least tell the user
-    // the connection went away.
     if (message.contains(QLatin1String("read ("))) {
-        // Don't show a dialog if a reconnection is needed. Never contemplate
-        // reconnection if we don't have a password.
-        QString tmp = i18n("Disconnected: %1.", message);
-        if (m_keepalive.set && !m_password.isNull()) {
-            m_keepalive.failed = true;
-            clientStateChange(RemoteView::Disconnected, tmp);
-        } else {
-            setPendingFailure(FailureReason::ConnectionInterrupted, message);
-        }
+        setPendingFailure(FailureReason::ConnectionInterrupted, message);
     }
 
     // internal messages, not displayed to user
     if (message.contains(QLatin1String("VNC server supports protocol version 3.889"))) { // see https://bugs.kde.org/162640
-        setPendingFailure(FailureReason::AppleCompatibility, QString());
+        Q_EMIT outputErrorMessage(FailureReason::AppleCompatibility, QString());
     }
 }
 
@@ -378,20 +360,7 @@ VncClientThread::VncClientThread(QObject *parent)
     , cl(nullptr)
     , m_devicePixelRatio(1.0)
 {
-    // We choose a small value for interval...after all if the connection is
-    // supposed to sustain a VNC session, a reasonably frequent ping should
-    // be perfectly supportable.
-    m_keepalive.intervalSeconds = 1;
-    m_keepalive.failedProbes = 3;
-    m_keepalive.set = false;
-    m_keepalive.failed = false;
-    m_pendingFailure.reset(); // don't deliver error messages of old instances...
-    QMutexLocker locker(&mutex);
-
-    QTimer *outputErrorMessagesCheckTimer = new QTimer(this);
-    outputErrorMessagesCheckTimer->setInterval(500);
-    connect(outputErrorMessagesCheckTimer, &QTimer::timeout, this, &VncClientThread::checkOutputErrorMessage);
-    outputErrorMessagesCheckTimer->start();
+    connect(this, &QThread::finished, this, &VncClientThread::checkOutputErrorMessage);
 }
 
 VncClientThread::~VncClientThread()
@@ -543,7 +512,7 @@ void VncClientThread::run()
         m_passwordError = false;
         locker.unlock();
 
-        if (clientCreate(false)) {
+        if (clientCreate()) {
             // The initial connection attempt worked!
             break;
         }
@@ -570,22 +539,9 @@ void VncClientThread::run()
         if (isInterruptionRequested() || i < 0) {
             break;
         }
-        if (i) {
-            if (!HandleRFBServerMessage(cl)) {
-                if (m_keepalive.failed) {
-                    do {
-                        // Reconnect after a short delay. That way, if the
-                        // attempt fails very quickly, we don't sit in a very
-                        // tight loop.
-                        clientDestroy();
-                        msleep(1000);
-                        clientStateChange(RemoteView::Connecting, i18n("Reconnecting."));
-                    } while (!clientCreate(true));
-                    continue;
-                }
-                qCritical(KRDC) << "HandleRFBServerMessage failed";
-                break;
-            }
+        if (i && !HandleRFBServerMessage(cl)) {
+            qCritical(KRDC) << "HandleRFBServerMessage failed";
+            break;
         }
 
         QMutexLocker locker(&mutex);
@@ -617,7 +573,7 @@ void VncClientThread::run()
  * On return from here, if cl is set, the connection will have been made else
  * cl will not be set.
  */
-bool VncClientThread::clientCreate(bool reinitialising)
+bool VncClientThread::clientCreate()
 {
     rfbClientLog = outputHandlerStatic;
     rfbClientErr = outputHandlerStatic;
@@ -667,22 +623,14 @@ bool VncClientThread::clientCreate(bool reinitialising)
         const bool failureSet = m_failureSet;
         locker.unlock();
         if (!failureSet && !m_passwordError && !isInterruptionRequested()) {
-            connectionFailed(FailureReason::ServerClosedConnection, QStringLiteral("The server closed the connection before sending its protocol version."));
+            setPendingFailure(FailureReason::ServerClosedConnection, QStringLiteral("The server closed the connection before sending its protocol version."));
         }
-        if (!reinitialising) {
-            // Don't whine on reconnection failure: presumably the network
-            // is simply still down.
-            qCCritical(KRDC) << "rfbInitClient failed";
-        }
+        qCCritical(KRDC) << "rfbInitClient failed";
         cl = nullptr;
         return false;
     }
 
-    if (reinitialising) {
-        clientStateChange(RemoteView::Connected, i18n("Reconnected."));
-    } else {
-        clientStateChange(RemoteView::Connected, i18n("Connected."));
-    }
+    Q_EMIT clientConnected();
     clientSetKeepalive();
     return true;
 }
@@ -712,7 +660,7 @@ int VncClientThread::connectToServer(int timeoutSeconds)
     const QByteArray host = m_host.toUtf8();
     const QByteArray port = QByteArray::number(m_port);
     if (const int result = getaddrinfo(host.constData(), port.constData(), &hints, &addresses)) {
-        connectionFailed(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(m_host, QString::fromLocal8Bit(gai_strerror(result))));
+        setPendingFailure(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(m_host, QString::fromLocal8Bit(gai_strerror(result))));
         return -1;
     }
 
@@ -745,7 +693,7 @@ int VncClientThread::connectToServer(int timeoutSeconds)
             QUrl address;
             address.setHost(m_host);
             address.setPort(m_port);
-            connectionFailed(reason, QStringLiteral("connect(%1): %2").arg(address.authority(), QString::fromLocal8Bit(strerror(failure))));
+            setPendingFailure(reason, QStringLiteral("connect(%1): %2").arg(address.authority(), QString::fromLocal8Bit(strerror(failure))));
         }
         return -1;
     }
@@ -779,20 +727,6 @@ int VncClientThread::waitForConnected(int sock, int timeoutSeconds)
     return ETIMEDOUT;
 }
 
-void VncClientThread::connectionFailed(FailureReason reason, const QString &details)
-{
-    // While reconnecting after a dropped connection, keep trying quietly.
-    if (m_keepalive.set && !m_password.isNull()) {
-        m_keepalive.failed = true;
-        if (!m_reportedServerNotFound) {
-            m_reportedServerNotFound = true;
-            clientStateChange(RemoteView::Disconnected, i18n("Server not found."));
-        }
-        return;
-    }
-    setPendingFailure(reason, details);
-}
-
 /**
  * Undo @see clientCreate().
  */
@@ -811,12 +745,8 @@ void VncClientThread::clientDestroy()
  */
 void VncClientThread::clientSetKeepalive()
 {
-    // If keepalive is disabled, do nothing.
-    m_keepalive.set = false;
-    m_keepalive.failed = false;
-    if (!m_keepalive.intervalSeconds) {
-        return;
-    }
+    const int intervalSeconds = 1;
+    const int failedProbes = 3;
     int optval;
     socklen_t optlen = sizeof(optval);
 
@@ -827,34 +757,24 @@ void VncClientThread::clientSetKeepalive()
         return;
     }
 
-    optval = m_keepalive.intervalSeconds;
+    optval = intervalSeconds;
     if (setsockopt(cl->sock, IPPROTO_TCP, TCP_KEEPIDLE, &optval, optlen) < 0) {
         qCritical(KRDC) << "setsockopt(TCP_KEEPIDLE)" << strerror(errno);
         return;
     }
 
-    optval = m_keepalive.intervalSeconds;
+    optval = intervalSeconds;
     if (setsockopt(cl->sock, IPPROTO_TCP, TCP_KEEPINTVL, &optval, optlen) < 0) {
         qCritical(KRDC) << "setsockopt(TCP_KEEPINTVL)" << strerror(errno);
         return;
     }
 
-    optval = m_keepalive.failedProbes;
+    optval = failedProbes;
     if (setsockopt(cl->sock, IPPROTO_TCP, TCP_KEEPCNT, &optval, optlen) < 0) {
         qCritical(KRDC) << "setsockopt(TCP_KEEPCNT)" << strerror(errno);
         return;
     }
-    m_keepalive.set = true;
     qCDebug(KRDC) << "TCP keepalive set";
-}
-
-/**
- * The VNC client state changed.
- */
-void VncClientThread::clientStateChange(RemoteView::RemoteStatus status, const QString &details)
-{
-    qCDebug(KRDC) << status << details << m_host << ":" << m_port;
-    Q_EMIT clientStateChanged(status, details);
 }
 
 ClientEvent::~ClientEvent()

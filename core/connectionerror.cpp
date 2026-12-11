@@ -58,6 +58,8 @@ ConnectionError ConnectionError::create(Stage stage, const QString &message, con
             i18nc("@info", "Try the IP address of the computer instead of its name."),
         };
         error.actions = Actions(Retry | EditAddress);
+        // Also seen while the network is down.
+        error.transient = true;
         break;
     case Stage::Network:
         error.title = i18nc("@title connection error", "Server not reachable");
@@ -68,6 +70,7 @@ ConnectionError ConnectionError::create(Stage stage, const QString &message, con
             i18nc("@info", "Check that no firewall blocks the connection."),
         };
         error.actions = Actions(Retry | EditAddress);
+        error.transient = true;
         break;
     case Stage::Security:
         error.title = i18nc("@title connection error", "Secure connection failed");
@@ -99,10 +102,13 @@ ConnectionError ConnectionError::create(Stage stage, const QString &message, con
             i18nc("@info", "If the remote computer restarted or went to sleep, wait until it is back, then reconnect."),
         };
         error.actions = Retry;
+        error.transient = true;
         break;
     case Stage::SessionEnded:
         error.title = i18nc("@title connection error", "Closed by the server");
         error.actions = Retry;
+        // Such as a server restart. Backends clear it when someone ended the session on purpose.
+        error.transient = true;
         break;
     case Stage::Unknown:
         // Not "Connection failed": the heading already says that.
@@ -122,6 +128,8 @@ ConnectionError ConnectionError::serverClosedDuringSetup(const QString &details)
         i18nc("@info", "Check that this port belongs to the remote desktop service you expect."),
         i18nc("@info", "Check the access and security settings of the server, or its log, for why it closed the connection."),
     };
+    // Servers that are still starting often do this.
+    error.transient = true;
     return error;
 }
 

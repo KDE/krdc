@@ -86,9 +86,11 @@ public:
      * @p configGroup, the settings of the host that it names.
      * The file is untrusted, so ask the user before importing a setting that is not safe for any
      * file to set, with @p parent as the parent of the dialog.
+     * @p previouslyAccepted is true when retrying with the same file settings held by an
+     * existing tab, where the user already accepted any prompts.
      * Returns false if the connection should not go ahead.
      */
-    virtual bool importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent) const;
+    virtual bool importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const;
 
 protected:
     /**

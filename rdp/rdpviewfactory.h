@@ -37,7 +37,7 @@ public:
 
     QString connectToolTipText() const override;
 
-    bool importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent) const override;
+    bool importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const override;
 
 private:
     QString m_connectToolTipString;

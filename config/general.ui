@@ -33,6 +33,16 @@
     </widget>
    </item>
    <item>
+    <widget class="QCheckBox" name="kcfg_AutoReconnect">
+     <property name="toolTip">
+      <string>When a connection is lost or the remote computer restarts, keep trying to connect again until it is back. Each host can override this in its settings.</string>
+     </property>
+     <property name="text">
+      <string>Reconnect automatically when a connection is lost</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="QCheckBox" name="kcfg_SystemTrayIcon">
      <property name="text">
       <string>Enable system tray icon</string>

@@ -647,18 +647,21 @@ void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConn
     openConnection(newUrl, switchFullscreenWhenConnected, tabName, {});
 }
 
-void MainWindow::openConnection(const QUrl &newUrl,
+bool MainWindow::openConnection(const QUrl &newUrl,
                                 bool switchFullscreenWhenConnected,
                                 const QString &tabName,
                                 RemoteViewFactory::ConnectionFile connectionFile,
-                                bool promptForSettings)
+                                bool promptForSettings,
+                                QWidget *replacedTab,
+                                int autoReconnectAttempt)
 {
     m_switchFullscreenWhenConnected = switchFullscreenWhenConnected;
+    const QPointer<QWidget> replacementTarget(replacedTab);
 
     // Bring the main window to the front when a connection is initiated from
     // outside it (e.g. the system tray bookmark menu) so the user can see the
     // connection progress and interact with any credential dialogs.
-    if (!isVisible() || isMinimized()) {
+    if (autoReconnectAttempt == 0 && (!isVisible() || isMinimized())) {
         setWindowState((windowState() & ~Qt::WindowMinimized) | Qt::WindowActive);
         show();
         raise();
@@ -682,7 +685,7 @@ void MainWindow::openConnection(const QUrl &newUrl,
                 this,
                 i18n("Unable to load connection data from “%1”.\nThe file may be damaged, or it is in a format KRDC does not support.", url.toLocalFile()),
                 i18n("Load failed"));
-            return;
+            return false;
         }
     }
 
@@ -695,20 +698,22 @@ void MainWindow::openConnection(const QUrl &newUrl,
             m_addressInput->setFocus();
             m_addressInput->selectAll();
         }
-        return;
+        return false;
     }
 
-    setAddressInput(url);
+    if (autoReconnectAttempt == 0) {
+        setAddressInput(url);
+    }
 
     RemoteView *view = nullptr;
-    KConfigGroup configGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url.toDisplayString(QUrl::StripTrailingSlash));
+    KConfigGroup configGroup = hostConfigGroup(url);
 
     const bool fromFile = connectionFile.url.isValid();
     const bool newHostFromFile = fromFile && !configGroup.exists();
 
     if (RemoteViewFactory *factory = factoryFor(url)) {
-        if (fromFile && !factory->importFileSettings(connectionFile.settings, configGroup, this)) {
-            return;
+        if (fromFile && !factory->importFileSettings(connectionFile.settings, configGroup, this, replacementTarget != nullptr)) {
+            return false;
         }
         view = factory->createView(this, url, configGroup);
         qCDebug(KRDC) << "Found plugin to handle url (" << url.toDisplayString() << "): " << view->metaObject()->className();
@@ -722,7 +727,7 @@ void MainWindow::openConnection(const QUrl &newUrl,
         KMessageBox::error(this,
                            i18n("No installed plugin can handle the “%1” protocol.\nSupported protocols: %2", url.scheme(), schemes.join(QStringLiteral(", "))),
                            i18n("Unusable URL"));
-        return;
+        return false;
     }
 
     // Configure the view
@@ -732,7 +737,13 @@ void MainWindow::openConnection(const QUrl &newUrl,
         if (newHostFromFile) {
             configGroup.deleteGroup();
         }
-        return;
+        view->deleteLater();
+        return false;
+    }
+
+    if (replacedTab && m_tabWidget->indexOf(replacementTarget) < 0) {
+        view->deleteLater();
+        return false;
     }
 
     // The settings dialog may have named the connection; only its history entry follows, the
@@ -810,6 +821,7 @@ void MainWindow::openConnection(const QUrl &newUrl,
     sshTunnel = prefs->useSshTunnel();
 #endif
     auto *statusWidget = new ConnectionStatusWidget(url, sshTunnel, scrollArea);
+    statusWidget->setReconnectAttempt(autoReconnectAttempt);
     scrollArea->setStatusWidget(statusWidget);
     connect(statusWidget, &ConnectionStatusWidget::cancelRequested, this, [this, scrollArea, view = QPointer<RemoteView>(view)]() {
         if (view && m_remoteViewMap.key(view)) {
@@ -829,30 +841,45 @@ void MainWindow::openConnection(const QUrl &newUrl,
         setAddressInput(url);
         newConnectionPage(false);
     });
-    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, scrollArea, url, connectionFile]() {
+    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, scrollArea, statusWidget, url, connectionFile]() {
+        // Not while the dialog is open; it may change the setting.
+        statusWidget->stopReconnectCountdown();
         if (editHostSettings(url)) {
             reconnectInTab(scrollArea, url, connectionFile);
+        } else {
+            updateAutoReconnect();
         }
     });
     connect(statusWidget, &ConnectionStatusWidget::closeRequested, this, [this, scrollArea]() {
         closeTab(m_tabWidget->indexOf(scrollArea));
     });
+    connect(statusWidget, &ConnectionStatusWidget::autoReconnectToggled, this, [this, url](bool reconnect) {
+        setHostAutoReconnect(url, reconnect);
+    });
+    connect(statusWidget, &ConnectionStatusWidget::autoReconnectRequested, this, [this, scrollArea, statusWidget, url, connectionFile]() {
+        reconnectInTab(scrollArea, url, connectionFile, false, statusWidget->reconnectAttempt() + 1);
+    });
 
+    // An automatic attempt in a background tab must not take the user away from the current one.
+    const bool background = autoReconnectAttempt > 0 && replacementTarget && replacementTarget != m_tabWidget->currentWidget();
     const int indexOfNewConnectionWidget = m_tabWidget->indexOf(m_newConnectionWidget);
-    if (indexOfNewConnectionWidget >= 0)
+    if (indexOfNewConnectionWidget >= 0 && !background)
         m_tabWidget->removeTab(indexOfNewConnectionWidget);
 
     const QString tabTitle = name.isEmpty() ? url.toDisplayString(QUrl::StripTrailingSlash) : name;
     const QIcon tabIcon = QIcon::fromTheme(QStringLiteral("krdc"));
-    const int insertIndex = std::exchange(m_insertTabIndex, -1);
+    const int insertIndex = m_tabWidget->indexOf(replacementTarget);
     m_remoteViewMap.insert(scrollArea, view);
     const int newIndex =
         insertIndex >= 0 ? m_tabWidget->insertTab(insertIndex, scrollArea, tabIcon, tabTitle) : m_tabWidget->addTab(scrollArea, tabIcon, tabTitle);
     m_tabWidget->setTabToolTip(newIndex, Qt::convertFromPlainText(tabTitle));
-    m_tabWidget->setCurrentIndex(newIndex);
-    focusCurrentPage(Qt::OtherFocusReason);
+    if (!background) {
+        m_tabWidget->setCurrentIndex(newIndex);
+        focusCurrentPage(Qt::OtherFocusReason);
+    }
 
     view->start();
+    return true;
 }
 
 void MainWindow::openFromRemoteDesktopsModel(const QModelIndex &index)
@@ -891,6 +918,10 @@ void MainWindow::fillAddressFromConnection(const QModelIndex &index)
 void MainWindow::resizeTabWidget(int w, int h)
 {
     qCDebug(KRDC) << "tabwidget resize, view size: w: " << w << ", h: " << h;
+    // A tab that reconnected in the background.
+    if (auto *view = qobject_cast<RemoteView *>(sender()); view && view != currentRemoteView()) {
+        return;
+    }
     if (isFullScreen() || m_updatingFullscreen) {
         qCDebug(KRDC) << "in fullscreen mode or changing state, refusing to resize";
         return;
@@ -1496,7 +1527,11 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
             prefs->setConnectionDetails(selectedBookmarkName, originalUrl);
         }
 
-        if (prefs->showDialog(this) && !selectedBookmarkAddress.isEmpty()) {
+        const bool accepted = prefs->showDialog(this);
+        if (accepted) {
+            updateAutoReconnect();
+        }
+        if (accepted && !selectedBookmarkAddress.isEmpty()) {
             const QUrl newUrl = prefs->connectionUrl();
             if (!preferencesFactory->supportsUrl(newUrl)) {
                 KMessageBox::error(this, i18n("The entered address cannot be handled by this connection type."), i18n("Unusable URL"));
@@ -2096,6 +2131,8 @@ void MainWindow::preferences()
     // User edited the configuration - update your local copies of the
     // configuration data
     connect(dialog, &KConfigDialog::settingsChanged, this, &MainWindow::updateConfiguration);
+    // The Hosts page saves host settings without changing the dialog's own.
+    connect(dialog, &QDialog::finished, this, &MainWindow::updateAutoReconnect);
 
     dialog->show();
 }
@@ -2107,7 +2144,7 @@ void MainWindow::updateConfiguration()
     else
         statusBar()->showMessage({}); // force creation of statusbar
 
-    m_tabWidget->tabBar()->setHidden((m_tabWidget->count() <= 1 && !Settings::showTabBar()) || isFullScreen());
+    updateTabBarVisibility();
     m_tabWidget->setTabPosition((QTabWidget::TabPosition)Settings::tabPosition());
     m_tabWidget->setTabsClosable(Settings::tabCloseButton());
     updateNewConnectionTabCloseButton();
@@ -2132,6 +2169,8 @@ void MainWindow::updateConfiguration()
     if (m_protocolInput) {
         m_protocolInput->setCurrentText(Settings::defaultProtocol());
     }
+
+    updateAutoReconnect();
 
     // Send update configuration message to all views
     for (RemoteView *view : std::as_const(m_remoteViewMap)) {
@@ -2272,11 +2311,16 @@ void MainWindow::saveHostPrefs()
     Settings::self()->config()->sync();
 }
 
+void MainWindow::updateTabBarVisibility()
+{
+    m_tabWidget->tabBar()->setHidden((m_tabWidget->count() <= 1 && !Settings::showTabBar()) || isFullScreen());
+}
+
 void MainWindow::tabChanged(int index)
 {
     qCDebug(KRDC) << index;
 
-    m_tabWidget->tabBar()->setHidden((m_tabWidget->count() <= 1 && !Settings::showTabBar()) || isFullScreen());
+    updateTabBarVisibility();
 
     QWidget *focus = focusWidget();
     QWidget *page = m_tabWidget->currentWidget();
@@ -2500,9 +2544,12 @@ void MainWindow::handleConnectionError(RemoteView *view, const ConnectionError &
     }
     m_tabWidget->setTabIcon(m_tabWidget->indexOf(m_remoteViewMap.key(view)), QIcon::fromTheme(QStringLiteral("dialog-error")));
 
-    setAddressInput(view->url());
+    if (view == currentRemoteView()) {
+        setAddressInput(view->url());
+    }
 
     if (error.fatal) {
+        statusWidget->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(view->url())));
         // Not inside the backend's signal emission.
         QTimer::singleShot(0, this, [this, view = QPointer<RemoteView>(view)]() {
             if (view) {
@@ -2523,7 +2570,11 @@ ConnectionError MainWindow::unexplainedDisconnect(const ConnectionStatusWidget *
     return error;
 }
 
-void MainWindow::reconnectInTab(QWidget *tab, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, bool promptForSettings)
+void MainWindow::reconnectInTab(QWidget *tab,
+                                const QUrl &url,
+                                const RemoteViewFactory::ConnectionFile &connectionFile,
+                                bool promptForSettings,
+                                int autoReconnectAttempt)
 {
     const int index = m_tabWidget->indexOf(tab);
     if (index < 0 || !url.isValid()) {
@@ -2536,14 +2587,12 @@ void MainWindow::reconnectInTab(QWidget *tab, const QUrl &url, const RemoteViewF
         view->startQuitting();
     }
 
-    m_insertTabIndex = index;
-    openConnection(url, false, tabName, connectionFile, promptForSettings);
-    m_insertTabIndex = -1;
-
-    // Keep the error tab if the new connection was not opened, e.g. its settings dialog was canceled.
-    if (m_tabWidget->currentWidget() != tab) {
+    const QPointer<QWidget> oldTab(tab);
+    if (openConnection(url, false, tabName, connectionFile, promptForSettings, tab, autoReconnectAttempt) && oldTab) {
         m_tabWidget->removePage(tab);
         tab->deleteLater();
+        // Both tabs were briefly open.
+        updateTabBarVisibility();
     }
 }
 
@@ -2569,11 +2618,36 @@ bool MainWindow::editHostSettings(const QUrl &url)
     if (!factory) {
         return false;
     }
-    const KConfigGroup group = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url.toDisplayString(QUrl::StripTrailingSlash));
-    std::unique_ptr<HostPreferences> prefs(factory->createHostPreferences(group, this));
+    std::unique_ptr<HostPreferences> prefs(factory->createHostPreferences(hostConfigGroup(url), this));
     if (!prefs || !prefs->showDialog(this)) {
         return false;
     }
     Settings::self()->config()->sync();
     return true;
+}
+
+KConfigGroup MainWindow::hostConfigGroup(const QUrl &url) const
+{
+    return Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url.toDisplayString(QUrl::StripTrailingSlash));
+}
+
+void MainWindow::updateAutoReconnect()
+{
+    for (int i = 0; i < m_tabWidget->count(); ++i) {
+        auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(m_tabWidget->widget(i));
+        if (ConnectionStatusWidget *statusWidget = scrollArea ? scrollArea->statusWidget() : nullptr) {
+            statusWidget->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(statusWidget->url())));
+        }
+    }
+    updateActionStatus();
+}
+
+void MainWindow::setHostAutoReconnect(const QUrl &url, bool reconnect)
+{
+    if (!url.isValid()) {
+        return;
+    }
+    HostPreferences::setAutoReconnect(hostConfigGroup(url), reconnect);
+    Settings::self()->config()->sync();
+    updateAutoReconnect();
 }

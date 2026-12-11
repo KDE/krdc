@@ -115,6 +115,7 @@ private:
     void addConnectionListOptions(QMenu &menu);
     void fillConnectionColumnsMenu(QMenu &menu);
     void updateNewConnectionTabCloseButton();
+    void updateTabBarVisibility();
     void updateFullscreenAction(bool fullscreen);
     // Send Keys and capturing shortcuts
     void updateKeyboardActions();
@@ -132,17 +133,28 @@ private:
     void detachRemoteView(RemoteView *view);
     void setAddressInput(const QUrl &url);
     ConnectionStatusWidget *statusWidgetFor(RemoteView *view) const;
-    void openConnection(const QUrl &newUrl,
+    bool openConnection(const QUrl &newUrl,
                         bool switchFullscreenWhenConnected,
                         const QString &tabName,
                         RemoteViewFactory::ConnectionFile connectionFile,
-                        bool promptForSettings = true);
-    void reconnectInTab(QWidget *tab, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, bool promptForSettings = true);
+                        bool promptForSettings = true,
+                        QWidget *replacedTab = nullptr,
+                        int autoReconnectAttempt = 0);
+    /** @p autoReconnectAttempt counts automatic attempts; 0 when the user reconnects. */
+    void reconnectInTab(QWidget *tab,
+                        const QUrl &url,
+                        const RemoteViewFactory::ConnectionFile &connectionFile,
+                        bool promptForSettings = true,
+                        int autoReconnectAttempt = 0);
     /** The name shown in the tab of a connection, or empty when the tab shows its address. */
     QString connectionName(QWidget *tab, const QUrl &url) const;
     ConnectionError unexplainedDisconnect(const ConnectionStatusWidget *statusWidget) const;
     RemoteViewFactory *factoryFor(const QUrl &url) const;
     bool editHostSettings(const QUrl &url);
+    KConfigGroup hostConfigGroup(const QUrl &url) const;
+    /** Applies the auto-reconnect setting to all error tabs. */
+    void updateAutoReconnect();
+    void setHostAutoReconnect(const QUrl &url, bool reconnect);
 
     QByteArray m_mainWindowGeometry;
 
@@ -182,7 +194,6 @@ private:
     OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations
     bool m_keyboardAnnouncedCaptured = false; // whether the last keyboard message said keys go to the remote desktop
     bool m_keyboardParked = false; // focus left the remote desktop because the window was deactivated
-    int m_insertTabIndex = -1; // where newConnection() puts its tab, for reconnecting in place
     QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
 };
 

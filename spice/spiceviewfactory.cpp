@@ -154,7 +154,7 @@ RemoteViewFactory::ConnectionFile SpiceViewFactory::loadConnectionFile(const QUr
     return {loadedUrl, entries};
 }
 
-bool SpiceViewFactory::importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent) const
+bool SpiceViewFactory::importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const
 {
     Q_UNUSED(configGroup);
 
@@ -165,8 +165,8 @@ bool SpiceViewFactory::importFileSettings(const QHash<QString, QString> &entries
     const SpiceFileConnection &connection = *parsed;
 
     // A proxy carries the connection, and the file also names the certificate to trust, so the
-    // user has to accept each proxy.
-    if (!connection.proxy.isEmpty()) {
+    // user has to accept the proxy the first time this tab connects.
+    if (!previouslyAccepted && !connection.proxy.isEmpty()) {
         const QString proxyAddress = QUrl(connection.proxy).adjusted(QUrl::RemoveUserInfo).toString(QUrl::FullyEncoded);
         const auto answer = KMessageBox::warningContinueCancel(
             parent,

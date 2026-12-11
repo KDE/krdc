@@ -7,8 +7,6 @@
 #ifndef VNCCLIENTTHREAD_H
 #define VNCCLIENTTHREAD_H
 
-#include <KLocalizedString>
-
 #include "remoteview.h"
 
 #include <QImage>
@@ -158,13 +156,7 @@ Q_SIGNALS:
     void passwordRequest(bool includingUsername = false);
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 
-    /**
-     * When we connect/disconnect/reconnect/etc., this signal will be emitted.
-     *
-     * @param status            Is the client connected?
-     * @param details           A sentence describing what happened.
-     */
-    void clientStateChanged(RemoteView::RemoteStatus status, const QString &details);
+    void clientConnected();
 
 public Q_SLOTS:
     void mouseEvent(int x, int y, int buttonMask);
@@ -225,37 +217,13 @@ private:
 
     volatile bool m_passwordError;
 
-    /**
-     * Connection keepalive/reconnection support.
-     */
-    struct {
-        /**
-         * Number of seconds between probes. If zero, we will not attempt
-         * to enable it.
-         */
-        int intervalSeconds;
-        /**
-         * Number of failed probes required to recognise a disconnect.
-         */
-        int failedProbes;
-        /**
-         * Was keepalive successfully set?
-         */
-        bool set;
-        /**
-         * Did keepalive detect a disconnect?
-         */
-        volatile bool failed;
-    } m_keepalive;
-
     // Initialise the VNC client library object.
-    bool clientCreate(bool reinitialising);
+    bool clientCreate();
 
     // Open the TCP connection to the server; returns the socket, or -1 after reporting why it failed.
     int connectToServer(int timeoutSeconds);
     // Wait for a non-blocking connect(); returns 0 or the errno it failed with.
     int waitForConnected(int sock, int timeoutSeconds);
-    void connectionFailed(FailureReason reason, const QString &details);
     void setPendingFailure(FailureReason reason, const QString &details);
 
     // Uninitialise the VNC client library object.
@@ -263,10 +231,6 @@ private:
 
     // Turn on keepalive support.
     void clientSetKeepalive();
-
-    // Record a state change.
-    void clientStateChange(RemoteView::RemoteStatus status, const QString &details);
-    bool m_reportedServerNotFound = false;
 
 private Q_SLOTS:
     void checkOutputErrorMessage();

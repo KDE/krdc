@@ -21,10 +21,11 @@ RemoteViewFactory::ConnectionFile RemoteViewFactory::loadConnectionFile(const QU
     return {};
 }
 
-bool RemoteViewFactory::importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent) const
+bool RemoteViewFactory::importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const
 {
     Q_UNUSED(settings);
     Q_UNUSED(configGroup);
     Q_UNUSED(parent);
+    Q_UNUSED(previouslyAccepted);
     return true;
 }

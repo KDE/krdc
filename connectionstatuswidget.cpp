@@ -13,6 +13,7 @@
 
 #include <functional>
 
+#include <QCheckBox>
 #include <QClipboard>
 #include <QCoreApplication>
 #include <QDateTime>
@@ -212,6 +213,21 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     m_guidance->setTextFormat(Qt::RichText);
     extrasLayout->addWidget(m_guidance);
     m_extrasLayout = extrasLayout;
+
+    // setError() puts the buttons between the countdown and the check box.
+    m_countdownLabel = new QLabel(m_errorExtras);
+    m_countdownLabel->setTextFormat(Qt::PlainText);
+    m_countdownLabel->setWordWrap(true);
+    m_countdownLabel->hide();
+    extrasLayout->addWidget(m_countdownLabel);
+    m_autoReconnectCheckBox = new QCheckBox(i18nc("@option:check", "Reconnect a&utomatically"), m_errorExtras);
+    m_autoReconnectCheckBox->setToolTip(i18nc("@info:tooltip",
+                                              "Keep trying to connect again whenever the connection to this host is lost, "
+                                              "with longer waits between attempts. Saved in the settings of this host."));
+    m_autoReconnectCheckBox->hide();
+    extrasLayout->addWidget(m_autoReconnectCheckBox);
+    m_countdownTimer = new QTimer(this);
+    m_countdownTimer->setInterval(1000);
     auto *diagnosticActions = new QHBoxLayout;
     m_detailsButton = new QPushButton(m_errorExtras);
     m_copyDiagnosticsButton = new QPushButton(i18nc("@action:button", "Copy &diagnostic information"), m_errorExtras);
@@ -240,6 +256,14 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     extrasLayout->addWidget(m_details);
     m_errorExtras->hide();
 
+    connect(m_autoReconnectCheckBox, &QCheckBox::clicked, this, &ConnectionStatusWidget::autoReconnectToggled);
+    connect(m_countdownTimer, &QTimer::timeout, this, [this]() {
+        if (--m_countdownRemaining > 0) {
+            updateCountdown();
+            return;
+        }
+        requestAutoReconnect();
+    });
     connect(m_detailsButton, &QPushButton::clicked, this, [this]() {
         m_details->setVisible(m_details->isHidden());
         updateDetailsButton();
@@ -308,6 +332,84 @@ bool ConnectionStatusWidget::wasConnected() const
 QUrl ConnectionStatusWidget::url() const
 {
     return m_url;
+}
+
+bool ConnectionStatusWidget::canReconnectAutomatically() const
+{
+    return hasFatalError() && m_error.transient && (m_error.actions & ConnectionError::Retry);
+}
+
+void ConnectionStatusWidget::setAutoReconnect(bool enabled)
+{
+    if (!canReconnectAutomatically()) {
+        return;
+    }
+    m_autoReconnectCheckBox->setChecked(enabled);
+    if (!enabled) {
+        // Turning it on again starts over.
+        m_reconnectStopped = false;
+        stopReconnectCountdown();
+    } else if (!m_countdownTimer->isActive() && !m_reconnectStopped) {
+        startReconnectCountdown();
+    }
+}
+
+void ConnectionStatusWidget::startReconnectCountdown()
+{
+    // Soon at first for a short drop, then less often while the host is down.
+    static const int delays[] = {3, 5, 10, 20, 30, 60};
+    m_countdownRemaining = delays[std::min<qsizetype>(m_reconnectAttempt, std::size(delays) - 1)];
+    log(i18nc("@info diagnostic timeline", "Reconnecting automatically in %1 s", m_countdownRemaining));
+    m_countdownTimer->start();
+    updateCountdown();
+    // Screen readers announce the wait once instead of every second.
+    m_countdownLabel->setAccessibleName(m_countdownLabel->text());
+    m_countdownLabel->show();
+    updateErrorButtons();
+    settleLayout();
+}
+
+void ConnectionStatusWidget::stopReconnectCountdown()
+{
+    if (!m_countdownTimer->isActive()) {
+        return;
+    }
+    m_countdownTimer->stop();
+    m_countdownLabel->hide();
+    updateErrorButtons();
+    settleLayout();
+}
+
+void ConnectionStatusWidget::requestAutoReconnect()
+{
+    // If opening the replacement is interrupted, leave this page available for a manual retry.
+    m_reconnectStopped = true;
+    stopReconnectCountdown();
+    log(i18nc("@info diagnostic timeline", "Reconnecting automatically"));
+    Q_EMIT autoReconnectRequested();
+}
+
+void ConnectionStatusWidget::setReconnectAttempt(int attempt)
+{
+    m_reconnectAttempt = attempt;
+    if (attempt > 0) {
+        log(i18nc("@info diagnostic timeline", "Automatic reconnection attempt %1", attempt));
+        m_heading->setText(i18nc("@title", "Reconnecting to %1", m_url.host()));
+    }
+}
+
+int ConnectionStatusWidget::reconnectAttempt() const
+{
+    return m_reconnectAttempt;
+}
+
+void ConnectionStatusWidget::updateCountdown()
+{
+    QString text = i18ncp("@info", "Reconnecting in %1 second…", "Reconnecting in %1 seconds…", m_countdownRemaining);
+    if (m_reconnectAttempt > 0) {
+        text += QLatin1Char(' ') + i18ncp("@info", "%1 attempt failed so far.", "%1 attempts failed so far.", m_reconnectAttempt);
+    }
+    m_countdownLabel->setText(text);
 }
 
 ConnectionStatusWidget::Row *ConnectionStatusWidget::row(ConnectionError::Stage stage)
@@ -500,6 +602,10 @@ void ConnectionStatusWidget::advanceTo(ConnectionError::Stage stage)
 void ConnectionStatusWidget::setStatus(RemoteView::RemoteStatus status)
 {
     m_reached = qMax(m_reached, static_cast<int>(status));
+    if (status == RemoteView::Connected) {
+        // Should this session drop, reconnecting starts over.
+        m_reconnectAttempt = 0;
+    }
     if (m_hasError) {
         return;
     }
@@ -660,8 +766,9 @@ void ConnectionStatusWidget::setError(const ConnectionError &error)
     updateDetailsButton();
 
     failed->textLayout->addWidget(m_errorExtras);
-    m_extrasLayout->insertWidget(1, m_buttons);
+    m_extrasLayout->insertWidget(2, m_buttons);
     m_errorExtras->show();
+    m_autoReconnectCheckBox->setVisible(canReconnectAutomatically());
 
     if (ended) {
         m_heading->setText(i18nc("@title", "Session with %1 ended", m_url.host()));
@@ -671,24 +778,48 @@ void ConnectionStatusWidget::setError(const ConnectionError &error)
         m_heading->setText(i18nc("@title", "Could not connect to %1", m_url.host()));
     }
 
+    updateErrorButtons();
+    settleLayout();
+}
+
+void ConnectionStatusWidget::updateErrorButtons()
+{
+    QWidget *focus = window()->focusWidget();
+    const bool hadFocus = focus && m_buttons->isAncestorOf(focus);
+
+    const bool afterConnecting = sessionDisconnected();
     clearButtons();
-    if (error.actions & ConnectionError::Retry) {
+    if (m_countdownTimer->isActive()) {
+        auto *nowButton = addButton(i18nc("@action:button", "Reconnect &Now"), QStringLiteral("view-refresh"), &ConnectionStatusWidget::requestAutoReconnect);
+        nowButton->setDefault(true);
+        auto *stopButton = addButton(i18nc("@action:button", "St&op Reconnecting"), QStringLiteral("process-stop"), &ConnectionStatusWidget::stopReconnecting);
+        stopButton->setToolTip(i18nc("@info:tooltip", "Stop trying to reconnect after this error. The host keeps reconnecting automatically next time."));
+    } else if (m_error.actions & ConnectionError::Retry) {
         auto *retryButton = addButton(afterConnecting ? i18nc("@action:button", "&Reconnect") : i18nc("@action:button", "&Connect Again"),
                                       QStringLiteral("view-refresh"),
                                       &ConnectionStatusWidget::retryRequested);
         retryButton->setDefault(true);
     }
-    if (error.actions & ConnectionError::EditAddress) {
+    if (m_error.actions & ConnectionError::EditAddress) {
         addButton(i18nc("@action:button", "Edit &Address"), QStringLiteral("document-edit"), &ConnectionStatusWidget::editAddressRequested);
     }
-    if (error.actions & ConnectionError::EditSettings) {
+    if (m_error.actions & ConnectionError::EditSettings) {
         addButton(i18nc("@action:button", "Edit &Host Settings…"), QStringLiteral("configure"), &ConnectionStatusWidget::editSettingsRequested);
     }
     auto *closeButton = addButton(i18nc("@action:button", "Close &Tab"), QStringLiteral("tab-close"), &ConnectionStatusWidget::closeRequested);
-    QWidget::setTabOrder(closeButton, m_detailsButton);
-    QWidget::setTabOrder(m_detailsButton, m_copyDiagnosticsButton);
-    QWidget::setTabOrder(m_copyDiagnosticsButton, m_technicalDetails);
-    settleLayout();
+    QWidget::setTabOrder({closeButton, m_autoReconnectCheckBox, m_detailsButton, m_copyDiagnosticsButton, m_technicalDetails});
+
+    // The focused button may be gone, as after Stop Reconnecting.
+    if (hadFocus && focusProxy()) {
+        focusProxy()->setFocus(Qt::OtherFocusReason);
+    }
+}
+
+void ConnectionStatusWidget::stopReconnecting()
+{
+    log(i18nc("@info diagnostic timeline", "Stopped reconnecting automatically"));
+    m_reconnectStopped = true;
+    stopReconnectCountdown();
 }
 
 void ConnectionStatusWidget::settleLayout()
@@ -728,7 +859,11 @@ void ConnectionStatusWidget::updateDetailsButton()
 void ConnectionStatusWidget::clearButtons()
 {
     while (QLayoutItem *item = m_buttonsLayout->takeAt(0)) {
-        delete item->widget();
+        // Not right away: this may run in the button's clicked() handler.
+        if (QWidget *button = item->widget()) {
+            button->hide();
+            button->deleteLater();
+        }
         delete item;
     }
 }

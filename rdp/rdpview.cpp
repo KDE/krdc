@@ -567,6 +567,7 @@ void RdpView::handleError(const unsigned int error)
         report = ConnectionError::create(Stage::Session, i18nc("@label", "The remote computer did not finish starting the session in time."), details);
         report.steps = {i18nc("@info", "The remote computer may still be starting up or be under heavy load. Wait a minute, then connect again.")};
         report.actions = ConnectionError::Retry;
+        report.transient = true;
         break;
     case GatewayRapAccessDenied:
         report =
@@ -598,12 +599,15 @@ void RdpView::handleError(const unsigned int error)
         break;
     case FREERDP_ERROR_RPC_INITIATED_DISCONNECT:
         report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "An administrator or another program disconnected this session."), details);
+        report.transient = false;
         break;
     case FREERDP_ERROR_RPC_INITIATED_LOGOFF:
         report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "An administrator signed this session out."), details);
+        report.transient = false;
         break;
     case FREERDP_ERROR_RPC_INITIATED_DISCONNECT_BY_USER:
         report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "The session was disconnected from the remote computer."), details);
+        report.transient = false;
         break;
     case FREERDP_ERROR_LOGOFF_BY_USER:
         // The user signed out in the remote session: close quietly, as when disconnecting here.
@@ -612,10 +616,13 @@ void RdpView::handleError(const unsigned int error)
     case FREERDP_ERROR_DISCONNECTED_BY_OTHER_CONNECTION:
         report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "Disconnected because someone else connected to this session."), details);
         report.steps = {i18nc("@info", "Reconnect to take the session back. This disconnects the other user.")};
+        // Reconnecting automatically would take the session from them.
+        report.transient = false;
         break;
     case FREERDP_ERROR_IDLE_TIMEOUT:
         report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "The session was closed after being idle for too long."), details);
         report.steps = {i18nc("@info", "Reconnect to continue. The idle time limit is set by the administrator of the server.")};
+        report.transient = false;
         break;
     default:
         qCDebug(KRDC) << "Unhandled error" << error;

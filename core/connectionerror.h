@@ -73,6 +73,8 @@ public:
     Actions actions = Actions(Retry | EditSettings);
     /// false when the backend may continue after reporting this, e.g. an informational logon message
     bool fatal = true;
+    /// whether the cause may go away by itself, such as a dropped network; only these reconnect automatically
+    bool transient = false;
 };
 
 Q_DECLARE_OPERATORS_FOR_FLAGS(ConnectionError::Actions)

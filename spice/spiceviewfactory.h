@@ -28,7 +28,7 @@ public:
 
     ConnectionFile loadConnectionFile(const QUrl &url) const override;
 
-    bool importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent) const override;
+    bool importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const override;
 
     RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;
 

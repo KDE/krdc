@@ -16,11 +16,13 @@
 #include <QWidget>
 
 class KBusyIndicatorWidget;
+class QCheckBox;
 class QHBoxLayout;
 class QHostInfo;
 class QLabel;
 class QPushButton;
 class QScrollArea;
+class QTimer;
 class QVBoxLayout;
 class StageIcon;
 
@@ -47,12 +49,22 @@ public:
     /// The address the connection was opened with; it names the host's settings group.
     QUrl url() const;
 
+    /// Applies the host's setting after an error that reconnecting may get past: counts down, then emits autoReconnectRequested().
+    void setAutoReconnect(bool enabled);
+    void stopReconnectCountdown();
+    /// Which automatic attempt this connection is, counting from 1; 0 when the user started it or once it connected.
+    void setReconnectAttempt(int attempt);
+    int reconnectAttempt() const;
+
 Q_SIGNALS:
     void cancelRequested();
     void retryRequested();
     void editAddressRequested();
     void editSettingsRequested();
     void closeRequested();
+    void autoReconnectToggled(bool enabled);
+    /// The countdown finished, or the user chose to reconnect now.
+    void autoReconnectRequested();
 
 private:
     enum class State {
@@ -88,6 +100,12 @@ private:
     void settleLayout();
     void updateDetailsButton();
     void clearButtons();
+    bool canReconnectAutomatically() const;
+    void startReconnectCountdown();
+    void requestAutoReconnect();
+    void updateErrorButtons();
+    void stopReconnecting();
+    void updateCountdown();
     QPushButton *addButton(const QString &text, const QString &icon, void (ConnectionStatusWidget::*signal)());
 
     QUrl m_url;
@@ -115,6 +133,13 @@ private:
     QWidget *m_buttons;
     QHBoxLayout *m_buttonsLayout;
     QVBoxLayout *m_extrasLayout;
+
+    QLabel *m_countdownLabel;
+    QCheckBox *m_autoReconnectCheckBox;
+    QTimer *m_countdownTimer;
+    int m_countdownRemaining = 0;
+    int m_reconnectAttempt = 0;
+    bool m_reconnectStopped = false;
 };
 
 #endif

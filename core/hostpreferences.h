@@ -57,6 +57,10 @@ public:
     bool clipboardSharing();
     void setClipboardSharing(bool share);
 
+    /** Whether to reconnect when the connection is lost; follows the global setting until set for the host. */
+    static bool autoReconnect(const KConfigGroup &configGroup);
+    static void setAutoReconnect(KConfigGroup configGroup, bool reconnect);
+
     /** Saved height. Generally used for the viewsize. */
     int height();
     void setHeight(int height);
@@ -135,6 +139,7 @@ private:
     QList<QWidget *> m_quickSettings;
 
     QCheckBox *showAgainCheckBox;
+    QCheckBox *autoReconnectCheckBox;
     QLineEdit *connectionNameLineEdit;
     QLineEdit *connectionUrlLineEdit;
 };

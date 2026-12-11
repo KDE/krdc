@@ -16,6 +16,7 @@
 
 #include "settings.h"
 #include <KActionCollection>
+#include <KLocalizedString>
 #include <KMainWindow>
 #include <KPasswordDialog>
 #include <KXMLGUIClient>
@@ -58,14 +59,8 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     connect(&vncThread, &VncClientThread::gotCut, this, &VncView::setCut, Qt::BlockingQueuedConnection);
     connect(&vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword, Qt::BlockingQueuedConnection);
     connect(&vncThread, &VncClientThread::outputErrorMessage, this, &VncView::outputErrorMessage);
-    connect(&vncThread, &VncClientThread::clientStateChanged, this, [this](RemoteView::RemoteStatus clientStatus, const QString &details) {
-        if ((clientStatus == Disconnected || clientStatus == Connecting) && status() == Connected && !m_reconnecting) {
-            m_reconnecting = true;
-            Q_EMIT reconnectingChanged(true, details);
-        } else if (clientStatus == Connected && m_reconnecting) {
-            m_reconnecting = false;
-            Q_EMIT reconnectingChanged(false, details);
-        } else if (clientStatus == Connected && status() >= Connecting && status() < Preparing) {
+    connect(&vncThread, &VncClientThread::clientConnected, this, [this]() {
+        if (status() >= Connecting && status() < Preparing) {
             // The handshake is done; the view becomes Connected on the first framebuffer update.
             setStatus(Preparing);
         }

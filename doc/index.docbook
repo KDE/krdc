@@ -310,6 +310,23 @@ administrator before accepting it. The dialog offers
 
 <para>The tab icon indicates connection status. After authentication succeeds,
 you can view or control the remote desktop.</para>
+
+<para>If a connection fails or an established connection is lost, the tab shows
+what went wrong and what to check. Click <guibutton>Reconnect</guibutton> or
+<guibutton>Connect Again</guibutton> to try again with the same settings.</para>
+
+<para>&krdc; can also reconnect by itself, for example when the network drops
+or the remote computer restarts. To turn this on for a host, check
+<guilabel>Reconnect automatically</guilabel> on that page. &krdc; then keeps trying, waiting
+longer after each failed attempt, up to a minute. <guibutton>Reconnect
+Now</guibutton> skips the wait, and <guibutton>Stop Reconnecting</guibutton>
+stops trying without changing the setting. &krdc; does not reconnect
+automatically after you disconnect or cancel a password prompt, or after errors
+that need a change, such as a wrong password.</para>
+
+<para>The default for all hosts is set in the <guilabel>General</guilabel>
+preferences. Each host can override it in its settings, under <guibutton>All
+Settings…</guibutton>.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -530,7 +547,8 @@ KRDC...</guimenuitem></menuchoice> to change application preferences.</para>
 <variablelist>
 <varlistentry><term><guilabel>General</guilabel></term>
 <listitem><para>Choose whether to restore open sessions on startup, remember
-history and passwords, display a system tray icon or status bar, and preserve
+history and passwords, <link linkend="connection">reconnect automatically when
+a connection is lost</link>, display a system tray icon or status bar, and preserve
 the aspect ratio when scaling. You can also configure the default protocol,
 initial host configuration dialog, window resizing, automatic full screen,
 <link linkend="keyboard-input">keyboard shortcuts and the host key</link>,
@@ -851,6 +869,12 @@ the remote desktop server is running. Ensure its firewall permits the
 connection. For authentication failures, check your user name, password, domain,
 and permission to log in remotely. If you use a proxy, gateway, or SSH tunnel,
 check its settings and credentials too.</para></answer>
+</qandaentry>
+<qandaentry>
+<question><para>Can &krdc; reconnect by itself when the connection drops?</para></question>
+<answer><para>Yes. Check <guilabel>Reconnect automatically</guilabel> on the page
+shown when the connection is lost, or turn it on for all hosts in the
+<guilabel>General</guilabel> preferences. See <xref linkend="connection"/>.</para></answer>
 </qandaentry>
 <qandaentry>
 <question><para>Why can I see the desktop but not control it?</para></question>

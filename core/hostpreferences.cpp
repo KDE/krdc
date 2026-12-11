@@ -38,6 +38,8 @@ static const char ssh_tunnel_port_config_key[] = "ssh_tunnel_port";
 static const char ssh_tunnel_user_name_config_key[] = "ssh_tunnel_user_name";
 #endif
 
+static const char auto_reconnect_config_key[] = "autoReconnect";
+
 namespace
 {
 // A row of a form on the settings page that is shown on its own before connecting.
@@ -118,6 +120,7 @@ HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
     , m_connected(false)
     , m_editConnectionDetails(false)
     , showAgainCheckBox(nullptr)
+    , autoReconnectCheckBox(nullptr)
     , connectionNameLineEdit(nullptr)
     , connectionUrlLineEdit(nullptr)
 {
@@ -150,6 +153,10 @@ void HostPreferences::acceptConfig()
 #endif
 
     setShowConfigAgain(showAgainCheckBox->isChecked());
+    // Unchanged, the host keeps following the global setting.
+    if (autoReconnectCheckBox && autoReconnectCheckBox->isChecked() != autoReconnect(m_configGroup)) {
+        setAutoReconnect(m_configGroup, autoReconnectCheckBox->isChecked());
+    }
 }
 
 bool HostPreferences::hostConfigured()
@@ -257,6 +264,16 @@ bool HostPreferences::clipboardSharing()
 void HostPreferences::setClipboardSharing(bool share)
 {
     m_configGroup.writeEntry("clipboardSharing", share);
+}
+
+bool HostPreferences::autoReconnect(const KConfigGroup &configGroup)
+{
+    return configGroup.readEntry(auto_reconnect_config_key, Settings::autoReconnect());
+}
+
+void HostPreferences::setAutoReconnect(KConfigGroup configGroup, bool reconnect)
+{
+    configGroup.writeEntry(auto_reconnect_config_key, reconnect);
 }
 
 bool HostPreferences::showDialogIfNeeded(QWidget *parent)
@@ -382,6 +399,17 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
         allSettingsLayout->addWidget(widget);
     }
 
+    // Not a quick setting: it matters only after connecting.
+    autoReconnectCheckBox = new QCheckBox(i18nc("@option:check", "&Reconnect automatically when the connection is lost"), allSettings);
+    autoReconnectCheckBox->setToolTip(i18nc("@info:tooltip",
+                                            "When the connection to this host is lost or the remote computer restarts, keep trying to connect again "
+                                            "until it is back. Without a change here, this follows the global setting."));
+    autoReconnectCheckBox->setChecked(autoReconnect(m_configGroup));
+    auto *autoReconnectLayout = new QFormLayout;
+    autoReconnectLayout->addRow(new QWidget(allSettings), autoReconnectCheckBox);
+    allSettingsLayout->addSpacing(allSettings->style()->pixelMetric(QStyle::PM_LayoutVerticalSpacing));
+    allSettingsLayout->addLayout(autoReconnectLayout);
+
     showAgainCheckBox = new QCheckBox(body);
     showAgainCheckBox->setText(i18n("Sho&w this dialog again for this host"));
     showAgainCheckBox->setChecked(showConfigAgain());
@@ -450,6 +478,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     sshTunnelWidget = nullptr;
 #endif
     showAgainCheckBox = nullptr;
+    autoReconnectCheckBox = nullptr;
     connectionNameLineEdit = nullptr;
     connectionUrlLineEdit = nullptr;
     return accepted;
