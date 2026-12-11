@@ -9,6 +9,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "hostsettings.h"
 #include "remoteview.h"
 #include "remoteviewfactory.h"
 
@@ -30,6 +31,7 @@ class RemoteDesktopsModel;
 class RemoteView;
 class SystemTrayIcon;
 class TabbedViewWidget;
+class ZoomSliderAction;
 
 class QContextMenuEvent;
 class QDockWidget;
@@ -120,8 +122,12 @@ private:
     void updateKeyboardActions();
     void typeClipboardText();
     void updateZoomStatus();
-    // Shows the remote desktop at a fixed @p zoom, turning off Fit to Window
-    void setZoom(qreal zoom);
+    // Shows the remote desktop at a fixed @p zoom, turning off Fit to Window. Saved to the host settings if @p save.
+    void setZoom(qreal zoom, bool save = true);
+    // Keeps the zoom fitting the width or height of the window, turning off Fit to Window
+    void setFit(HostSettings::Fit fit);
+    // Applies @p fit to @p tab and remembers it for the current window mode, without saving
+    void storeFit(ConnectionTab *tab, HostSettings::Fit fit);
     void zoomStep(bool zoomIn);
     void setupActions();
     void loadAllPlugins();
@@ -198,6 +204,7 @@ private:
     bool m_keyboardAnnouncedCaptured = false; // whether the last keyboard message said keys go to the remote desktop
     bool m_keyboardParked = false; // focus left the remote desktop because the window was deactivated
     QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
+    ZoomSliderAction *m_zoomSlider = nullptr;
 };
 
 #endif

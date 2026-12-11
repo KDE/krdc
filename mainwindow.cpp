@@ -22,6 +22,7 @@
 #include "settings.h"
 #include "systemtrayicon.h"
 #include "tabbedviewwidget.h"
+#include "zoomslideraction.h"
 
 #include <KActionCollection>
 #include <KActionMenu>
@@ -480,6 +481,28 @@ void MainWindow::setupActions()
     actionCollection()->setDefaultShortcut(scaleAction, Qt::CTRL | Qt::Key_9);
     connect(scaleAction, &QAction::triggered, this, &MainWindow::scale);
 
+    const auto addFitAction = [this](const QString &name, const QString &icon, const QString &text, const QString &toolTip, HostSettings::Fit fit) {
+        QAction *action = actionCollection()->addAction(name);
+        action->setCheckable(true);
+        action->setIcon(QIcon::fromTheme(icon));
+        action->setText(text);
+        action->setToolTip(toolTip);
+        connect(action, &QAction::triggered, this, [this, fit](bool checked) {
+            setFit(checked ? fit : HostSettings::Fit::None);
+        });
+        return action;
+    };
+    QAction *fitWidthAction = addFitAction(QStringLiteral("fit_width"),
+                                           QStringLiteral("zoom-fit-width"),
+                                           i18n("Fit to Width"),
+                                           i18nc("@info:tooltip", "Zoom the remote desktop to fit the width of the window"),
+                                           HostSettings::Fit::Width);
+    QAction *fitHeightAction = addFitAction(QStringLiteral("fit_height"),
+                                            QStringLiteral("zoom-fit-height"),
+                                            i18n("Fit to Height"),
+                                            i18nc("@info:tooltip", "Zoom the remote desktop to fit the height of the window"),
+                                            HostSettings::Fit::Height);
+
     // Not KStandardAction, which would add a View menu duplicating Session > Zoom
     const auto addZoomAction = [this](const QString &name, const QString &icon, const QString &text, const QList<QKeySequence> &shortcuts) {
         QAction *action = actionCollection()->addAction(name);
@@ -504,15 +527,24 @@ void MainWindow::setupActions()
         setZoom(1.0);
     });
 
-    // Shows the current zoom; toolbars put Zoom Out and Zoom In beside it
+    // Not in the action collection, as it only fits in menus
+    m_zoomSlider = new ZoomSliderAction(zoomOutAction, zoomInAction, {zoomLevels.begin(), zoomLevels.end()}, this);
+    connect(m_zoomSlider, &ZoomSliderAction::zoomRequested, this, &MainWindow::setZoom);
+
+    // Shows the current zoom
     KActionMenu *zoomMenu = new KActionMenu(QIcon::fromTheme(QStringLiteral("zoom-fit-best")), i18n("Zoom"), actionCollection());
     zoomMenu->setPopupMode(QToolButton::InstantPopup);
     actionCollection()->addAction(QStringLiteral("zoom"), zoomMenu);
-    zoomMenu->addAction(scaleAction);
-    zoomMenu->addSeparator();
+    zoomMenu->addAction(m_zoomSlider);
     zoomMenu->addAction(zoomInAction);
     zoomMenu->addAction(zoomOutAction);
     zoomMenu->addAction(actualSizeAction);
+    zoomMenu->addSeparator();
+    zoomMenu->addAction(scaleAction);
+    zoomMenu->addAction(fitWidthAction);
+    zoomMenu->addAction(fitHeightAction);
+    // The fitted zoom changes with the window size
+    connect(zoomMenu->menu(), &QMenu::aboutToShow, this, &MainWindow::updateZoomStatus);
 
     // Checked while keys go to the remote desktop, which is while it has focus. Its tooltip says where keys go.
     QAction *captureAction = actionCollection()->addAction(QStringLiteral("capture_shortcuts"));
@@ -803,17 +835,13 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     const HostSettings *settings = view->hostSettings();
     view->showLocalCursor(settings->showLocalCursor() ? RemoteView::CursorOn : RemoteView::CursorOff);
     view->setViewOnly(settings->viewOnly());
-    bool scale_state = false;
-    if (switchFullscreenWhenConnected) {
-        scale_state = settings->fullscreenScale();
-    } else {
-        scale_state = settings->windowedScale();
-    }
+    const bool fullscreen = isFullScreen() || switchFullscreenWhenConnected;
 
     view->setZoomFactor(std::clamp(settings->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
-    view->enableScaling(scale_state);
+    view->enableScaling(fullscreen ? settings->fullscreenScale() : settings->windowedScale());
 
     auto *tab = new ConnectionTab(view, url, connectionFile, m_tabWidget);
+    tab->setFit(fullscreen ? settings->fullscreenFit() : settings->windowedFit());
     // Typing here goes to the session, see eventFilter()
     tab->installEventFilter(this);
 
@@ -1173,6 +1201,22 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         updateFullscreenAction(true);
         showRemoteViewToolbar();
     }
+
+    for (ConnectionTab *tab : connectionTabs()) {
+        RemoteView *view = tab->view();
+        if (!view) {
+            continue;
+        }
+        const HostSettings *settings = view->hostSettings();
+        const HostSettings::Fit fit = fullscreen ? settings->fullscreenFit() : settings->windowedFit();
+        // A side fit leaves its computed zoom behind, so go back to the saved one
+        const bool restoreZoom = tab->fit() != HostSettings::Fit::None && fit == HostSettings::Fit::None;
+        tab->setFit(fit);
+        if (restoreZoom) {
+            view->setZoomFactor(std::clamp(settings->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
+        }
+    }
+
     if (keyboardLocal) {
         releaseSessionKeyboard();
     } else {
@@ -1892,26 +1936,74 @@ void MainWindow::scale(bool scale)
     } else {
         view->hostSettings()->setWindowedScale(scale);
     }
+    if (scale) {
+        storeFit(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()), HostSettings::Fit::None);
+    }
 
     saveHostPrefs();
     updateZoomStatus();
 }
 
-void MainWindow::setZoom(qreal zoom)
+void MainWindow::setFit(HostSettings::Fit fit)
 {
     RemoteView *view = currentRemoteView();
     if (!view) {
         return;
     }
 
+    if (fit != HostSettings::Fit::None && view->scaling()) {
+        view->enableScaling(false);
+        if (isFullScreen()) {
+            view->hostSettings()->setFullscreenScale(false);
+        } else {
+            view->hostSettings()->setWindowedScale(false);
+        }
+    }
+    storeFit(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()), fit);
+    // Turning a fit off keeps its zoom
+    if (fit == HostSettings::Fit::None) {
+        view->hostSettings()->setZoomFactor(qRound(view->zoomFactor() * 100));
+    }
+
+    saveHostPrefs();
+    updateZoomStatus();
+}
+
+void MainWindow::storeFit(ConnectionTab *tab, HostSettings::Fit fit)
+{
+    if (!tab || !tab->view() || tab->fit() == fit) {
+        return;
+    }
+    tab->setFit(fit);
+    if (isFullScreen()) {
+        tab->view()->hostSettings()->setFullscreenFit(fit);
+    } else {
+        tab->view()->hostSettings()->setWindowedFit(fit);
+    }
+}
+
+void MainWindow::setZoom(qreal zoom, bool save)
+{
+    RemoteView *view = currentRemoteView();
+    if (!view) {
+        return;
+    }
+    // Dragging the slider repeats levels
+    if (!save && !view->scaling() && qFuzzyCompare(zoom, view->zoomFactor())) {
+        return;
+    }
+
     view->setZoomFactor(zoom);
     view->hostSettings()->setZoomFactor(qRound(zoom * 100));
+    storeFit(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()), HostSettings::Fit::None);
     if (view->scaling()) {
         scale(false); // saves and updates the actions
         return;
     }
 
-    saveHostPrefs();
+    if (save) {
+        saveHostPrefs();
+    }
     updateZoomStatus();
 }
 
@@ -1927,22 +2019,39 @@ void MainWindow::zoomStep(bool zoomIn)
 void MainWindow::updateZoomStatus()
 {
     RemoteView *view = currentRemoteView();
-    const bool fit = view && view->scaling();
+    const bool scaled = view && view->scaling();
+    const auto *tab = qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget());
+    const HostSettings::Fit fit = view && !scaled ? tab->fit() : HostSettings::Fit::None;
+    const bool fitting = scaled || fit != HostSettings::Fit::None;
     const qreal zoom = view ? view->zoomFactor() : 1.0;
 
     auto *zoomMenu = actionCollection()->action(QStringLiteral("zoom"));
     zoomMenu->setEnabled(view);
     zoomMenu->setVisible(!view || view->supportsScaling());
-    zoomMenu->setIcon(QIcon::fromTheme(fit ? QStringLiteral("zoom-fit-best") : QStringLiteral("zoom")));
-    const QString level = fit ? i18nc("@action:button zoom level", "Fit") : i18nc("@action:button zoom level, %1 is a percentage", "%1%", qRound(zoom * 100));
+    QString icon = QStringLiteral("zoom");
+    QString level = i18nc("@action:button zoom level, %1 is a percentage", "%1%", qRound(zoom * 100));
+    if (scaled) {
+        icon = QStringLiteral("zoom-fit-best");
+        level = i18nc("@action:button zoom level", "Fit");
+    } else if (fit == HostSettings::Fit::Width) {
+        icon = QStringLiteral("zoom-fit-width");
+        level = i18nc("@action:button zoom level", "Fit Width");
+    } else if (fit == HostSettings::Fit::Height) {
+        icon = QStringLiteral("zoom-fit-height");
+        level = i18nc("@action:button zoom level", "Fit Height");
+    }
+    zoomMenu->setIcon(QIcon::fromTheme(icon));
     zoomMenu->setIconText(level);
     zoomMenu->setToolTip(i18nc("@info:tooltip %1 is a zoom level, such as Fit or 150%", "Zoom: %1", level));
+    m_zoomSlider->setZoom(view && fitting ? view->currentZoom() : zoom);
 
-    setActionStatus(actionCollection()->action(QStringLiteral("scale")), view, true, fit);
+    setActionStatus(actionCollection()->action(QStringLiteral("scale")), view, true, scaled);
+    setActionStatus(actionCollection()->action(QStringLiteral("fit_width")), view, true, fit == HostSettings::Fit::Width);
+    setActionStatus(actionCollection()->action(QStringLiteral("fit_height")), view, true, fit == HostSettings::Fit::Height);
     // The fitted size changes with the window, so zoomStep() finds the next level when used
-    actionCollection()->action(QStringLiteral("zoom_in"))->setEnabled(view && (fit || nextZoomLevel(zoom, true)));
-    actionCollection()->action(QStringLiteral("zoom_out"))->setEnabled(view && (fit || nextZoomLevel(zoom, false)));
-    actionCollection()->action(QStringLiteral("zoom_original"))->setEnabled(view && (fit || !qFuzzyCompare(zoom, 1.0)));
+    actionCollection()->action(QStringLiteral("zoom_in"))->setEnabled(view && (fitting || nextZoomLevel(zoom, true)));
+    actionCollection()->action(QStringLiteral("zoom_out"))->setEnabled(view && (fitting || nextZoomLevel(zoom, false)));
+    actionCollection()->action(QStringLiteral("zoom_original"))->setEnabled(view && (fitting || !qFuzzyCompare(zoom, 1.0)));
 }
 
 void MainWindow::showRemoteViewToolbar()
@@ -1982,11 +2091,24 @@ void MainWindow::showRemoteViewToolbar()
                 m_toolBar->addAction(actionCollection()->action(name));
             }
         };
-        addActions({QStringLiteral("zoom_out"), QStringLiteral("zoom"), QStringLiteral("zoom_in")});
+        addActions({QStringLiteral("zoom")});
         m_toolBar->addSeparator();
-        addActions({QStringLiteral("view_only"), QStringLiteral("capture_shortcuts"), QStringLiteral("send_keys")});
+        addActions({QStringLiteral("capture_shortcuts"), QStringLiteral("send_keys")});
         m_toolBar->addSeparator();
         addActions({QStringLiteral("clipboard_sharing"), QStringLiteral("take_screenshot")});
+
+        // The menu bar is hidden, so the Session menu has the actions that are not on the toolbar
+        KActionMenu *sessionMenu =
+            new KActionMenu(QIcon::fromTheme(QStringLiteral("application-menu")), i18nc("@action:button Opens the Session menu", "Session"), m_toolBar);
+        sessionMenu->setPopupMode(QToolButton::InstantPopup);
+        connect(sessionMenu->menu(), &QMenu::aboutToShow, this, [this, sessionMenu]() {
+            // Filled when opened, as configuring the toolbars rebuilds the menu bar
+            sessionMenu->menu()->clear();
+            if (auto *menu = qobject_cast<QMenu *>(factory()->container(QStringLiteral("session"), this))) {
+                sessionMenu->menu()->addActions(menu->actions());
+            }
+        });
+        m_toolBar->addAction(sessionMenu);
         m_toolBar->addSeparator();
 
         // In title bar order: minimize, restore, then Disconnect for close

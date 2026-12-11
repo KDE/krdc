@@ -352,8 +352,9 @@ unavailable depending on the protocol and connection state.</para>
 </screenshot>
 </para>
 
-<para>From left to right, the toolbar contains the following buttons. The
-<guimenu>Session</guimenu> menu holds the same controls, along with
+<para>From left to right, the toolbar contains the following buttons.
+<guimenuitem>View Only</guimenuitem> is only in the <guimenu>Session</guimenu> menu, which
+holds the same controls, along with
 <guimenuitem>Show Local Cursor</guimenuitem>, which shows a local mouse pointer to
 help track its position over the remote desktop, and
 <guimenuitem>Host Settings…</guimenuitem> for the current connection.</para>
@@ -367,13 +368,18 @@ The new connection opens in a tab, so you can keep other sessions open.</para></
 <varlistentry>
 <term><guibutton>Zoom</guibutton></term>
 <listitem><para>Choose how large the remote desktop is shown. The button shows
-the current zoom level and opens the zoom menu; the buttons on either side of it
-zoom out and in. <guimenuitem>Fit to Window</guimenuitem> scales the
-remote desktop to the available window area; &krdc; remembers separate choices
-for window and full screen modes. <guimenuitem>Zoom In</guimenuitem>,
+the current zoom level and opens the zoom menu.
+<guimenuitem>Fit to Window</guimenuitem> scales the
+remote desktop to the available window area.
+<guimenuitem>Fit to Width</guimenuitem> and <guimenuitem>Fit to Height</guimenuitem>
+zoom it so that one side fills the window and keep following the window size, with
+a scroll bar for the other side when needed. &krdc; remembers these choices
+separately for window and full screen modes. The slider, <guimenuitem>Zoom In</guimenuitem>,
 <guimenuitem>Zoom Out</guimenuitem> and <guimenuitem>Actual Size</guimenuitem>
 show it at a fixed size instead, from 25% to 400%, which &krdc; remembers for
-each host. Zooming only changes the displayed image size and adds scroll bars
+each host. <keycap>Left</keycap>, <keycap>Right</keycap> and the mouse wheel
+move the slider in the same steps as <guimenuitem>Zoom Out</guimenuitem> and
+<guimenuitem>Zoom In</guimenuitem>. Zooming only changes the displayed image size and adds scroll bars
 when needed. It never changes the remote resolution: when that follows the window,
 as with <acronym>SPICE</acronym> and with the <acronym>RDP</acronym> resolution
 <guilabel>Current Window Size</guilabel>, it keeps matching the window.
@@ -385,10 +391,10 @@ The shortcuts are <keycombo action="simul">&Ctrl;<keycap>+</keycap></keycombo>,
 remote desktop has focus.</para></listitem>
 </varlistentry>
 <varlistentry>
-<term><guibutton>View Only</guibutton></term>
+<term><guimenuitem>View Only</guimenuitem></term>
 <listitem><para>Observe the remote desktop without sending keyboard or mouse input.
 Clipboard sharing is also suppressed while this option is enabled.
-Click the button again to resume controlling the remote desktop.</para></listitem>
+Turn it off again to resume controlling the remote desktop.</para></listitem>
 </varlistentry>
 <varlistentry>
 <term><guibutton>Keyboard</guibutton></term>
@@ -423,7 +429,7 @@ The
 <term><guibutton>Clipboard Sharing</guibutton></term>
 <listitem><para>Enable or disable clipboard exchange between your computer and the
 remote desktop. Supported content depends on the protocol and server.
-Clipboard exchange requires <guibutton>View Only</guibutton> to be turned off.</para></listitem>
+Clipboard exchange requires <guimenuitem>View Only</guimenuitem> to be turned off.</para></listitem>
 </varlistentry>
 <varlistentry>
 <term><guibutton>Screenshot</guibutton></term>
@@ -436,9 +442,10 @@ Paste it into an image editor or another application to save it.</para></listite
 <listitem><para>Display the remote desktop in full screen. The button changes to
 <guibutton>Exit Full Screen</guibutton>, which returns to the normal window.
 In full screen, a floating toolbar at the top of the screen holds the same
-controls. It hides when you do not use it, and that edge of the screen glows when the
-pointer gets close. To show the toolbar, rest the pointer at the edge for a moment, swipe
-in from the edge on a touch screen, or tap the
+controls, and its <guibutton>Session</guibutton> button opens the
+<guimenu>Session</guimenu> menu. It hides when you do not use it, and that edge of the
+screen glows when the pointer gets close. To show the toolbar, rest the pointer at the
+edge for a moment, swipe in from the edge on a touch screen, or tap the
 <link linkend="keyboard-input">host key</link>. <guimenuitem>Keep Toolbar Visible</guimenuitem> stops it from hiding, and
 <guimenuitem>Minimize Full Screen Window</guimenuitem> gives access to your local desktop.</para></listitem>
 </varlistentry>

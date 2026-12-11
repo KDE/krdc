@@ -41,6 +41,19 @@ public:
     virtual bool windowedScale() const;
     void setWindowedScale(bool scale);
 
+    /** The side a fixed zoom keeps fitting to the window, when not scaling */
+    enum class Fit {
+        None,
+        Width,
+        Height,
+    };
+
+    Fit fullscreenFit() const;
+    void setFullscreenFit(Fit fit);
+
+    Fit windowedFit() const;
+    void setWindowedFit(Fit fit);
+
     /** Zoom in percent when not scaling; 100 is the actual size */
     int zoomFactor() const;
     void setZoomFactor(int percent);

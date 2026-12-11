@@ -8,6 +8,7 @@
 #ifndef CONNECTIONTAB_H
 #define CONNECTIONTAB_H
 
+#include "hostsettings.h"
 #include "remoteviewfactory.h"
 
 #include <QScrollArea>
@@ -42,15 +43,23 @@ public:
 
     void setBackgroundColor(const QColor &color);
 
+    /** Keeps the view's zoom fitting the width or height of the tab while it is not scaling. */
+    void setFit(HostSettings::Fit value);
+    HostSettings::Fit fit() const;
+
 protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
     bool focusNextPrevChild(bool next) override;
 
 private:
+    void applyFit();
+
     RemoteView *m_view;
     const QUrl m_url;
     const RemoteViewFactory::ConnectionFile m_connectionFile;
     ConnectionStatusWidget *m_statusWidget = nullptr;
+    HostSettings::Fit m_fit = HostSettings::Fit::None;
 };
 
 #endif

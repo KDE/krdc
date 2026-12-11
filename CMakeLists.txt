@@ -187,6 +187,7 @@ target_sources(krdc PRIVATE
     systemtrayicon.cpp
     tabbedviewwidget.cpp
     overlaymessage.cpp
+    zoomslideraction.cpp
     mainwindow.cpp
     main.cpp
 

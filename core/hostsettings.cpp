@@ -102,6 +102,32 @@ void HostSettings::setWindowedScale(bool scale)
     m_configGroup.writeEntry("windowedScale", scale);
 }
 
+static HostSettings::Fit readFit(const KConfigGroup &group, const char *key)
+{
+    const int value = group.readEntry(key, int(HostSettings::Fit::None));
+    return value == int(HostSettings::Fit::Width) || value == int(HostSettings::Fit::Height) ? HostSettings::Fit(value) : HostSettings::Fit::None;
+}
+
+HostSettings::Fit HostSettings::fullscreenFit() const
+{
+    return readFit(m_configGroup, "fullscreenFit");
+}
+
+void HostSettings::setFullscreenFit(Fit fit)
+{
+    m_configGroup.writeEntry("fullscreenFit", int(fit));
+}
+
+HostSettings::Fit HostSettings::windowedFit() const
+{
+    return readFit(m_configGroup, "windowedFit");
+}
+
+void HostSettings::setWindowedFit(Fit fit)
+{
+    m_configGroup.writeEntry("windowedFit", int(fit));
+}
+
 int HostSettings::zoomFactor() const
 {
     return m_configGroup.readEntry("zoomFactor", 100);
