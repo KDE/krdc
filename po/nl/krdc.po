@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:05+0000\n"
-"PO-Revision-Date: 2026-12-03 17:35+0100\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
+"PO-Revision-Date: 2026-12-10 16:40+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -147,160 +147,127 @@ msgstr "Toetsenbord"
 #. i18n: ectx: property (text), widget (QLabel, keyboardLabel)
 #: config/general.ui:153
 #, kde-format
-msgid "Shortcuts are sent to the remote desktop while it has focus."
-msgstr ""
-"Sneltoetsen worden naar het externe bureaublad verzonden wanneer dit de "
-"focus heeft."
-
-#. i18n: ectx: property (text), widget (QLabel, systemShortcutsLabel)
-#: config/general.ui:163
-#, kde-format
-msgid "Send system shortcuts like Alt+Tab:"
-msgstr "Systeem-sneltoetsen zoals Alt+Tab verzenden:"
-
-#. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:173
-#, kde-format
 msgid ""
-"Also send desktop shortcuts such as Alt+Tab or Meta. Your system may still "
-"keep some for itself."
+"While the remote desktop has focus, every key goes to it, including "
+"shortcuts such as Alt+Tab."
 msgstr ""
-"Verstuur ook sneltoetsen zoals Alt+Tab of Meta. Het is mogelijk dat uw "
-"systeem sommige daarvan voor eigen gebruik reserveert."
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:177
-#, kde-format
-msgid "Never"
-msgstr "Nooit"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:182
-#, kde-format
-msgid "Only in full screen mode"
-msgstr "Alleen in modus Volledig scherm"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:187
-#, kde-format
-msgid "Always"
-msgstr "Altijd"
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
-#: config/general.ui:195
+#: config/general.ui:163
 #, kde-format
 msgid "Host key:"
 msgstr "Host-toets"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:205
-#, kde-format
+#: config/general.ui:173
+#, fuzzy, kde-format
+#| msgid ""
+#| "Press this key to use the next shortcut on this computer. Combined with "
+#| "other keys it works as normal."
 msgid ""
-"Press this key to use the next shortcut on this computer. Combined with "
-"other keys it works as normal."
+"Tap this key to switch the keyboard between the remote desktop and this "
+"computer. Combined with other keys it works as normal."
 msgstr ""
 "Druk op deze toets om de volgende snelkoppeling op deze computer te "
 "gebruiken. In combinatie met andere toetsen werkt de toets zoals "
 "gebruikelijk."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:209 core/remoteview.cpp:56
+#: config/general.ui:177 core/remoteview.cpp:56
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Ctrl rechts"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:214 core/remoteview.cpp:57
+#: config/general.ui:182 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Alt"
 msgstr "Alt rechts"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:219 core/remoteview.cpp:58
+#: config/general.ui:187 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Meta"
 msgstr "Meta rechts"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:224
+#: config/general.ui:192
 #, kde-format
 msgctxt "@item:inlistbox no host key"
 msgid "None"
 msgstr "Geen"
 
 #. i18n: ectx: property (title), widget (QGroupBox, tabGroupBox)
-#: config/general.ui:235
+#: config/general.ui:203
 #, kde-format
 msgid "Tab Settings"
 msgstr "Tabinstellingen"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowTabBar)
-#: config/general.ui:241
+#: config/general.ui:209
 #, kde-format
 msgid "Always show tab bar"
 msgstr "Tabbladbalk altijd tonen"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_TabCloseButton)
-#: config/general.ui:248
+#: config/general.ui:216
 #, kde-format
 msgid "Show close button on tabs"
 msgstr "Toon de sluitknop op de tabblad"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_TabMiddleClick)
-#: config/general.ui:255
+#: config/general.ui:223
 #, kde-format
 msgid "Middle-click on a tab closes it"
 msgstr "Een tab sluit met de midden-klik erop"
 
 #. i18n: ectx: property (text), widget (QLabel, tabOrientationLabel)
-#: config/general.ui:264
+#: config/general.ui:232
 #, kde-format
 msgid "Tab position:"
 msgstr "Tabbladpositie:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:272
+#: config/general.ui:240
 #, kde-format
 msgid "Top"
 msgstr "Boven"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:277
+#: config/general.ui:245
 #, kde-format
 msgid "Bottom"
 msgstr "Onder"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:282
+#: config/general.ui:250
 #, kde-format
 msgid "Left"
 msgstr "Links"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:287
+#: config/general.ui:255
 #, kde-format
 msgid "Right"
 msgstr "Rechts"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "Configureren…"
+msgstr "&Configureren…"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "Verwijderen"
+msgstr "Ve&rwijderen"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
-#: mainwindow.cpp:1418
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:724 mainwindow.cpp:1502
+#: mainwindow.cpp:1518
 #, kde-format
 msgid "Unusable URL"
 msgstr "Onbruikbaar URL-adres"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1418
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1518
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "De geselecteerde host kan niet worden afgehandeld."
@@ -401,19 +368,16 @@ msgid "Information"
 msgstr "Informatie"
 
 #: connectionstatuswidget.cpp:217
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr "Diagnostische informatie kopiëren"
+msgstr "&Diagnostische informatie kopiëren"
 
 #: connectionstatuswidget.cpp:251
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Schermafdruk naar klembord kopiëren"
+msgstr "Gekopieerd naar klembord"
 
 #: connectionstatuswidget.cpp:260
 #, kde-format
@@ -428,12 +392,10 @@ msgid "Connecting to %1"
 msgstr "Verbinden met %1"
 
 #: connectionstatuswidget.cpp:277
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
-msgstr "Annuleren"
+msgstr "&Annuleren"
 
 #: connectionstatuswidget.cpp:338
 #, kde-format
@@ -586,12 +548,10 @@ msgid "Connection to %1 interrupted"
 msgstr "Verbinding met %1 onderbroken"
 
 #: connectionstatuswidget.cpp:576
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "Verbinding verbreken"
+msgstr "Verbinding &verbreken"
 
 #: connectionstatuswidget.cpp:586
 #, kde-format
@@ -618,60 +578,46 @@ msgid "Could not connect to %1"
 msgstr "Kon niet verbinden met %1"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Opnieuw verbinden"
+msgstr "&Opnieuw verbinden"
 
 #: connectionstatuswidget.cpp:676
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "Opnieuw verbinden"
+msgstr "Opnieuw &verbinden"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "Adres bewerken"
+msgstr "&Adres bewerken"
 
 #: connectionstatuswidget.cpp:685
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
-msgstr "Host-instellingen bewerken…"
+msgstr "&Host-instellingen bewerken…"
 
 #: connectionstatuswidget.cpp:687
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "Tabblad sluiten"
+msgstr "&Tabblad sluiten"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
-msgstr "Details tonen"
+msgstr "Details &tonen"
 
 #: connectionstatuswidget.cpp:725
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
-msgstr "Details verbergen"
+msgstr "Details ver&bergen"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1044,41 +990,34 @@ msgstr ""
 "Merk op dat instellingen mogelijk alleen van toepassing zijn bij het de "
 "volgende keer verbinden met deze host."
 
-#: core/hostpreferences.cpp:324 mainwindow.cpp:2191
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#: core/hostpreferences.cpp:324 mainwindow.cpp:2332
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "Verbinden"
+msgstr "Verbinde&n"
 
 #: core/hostpreferences.cpp:338
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "Naa&m:"
 
 #: core/hostpreferences.cpp:344
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr "URL:"
+msgstr "&URL:"
 
 #: core/hostpreferences.cpp:386
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "Dit dialoogvenster opnieuw tonen voor deze host"
+msgstr "Dit dialoogvenster opnieuw &tonen voor deze host"
 
 #: core/hostpreferences.cpp:410
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "Alle instellingen…"
+msgstr "&Alle instellingen…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1086,50 +1025,44 @@ msgstr "Alle instellingen…"
 msgid "Sessions"
 msgstr "Sessies"
 
-#. i18n: ectx: label, entry (SystemShortcuts), group (General)
-#: core/krdc.kcfg:31
-#, kde-format
-msgid "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
-msgstr ""
-"Wanneer sneltoetsen zoals Alt+Tab naar het externe bureaublad worden "
-"verstuurd."
-
 #. i18n: ectx: label, entry (HostKey), group (General)
-#: core/krdc.kcfg:40
-#, kde-format
-msgid "Key that releases the keyboard from the remote desktop."
+#: core/krdc.kcfg:31
+#, fuzzy, kde-format
+#| msgid "Key that releases the keyboard from the remote desktop."
+msgid ""
+"Key that switches the keyboard between the remote desktop and this computer."
 msgstr "Toets die het toetsenbord loskoppelt van het externe bureaublad."
 
-#: core/remoteview.cpp:1044
+#: core/remoteview.cpp:1045
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Voer het SSH-wachtwoord in."
 
-#: core/remoteview.cpp:1065
+#: core/remoteview.cpp:1066
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "De SSH-tunnel op poort %1 kon niet worden opgezet."
 
-#: core/remoteview.cpp:1068
+#: core/remoteview.cpp:1069
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH-server niet bereikbaar"
 
-#: core/remoteview.cpp:1069
+#: core/remoteview.cpp:1070
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "De SSH-server weigerde een verbinding op poort %1."
 
-#: core/remoteview.cpp:1071
+#: core/remoteview.cpp:1072
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Zorg ervoor dat de SSH-server actief is en luistert op poort %1."
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1073
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1137,31 +1070,31 @@ msgid ""
 msgstr ""
 "Controleer de hostnaam en of de computer vanuit dit netwerk bereikbaar is."
 
-#: core/remoteview.cpp:1073
+#: core/remoteview.cpp:1074
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Controleer of er geen firewall is die SSH-verbindingen blokkeert."
 
-#: core/remoteview.cpp:1077
+#: core/remoteview.cpp:1078
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH-aanmelding is mislukt"
 
-#: core/remoteview.cpp:1078
+#: core/remoteview.cpp:1079
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "De SSH-server heeft de aanmelding niet geaccepteerd."
 
-#: core/remoteview.cpp:1079
+#: core/remoteview.cpp:1080
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "De SSH-server heeft de aanmelding voor “%1” niet geaccepteerd."
 
-#: core/remoteview.cpp:1081
+#: core/remoteview.cpp:1082
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1169,7 +1102,7 @@ msgstr ""
 "Controleer de SSH-gebruikersnaam in de hostinstellingen, evenals het "
 "wachtwoord."
 
-#: core/remoteview.cpp:1082
+#: core/remoteview.cpp:1083
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1180,7 +1113,7 @@ msgstr ""
 "SSH-agent met `ssh-add` en zorg ervoor dat deze op de server is "
 "geautoriseerd."
 
-#: core/remoteview.cpp:1083
+#: core/remoteview.cpp:1084
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1189,7 +1122,7 @@ msgstr ""
 "Als de SSH-server geen aanmelden met wachtwoord toestaat, stel dan "
 "authenticatie via sleutels in."
 
-#: core/remoteview.cpp:1087
+#: core/remoteview.cpp:1088
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1197,7 +1130,7 @@ msgstr ""
 "Er kon op deze computer geen vrije lokale poort worden geopend voor de "
 "tunnel."
 
-#: core/remoteview.cpp:1089
+#: core/remoteview.cpp:1090
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1255,38 +1188,34 @@ msgid "Tunnel via loopback address"
 msgstr "Tunnel via loopback-adres"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Address Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Adresbalk"
+msgstr "Werkbalk verplaatsen"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "&Boven"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "Onder"
+msgstr "&Onder"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "Links"
+msgstr "&Links"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "Rechts"
+msgstr "&Rechts"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1404,114 +1333,117 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "URL-adressen om mee te verbinden na het opstarten"
 
-#: mainwindow.cpp:108
+#: mainwindow.cpp:109
 #, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr "Bureaubladen op afstand"
 
-#: mainwindow.cpp:182
+#: mainwindow.cpp:183
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:184
-#, kde-format
+#: mainwindow.cpp:185
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid ""
+#| "In a remote desktop session, the shortcut goes to the remote desktop."
 msgctxt "@info:tooltip"
-msgid "In a remote desktop session, the shortcut goes to the remote desktop."
+msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr ""
 "In een bureaubladsessie op afstand gaat de snelkoppeling naar het bureaublad "
 "op afstand."
 
-#: mainwindow.cpp:185
-#, kde-format
+#: mainwindow.cpp:186
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+#| msgid "In a remote desktop session, press %1 first."
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-msgid "In a remote desktop session, press %1 first."
+msgid "While the remote desktop has focus, tap %1 first."
 msgstr "In een bureaubladsessie op afstand, druk eerst op %1."
 
-#: mainwindow.cpp:236
-#, fuzzy, kde-format
-#| msgid "Connection"
+#: mainwindow.cpp:298
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "Verbinding"
+msgstr "Verbindingstabbladen"
 
-#: mainwindow.cpp:258
+#: mainwindow.cpp:327
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Verbinding met bureaublad op afstand gestart"
 
-#: mainwindow.cpp:263 mainwindow.cpp:283 mainwindow.cpp:2147
-#: mainwindow.cpp:2251
+#: mainwindow.cpp:332 mainwindow.cpp:352 mainwindow.cpp:2288
+#: mainwindow.cpp:2392
 #, kde-format
 msgid "New Connection"
 msgstr "Nieuwe verbinding"
 
-#: mainwindow.cpp:291
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#: mainwindow.cpp:360
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Ga naar adres"
 
-#: mainwindow.cpp:312
+#: mainwindow.cpp:381
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Volgend tabblad"
 
-#: mainwindow.cpp:314
+#: mainwindow.cpp:383
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Vorig tabblad"
 
-#: mainwindow.cpp:329
+#: mainwindow.cpp:398
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Focus op volgend gebied"
 
-#: mainwindow.cpp:330
+#: mainwindow.cpp:399
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Focus op vorig gebied"
 
-#: mainwindow.cpp:333
+#: mainwindow.cpp:402
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Focus op sessiebesturing"
 
-#: mainwindow.cpp:342
+#: mainwindow.cpp:411
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Schermafdruk naar klembord kopiëren"
 
-#: mainwindow.cpp:343
+#: mainwindow.cpp:412
 #, kde-format
 msgid "Screenshot"
 msgstr "Schermafdruk"
 
-#: mainwindow.cpp:358
+#: mainwindow.cpp:427
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Schermvullend venster minimaliseren"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:428
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Minimaliseren"
 
-#: mainwindow.cpp:366
+#: mainwindow.cpp:435
 #, kde-format
 msgid "View Only"
 msgstr "Alleen kijken"
 
-#: mainwindow.cpp:368
+#: mainwindow.cpp:437
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
@@ -1519,97 +1451,99 @@ msgstr ""
 "Bekijk het bureaublad op afstand zonder toetsenbord- of muisinvoer te "
 "verzenden"
 
-#: mainwindow.cpp:373
+#: mainwindow.cpp:442
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Delen van klembord"
 
-#: mainwindow.cpp:375
+#: mainwindow.cpp:444
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "Deel het klembord tussen deze computer en het bureaublad op afstand"
 
-#: mainwindow.cpp:379 mainwindow.cpp:1856
+#: mainwindow.cpp:448 mainwindow.cpp:1991
 #, kde-format
 msgid "Disconnect"
 msgstr "Verbinding verbreken"
 
-#: mainwindow.cpp:387
+#: mainwindow.cpp:456
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Lokale muisaanwijzer tonen"
 
-#: mainwindow.cpp:388
+#: mainwindow.cpp:457
 #, kde-format
 msgid "Local Cursor"
 msgstr "Lokale muisaanwijzer"
 
-#: mainwindow.cpp:394
+#: mainwindow.cpp:463
 #, kde-format
 msgid "Fit to Window"
 msgstr "Passend in venster"
 
-#: mainwindow.cpp:395
+#: mainwindow.cpp:464
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
 msgstr "Schaal het bureaublad op afstand zodat het in het venster past"
 
-#: mainwindow.cpp:407
+#: mainwindow.cpp:476
 #, kde-format
 msgid "Zoom In"
 msgstr "Inzoomen"
 
-#: mainwindow.cpp:411
+#: mainwindow.cpp:480
 #, kde-format
 msgid "Zoom Out"
 msgstr "Uitzoomen"
 
-#: mainwindow.cpp:417
+#: mainwindow.cpp:486
 #, kde-format
 msgid "Actual Size"
 msgstr "Werkelijke grootte"
 
-#: mainwindow.cpp:424
+#: mainwindow.cpp:493
 #, kde-format
 msgid "Zoom"
 msgstr "Zoomen"
 
-#: mainwindow.cpp:437
-#, kde-format
-msgid "Send Shortcuts to Remote Desktop"
+#: mainwindow.cpp:506
+#, fuzzy, kde-format
+#| msgid "Send Shortcuts to Remote Desktop"
+msgid "Send Keyboard to Remote Desktop"
 msgstr "Sneltoetsen verzenden naar het bureaublad op afstand"
 
-#: mainwindow.cpp:438
-#, kde-format
+#: mainwindow.cpp:507
+#, fuzzy, kde-format
+#| msgid "Keyboard"
 msgctxt "@action:button"
-msgid "Capture Shortcuts"
-msgstr "Vang sneltoetsen"
+msgid "Keyboard"
+msgstr "Toetsenbord"
 
-#: mainwindow.cpp:456
+#: mainwindow.cpp:527
 #, kde-format
 msgid "Send Key Combination"
 msgstr "Stuur toetsencombinatie"
 
-#: mainwindow.cpp:457
+#: mainwindow.cpp:528
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr "Toetsen verzenden"
 
-#: mainwindow.cpp:463
+#: mainwindow.cpp:534
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "%1 verzenden"
 
-#: mainwindow.cpp:475
+#: mainwindow.cpp:546
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "Tekst in klembord typen"
 
-#: mainwindow.cpp:476
+#: mainwindow.cpp:547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1619,22 +1553,22 @@ msgstr ""
 "Typ de tekst die op het klembord staat, voor inlogschermen en andere "
 "situaties waarin plakken niet werkt"
 
-#: mainwindow.cpp:486
+#: mainwindow.cpp:557
 #, kde-format
 msgid "Virtual Terminal"
 msgstr "Virtuele terminal"
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:565
 #, kde-format
 msgid "Host Settings…"
 msgstr "Host-instellingen…"
 
-#: mainwindow.cpp:508
+#: mainwindow.cpp:579
 #, kde-format
 msgid "Bookmarks"
 msgstr "Bladwijzers"
 
-#: mainwindow.cpp:622
+#: mainwindow.cpp:683
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1644,12 +1578,12 @@ msgstr ""
 "Het bestand is mogelijk beschadigd of heeft een indeling die niet door KRDC "
 "wordt ondersteund."
 
-#: mainwindow.cpp:623
+#: mainwindow.cpp:684
 #, kde-format
 msgid "Load failed"
 msgstr "Laden is mislukt"
 
-#: mainwindow.cpp:630
+#: mainwindow.cpp:691
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1661,12 +1595,12 @@ msgstr ""
 "Gebruik de notatie [gebruikersnaam@]host[:poort], bijvoorbeeld: "
 "user@192.168.1.10:5900"
 
-#: mainwindow.cpp:632
+#: mainwindow.cpp:693
 #, kde-format
 msgid "Malformed URL"
 msgstr "Ongeldig URL-adres"
 
-#: mainwindow.cpp:662
+#: mainwindow.cpp:723
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1675,296 +1609,286 @@ msgstr ""
 "Geen enkele geïnstalleerde plug-in kan het “%1”-protocol verwerken.\n"
 "Ondersteunde protocollen: %2"
 
-#: mainwindow.cpp:894
+#: mainwindow.cpp:959
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Verbindt met %1"
 
-#: mainwindow.cpp:898
+#: mainwindow.cpp:963
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Authenticeert op %1"
 
-#: mainwindow.cpp:902
+#: mainwindow.cpp:967
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Bereidt verbinding naar %1 voor"
 
-#: mainwindow.cpp:906
+#: mainwindow.cpp:971
 #, kde-format
 msgid "Connected to %1"
 msgstr "Verbonden met %1"
 
-#: mainwindow.cpp:918
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
-msgctxt "@info"
-msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
-msgstr ""
-"Snelkoppelingen verwijzen naar het externe bureaublad. Druk op %1 om er een "
-"op deze computer te gebruiken."
-
-#: mainwindow.cpp:920
-#, kde-format
-msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
-msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
-msgstr ""
-
-#: mainwindow.cpp:924
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
-msgctxt "@info"
-msgid "Shortcuts go to the remote desktop."
-msgstr "Sneltoetsen verzenden naar het bureaublad op afstand"
-
-#: mainwindow.cpp:925
-#, kde-format
-msgctxt "@info %1 is a key such as Right Ctrl"
-msgid "Tap %1 to use a shortcut on this computer."
-msgstr ""
-
-#: mainwindow.cpp:964
+#: mainwindow.cpp:1007
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Schermafdruk gekopieerd naar het klembord."
 
-#: mainwindow.cpp:1069
+#: mainwindow.cpp:1120
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Volledig scherm verlaten"
 
-#: mainwindow.cpp:1070
+#: mainwindow.cpp:1121
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Volledig scherm verlaten"
 
-#: mainwindow.cpp:1073
+#: mainwindow.cpp:1124
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Modus Volledig scherm"
 
-#: mainwindow.cpp:1074
+#: mainwindow.cpp:1125
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Volledig scherm"
 
-#: mainwindow.cpp:1402
+#: mainwindow.cpp:1236
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "Keyboard released for one shortcut. Click the remote desktop to cancel."
+msgctxt "@info"
+msgid "Keys go to this computer. Click the remote desktop to send keys to it."
+msgstr ""
+"Toetsenbord vrijgegeven voor een sneltoets. Klik op het extern bureaublad om "
+"dit te annuleren."
+
+#: mainwindow.cpp:1238
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Keyboard released for one shortcut. Press %1 or click the remote desktop "
+#| "to cancel."
+msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+msgid ""
+"Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
+"it."
+msgstr ""
+"Toetsenbord vrijgegeven voor één sneltoets. Druk op %1 of klik op het extern "
+"bureaublad om te annuleren."
+
+#: mainwindow.cpp:1246
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+msgstr ""
+"Snelkoppelingen gaan naar het bureaublad op afstand. Klik om er één op deze "
+"computer te gebruiken."
+
+#: mainwindow.cpp:1253
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
+#| "computer."
+msgctxt "@info %1 is a shortcut"
+msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
+msgstr ""
+"Snelkoppelingen gaan naar het bureaublad op afstand. Klik of druk op %1 om "
+"er één op deze computer te gebruiken."
+
+#: mainwindow.cpp:1255
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid ""
+#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+msgctxt "@info"
+msgid ""
+"Keys go to the remote desktop. Click outside it to use them on this computer."
+msgstr ""
+"Snelkoppelingen gaan naar het bureaublad op afstand. Klik om er één op deze "
+"computer te gebruiken."
+
+#: mainwindow.cpp:1502
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr ""
 "Het invoerde adres kon niet worden afgehandeld door dit type verbinding."
 
-#: mainwindow.cpp:1454
-#, fuzzy, kde-format
-#| msgid "Connect"
+#: mainwindow.cpp:1554
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "Verbinden"
+msgstr "Verbi&nden"
 
-#: mainwindow.cpp:1455
-#, fuzzy, kde-format
-#| msgid "Rename…"
+#: mainwindow.cpp:1555
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "Hernoemen…"
+msgstr "He&rnoemen…"
 
-#: mainwindow.cpp:1457 mainwindow.cpp:1621
-#, fuzzy, kde-format
-#| msgid "Host Settings…"
+#: mainwindow.cpp:1557 mainwindow.cpp:1741
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "Host-instellingen…"
+msgstr "&Host-instellingen…"
 
-#: mainwindow.cpp:1460
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Favorite"
+#: mainwindow.cpp:1560
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr "Favoriet"
+msgstr "&Favoriet"
 
-#: mainwindow.cpp:1464
-#, fuzzy, kde-format
-#| msgid "Delete"
+#: mainwindow.cpp:1564
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "Verwijderen"
+msgstr "Verwij&deren"
 
-#: mainwindow.cpp:1480
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Rename %1"
 msgstr "%1 hernoemen"
 
-#: mainwindow.cpp:1480
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1 hernoemen naar"
 
-#: mainwindow.cpp:1489
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Wilt u %1 verwijderen?"
 
-#: mainwindow.cpp:1489
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Delete %1"
 msgstr "%1 verwijderen"
 
-#: mainwindow.cpp:1498
+#: mainwindow.cpp:1598
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "Sorteren &op"
 
-#: mainwindow.cpp:1516
+#: mainwindow.cpp:1616
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "Aflopen&d"
 
-#: mainwindow.cpp:1522
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Columns"
+#: mainwindow.cpp:1622
+#, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr "Kolommen"
+msgstr "&Kolommen"
 
-#: mainwindow.cpp:1618
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#: mainwindow.cpp:1738
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "Bladwijzer toevoegen"
+msgstr "&Bladwijzer toevoegen"
 
-#: mainwindow.cpp:1638
+#: mainwindow.cpp:1758
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Tabblad naar &achter"
 
-#: mainwindow.cpp:1639
+#: mainwindow.cpp:1759
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Tabblad naar &voren"
 
-#: mainwindow.cpp:1641
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#: mainwindow.cpp:1761
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "Tabblad sluiten"
+msgstr "Tabblad &sluiten"
 
-#: mainwindow.cpp:1684
-#, kde-format
+#: mainwindow.cpp:1817
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Shortcuts go to the remote desktop."
 msgctxt "@info"
-msgid "Keyboard released for one shortcut. Click the remote desktop to cancel."
-msgstr ""
-"Toetsenbord vrijgegeven voor een sneltoets. Klik op het extern bureaublad om "
-"dit te annuleren."
+msgid "Type or click to send keys to the remote desktop."
+msgstr "Sneltoetsen gaan naar het externe bureaublad."
 
-#: mainwindow.cpp:1686
-#, kde-format
+#: mainwindow.cpp:1818
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Shortcuts go to the remote desktop."
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-msgid ""
-"Keyboard released for one shortcut. Press %1 or click the remote desktop to "
-"cancel."
-msgstr ""
-"Toetsenbord vrijgegeven voor één sneltoets. Druk op %1 of klik op het extern "
-"bureaublad om te annuleren."
+msgid "Tap %1, type or click to send keys to the remote desktop."
+msgstr "Sneltoetsen gaan naar het externe bureaublad."
 
-#: mainwindow.cpp:1756
+#: mainwindow.cpp:1891
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Passend"
 
-#: mainwindow.cpp:1757
+#: mainwindow.cpp:1892
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1759
+#: mainwindow.cpp:1894
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Zoomen: %1"
 
-#: mainwindow.cpp:1774
+#: mainwindow.cpp:1909
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Besturing van sessie in volledig scherm"
 
-#: mainwindow.cpp:1781
+#: mainwindow.cpp:1916
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Werkbalk zichtbaar houden"
 
-#: mainwindow.cpp:1787
-#, fuzzy, kde-format
-#| msgid "Connection"
+#: mainwindow.cpp:1922
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "Verbinding"
+msgstr "Verbindingstabbladen"
 
-#: mainwindow.cpp:1859
+#: mainwindow.cpp:1994
 #, kde-format
 msgid "Close Tab"
 msgstr "Tabblad sluiten"
 
-#: mainwindow.cpp:1893
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
-msgstr ""
-"Snelkoppelingen gaan naar het bureaublad op afstand. Klik om er één op deze "
-"computer te gebruiken."
-
-#: mainwindow.cpp:1895
-#, kde-format
-msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-msgid ""
-"Shortcuts go to the remote desktop. Click or press %1 to use one on this "
-"computer."
-msgstr ""
-"Snelkoppelingen gaan naar het bureaublad op afstand. Klik of druk op %1 om "
-"er één op deze computer te gebruiken."
-
-#: mainwindow.cpp:1898
-#, kde-format
+#: mainwindow.cpp:2031
+#, fuzzy, kde-format
+#| msgid "Shortcuts are sent to the remote desktop while it has focus."
 msgctxt "@info:tooltip"
 msgid ""
-"The next shortcut works on this computer. Click to send shortcuts to the "
-"remote desktop again."
+"Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
+"while it has focus"
 msgstr ""
-"De volgende sneltoets werkt op deze computer. Klik hier om sneltoetsen "
-"opnieuw naar het bureaublad op afstand te verzenden."
+"Sneltoetsen worden naar het externe bureaublad verzonden wanneer dit de "
+"focus heeft."
 
-#: mainwindow.cpp:1900
-#, kde-format
-msgctxt "@info:tooltip"
-msgid ""
-"Send shortcuts such as Ctrl+C to the remote desktop instead of this "
-"application"
-msgstr ""
-"Sneltoetsen zoals Ctrl+C verzenden naar het bureaublad op afstand in plaats "
-"van naar deze toepassing"
-
-#: mainwindow.cpp:1919
+#: mainwindow.cpp:2050
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "Het klembord bevat geen tekst."
 
-#: mainwindow.cpp:1927
+#: mainwindow.cpp:2058
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1980,19 +1904,19 @@ msgstr[1] ""
 "De tekst bevat %1 regels. Bij het typen ervan wordt na elke regel op Enter "
 "gedrukt, waardoor opdrachten kunnen worden uitgevoerd."
 
-#: mainwindow.cpp:1930
+#: mainwindow.cpp:2061
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "Tekst in klembord typen"
 
-#: mainwindow.cpp:1931
+#: mainwindow.cpp:2062
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Text typen"
 
-#: mainwindow.cpp:1946
+#: mainwindow.cpp:2077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2008,35 +1932,34 @@ msgstr[1] ""
 "%1 tekens konden niet worden getypt, omdat het bureaublad op afstand "
 "hiervoor geen toeten heeft."
 
-#: mainwindow.cpp:2017
+#: mainwindow.cpp:2148
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Wilt u KDE Remote Desktop Client afsluiten?"
 
-#: mainwindow.cpp:2018
+#: mainwindow.cpp:2149
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Afsluiten bevestigen"
 
-#: mainwindow.cpp:2171
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#: mainwindow.cpp:2312
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "Verbinden met:"
+msgstr "Verbinden me&t:"
 
-#: mainwindow.cpp:2173
+#: mainwindow.cpp:2314
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protocol"
 
-#: mainwindow.cpp:2178
+#: mainwindow.cpp:2319
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Typ hier om te verbinden naar een adres en de lijst te filteren."
 
-#: mainwindow.cpp:2189
+#: mainwindow.cpp:2330
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2045,37 +1968,35 @@ msgstr ""
 "Type hier een IP-adres of DNS-naam. Wis de regel om een lijst met "
 "verbindingensmethoden te krijgen."
 
-#: mainwindow.cpp:2192
+#: mainwindow.cpp:2333
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Met het adres verbinden"
 
-#: mainwindow.cpp:2284
+#: mainwindow.cpp:2425
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Bureaubladen op afstand"
 
-#: mainwindow.cpp:2312
+#: mainwindow.cpp:2453
 #, kde-format
 msgid "Filter"
 msgstr "Filter"
 
-#: mainwindow.cpp:2313
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Remote desktops"
+#: mainwindow.cpp:2454
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Bureaubladen op afstand"
+msgstr "Externe bureaubladen filteren"
 
-#: mainwindow.cpp:2377
+#: mainwindow.cpp:2518
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "De externe computer is mogelijk afgesloten of opnieuw opgestart."
 
-#: mainwindow.cpp:2381
+#: mainwindow.cpp:2522
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -3330,7 +3251,7 @@ msgstr ""
 "Controleer of deze gebruiker zich mag aanmelden op de externe computer en of "
 "de sessie niet in gebruik is."
 
-#: rdp/rdpview.cpp:1038
+#: rdp/rdpview.cpp:1032
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3906,6 +3827,70 @@ msgid ""
 msgstr ""
 "<html>Voer hier het adres in.<br /><i>Voorbeeld: vncserver:1 (hostnaam:"
 "poort / scherm)</i></html>"
+
+#~ msgid "Send system shortcuts like Alt+Tab:"
+#~ msgstr "Systeem-sneltoetsen zoals Alt+Tab verzenden:"
+
+#~ msgid ""
+#~ "Also send desktop shortcuts such as Alt+Tab or Meta. Your system may "
+#~ "still keep some for itself."
+#~ msgstr ""
+#~ "Verstuur ook sneltoetsen zoals Alt+Tab of Meta. Het is mogelijk dat uw "
+#~ "systeem sommige daarvan voor eigen gebruik reserveert."
+
+#~ msgid "Never"
+#~ msgstr "Nooit"
+
+#~ msgid "Only in full screen mode"
+#~ msgstr "Alleen in modus Volledig scherm"
+
+#~ msgid "Always"
+#~ msgstr "Altijd"
+
+#~ msgid ""
+#~ "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+#~ msgstr ""
+#~ "Wanneer sneltoetsen zoals Alt+Tab naar het externe bureaublad worden "
+#~ "verstuurd."
+
+#~ msgctxt "@action:button"
+#~ msgid "Capture Shortcuts"
+#~ msgstr "Vang sneltoetsen"
+
+#~| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#~| msgid ""
+#~| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#~ msgctxt "@info"
+#~ msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
+#~ msgstr ""
+#~ "Snelkoppelingen gaan naar het externe bureaublad. Druk op %1 besturing "
+#~ "van KRDC."
+
+#~ msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
+#~ msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
+#~ msgstr ""
+#~ "Tik op %1 om een ​​lokale sneltoets te gebruiken, zoals %2 om de focus naar "
+#~ "de bedieningselementen van KRDC te verplaatsen."
+
+#~ msgctxt "@info %1 is a key such as Right Ctrl"
+#~ msgid "Tap %1 to use a shortcut on this computer."
+#~ msgstr "Tik op %1 om een ​​snelkoppeling op deze computer te gebruiken."
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "The next shortcut works on this computer. Click to send shortcuts to the "
+#~ "remote desktop again."
+#~ msgstr ""
+#~ "De volgende sneltoets werkt op deze computer. Klik hier om sneltoetsen "
+#~ "opnieuw naar het bureaublad op afstand te verzenden."
+
+#~ msgctxt "@info:tooltip"
+#~ msgid ""
+#~ "Send shortcuts such as Ctrl+C to the remote desktop instead of this "
+#~ "application"
+#~ msgstr ""
+#~ "Sneltoetsen zoals Ctrl+C verzenden naar het bureaublad op afstand in "
+#~ "plaats van naar deze toepassing"
 
 #~ msgctxt "@info"
 #~ msgid "Diagnostic information copied to the clipboard"

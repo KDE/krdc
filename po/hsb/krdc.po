@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: desktop_kdebase\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-09 01:05+0000\n"
+"POT-Creation-Date: 2026-12-11 01:05+0000\n"
 "PO-Revision-Date: 2008-11-06 22:08+0100\n"
 "Last-Translator: Eduard Werner <edi.werner@gmx.de>\n"
 "Language-Team: en_US <kde-i18n-doc@lists.kde.org>\n"
@@ -141,134 +141,103 @@ msgstr "Tastaturowy &Layout:"
 #. i18n: ectx: property (text), widget (QLabel, keyboardLabel)
 #: config/general.ui:153
 #, kde-format
-msgid "Shortcuts are sent to the remote desktop while it has focus."
-msgstr ""
-
-#. i18n: ectx: property (text), widget (QLabel, systemShortcutsLabel)
-#: config/general.ui:163
-#, kde-format
-msgid "Send system shortcuts like Alt+Tab:"
-msgstr ""
-
-#. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:173
-#, kde-format
 msgid ""
-"Also send desktop shortcuts such as Alt+Tab or Meta. Your system may still "
-"keep some for itself."
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:177
-#, kde-format
-msgid "Never"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:182
-#, fuzzy, kde-format
-#| msgid "Switch to Full Screen Mode"
-msgid "Only in full screen mode"
-msgstr "Na cyłu wobrazowku"
-
-#. i18n: ectx: property (text), item, widget (QComboBox, kcfg_SystemShortcuts)
-#: config/general.ui:187
-#, kde-format
-msgid "Always"
+"While the remote desktop has focus, every key goes to it, including "
+"shortcuts such as Alt+Tab."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
-#: config/general.ui:195
+#: config/general.ui:163
 #, kde-format
 msgid "Host key:"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:205
+#: config/general.ui:173
 #, kde-format
 msgid ""
-"Press this key to use the next shortcut on this computer. Combined with "
-"other keys it works as normal."
+"Tap this key to switch the keyboard between the remote desktop and this "
+"computer. Combined with other keys it works as normal."
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:209 core/remoteview.cpp:56
+#: config/general.ui:177 core/remoteview.cpp:56
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Ctrl"
 msgstr "Naprawo"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:214 core/remoteview.cpp:57
+#: config/general.ui:182 core/remoteview.cpp:57
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Alt"
 msgstr "Naprawo"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:219 core/remoteview.cpp:58
+#: config/general.ui:187 core/remoteview.cpp:58
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Meta"
 msgstr "Naprawo"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:224
+#: config/general.ui:192
 #, kde-format
 msgctxt "@item:inlistbox no host key"
 msgid "None"
 msgstr ""
 
 #. i18n: ectx: property (title), widget (QGroupBox, tabGroupBox)
-#: config/general.ui:235
+#: config/general.ui:203
 #, kde-format
 msgid "Tab Settings"
 msgstr "Nastajenja jězdnikow"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowTabBar)
-#: config/general.ui:241
+#: config/general.ui:209
 #, kde-format
 msgid "Always show tab bar"
 msgstr "Jězdniki přeco pokazać"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_TabCloseButton)
-#: config/general.ui:248
+#: config/general.ui:216
 #, kde-format
 msgid "Show close button on tabs"
 msgstr "Knefl za začinjenje na jězdniku pokazać"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_TabMiddleClick)
-#: config/general.ui:255
+#: config/general.ui:223
 #, kde-format
 msgid "Middle-click on a tab closes it"
 msgstr "Srjedźanski klik na jězdnik jón začini"
 
 #. i18n: ectx: property (text), widget (QLabel, tabOrientationLabel)
-#: config/general.ui:264
+#: config/general.ui:232
 #, kde-format
 msgid "Tab position:"
 msgstr "Pozicija jězdnika:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:272
+#: config/general.ui:240
 #, kde-format
 msgid "Top"
 msgstr "Horjeka"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:277
+#: config/general.ui:245
 #, kde-format
 msgid "Bottom"
 msgstr "Deleka"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:282
+#: config/general.ui:250
 #, kde-format
 msgid "Left"
 msgstr "Nalěwo"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TabPosition)
-#: config/general.ui:287
+#: config/general.ui:255
 #, kde-format
 msgid "Right"
 msgstr "Naprawo"
@@ -285,13 +254,13 @@ msgstr "Připrawić..."
 msgid "&Remove"
 msgstr "Zničić"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:663 mainwindow.cpp:1402
-#: mainwindow.cpp:1418
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:724 mainwindow.cpp:1502
+#: mainwindow.cpp:1518
 #, kde-format
 msgid "Unusable URL"
 msgstr ""
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1418
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1518
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr ""
@@ -1011,7 +980,7 @@ msgstr ""
 "Wopomńće, zo so připrawjenja snano hakle wuskutkuja, hdyž so přichodny raz z "
 "tutym serwerom zwjazaće."
 
-#: core/hostpreferences.cpp:324 mainwindow.cpp:2191
+#: core/hostpreferences.cpp:324 mainwindow.cpp:2332
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:button"
@@ -1049,85 +1018,80 @@ msgstr "Nastajenja"
 msgid "Sessions"
 msgstr "Posedźenja"
 
-#. i18n: ectx: label, entry (SystemShortcuts), group (General)
+#. i18n: ectx: label, entry (HostKey), group (General)
 #: core/krdc.kcfg:31
 #, kde-format
-msgid "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+msgid ""
+"Key that switches the keyboard between the remote desktop and this computer."
 msgstr ""
 
-#. i18n: ectx: label, entry (HostKey), group (General)
-#: core/krdc.kcfg:40
-#, kde-format
-msgid "Key that releases the keyboard from the remote desktop."
-msgstr ""
-
-#: core/remoteview.cpp:1044
+#: core/remoteview.cpp:1045
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr ""
 
-#: core/remoteview.cpp:1065
+#: core/remoteview.cpp:1066
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteview.cpp:1068
+#: core/remoteview.cpp:1069
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr ""
 
-#: core/remoteview.cpp:1069
+#: core/remoteview.cpp:1070
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1071
+#: core/remoteview.cpp:1072
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1073
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
 
-#: core/remoteview.cpp:1073
+#: core/remoteview.cpp:1074
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 
-#: core/remoteview.cpp:1077
+#: core/remoteview.cpp:1078
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr ""
 
-#: core/remoteview.cpp:1078
+#: core/remoteview.cpp:1079
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr ""
 
-#: core/remoteview.cpp:1079
+#: core/remoteview.cpp:1080
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr ""
 
-#: core/remoteview.cpp:1081
+#: core/remoteview.cpp:1082
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteview.cpp:1082
+#: core/remoteview.cpp:1083
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1135,20 +1099,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteview.cpp:1083
+#: core/remoteview.cpp:1084
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteview.cpp:1087
+#: core/remoteview.cpp:1088
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteview.cpp:1089
+#: core/remoteview.cpp:1090
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1343,208 +1307,209 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr ""
 
-#: mainwindow.cpp:108
+#: mainwindow.cpp:109
 #, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr ""
 
-#: mainwindow.cpp:182
+#: mainwindow.cpp:183
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr ""
 
-#: mainwindow.cpp:184
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "In a remote desktop session, the shortcut goes to the remote desktop."
-msgstr ""
-
 #: mainwindow.cpp:185
 #, kde-format
-msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-msgid "In a remote desktop session, press %1 first."
+msgctxt "@info:tooltip"
+msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr ""
 
-#: mainwindow.cpp:236
+#: mainwindow.cpp:186
+#, kde-format
+msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
+msgid "While the remote desktop has focus, tap %1 first."
+msgstr ""
+
+#: mainwindow.cpp:298
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Zwisk"
 
-#: mainwindow.cpp:258
+#: mainwindow.cpp:327
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr ""
 
-#: mainwindow.cpp:263 mainwindow.cpp:283 mainwindow.cpp:2147
-#: mainwindow.cpp:2251
+#: mainwindow.cpp:332 mainwindow.cpp:352 mainwindow.cpp:2288
+#: mainwindow.cpp:2392
 #, kde-format
 msgid "New Connection"
 msgstr "Nowy zwisk"
 
-#: mainwindow.cpp:291
+#: mainwindow.cpp:360
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Kontaktuju so z %1"
 
-#: mainwindow.cpp:312
+#: mainwindow.cpp:381
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr ""
 
-#: mainwindow.cpp:314
+#: mainwindow.cpp:383
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr ""
 
-#: mainwindow.cpp:329
+#: mainwindow.cpp:398
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr ""
 
-#: mainwindow.cpp:330
+#: mainwindow.cpp:399
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr ""
 
-#: mainwindow.cpp:333
+#: mainwindow.cpp:402
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr ""
 
-#: mainwindow.cpp:342
+#: mainwindow.cpp:411
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Fotko wobrazowki do zapisnika kopěrować"
 
-#: mainwindow.cpp:343
+#: mainwindow.cpp:412
 #, kde-format
 msgid "Screenshot"
 msgstr "Fotko wobrazowki"
 
-#: mainwindow.cpp:358
+#: mainwindow.cpp:427
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Wokno z cyłej wobrazowku minimizować"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:428
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr ""
 
-#: mainwindow.cpp:366
+#: mainwindow.cpp:435
 #, kde-format
 msgid "View Only"
 msgstr "Jenož hladać"
 
-#: mainwindow.cpp:368
+#: mainwindow.cpp:437
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
 
-#: mainwindow.cpp:373
+#: mainwindow.cpp:442
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr ""
 
-#: mainwindow.cpp:375
+#: mainwindow.cpp:444
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr ""
 
-#: mainwindow.cpp:379 mainwindow.cpp:1856
+#: mainwindow.cpp:448 mainwindow.cpp:1991
 #, kde-format
 msgid "Disconnect"
 msgstr "Zwisk přetorhnyć"
 
-#: mainwindow.cpp:387
+#: mainwindow.cpp:456
 #, kde-format
 msgid "Show Local Cursor"
 msgstr ""
 
-#: mainwindow.cpp:388
+#: mainwindow.cpp:457
 #, kde-format
 msgid "Local Cursor"
 msgstr ""
 
-#: mainwindow.cpp:394
+#: mainwindow.cpp:463
 #, kde-format
 msgid "Fit to Window"
 msgstr ""
 
-#: mainwindow.cpp:395
+#: mainwindow.cpp:464
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
 msgstr ""
 
-#: mainwindow.cpp:407
+#: mainwindow.cpp:476
 #, kde-format
 msgid "Zoom In"
 msgstr ""
 
-#: mainwindow.cpp:411
+#: mainwindow.cpp:480
 #, kde-format
 msgid "Zoom Out"
 msgstr ""
 
-#: mainwindow.cpp:417
+#: mainwindow.cpp:486
 #, kde-format
 msgid "Actual Size"
 msgstr ""
 
-#: mainwindow.cpp:424
+#: mainwindow.cpp:493
 #, kde-format
 msgid "Zoom"
 msgstr ""
 
-#: mainwindow.cpp:437
+#: mainwindow.cpp:506
 #, kde-format
-msgid "Send Shortcuts to Remote Desktop"
+msgid "Send Keyboard to Remote Desktop"
 msgstr ""
 
-#: mainwindow.cpp:438
-#, kde-format
+#: mainwindow.cpp:507
+#, fuzzy, kde-format
+#| msgid "&Keyboard layout:"
 msgctxt "@action:button"
-msgid "Capture Shortcuts"
-msgstr ""
+msgid "Keyboard"
+msgstr "Tastaturowy &Layout:"
 
-#: mainwindow.cpp:456
+#: mainwindow.cpp:527
 #, kde-format
 msgid "Send Key Combination"
 msgstr ""
 
-#: mainwindow.cpp:457
+#: mainwindow.cpp:528
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr ""
 
-#: mainwindow.cpp:463
+#: mainwindow.cpp:534
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr ""
 
-#: mainwindow.cpp:475
+#: mainwindow.cpp:546
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:476
+#: mainwindow.cpp:547
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1552,35 +1517,35 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:486
+#: mainwindow.cpp:557
 #, kde-format
 msgid "Virtual Terminal"
 msgstr ""
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:565
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgid "Host Settings…"
 msgstr "Nastajenja"
 
-#: mainwindow.cpp:508
+#: mainwindow.cpp:579
 #, kde-format
 msgid "Bookmarks"
 msgstr "Zapołožki"
 
-#: mainwindow.cpp:622
+#: mainwindow.cpp:683
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
 "The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
 
-#: mainwindow.cpp:623
+#: mainwindow.cpp:684
 #, kde-format
 msgid "Load failed"
 msgstr ""
 
-#: mainwindow.cpp:630
+#: mainwindow.cpp:691
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1588,290 +1553,275 @@ msgid ""
 "Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
 
-#: mainwindow.cpp:632
+#: mainwindow.cpp:693
 #, kde-format
 msgid "Malformed URL"
 msgstr ""
 
-#: mainwindow.cpp:662
+#: mainwindow.cpp:723
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
 "Supported protocols: %2"
 msgstr ""
 
-#: mainwindow.cpp:894
+#: mainwindow.cpp:959
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Kontaktuju so z %1"
 
-#: mainwindow.cpp:898
+#: mainwindow.cpp:963
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Přizjewjam so pola %1"
 
-#: mainwindow.cpp:902
+#: mainwindow.cpp:967
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Přihotuju zwisk: %1"
 
-#: mainwindow.cpp:906
+#: mainwindow.cpp:971
 #, kde-format
 msgid "Connected to %1"
 msgstr "Zwisk je %1"
 
-#: mainwindow.cpp:918
-#, kde-format
-msgctxt "@info"
-msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
-msgstr ""
-
-#: mainwindow.cpp:920
-#, kde-format
-msgctxt "@info %1 is a key such as Right Ctrl, %2 is a shortcut"
-msgid "Tap %1 to use a local shortcut, such as %2 to focus KRDC’s controls."
-msgstr ""
-
-#: mainwindow.cpp:924
-#, kde-format
-msgctxt "@info"
-msgid "Shortcuts go to the remote desktop."
-msgstr ""
-
-#: mainwindow.cpp:925
-#, kde-format
-msgctxt "@info %1 is a key such as Right Ctrl"
-msgid "Tap %1 to use a shortcut on this computer."
-msgstr ""
-
-#: mainwindow.cpp:964
+#: mainwindow.cpp:1007
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Fotko wobrazowki do zapisnika kopěrować"
 
-#: mainwindow.cpp:1069
+#: mainwindow.cpp:1120
 #, fuzzy, kde-format
 #| msgid "Switch to Full Screen Mode"
 msgid "Exit Full Screen Mode"
 msgstr "Na cyłu wobrazowku"
 
-#: mainwindow.cpp:1070
+#: mainwindow.cpp:1121
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Cyła wobrazowka"
 
-#: mainwindow.cpp:1073
+#: mainwindow.cpp:1124
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Full Screen Mode"
 msgstr "Cyła wobrazowka"
 
-#: mainwindow.cpp:1074
+#: mainwindow.cpp:1125
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Cyła wobrazowka"
 
-#: mainwindow.cpp:1402
+#: mainwindow.cpp:1236
+#, kde-format
+msgctxt "@info"
+msgid "Keys go to this computer. Click the remote desktop to send keys to it."
+msgstr ""
+
+#: mainwindow.cpp:1238
+#, kde-format
+msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+msgid ""
+"Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
+"it."
+msgstr ""
+
+#: mainwindow.cpp:1246
+#, kde-format
+msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+msgstr ""
+
+#: mainwindow.cpp:1253
+#, kde-format
+msgctxt "@info %1 is a shortcut"
+msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
+msgstr ""
+
+#: mainwindow.cpp:1255
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Keys go to the remote desktop. Click outside it to use them on this computer."
+msgstr ""
+
+#: mainwindow.cpp:1502
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr ""
 
-#: mainwindow.cpp:1454
+#: mainwindow.cpp:1554
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Zwjazać"
 
-#: mainwindow.cpp:1455
+#: mainwindow.cpp:1555
 #, fuzzy, kde-format
 #| msgid "Rename"
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Přemjenować"
 
-#: mainwindow.cpp:1457 mainwindow.cpp:1621
+#: mainwindow.cpp:1557 mainwindow.cpp:1741
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Nastajenja"
 
-#: mainwindow.cpp:1460
+#: mainwindow.cpp:1560
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1464
+#: mainwindow.cpp:1564
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "Zničić"
 
-#: mainwindow.cpp:1480
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Rename %1"
 msgstr "%1 přemjenować"
 
-#: mainwindow.cpp:1480
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1 přemjenować na"
 
-#: mainwindow.cpp:1489
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Chceće woprawdźe %1 wotstronić?"
 
-#: mainwindow.cpp:1489
+#: mainwindow.cpp:1589
 #, kde-format
 msgid "Delete %1"
 msgstr "%1 wotstronić"
 
-#: mainwindow.cpp:1498
+#: mainwindow.cpp:1598
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr ""
 
-#: mainwindow.cpp:1516
+#: mainwindow.cpp:1616
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1522
+#: mainwindow.cpp:1622
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1618
+#: mainwindow.cpp:1738
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Zapołožku dodać"
 
-#: mainwindow.cpp:1638
+#: mainwindow.cpp:1758
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr ""
 
-#: mainwindow.cpp:1639
+#: mainwindow.cpp:1759
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr ""
 
-#: mainwindow.cpp:1641
+#: mainwindow.cpp:1761
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Jězdnik začinić"
 
-#: mainwindow.cpp:1684
+#: mainwindow.cpp:1817
 #, kde-format
 msgctxt "@info"
-msgid "Keyboard released for one shortcut. Click the remote desktop to cancel."
+msgid "Type or click to send keys to the remote desktop."
 msgstr ""
 
-#: mainwindow.cpp:1686
+#: mainwindow.cpp:1818
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-msgid ""
-"Keyboard released for one shortcut. Press %1 or click the remote desktop to "
-"cancel."
+msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr ""
 
-#: mainwindow.cpp:1756
+#: mainwindow.cpp:1891
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr ""
 
-#: mainwindow.cpp:1757
+#: mainwindow.cpp:1892
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr ""
 
-#: mainwindow.cpp:1759
+#: mainwindow.cpp:1894
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr ""
 
-#: mainwindow.cpp:1774
+#: mainwindow.cpp:1909
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1781
+#: mainwindow.cpp:1916
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1787
+#: mainwindow.cpp:1922
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Zwisk"
 
-#: mainwindow.cpp:1859
+#: mainwindow.cpp:1994
 #, kde-format
 msgid "Close Tab"
 msgstr "Jězdnik začinić"
 
-#: mainwindow.cpp:1893
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Shortcuts go to the remote desktop. Click to use one on this computer."
-msgstr ""
-
-#: mainwindow.cpp:1895
-#, kde-format
-msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-msgid ""
-"Shortcuts go to the remote desktop. Click or press %1 to use one on this "
-"computer."
-msgstr ""
-
-#: mainwindow.cpp:1898
+#: mainwindow.cpp:2031
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
-"The next shortcut works on this computer. Click to send shortcuts to the "
-"remote desktop again."
+"Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
+"while it has focus"
 msgstr ""
 
-#: mainwindow.cpp:1900
-#, kde-format
-msgctxt "@info:tooltip"
-msgid ""
-"Send shortcuts such as Ctrl+C to the remote desktop instead of this "
-"application"
-msgstr ""
-
-#: mainwindow.cpp:1919
+#: mainwindow.cpp:2050
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:1927
+#: mainwindow.cpp:2058
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1885,20 +1835,20 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:1930
+#: mainwindow.cpp:2061
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:1931
+#: mainwindow.cpp:2062
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Družina"
 
-#: mainwindow.cpp:1946
+#: mainwindow.cpp:2077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1912,72 +1862,72 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:2017
+#: mainwindow.cpp:2148
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 
-#: mainwindow.cpp:2018
+#: mainwindow.cpp:2149
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Wopušćenje wobkrućić"
 
-#: mainwindow.cpp:2171
+#: mainwindow.cpp:2312
 #, fuzzy, kde-format
 #| msgid "Connect to:"
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Zwjazać z:"
 
-#: mainwindow.cpp:2173
+#: mainwindow.cpp:2314
 #, fuzzy, kde-format
 #| msgid "Default protocol:"
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Standardny protokol:"
 
-#: mainwindow.cpp:2178
+#: mainwindow.cpp:2319
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr ""
 
-#: mainwindow.cpp:2189
+#: mainwindow.cpp:2330
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
 "methods."
 msgstr ""
 
-#: mainwindow.cpp:2192
+#: mainwindow.cpp:2333
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Kontaktuju so z %1"
 
-#: mainwindow.cpp:2284
+#: mainwindow.cpp:2425
 #, kde-format
 msgid "Remote Desktops"
 msgstr ""
 
-#: mainwindow.cpp:2312
+#: mainwindow.cpp:2453
 #, kde-format
 msgid "Filter"
 msgstr ""
 
-#: mainwindow.cpp:2313
+#: mainwindow.cpp:2454
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr ""
 
-#: mainwindow.cpp:2377
+#: mainwindow.cpp:2518
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 
-#: mainwindow.cpp:2381
+#: mainwindow.cpp:2522
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -3163,7 +3113,7 @@ msgid ""
 "is not busy."
 msgstr ""
 
-#: rdp/rdpview.cpp:1038
+#: rdp/rdpview.cpp:1032
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3693,6 +3643,11 @@ msgid ""
 "<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
 "screen)</i></html>"
 msgstr ""
+
+#, fuzzy
+#~| msgid "Switch to Full Screen Mode"
+#~ msgid "Only in full screen mode"
+#~ msgstr "Na cyłu wobrazowku"
 
 #~ msgid "Settings"
 #~ msgstr "Nastajenja"

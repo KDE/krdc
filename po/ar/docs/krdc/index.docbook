@@ -522,13 +522,13 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >اختر حجم عرض سطح المكتب البعيد. يعرض الزر مستوى التكبير الحالي ويفتح قائمة التكبير؛ أما الزران على جانبيه فيصغّران ويكبّران. يضبط <guimenuitem
 >ملاءمة النافذة</guimenuitem
-> سطح المكتب البعيد على مساحة النافذة المتاحة؛ ويتذكر &krdc; خيارات منفصلة لوضعي النافذة وملء الشاشة. تعرضه <guimenuitem
->كبّر</guimenuitem
+> سطح المكتب البعيد على مساحة النافذة المتاحة؛ ويحفظ كردس اختيارات منفصلة لوضعي النافذة وملء الشاشة. أما <guimenuitem
+>تكبير</guimenuitem
 > و<guimenuitem
->صغّر</guimenuitem
+>تصغير</guimenuitem
 > و<guimenuitem
 >الحجم الفعلي</guimenuitem
-> بحجم ثابت بدلًا من ذلك، من 25% إلى 400%، ويتذكرها &krdc; لكل مضيف. التكبير يغيّر فقط حجم الصورة المعروضة ويضيف أشرطة تمرير عند الحاجة. لا يغيّر أبدًا دقة العرض البعيدة: عندما تتبع تلك النافذة، كما هو الحال مع <acronym
+> فتعرضه بحجم ثابت بدلًا من ذلك، من 25% إلى 400%، ويحفظها كردس لكل مضيف. لا يغيّر التكبير سوى حجم الصورة المعروضة ويضيف أشرطة تمرير عند الحاجة. وهو لا يغيّر دقة العرض البعيد أبدًا: فعندما تتبع تلك دقة النافذة، كما هو الحال مع <acronym
 >SPICE</acronym
 > ومع دقة <acronym
 >RDP</acronym
@@ -546,7 +546,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >&Ctrl;<keycap
 >0</keycap
 ></keycombo
->. بينما تنتقل الاختصارات إلى سطح المكتب البعيد، فإنها تكبّر تطبيقاته بدلًا من ذلك؛ اضغط مفتاح المضيف أولًا لتكبير سطح المكتب البعيد نفسه.</para
+>. ويبدّل <keycombo action="simul"
+>&Ctrl;<keycap
+>9</keycap
+></keycombo
+> خيار <guimenuitem
+>ملاءمة النافذة</guimenuitem
+>. اضغط مفتاح المضيف أولًا عندما يكون التركيز على سطح المكتب البعيد.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -578,7 +584,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 ><guimenuitem
 >اكتب نص الحافظة</guimenuitem
-> يكتب النص الموجود في حافظتك على سطح المكتب البعيد، لشاشات تسجيل الدخول والأماكن الأخرى التي لا يعمل فيها اللصق. يُستثنى فاصل السطر في النهاية، ويسأل &krdc; أولًا عندما يحتوي النص على عدة أسطر، لأن كل فاصل سطر يضغط <keycap
+> يكتب النص الموجود في حافظتك على سطح المكتب البعيد، لشاشات تسجيل الدخول والأماكن الأخرى التي لا يعمل فيها اللصق. يُستثنى فاصل السطر في النهاية، ويسأل كردس أولًا عندما يحتوي النص على عدة أسطر، لأن كل فاصل سطر يضغط <keycap
 >Enter</keycap
 >. يمكن لخوادم <acronym
 >VNC</acronym
@@ -586,7 +592,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >RDP</acronym
 > التي تقبل إدخال Unicode كتابة أي حرف. وإلا فلا يمكن كتابة سوى أحرف لوحة مفاتيح أمريكية، ويجب أن يستخدم سطح المكتب البعيد ذلك التخطيط.</para>
 <para
->ترسل الإدخالات الأخرى تركيبة مفاتيح كان حاسوبك سيتعامل معها بنفسه: <keycombo action="simul"
+>ترسل المدخلات الأخرى تركيبة مفاتيح كان حاسوبك سيتعامل معها بنفسه: <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
 >Del</keycap
 ></keycombo
@@ -594,15 +600,23 @@ as Authors, publish date, the abstract, and Keywords -->
 >Meta</keycap
 > أو <keycap
 >Print</keycap
->. ترسل القائمة الفرعية <guisubmenu
+>. في كردس، يرسل <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>End</keycap
+></keycombo
+> التركيبة <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Del</keycap
+></keycombo
+> إلى سطح المكتب البعيد. أما القائمة الفرعية <guisubmenu
 >الطرفية الافتراضية</guisubmenu
-> <keycombo action="simul"
+> فترسل <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
 >F1</keycap
 ></keycombo
 > إلى <keycap
 >F12</keycap
->، التي تبدّل وحدات التحكم في لينكس. يمكنك تعيين اختصارات لهذه في <menuchoice
+>، وهي التي تبدّل الطرفيات في لينكس. يمكنك تعيين اختصارات لهذه في <menuchoice
 ><guimenu
 >الإعدادات</guimenu
 ><guimenuitem
@@ -630,7 +644,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->انسخ صورة لسطح المكتب البعيد إلى الحافظة المحلية. الصقها في محرر صور أو تطبيق آخر لحفظها.</para
+>انسخ صورة لسطح المكتب البعيد إلى حافظة النظام المحلية باستخدام <keycombo action="simul"
+>&Ctrl;&Shift;<keycap
+>S</keycap
+></keycombo
+>. ألصقها في محرر صور أو تطبيق آخر لحفظها.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -667,19 +685,62 @@ as Authors, publish date, the abstract, and Keywords -->
 >اختصارات لوحة المفاتيح</title>
 
 <para
->بينما يكون سطح المكتب البعيد هو المُركّز، تُرسَل إليه كل اختصارات لوحة المفاتيح، بما فيها اختصارات كردس.</para>
-
-<para
->لاستخدام اختصار على حاسوبك، اضغط <firstterm
+>بينما يكون التركيز على سطح المكتب البعيد، يرسل كردس اختصارات لوحة المفاتيح إليه. لاستخدام اختصار على حاسوبك، اضغط <firstterm
 >مفتاح المضيف</firstterm
-> (يمين &Ctrl; مبدئيًا) ثم الاختصار. للإلغاء، اضغط مفتاح المضيف مرة أخرى أو انقر سطح المكتب البعيد. يعرض زر <guibutton
+> (المفتاح &Ctrl; الأيمن مبدئيًا) ثم الاختصار. للإلغاء، اضغط مفتاح المضيف مجددًا أو انقر سطح المكتب البعيد. يعرض الزر <guibutton
 >أرسل الاختصارات إلى سطح المكتب البعيد</guibutton
-> على شريط الأدوات اتجاه انتقال الاختصارات ويفعل نفس ما يفعله مفتاح المضيف. تعرض القوائم وتلميحات شريط الأدوات اختصارات &krdc;، وتذكّرك التلميحات بالضغط على مفتاح المضيف أولًا أثناء الجلسة. يمكنك تغيير الاختصارات في <menuchoice
+> على شريط الأدوات اتجاه إرسال الاختصارات ويفعل الشيء نفسه الذي يفعله مفتاح المضيف. تعرض القوائم وتلميحات شريط الأدوات اختصارات كردس، وتذكّرك التلميحات بضرورة الضغط على مفتاح المضيف أولًا أثناء الجلسة. يمكنك تغيير الاختصارات في <menuchoice
 ><guimenu
 >الإعدادات</guimenu
 ><guimenuitem
 >اضبط اختصارات لوحة المفاتيح…</guimenuitem
 ></menuchoice
+>.</para>
+
+<para
+>لتركيز أدوات تحكم كردس، بما فيها شريط الأدوات العائم في وضع ملء الشاشة، اضغط مفتاح المضيف ثم اضغط <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Home</keycap
+></keycombo
+> مبدئيًا. إذا كان مفتاح المضيف معطّلًا، فاضغط الاختصار مباشرة. لتغييره، ابحث عن <guimenuitem
+>ركّز أدوات تحكم الجلسة</guimenuitem
+> في إعدادات الاختصارات.</para>
+
+<para
+>استخدم <keycap
+>F6</keycap
+> و <keycombo action="simul"
+>&Shift;<keycap
+>F6</keycap
+></keycombo
+> للتنقل بين مناطق النافذة، و &Tab; و <keycombo action="simul"
+>&Shift;&Tab;</keycombo
+> للتنقل بين عناصر التحكم. عندما يكون التركيز على علامة تبويب أو قائمة الاتصالات أو شريط أدوات الشاشة الكاملة، اضغط على مفتاح <keycap
+>Menu</keycap
+> أو <keycombo action="simul"
+>&Shift;<keycap
+>F10</keycap
+></keycombo
+> لعرض قائمة السياق الخاصة بها. تتيح لك قائمة الاتصالات أيضًا فرز القائمة واختيار الأعمدة التي تريد عرضها. استخدم <keycombo action="simul"
+>&Ctrl;<keycap
+>L</keycap
+></keycombo
+> أو <menuchoice
+><guimenu
+>ملف</guimenu
+><guimenuitem
+>الانتقال إلى العنوان</guimenuitem
+></menuchoice
+> لتوجيه التركيز إلى حقل العنوان. للتبديل بين علامات التبويب، استخدم <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> أو <keycombo action="simul"
+>&Ctrl;&Shift;&Tab;</keycombo
+>. تحتوي قائمة <guimenu
+>الجلسة</guimenu
+> أيضًا على <guimenuitem
+>اللسان التالي</guimenuitem
+> و<guimenuitem
+>اللسان السابق</guimenuitem
 >.</para>
 
 <para
