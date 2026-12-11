@@ -132,9 +132,6 @@
              </property>
              <item>
               <widget class="QLabel" name="widthLabel">
-               <property name="enabled">
-                <bool>false</bool>
-               </property>
                <property name="text">
                 <string>&amp;Width:</string>
                </property>
@@ -148,9 +145,6 @@
              </item>
              <item>
               <widget class="QSpinBox" name="kcfg_Width">
-               <property name="enabled">
-                <bool>false</bool>
-               </property>
                <property name="whatsThis">
                 <string>This is the width of the remote desktop. You can only change this value manually if you select Custom as desktop resolution above.</string>
                </property>
@@ -164,9 +158,6 @@
              </item>
              <item>
               <widget class="QLabel" name="heightLabel">
-               <property name="enabled">
-                <bool>false</bool>
-               </property>
                <property name="text">
                 <string>H&amp;eight:</string>
                </property>
@@ -180,9 +171,6 @@
              </item>
              <item>
               <widget class="QSpinBox" name="kcfg_Height">
-               <property name="enabled">
-                <bool>false</bool>
-               </property>
                <property name="whatsThis">
                 <string>This is the height of the remote desktop. You can only change this value manually if you select Custom as desktop resolution above.</string>
                </property>
@@ -270,9 +258,6 @@
          </item>
          <item>
           <widget class="QSpinBox" name="kcfg_DesktopScaleFactorCustom">
-           <property name="enabled">
-            <bool>false</bool>
-           </property>
            <property name="sizePolicy">
             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
              <horstretch>0</horstretch>
