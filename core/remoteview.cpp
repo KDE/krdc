@@ -694,21 +694,17 @@ void RemoteView::deleteWalletPasswordForKey(const QString &key)
         return;
     }
 
-    QKeychain::DeletePasswordJob job(KEYCHAIN_SERVICE_NAME);
-    job.setAutoDelete(false);
-    job.setKey(key);
-    QEventLoop loop;
-    job.connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
-    job.start();
-    loop.exec();
-    switch (job.error()) {
-    case QKeychain::NoError:
-        qCDebug(KRDC) << "Password delete OK";
-        break;
-    default:
-        qCDebug(KRDC) << "QtKeychain delete error:" << job.errorString();
-        break;
-    }
+    // Not in a nested event loop: the caller's view could be deleted while it runs.
+    auto *job = new QKeychain::DeletePasswordJob(KEYCHAIN_SERVICE_NAME, qApp);
+    job->setKey(key);
+    connect(job, &QKeychain::Job::finished, job, [job]() {
+        if (job->error() == QKeychain::NoError) {
+            qCDebug(KRDC) << "Password delete OK";
+        } else {
+            qCDebug(KRDC) << "QtKeychain delete error:" << job->errorString();
+        }
+    });
+    job->start();
 }
 
 QCursor RemoteView::localDefaultCursor() const
