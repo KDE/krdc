@@ -94,8 +94,13 @@ private:
     QString m_domain;
     QString m_password;
     bool m_savePassword = false;
+    bool m_passwordFromWallet = false;
+    bool m_retryLogin = false;
+    ConnectionError m_retryLoginError;
+    bool askForLogin(bool savedPasswordRejected = false);
     QString m_enteredGatewayPassword;
     bool m_saveGatewayPassword = false;
+    QString passwordKey() const;
     QString gatewayPasswordKey() const;
     //
     bool m_quitting = false;

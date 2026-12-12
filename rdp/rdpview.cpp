@@ -34,6 +34,25 @@
 
 #include "rdpmonitorview.h"
 
+static QUrl urlWithLogin(QUrl url, const QString &user, const QString &domain)
+{
+    // A null username removes the user info; an empty one leaves an '@' in the URL.
+    url.setUserName(user.isEmpty() ? QString() : user);
+    QUrlQuery query(url);
+    const bool hasDomainItem = query.hasQueryItem(QStringLiteral("domain"));
+    query.removeQueryItem(QStringLiteral("domain"));
+    if (!domain.isEmpty()) {
+        query.addQueryItem(QStringLiteral("domain"), domain);
+    } else if (hasDomainItem) {
+        // Keep an empty domain= query item: the presence of the query is what
+        // disables the legacy DOMAIN\user username splitting when this URL is
+        // reloaded from a bookmark.
+        query.addQueryItem(QStringLiteral("domain"), QStringLiteral(""));
+    }
+    url.setQuery(query);
+    return url;
+}
+
 RdpView::RdpView(QWidget *parent, const QUrl &url, KConfigGroup configGroup, const QString &user, const QString &domain, const QString &password)
     : RemoteView(parent)
     , m_user(user)
@@ -160,7 +179,7 @@ bool RdpView::startConnection()
         session->deleteLater();
     });
     m_session->setHostPreferences(m_hostPreferences.get());
-    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(m_url.toDisplayString(QUrl::StripTrailingSlash)));
+    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(gatewayPasswordKey()));
     if (m_hostPreferences->useGateway() && passwordStorageEnabled()) {
         QString password = m_hostPreferences->gatewayPassword();
         if (password.isEmpty()) {
@@ -175,8 +194,11 @@ bool RdpView::startConnection()
 
     m_session->setSize(initialSize());
 
+    m_passwordFromWallet = false;
     if (m_password.isEmpty()) {
-        m_session->setPassword(readWalletPassword());
+        const QString password = readWalletPasswordForKey(passwordKey());
+        m_passwordFromWallet = !password.isEmpty();
+        m_session->setPassword(password);
     } else {
         m_session->setPassword(m_password);
     }
@@ -204,7 +226,7 @@ bool RdpView::startConnection()
         case RdpSession::State::Running:
             if (m_savePassword) {
                 m_savePassword = false;
-                saveWalletPassword(m_password);
+                saveWalletPasswordForKey(passwordKey(), m_password);
             }
             if (m_hostPreferences->resolution() == RdpHostPreferences::Resolution::AllScreens) {
                 QScreen *primaryScreen = nullptr;
@@ -225,7 +247,7 @@ bool RdpView::startConnection()
                     switchFullscreen(true);
                 }
             }
-            s_refusedGatewayLogins.remove(m_url.toDisplayString(QUrl::StripTrailingSlash));
+            s_refusedGatewayLogins.remove(gatewayPasswordKey());
             if (m_saveGatewayPassword) {
                 m_saveGatewayPassword = false;
                 m_hostPreferences->setGatewayUsername(m_session->gatewayUser());
@@ -249,6 +271,15 @@ bool RdpView::startConnection()
             m_savePassword = false;
             m_saveGatewayPassword = false;
             m_enteredGatewayPassword.clear();
+            if (m_retryLogin) {
+                m_retryLogin = false;
+                if (askForLogin(true)) {
+                    RdpSession::stopInBackground(m_session);
+                    startConnection();
+                    break;
+                }
+                reportError(m_retryLoginError);
+            }
             Q_EMIT disconnected();
             setStatus(Disconnected);
             break;
@@ -282,6 +313,18 @@ void RdpView::onAuthRequested()
         return;
     }
 
+    if (!askForLogin()) {
+        setCanceledByUser();
+        return;
+    }
+
+    m_session->setUser(m_user);
+    m_session->setDomain(m_domain);
+    m_session->setPassword(m_password);
+}
+
+bool RdpView::askForLogin(bool savedPasswordRejected)
+{
     m_savePassword = false;
     setStatus(Authenticating);
 
@@ -297,10 +340,13 @@ void RdpView::onAuthRequested()
     dialog->setUsername(m_user);
     dialog->setDomain(m_domain);
     dialog->setPassword(m_password);
+    if (savedPasswordRejected) {
+        dialog->setKeepPassword(true);
+        dialog->showErrorMessage(i18nc("@info", "The saved password was not accepted."), KPasswordDialog::PasswordError);
+    }
 
     if (!dialog->exec()) {
-        setCanceledByUser();
-        return;
+        return false;
     }
 
     m_user = dialog->username();
@@ -308,31 +354,21 @@ void RdpView::onAuthRequested()
     m_password = dialog->password();
 
     // update m_url so it gets saved correctly
-    // A null username removes the user info; an empty one leaves an '@' in the URL.
-    m_url.setUserName(m_user.isEmpty() ? QString() : m_user);
-    QUrlQuery query(m_url);
-    const bool hasDomainItem = query.hasQueryItem(QStringLiteral("domain"));
-    query.removeQueryItem(QStringLiteral("domain"));
-    if (!m_domain.isEmpty()) {
-        query.addQueryItem(QStringLiteral("domain"), m_domain);
-    } else if (hasDomainItem) {
-        // Keep an empty domain= query item: the presence of the query is what
-        // disables the legacy DOMAIN\user username splitting when this URL is
-        // reloaded from a bookmark.
-        query.addQueryItem(QStringLiteral("domain"), QStringLiteral(""));
-    }
-    m_url.setQuery(query);
+    m_url = urlWithLogin(m_url, m_user, m_domain);
 
     m_savePassword = acceptPasswordDialog(*dialog);
+    return true;
+}
 
-    m_session->setUser(m_user);
-    m_session->setDomain(m_domain);
-    m_session->setPassword(m_password);
+// rdp://DOMAIN\user@host and rdp://user@host?domain=DOMAIN share one saved password.
+QString RdpView::passwordKey() const
+{
+    return urlWithLogin(m_url, m_user, m_domain).toDisplayString(QUrl::StripTrailingSlash);
 }
 
 QString RdpView::gatewayPasswordKey() const
 {
-    return QStringLiteral("GATEWAY") + m_url.toDisplayString(QUrl::StripTrailingSlash) + QLatin1Char('/') + m_hostPreferences->gatewayServer();
+    return QStringLiteral("GATEWAY") + passwordKey() + QLatin1Char('/') + m_hostPreferences->gatewayServer();
 }
 
 void RdpView::onGatewayAuthRequested()
@@ -461,8 +497,13 @@ void RdpView::handleError(const unsigned int error)
         if (!m_hostPreferences->gatewayServer().isEmpty()) {
             report.steps << i18nc("@info", "Check the RD Gateway credentials in the host settings.");
         }
-        if (m_password.isEmpty()) {
-            deleteWalletPassword();
+        if (m_passwordFromWallet) {
+            m_passwordFromWallet = false;
+            deleteWalletPasswordForKey(passwordKey());
+            // Ask for the new password once the session has closed.
+            m_retryLogin = true;
+            m_retryLoginError = report;
+            return;
         }
         break;
     case FREERDP_ERROR_CONNECT_ACCOUNT_LOCKED_OUT:
@@ -484,7 +525,7 @@ void RdpView::handleError(const unsigned int error)
             report.message = i18nc("@label", "The gateway or the remote computer refused this login.");
         }
         if (m_hostPreferences->useGateway() && !m_hostPreferences->gatewayUsername().isEmpty()) {
-            s_refusedGatewayLogins.insert(m_url.toDisplayString(QUrl::StripTrailingSlash));
+            s_refusedGatewayLogins.insert(gatewayPasswordKey());
         }
         report.steps = {
             i18nc("@info", "Check whether the account is locked, disabled or expired."),
