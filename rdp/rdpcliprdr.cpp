@@ -40,6 +40,25 @@ RdpClipboard *RdpClipboard::from(CliprdrClientContext *cliprdr)
 
 namespace
 {
+// WinPR doesn't lock wClipboard itself; the GUI and cliprdr channel threads both use it.
+class ClipboardLocker
+{
+public:
+    explicit ClipboardLocker(wClipboard *clipboard)
+        : m_clipboard(clipboard)
+    {
+        ClipboardLock(m_clipboard);
+    }
+    ~ClipboardLocker()
+    {
+        ClipboardUnlock(m_clipboard);
+    }
+    Q_DISABLE_COPY_MOVE(ClipboardLocker)
+
+private:
+    wClipboard *m_clipboard;
+};
+
 // Qt's Format_RGB32 leaves the alpha byte undefined; a zero alpha byte makes
 // several Windows decoders treat the bitmap as fully transparent.
 QImage toOpaqueRgb32(const QImage &image)
@@ -308,6 +327,7 @@ UINT RdpClipboard::onSendClientFormatList(CliprdrClientContext *cliprdr)
         return ERROR_INVALID_PARAMETER;
     }
 
+    ClipboardLocker lock(kclip->m_clipboard);
     UINT32 *pFormatIds = nullptr;
     UINT32 numFormats = ClipboardGetFormatIds(kclip->m_clipboard, &pFormatIds);
     auto formats = new CLIPRDR_FORMAT[numFormats];
@@ -570,6 +590,7 @@ UINT RdpClipboard::onServerFormatDataRequest(CliprdrClientContext *cliprdr, cons
         return ERROR_INVALID_PARAMETER;
     }
 
+    ClipboardLocker lock(kclip->m_clipboard);
     UINT32 size;
     auto data = reinterpret_cast<BYTE *>(ClipboardGetData(kclip->m_clipboard, formatDataRequest->requestedFormatId, &size));
 
@@ -631,6 +652,7 @@ UINT RdpClipboard::onServerFormatDataResponse(CliprdrClientContext *cliprdr, con
         return ERROR_INTERNAL_ERROR;
     }
 
+    ClipboardLocker lock(kclip->m_clipboard);
     if (format->formatName && qstrcmp(format->formatName, "FileGroupDescriptorW") == 0) {
         if (!cliprdr_file_context_update_server_data(kclip->m_fileContext,
                                                      kclip->m_clipboard,
@@ -750,6 +772,7 @@ UINT RdpClipboard::onServerFileContentsRequest(CliprdrClientContext *cliprdr, co
         return ERROR_INVALID_PARAMETER;
     }
 
+    ClipboardLocker lock(kclip->m_clipboard);
     wClipboardDelegate *delegate = ClipboardGetDelegate(kclip->m_clipboard);
 
     if (fileContentsRequest->dwFlags & FILECONTENTS_SIZE) {
@@ -893,6 +916,7 @@ bool RdpClipboard::sendClipboard(const QMimeData *data)
         }
 
         if (haveLocalFiles) {
+            ClipboardLocker lock(m_clipboard);
             ClipboardSetData(m_clipboard, ClipboardGetFormatId(m_clipboard, "text/uri-list"), uriList.constData(), UINT32(uriList.size()));
             onSendClientFormatList(m_cliprdr);
             return true;
@@ -902,6 +926,7 @@ bool RdpClipboard::sendClipboard(const QMimeData *data)
     if (data->hasText()) {
         const QString text = data->text();
 
+        ClipboardLocker lock(m_clipboard);
         if (text.isEmpty()) {
             ClipboardEmpty(m_clipboard);
         } else {
@@ -926,6 +951,7 @@ bool RdpClipboard::sendClipboard(const QMimeData *data)
     // clipboard only holds one payload, so text above wins when both exist.
     if (data->hasHtml()) {
         QByteArray cfHtml = encodeHtmlClipboardFormat(data->html());
+        ClipboardLocker lock(m_clipboard);
         UINT32 htmlFormat = ClipboardGetFormatId(m_clipboard, "HTML Format");
         if (!cfHtml.isEmpty() && htmlFormat && ClipboardSetData(m_clipboard, htmlFormat, cfHtml.constData(), UINT32(cfHtml.size()))) {
             onSendClientFormatList(m_cliprdr);
@@ -939,6 +965,7 @@ bool RdpClipboard::sendClipboard(const QMimeData *data)
         const QImage image = qvariant_cast<QImage>(data->imageData());
         if (!image.isNull()) {
             QByteArray dibV5 = qImageToDibV5(image);
+            ClipboardLocker lock(m_clipboard);
             if (!dibV5.isEmpty() && ClipboardSetData(m_clipboard, CF_DIBV5, dibV5.constData(), UINT32(dibV5.size()))) {
                 onSendClientFormatList(m_cliprdr);
                 return true;
