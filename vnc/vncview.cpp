@@ -13,6 +13,7 @@
 #include <QMimeData>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPointer>
 
 #include "settings.h"
 #include <KActionCollection>
@@ -20,6 +21,8 @@
 #include <KMainWindow>
 #include <KPasswordDialog>
 #include <KXMLGUIClient>
+
+#include <memory>
 
 // Definition of key modifier mask constants
 #define KMOD_Alt_R 0x01
@@ -33,6 +36,7 @@ static constexpr int DEFAULT_VNC_PORT = 5900;
 
 VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     : RemoteView(parent)
+    , m_vncThread(new VncClientThread)
     , m_initDone(false)
     , m_buttonMask(0)
     , m_quitFlag(false)
@@ -54,18 +58,21 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     if (m_port < 100) // the user most likely used the short form (e.g. :1)
         m_port += DEFAULT_VNC_PORT;
 
-    // BlockingQueuedConnection can cause deadlocks when exiting, handled in startQuitting()
-    connect(&vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage, Qt::BlockingQueuedConnection);
-    connect(&vncThread, &VncClientThread::gotCut, this, &VncView::setCut, Qt::BlockingQueuedConnection);
-    connect(&vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword, Qt::BlockingQueuedConnection);
-    connect(&vncThread, &VncClientThread::outputErrorMessage, this, &VncView::outputErrorMessage);
-    connect(&vncThread, &VncClientThread::clientConnected, this, [this]() {
+    // Blocking slots return early once quitting. Deleting the view drops a posted call, which releases the thread.
+    connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage, Qt::BlockingQueuedConnection);
+    connect(m_vncThread, &VncClientThread::gotCut, this, &VncView::setCut, Qt::BlockingQueuedConnection);
+    connect(m_vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword, Qt::BlockingQueuedConnection);
+    connect(m_vncThread, &VncClientThread::outputErrorMessage, this, &VncView::outputErrorMessage);
+    connect(m_vncThread, &VncClientThread::clientConnected, this, [this]() {
+        if (m_quitFlag) {
+            return;
+        }
         if (status() >= Connecting && status() < Preparing) {
             // The handshake is done; the view becomes Connected on the first framebuffer update.
             setStatus(Preparing);
         }
     });
-    connect(&vncThread, &VncClientThread::gotCursor, this, [this](QCursor cursor) {
+    connect(m_vncThread, &VncClientThread::gotCursor, this, [this](QCursor cursor) {
         setCursor(cursor);
     });
 
@@ -143,31 +150,20 @@ void VncView::startQuittingConnection()
 
     m_quitFlag = true;
 
-    vncThread.stop();
+    m_vncThread->stop();
 
     unpressModifiers();
 
     // Disconnect all signals so that we don't get any more callbacks from the client thread
-    vncThread.disconnect();
+    m_vncThread->disconnect();
 
-    vncThread.quit();
-
-    const bool quitSuccess = vncThread.wait(500);
-    if (!quitSuccess) {
-        // happens when vncThread wants to call a slot via BlockingQueuedConnection,
-        // needs an event loop in this thread so execution continues after 'emit'
-        QEventLoop loop;
-        if (!loop.processEvents()) {
-            qCDebug(KRDC) << "BUG: deadlocked, but no events to deliver?";
-        }
-        vncThread.wait(500);
+    // The thread may be stuck in a connect or handshake: let it delete itself when it exits instead of waiting.
+    connect(m_vncThread, &QThread::finished, m_vncThread, &QObject::deleteLater);
+    if (!m_vncThread->isRunning()) {
+        delete m_vncThread;
     }
+    m_vncThread = nullptr;
 
-    qCDebug(KRDC) << "Quit VNC thread success:" << quitSuccess;
-
-    // emit the disconnect siginal only after all the events are handled.
-    // Otherwise some error messages might be thrown away without
-    // showing to the user.
     Q_EMIT disconnected();
     setStatus(Disconnected);
 }
@@ -179,18 +175,17 @@ bool VncView::isQuitting()
 
 bool VncView::startConnection()
 {
-    // This flag is used to make sure `startQuitting` only run once.
-    // This should not matter for now but it is an easy way to make sure
-    // things works in case the object may get reused.
-    m_quitFlag = false;
+    if (!m_vncThread) {
+        return false; // the client thread was released by startQuitting()
+    }
 
-    vncThread.setHost(m_host);
+    m_vncThread->setHost(m_host);
     RemoteView::Quality quality;
     quality = m_hostPreferences->quality();
 
-    vncThread.setQuality(quality);
+    m_vncThread->setQuality(quality);
     m_scrollMultiplier = m_hostPreferences->scrollMultiplier();
-    vncThread.setDevicePixelRatio(devicePixelRatioF());
+    m_vncThread->setDevicePixelRatio(devicePixelRatioF());
 
     // set local cursor on by default because low quality mostly means slow internet connection
     if (quality == RemoteView::Low) {
@@ -203,8 +198,8 @@ bool VncView::startConnection()
 
     setStatus(Connecting);
 
-    vncThread.setPort(m_port);
-    vncThread.start();
+    m_vncThread->setPort(m_port);
+    m_vncThread->start();
     return true;
 }
 
@@ -235,44 +230,61 @@ qreal VncView::currentZoom() const
 
 void VncView::requestPassword(bool includingUsername)
 {
+    if (m_quitFlag) {
+        return;
+    }
     qCDebug(KRDC) << "request password";
     m_savePassword = false;
 
     setStatus(Authenticating);
 
     if (m_firstPasswordTry && !m_url.userName().isNull()) {
-        vncThread.setUsername(m_url.userName());
+        m_vncThread->setUsername(m_url.userName());
     }
 
     // just try to get the password from the wallet the first time, otherwise it will loop (see issue #226283)
     if (m_firstPasswordTry) {
         QString walletPassword = readWalletPassword();
+        if (m_quitFlag) {
+            return; // quit while reading the wallet
+        }
 
         if (!walletPassword.isNull()) {
-            vncThread.setPassword(walletPassword);
+            m_vncThread->setPassword(walletPassword);
             m_firstPasswordTry = false;
             return;
         }
     }
 
     if (m_firstPasswordTry && !m_url.password().isNull()) {
-        vncThread.setPassword(m_url.password());
+        m_vncThread->setPassword(m_url.password());
         m_firstPasswordTry = false;
         return;
     }
 
-    KPasswordDialog dialog(this, (includingUsername ? KPasswordDialog::ShowUsernameLine : KPasswordDialog::NoFlags)
-                                     | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
-    initializePasswordDialog(dialog);
-    dialog.setPrompt(m_firstPasswordTry ? i18n("Access to the system requires a password.") : i18n("Authentication failed. Please try again."));
+    // On the heap: closing the tab while the dialog is open deletes the view, and the dialog with it.
+    auto *dialog = new KPasswordDialog(this,
+                                       (includingUsername ? KPasswordDialog::ShowUsernameLine : KPasswordDialog::NoFlags)
+                                           | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    initializePasswordDialog(*dialog);
+    dialog->setPrompt(m_firstPasswordTry ? i18n("Access to the system requires a password.") : i18n("Authentication failed. Please try again."));
     if (includingUsername)
-        dialog.setUsername(m_url.userName());
-    if (dialog.exec() == KPasswordDialog::Accepted) {
+        dialog->setUsername(m_url.userName());
+    const QPointer<VncView> self(this);
+    const int result = dialog->exec();
+    if (!self) {
+        return;
+    }
+    const std::unique_ptr<KPasswordDialog> dialogOwner(dialog);
+    if (m_quitFlag) {
+        return; // quit while the dialog was open
+    }
+    if (result == KPasswordDialog::Accepted) {
         m_firstPasswordTry = false;
-        m_savePassword = acceptPasswordDialog(dialog);
-        vncThread.setPassword(dialog.password());
+        m_savePassword = acceptPasswordDialog(*dialog);
+        m_vncThread->setPassword(dialog->password());
         if (includingUsername)
-            vncThread.setUsername(dialog.username());
+            m_vncThread->setUsername(dialog->username());
     } else {
         qCDebug(KRDC) << "password dialog not accepted";
         setCanceledByUser();
@@ -357,13 +369,15 @@ HostPreferences *VncView::hostPreferences()
 
 void VncView::updateImage(int x, int y, int w, int h)
 {
-    // qCDebug(KRDC) << "got update" << width() << height();
+    if (m_quitFlag) {
+        return;
+    }
 
-    m_frame = vncThread.image();
+    m_frame = m_vncThread->image();
 
     if (!m_initDone) {
-        if (!vncThread.username().isEmpty()) {
-            m_url.setUserName(vncThread.username());
+        if (!m_vncThread->username().isEmpty()) {
+            m_url.setUserName(m_vncThread->username());
         }
         setAttribute(Qt::WA_StaticContents);
         setAttribute(Qt::WA_OpaquePaintEvent);
@@ -387,7 +401,7 @@ void VncView::updateImage(int x, int y, int w, int h)
 
     if (m_savePassword) {
         m_savePassword = false;
-        saveWalletPassword(vncThread.password());
+        saveWalletPassword(m_vncThread->password());
     }
 
     const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
@@ -419,11 +433,12 @@ void VncView::showLocalCursor(LocalCursorState state)
     if (state == CursorOn) {
         // show local cursor, hide remote one
         setCursor(localDefaultCursor());
-        vncThread.setShowLocalCursor(true);
     } else {
         // hide local cursor, show remote one
         setCursor(Qt::BlankCursor);
-        vncThread.setShowLocalCursor(false);
+    }
+    if (m_vncThread) {
+        m_vncThread->setShowLocalCursor(state == CursorOn);
     }
 }
 
@@ -454,6 +469,9 @@ void VncView::applyZoom()
 
 void VncView::setCut(const QString &text)
 {
+    if (m_quitFlag) {
+        return;
+    }
     QMimeData *data = new QMimeData;
     data->setText(text);
     remoteClipboardChanged(data);
@@ -492,6 +510,9 @@ void VncView::resizeEvent(QResizeEvent *event)
 
 void VncView::handleMouseEvent(QMouseEvent *e)
 {
+    if (!m_vncThread) {
+        return;
+    }
     if (e->type() != QEvent::MouseMove) {
         if ((e->type() == QEvent::MouseButtonPress) || (e->type() == QEvent::MouseButtonDblClick)) {
             if (e->button() & Qt::LeftButton)
@@ -519,11 +540,14 @@ void VncView::handleMouseEvent(QMouseEvent *e)
     // We need to restore mouse position in device coordinates.
     // QMouseEvent::localPos() can be rounded (bug in Qt), but QMouseEvent::screenPos() is not.
     QPointF pos = (e->pos() + (screenPos - screenPos.toPoint())) * dpr;
-    vncThread.mouseEvent(qRound(pos.x() / m_horizontalFactor), qRound(pos.y() / m_verticalFactor), m_buttonMask);
+    m_vncThread->mouseEvent(qRound(pos.x() / m_horizontalFactor), qRound(pos.y() / m_verticalFactor), m_buttonMask);
 }
 
 void VncView::handleWheelEvent(QWheelEvent *event)
 {
+    if (!m_vncThread) {
+        return;
+    }
     const auto delta = event->angleDelta();
     // Reset accumulation if direction changed
     const int accV = (delta.y() < 0) == (m_wheelRemainderV < 0) ? m_wheelRemainderV : 0;
@@ -546,14 +570,14 @@ void VncView::handleWheelEvent(QWheelEvent *event)
     // Screen Sharing) scroll very little per RFB wheel event.
     int eb = verTicks < 0 ? 0x10 : 0x08;
     for (int i = 0; i < std::abs(verTicks) * m_scrollMultiplier; i++) {
-        vncThread.mouseEvent(x, y, eb | m_buttonMask);
-        vncThread.mouseEvent(x, y, m_buttonMask);
+        m_vncThread->mouseEvent(x, y, eb | m_buttonMask);
+        m_vncThread->mouseEvent(x, y, m_buttonMask);
     }
 
     eb = horTicks < 0 ? 0x40 : 0x20;
     for (int i = 0; i < std::abs(horTicks) * m_scrollMultiplier; i++) {
-        vncThread.mouseEvent(x, y, eb | m_buttonMask);
-        vncThread.mouseEvent(x, y, m_buttonMask);
+        m_vncThread->mouseEvent(x, y, eb | m_buttonMask);
+        m_vncThread->mouseEvent(x, y, m_buttonMask);
     }
 
     event->accept();
@@ -575,8 +599,8 @@ void VncView::handleKeyEvent(QKeyEvent *e)
     }
 
     const bool pressed = (e->type() == QEvent::KeyPress);
-    if (k) {
-        vncThread.keyEvent(k, pressed);
+    if (k && m_vncThread) {
+        m_vncThread->keyEvent(k, pressed);
     }
 }
 
@@ -586,14 +610,14 @@ bool VncView::typeCharacter(char32_t character)
     if (RemoteView::typeCharacter(character)) {
         return true;
     }
-    if (!QChar::isPrint(character)) {
+    if (!QChar::isPrint(character) || !m_vncThread) {
         return false;
     }
 
     // Latin-1 keysyms match the code point, the rest are offset Unicode keysyms
     const rfbKeySym keysym = character < 0x100 ? character : 0x01000000 | character;
-    vncThread.keyEvent(keysym, true);
-    vncThread.keyEvent(keysym, false);
+    m_vncThread->keyEvent(keysym, true);
+    m_vncThread->keyEvent(keysym, false);
     return true;
 }
 
@@ -607,13 +631,15 @@ void VncView::handleLocalClipboardChanged(const QMimeData *data)
     }
 
     // TODO: VNC backend doesn't support other formats like  hasImage(), hasHtml()
-    if (data->hasText()) {
+    if (data->hasText() && m_vncThread) {
         const QString text = data->text();
-        vncThread.clientCut(text);
+        m_vncThread->clientCut(text);
     }
 }
 
 void VncView::handleDevicePixelRatioChange()
 {
-    vncThread.setDevicePixelRatio(devicePixelRatioF());
+    if (m_vncThread) {
+        m_vncThread->setDevicePixelRatio(devicePixelRatioF());
+    }
 }

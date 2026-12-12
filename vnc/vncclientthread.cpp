@@ -297,6 +297,9 @@ char *VncClientThread::passwdHandler()
 
     passwordRequest();
     m_passwordError = true;
+    if (isInterruptionRequested()) {
+        return nullptr; // makes libvncclient fail the authentication
+    }
     return strdup(m_password.toUtf8().constData());
 }
 
@@ -310,6 +313,9 @@ rfbCredential *VncClientThread::credentialHandler(int credentialType)
     case rfbCredentialTypeUser:
         passwordRequest(true);
         m_passwordError = true;
+        if (isInterruptionRequested()) {
+            break; // makes libvncclient fail the authentication
+        }
 
         cred = new rfbCredential;
         cred->userCredential.username = strdup(username().toUtf8().constData());
@@ -365,13 +371,6 @@ VncClientThread::VncClientThread(QObject *parent)
 
 VncClientThread::~VncClientThread()
 {
-    if (isRunning()) {
-        stop();
-        terminate();
-        const bool quitSuccess = wait(1000);
-        qCDebug(KRDC) << "Attempting to stop in deconstructor, will crash if this fails:" << quitSuccess;
-    }
-
     clientDestroy();
 
     delete[] frameBuffer;
@@ -518,7 +517,7 @@ void VncClientThread::run()
         }
 
         locker.relock();
-        if (m_passwordError) {
+        if (m_passwordError && !isInterruptionRequested()) {
             QMutexLocker failureLocker(&m_failureMutex);
             if (m_pendingFailure != FailureReason::TooManyAuthenticationTries) {
                 // Try again. Drop this attempt's failure, or it would quit the view while the next password dialog is open.
@@ -530,6 +529,9 @@ void VncClientThread::run()
 
         // The initial connection attempt failed, and not because of a
         // password problem. Bail out.
+        return;
+    }
+    if (isInterruptionRequested()) {
         return;
     }
 

@@ -62,7 +62,7 @@ private:
     // Sizes the view for the zoom while not scaling
     void applyZoom();
 
-    VncClientThread vncThread;
+    VncClientThread *m_vncThread;
     bool m_initDone;
     int m_buttonMask;
     bool m_quitFlag;
