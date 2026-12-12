@@ -1894,11 +1894,13 @@ void RdpSession::initializeClipboard(RdpContext *krdp, CliprdrClientContext *cli
     if (!krdp || !cliprdr) {
         return;
     }
+    std::lock_guard lock(m_clipboardMutex);
     m_clipboard = std::make_unique<RdpClipboard>(krdp, cliprdr);
 }
 
 void RdpSession::destroyClipboard()
 {
+    std::lock_guard lock(m_clipboardMutex);
     if (m_clipboard) {
         m_clipboard.reset(nullptr);
     }
@@ -1906,6 +1908,7 @@ void RdpSession::destroyClipboard()
 
 bool RdpSession::sendClipboard(const QMimeData *data)
 {
+    std::lock_guard lock(m_clipboardMutex);
     if (!m_clipboard) {
         return false;
     }

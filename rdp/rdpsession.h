@@ -248,8 +248,9 @@ private:
         rdpContext *rdp;
     } m_context;
 
-    std::unique_ptr<RdpClipboard> m_clipboard;
     // Shared between the GUI and FreeRDP threads.
+    std::mutex m_clipboardMutex;
+    std::unique_ptr<RdpClipboard> m_clipboard;
     std::mutex m_displayMutex;
     std::unique_ptr<RdpDisplay> m_display;
     // Handed to the display channel once it connects.
