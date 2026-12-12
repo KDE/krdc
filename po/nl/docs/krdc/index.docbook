@@ -538,7 +538,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ></keycombo
 > schakelt <guimenuitem
 >In venster passen</guimenuitem
-> om. Druk eerst op de 'host-toets' (host key) als het externe bureaublad focus heeft.</para
+> om. Tik eerst op de host-toets (host key) als het externe bureaublad focus heeft.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -554,11 +554,11 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Sneltoetsen verzenden naar het bureaublad op afstand</guibutton
+>Toetsenbord</guibutton
 ></term>
 <listitem
 ><para
->Geeft aan of sneltoetsen naar het externe bureaublad worden doorgestuurd. Klik hierop om de volgende sneltoets op uw eigen computer te gebruiken (vergelijkbaar met het indrukken van de 'host-toets'), en klik nogmaals om sneltoetsen weer naar het externe bureaublad te sturen. Zie <xref linkend="keyboard-input"/>.</para
+>Geactiveerd wanneer uw toetsaanslagen naar het externe bureaublad gaan en deze de focus heeft. De tekstballon geeft aan waar de toetsaanslagen terechtkomen. Klik erop om te schakelen. Zie <xref linkend="keyboard-input"/>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -671,26 +671,42 @@ as Authors, publish date, the abstract, and Keywords -->
 >Sneltoetsen</title>
 
 <para
->Terwijl een extern bureaublad focus heeft stuurt &krdc; er sneltoetsen naar toe. Om een ​​sneltoets op uw eigen computer te gebruiken, drukt u op de <firstterm
+>Wanneer het externe bureaublad de focus heeft, worden alle toetsaanslagen daarheen gestuurd, inclusief sneltoetsen zoals <keycombo action="simul"
+>&Alt;&Tab;</keycombo
+> en die van &krdc;. In alle andere gevallen werken toetsaanslagen op uw eigen computer. De knop <guibutton
+>Toetsenbord</guibutton
+> op de werkbalk is in het eerste geval ingeschakeld; telkens wanneer de status verandert, verschijnt er een kort bericht dat aangeeft wat er op dat moment van toepassing is. Het is mogelijk dat uw systeem bepaalde sneltoetsen voor eigen gebruik reserveert.</para>
+
+<para
+>Druk op de <firstterm
 >host-toets</firstterm
-> (standaard de rechter &Ctrl;-toets) en vervolgens op de sneltoets zelf. Om dit te annuleren, drukt u nogmaals op de host-toets of klikt u in het venster van het externe bureaublad. De knop <guibutton
->Sneltoetsen naar extern bureaublad sturen</guibutton
-> op de werkbalk geeft aan naar welke kant de sneltoetsen worden gestuurd en heeft dezelfde functie als de host-toets. In menu's en bij de tooltips op de werkbalk worden de sneltoetsen van &krdc; getoond; de tooltips herinneren u er bovendien aan dat u tijdens een sessie eerst op de host-toets moet drukken. U kunt de sneltoetsen aanpassen via <menuchoice
+> (standaard de rechter &Ctrl;-toets) om het toetsenbord te laten schakelen tussen het externe bureaublad en uw eigen computer. Door erop te drukken, verplaatst de focus zich naar de knop <guibutton
+>Toetsenbord</guibutton
+>; drukt u nogmaals op de toets (terwijl u zich ergens in &krdc; bevindt), dan verplaatst de focus zich terug naar het externe bureaublad in het huidige tabblad. Druk bijvoorbeeld op de host-toets, gebruik de toetscombinatie <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> om van tabblad te wisselen, en druk vervolgens opnieuw op de host-toets. Wanneer de host-toets in combinatie met andere toetsen wordt gebruikt, fungeert deze net als elke andere toets.</para>
+
+<para
+>U kunt ook op het extern bureaublad klikken, in het bijbehorende tabblad typen, daar op <keycap
+>Enter</keycap
+> drukken, of de focus ernaartoe verplaatsen met &Tab; of <keycap
+>F6</keycap
+>. Klik erbuiten om het toetsenbord weer op uw eigen computer te gebruiken. Wanneer vanuit een ander venster terugkeert naar &krdc;, blijft de focus op het tabblad van de sessie staan; u kunt dan op de host-toets tikken, typen of klikken om verder te gaan.</para>
+
+<para
+>In menu's en bij de tekstballonnen van de werkbalk worden de sneltoetsen van &krdc; getoond; de tekstballonnen herinneren u er bovendien aan dat u eerst op de host-toets moet drukken wanneer het externe bureaublad de focus heeft. U kunt de sneltoetsen aanpassen via <menuchoice
 ><guimenu
 >Instellingen</guimenu
 ><guimenuitem
 >Sneltoetsen configureren…</guimenuitem
 ></menuchoice
->.</para>
-
-<para
->Om de bedieningselementen van &krdc; – inclusief de zwevende werkbalk in de modus volledig scherm – te activeren, drukt u op de 'host-toets' (host key) in combinatie met <keycombo action="simul"
+> en de host-toets kunt u wijzigen in de algemene instellingen. Als de host-toets is uitgeschakeld, gebruik dan de toetscombinatie <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
 >Home</keycap
 ></keycombo
-> (de standaardinstelling). Als de host-toets is uitgeschakeld, gebruikt u de sneltoetscombinatie direct. Om deze instelling te wijzigen, zoekt u naar <guimenuitem
->Focus Session Controls</guimenuitem
-> (Focus op sessiebediening) in de instellingen voor sneltoetsen.</para>
+> om de focus naar de bedieningselementen van &krdc; te verplaatsen, waaronder de zwevende werkbalk in de modus Volledig scherm. Om deze sneltoets te wijzigen, zoekt u in de instellingen voor sneltoetsen naar de optie <guimenuitem
+>Focus op sessiebediening</guimenuitem
+>.</para>
 
 <para
 >Gebruik <keycap
@@ -728,11 +744,6 @@ as Authors, publish date, the abstract, and Keywords -->
 > en <guimenuitem
 >Vorig tabblad</guimenuitem
 >.</para>
-
-<para
->Sneltoetsen zoals <keycombo action="simul"
->&Alt;&Tab;</keycombo
-> worden alleen in de modus volledig scherm verstuurd. U kunt dit, evenals de host-toets, aanpassen in de algemene instellingen.</para>
 </sect1>
 
 <sect1 id="bookmarks">

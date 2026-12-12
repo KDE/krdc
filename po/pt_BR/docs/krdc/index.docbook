@@ -546,7 +546,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >&Ctrl;<keycap
 >0</keycap
 ></keycombo
->. Embora esses atalhos sejam enviados para a área de trabalho remota, eles acabam afetando o zoom dos aplicativos nela contidos; para aplicar o zoom à própria área de trabalho remota, pressione primeiro a tecla de host.</para
+>. <keycombo action="simul"
+>&Ctrl;<keycap
+>9</keycap
+></keycombo
+> alterna a opção <guimenuitem
+>Ajustar à janela</guimenuitem
+>. Pressione primeiro a tecla de host quando a área de trabalho remota estiver em foco.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -562,11 +568,11 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Enviar atalhos para a área de trabalho remota</guibutton
+>Teclado</guibutton
 ></term>
 <listitem
 ><para
->Indica se os atalhos de teclado são enviados para a área de trabalho remota. Clique para usar o próximo atalho no seu próprio computador — como ao pressionar a tecla de host — e clique novamente para enviar os atalhos para a área de trabalho remota. Consulte <xref linkend="keyboard-input"/>.</para
+>Selecionado enquanto as teclas são enviadas para a área de trabalho remota (quando ela está em foco). A dica indica o destino das teclas. Clique nela para alternar. Consulte <xref linkend="keyboard-input"/>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -594,7 +600,15 @@ as Authors, publish date, the abstract, and Keywords -->
 >Meta</keycap
 > ou <keycap
 >Print</keycap
->. O submenu <guisubmenu
+>. No &krdc;, a combinação <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>End</keycap
+></keycombo
+> envia <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Del</keycap
+></keycombo
+> para a área de trabalho remota. O submenu <guisubmenu
 >Terminal virtual</guisubmenu
 > envia as combinações de <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
@@ -630,7 +644,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Copia uma imagem da área de trabalho remota para a área de transferência local. Cole-a em um editor de imagens ou em outro aplicativo para salvá-la.</para
+>Copia uma imagem da área de trabalho remota para a área de transferência local com <keycombo action="simul"
+>&Ctrl;&Shift;<keycap
+>S</keycap
+></keycombo
+>. Cole-a em um editor de imagens ou em outro aplicativo para salvá-la.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -667,25 +685,79 @@ as Authors, publish date, the abstract, and Keywords -->
 >Atalhos de teclado</title>
 
 <para
->Enquanto uma área de trabalho remota estiver em foco, todos os atalhos de teclado são enviados para ela, incluindo os atalhos do &krdc;.</para>
+>Enquanto a área de trabalho remota estiver em foco, todas as teclas são enviadas para ela, incluindo atalhos como <keycombo action="simul"
+>&Alt;&Tab;</keycombo
+> e aqueles do &krdc;. Caso contrário, todas as teclas funcionam no seu próprio computador. O botão <guibutton
+>Teclado</guibutton
+> na barra de ferramentas fica marcado no primeiro caso, e uma breve mensagem indica qual configuração está ativa sempre que houver uma alteração. É possível que o seu sistema ainda reserve alguns atalhos para uso próprio.</para>
 
 <para
->Para usar um atalho no seu próprio computador, pressione a <firstterm
+>Pressione a <firstterm
 >tecla host</firstterm
-> (por padrão, a tecla &Ctrl; direita) e, em seguida, o atalho. Para cancelar, pressione a tecla host novamente ou clique na área de trabalho remota. O botão <guibutton
->Enviar atalhos para a área de trabalho remota</guibutton
->, presente na barra de ferramentas, indica para onde os atalhos são direcionados e desempenha a mesma função que a tecla host. Os menus e as dicas de ferramentas exibem os atalhos do &krdc;; além disso, as dicas de ferramentas lembram você de pressionar a tecla host primeiro durante uma sessão. Você pode alterar os atalhos em <menuchoice
+> (por padrão, a tecla &Ctrl; direita) para alternar o controle do teclado entre a área de trabalho remota e o seu próprio computador. Ao pressioná-la, o foco é deslocado para o botão <guibutton
+>Teclado</guibutton
+>; ao pressioná-la novamente em qualquer outro local do &krdc;, o foco retorna para a área de trabalho remota da aba atual. Por exemplo: pressione a tecla host, utilize a combinação <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> para alternar entre as abas e, em seguida, pressione a tecla host novamente. Quando utilizada em conjunto com outras teclas, a tecla host funciona como qualquer outra tecla.</para>
+
+<para
+>Você também pode clicar na área de trabalho remota, digitar na sua aba, pressionar <keycap
+>Enter</keycap
+> nela, ou mover o foco para ela usando a tecla &Tab; ou <keycap
+>F6</keycap
+>. Clique fora dela para usar o teclado no seu próprio computador. Ao retornar ao &krdc; a partir de outra janela, o foco permanece na aba da sessão; assim, você pode pressionar a tecla host, digitar ou clicar para continuar.</para>
+
+<para
+>Os menus e as dicas exibem os atalhos do &krdc;; as dicas também lembram você de pressionar primeiro a tecla de host enquanto a área de trabalho remota estiver em foco. Você pode alterar os atalhos em <menuchoice
 ><guimenu
 >Configurações</guimenu
 ><guimenuitem
 >Configurar atalhos de teclado…</guimenuitem
 ></menuchoice
->.</para>
+>, e a tecla de host nas configurações gerais. Se a tecla de host estiver desativada, pressione <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Home</keycap
+></keycombo
+> para focar os controles do &krdc;, incluindo a barra de ferramentas flutuante no modo de tela cheia. Para alterar esse atalho, procure por <guimenuitem
+>Focar controles da sessão</guimenuitem
+> nas configurações de atalhos.</para>
 
 <para
->Atalhos de área de trabalho, como <keycombo action="simul"
->&Alt;&Tab;</keycombo
->, só são enviados no modo de tela cheia. Você pode alterar isso, bem como a tecla host, nas configurações gerais.</para>
+>Use <keycap
+>F6</keycap
+> e <keycombo action="simul"
+>&Shift;<keycap
+>F6</keycap
+></keycombo
+> para alternar entre as áreas da janela, e &Tab; e <keycombo action="simul"
+>&Shift;&Tab;</keycombo
+> para alternar entre os controles. Com o foco em uma aba, na lista de conexões ou na barra de ferramentas em tela cheia, pressione a tecla <keycap
+>Menu</keycap
+> ou <keycombo action="simul"
+>&Shift;<keycap
+>F10</keycap
+></keycombo
+> para abrir o menu de contexto correspondente. O menu da lista de conexões também permite ordenar a lista e escolher quais colunas exibir. Use <keycombo action="simul"
+>&Ctrl;<keycap
+>L</keycap
+></keycombo
+> ou <menuchoice
+><guimenu
+>Arquivo</guimenu
+><guimenuitem
+>Ir para endereço</guimenuitem
+></menuchoice
+> para focar o campo de endereço. Para alternar entre abas, use <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> ou <keycombo action="simul"
+>&Ctrl;&Shift;&Tab;</keycombo
+>. O menu <guimenu
+>Sessão</guimenu
+> também oferece as opções <guimenuitem
+>Próxima aba</guimenuitem
+> e <guimenuitem
+>Aba anterior</guimenuitem
+>.</para>
 </sect1>
 
 <sect1 id="bookmarks">

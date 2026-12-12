@@ -542,7 +542,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ></keycombo
 > commuta <guimenuitem
 >Ajusta a la finestra</guimenuitem
->. Primer premeu la tecla de servidor quan l'escriptori remot tingui el focus.</para
+>. Primer toqueu la tecla de servidor quan l'escriptori remot tingui el focus.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -558,11 +558,11 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Enviament de dreceres a l'escriptori remot</guibutton
+>Teclat</guibutton
 ></term>
 <listitem
 ><para
->Mostra si les dreceres de teclat van a l'escriptori remot. Feu-hi clic per utilitzar la drecera següent del vostre ordinador, com prémer la tecla de servidor, i de nou per enviar dreceres a l'escriptori remot. Vegeu <xref linkend="keyboard-input"/>.</para
+>Està marcat mentre les tecles van a l'escriptori remot, que és mentre té el focus. El seu consell d'eina diu on van les tecles. Feu-hi clic per a canviar-ho. Vegeu <xref linkend="keyboard-input"/>.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -675,24 +675,40 @@ as Authors, publish date, the abstract, and Keywords -->
 >Dreceres de teclat</title>
 
 <para
->Mentre un escriptori remot té el focus, el &krdc; hi envia les dreceres de teclat. Per utilitzar una drecera al vostre ordinador, premeu la <firstterm
->tecla de servidor</firstterm
-> (&Ctrl; dreta de manera predeterminada) i després la drecera. Per cancel·lar, torneu a prémer la tecla de servidor o feu clic a l'escriptori remot. El botó <guibutton
->Envia dreceres a l'escriptori remot</guibutton
-> de la barra d'eines mostra la manera com van les dreceres i fa el mateix que la tecla de servidor. Els menús i els consells d'eina de la barra d'eines mostren les dreceres del &krdc;, i els consells d'eina us recorden que primer premeu la tecla de servidor durant una sessió. Podeu canviar les dreceres a <menuchoice
+>Mentre que l'escriptori remot té el focus, cada tecla va a ell, incloent-hi les dreceres com <keycombo action="simul"
+>&Alt; &Tab;</keycombo
+> i les del &krdc;. En cas contrari, cada tecla funciona en el seu propi ordinador. El botó <guibutton
+>Teclat</guibutton
+> a la barra d'eines està marcat en el primer cas, i un missatge breu diu què s'aplica quan canvia. El vostre sistema encara pot mantenir algunes dreceres per a si mateix.</para>
+
+<para
+>Toqueu la tecla <firstterm
+>servidor</firstterm
+> (&Ctrl; dret de manera predeterminada) per a canviar el teclat entre l'escriptori remot i el vostre ordinador. En fer-ho, el focus es mou al botó <guibutton
+>Teclat</guibutton
+>, i en prémer-lo de nou a qualsevol lloc del &krdc; es torna a moure el focus a l'escriptori remot de la pestanya actual. Per exemple, premeu la tecla servidor, premeu <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> per a canviar de pestanya i torneu a prémer la tecla servidor. Mantinguda amb altres tecles, la tecla de servidor funciona com qualsevol altra tecla.</para>
+
+<para
+>També podeu fer clic a l'escriptori remot, escriure a la seva pestanya, prémer <keycap
+>Retorn</keycap
+> allí, o moure el focus a ell amb &Tab; o <keycap
+>F6</keycap
+>. Feu clic a fora per utilitzar el teclat en el vostre ordinador. Quan torneu al &krdc; des d'una altra finestra, el focus esperarà a la pestanya de la sessió, de manera que podreu prémer la tecla de servidor, escriure o fer clic per continuar.</para>
+
+<para
+>Els menús i els consells d'eina de la barra d'eines mostren les dreceres del &krdc;, i els consells d'eina us recorden que primer toqueu la tecla de servidor mentre l'escriptori remot tingui el focus. Podeu canviar les dreceres a <menuchoice
 ><guimenu
 >Configuració</guimenu
 ><guimenuitem
 >Configura les dreceres de teclat…</guimenuitem
 ></menuchoice
->.</para>
-
-<para
->Per a enfocar els controls del &krdc;, inclosa la barra d'eines flotant en el mode de pantalla completa, premeu la tecla de servidor i premeu <keycombo action="simul"
+>, i la tecla de servidor a la configuració general. Si la tecla de servidor està desactivada, premeu <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
 >Inici</keycap
 ></keycombo
-> de manera predeterminada. Si la tecla de servidor està desactivada, premeu la drecera directament. Per a canviar-lo, cerqueu <guimenuitem
+> en lloc d'enfocar els controls del &krdc;, inclosa la barra d'eines flotant en el mode de pantalla completa. Per a canviar aquesta drecera, cerqueu <guimenuitem
 >Focus als controls de sessió</guimenuitem
 > a la configuració de la drecera.</para>
 
@@ -732,11 +748,6 @@ as Authors, publish date, the abstract, and Keywords -->
 > i <guimenuitem
 >Pestanya anterior</guimenuitem
 >.</para>
-
-<para
->Les dreceres d'escriptori com ara <keycombo action="simul"
->&Alt;&Tab;</keycombo
-> només s'envien en mode de pantalla completa. Podeu canviar això i la tecla de servidor a la configuració general.</para>
 </sect1>
 
 <sect1 id="bookmarks">
