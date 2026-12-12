@@ -550,8 +550,13 @@ void VncClientThread::run()
 
         locker.relock();
         if (m_passwordError) {
-            // Try again.
-            continue;
+            QMutexLocker failureLocker(&m_failureMutex);
+            if (m_pendingFailure != FailureReason::TooManyAuthenticationTries) {
+                // Try again. Drop this attempt's failure, or it would quit the view while the next password dialog is open.
+                m_pendingFailure.reset();
+                m_pendingFailureDetails.clear();
+                continue;
+            }
         }
 
         // The initial connection attempt failed, and not because of a
