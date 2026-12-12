@@ -411,12 +411,7 @@ void SpiceView::handleKeyEvent(QKeyEvent *event)
     if (m_viewOnly || !m_inputsChannel)
         return;
 
-    quint32 evdevScancode;
-    if (QGuiApplication::platformName() == QStringLiteral("xcb")) { // check if X11
-        evdevScancode = event->nativeScanCode();
-    } else { // wayland probably
-        evdevScancode = event->nativeScanCode() - x11WaylandEvdevOffset;
-    }
+    const quint32 evdevScancode = event->nativeScanCode() - x11WaylandEvdevOffset;
 
     if (evdevScancode >= evdevToXtKbdMap.size()) {
         qCWarning(KRDC) << "Scancode out of range:" << evdevScancode;
