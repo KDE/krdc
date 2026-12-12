@@ -714,6 +714,10 @@ int RdpSession::clientContextStart(rdpContext *context)
     if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDynamicChannels, true)) {
         return -1;
     }
+    // Some servers send device requests for unknown IDs, which would otherwise end the session
+    if (!freerdp_settings_set_bool(settings, FreeRDP_IgnoreInvalidDevices, true)) {
+        return -1;
+    }
 
     switch (preferences->sound()) {
     case RdpHostPreferences::Sound::Local:
