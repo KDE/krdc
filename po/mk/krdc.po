@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-26 03:14+0000\n"
+"POT-Creation-Date: 2026-12-13 03:42+0000\n"
 "PO-Revision-Date: 2006-04-26 15:02+0200\n"
 "Last-Translator: Bozidar Proevski <bobibobi@freemail.com.mk>\n"
 "Language-Team: Macedonian <mkde-l10n@lists.sourceforge.net>\n"
@@ -974,76 +974,76 @@ msgstr "Поставувања"
 msgid "Sessions"
 msgstr ""
 
-#: core/remoteview.cpp:726
+#: core/remoteview.cpp:733
 #, fuzzy, kde-format
 #| msgid "Please enter the password."
 msgid "Please enter the SSH password."
 msgstr "Внесете ја лозинката."
 
-#: core/remoteview.cpp:747
+#: core/remoteview.cpp:754
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteview.cpp:750
+#: core/remoteview.cpp:757
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr ""
 
-#: core/remoteview.cpp:751
+#: core/remoteview.cpp:758
 #, fuzzy, kde-format
 #| msgid "Connection failed. The server does not accept new connections."
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "Поврзувањето не успеа. Серверот не прифаќа нови поврзувања."
 
-#: core/remoteview.cpp:753
+#: core/remoteview.cpp:760
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:754
+#: core/remoteview.cpp:761
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
 
-#: core/remoteview.cpp:755
+#: core/remoteview.cpp:762
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 
-#: core/remoteview.cpp:759
+#: core/remoteview.cpp:766
 #, fuzzy, kde-format
 #| msgid "Connection Failure"
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Неуспех при поврзување"
 
-#: core/remoteview.cpp:760
+#: core/remoteview.cpp:767
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr ""
 
-#: core/remoteview.cpp:761
+#: core/remoteview.cpp:768
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr ""
 
-#: core/remoteview.cpp:763
+#: core/remoteview.cpp:770
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteview.cpp:764
+#: core/remoteview.cpp:771
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1051,20 +1051,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteview.cpp:765
+#: core/remoteview.cpp:772
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteview.cpp:769
+#: core/remoteview.cpp:776
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteview.cpp:771
+#: core/remoteview.cpp:778
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1607,15 +1607,15 @@ msgid "Use All Screens Resolution"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
-#: rdp/rdppreferences.ui:139 spice/spicepreferences.ui:144
-#: vnc/vncpreferences.ui:149
+#: rdp/rdppreferences.ui:136 spice/spicepreferences.ui:141
+#: vnc/vncpreferences.ui:146
 #, kde-format
 msgid "&Width:"
 msgstr "&Ширина:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:155 vnc/vncpreferences.ui:165
+#: rdp/rdppreferences.ui:149 vnc/vncpreferences.ui:159
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -1625,15 +1625,15 @@ msgstr ""
 "менувате рачно само ако погоре ја изберете Сопствена за резолуција."
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
-#: rdp/rdppreferences.ui:171 spice/spicepreferences.ui:176
-#: vnc/vncpreferences.ui:181
+#: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:167
+#: vnc/vncpreferences.ui:172
 #, kde-format
 msgid "H&eight:"
 msgstr "В&исина:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:187 vnc/vncpreferences.ui:197
+#: rdp/rdppreferences.ui:175 vnc/vncpreferences.ui:185
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -1644,13 +1644,13 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
-#: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:211
+#: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
-#: rdp/rdppreferences.ui:222
+#: rdp/rdppreferences.ui:210
 #, fuzzy, kde-format
 #| msgid "Desktop &resolution:"
 msgid "Desktop scale factor:"
@@ -1659,159 +1659,159 @@ msgstr "Резолуција на &површина:"
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:256 rdp/rdppreferences.ui:324
-#: rdp/rdppreferences.ui:884
+#: rdp/rdppreferences.ui:244 rdp/rdppreferences.ui:309
+#: rdp/rdppreferences.ui:869
 #, fuzzy, kde-format
 msgid "Auto"
 msgstr "Автокриење вкл/искл"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:261
+#: rdp/rdppreferences.ui:249
 #, kde-format
 msgid "Do not scale"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:266
+#: rdp/rdppreferences.ui:254
 #, kde-format
 msgid "Custom"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, deviceScaleFactorLabel)
-#: rdp/rdppreferences.ui:298
+#: rdp/rdppreferences.ui:283
 #, kde-format
 msgid "Device scale factor:"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:329
+#: rdp/rdppreferences.ui:314
 #, kde-format
 msgid "100"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:334
+#: rdp/rdppreferences.ui:319
 #, kde-format
 msgid "140"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:339
+#: rdp/rdppreferences.ui:324
 #, kde-format
 msgid "180"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
-#: rdp/rdppreferences.ui:347
+#: rdp/rdppreferences.ui:332
 #, kde-format
 msgid "Acceleration:"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:370
+#: rdp/rdppreferences.ui:355
 #, kde-format
 msgctxt "Use best acceleration supported by both the server and krdc"
 msgid "Use Best Available"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:375
+#: rdp/rdppreferences.ui:360
 #, kde-format
 msgid "Force H.264"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:380
+#: rdp/rdppreferences.ui:365
 #, kde-format
 msgid "Force RemoteFX"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:385
+#: rdp/rdppreferences.ui:370
 #, kde-format
 msgid "Disable All Acceleration"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:393
+#: rdp/rdppreferences.ui:378
 #, kde-format
 msgid "Color &depth:"
 msgstr "&Длабочина на боја:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:419
+#: rdp/rdppreferences.ui:404
 #, kde-format
 msgctxt "Use best color depth supported by both the server and krdc"
 msgid "Use Best Available"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:424
+#: rdp/rdppreferences.ui:409
 #, fuzzy, kde-format
 #| msgid "True Color (24 Bit)"
 msgid "True Color with Alpha (32 Bit)"
 msgstr "Вистински (24 бита)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:429
+#: rdp/rdppreferences.ui:414
 #, kde-format
 msgid "True Color (24 Bit)"
 msgstr "Вистински (24 бита)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:434
+#: rdp/rdppreferences.ui:419
 #, kde-format
 msgid "High Color (16 Bit)"
 msgstr "Високи бои (16 бита)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:439
+#: rdp/rdppreferences.ui:424
 #, kde-format
 msgid "Low Color (8 Bit)"
 msgstr "Ниски бои (8 бита)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
-#: rdp/rdppreferences.ui:448 spice/spicepreferences.ui:242
-#: vnc/vncpreferences.ui:237
+#: rdp/rdppreferences.ui:433 spice/spicepreferences.ui:230
+#: vnc/vncpreferences.ui:225
 #, fuzzy, kde-format
 #| msgid "Always Show Local Cursor"
 msgid "Local Resources"
 msgstr "Секогаш прикажи го локалниот курсор"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:454
+#: rdp/rdppreferences.ui:439
 #, kde-format
 msgctxt "label for soundsettings in preferences dialog"
 msgid "Sound:"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:480
+#: rdp/rdppreferences.ui:465
 #, kde-format
 msgid "On This Computer"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:485
+#: rdp/rdppreferences.ui:470
 #, kde-format
 msgid "On Remote Computer"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:490
+#: rdp/rdppreferences.ui:475
 #, kde-format
 msgid "Disable Sound"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:498
+#: rdp/rdppreferences.ui:483
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "Распоред на &тастатура:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:523
+#: rdp/rdppreferences.ui:508
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -1822,275 +1822,275 @@ msgstr ""
 "кодови на серверот."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:530
+#: rdp/rdppreferences.ui:515
 #, kde-format
 msgid "Same as This Computer"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:535
+#: rdp/rdppreferences.ui:520
 #, kde-format
 msgid "Arabic (ar)"
 msgstr "Арапски (ar)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:540
+#: rdp/rdppreferences.ui:525
 #, kde-format
 msgid "Czech (cs)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:545
+#: rdp/rdppreferences.ui:530
 #, kde-format
 msgid "Danish (da)"
 msgstr "Дански (da)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:550
+#: rdp/rdppreferences.ui:535
 #, kde-format
 msgid "German (de)"
 msgstr "Германски (de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:555
+#: rdp/rdppreferences.ui:540
 #, fuzzy, kde-format
 msgid "Swiss German (de-ch)"
 msgstr "Германски (de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:560
+#: rdp/rdppreferences.ui:545
 #, kde-format
 msgid "American Dvorak (en-dv)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:565
+#: rdp/rdppreferences.ui:550
 #, kde-format
 msgid "British English (en-gb)"
 msgstr "Британски англиски (en-gb)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:570
+#: rdp/rdppreferences.ui:555
 #, kde-format
 msgid "US English (en-us)"
 msgstr "САД англиски (en-us)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:575
+#: rdp/rdppreferences.ui:560
 #, kde-format
 msgid "Spanish (es)"
 msgstr "Шпански (es)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:580
+#: rdp/rdppreferences.ui:565
 #, fuzzy, kde-format
 msgid "Estonian (et)"
 msgstr "Литвански (lt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:585
+#: rdp/rdppreferences.ui:570
 #, kde-format
 msgid "Finnish (fi)"
 msgstr "Фински (fi)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:590
+#: rdp/rdppreferences.ui:575
 #, fuzzy, kde-format
 #| msgid "French (fr)"
 msgid "Faroese (fo)"
 msgstr "Француски (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:595
+#: rdp/rdppreferences.ui:580
 #, kde-format
 msgid "French (fr)"
 msgstr "Француски (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:600
+#: rdp/rdppreferences.ui:585
 #, fuzzy, kde-format
 msgid "Belgian (fr-be)"
 msgstr "Белгијски (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:605
+#: rdp/rdppreferences.ui:590
 #, fuzzy, kde-format
 msgid "French Canadian (fr-ca)"
 msgstr "Француски (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:610
+#: rdp/rdppreferences.ui:595
 #, fuzzy, kde-format
 msgid "Swiss French (fr-ch)"
 msgstr "Француски (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:615
+#: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Hebrew (he)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:620
+#: rdp/rdppreferences.ui:605
 #, fuzzy, kde-format
 msgid "Croatian (hr)"
 msgstr "Хрватски (hr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:625
+#: rdp/rdppreferences.ui:610
 #, kde-format
 msgid "Hungarian (hu)"
 msgstr "Унгарски (hu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:630
+#: rdp/rdppreferences.ui:615
 #, fuzzy, kde-format
 msgid "Icelandic (is)"
 msgstr "Италијански (it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:635
+#: rdp/rdppreferences.ui:620
 #, kde-format
 msgid "Italian (it)"
 msgstr "Италијански (it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:640
+#: rdp/rdppreferences.ui:625
 #, kde-format
 msgid "Japanese (ja)"
 msgstr "Јапонски (ja)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:645
+#: rdp/rdppreferences.ui:630
 #, fuzzy, kde-format
 #| msgid "Norwegian (no)"
 msgid "Korean (ko)"
 msgstr "Норвешки (no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:650
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "Lithuanian (lt)"
 msgstr "Литвански (lt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:655
+#: rdp/rdppreferences.ui:640
 #, kde-format
 msgid "Latvian (lv)"
 msgstr "Латвиски (lv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:660
+#: rdp/rdppreferences.ui:645
 #, kde-format
 msgid "Macedonian (mk)"
 msgstr "Македонски (mk)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:665
+#: rdp/rdppreferences.ui:650
 #, kde-format
 msgid "Dutch (nl)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:670
+#: rdp/rdppreferences.ui:655
 #, fuzzy, kde-format
 msgid "Belgian Dutch (nl-be)"
 msgstr "Белгијски (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:675
+#: rdp/rdppreferences.ui:660
 #, kde-format
 msgid "Norwegian (no)"
 msgstr "Норвешки (no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:680
+#: rdp/rdppreferences.ui:665
 #, kde-format
 msgid "Polish (pl)"
 msgstr "Полски (pl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:685
+#: rdp/rdppreferences.ui:670
 #, kde-format
 msgid "Portuguese (pt)"
 msgstr "Португалски (pt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:690
+#: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Brazilian (pt-br)"
 msgstr "Бразилски (pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:695
+#: rdp/rdppreferences.ui:680
 #, kde-format
 msgid "Russian (ru)"
 msgstr "Руски (ru)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:700
+#: rdp/rdppreferences.ui:685
 #, kde-format
 msgid "Slovenian (sl)"
 msgstr "Словенечки (sl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:705
+#: rdp/rdppreferences.ui:690
 #, kde-format
 msgid "Swedish (sv)"
 msgstr "Шведски (sv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:710
+#: rdp/rdppreferences.ui:695
 #, kde-format
 msgid "Thai (th)"
 msgstr "Тајландски (th)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:715
+#: rdp/rdppreferences.ui:700
 #, kde-format
 msgid "Turkish (tr)"
 msgstr "Турски (tr)"
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:723
+#: rdp/rdppreferences.ui:708
 #, kde-format
 msgid "Shared folder:"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
-#: rdp/rdppreferences.ui:739
+#: rdp/rdppreferences.ui:724
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:746
+#: rdp/rdppreferences.ui:731
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:767
+#: rdp/rdppreferences.ui:752
 #, kde-format
 msgid "Connection"
 msgstr "Поврзување"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
-#: rdp/rdppreferences.ui:773
+#: rdp/rdppreferences.ui:758
 #, fuzzy, kde-format
 #| msgid "Desktop &resolution:"
 msgid "Session:"
 msgstr "Резолуција на &површина:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:780
+#: rdp/rdppreferences.ui:765
 #, kde-format
 msgid "Connect to the console (admin) session"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:783
+#: rdp/rdppreferences.ui:768
 #, kde-format
 msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
@@ -2098,13 +2098,13 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:790
+#: rdp/rdppreferences.ui:775
 #, kde-format
 msgid "Keep the remote session from locking"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:793
+#: rdp/rdppreferences.ui:778
 #, kde-format
 msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
@@ -2112,141 +2112,141 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
-#: rdp/rdppreferences.ui:819
+#: rdp/rdppreferences.ui:804
 #, kde-format
 msgid "Connect through a Remote Desktop Gateway"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#: rdp/rdppreferences.ui:826 rdp/rdppreferences.ui:912
+#: rdp/rdppreferences.ui:811 rdp/rdppreferences.ui:897
 #, kde-format
 msgid "Server:"
 msgstr ""
 
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#: rdp/rdppreferences.ui:833 rdp/rdppreferences.ui:919
+#: rdp/rdppreferences.ui:818 rdp/rdppreferences.ui:904
 #, kde-format
 msgid "host:port"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#: rdp/rdppreferences.ui:840 rdp/rdppreferences.ui:926
+#: rdp/rdppreferences.ui:825 rdp/rdppreferences.ui:911
 #, fuzzy, kde-format
 msgid "Username:"
 msgstr "Внесете специјални копчиња."
 
 #. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
 #. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#: rdp/rdppreferences.ui:850 rdp/rdppreferences.ui:936
+#: rdp/rdppreferences.ui:835 rdp/rdppreferences.ui:921
 #, kde-format
 msgid "Password:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:860
+#: rdp/rdppreferences.ui:845
 #, kde-format
 msgid "Domain:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:870
+#: rdp/rdppreferences.ui:855
 #, kde-format
 msgid "Transport type:"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:889 rdp/rdppreferences.ui:960
+#: rdp/rdppreferences.ui:874 rdp/rdppreferences.ui:945
 #, kde-format
 msgid "HTTP"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:894
+#: rdp/rdppreferences.ui:879
 #, kde-format
 msgid "RPC"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
-#: rdp/rdppreferences.ui:905
+#: rdp/rdppreferences.ui:890
 #, fuzzy, kde-format
 #| msgid "An error occurred while scanning the network."
 msgid "Connect through a proxy server"
 msgstr "Се појави грешка за време на скенирањето на мрежата."
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:946
+#: rdp/rdppreferences.ui:931
 #, fuzzy, kde-format
 #| msgid "Protocol"
 msgid "Protocol:"
 msgstr "Протокол"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:965
+#: rdp/rdppreferences.ui:950
 #, kde-format
 msgid "SOCKS"
 msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, securityTab)
-#: rdp/rdppreferences.ui:992
+#: rdp/rdppreferences.ui:977
 #, kde-format
 msgid "Security"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
-#: rdp/rdppreferences.ui:998
+#: rdp/rdppreferences.ui:983
 #, fuzzy, kde-format
 #| msgid "Protocol"
 msgid "Protocols:"
 msgstr "Протокол"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:1007
+#: rdp/rdppreferences.ui:992
 #, kde-format
 msgid "NLA"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:1010
+#: rdp/rdppreferences.ui:995
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:1017
+#: rdp/rdppreferences.ui:1002
 #, kde-format
 msgid "TLS"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:1020
+#: rdp/rdppreferences.ui:1005
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:1027
+#: rdp/rdppreferences.ui:1012
 #, kde-format
 msgid "RDP"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:1030
+#: rdp/rdppreferences.ui:1015
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:1037
+#: rdp/rdppreferences.ui:1022
 #, kde-format
 msgid "Ext"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:1040
+#: rdp/rdppreferences.ui:1025
 #, kde-format
 msgid ""
 "Extended Network Level Authentication, which also checks that the account "
@@ -2254,13 +2254,13 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:1062
+#: rdp/rdppreferences.ui:1047
 #, kde-format
 msgid "TLS security level:"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1072
+#: rdp/rdppreferences.ui:1057
 #, kde-format
 msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
@@ -2268,43 +2268,43 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1082
+#: rdp/rdppreferences.ui:1067
 #, kde-format
 msgid "Any"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1087
+#: rdp/rdppreferences.ui:1072
 #, kde-format
 msgid "80 bit"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1092
+#: rdp/rdppreferences.ui:1077
 #, kde-format
 msgid "112 bit"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1097
+#: rdp/rdppreferences.ui:1082
 #, kde-format
 msgid "128 bit"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1102
+#: rdp/rdppreferences.ui:1087
 #, kde-format
 msgid "192 bit"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1107
+#: rdp/rdppreferences.ui:1092
 #, kde-format
 msgid "256 bit"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:1115
+#: rdp/rdppreferences.ui:1100
 #, fuzzy, kde-format
 #| msgid "Authenticating..."
 msgid "Authentication packages:"
@@ -2314,8 +2314,8 @@ msgstr "Проверувам автентичност..."
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:1118 rdp/rdppreferences.ui:1130
-#: rdp/rdppreferences.ui:1140 rdp/rdppreferences.ui:1150
+#: rdp/rdppreferences.ui:1103 rdp/rdppreferences.ui:1115
+#: rdp/rdppreferences.ui:1125 rdp/rdppreferences.ui:1135
 #, kde-format
 msgid ""
 "Checked packages may be used during CredSSP/NLA negotiation; unchecked "
@@ -2324,31 +2324,31 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
-#: rdp/rdppreferences.ui:1127
+#: rdp/rdppreferences.ui:1112
 #, kde-format
 msgid "Kerberos"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
-#: rdp/rdppreferences.ui:1137
+#: rdp/rdppreferences.ui:1122
 #, kde-format
 msgid "NTLM"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:1147
+#: rdp/rdppreferences.ui:1132
 #, kde-format
 msgid "U2U"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1172
+#: rdp/rdppreferences.ui:1157
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1175
+#: rdp/rdppreferences.ui:1160
 #, kde-format
 msgid ""
 "Enable this for an alternate sign-in suffix that uses the default realm in "
@@ -2357,7 +2357,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1407
+#: rdp/rdpsession.cpp:1416
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2529,7 +2529,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr ""
 
-#: rdp/rdpview.cpp:516 spice/spiceview.cpp:964 vnc/vncview.cpp:298
+#: rdp/rdpview.cpp:516 spice/spiceview.cpp:959 vnc/vncview.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -2918,14 +2918,14 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#: spice/spicepreferences.ui:160
+#: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
 "Custom desktop width. Only editable when Custom Resolution is selected above."
 msgstr ""
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#: spice/spicepreferences.ui:192
+#: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
 "Custom desktop height. Only editable when Custom Resolution is selected "
@@ -2933,19 +2933,19 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
-#: spice/spicepreferences.ui:249
+#: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
-#: spice/spicepreferences.ui:252
+#: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, networkHeading)
-#: spice/spicepreferences.ui:295 vnc/vncpreferences.ui:275
+#: spice/spicepreferences.ui:283 vnc/vncpreferences.ui:263
 #, kde-format
 msgid "Network"
 msgstr ""
@@ -2962,7 +2962,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr ""
 
-#: spice/spiceview.cpp:883
+#: spice/spiceview.cpp:878
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2970,18 +2970,18 @@ msgid ""
 "expired. Open a new file, or enter the password."
 msgstr ""
 
-#: spice/spiceview.cpp:885
+#: spice/spiceview.cpp:880
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr ""
 
-#: spice/spiceview.cpp:955
+#: spice/spiceview.cpp:950
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr ""
 
-#: spice/spiceview.cpp:956
+#: spice/spiceview.cpp:951
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2989,13 +2989,13 @@ msgid ""
 "certificate is trusted."
 msgstr ""
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:954
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr ""
 
-#: spice/spiceview.cpp:960
+#: spice/spiceview.cpp:955
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3003,7 +3003,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: spice/spiceview.cpp:970
+#: spice/spiceview.cpp:965
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3042,31 +3042,31 @@ msgid ""
 "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
 msgstr ""
 
-#: vnc/vncclientthread.cpp:357
+#: vnc/vncclientthread.cpp:360
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgid "Disconnected: %1."
 msgstr "Поврзи се"
 
-#: vnc/vncclientthread.cpp:578
+#: vnc/vncclientthread.cpp:582
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgid "Reconnecting."
 msgstr "Поврзување"
 
-#: vnc/vncclientthread.cpp:678
+#: vnc/vncclientthread.cpp:682
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgid "Reconnected."
 msgstr "Поврзи се"
 
-#: vnc/vncclientthread.cpp:680
+#: vnc/vncclientthread.cpp:684
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgid "Connected."
 msgstr "Поврзување"
 
-#: vnc/vncclientthread.cpp:785
+#: vnc/vncclientthread.cpp:789
 #, kde-format
 msgid "Server not found."
 msgstr ""
@@ -3109,13 +3109,13 @@ msgid "Very Large (1600x1200)"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:244
+#: vnc/vncpreferences.ui:232
 #, kde-format
 msgid "Don't copy passwords from supported password managers to remote hosts"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:247
+#: vnc/vncpreferences.ui:235
 #, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with an "
@@ -3124,14 +3124,14 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:282
+#: vnc/vncpreferences.ui:270
 #, fuzzy, kde-format
 #| msgid "Connection &type:"
 msgid "Connection &type:"
 msgstr "Тип на по&врзување:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:298
+#: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Use this to specify the performance of your connection. Note that you should "
@@ -3151,19 +3151,19 @@ msgstr ""
 "на сликата, посебно во режим на „Низок квалитет“."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:302
+#: vnc/vncpreferences.ui:290
 #, kde-format
 msgid "High Quality (LAN, direct connection)"
 msgstr "Висок квалитет (LAN, директно поврзување)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:307
+#: vnc/vncpreferences.ui:295
 #, kde-format
 msgid "Medium Quality (DSL, Cable, fast Internet)"
 msgstr "Среден квалитет (DSL, кабловски, брз Интернет)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:312
+#: vnc/vncpreferences.ui:300
 #, kde-format
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Низок квалитет (модем, ISDN, бавен Интернет)"
