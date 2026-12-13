@@ -468,6 +468,29 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 >O ícone da aba indica o status da conexão. Após a autenticação bem-sucedida, você pode visualizar ou controlar a área de trabalho remota.</para>
+
+<para
+>Se uma conexão falhar ou uma conexão estabelecida for perdida, a aba mostrará o que deu errado e o que deve ser verificado. Clique em <guibutton
+>Reconectar</guibutton
+> ou <guibutton
+>Conectar novamente</guibutton
+> para tentar outra vez com as mesmas configurações.</para>
+
+<para
+>O &krdc; também pode se reconectar automaticamente — por exemplo, quando a rede cai ou o computador remoto é reiniciado. Para ativar esse recurso para um host, marque a opção <guilabel
+>Reconectar automaticamente</guilabel
+> na respectiva página. O &krdc; continuará tentando, aumentando o intervalo de espera a cada tentativa malsucedida, até um limite de um minuto. O botão <guibutton
+>Reconectar agora</guibutton
+> ignora esse tempo de espera, enquanto o botão <guibutton
+>Parar de reconectar</guibutton
+> interrompe as tentativas sem alterar a configuração. O &krdc; não realiza a reconexão automática caso você encerre a conexão, cancele a solicitação de senha ou ocorram erros que exijam alguma alteração (como, por exemplo, uma senha incorreta).</para>
+
+<para
+>O padrão para todos os hosts é definido nas preferências <guilabel
+>Geral</guilabel
+>. Cada host pode substituir essa configuração em suas próprias definições, em <guibutton
+>Todas as configurações…</guibutton
+>.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -851,7 +874,9 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Escolha se deseja restaurar sessões abertas na inicialização, lembrar histórico e senhas, exibir um ícone na bandeja do sistema ou barra de status e preservar a proporção ao redimensionar. Você também pode configurar o protocolo padrão, a caixa de diálogo de configuração inicial do host, o redimensionamento da janela, a tela cheia automática, <link linkend="keyboard-input"
+>Escolha se deseja restaurar sessões abertas na inicialização, lembrar histórico e senhas, <link linkend="connection"
+>reconectar automaticamente quando uma conexão for perdida</link
+>, exibir um ícone na bandeja do sistema ou barra de status e preservar a proporção ao redimensionar. Você também pode configurar o protocolo padrão, a caixa de diálogo de configuração inicial do host, o redimensionamento da janela, a tela cheia automática, <link linkend="keyboard-input"
 >atalhos de teclado e a tecla host</link
 >, bem como a aparência das abas e o comportamento de fechamento.</para
 ></listitem
@@ -1339,6 +1364,20 @@ as Authors, publish date, the abstract, and Keywords -->
 <answer
 ><para
 >Verifique o nome do host, a porta, a conexão de rede ou VPN e se o servidor de Área de Trabalho Remota está em execução. Certifique-se de que o firewall permita a conexão. Em caso de falhas de autenticação, verifique seu nome de usuário, senha, domínio e a permissão para fazer login remotamente. Se você utilizar um proxy, gateway ou túnel SSH, verifique também as configurações e as credenciais correspondentes.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>O &krdc; consegue se reconectar automaticamente quando a conexão cai?</para
+></question>
+<answer
+><para
+>Sim. Marque <guilabel
+>Reconectar automaticamente</guilabel
+> na página exibida quando a conexão é perdida, ou ative essa opção para todos os hosts nas preferências <guilabel
+>Geral</guilabel
+>. Consulte <xref linkend="connection"/>.</para
 ></answer>
 </qandaentry>
 <qandaentry>

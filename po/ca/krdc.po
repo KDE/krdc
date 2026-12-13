@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-11 09:39+0100\n"
+"PO-Revision-Date: 2026-12-12 12:07+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -63,12 +63,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"Quan es perd una connexió o es reinicia l'ordinador remot, segueix intentant "
+"connectar-se de nou fins que torni. Cada servidor pot anul·lar-ho en la seva "
+"configuració."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Torna a connectar automàticament quan es perd la connexió"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -381,7 +384,7 @@ msgstr "Informació"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "Reconnecta a&utomàticament"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -390,6 +393,9 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Segueix intentant connectar-se de nou sempre que es perdi la connexió amb "
+"aquest servidor, amb esperes més llargues entre intents. S'ha desat a la "
+"configuració d'aquest servidor."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -422,51 +428,44 @@ msgid "&Cancel"
 msgstr "&Cancel·la"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "S'està connectant a %1"
+msgstr "Es reconnectarà automàticament en %1 s"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "S'està tornant a connectar"
+msgstr "S'està reconnectant automàticament"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "S'està preparant la connexió a %1"
+msgstr "Intent %1 de reconnexió automàtica"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "S'està connectant amb %1"
+msgstr "S'està reconnectant a %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Es reconnectarà en %1 segon…"
+msgstr[1] "Es reconnectarà en %1 segons…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Ha fallat %1 intent fins ara."
+msgstr[1] "Han fallat %1 intents fins ara."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -649,20 +648,16 @@ msgid "Could not connect to %1"
 msgstr "No s'ha pogut connectar amb %1"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "&Reconnecta"
+msgstr "Reconnecta &ara"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "S'està tornant a connectar"
+msgstr "Atura les rec&onnexions"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -671,6 +666,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Deixa d'intentar tornar a connectar després d'aquest error. La pròxima "
+"vegada el servidor continuarà reconnectar-se automàticament."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -706,7 +703,7 @@ msgstr "&Tanca la pestanya"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "S'ha aturat la reconnexió automàtica"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1107,7 +1104,7 @@ msgstr "&URL:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "&Reconnecta automàticament quan es perd la connexió"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1117,6 +1114,9 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Quan es perd la connexió a aquest servidor o es reinicia l'ordinador remot, "
+"segueix intentant connectar-se de nou fins que torni. Sense canviar-ho aquí, "
+"això segueix la configuració global."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1149,6 +1149,8 @@ msgstr ""
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Torna a connectar automàticament quan es perd la connexió. Els servidors "
+"poden sobreescriure-ho."
 
 #: core/remoteview.cpp:1045
 #, kde-format

@@ -454,6 +454,29 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 >Het tabbladpictogram geeft de verbindingsstatus aan. Zodra de authenticatie is geslaagd, kunt u het externe bureaublad bekijken of besturen.</para>
+
+<para
+>Als een verbinding mislukt of een tot stand gebrachte verbinding wegvalt, geeft het tabblad aan wat er misging en wat u kunt controleren. Klik op <guibutton
+>Opnieuw verbinden</guibutton
+> of <guibutton
+>Opnieuw verbinding maken</guibutton
+> om het opnieuw te proberen met dezelfde instellingen.</para>
+
+<para
+>&krdc; kan ook uit zichzelf opnieuw verbinding maken, bijvoorbeeld wanneer de netwerkverbinding wegvalt of de externe computer opnieuw opstart. Om dit voor een host in te schakelen, activeert u op de betreffende pagina <guilabel
+>Automatisch opnieuw verbinden</guilabel
+> aan. &krdc; blijft het vervolgens opnieuw proberen, waarbij de wachttijd na elke mislukte poging steeds langer wordt, tot maximaal een minuut. Met <guibutton
+>Nu opnieuw verbinden</guibutton
+> slaat u het wachten over, en met <guibutton
+>Stoppen met opnieuw verbinden</guibutton
+> stopt u de pogingen zonder de instelling te wijzigen. &krdc; maakt niet automatisch opnieuw verbinding nadat u zelf de verbinding hebt verbroken, een wachtwoordvraag hebt geannuleerd, of na fouten die een aanpassing vereisen, zoals een onjuist wachtwoord.</para>
+
+<para
+>De standaardinstelling voor alle hosts wordt bepaald in de <guilabel
+>Algemene</guilabel
+> voorkeuren. Elke host kan hiervan afwijken via de eigen instellingen, onder <guibutton
+>Alle instellingen…</guibutton
+>.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -837,8 +860,10 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Geef aan of open sessies bij het opstarten moeten worden hersteld, of geschiedenis en wachtwoorden moeten worden onthouden, of er een pictogram in het systeemvak of een statusbalk moet worden weergegeven, en of de beeldverhouding bij het schalen behouden moet blijven. U kunt ook het standaardprotocol, het dialoogvenster voor de initiële hostconfiguratie, het formaat van vensters, de automatische volledigeschermmodus, <link linkend="keyboard-input"
->sneltoetsen en de hosttoets</link
+>Geef aan of open sessies bij het opstarten moeten worden hersteld, of geschiedenis en wachtwoorden moeten worden onthouden, <link linkend="connection"
+>automatisch opnieuw verbinding maken wanneer een verbinding verbroken is</link
+> of er een pictogram in het systeemvak of een statusbalk moet worden weergegeven, en of de beeldverhouding bij het schalen behouden moet blijven. U kunt ook het standaardprotocol, het dialoogvenster voor de initiële hostconfiguratie, het formaat van vensters, de automatische modus volledig scherm, <link linkend="keyboard-input"
+>sneltoetsen en de host-toets</link
 >, evenals het uiterlijk en het sluitgedrag van tabbladen configureren.</para
 ></listitem
 ></varlistentry>
@@ -1325,6 +1350,20 @@ as Authors, publish date, the abstract, and Keywords -->
 <answer
 ><para
 >Controleer de hostnaam, de poort, de netwerk- of VPN-verbinding en of de externe bureaublad-server actief is. Zorg ervoor dat de firewall de verbinding toestaat. Controleer bij verificatiefouten uw gebruikersnaam, wachtwoord, domein en de rechten om op afstand in te loggen. Als u gebruikmaakt van een proxy, gateway of SSH-tunnel, controleer dan ook de instellingen en inloggegevens daarvan.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Kan &krdc; uit zichzelf opnieuw verbinding maken wanneer de verbinding wegvalt?</para
+></question>
+<answer
+><para
+>Ja. Schakel <guilabel
+>Automatisch opnieuw verbinden</guilabel
+> in op de pagina die wordt weergegeven wanneer de verbinding is verbroken, of activeer deze optie voor alle hosts in de voorkeuren <guilabel
+>Algemeen</guilabel
+>. Zie <xref linkend="connection"/>.</para
 ></answer>
 </qandaentry>
 <qandaentry>

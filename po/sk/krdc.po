@@ -66,12 +66,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"Keď sa pripojenie stratí alebo sa vzdialený počítač reštartuje, skúšať sa "
+"znova pripájať, kým nebude opäť dostupný. Každý hostiteľ to môže prepísať vo "
+"svojich nastaveniach."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Automaticky sa znova pripojiť pri strate pripojenia"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -166,6 +169,8 @@ msgid ""
 "While the remote desktop has focus, every key goes to it, including "
 "shortcuts such as Alt+Tab."
 msgstr ""
+"Kým má vzdialená plocha zameranie, ide na ňu každý kláves vrátane skratiek "
+"ako Alt+Tab."
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
 #: config/general.ui:173
@@ -175,16 +180,13 @@ msgstr "Kláves hostiteľa:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Press this key to use the next shortcut on this computer. Combined with "
-#| "other keys it works as normal."
+#, kde-format
 msgid ""
 "Tap this key to switch the keyboard between the remote desktop and this "
 "computer. Combined with other keys it works as normal."
 msgstr ""
-"Stlačením tohto klávesu použijete nasledujúcu skratku na tomto počítači. V "
-"kombinácii s inými klávesmi funguje normálne."
+"Ťuknutím na tento kláves prepnete klávesnicu medzi vzdialenou plochou a "
+"týmto počítačom. V kombinácii s inými klávesmi funguje normálne."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:187 core/remoteview.cpp:56
@@ -266,16 +268,14 @@ msgid "Right"
 msgstr "Vpravo"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "Nastaviť..."
+msgstr "&Nastaviť"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "Odstrániť"
+msgstr "&Odstrániť"
 
 #: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1537
 #: mainwindow.cpp:1553
@@ -392,7 +392,7 @@ msgstr "Informácia"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "Znova sa pripojiť a&utomaticky"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -401,21 +401,21 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Skúšať sa znova pripájať vždy, keď sa stratí pripojenie k tomuto "
+"hostiteľovi, s dlhšími prestávkami medzi pokusmi. Uložené v nastaveniach "
+"tohto hostiteľa."
 
 #: connectionstatuswidget.cpp:233
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr "Kopírovať diagnostické informácie"
+msgstr "Kopírovať &diagnostické informácie"
 
 #: connectionstatuswidget.cpp:275
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Kopírovať snímku obrazovky do schránky"
+msgstr "Skopírované do schránky"
 
 #: connectionstatuswidget.cpp:284
 #, kde-format
@@ -430,61 +430,52 @@ msgid "Connecting to %1"
 msgstr "Pripája sa k %1"
 
 #: connectionstatuswidget.cpp:301
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
 msgstr "Zrušiť"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "Pripája sa k %1"
+msgstr "Automatické opätovné pripojenie o %1 s"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Znovu sa pripája"
+msgstr "Automaticky sa znova pripája"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "Pripravuje sa pripojenie k %1"
+msgstr "Pokus o automatické opätovné pripojenie %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "Pripája sa k %1"
+msgstr "Znova sa pripája k %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Opätovné pripojenie o %1 sekundu…"
+msgstr[1] "Opätovné pripojenie o %1 sekundy…"
+msgstr[2] "Opätovné pripojenie o %1 sekúnd…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Zatiaľ zlyhal %1 pokus."
+msgstr[1] "Zatiaľ zlyhali %1 pokusy."
+msgstr[2] "Zatiaľ zlyhalo %1 pokusov."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -637,12 +628,10 @@ msgid "Connection to %1 interrupted"
 msgstr "Pripojenie k %1 bolo prerušené"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "Odpojiť"
+msgstr "&Odpojiť"
 
 #: connectionstatuswidget.cpp:692
 #, kde-format
@@ -669,20 +658,16 @@ msgid "Could not connect to %1"
 msgstr "Nepodarilo sa pripojiť k %1"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "Znovu pripojiť"
+msgstr "Znova pripojiť &teraz"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Znovu sa pripája"
+msgstr "Zas&taviť opätovné pripájanie"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -691,65 +676,53 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Po tejto chybe prestať skúšať opätovné pripojenie. Hostiteľ sa nabudúce bude "
+"znova pripájať automaticky."
 
 #: connectionstatuswidget.cpp:798
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Znovu pripojiť"
+msgstr "&Opäť pripojiť"
 
 #: connectionstatuswidget.cpp:798
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "Pripojiť znova"
+msgstr "&Pripojiť znova"
 
 #: connectionstatuswidget.cpp:804
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "Upraviť adresu"
+msgstr "Upraviť &adresu"
 
 #: connectionstatuswidget.cpp:807
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
-msgstr "Upraviť nastavenie hostiteľa…"
+msgstr "Upraviť nastavenia &hostiteľa…"
 
 #: connectionstatuswidget.cpp:809
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "Zavrieť kartu"
+msgstr "Zatvoriť &kartu"
 
 #: connectionstatuswidget.cpp:820
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Automatické opätovné pripájanie zastavené"
 
 #: connectionstatuswidget.cpp:856
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
-msgstr "Zobraziť podrobnosti"
+msgstr "Zobraziť detaily"
 
 #: connectionstatuswidget.cpp:856
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
 msgstr "Skryť podrobnosti"
@@ -1113,23 +1086,19 @@ msgstr ""
 "tomuto hostiteľovi."
 
 #: core/hostpreferences.cpp:341 mainwindow.cpp:2376
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "Pripojiť"
+msgstr "Pri&pojiť"
 
 #: core/hostpreferences.cpp:355
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "Názov:"
 
 #: core/hostpreferences.cpp:361
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
 msgstr "URL:"
@@ -1138,7 +1107,7 @@ msgstr "URL:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "&Automaticky sa znova pripojiť pri strate pripojenia"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1148,20 +1117,20 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Keď sa pripojenie k tomuto hostiteľovi stratí alebo sa vzdialený počítač "
+"reštartuje, skúšať sa znova pripájať, kým nebude opäť dostupný. Bez zmeny tu "
+"sa riadi globálnym nastavením."
 
 #: core/hostpreferences.cpp:414
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "Zobraziť toto dialógové okno znovu pre tohto hostiteľa"
+msgstr "Zo&braziť toto dialógové okno znova pre tohto hostiteľa"
 
 #: core/hostpreferences.cpp:438
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "Všetky nastavenia…"
+msgstr "&Všetky nastavenia…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1171,11 +1140,11 @@ msgstr "Sedenia"
 
 #. i18n: ectx: label, entry (HostKey), group (General)
 #: core/krdc.kcfg:31
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgid ""
 "Key that switches the keyboard between the remote desktop and this computer."
-msgstr "Kláves, ktorý uvoľní klávesnicu zo vzdialenej plochy."
+msgstr ""
+"Kláves, ktorý prepína klávesnicu medzi vzdialenou plochou a týmto počítačom."
 
 #. i18n: ectx: label, entry (AutoReconnect), group (General)
 #: core/krdc.kcfg:47
@@ -1183,6 +1152,8 @@ msgstr "Kláves, ktorý uvoľní klávesnicu zo vzdialenej plochy."
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Automaticky sa znova pripojiť pri strate pripojenia. Hostitelia to môžu "
+"prepísať."
 
 #: core/remoteview.cpp:1045
 #, kde-format
@@ -1333,38 +1304,34 @@ msgid "Tunnel via loopback address"
 msgstr "Tunel prostredníctvom loopback adresy"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Remote View Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Panel nástrojov vzdialený pohľad"
+msgstr "Presunúť panel nástrojov"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "&Hore"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "Dole"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "Vľavo"
+msgstr "&Vľavo"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "Vpravo"
+msgstr "V&pravo"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1483,42 +1450,34 @@ msgid "URLs to connect after startup"
 msgstr "Adresa URL, ku ktorej sa pripojiť po spustení"
 
 #: mainwindow.cpp:109
-#, fuzzy, kde-format
-#| msgid "Remote Desktops"
+#, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr "Vzdialené plochy"
 
 #: mainwindow.cpp:183
-#, fuzzy, kde-format
-#| msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
-#| msgid "%1 (%2)"
+#, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
 #: mainwindow.cpp:185
-#, fuzzy, kde-format
-#| msgid ""
-#| "When desktop shortcuts such as Alt+Tab are sent to the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
-msgstr ""
-"Kedy sa skratky pracovnej plochy, ako Alt+Tab, posielajú na vzdialenú plochu."
+msgstr "Kým má vzdialená plocha zameranie, skratka ide na ňu."
 
 #: mainwindow.cpp:186
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
-msgstr "Prispôsobiť vzdialenú obrazovku veľkosti okna"
+msgstr "Kým má vzdialená plocha zameranie, najprv ťuknite na %1."
 
 #: mainwindow.cpp:298
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "Pripojenie"
+msgstr "Karty pripojení"
 
 #: mainwindow.cpp:327
 #, kde-format
@@ -1532,8 +1491,7 @@ msgid "New Connection"
 msgstr "Nové pripojenie"
 
 #: mainwindow.cpp:360
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Prejsť na adresu"
@@ -1542,31 +1500,31 @@ msgstr "Prejsť na adresu"
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Nasledujúca karta"
 
 #: mainwindow.cpp:383
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Predchádzajúca karta"
 
 #: mainwindow.cpp:398
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Zamerať ďalšiu oblasť"
 
 #: mainwindow.cpp:399
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Zamerať predchádzajúcu oblasť"
 
 #: mainwindow.cpp:402
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Zamerať ovládacie prvky sedenia"
 
 #: mainwindow.cpp:411
 #, kde-format
@@ -1587,7 +1545,7 @@ msgstr "Minimalizovať okno celej obrazovky"
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
-msgstr ""
+msgstr "Minimalizovať"
 
 #: mainwindow.cpp:435
 #, kde-format
@@ -1599,6 +1557,7 @@ msgstr "Len zobraziť"
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
+"Sledovať vzdialenú plochu bez posielania vstupu z klávesnice alebo myši"
 
 #: mainwindow.cpp:442
 #, kde-format
@@ -1606,11 +1565,10 @@ msgid "Clipboard Sharing"
 msgstr "Zdieľanie schránky"
 
 #: mainwindow.cpp:444
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
-msgstr "Kláves, ktorý uvoľní klávesnicu zo vzdialenej plochy."
+msgstr "Zdieľať schránku medzi týmto počítačom a vzdialenou plochou"
 
 #: mainwindow.cpp:448 mainwindow.cpp:2026
 #, kde-format
@@ -1628,48 +1586,43 @@ msgid "Local Cursor"
 msgstr "Miestny kurzor"
 
 #: mainwindow.cpp:463
-#, fuzzy, kde-format
-#| msgid "Switch to Window Mode"
+#, kde-format
 msgid "Fit to Window"
-msgstr "Prepnúť do režimu okna"
+msgstr "Prispôsobiť oknu"
 
 #: mainwindow.cpp:464
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
-msgstr "Prispôsobiť vzdialenú obrazovku veľkosti okna"
+msgstr "Prispôsobiť mierku vzdialenej plochy oknu"
 
 #: mainwindow.cpp:476
 #, kde-format
 msgid "Zoom In"
-msgstr ""
+msgstr "Priblížiť"
 
 #: mainwindow.cpp:480
 #, kde-format
 msgid "Zoom Out"
-msgstr ""
+msgstr "Oddialiť"
 
 #: mainwindow.cpp:486
-#, fuzzy, kde-format
-#| msgid "Scale to Size:"
+#, kde-format
 msgid "Actual Size"
-msgstr "Prispôsobiť na veľkosť:"
+msgstr "Aktuálna veľkosť"
 
 #: mainwindow.cpp:493
 #, kde-format
 msgid "Zoom"
-msgstr ""
+msgstr "Lupa"
 
 #: mainwindow.cpp:506
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Send Keyboard to Remote Desktop"
-msgstr "Pripojiť sa na vzdialenú plochu VNC"
+msgstr "Posielať klávesnicu na vzdialenú plochu"
 
 #: mainwindow.cpp:507
-#, fuzzy, kde-format
-#| msgid "Keyboard"
+#, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Klávesnica"
@@ -1677,24 +1630,24 @@ msgstr "Klávesnica"
 #: mainwindow.cpp:527
 #, kde-format
 msgid "Send Key Combination"
-msgstr ""
+msgstr "Odoslať kombináciu klávesov"
 
 #: mainwindow.cpp:528
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
-msgstr ""
+msgstr "Odoslať klávesy"
 
 #: mainwindow.cpp:534
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
-msgstr ""
+msgstr "Odoslať %1"
 
 #: mainwindow.cpp:546
 #, kde-format
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "Napísať text zo schránky"
 
 #: mainwindow.cpp:547
 #, kde-format
@@ -1703,18 +1656,18 @@ msgid ""
 "Type the text on the clipboard, for login screens and other places where "
 "pasting does not work"
 msgstr ""
+"Napíše text zo schránky, pre prihlasovacie obrazovky a iné miesta, kde "
+"vkladanie nefunguje"
 
 #: mainwindow.cpp:557
 #, kde-format
 msgid "Virtual Terminal"
-msgstr ""
+msgstr "Virtuálny terminál"
 
 #: mainwindow.cpp:565
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgid "Host Settings…"
-msgstr "Upraviť nastavenie hostiteľa…"
+msgstr "Nastavenia hostiteľa…"
 
 #: mainwindow.cpp:579
 #, kde-format
@@ -1781,96 +1734,75 @@ msgid "Connected to %1"
 msgstr "Pripojené k %1"
 
 #: mainwindow.cpp:1038
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
-msgstr "Kopírovať snímku obrazovky do schránky"
+msgstr "Snímka obrazovky bola skopírovaná do schránky."
 
 #: mainwindow.cpp:1151
-#, fuzzy, kde-format
-#| msgid "Switch to Full Screen Mode"
+#, kde-format
 msgid "Exit Full Screen Mode"
-msgstr "Prepnúť na režim celej obrazovky"
+msgstr "Opustiť celoobrazovkový režim"
 
 #: mainwindow.cpp:1152
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
-msgstr "Na celú obrazovku"
+msgstr "Ukončiť režim celej obrazovky"
 
 #: mainwindow.cpp:1155
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgid "Full Screen Mode"
-msgstr "Na celú obrazovku"
+msgstr "Režim celej obrazovky"
 
 #: mainwindow.cpp:1156
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Na celú obrazovku"
 
 #: mainwindow.cpp:1267
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Keyboard released for one shortcut. Click the remote desktop to cancel."
+#, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
-"Klávesnica uvoľnená na jednu skratku. Kliknutím na vzdialenú plochu to "
-"zrušíte."
+"Klávesy idú na tento počítač. Kliknutím na vzdialenú plochu na ňu budete "
+"posielať klávesy."
 
 #: mainwindow.cpp:1269
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Keyboard released for one shortcut. Press %1 or click the remote desktop "
-#| "to cancel."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
 "Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
 "it."
 msgstr ""
-"Klávesnica uvoľnená na jednu skratku. Zrušíte to stlačením %1 alebo "
-"kliknutím na vzdialenú plochu."
+"Klávesy idú na tento počítač. Ťuknutím na %1 alebo kliknutím na vzdialenú "
+"plochu na ňu budete posielať klávesy."
 
 #: mainwindow.cpp:1277
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
-"Skratky idú na vzdialenú plochu. Ak chcete jednu použiť na tomto počítači, "
-"stlačte %1."
+"Klávesy idú na vzdialenú plochu. Ťuknutím na %1 ich použijete na tomto "
+"počítači."
 
 #: mainwindow.cpp:1284
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
-"Skratky idú na vzdialenú plochu. Ak chcete jednu použiť na tomto počítači, "
-"stlačte %1."
+"Klávesy idú na vzdialenú plochu. Stlačením %1 ich použijete na tomto "
+"počítači."
 
 #: mainwindow.cpp:1286
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
-"Skratky idú na vzdialenú plochu. Ak chcete jednu použiť na tomto počítači, "
-"stlačte %1."
+"Klávesy idú na vzdialenú plochu. Kliknutím mimo nej ich použijete na tomto "
+"počítači."
 
 #: mainwindow.cpp:1537
 #, kde-format
@@ -1878,39 +1810,34 @@ msgid "The entered address cannot be handled by this connection type."
 msgstr "Zadanú adresu nedokáže tento typ pripojenia spracovať."
 
 #: mainwindow.cpp:1589
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "Pripojiť"
+msgstr "Pri&pojiť"
 
 #: mainwindow.cpp:1590
-#, fuzzy, kde-format
-#| msgid "Rename"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "Premenovať"
+msgstr "&Premenovať…"
 
 #: mainwindow.cpp:1592 mainwindow.cpp:1776
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "Upraviť nastavenie hostiteľa…"
+msgstr "Nastavenia &hostiteľa…"
 
 #: mainwindow.cpp:1595
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr ""
+msgstr "&Obľúbené"
 
 #: mainwindow.cpp:1599
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "Odstrániť"
+msgstr "O&dstrániť"
 
 #: mainwindow.cpp:1615
 #, kde-format
@@ -1936,96 +1863,92 @@ msgstr "Odstrániť %1"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "Zoradiť &podľa"
 
 #: mainwindow.cpp:1651
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "Zos&tupne"
 
 #: mainwindow.cpp:1657
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr ""
+msgstr "Stĺpce(&C)"
 
 #: mainwindow.cpp:1773
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "Pridať záložku"
+msgstr "Prid&ať záložku"
 
 #: mainwindow.cpp:1793
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Presunúť kartu &dozadu"
 
 #: mainwindow.cpp:1794
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Presunúť kartu &dopredu"
 
 #: mainwindow.cpp:1796
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "Zavrieť kartu"
+msgstr "&Zavrieť kartu"
 
 #: mainwindow.cpp:1852
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
-msgstr "Pripojiť sa na vzdialenú plochu VNC"
+msgstr "Píšte alebo kliknite, ak chcete posielať klávesy na vzdialenú plochu."
 
 #: mainwindow.cpp:1853
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
-msgstr "Pripojiť sa na vzdialenú plochu VNC"
+msgstr ""
+"Ťuknite na %1, píšte alebo kliknite, ak chcete posielať klávesy na vzdialenú "
+"plochu."
 
 #: mainwindow.cpp:1926
-#, fuzzy, kde-format
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
-msgstr "Filter"
+msgstr "Prispôsobiť"
 
 #: mainwindow.cpp:1927
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
-msgstr ""
+msgstr "%1%"
 
 #: mainwindow.cpp:1929
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
-msgstr ""
+msgstr "Lupa: %1"
 
 #: mainwindow.cpp:1944
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Ovládacie prvky sedenia na celej obrazovke"
 
 #: mainwindow.cpp:1951
 #, kde-format
 msgid "Keep Toolbar Visible"
-msgstr ""
+msgstr "Ponechať panel nástrojov viditeľný"
 
 #: mainwindow.cpp:1957
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "Pripojenie"
+msgstr "Karty pripojení"
 
 #: mainwindow.cpp:2029
 #, kde-format
@@ -2033,19 +1956,20 @@ msgid "Close Tab"
 msgstr "Zavrieť kartu"
 
 #: mainwindow.cpp:2066
-#, fuzzy, kde-format
-#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
 "while it has focus"
-msgstr "Skratky sa posielajú na vzdialenú plochu, kým má zameranie."
+msgstr ""
+"Kým má vzdialená plocha zameranie, posiela na ňu každý kláves vrátane "
+"skratiek ako Alt+Tab"
 
 #: mainwindow.cpp:2085
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
-msgstr ""
+msgstr "Schránka neobsahuje žiadny text."
 
 #: mainwindow.cpp:2093
 #, kde-format
@@ -2057,21 +1981,26 @@ msgid_plural ""
 "The text has %1 lines. Typing it presses Enter after each line, which can "
 "run commands."
 msgstr[0] ""
+"Text má %1 riadok. Pri písaní sa po každom riadku stlačí Enter, čo môže "
+"spúšťať príkazy."
 msgstr[1] ""
+"Text má %1 riadky. Pri písaní sa po každom riadku stlačí Enter, čo môže "
+"spúšťať príkazy."
 msgstr[2] ""
+"Text má %1 riadkov. Pri písaní sa po každom riadku stlačí Enter, čo môže "
+"spúšťať príkazy."
 
 #: mainwindow.cpp:2096
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "Napísať text zo schránky"
 
 #: mainwindow.cpp:2097
-#, fuzzy, kde-format
-#| msgid "Type"
+#, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
-msgstr "Typ"
+msgstr "Napísať text"
 
 #: mainwindow.cpp:2112
 #, kde-format
@@ -2083,8 +2012,11 @@ msgid_plural ""
 "%1 characters could not be typed, because the remote desktop has no key for "
 "them."
 msgstr[0] ""
+"%1 znak sa nepodarilo napísať, pretože vzdialená plocha preň nemá kláves."
 msgstr[1] ""
+"%1 znaky sa nepodarilo napísať, pretože vzdialená plocha pre ne nemá kláves."
 msgstr[2] ""
+"%1 znakov sa nepodarilo napísať, pretože vzdialená plocha pre ne nemá kláves."
 
 #: mainwindow.cpp:2187
 #, kde-format
@@ -2097,18 +2029,16 @@ msgid "Confirm Quit"
 msgstr "Potvrdiť ukončenie"
 
 #: mainwindow.cpp:2356
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "Pripojiť sa k:"
+msgstr "Pripojiť sa &k:"
 
 #: mainwindow.cpp:2358
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
-msgstr "Protokol:"
+msgstr "Protokol"
 
 #: mainwindow.cpp:2363
 #, kde-format
@@ -2125,12 +2055,10 @@ msgstr ""
 "vyčistite riadok."
 
 #: mainwindow.cpp:2377
-#, fuzzy, kde-format
-#| msgctxt "@info connection stage"
-#| msgid "Connecting to the server"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
-msgstr "Pripája sa k serveru"
+msgstr "Pripojiť sa k adrese"
 
 #: mainwindow.cpp:2469
 #, kde-format
@@ -2143,11 +2071,10 @@ msgid "Filter"
 msgstr "Filter"
 
 #: mainwindow.cpp:2498
-#, fuzzy, kde-format
-#| msgid "Remote Desktops"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Vzdialené plochy"
+msgstr "Filtrovať vzdialené plochy"
 
 #: mainwindow.cpp:2565
 #, kde-format
@@ -3560,7 +3487,7 @@ msgstr "Pridať %1 medzi záložky."
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
-msgstr ""
+msgstr "Obľúbené"
 
 #: remotedesktopsmodel.cpp:177
 #, kde-format

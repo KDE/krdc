@@ -58,12 +58,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"Ulaniş uzilganda yoki masofaviy kompyuter qayta işga tuşganda, u qaytgunga "
+"qadar qayta ulanişga urinaveriş. Har bir xost buni öz sozlamalarida bekor "
+"qilişi mumkin."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Ulaniş uzilganda avtomatik qayta ulaniş"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -158,6 +161,8 @@ msgid ""
 "While the remote desktop has focus, every key goes to it, including "
 "shortcuts such as Alt+Tab."
 msgstr ""
+"Masofaviy iş stoli fokusda bölganida, barça tugmalar, jumladan Alt+Tab kabi "
+"tezkor tugmalar ham unga yuboriladi."
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
 #: config/general.ui:173
@@ -167,16 +172,13 @@ msgstr "Xost tugmasi:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Press this key to use the next shortcut on this computer. Combined with "
-#| "other keys it works as normal."
+#, kde-format
 msgid ""
 "Tap this key to switch the keyboard between the remote desktop and this "
 "computer. Combined with other keys it works as normal."
 msgstr ""
-"Uşbu kompyuterda keyingi tezkor tugmadan foydalaniş uçun uşbu tugmani "
-"bosing. Boşqa tugmalar bilan birga odatdagidek işlaydi."
+"Klaviaturani masofaviy iş stoli va uşbu kompyuter örtasida almaştiriş uçun "
+"uşbu tugmani bosing. Boşqa tugmalar bilan birga odatdagidek işlaydi."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:187 core/remoteview.cpp:56
@@ -258,16 +260,14 @@ msgid "Right"
 msgstr "Öngga"
 
 #: config/hostpreferenceslist.cpp:30
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "Sozlaş…"
+msgstr "&Sozlaş…"
 
 #: config/hostpreferenceslist.cpp:36
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "Olib taşlaş"
+msgstr "&Olib taşlaş"
 
 #: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1537
 #: mainwindow.cpp:1553
@@ -379,7 +379,7 @@ msgstr "Maʼlumot"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "&Avtomatik qayta ulaniş"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -388,21 +388,20 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Uşbu xostga ulaniş har safar uzilganda, urinişlar orasida uzoqroq kutib "
+"qayta ulanişga urinaveriş. Uşbu xost sozlamalarida saqlanadi."
 
 #: connectionstatuswidget.cpp:233
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Copy diagnostic information"
+#, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr "Diagnostika maʼlumotlaridan nusxa oliş"
+msgstr "&Diagnostika maʼlumotlarini nusxalaş"
 
 #: connectionstatuswidget.cpp:275
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Ekran rasmini vaqtinçalik xotiraga nusxalaş"
+msgstr "Vaqtinçalik xotiraga nusxalandi"
 
 #: connectionstatuswidget.cpp:284
 #, kde-format
@@ -417,59 +416,50 @@ msgid "Connecting to %1"
 msgstr "%1 ga ulanmoqda"
 
 #: connectionstatuswidget.cpp:301
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Cancel"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
-msgstr "Bekor qiliş"
+msgstr "&Bekor qiliş"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "%1 ga ulanmoqda"
+msgstr "%1 soniyadan söng avtomatik qayta ulanilmoqda"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Qayta ulanilmoqda"
+msgstr "Avtomatik qayta ulanilmoqda"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "%1 ga ulaniş tayyorlanmoqda"
+msgstr "Avtomatik qayta ulaniş urinishi %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "%1 ga ulanmoqda"
+msgstr "%1 ga qayta ulanilmoqda"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 soniyadan söng qayta ulanilmoqda…"
+msgstr[1] "%1 soniyadan söng qayta ulanilmoqda…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Şu vaqtgaça %1 ta uriniş muvaffaqiyatsiz tugadi."
+msgstr[1] "Şu vaqtgaça %1 ta uriniş muvaffaqiyatsiz tugadi."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -622,12 +612,10 @@ msgid "Connection to %1 interrupted"
 msgstr "%1 bilan ulaniş uzildi"
 
 #: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Disconnect"
-msgstr "Uziş"
+msgstr "&Uziş"
 
 #: connectionstatuswidget.cpp:692
 #, kde-format
@@ -654,20 +642,16 @@ msgid "Could not connect to %1"
 msgstr "%1 ga ulanib bölmadi"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "Qayta ulaniş"
+msgstr "&Hozir qayta ulaniş"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Qayta ulanilmoqda"
+msgstr "Qayta ulanişni &töxtatiş"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -676,68 +660,56 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Uşbu xatolikdan söng qayta ulanişga urinişni töxtatiş. Xost keyingi safar "
+"avtomatik qayta ulanişda davom etadi."
 
 #: connectionstatuswidget.cpp:798
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Qayta ulaniş"
+msgstr "&Qayta ulaniş"
 
 #: connectionstatuswidget.cpp:798
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect Again"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "Qayta ulaniş"
+msgstr "Qayta &ulaniş"
 
 #: connectionstatuswidget.cpp:804
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "Manzilni tahrirlaş"
+msgstr "&Manzilni tahrirlaş"
 
 #: connectionstatuswidget.cpp:807
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
-msgstr "Xost sozlamalarini tahrirlaş…"
+msgstr "&Xost sozlamalarini tahrirlaş…"
 
 #: connectionstatuswidget.cpp:809
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "Tabni yopiş"
+msgstr "&Varaqni yopiş"
 
 #: connectionstatuswidget.cpp:820
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Avtomatik qayta ulaniş töxtatildi"
 
 #: connectionstatuswidget.cpp:856
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
-msgstr "Tafsilotlarni körsatiş"
+msgstr "&Tafsilotlarni körsatiş"
 
 #: connectionstatuswidget.cpp:856
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
-msgstr "Tafsilotlarni yaşiriş"
+msgstr "&Tafsilotlarni yaşiriş"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1103,32 +1075,28 @@ msgstr ""
 "ulanganingizda qöllanilişi mumkin."
 
 #: core/hostpreferences.cpp:341 mainwindow.cpp:2376
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "Ulaniş"
+msgstr "&Ulaniş"
 
 #: core/hostpreferences.cpp:355
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "&Nomi:"
 
 #: core/hostpreferences.cpp:361
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox URL of a remote connection"
-#| msgid "URL:"
+#, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr "URL:"
+msgstr "&URL:"
 
 #: core/hostpreferences.cpp:403
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "Ulaniş uzilganda &avtomatik qayta ulaniş"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1138,20 +1106,20 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Uşbu xostga ulaniş uzilganda yoki masofaviy kompyuter qayta işga tuşganda, u "
+"qaytgunga qadar qayta ulanişga urinaveriş. Bu yerda özgartirilmasa, umumiy "
+"sozlamaga amal qiladi."
 
 #: core/hostpreferences.cpp:414
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "Uşbu xost uçun bu muloqot oynasini yana körsatiş"
+msgstr "Uşbu xost uçun bu muloqot oynasini &yana körsatiş"
 
 #: core/hostpreferences.cpp:438
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "All Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "Barça sozlamalar…"
+msgstr "&Barça sozlamalar…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1161,11 +1129,12 @@ msgstr "Seanslar"
 
 #. i18n: ectx: label, entry (HostKey), group (General)
 #: core/krdc.kcfg:31
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgid ""
 "Key that switches the keyboard between the remote desktop and this computer."
-msgstr "Klaviaturani masofaviy iş stolidan böşatadigan tugma."
+msgstr ""
+"Klaviaturani masofaviy iş stoli va uşbu kompyuter örtasida almaştiriş "
+"tugmasi."
 
 #. i18n: ectx: label, entry (AutoReconnect), group (General)
 #: core/krdc.kcfg:47
@@ -1173,6 +1142,7 @@ msgstr "Klaviaturani masofaviy iş stolidan böşatadigan tugma."
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Ulaniş uzilganda avtomatik qayta ulaniş. Xostlar buni bekor qilişi mumkin."
 
 #: core/remoteview.cpp:1045
 #, kde-format
@@ -1328,38 +1298,34 @@ msgid "Tunnel via loopback address"
 msgstr "Loopback manzili orqali tunnel"
 
 #: floatingtoolbar.cpp:254
-#, fuzzy, kde-format
-#| msgid "Remote View Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Masofaviy köriniş asboblar paneli"
+msgstr "Asboblar panelini köçiriş"
 
 #: floatingtoolbar.cpp:264
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "&Yuqoriga"
 
 #: floatingtoolbar.cpp:265
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "Pastki"
+msgstr "&Pastga"
 
 #: floatingtoolbar.cpp:266
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "Çapga"
+msgstr "&Çapga"
 
 #: floatingtoolbar.cpp:267
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "Öngga"
+msgstr "&Öngga"
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1490,29 +1456,22 @@ msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
 #: mainwindow.cpp:185
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "In a remote desktop session, the shortcut goes to the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
-msgstr ""
-"Masofaviy iş stoli seansida tezkor tugma masofaviy iş stoliga yuboriladi."
+msgstr "Masofaviy iş stoli fokusda bölganida, tezkor tugma unga yuboriladi."
 
 #: mainwindow.cpp:186
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-#| msgid "In a remote desktop session, press %1 first."
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
-msgstr "Masofaviy iş stoli seansida avval %1 tugmasini bosing."
+msgstr "Masofaviy iş stoli fokusda bölganida, avval %1 tugmasini bosing."
 
 #: mainwindow.cpp:298
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "Ulaniş"
+msgstr "Ulaniş varaqlari"
 
 #: mainwindow.cpp:327
 #, kde-format
@@ -1526,8 +1485,7 @@ msgid "New Connection"
 msgstr "Yangi ulaniş"
 
 #: mainwindow.cpp:360
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Manzilga ötiş"
@@ -1536,31 +1494,31 @@ msgstr "Manzilga ötiş"
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Keyingi varaq"
 
 #: mainwindow.cpp:383
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Oldingi varaq"
 
 #: mainwindow.cpp:398
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Keyingi sohani fokuslaş"
 
 #: mainwindow.cpp:399
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Oldingi sohani fokuslaş"
 
 #: mainwindow.cpp:402
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Seans boşqaruvlarini fokuslaş"
 
 #: mainwindow.cpp:411
 #, kde-format
@@ -1654,14 +1612,12 @@ msgid "Zoom"
 msgstr "Miqyas"
 
 #: mainwindow.cpp:506
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgid "Send Keyboard to Remote Desktop"
-msgstr "Tezkor tugmalarni masofaviy iş stoliga yuboriş"
+msgstr "Klaviaturani masofaviy iş stoliga yuboriş"
 
 #: mainwindow.cpp:507
-#, fuzzy, kde-format
-#| msgid "Keyboard"
+#, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Klaviatura"
@@ -1802,64 +1758,47 @@ msgid "Full Screen"
 msgstr "Töliq ekran"
 
 #: mainwindow.cpp:1267
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Keyboard released for one shortcut. Click the remote desktop to cancel."
+#, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
-"Klaviatura bitta tezkor tugma uçun böşatildi. Bekor qiliş uçun masofaviy iş "
-"stoliga bosing."
+"Tugmalar uşbu kompyuterga ketadi. Tugmalarni masofaviy iş stoliga yuboriş "
+"uçun unga bosing."
 
 #: mainwindow.cpp:1269
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Keyboard released for one shortcut. Press %1 or click the remote desktop "
-#| "to cancel."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
 "Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
 "it."
 msgstr ""
-"Klaviatura bitta tezkor tugma uçun böşatildi. Bekor qiliş uçun %1 tugmasini "
-"bosing yoki masofaviy iş stoliga bosing."
+"Tugmalar uşbu kompyuterga ketadi. Tugmalarni masofaviy iş stoliga yuboriş "
+"uçun %1 tugmasini bosing yoki unga bosing."
 
 #: mainwindow.cpp:1277
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
-"Tezkor tugmalar masofaviy iş stoliga ötadi. Uşbu kompyuterda birortasini "
-"işlatiş uçun bosing."
+"Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
+"%1 tugmasini bosing."
 
 #: mainwindow.cpp:1284
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
-#| "computer."
+#, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
-"Tezkor tugmalar masofaviy iş stoliga ötadi. Uşbu kompyuterda birortasini "
-"işlatiş uçun bosing yoki %1 tugmasini bosing."
+"Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
+"%1 ni bosing."
 
 #: mainwindow.cpp:1286
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
-"Tezkor tugmalar masofaviy iş stoliga ötadi. Uşbu kompyuterda birortasini "
-"işlatiş uçun bosing."
+"Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
+"uning taşqarisiga bosing."
 
 #: mainwindow.cpp:1537
 #, kde-format
@@ -1867,40 +1806,34 @@ msgid "The entered address cannot be handled by this connection type."
 msgstr "Kiritilgan manzilni uşbu ulaniş turi bilan qayta işlab bölmaydi."
 
 #: mainwindow.cpp:1589
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "Ulaniş"
+msgstr "&Ulaniş"
 
 #: mainwindow.cpp:1590
-#, fuzzy, kde-format
-#| msgid "Rename…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "Qayta nomlaş…"
+msgstr "&Qayta nomlaş…"
 
 #: mainwindow.cpp:1592 mainwindow.cpp:1776
-#, fuzzy, kde-format
-#| msgid "Host Settings…"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "Xost sozlamalari…"
+msgstr "&Xost sozlamalari…"
 
 #: mainwindow.cpp:1595
-#, fuzzy, kde-format
-#| msgctxt "@action:inmenu"
-#| msgid "Favorite"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr "Tanlangan"
+msgstr "&Sevimli"
 
 #: mainwindow.cpp:1599
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "Öçiriş"
+msgstr "&Öçiriş"
 
 #: mainwindow.cpp:1615
 #, kde-format
@@ -1926,61 +1859,57 @@ msgstr "%1 ni öçiriş"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "Saralaş &turi"
 
 #: mainwindow.cpp:1651
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "&Kamayiş tartibida"
 
 #: mainwindow.cpp:1657
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Columns"
+#, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr "Ustunlar"
+msgstr "&Ustunlar"
 
 #: mainwindow.cpp:1773
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "Xatçöp qöşiş"
+msgstr "&Xatçöp qöşiş"
 
 #: mainwindow.cpp:1793
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Varaqni &orqaga suriş"
 
 #: mainwindow.cpp:1794
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Varaqni &oldinga suriş"
 
 #: mainwindow.cpp:1796
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "Tabni yopiş"
+msgstr "&Varaqni yopiş"
 
 #: mainwindow.cpp:1852
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
-msgstr "Tezkor tugmalarni masofaviy iş stoliga yuboriş"
+msgstr "Tugmalarni masofaviy iş stoliga yuboriş uçun yozing yoki bosing."
 
 #: mainwindow.cpp:1853
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
-msgstr "Tezkor tugmalarni masofaviy iş stoliga yuboriş"
+msgstr ""
+"Tugmalarni masofaviy iş stoliga yuboriş uçun %1 tugmasini bosing, yozing "
+"yoki bosing."
 
 #: mainwindow.cpp:1926
 #, kde-format
@@ -2004,7 +1933,7 @@ msgstr "Miqyas: %1"
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Töliq ekranli seans boşqaruvlari"
 
 #: mainwindow.cpp:1951
 #, kde-format
@@ -2012,11 +1941,10 @@ msgid "Keep Toolbar Visible"
 msgstr "Asboblar panelini körinadigan qilib saqlaş"
 
 #: mainwindow.cpp:1957
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "Ulaniş"
+msgstr "Ulaniş varaqlari"
 
 #: mainwindow.cpp:2029
 #, kde-format
@@ -2024,13 +1952,14 @@ msgid "Close Tab"
 msgstr "Tabni yopiş"
 
 #: mainwindow.cpp:2066
-#, fuzzy, kde-format
-#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
 "while it has focus"
-msgstr "Fokusda bölganda tezkor tugmalar masofaviy iş stoliga yuboriladi."
+msgstr ""
+"Masofaviy iş stoli fokusda bölganida, har bir tugmani, jumladan Alt+Tab kabi "
+"tezkor tugmalarni ham unga yuboradi"
 
 #: mainwindow.cpp:2085
 #, kde-format
@@ -2091,11 +2020,10 @@ msgid "Confirm Quit"
 msgstr "Çiqişni tasdiqlaş"
 
 #: mainwindow.cpp:2356
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "Ulaniş:"
+msgstr "&Ulaniş manzili:"
 
 #: mainwindow.cpp:2358
 #, kde-format
@@ -2134,12 +2062,10 @@ msgid "Filter"
 msgstr "Filtr"
 
 #: mainwindow.cpp:2498
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Remote desktops"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Masofaviy iş stollari"
+msgstr "Masofaviy iş stollarini filtrlaş"
 
 #: mainwindow.cpp:2565
 #, kde-format
@@ -3980,9 +3906,6 @@ msgstr ""
 #~ msgstr "Tezkor tugmalarni tutiş"
 
 #, fuzzy
-#~| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#~| msgid ""
-#~| "Shortcuts go to the remote desktop. Press %1 to use one on this computer."
 #~ msgctxt "@info"
 #~ msgid "Shortcuts go to the remote desktop. Press %1 for KRDC’s controls."
 #~ msgstr ""

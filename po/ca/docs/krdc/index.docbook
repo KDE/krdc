@@ -458,6 +458,29 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 >La icona de la pestanya indica l'estat de la connexió. Després que l'autenticació sigui correcta, podreu veure o controlar l'escriptori remot.</para>
+
+<para
+>Si falla una connexió o es perd una connexió establerta, la pestanya mostra què ha anat malament i què s'ha de comprovar. Feu clic a <guibutton
+>Reconnecta</guibutton
+> o <guibutton
+>Torna a connectar</guibutton
+> per tornar-ho a provar amb la mateixa configuració.</para>
+
+<para
+>El &krdc; també pot tornar a connectar per si mateix, per exemple, quan la xarxa cau o l'ordinador remot es reinicia. Per activar-ho per a un servidor, marqueu <guilabel
+>Reconnecta automàticament</guilabel
+> en aquesta pàgina. El &krdc; seguirà intentant-ho, esperant més temps després de cada intent fallit, fins a un minut. <guibutton
+>Reconnecta ara</guibutton
+> omet l'espera, i <guibutton
+>Atura la reconnexió</guibutton
+> deixa de provar-ho sense canviar la configuració. El &krdc; no es torna a connectar automàticament després de desconnectar o cancel·lar una sol·licitud de contrasenya, o després d'errors que necessiten un canvi, com ara una contrasenya incorrecta.</para>
+
+<para
+>El valor predeterminat per a tots els servidors està establert a les preferències de <guilabel
+>General</guilabel
+>. Cada servidor pot anul·lar-ho a la seva configuració, a <guibutton
+>Tota la configuració…</guibutton
+>.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -841,7 +864,9 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Trieu si voleu restaurar les sessions obertes en iniciar, recordar l'historial i les contrasenyes, mostrar una icona de la safata del sistema o una barra d'estat i conservar la relació d'aspecte en canviar d'escala. També podeu configurar el protocol predeterminat, el diàleg de configuració inicial del servidor, el canvi de mida de la finestra, la captura automàtica de pantalla completa, les <link linkend="keyboard-input"
+>Trieu si voleu restaurar les sessions obertes en iniciar, recordar l'historial i les contrasenyes, <link linkend="connection"
+>reconnectar automàticament quan es perd una connexió</link
+>, mostrar una icona de la safata del sistema o una barra d'estat i conservar la relació d'aspecte en canviar d'escala. També podeu configurar el protocol predeterminat, el diàleg de configuració inicial del servidor, el canvi de mida de la finestra, la captura automàtica de pantalla completa, les <link linkend="keyboard-input"
 >dreceres de teclat i la tecla de servidor</link
 > i l'aparença i el comportament de tancament de les pestanyes.</para
 ></listitem
@@ -1329,6 +1354,20 @@ as Authors, publish date, the abstract, and Keywords -->
 <answer
 ><para
 >Comproveu el nom de l'ordinador, el port, la xarxa o la connexió VPN, i si el servidor d'escriptori remot s'està executant. Assegureu-vos que el tallafoc permeti la connexió. Per als errors d'autenticació, comproveu el vostre nom d'usuari, contrasenya, domini i permís per iniciar sessió remotament. Si utilitzeu un servidor intermediari, una passarel·la o un túnel SSH, comproveu també la seva configuració i les seves credencials.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Es pot tornar a connectar el &krdc; per si mateix quan cau la connexió?</para
+></question>
+<answer
+><para
+>Sí. Marqueu <guilabel
+>Reconnecta automàticament</guilabel
+> a la pàgina que es mostra quan es perd la connexió, o activeu-la per a tots els servidors a les preferències <guilabel
+>General</guilabel
+>. Vegeu <xref linkend="connection"/>.</para
 ></answer>
 </qandaentry>
 <qandaentry>

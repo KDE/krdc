@@ -1,6 +1,6 @@
 # Slovenian translation of krdc
 # Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007 Free Software Foundation, Inc.
-# $Id: krdc.po 1755523 2026-12-12 01:47:36Z scripty $
+# $Id: krdc.po 1755588 2026-12-13 01:59:54Z scripty $
 # $Source$
 #
 # Andrej Vernekar <andrej.vernekar@moj.net>, 2002, 2007, 2008.
@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-11 15:26+0100\n"
+"PO-Revision-Date: 2026-12-12 11:43+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -66,12 +66,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"Če pride do izpada povezave ali se oddaljeni računalnik znova zažene, sistem "
+"samodejno poskuša znova vzpostaviti povezavo, dokler ta ni znova na voljo. "
+"Vsak gostitelj lahko to vedenje spremeni v svojih nastavitvah."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Samodejno znova vzpostavi povezavo, če se ta izgubi"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -394,7 +397,7 @@ msgstr "Informacije"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "Samodejno znova vzpostavi povezavo"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -403,6 +406,9 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Ob izgubi povezave s tem gostiteljem znova poskušaj vzpostaviti povezavo, "
+"pri čemer naj bodo časovni presledki med poskusi vse daljši. Nastavitev je "
+"shranjena v nastavitvah tega gostitelja."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -435,55 +441,48 @@ msgid "&Cancel"
 msgstr "Prekliči"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "Povezovanje na %1"
+msgstr "Samodejna ponovna povezava čez %1 s"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Ponovno povezovanje"
+msgstr "Samodejno ponovno vzpostavljanje povezave"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "Pripravljanje povezave do %1"
+msgstr "Poskus samodejne ponovne vzpostavitve povezave %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "Povezovanje na %1"
+msgstr "Ponovno vzpostavljanje povezave z %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Ponovno vzpostavljanje povezave čez %1 sekund…"
+msgstr[1] "Ponovno vzpostavljanje povezave čez %1 sekundo…"
+msgstr[2] "Ponovno vzpostavljanje povezave čez %1 sekundi…"
+msgstr[3] "Ponovno vzpostavljanje povezave čez %1 sekunde…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Do zdaj je spodletelo %1 poskusov."
+msgstr[1] "Do zdaj je spodletel %1 poskus."
+msgstr[2] "Do zdaj sta spodletela %1 poskusa."
+msgstr[3] "Do zdaj so spodleteli %1 poskusi."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -666,20 +665,16 @@ msgid "Could not connect to %1"
 msgstr "Povezava z %1 ni uspela"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "Ponovno priklopi"
+msgstr "Ponovno se poveži zdaj"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Ponovno povezovanje"
+msgstr "Zaustavi ponovno vzpostavljanje povezave"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -688,6 +683,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Po tej napaki prenehaj s poskusi ponovne vzpostavitve povezave. Gostitelj se "
+"bo naslednjič samodejno znova povezal."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -723,7 +720,7 @@ msgstr "Zapri zavihek"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Zaustavljeno samodejno ponovno povezovanje"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1121,7 +1118,7 @@ msgstr "&URL:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "Samodejno znova vzpostavi povezavo, če se ta izgubi"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1131,6 +1128,9 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Če se povezava s tem gostiteljem prekine ali se oddaljeni računalnik znova "
+"zažene, sistem še naprej poskuša vzpostaviti povezavo, dokler ta spet ni na "
+"voljo. Če tu ne spremenite nastavitve, velja globalna nastavitev."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1163,6 +1163,7 @@ msgstr ""
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Samodejno se znova poveži ob izgubi povezave. Gostitelji lahko to preglasijo."
 
 #: core/remoteview.cpp:1045
 #, kde-format

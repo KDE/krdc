@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kdenetwork-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-11 17:36+0300\n"
+"PO-Revision-Date: 2026-12-12 17:25+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -68,12 +68,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"Bağlantı kesildiğinde veya uzaktaki bilgisayar yeniden başlatıldığında, "
+"bağlantı yeniden sağlanana kadar yeniden bağlanmayı denemeyi sürdürün. Her "
+"makine, kendi ayarlarında bunu geçersiz kılabilir."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Bağlantı kesildiğinde kendiliğinden yeniden bağlan"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -386,7 +389,7 @@ msgstr "Bilgi"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "Kendiliğinden yendien &bağlan"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -395,6 +398,9 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Bu ana bilgisayara olan bağlantı koptuğunda, denemeler arasındaki bekleme "
+"sürelerini giderek uzatarak yeniden bağlanmaya çalışmayı sürdürün. Bu ayar, "
+"söz konusu makinenin ayarlarında kaydedilir."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -427,51 +433,44 @@ msgid "&Cancel"
 msgstr "İ&ptal"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "%1 konumuna bağlanılıyor"
+msgstr "%1 sn içinde yeniden bağlanılıyor"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Yeniden bağlanılıyor…"
+msgstr "Kendiliğinden yeniden bağlanılıyor"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "%1 konumuna bağlanılmaya çalışılıyor…"
+msgstr "Otomatik yeniden bağlanma denemesi %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "Bağlanılıyor: %1"
+msgstr "Yeniden Bağlanılıyor: %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 saniye içinde yeniden bağlanılıyor…"
+msgstr[1] "%1 saniye içinde yeniden bağlanılıyor…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Şu ana kadar %1 deneme başarısız oldu."
+msgstr[1] "Şu ana kadar %1 deneme başarısız oldu."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -654,20 +653,16 @@ msgid "Could not connect to %1"
 msgstr "%1 Bağlantısı Kurulamadı"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "&Yeniden Bağlan"
+msgstr "Şimdi &Yeniden Bağlan"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Yeniden bağlanılıyor…"
+msgstr "Yeniden Bağlanmayı Durdur"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -676,6 +671,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Bu hata sonrasında yeniden bağlanmayı denemeyi durdurun. Makine, bir dahaki "
+"sefere kendiliğinden yeniden bağlanmayı sürdürür."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -711,7 +708,7 @@ msgstr "&Sekmeyi Kapat"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Kendiliğinden yeniden bağlanma durduruldu"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1109,7 +1106,7 @@ msgstr "&URL:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "Bağlantı kesildiğinde kendiliğinden yeniden bağlan"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1119,6 +1116,9 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Bu makineyle bağlantı kesildiğinde veya uzaktaki bilgisayar yeniden "
+"başlatıldığında, geri gelene kadar yeniden bağlanmayı denemeyi sürdürün. "
+"Burada bir değişiklik yapılmadan bu, global ayara uyar."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1150,6 +1150,8 @@ msgstr "Klavyeyi bu bilgisayar ve uzak masaüstü arasında geçiş yaptıran d�
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Bağlantı kesildiğinde kendiliğinden yeniden bağlanın. Makineler bunu "
+"geçersiz kılabilir."
 
 #: core/remoteview.cpp:1045
 #, kde-format

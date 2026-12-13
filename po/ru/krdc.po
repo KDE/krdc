@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-09 07:45+0200\n"
+"PO-Revision-Date: 2026-12-12 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -72,12 +72,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"При потере соединения или перезапуске удалённого компьютера повторять "
+"попытки подключения, пока соединение не восстановится. Для каждого хоста это "
+"можно переопределить в его параметрах."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Автоматически подключаться повторно при потере соединения"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -172,6 +175,8 @@ msgid ""
 "While the remote desktop has focus, every key goes to it, including "
 "shortcuts such as Alt+Tab."
 msgstr ""
+"Пока удалённый рабочий стол в фокусе, ему передаются все нажатия клавиш, "
+"включая такие сочетания, как Alt+Tab."
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
 #: config/general.ui:173
@@ -181,16 +186,14 @@ msgstr "Хост-клавиша:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Press this key to use the next shortcut on this computer. Combined with "
-#| "other keys it works as normal."
+#, kde-format
 msgid ""
 "Tap this key to switch the keyboard between the remote desktop and this "
 "computer. Combined with other keys it works as normal."
 msgstr ""
-"Нажмите и отпустите эту клавишу, чтобы следующее сочетание сработало на этом "
-"компьютере. В сочетании с другими клавишами она работает как обычно."
+"Нажмите и отпустите эту клавишу, чтобы переключить клавиатуру между "
+"удалённым рабочим столом и этим компьютером. В сочетании с другими клавишами "
+"она работает как обычно."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:187 core/remoteview.cpp:56
@@ -401,7 +404,7 @@ msgstr "Сведения"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "&Автоматическое повторное подключение"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -410,6 +413,8 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Повторять попытки подключения при каждой потере соединения с этим хостом, "
+"увеличивая паузу между попытками. Сохраняется в параметрах этого хоста."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -442,55 +447,48 @@ msgid "&Cancel"
 msgstr "О&тмена"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "Подключение к %1"
+msgstr "Автоматическое повторное подключение через %1 с"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Повторное подключение"
+msgstr "Автоматическое повторное подключение"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "Подготовка подключения к %1"
+msgstr "Автоматическое повторное подключение, попытка %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "Подключение к %1"
+msgstr "Повторное подключение к %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Повторное подключение через %1 секунду…"
+msgstr[1] "Повторное подключение через %1 секунды…"
+msgstr[2] "Повторное подключение через %1 секунд…"
+msgstr[3] "Повторное подключение через %1 секунду…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Неудачных попыток: %1."
+msgstr[1] "Неудачных попыток: %1."
+msgstr[2] "Неудачных попыток: %1."
+msgstr[3] "Неудачных попыток: %1."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -673,20 +671,16 @@ msgid "Could not connect to %1"
 msgstr "Не удалось подключиться к %1"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "&Подключиться повторно"
+msgstr "Подключиться &немедленно"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Повторное подключение"
+msgstr "&Остановить повторное подключение"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -695,6 +689,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Прекратить попытки повторного подключения после этой ошибки. В следующий раз "
+"хост снова будет подключаться повторно автоматически."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -730,7 +726,7 @@ msgstr "&Закрыть вкладку"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Автоматическое повторное подключение остановлено"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1128,7 +1124,7 @@ msgstr "&Адрес:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "&Автоматически подключаться повторно при потере соединения"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1138,6 +1134,9 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"При потере соединения с этим хостом или перезапуске удалённого компьютера "
+"повторять попытки подключения, пока соединение не восстановится. Если здесь "
+"ничего не менять, действует общий параметр."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1158,11 +1157,12 @@ msgstr "Сеансы"
 
 #. i18n: ectx: label, entry (HostKey), group (General)
 #: core/krdc.kcfg:31
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgid ""
 "Key that switches the keyboard between the remote desktop and this computer."
-msgstr "Клавиша, которая освобождает клавиатуру от удалённого рабочего стола."
+msgstr ""
+"Клавиша, переключающая клавиатуру между удалённым рабочим столом и этим "
+"компьютером."
 
 #. i18n: ectx: label, entry (AutoReconnect), group (General)
 #: core/krdc.kcfg:47
@@ -1170,6 +1170,8 @@ msgstr "Клавиша, которая освобождает клавиатур
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Автоматически подключаться повторно при потере соединения. Для отдельных "
+"хостов это можно переопределить."
 
 #: core/remoteview.cpp:1045
 #, kde-format
@@ -1478,22 +1480,17 @@ msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
 #: mainwindow.cpp:185
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "In a remote desktop session, the shortcut goes to the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr ""
-"Во время сеанса это сочетание клавиш отправляется на удалённый рабочий стол."
+"Пока удалённый рабочий стол в фокусе, это сочетание клавиш передаётся ему."
 
 #: mainwindow.cpp:186
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-#| msgid "In a remote desktop session, press %1 first."
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
-msgstr "Во время сеанса сначала нажмите %1."
+msgstr "Если удалённый рабочий стол в фокусе, сначала нажмите и отпустите %1."
 
 #: mainwindow.cpp:298
 #, kde-format
@@ -1641,14 +1638,12 @@ msgid "Zoom"
 msgstr "Масштаб"
 
 #: mainwindow.cpp:506
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgid "Send Keyboard to Remote Desktop"
-msgstr "Отправлять сочетания клавиш на удалённый рабочий стол"
+msgstr "Передавать клавиатуру удалённому рабочему столу"
 
 #: mainwindow.cpp:507
-#, fuzzy, kde-format
-#| msgid "Keyboard"
+#, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Клавиатура"
@@ -1789,64 +1784,47 @@ msgid "Full Screen"
 msgstr "Полный экран"
 
 #: mainwindow.cpp:1267
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Keyboard released for one shortcut. Click the remote desktop to cancel."
+#, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
-"Клавиатура освобождена для одного сочетания. Для отмены щёлкните по "
-"удалённому рабочему столу."
+"Нажатия клавиш передаются этому компьютеру. Чтобы передавать их удалённому "
+"рабочему столу, щёлкните по нему."
 
 #: mainwindow.cpp:1269
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Keyboard released for one shortcut. Press %1 or click the remote desktop "
-#| "to cancel."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
 "Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
 "it."
 msgstr ""
-"Клавиатура освобождена для одного сочетания. Для отмены нажмите %1 или "
-"щёлкните по удалённому рабочему столу."
+"Нажатия клавиш передаются этому компьютеру. Чтобы передавать их удалённому "
+"рабочему столу, нажмите и отпустите %1 или щёлкните по нему."
 
 #: mainwindow.cpp:1277
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
-"Сочетания клавиш отправляются на удалённый рабочий стол. Щёлкните, чтобы "
-"следующее сочетание сработало на этом компьютере."
+"Нажатия клавиш передаются удалённому рабочему столу. Чтобы использовать "
+"клавиатуру на этом компьютере, нажмите и отпустите %1."
 
 #: mainwindow.cpp:1284
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
-#| "computer."
+#, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
-"Сочетания клавиш отправляются на удалённый рабочий стол. Щёлкните или "
-"нажмите %1, чтобы следующее сочетание сработало на этом компьютере."
+"Нажатия клавиш передаются удалённому рабочему столу. Чтобы использовать "
+"клавиатуру на этом компьютере, нажмите %1."
 
 #: mainwindow.cpp:1286
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
-"Сочетания клавиш отправляются на удалённый рабочий стол. Щёлкните, чтобы "
-"следующее сочетание сработало на этом компьютере."
+"Нажатия клавиш передаются удалённому рабочему столу. Чтобы использовать "
+"клавиатуру на этом компьютере, щёлкните за его пределами."
 
 #: mainwindow.cpp:1537
 #, kde-format
@@ -1946,20 +1924,20 @@ msgid "&Close Tab"
 msgstr "&Закрыть вкладку"
 
 #: mainwindow.cpp:1852
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Shortcuts go to the remote desktop."
+#, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
-msgstr "Сочетания клавиш отправляются на удалённый рабочий стол."
+msgstr ""
+"Чтобы передавать нажатия клавиш удалённому рабочему столу, начните вводить "
+"текст или щёлкните мышью."
 
 #: mainwindow.cpp:1853
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Shortcuts go to the remote desktop."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
-msgstr "Сочетания клавиш отправляются на удалённый рабочий стол."
+msgstr ""
+"Чтобы передавать нажатия клавиш удалённому рабочему столу, нажмите и "
+"отпустите %1, начните вводить текст или щёлкните мышью."
 
 #: mainwindow.cpp:1926
 #, kde-format
@@ -2002,15 +1980,14 @@ msgid "Close Tab"
 msgstr "Закрыть вкладку"
 
 #: mainwindow.cpp:2066
-#, fuzzy, kde-format
-#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
 "while it has focus"
 msgstr ""
-"Когда удалённый рабочий стол находится в фокусе, сочетания клавиш "
-"отправляются на него."
+"Передаёт удалённому рабочему столу все нажатия клавиш, включая такие "
+"сочетания, как Alt+Tab, пока он в фокусе"
 
 #: mainwindow.cpp:2085
 #, kde-format

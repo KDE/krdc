@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-11 05:55+0100\n"
+"PO-Revision-Date: 2026-12-12 06:44+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -58,12 +58,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"როცა კავშირი იკარგება ან დაშორებული კომპიუტერი გადაიტვირთება, დაკავშირების "
+"თავიდან ცდა იქამდე, სანამ ის არ აღდგება. თითოეულ ჰოსტს შეუძლია ამის "
+"გადაფარვა მის პარამეტრებში."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "ავტომატური თავიდან დაკავშირება, როცა კავშირი გაწყდება"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -377,7 +380,7 @@ msgstr "ინფორმაცია"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "ავტომატ&ური თავიდან დაკავშირება"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -386,6 +389,8 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"ამ ჰოსტთან კავშირის დაკარგვის შემთხვევაში დაკავშირების თავიდან ცდა "
+"მცდელობებს შორის შუალედის ზრდით. შენახულია ინახება ამ ჰოსტის პარამეტრებში."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -418,51 +423,44 @@ msgid "&Cancel"
 msgstr "&გაუქმება"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "%1-სთან დაკავშირება"
+msgstr "ავტომატურად თავიდან დაკავშირება %1 წამში"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "თავიდან დაკავშირება"
+msgstr "ავტომატურად თავიდან დაკავშირება"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "%1-თან მიერთების მომზადება"
+msgstr "ავტომატური ხელახალი დაკავშირების მცდელობა %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "%1-სთან დაკავშირება"
+msgstr "%1-სთან თავიდან დაკავშირება"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "თავიდან დაკავშირება %1 წამში…"
+msgstr[1] "თავიდან დაკავშირება %1 წამში…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "ჯერჯერობით წარუმატებელი იყო %1 მცდელობა."
+msgstr[1] "ჯერჯერობით წარუმატებელი იყო %1 მცდელობა."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -645,20 +643,16 @@ msgid "Could not connect to %1"
 msgstr "%1-სთან დაკავშირება შეუძლებელია"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "&თავიდან დაკავშირება"
+msgstr "თავიდა&ნ დაკავშირება ახლა"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "თავიდან დაკავშირება"
+msgstr "თავიდან დაკავშირების შე&წყვეტა"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -667,6 +661,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"თავიდან დაკავშირების მცდელობის გაჩერება ამ შეცდომის შემდეგ. ჰოსტი თავიდან "
+"დაკავშირებას ავტომატურად შეეცდება შემდეგ ჯერზე."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -702,7 +698,7 @@ msgstr "ჩანართის &დახურვა"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "ავტომატურად თავიდან დაკავშირება შეწყდა"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1103,7 +1099,7 @@ msgstr "&URL:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "ავტომატური თავიდან დაკავშირება, როცა კავში&რი გაწყდება"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1113,6 +1109,9 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"როცა კავშირი იკარგება ან დაშორებული კომპიუტერი გადაიტვირთება, დაკავშირების "
+"თავიდან ცდა იქამდე, სანამ ის არ აღდგება. აქ ცვლილების გარეშე ეს გლობალურ "
+"პარამეტრს მიჰყვება."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1146,6 +1145,8 @@ msgstr ""
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"ავტომატური თავიდან დაკავშირება, როცა კავშირი გაწყდება. ჰოსტებს შეუძლიათ ამის "
+"გადაფარვა."
 
 #: core/remoteview.cpp:1045
 #, kde-format

@@ -12,9 +12,9 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-12 01:03+0000\n"
-"PO-Revision-Date: 2026-12-11 13:54+0200\n"
+"PO-Revision-Date: 2026-12-12 11:03+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
+"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -64,12 +64,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"При розірванні з'єднання або перезавантаженні віддаленого комп’ютера слід "
+"продовжувати спроби встановлення з'єднання, доки зв’язок не відновиться. Для "
+"кожного вузла цю поведінку можна окремо перевизначити у його параметрах."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Автоматично повторно встановлювати з'єднання при розірванні з'єднання"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -395,7 +398,7 @@ msgstr "Інформація"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "Автоматично з'єднуватися знову"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -404,6 +407,9 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Продовжувати спроби повторного встановлення з'єднання щоразу, коли зв’язок "
+"із цим вузлом буде втрачено, поступово збільшуючи інтервали між спробами. "
+"Буде збережено у параметрах для цього вузла."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -436,55 +442,48 @@ msgid "&Cancel"
 msgstr "&Скасувати"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "Встановлення з'єднання з %1"
+msgstr "Автоматичне відновлення з'єднання за %1 с"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Повторна спроба з'єднання"
+msgstr "Автоматичне відновлення з'єднання"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "Підготовка з'єднання з %1"
+msgstr "Автоматичне спроба відновлення з'єднання %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "Встановлення з'єднання з %1"
+msgstr "Повторне з'єднання з %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Повторне з'єднання за %1 секунду…"
+msgstr[1] "Повторне з'єднання за %1 секунди…"
+msgstr[2] "Повторне з'єднання за %1 секунд…"
+msgstr[3] "Повторне з'єднання за секунду…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Досі була %1 невдала спроба."
+msgstr[1] "Досі було %1 невдалі спроби."
+msgstr[2] "Досі було %1 невдалих спроб."
+msgstr[3] "Досі була одна невдала спроба."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -667,20 +666,16 @@ msgid "Could not connect to %1"
 msgstr "Не вдалося встановити з'єднання з %1"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "З'&єднати знову"
+msgstr "З'&єднатися знову"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Повторна спроба з'єднання"
+msgstr "При&пинити повторні спроби з'єднання"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -689,6 +684,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Припинити спроби повторного з'єднання після цієї помилки. Наступного разу "
+"з'єднання з вузлом буде відновлено автоматично."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -724,7 +721,7 @@ msgstr "Закрити в&кладку"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Припинено автоматичні спроби повторного з'єднання"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1130,7 +1127,7 @@ msgstr "&Адреса:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "Автоматично п&овторно встановлювати з'єднання при розірванні з'єднання"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1140,6 +1137,10 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Якщо з'єднання з цим вузлом втрачено або віддалений комп’ютер буде "
+"перезавантажено, продовжувати спроби встановлення з'єднання, доки зв’язок не "
+"відновиться. Якщо тут нічого не змінити, застосовуватимуться загальні "
+"параметри."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1173,6 +1174,8 @@ msgstr ""
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Автоматично повторно встановлювати з'єднання при розірванні з'єднання. Може "
+"бути перевизначено на рівні окремих вузлів."
 
 #: core/remoteview.cpp:1045
 #, kde-format
