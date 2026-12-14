@@ -236,6 +236,11 @@ RemoteView::RemoteView(QWidget *parent)
     setMouseTracking(true);
     setFocusPolicy(Qt::StrongFocus);
 
+    // Servers and remote applications drop keys that arrive in a burst
+    m_typingTimer.setSingleShot(true);
+    m_typingTimer.setInterval(typingInterval);
+    connect(&m_typingTimer, &QTimer::timeout, this, &RemoteView::typeNextCharacter);
+
     static std::atomic<quint64> clipboardSourceCounter{0};
     m_clipboardSourceId = ++clipboardSourceCounter;
 
@@ -382,20 +387,46 @@ void RemoteView::sendKeyCombination(QKeyCombination combination)
     sendKeys(keys);
 }
 
-int RemoteView::typeText(const QString &text)
+void RemoteView::typeText(const QString &text)
+{
+    const bool wasTyping = isTyping();
+    m_typingQueue.append(text.toUcs4());
+    if (!wasTyping && isTyping()) {
+        Q_EMIT typingStarted();
+        typeNextCharacter();
+    }
+}
+
+bool RemoteView::isTyping() const
+{
+    return !m_typingQueue.isEmpty();
+}
+
+void RemoteView::stopTyping()
+{
+    if (!isTyping()) {
+        return;
+    }
+    m_typingQueue.clear();
+    m_typingTimer.stop();
+    Q_EMIT typingFinished(std::exchange(m_typingSkipped, 0));
+}
+
+void RemoteView::typeNextCharacter()
 {
     if (m_status != Connected || m_viewOnly) {
-        return text.size();
+        stopTyping();
+        return;
     }
 
-    int skipped = 0;
-    const auto characters = text.toUcs4();
-    for (const char32_t character : characters) {
-        if (!typeCharacter(character)) {
-            ++skipped;
-        }
+    if (!typeCharacter(m_typingQueue.takeFirst())) {
+        ++m_typingSkipped;
     }
-    return skipped;
+    if (m_typingQueue.isEmpty()) {
+        Q_EMIT typingFinished(std::exchange(m_typingSkipped, 0));
+    } else {
+        m_typingTimer.start();
+    }
 }
 
 bool RemoteView::typeCharacter(char32_t character)

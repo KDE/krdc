@@ -23,6 +23,7 @@
 #include <KActionCollection>
 #include <KActionMenu>
 #include <KComboBox>
+#include <KFormat>
 #include <KLineEdit>
 #include <KLocalizedString>
 #include <KMessageBox>
@@ -542,9 +543,7 @@ void MainWindow::setupActions()
         m_sendKeysActions->addAction(action);
     };
     QAction *typeClipboardAction = actionCollection()->addAction(QStringLiteral("type_clipboard"));
-    typeClipboardAction->setIcon(QIcon::fromTheme(QStringLiteral("edit-paste")));
     typeClipboardAction->setText(i18n("Type Clipboard Text"));
-    typeClipboardAction->setToolTip(i18nc("@info:tooltip", "Type the text on the clipboard, for login screens and other places where pasting does not work"));
     connect(typeClipboardAction, &QAction::triggered, this, &MainWindow::typeClipboardText);
     sendKeysMenu->addAction(typeClipboardAction);
     m_sendKeysActions->addAction(typeClipboardAction);
@@ -770,6 +769,17 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     connect(view, &RemoteView::keyboardReleaseRequested, this, [this, view]() {
         if (view == currentRemoteView()) {
             releaseSessionKeyboard();
+        }
+    });
+    connect(view, &RemoteView::typingStarted, this, &MainWindow::updateKeyboardActions);
+    connect(view, &RemoteView::typingFinished, this, [this, view](int skipped) {
+        updateKeyboardActions();
+        if (skipped > 0 && view == currentRemoteView()) {
+            m_overlayMessage->showMessage(i18ncp("@info",
+                                                 "%1 character could not be typed, because the remote desktop has no key for it.",
+                                                 "%1 characters could not be typed, because the remote desktop has no key for them.",
+                                                 skipped),
+                                          5000);
         }
     });
     connect(view, &RemoteView::disconnected, this, &MainWindow::disconnectHost);
@@ -2054,6 +2064,18 @@ void MainWindow::updateKeyboardActions()
     const bool enabled = view && !view->viewOnly();
     m_sendKeysActions->setEnabled(enabled);
 
+    QAction *typeClipboardAction = actionCollection()->action(QStringLiteral("type_clipboard"));
+    if (view && view->isTyping()) {
+        typeClipboardAction->setText(i18nc("@action", "Stop Typing"));
+        typeClipboardAction->setIcon(QIcon::fromTheme(QStringLiteral("process-stop")));
+        typeClipboardAction->setToolTip(i18nc("@info:tooltip", "Stop typing the clipboard text"));
+    } else {
+        typeClipboardAction->setText(i18n("Type Clipboard Text"));
+        typeClipboardAction->setIcon(QIcon::fromTheme(QStringLiteral("edit-paste")));
+        typeClipboardAction->setToolTip(
+            i18nc("@info:tooltip", "Type the text on the clipboard, for login screens and other places where pasting does not work"));
+    }
+
     QAction *captureAction = actionCollection()->action(QStringLiteral("capture_shortcuts"));
     const bool captured = view && view->keyboardCaptured();
     captureAction->setEnabled(enabled && view->status() == RemoteView::Connected);
@@ -2073,6 +2095,10 @@ void MainWindow::typeClipboardText()
     if (!view) {
         return;
     }
+    if (view->isTyping()) {
+        view->stopTyping();
+        return;
+    }
 
     QString text = QGuiApplication::clipboard()->text();
     text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
@@ -2086,13 +2112,26 @@ void MainWindow::typeClipboardText()
         return;
     }
 
+    QStringList warnings;
     const int lines = text.count(QLatin1Char('\n')) + 1;
-    if (lines > 1
+    if (lines > 1) {
+        warnings << i18ncp("@info",
+                           "The text has %1 line. Typing it presses Enter after each line, which can run commands.",
+                           "The text has %1 lines. Typing it presses Enter after each line, which can run commands.",
+                           lines);
+    }
+    const int characters = text.toUcs4().size();
+    const auto duration = characters * RemoteView::typingInterval;
+    if (duration >= std::chrono::minutes(1)) {
+        warnings << i18ncp("@info %2 is a duration such as 2 hours and 5 minutes",
+                           "Typing %1 character takes %2.",
+                           "Typing %1 characters takes %2.",
+                           characters,
+                           KFormat().formatSpelloutDuration(duration.count()));
+    }
+    if (!warnings.isEmpty()
         && KMessageBox::warningContinueCancel(this,
-                                              i18ncp("@info",
-                                                     "The text has %1 line. Typing it presses Enter after each line, which can run commands.",
-                                                     "The text has %1 lines. Typing it presses Enter after each line, which can run commands.",
-                                                     lines),
+                                              warnings.join(QLatin1String("\n\n")),
                                               i18nc("@title:window", "Type Clipboard Text"),
                                               KGuiItem(i18nc("@action:button", "Type Text"), QStringLiteral("edit-paste")))
             != KMessageBox::Continue) {
@@ -2105,15 +2144,8 @@ void MainWindow::typeClipboardText()
         return;
     }
 
-    const int skipped = view->typeText(text);
+    view->typeText(text);
     view->setFocus();
-    if (skipped > 0) {
-        m_overlayMessage->showMessage(i18ncp("@info",
-                                             "%1 character could not be typed, because the remote desktop has no key for it.",
-                                             "%1 characters could not be typed, because the remote desktop has no key for them.",
-                                             skipped),
-                                      5000);
-    }
 }
 
 void MainWindow::preferences()

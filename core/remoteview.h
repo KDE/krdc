@@ -16,9 +16,11 @@
 #include <QHash>
 #include <QMap>
 #include <QPointer>
+#include <QTimer>
 #include <QUrl>
 #include <QWidget>
 
+#include <chrono>
 #include <functional>
 #include <memory>
 
@@ -225,10 +227,13 @@ public:
 
     /**
      * Types @p text as if on a keyboard, for places where pasting does not work.
-     * \n presses Enter and \t Tab.
-     * @return the number of characters that could not be typed
+     * \n presses Enter and \t Tab. typingFinished() follows the last character.
      */
-    int typeText(const QString &text);
+    void typeText(const QString &text);
+    bool isTyping() const;
+    /** Drops the text typeText() has yet to type. */
+    void stopTyping();
+    static constexpr std::chrono::milliseconds typingInterval{12};
 
     /**
      * Whether every key, including shortcuts, goes to the remote desktop.
@@ -469,6 +474,14 @@ Q_SIGNALS:
      */
     void keyboardReleaseRequested();
 
+    void typingStarted();
+
+    /**
+     * Emitted when typeText() has typed everything queued, or stopped.
+     * @param skipped the number of characters that could not be typed
+     */
+    void typingFinished(int skipped);
+
     /**
      * Emitted when the status of the view changed.
      * @param s the new status
@@ -622,6 +635,11 @@ private:
     };
     // Keys other than modifiers that are down on the remote desktop, by scan code
     QHash<quint32, PressedKey> m_pressedKeys;
+
+    void typeNextCharacter();
+    QList<uint> m_typingQueue;
+    int m_typingSkipped = 0;
+    QTimer m_typingTimer;
 
 #ifdef USE_SSH_TUNNEL
 private:

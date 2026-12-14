@@ -400,8 +400,11 @@ it has focus. Its tooltip says where keys go. Click it to switch. See
 <term><guibutton>Send Keys</guibutton></term>
 <listitem><para><guimenuitem>Type Clipboard Text</guimenuitem> types the text on
 your clipboard on the remote desktop, for login screens and other places where
-pasting does not work. A line break at the end is left out, and &krdc; asks first
-when the text has several lines, as each line break presses <keycap>Enter</keycap>.
+pasting does not work. It types about 80 characters a second, so the remote
+desktop keeps up, and the entry becomes <guimenuitem>Stop Typing</guimenuitem> until
+it is done. A line break at the end is left out. &krdc; asks first when the text
+takes more than a minute to type, or has several lines, as each line break presses
+<keycap>Enter</keycap>.
 <acronym>VNC</acronym>, and <acronym>RDP</acronym> servers that accept Unicode
 input, can type any character. Otherwise only the characters of a US keyboard
 can be typed, and the remote desktop must use that layout.</para>

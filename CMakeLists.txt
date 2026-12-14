@@ -48,6 +48,7 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
     IconThemes
     XmlGui
     Completion
+    CoreAddons
     WidgetsAddons
     WindowSystem
     NotifyConfig
@@ -221,6 +222,7 @@ target_link_libraries(krdc
     KF6::BookmarksWidgets
     KF6::Completion
     KF6::ConfigCore
+    KF6::CoreAddons
     KF6::Crash
     KF6::DNSSD
     KF6::IconThemes
