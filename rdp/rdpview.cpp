@@ -751,7 +751,7 @@ void RdpView::updateRemoteCursor()
 
     const qreal sx = width() / static_cast<qreal>(remoteSize.width());
     const qreal sy = height() / static_cast<qreal>(remoteSize.height());
-    setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy)));
+    setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy), devicePixelRatioF()));
 }
 
 bool RdpView::scaling() const
@@ -837,7 +837,17 @@ QSize RdpView::initialSize()
 void RdpView::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
-    updateRemoteCursor();
+    if (m_localCursorState != CursorOn) {
+        updateRemoteCursor();
+    }
+}
+
+void RdpView::changeEvent(QEvent *event)
+{
+    RemoteView::changeEvent(event);
+    if (event->type() == QEvent::DevicePixelRatioChange && m_localCursorState != CursorOn) {
+        updateRemoteCursor();
+    }
 }
 
 void RdpView::paintEvent(QPaintEvent *event)
