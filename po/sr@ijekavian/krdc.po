@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-13 03:42+0000\n"
-"PO-Revision-Date: 2026-11-19 17:02+0100\n"
+"PO-Revision-Date: 2026-12-13 15:12+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavian\n"
@@ -132,12 +132,14 @@ msgid ""
 "Automatically grab all keys when entering fullscreen mode and release them "
 "when leaving fullscreen"
 msgstr ""
+"Аутоматски хватај све тастере при уласку у режим цијелог екрана и пуштај их "
+"при изласку из њега"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_GrabAllKeysOnFullscreen)
 #: config/general.ui:129
 #, kde-format
 msgid "Grab all keys when entering fullscreen"
-msgstr ""
+msgstr "Хватај све тастере при уласку у цио екран"
 
 #. i18n: ectx: property (text), widget (QLabel, defaultProtocolLabel)
 #: config/general.ui:138
@@ -1307,12 +1309,12 @@ msgstr "Локални показивач"
 #: mainwindow.cpp:182
 #, kde-format
 msgid "Grab All Possible Keys"
-msgstr ""
+msgstr "Хватај све могуће тастере"
 
 #: mainwindow.cpp:183
 #, kde-format
 msgid "Grab Keys"
-msgstr ""
+msgstr "Хватај тастере"
 
 #: mainwindow.cpp:189
 #, kde-format
@@ -1501,7 +1503,7 @@ msgstr "Повежи се са:"
 #: mainwindow.cpp:1454
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
-msgstr "Куцајте овдје се повежете на адресу и филтрирате списак."
+msgstr "Куцајте овдје да се повежете на адресу и филтрирате списак."
 
 # rewrite-msgid: /line/field/
 #: mainwindow.cpp:1465
@@ -3310,96 +3312,3 @@ msgid ""
 msgstr ""
 "<html>Унесите адресу овдје.<br /><i>Примјер: <tt>vncserver:1</tt> (домаћин:"
 "порт/екран)</i></html>"
-
-#~ msgid "Keyboard"
-#~ msgstr "Тастатура"
-
-#~ msgid ""
-#~ "While you work in a remote desktop, the shortcuts you press are sent to "
-#~ "it instead of KRDC."
-#~ msgstr ""
-#~ "Док радите на удаљеној површи, пречице које притиснете шаљу се њој "
-#~ "умјесто КРДЦ‑а."
-
-#~ msgid "Send system shortcuts like Alt+Tab:"
-#~ msgstr "Шаљи системске пречице као Alt+Tab:"
-
-#~ msgid ""
-#~ "Whether shortcuts of this computer's desktop, such as Alt+Tab or the Meta "
-#~ "key, are sent to the remote desktop as well. Some shortcuts may remain "
-#~ "reserved by this computer."
-#~ msgstr ""
-#~ "Да ли се пречице површи овог рачунара, као што су Alt+Tab или тастер "
-#~ "Meta, шаљу и удаљеној површи. Неке пречице овај рачунар може да задржи за "
-#~ "себе."
-
-#~ msgid "Never"
-#~ msgstr "никад"
-
-#~ msgid "Only in full screen mode"
-#~ msgstr "само преко цијелог екрана"
-
-#~ msgid "Always"
-#~ msgstr "увијек"
-
-#~ msgid "Host key:"
-#~ msgstr "Тастер домаћина:"
-
-#~ msgid ""
-#~ "Press and release this key on its own to release the keyboard: the next "
-#~ "shortcut is then handled by KRDC or this computer. Held together with "
-#~ "other keys, it works as usual in the remote desktop."
-#~ msgstr ""
-#~ "Притисните и пустите само овај тастер да бисте ослободили тастатуру: "
-#~ "сљедећу пречицу тада обрађује КРДЦ или овај рачунар. Када се држи заједно "
-#~ "са другим тастерима, ради уобичајено на удаљеној површи."
-
-#~ msgid "Right Ctrl"
-#~ msgstr "десни Ctrl"
-
-#~ msgid "Right Alt"
-#~ msgstr "десни Alt"
-
-#~ msgid "Right Meta"
-#~ msgstr "десни Meta"
-
-#~ msgctxt "@item:inlistbox no host key"
-#~ msgid "None"
-#~ msgstr "нема"
-
-#~ msgid ""
-#~ "When shortcuts of the local desktop, such as Alt+Tab, are sent to the "
-#~ "remote desktop instead."
-#~ msgstr ""
-#~ "Када се пречице локалне површи, као што је Alt+Tab, умјесто тога шаљу "
-#~ "удаљеној површи."
-
-#~ msgid ""
-#~ "Key that releases the keyboard from the remote desktop when pressed on "
-#~ "its own."
-#~ msgstr ""
-#~ "Тастер који ослобађа тастатуру од удаљене површи када се притисне сам."
-
-#~ msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#~ msgid ""
-#~ "Keyboard shortcuts go to the remote desktop. Press %1 first to use one on "
-#~ "this computer instead."
-#~ msgstr ""
-#~ "Пречице са тастатуре иду удаљеној површи. Притисните прво %1 да бисте "
-#~ "неку умјесто тога употријебили на овом рачунару."
-
-#~ msgctxt "@info"
-#~ msgid ""
-#~ "Keyboard released: the next shortcut stays on this computer. Click the "
-#~ "remote desktop to cancel."
-#~ msgstr ""
-#~ "Тастатура је ослобођена: сљедећа пречица остаје на овом рачунару. "
-#~ "Кликните на удаљену површ да одустанете."
-
-#~ msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#~ msgid ""
-#~ "Keyboard released: the next shortcut stays on this computer. Press %1 or "
-#~ "click the remote desktop to cancel."
-#~ msgstr ""
-#~ "Тастатура је ослобођена: сљедећа пречица остаје на овом рачунару. "
-#~ "Притисните %1 или кликните на удаљену површ да одустанете."
