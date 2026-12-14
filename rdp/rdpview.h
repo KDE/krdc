@@ -78,6 +78,7 @@ protected:
 
     void paintEvent(QPaintEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
+    void changeEvent(QEvent *event) override;
     void handleKeyEvent(QKeyEvent *event) override;
     bool typeCharacter(char32_t character) override;
     void handleWheelEvent(QWheelEvent *event) override;

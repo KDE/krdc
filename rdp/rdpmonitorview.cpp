@@ -99,6 +99,14 @@ void RdpMonitorView::resizeEvent(QResizeEvent *event)
     updateRemoteCursor();
 }
 
+void RdpMonitorView::changeEvent(QEvent *event)
+{
+    QWidget::changeEvent(event);
+    if (event->type() == QEvent::DevicePixelRatioChange) {
+        updateRemoteCursor();
+    }
+}
+
 void RdpMonitorView::focusInEvent(QFocusEvent *event)
 {
     if (m_session) {
@@ -144,7 +152,7 @@ void RdpMonitorView::updateRemoteCursor()
 
     const qreal sx = width() / static_cast<qreal>(m_remoteRect.width());
     const qreal sy = height() / static_cast<qreal>(m_remoteRect.height());
-    setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy)));
+    setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy), devicePixelRatioF()));
 }
 
 void RdpMonitorView::forwardInput(QEvent *event)
