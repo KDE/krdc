@@ -22,6 +22,26 @@
 #include <vector>
 
 #include <QDebug>
+#include <QMutex>
+
+static QString serverFingerprint(ssh_session session)
+{
+    ssh_key publicKey = nullptr;
+    if (ssh_get_server_publickey(session, &publicKey) != SSH_OK) {
+        return {};
+    }
+    const std::unique_ptr<ssh_key_struct, decltype(&ssh_key_free)> key(publicKey, ssh_key_free);
+
+    unsigned char *hash = nullptr;
+    size_t hashLength = 0;
+    if (ssh_get_publickey_hash(key.get(), SSH_PUBLICKEY_HASH_SHA256, &hash, &hashLength) != SSH_OK) {
+        return {};
+    }
+    const std::unique_ptr<char, decltype(&ssh_string_free_char)> fingerprint(ssh_get_fingerprint_hash(SSH_PUBLICKEY_HASH_SHA256, hash, hashLength),
+                                                                             ssh_string_free_char);
+    ssh_clean_pubkey_hash(&hash);
+    return QString::fromLatin1(fingerprint.get());
+}
 
 SshTunnelThread::SshTunnelThread(const QByteArray &host, int port, int tunnelPort, int sshPort, const QByteArray &sshUserName, bool loopback)
     : m_host(host)
@@ -37,6 +57,8 @@ SshTunnelThread::SshTunnelThread(const QByteArray &host, int port, int tunnelPor
 SshTunnelThread::~SshTunnelThread()
 {
     m_stop_thread = true;
+    // Closing the connection must also wake a thread waiting for the dialog.
+    m_hostKeyConfirmation.release();
     wait();
 }
 
@@ -63,6 +85,57 @@ void SshTunnelThread::setPassword(const QString &password, PasswordOrigin origin
 void SshTunnelThread::userCanceledPasswordRequest()
 {
     m_passwordRequestCanceledByUser = true;
+}
+
+void SshTunnelThread::acceptHostKey()
+{
+    m_hostKeyConfirmation.release();
+}
+
+bool SshTunnelThread::verifyHostKey(ssh_session session)
+{
+    const auto isUnknown = [](ssh_known_hosts_e status) {
+        return status == SSH_KNOWN_HOSTS_UNKNOWN || status == SSH_KNOWN_HOSTS_NOT_FOUND;
+    };
+
+    auto status = ssh_session_is_known_server(session);
+    if (isUnknown(status)) {
+        const QString fingerprint = serverFingerprint(session);
+        if (fingerprint.isEmpty()) {
+            Q_EMIT errorMessage(i18n("Could not read the SSH server's host key fingerprint."), Failure::HostKey);
+            return false;
+        }
+
+        Q_EMIT hostKeyConfirmationRequested(QString::fromUtf8(m_host), m_sshPort, fingerprint);
+        m_hostKeyConfirmation.acquire();
+
+        // Another tunnel may have registered a key while the dialog was open.
+        static QMutex knownHostsMutex;
+        const QMutexLocker lock(&knownHostsMutex);
+        if (m_stop_thread) {
+            return false;
+        }
+        status = ssh_session_is_known_server(session);
+        if (isUnknown(status)) {
+            if (ssh_session_update_known_hosts(session) == SSH_OK) {
+                return true;
+            }
+            Q_EMIT errorMessage(i18n("Could not save the SSH host key to the known hosts file: %1", QString::fromUtf8(ssh_get_error(session))),
+                                Failure::HostKey);
+            return false;
+        }
+    }
+
+    if (status == SSH_KNOWN_HOSTS_OK) {
+        return true;
+    }
+    if (status == SSH_KNOWN_HOSTS_CHANGED || status == SSH_KNOWN_HOSTS_OTHER) {
+        Q_EMIT errorMessage(i18n("The SSH server presented a different host key than the one on record. Verify the change with the server administrator."),
+                            Failure::HostKey);
+    } else {
+        Q_EMIT errorMessage(i18n("Could not check the SSH host key: %1", QString::fromUtf8(ssh_get_error(session))), Failure::HostKey);
+    }
+    return false;
 }
 
 void SshTunnelThread::run()
@@ -102,6 +175,10 @@ void SshTunnelThread::run()
     int res = ssh_connect(session);
     if (res != SSH_OK) {
         Q_EMIT errorMessage(i18n("Error connecting to %1: %2", QString::fromUtf8(m_host), QString::fromLocal8Bit(ssh_get_error(session))), Failure::Connect);
+        return;
+    }
+
+    if (!verifyHostKey(session) || m_stop_thread) {
         return;
     }
 
