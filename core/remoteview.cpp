@@ -20,9 +20,11 @@
 #include <QEvent>
 #include <QImage>
 #include <QKeyEvent>
+#include <QMessageBox>
 #include <QMimeData>
 #include <QMouseEvent>
 #include <QPointer>
+#include <QPushButton>
 #include <QStandardPaths>
 #include <QThread>
 #include <QTimer>
@@ -486,6 +488,7 @@ bool RemoteView::start()
                                                 prefs->sshTunnelPort(),
                                                 prefs->sshTunnelUserName().toUtf8(),
                                                 prefs->useSshTunnelLoopback());
+        connect(m_sshTunnelThread, &SshTunnelThread::hostKeyConfirmationRequested, this, &RemoteView::sshConfirmHostKey, Qt::QueuedConnection);
         connect(m_sshTunnelThread, &SshTunnelThread::passwordRequest, this, &RemoteView::sshRequestPassword, Qt::BlockingQueuedConnection);
         connect(m_sshTunnelThread, &SshTunnelThread::errorMessage, this, &RemoteView::sshErrorMessage);
 
@@ -1057,6 +1060,40 @@ void RemoteView::saveWalletSshPassword()
     saveWalletPasswordForKey(QStringLiteral("SSHTUNNEL") + m_url.toDisplayString(QUrl::StripTrailingSlash), m_sshTunnelThread->password());
 }
 
+void RemoteView::sshConfirmHostKey(const QString &host, int port, const QString &fingerprint)
+{
+    if (!m_sshTunnelThread || sender() != m_sshTunnelThread) {
+        return;
+    }
+
+    auto *dialog = new QMessageBox(QMessageBox::Warning, i18nc("@title:window", "Verify SSH Host Key"), {}, QMessageBox::Cancel, this);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    dialog->setTextFormat(Qt::PlainText);
+    dialog->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+    dialog->setText(i18nc("@info", "The SSH server %1 on port %2 presented an unknown host key.\n\nFingerprint: %3", host, QString::number(port), fingerprint));
+    dialog->setInformativeText(i18nc("@info",
+                                     "Compare the fingerprint with one obtained from your server administrator through a trusted channel. "
+                                     "If it matches, save the key and continue connecting."));
+    const auto *trustButton = dialog->addButton(i18nc("@action:button", "Trust and Connect"), QMessageBox::AcceptRole);
+    dialog->setDefaultButton(QMessageBox::Cancel);
+    dialog->setEscapeButton(QMessageBox::Cancel);
+
+    const QPointer<SshTunnelThread> tunnel(m_sshTunnelThread);
+    connect(tunnel, &QObject::destroyed, dialog, &QObject::deleteLater);
+    connect(dialog, &QMessageBox::finished, this, [this, dialog, trustButton, tunnel] {
+        if (!tunnel) {
+            return;
+        }
+        if (dialog->clickedButton() == trustButton) {
+            tunnel->acceptHostKey();
+        } else {
+            setCanceledByUser();
+            startQuitting();
+        }
+    });
+    dialog->open();
+}
+
 void RemoteView::sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags)
 {
     qCDebug(KRDC) << "request ssh password";
@@ -1121,6 +1158,11 @@ void RemoteView::sshErrorMessage(const QString &message, SshTunnelThread::Failur
             i18nc("@info", "Close other applications that open many network connections, then connect again."),
         };
         error.actions = ConnectionError::Retry;
+        break;
+    case SshTunnelThread::Failure::HostKey:
+        error.title = i18nc("@title connection error", "SSH host key verification failed");
+        error.message = message;
+        error.details.clear();
         break;
     }
     // Report first: quitting emits disconnected().

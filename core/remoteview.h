@@ -650,6 +650,7 @@ private:
     void saveWalletSshPassword();
 
 private Q_SLOTS:
+    void sshConfirmHostKey(const QString &host, int port, const QString &fingerprint);
     void sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags);
     void sshErrorMessage(const QString &message, SshTunnelThread::Failure failure);
 #endif

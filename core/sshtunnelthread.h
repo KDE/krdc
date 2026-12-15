@@ -11,6 +11,7 @@
 #include <QThread>
 
 #include <QByteArray>
+#include <QSemaphore>
 #include <QString>
 
 #include <atomic>
@@ -40,6 +41,7 @@ public:
         Connect, ///< Could not reach the SSH server
         Authentication, ///< The SSH server rejected the credentials
         LocalSocket, ///< Could not open the local end of the tunnel
+        HostKey, ///< The SSH server's host key could not be verified or saved
     };
     Q_ENUM(Failure)
 
@@ -48,15 +50,19 @@ public:
     QString password() const;
     void setPassword(const QString &password, PasswordOrigin origin);
     void userCanceledPasswordRequest();
+    void acceptHostKey();
 
     void run() override;
 
 Q_SIGNALS:
+    void hostKeyConfirmationRequested(const QString &host, int port, const QString &fingerprint);
     void passwordRequest(PasswordRequestFlags flags);
     void listenReady();
     void errorMessage(const QString &message, SshTunnelThread::Failure failure);
 
 private:
+    bool verifyHostKey(ssh_session session);
+
     QByteArray m_host;
     int m_port;
     int m_tunnelPort;
@@ -67,6 +73,7 @@ private:
     PasswordOrigin m_passwordOrigin;
     bool m_passwordRequestCanceledByUser;
 
+    QSemaphore m_hostKeyConfirmation;
     std::atomic_bool m_stop_thread;
 };
 
