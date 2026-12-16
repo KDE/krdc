@@ -11,7 +11,6 @@
 #include "vncclientthread.h"
 #include "vnchostpreferences.h"
 
-#include <QMap>
 #include <QPointer>
 
 class KPasswordDialog;

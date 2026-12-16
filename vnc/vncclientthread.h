@@ -137,7 +137,6 @@ public:
         std::scoped_lock locker(m_imageMutex);
         fn(std::as_const(m_image));
     }
-    void emitGotCut(const QString &text);
     void stop();
     void setHost(const QString &host);
     void setPort(int port);

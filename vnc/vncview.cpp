@@ -58,7 +58,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     if (m_port < 100) // the user most likely used the short form (e.g. :1)
         m_port += DEFAULT_VNC_PORT;
 
-    // Blocking slots return early once quitting. Deleting the view drops a posted call, which releases the thread.
+    // Queued calls posted before disconnect() still arrive after quitting; slots guard on m_quitFlag.
     connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage);
     connect(m_vncThread, &VncClientThread::gotCut, this, &VncView::setCut);
     connect(m_vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword);
@@ -176,10 +176,7 @@ void VncView::startQuittingConnection()
     // The thread may be stuck in a connect or handshake: let it delete itself when it exits instead of waiting.
     connect(m_vncThread, &QThread::finished, m_vncThread, &QObject::deleteLater);
     // It must not outlive the application though.
-    connect(qApp, &QCoreApplication::aboutToQuit, m_vncThread, [thread = m_vncThread, view = QPointer<VncView>(this)]() {
-        if (view) {
-            QCoreApplication::sendPostedEvents(view, QEvent::MetaCall); // the thread may be blocked on one
-        }
+    connect(qApp, &QCoreApplication::aboutToQuit, m_vncThread, [thread = m_vncThread]() {
         thread->wait(1000);
     });
     if (!m_vncThread->isRunning()) {
@@ -320,6 +317,10 @@ void VncView::requestPassword(bool includingUsername)
 
 void VncView::outputErrorMessage(VncClientThread::FailureReason reason, const QString &details)
 {
+    if (m_quitFlag) {
+        return;
+    }
+
     using Reason = VncClientThread::FailureReason;
 
     qCritical(KRDC) << reason << details;
@@ -534,7 +535,7 @@ void VncView::setCut(const QString &text)
 
 void VncView::paintEvent(QPaintEvent *event)
 {
-    if (!m_vncThread) {
+    if (!m_vncThread || m_quitFlag || m_horizontalFactor <= 0.0 || m_verticalFactor <= 0.0) {
         RemoteView::paintEvent(event);
         return;
     }

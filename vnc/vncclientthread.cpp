@@ -356,7 +356,7 @@ void VncClientThread::cuttext(const char *text, int textlen, bool utf8)
     qCDebug(KRDC) << cutText;
 
     if (!cutText.isEmpty()) {
-        emitGotCut(cutText);
+        Q_EMIT gotCut(cutText);
     }
 }
 
@@ -568,11 +568,6 @@ VncClientThread::FrameUpdate VncClientThread::takePendingUpdate()
     update.size = m_image.size();
     m_updatePending = false;
     return update;
-}
-
-void VncClientThread::emitGotCut(const QString &text)
-{
-    Q_EMIT gotCut(text);
 }
 
 void VncClientThread::provideCredentials(const QString &password, const QString &username)
