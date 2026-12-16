@@ -61,6 +61,7 @@ Q_SIGNALS:
     void errorMessage(const QString &message, SshTunnelThread::Failure failure);
 
 private:
+    bool connectToServer(ssh_session session);
     bool verifyHostKey(ssh_session session);
 
     QByteArray m_host;

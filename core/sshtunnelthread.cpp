@@ -92,6 +92,18 @@ void SshTunnelThread::acceptHostKey()
     m_hostKeyConfirmation.release();
 }
 
+bool SshTunnelThread::connectToServer(ssh_session session)
+{
+    if (m_stop_thread) {
+        return false;
+    }
+    if (ssh_connect(session) == SSH_OK) {
+        return !m_stop_thread;
+    }
+    Q_EMIT errorMessage(i18n("Error connecting to %1: %2", QString::fromUtf8(m_host), QString::fromLocal8Bit(ssh_get_error(session))), Failure::Connect);
+    return false;
+}
+
 bool SshTunnelThread::verifyHostKey(ssh_session session)
 {
     const auto isUnknown = [](ssh_known_hosts_e status) {
@@ -106,8 +118,24 @@ bool SshTunnelThread::verifyHostKey(ssh_session session)
             return false;
         }
 
+        // The server can close an unauthenticated session while the user checks the fingerprint.
+        ssh_disconnect(session);
         Q_EMIT hostKeyConfirmationRequested(QString::fromUtf8(m_host), m_sshPort, fingerprint);
         m_hostKeyConfirmation.acquire();
+        if (!connectToServer(session)) {
+            return false;
+        }
+
+        const QString confirmedFingerprint = serverFingerprint(session);
+        if (confirmedFingerprint.isEmpty()) {
+            Q_EMIT errorMessage(i18n("Could not read the SSH server's host key fingerprint."), Failure::HostKey);
+            return false;
+        }
+        if (confirmedFingerprint != fingerprint) {
+            Q_EMIT errorMessage(i18n("The SSH server presented a different host key after confirmation. Verify the change with the server administrator."),
+                                Failure::HostKey);
+            return false;
+        }
 
         // Another tunnel may have registered a key while the dialog was open.
         static QMutex knownHostsMutex;
@@ -172,34 +200,30 @@ void SshTunnelThread::run()
     ssh_options_set(session, SSH_OPTIONS_USER, m_sshUserName.constData());
     ssh_options_set(session, SSH_OPTIONS_PORT, &m_sshPort);
 
-    int res = ssh_connect(session);
-    if (res != SSH_OK) {
-        Q_EMIT errorMessage(i18n("Error connecting to %1: %2", QString::fromUtf8(m_host), QString::fromLocal8Bit(ssh_get_error(session))), Failure::Connect);
-        return;
-    }
-
-    if (!verifyHostKey(session) || m_stop_thread) {
+    if (!connectToServer(session) || !verifyHostKey(session) || m_stop_thread) {
         return;
     }
 
     // First try authenticating via ssh agent
-    res = ssh_userauth_agent(session, nullptr);
+    int res = ssh_userauth_agent(session, nullptr);
 
     m_passwordRequestCanceledByUser = false;
     if (res != SSH_AUTH_SUCCESS) {
         // If ssh agent didn't work, try with password
         Q_EMIT passwordRequest(NoFlags); // This calls blockingly to the main thread which will call setPassword
+        if (m_passwordRequestCanceledByUser) {
+            return;
+        }
         res = ssh_userauth_password(session, nullptr, m_password.toUtf8().constData());
 
         // If password didn't work but came from the wallet, ask the user for the password
-        if (!m_passwordRequestCanceledByUser && res != SSH_AUTH_SUCCESS && m_passwordOrigin == PasswordFromWallet) {
+        if (res != SSH_AUTH_SUCCESS && m_passwordOrigin == PasswordFromWallet) {
             Q_EMIT passwordRequest(IgnoreWallet); // This calls blockingly to the main thread which will call setPassword
+            if (m_passwordRequestCanceledByUser) {
+                return;
+            }
             res = ssh_userauth_password(session, nullptr, m_password.toUtf8().constData());
         }
-    }
-
-    if (m_passwordRequestCanceledByUser) {
-        return;
     }
 
     if (res != SSH_AUTH_SUCCESS) {
