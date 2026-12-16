@@ -22,6 +22,7 @@
 #include <QKeyEvent>
 #include <QMimeData>
 #include <QMouseEvent>
+#include <QPointer>
 #include <QStandardPaths>
 #include <QThread>
 #include <QTimer>
@@ -667,10 +668,13 @@ QString RemoteView::readWalletPasswordForKey(const QString &key)
     QEventLoop loop;
     job.connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
 
-    window()->setDisabled(true); // WORKAROUND: disable inputs so users cannot close the current tab (see #181230)
+    const QPointer<QWidget> parentWindow = window(); // the view may be deleted while the loop runs
+    parentWindow->setDisabled(true); // WORKAROUND: disable inputs so users cannot close the current tab (see #181230)
     job.start();
     loop.exec();
-    window()->setDisabled(false);
+    if (parentWindow) {
+        parentWindow->setDisabled(false);
+    }
 
     switch (job.error()) {
     case QKeychain::NoError:

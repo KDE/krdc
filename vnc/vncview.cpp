@@ -157,10 +157,12 @@ void VncView::startQuittingConnection()
     // Disconnect all signals so that we don't get any more callbacks from the client thread
     m_vncThread->disconnect();
 
+    m_frame = QImage(); // wraps the framebuffer that the thread frees
+
     // The thread may be stuck in a connect or handshake: let it delete itself when it exits instead of waiting.
     connect(m_vncThread, &QThread::finished, m_vncThread, &QObject::deleteLater);
     if (!m_vncThread->isRunning()) {
-        delete m_vncThread;
+        m_vncThread->deleteLater(); // may be emitting the signal that got us here
     }
     m_vncThread = nullptr;
 
@@ -242,10 +244,12 @@ void VncView::requestPassword(bool includingUsername)
         m_vncThread->setUsername(m_url.userName());
     }
 
+    const QPointer<VncView> self(this); // the wallet lookup and the dialog run event loops
+
     // just try to get the password from the wallet the first time, otherwise it will loop (see issue #226283)
     if (m_firstPasswordTry) {
         QString walletPassword = readWalletPassword();
-        if (m_quitFlag) {
+        if (!self || m_quitFlag) {
             return; // quit while reading the wallet
         }
 
@@ -270,7 +274,6 @@ void VncView::requestPassword(bool includingUsername)
     dialog->setPrompt(m_firstPasswordTry ? i18n("Access to the system requires a password.") : i18n("Authentication failed. Please try again."));
     if (includingUsername)
         dialog->setUsername(m_url.userName());
-    const QPointer<VncView> self(this);
     const int result = dialog->exec();
     if (!self) {
         return;
