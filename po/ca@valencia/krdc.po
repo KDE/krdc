@@ -116,7 +116,7 @@ msgid ""
 "same as the current screen resolution"
 msgstr ""
 "Esta opció canvia a pantalla completa només si la resolució de la connexió "
-"és la mateixa que la de la pantalla actual."
+"és la mateixa que la de la pantalla actual"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_FullscreenOnConnect)
 #: config/general.ui:119
@@ -156,7 +156,7 @@ msgstr "vnc"
 #: config/general.ui:157
 #, kde-format
 msgid "Tab Settings"
-msgstr "Configureu la pestanya"
+msgstr "Configuració de la pestanya"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ShowTabBar)
 #: config/general.ui:163
@@ -246,7 +246,7 @@ msgstr "Amfitrions"
 #: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
 msgid "Host Configuration"
-msgstr "Configureu l'amfitrió"
+msgstr "Configuració de l'amfitrió"
 
 #: config/preferencesdialog.cpp:33 config/preferencesdialog.cpp:34
 #, kde-format
@@ -578,7 +578,7 @@ msgstr "Mostra els detalls"
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Setting up the SSH tunnel"
-msgstr "Establiu el túnel SSH"
+msgstr "Establiment del túnel SSH"
 
 #: core/connectionerror.cpp:17
 #, kde-format
@@ -929,7 +929,7 @@ msgstr "Connecteu-vos amb la xarxa o VPN on està l'ordinador remot."
 #, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
-msgstr "Connecteu a %1"
+msgstr "Connecta a %1"
 
 #: core/hostpreferences.cpp:313
 #, kde-format
@@ -1283,7 +1283,7 @@ msgstr "Només visualitzar"
 #: mainwindow.cpp:162
 #, kde-format
 msgid "Clipboard Sharing"
-msgstr "Compartiu el porta-retalls"
+msgstr "Compartició del porta-retalls"
 
 #: mainwindow.cpp:167
 #, kde-format
@@ -1540,7 +1540,7 @@ msgstr "Tancat abans de començar la sessió"
 #: vnc/vncpreferences.ui:48
 #, kde-format
 msgid "Display"
-msgstr "Visualització"
+msgstr "Visualitzeu"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
 #: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
@@ -2069,7 +2069,7 @@ msgstr "Targeta intel·ligent compartida:"
 #: rdp/rdppreferences.ui:752
 #, kde-format
 msgid "Connection"
-msgstr "Connexió"
+msgstr "Connecteu"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
 #: rdp/rdppreferences.ui:758
@@ -3219,10 +3219,9 @@ msgstr ""
 "tindre en compte que haureu de seleccionar la velocitat de l'enllaç més lent "
 "-encara que tingueu una connexió molt ràpida-, açò no us ajudarà si "
 "l'ordinador remot utilitza un mòdem lent. Si es tria un nivell de qualitat "
-"massa alt en un enllaç lent, els temps de resposta seran més llargs. "
-"Escollir una qualitat més baixa augmentarà la latència en connexions d'alta "
-"velocitat i reduirà la qualitat de la imatge, especialment en el mode «Baixa "
-"qualitat»."
+"massa alt en un enllaç lent, els temps de resposta seran més llargs. Triar "
+"una qualitat més baixa augmentarà la latència en connexions d'alta velocitat "
+"i reduirà la qualitat de la imatge, especialment en el mode «Baixa qualitat»."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:290
