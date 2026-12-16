@@ -9,10 +9,12 @@
 #include "krdc_debug.h"
 
 #include <QApplication>
+#include <QCursor>
 #include <QImage>
 #include <QMimeData>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPixmap>
 #include <QPointer>
 
 #include "settings.h"
@@ -58,7 +60,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
 
     // Blocking slots return early once quitting. Deleting the view drops a posted call, which releases the thread.
     connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage);
-    connect(m_vncThread, &VncClientThread::gotCut, this, &VncView::setCut, Qt::BlockingQueuedConnection);
+    connect(m_vncThread, &VncClientThread::gotCut, this, &VncView::setCut);
     connect(m_vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword);
     connect(m_vncThread, &VncClientThread::outputErrorMessage, this, &VncView::outputErrorMessage);
     connect(m_vncThread, &VncClientThread::clientConnected, this, [this]() {
@@ -70,8 +72,11 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
             setStatus(Preparing);
         }
     });
-    connect(m_vncThread, &VncClientThread::gotCursor, this, [this](QCursor cursor) {
-        setCursor(cursor);
+    connect(m_vncThread, &VncClientThread::gotCursor, this, [this](const QImage &image, const QPoint &hotspot) {
+        if (m_quitFlag) {
+            return;
+        }
+        setCursor(QCursor(QPixmap::fromImage(image), hotspot.x(), hotspot.y()));
     });
 
     m_hostPreferences = new VncHostPreferences(configGroup, this);
@@ -203,7 +208,6 @@ bool VncView::startConnection()
 
     m_vncThread->setQuality(quality);
     m_scrollMultiplier = m_hostPreferences->scrollMultiplier();
-    m_vncThread->setDevicePixelRatio(devicePixelRatioF());
 
     // set local cursor on by default because low quality mostly means slow internet connection
     if (quality == RemoteView::Low) {
@@ -389,6 +393,33 @@ HostPreferences *VncView::hostPreferences()
     return m_hostPreferences;
 }
 
+bool VncView::updateFramebufferSize()
+{
+    if (m_framebufferSize.isEmpty()) {
+        return false;
+    }
+
+    const QSize frameSize = m_framebufferSize / devicePixelRatioF();
+    if (frameSize == m_frameSize) {
+        return false;
+    }
+
+    // Only on resolution or DPR changes; the view size also depends on the zoom.
+    m_frameSize = frameSize;
+    qCDebug(KRDC) << "Updating framebuffer size";
+    if (m_scale) {
+        setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
+        if (parentWidget()) {
+            scaleResize(parentWidget()->width(), parentWidget()->height());
+        }
+    } else {
+        qCDebug(KRDC) << "Resizing: " << m_framebufferSize.width() << m_framebufferSize.height();
+        applyZoom();
+        Q_EMIT framebufferSizeChanged(width(), height());
+    }
+    return true;
+}
+
 void VncView::updateImage()
 {
     if (m_quitFlag || !m_vncThread) {
@@ -432,28 +463,10 @@ void VncView::updateImage()
     }
     m_password.clear();
 
-    const qreal dpr = devicePixelRatioF();
-    const QSize frameSize = m_framebufferSize / dpr;
-    const bool sizeChanged = (frameSize != m_frameSize);
-    if (sizeChanged) {
-        // Only on resolution changes; the view size also depends on the zoom
-        m_frameSize = frameSize;
-        qCDebug(KRDC) << "Updating framebuffer size";
-        if (m_scale) {
-            setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
-            if (parentWidget()) {
-                scaleResize(parentWidget()->width(), parentWidget()->height());
-            }
-        } else {
-            qCDebug(KRDC) << "Resizing: " << m_framebufferSize.width() << m_framebufferSize.height();
-            applyZoom();
-            Q_EMIT framebufferSizeChanged(width(), height());
-        }
-    }
-
-    if (sizeChanged) {
+    if (updateFramebufferSize()) {
         update();
     } else {
+        const qreal dpr = devicePixelRatioF();
         const qreal sx = m_horizontalFactor / dpr;
         const qreal sy = m_verticalFactor / dpr;
         QRegion widgetRegion;
@@ -692,7 +705,7 @@ void VncView::handleLocalClipboardChanged(const QMimeData *data)
 
 void VncView::handleDevicePixelRatioChange()
 {
-    if (m_vncThread) {
-        m_vncThread->setDevicePixelRatio(devicePixelRatioF());
+    if (updateFramebufferSize()) {
+        update();
     }
 }

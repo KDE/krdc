@@ -10,12 +10,12 @@
 #include "remoteview.h"
 
 #include <QImage>
-#include <QMutex>
-#include <QQueue>
+#include <QPoint>
 #include <QRegion>
 #include <QThread>
 
 #include <condition_variable>
+#include <deque>
 #include <memory>
 #include <mutex>
 #include <optional>
@@ -33,16 +33,18 @@ public:
     virtual void fire(rfbClient *) = 0;
 };
 
-class FramebufferUpdateEvent : public ClientEvent
+class ShowLocalCursorEvent : public ClientEvent
 {
 public:
-    void fire(rfbClient *) override;
-};
+    explicit ShowLocalCursorEvent(bool show)
+        : m_show(show)
+    {
+    }
 
-class ReconfigureEvent : public ClientEvent
-{
-public:
     void fire(rfbClient *) override;
+
+private:
+    bool m_show;
 };
 
 class KeyClientEvent : public ClientEvent
@@ -140,7 +142,6 @@ public:
     void setHost(const QString &host);
     void setPort(int port);
     void setQuality(RemoteView::Quality quality);
-    void setDevicePixelRatio(qreal dpr);
     void provideCredentials(const QString &password, const QString &username = QString());
     void cancelCredentials();
     void setShowLocalCursor(bool show);
@@ -151,7 +152,7 @@ public:
 Q_SIGNALS:
     void imageUpdated();
     void gotCut(const QString &text);
-    void gotCursor(const QCursor &cursor);
+    void gotCursor(const QImage &image, const QPoint &hotspot);
     void passwordRequest(bool includingUsername = false);
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 
@@ -216,23 +217,21 @@ private:
     QString m_password;
     QString m_username;
     bool m_credentialsCanceled = false;
-    int m_port;
-    bool m_showLocalCursor;
-    QMutex mutex;
-    RemoteView::Quality m_quality;
-    qreal m_devicePixelRatio;
-    ColorDepth m_colorDepth;
-    QQueue<ClientEvent *> m_eventQueue;
+    int m_port = 0;
+    bool m_showLocalCursor = false;
+    std::mutex m_mutex; // protects m_host, m_port, m_showLocalCursor, m_stopSocket, and m_eventQueue
+    RemoteView::Quality m_quality = RemoteView::Unknown;
+    ColorDepth m_colorDepth = bpp32;
+    std::deque<std::unique_ptr<ClientEvent>> m_eventQueue;
     // color table for 8bit indexed colors
     QVector<QRgb> m_colorTable;
     // Set on this thread, delivered from the GUI thread by checkOutputErrorMessage()
-    QMutex m_failureMutex;
+    std::mutex m_failureMutex;
     std::optional<FailureReason> m_pendingFailure;
     bool m_failureSet = false; // since the current connection attempt began
     // raw libvncclient or operating system message for the pending failure
     QString m_pendingFailureDetails;
-
-    volatile bool m_passwordError;
+    bool m_passwordError = false;
 
     // Initialise the VNC client library object.
     bool clientCreate();

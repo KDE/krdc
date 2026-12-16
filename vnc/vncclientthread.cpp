@@ -7,11 +7,7 @@
 #include "vncclientthread.h"
 #include "krdc_debug.h"
 
-#include <QBitmap>
-#include <QCursor>
 #include <QDeadlineTimer>
-#include <QMutexLocker>
-#include <QPixmap>
 #include <QUrl>
 #include <cerrno>
 #include <cstddef>
@@ -99,7 +95,9 @@ rfbCredential *VncClientThread::credentialHandlerStatic(rfbClient *cl, int crede
 void VncClientThread::outputHandlerStatic(const char *format, ...)
 {
     VncClientThread *t = qobject_cast<VncClientThread *>(QThread::currentThread());
-    Q_ASSERT(t);
+    if (!t) {
+        return;
+    }
 
     va_list args;
     va_start(args, format);
@@ -112,8 +110,11 @@ void VncClientThread::cursorShapeHandlerStatic(rfbClient *cl, int xhot, int yhot
     VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
     Q_ASSERT(t);
 
-    // get cursor shape from remote cursor field
-    // it's important to set stride for images, pictures in VNC are not always 32-bit aligned
+    if (width <= 0 || height <= 0 || !cl->rcSource || !cl->rcMask) {
+        return;
+    }
+
+    // Set stride explicitly: VNC cursor rows are not necessarily 32-bit aligned.
     QImage cursorImg;
     switch (bpp) {
     case 4:
@@ -131,15 +132,19 @@ void VncClientThread::cursorShapeHandlerStatic(rfbClient *cl, int xhot, int yhot
         return;
     }
 
-    // get alpha channel
-    QImage alpha(cl->rcMask, width, height, 1 * width, QImage::Format_Indexed8);
-    alpha.setColorTable({qRgb(255, 255, 255), qRgb(0, 0, 0)});
+    // Build an owning ARGB32 image so QPixmap/QCursor are constructed only on the GUI thread.
+    QImage argb = cursorImg.convertToFormat(QImage::Format_ARGB32);
+    for (int y = 0; y < height; ++y) {
+        QRgb *line = reinterpret_cast<QRgb *>(argb.scanLine(y));
+        const uint8_t *maskLine = cl->rcMask + static_cast<std::size_t>(y) * width;
+        for (int x = 0; x < width; ++x) {
+            if (maskLine[x] == 0) {
+                line[x] = 0;
+            }
+        }
+    }
 
-    // apply transparency mask
-    QPixmap cursorPixmap(QPixmap::fromImage(cursorImg));
-    cursorPixmap.setMask(QBitmap::fromImage(alpha));
-
-    Q_EMIT t->gotCursor(QCursor{cursorPixmap, xhot, yhot});
+    Q_EMIT t->gotCursor(argb, QPoint(xhot, yhot));
 }
 
 void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorDepth cd)
@@ -392,7 +397,10 @@ char *VncClientThread::passwdHandler()
     if (!waitForCredentials(false, password, username)) {
         return nullptr; // makes libvncclient fail the authentication
     }
-    m_passwordError = true;
+    {
+        std::scoped_lock locker(m_failureMutex);
+        m_passwordError = true;
+    }
     return strdup(password.toUtf8().constData());
 }
 
@@ -409,7 +417,10 @@ rfbCredential *VncClientThread::credentialHandler(int credentialType)
         if (!waitForCredentials(true, password, username)) {
             break; // makes libvncclient fail the authentication
         }
-        m_passwordError = true;
+        {
+            std::scoped_lock locker(m_failureMutex);
+            m_passwordError = true;
+        }
 
         cred = new rfbCredential;
         cred->userCredential.username = strdup(username.toUtf8().constData());
@@ -458,7 +469,6 @@ void VncClientThread::outputHandler(const char *format, va_list args)
 VncClientThread::VncClientThread(QObject *parent)
     : QThread(parent)
     , cl(nullptr)
-    , m_devicePixelRatio(1.0)
 {
     connect(this, &QThread::finished, this, &VncClientThread::checkOutputErrorMessage);
 }
@@ -470,7 +480,7 @@ VncClientThread::~VncClientThread()
 
 void VncClientThread::setPendingFailure(FailureReason reason, const QString &details)
 {
-    QMutexLocker locker(&m_failureMutex);
+    std::scoped_lock locker(m_failureMutex);
     m_pendingFailure = reason;
     m_pendingFailureDetails = details;
     m_failureSet = true;
@@ -478,48 +488,44 @@ void VncClientThread::setPendingFailure(FailureReason reason, const QString &det
 
 void VncClientThread::checkOutputErrorMessage()
 {
-    QMutexLocker locker(&m_failureMutex);
-    const std::optional<FailureReason> pending = std::exchange(m_pendingFailure, std::nullopt);
-    const QString details = std::exchange(m_pendingFailureDetails, QString());
-    locker.unlock();
+    std::optional<FailureReason> pending;
+    QString details;
+    bool passwordError = false;
+    {
+        std::scoped_lock locker(m_failureMutex);
+        pending = std::exchange(m_pendingFailure, std::nullopt);
+        details = std::exchange(m_pendingFailureDetails, QString());
+        passwordError = m_passwordError;
+    }
 
     if (pending) {
         const FailureReason reason = *pending;
         qCDebug(KRDC) << reason << details;
         // show authentication failure error only after the 3rd unsuccessful try
-        if (reason != FailureReason::AuthenticationFailed || m_passwordError)
-            outputErrorMessage(reason, details);
+        if (reason != FailureReason::AuthenticationFailed || passwordError)
+            Q_EMIT outputErrorMessage(reason, details);
     }
 }
 
 void VncClientThread::setHost(const QString &host)
 {
-    QMutexLocker locker(&mutex);
+    std::scoped_lock locker(m_mutex);
     m_host = host;
 }
 
 void VncClientThread::setPort(int port)
 {
-    QMutexLocker locker(&mutex);
+    std::scoped_lock locker(m_mutex);
     m_port = port;
 }
 
 void VncClientThread::setShowLocalCursor(bool show)
 {
-    QMutexLocker locker(&mutex);
+    std::scoped_lock locker(m_mutex);
     m_showLocalCursor = show;
-
-    if (!cl) {
-        // no client yet, only store local value
-        return;
+    if (isRunning()) {
+        m_eventQueue.push_back(std::make_unique<ShowLocalCursorEvent>(show));
     }
-
-    // from server point of view, "remote" cursor is the one local to the client
-    // so the meaning in AppData struct is inverted
-    cl->appData.useRemoteCursor = show;
-
-    // need to communicate this change to server or it won't stop painting cursor
-    m_eventQueue.enqueue(new ReconfigureEvent);
 }
 
 void VncClientThread::setQuality(RemoteView::Quality quality)
@@ -537,17 +543,6 @@ void VncClientThread::setQuality(RemoteView::Quality quality)
     default:
         setColorDepth(bpp16);
     }
-}
-
-void VncClientThread::setDevicePixelRatio(qreal dpr)
-{
-    m_devicePixelRatio = dpr;
-
-    if (!isRunning())
-        return;
-
-    QMutexLocker lock(&mutex);
-    m_eventQueue.enqueue(new FramebufferUpdateEvent());
 }
 
 void VncClientThread::setColorDepth(ColorDepth colorDepth)
@@ -605,7 +600,7 @@ void VncClientThread::stop()
     }
 
     // Wake up a read from a stalled server. Not SHUT_RDWR: libvncclient's writes would raise SIGPIPE.
-    QMutexLocker locker(&mutex);
+    std::scoped_lock locker(m_mutex);
     if (m_stopSocket >= 0) {
         shutdown(m_stopSocket, SHUT_RD);
     }
@@ -615,19 +610,19 @@ void VncClientThread::run()
 {
     while (!isInterruptionRequested()) { // try to connect as long as the server allows
         m_credentialsCanceled = false;
-        QMutexLocker locker(&mutex);
-        m_passwordError = false;
-        locker.unlock();
+        {
+            std::scoped_lock locker(m_failureMutex);
+            m_passwordError = false;
+        }
 
         if (clientCreate()) {
             // The initial connection attempt worked!
             break;
         }
 
-        locker.relock();
-        if (m_passwordError && !isInterruptionRequested()) {
-            QMutexLocker failureLocker(&m_failureMutex);
-            if (m_pendingFailure != FailureReason::TooManyAuthenticationTries) {
+        {
+            std::scoped_lock failureLocker(m_failureMutex);
+            if (m_passwordError && !isInterruptionRequested() && m_pendingFailure != FailureReason::TooManyAuthenticationTries) {
                 // Try again. Drop this attempt's failure, or it would quit the view while the next password dialog is open.
                 m_pendingFailure.reset();
                 m_pendingFailureDetails.clear();
@@ -640,12 +635,13 @@ void VncClientThread::run()
         return;
     }
     if (isInterruptionRequested()) {
+        clientDestroy();
         return;
     }
 
     qCDebug(KRDC) << "--------------------- Starting main VNC event loop ---------------------";
     {
-        QMutexLocker locker(&m_failureMutex);
+        std::scoped_lock locker(m_failureMutex);
         m_failureSet = false;
     }
     while (!isInterruptionRequested()) {
@@ -659,21 +655,25 @@ void VncClientThread::run()
             break;
         }
 
-        QMutexLocker locker(&mutex);
-        while (!m_eventQueue.isEmpty()) {
-            ClientEvent *clientEvent = m_eventQueue.dequeue();
+        std::unique_lock locker(m_mutex);
+        while (!m_eventQueue.empty()) {
+            std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
+            m_eventQueue.pop_front();
             locker.unlock();
             clientEvent->fire(cl);
-            delete clientEvent;
-            locker.relock();
+            locker.lock();
         }
     }
 
+    clientDestroy();
+
     // libvncclient logs only some failures in a way outputHandler() recognizes.
     if (!isInterruptionRequested()) {
-        QMutexLocker locker(&m_failureMutex);
-        const bool failureSet = m_failureSet;
-        locker.unlock();
+        bool failureSet = false;
+        {
+            std::scoped_lock locker(m_failureMutex);
+            failureSet = m_failureSet;
+        }
         if (!failureSet) {
             setPendingFailure(FailureReason::ConnectionInterrupted, QStringLiteral("The connection to the server failed."));
         }
@@ -690,8 +690,11 @@ void VncClientThread::run()
  */
 bool VncClientThread::clientCreate()
 {
-    rfbClientLog = outputHandlerStatic;
-    rfbClientErr = outputHandlerStatic;
+    static std::once_flag logHandlersInit;
+    std::call_once(logHandlersInit, []() {
+        rfbClientLog = outputHandlerStatic;
+        rfbClientErr = outputHandlerStatic;
+    });
 
     // 24bit color dept in 32 bits per pixel = default. Will change colordepth and bpp later if needed
     cl = rfbGetClient(8, 3, 4);
@@ -709,11 +712,18 @@ bool VncClientThread::clientCreate()
     cl->GotCursorShape = cursorShapeHandlerStatic;
     rfbClientSetClientData(cl, nullptr, this);
 
-    cl->appData.useRemoteCursor = m_showLocalCursor;
+    QString host;
+    int port = 0;
+    {
+        std::scoped_lock locker(m_mutex);
+        cl->appData.useRemoteCursor = m_showLocalCursor;
+        host = m_host;
+        port = m_port;
+    }
 
-    cl->serverHost = strdup(m_host.toUtf8().constData());
+    cl->serverHost = strdup(host.toUtf8().constData());
 
-    cl->serverPort = m_port;
+    cl->serverPort = port;
 
     qCDebug(KRDC) << "--------------------- trying init ---------------------";
 
@@ -726,7 +736,7 @@ bool VncClientThread::clientCreate()
     }
     cl->sock = sock;
     {
-        QMutexLocker locker(&mutex);
+        std::scoped_lock locker(m_mutex);
         m_stopSocket = fcntl(sock, F_DUPFD_CLOEXEC, 0);
         if (isInterruptionRequested()) {
             shutdown(sock, SHUT_RD); // stop() may have run before there was a socket
@@ -734,7 +744,7 @@ bool VncClientThread::clientCreate()
     }
     cl->listenSpecified = TRUE; // makes rfbInitClient() use this socket instead of connecting
     {
-        QMutexLocker locker(&m_failureMutex);
+        std::scoped_lock locker(m_failureMutex);
         m_failureSet = false;
     }
 
@@ -742,10 +752,14 @@ bool VncClientThread::clientCreate()
         closeStopSocket();
         // With listenSpecified, libvncclient says nothing when the server closes the connection
         // before sending its protocol version; that is still the server hanging up.
-        QMutexLocker locker(&m_failureMutex);
-        const bool failureSet = m_failureSet;
-        locker.unlock();
-        if (!failureSet && !m_passwordError && !m_credentialsCanceled && !isInterruptionRequested()) {
+        bool failureSet = false;
+        bool passwordError = false;
+        {
+            std::scoped_lock locker(m_failureMutex);
+            failureSet = m_failureSet;
+            passwordError = m_passwordError;
+        }
+        if (!failureSet && !passwordError && !m_credentialsCanceled && !isInterruptionRequested()) {
             setPendingFailure(FailureReason::ServerClosedConnection, QStringLiteral("The server closed the connection before sending its protocol version."));
         }
         qCCritical(KRDC) << "rfbInitClient failed";
@@ -776,14 +790,22 @@ static int failureRank(int error)
 
 int VncClientThread::connectToServer(int timeoutSeconds)
 {
+    QString hostName;
+    int portNumber = 0;
+    {
+        std::scoped_lock locker(m_mutex);
+        hostName = m_host;
+        portNumber = m_port;
+    }
+
     addrinfo hints = {};
     hints.ai_family = AF_UNSPEC;
     hints.ai_socktype = SOCK_STREAM;
     addrinfo *addresses = nullptr;
-    const QByteArray host = m_host.toUtf8();
-    const QByteArray port = QByteArray::number(m_port);
+    const QByteArray host = hostName.toUtf8();
+    const QByteArray port = QByteArray::number(portNumber);
     if (const int result = getaddrinfo(host.constData(), port.constData(), &hints, &addresses)) {
-        setPendingFailure(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(m_host, QString::fromLocal8Bit(gai_strerror(result))));
+        setPendingFailure(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(hostName, QString::fromLocal8Bit(gai_strerror(result))));
         return -1;
     }
 
@@ -814,8 +836,8 @@ int VncClientThread::connectToServer(int timeoutSeconds)
                 : failure == EHOSTUNREACH || failure == ENETUNREACH ? FailureReason::NetworkUnreachable
                                                                     : FailureReason::CouldNotConnect;
             QUrl address;
-            address.setHost(m_host);
-            address.setPort(m_port);
+            address.setHost(hostName);
+            address.setPort(portNumber);
             setPendingFailure(reason, QStringLiteral("connect(%1): %2").arg(address.authority(), QString::fromLocal8Bit(strerror(failure))));
         }
         return -1;
@@ -865,7 +887,7 @@ void VncClientThread::clientDestroy()
 
 void VncClientThread::closeStopSocket()
 {
-    QMutexLocker locker(&mutex);
+    std::scoped_lock locker(m_mutex);
     if (m_stopSocket >= 0) {
         close(m_stopSocket);
         m_stopSocket = -1;
@@ -914,13 +936,10 @@ ClientEvent::~ClientEvent()
 {
 }
 
-void FramebufferUpdateEvent::fire(rfbClient *cl)
+void ShowLocalCursorEvent::fire(rfbClient *cl)
 {
-    SendFramebufferUpdateRequest(cl, 0, 0, cl->width, cl->height, FALSE);
-}
-
-void ReconfigureEvent::fire(rfbClient *cl)
-{
+    // From the server's point of view, "remote" cursor is the one local to the client.
+    cl->appData.useRemoteCursor = m_show;
     SetFormatAndEncodings(cl);
 }
 
@@ -959,27 +978,30 @@ void ClientCutEvent::fire(rfbClient *cl)
 
 void VncClientThread::mouseEvent(int x, int y, int buttonMask)
 {
-    if (!isRunning())
+    if (!isRunning()) {
         return;
+    }
 
-    QMutexLocker lock(&mutex);
-    m_eventQueue.enqueue(new PointerClientEvent(x, y, buttonMask));
+    std::scoped_lock lock(m_mutex);
+    m_eventQueue.push_back(std::make_unique<PointerClientEvent>(x, y, buttonMask));
 }
 
 void VncClientThread::keyEvent(int key, bool pressed)
 {
-    if (!isRunning())
+    if (!isRunning()) {
         return;
+    }
 
-    QMutexLocker lock(&mutex);
-    m_eventQueue.enqueue(new KeyClientEvent(key, pressed));
+    std::scoped_lock lock(m_mutex);
+    m_eventQueue.push_back(std::make_unique<KeyClientEvent>(key, pressed));
 }
 
 void VncClientThread::clientCut(const QString &text)
 {
-    if (!isRunning())
+    if (!isRunning()) {
         return;
+    }
 
-    QMutexLocker lock(&mutex);
-    m_eventQueue.enqueue(new ClientCutEvent(text));
+    std::scoped_lock lock(m_mutex);
+    m_eventQueue.push_back(std::make_unique<ClientCutEvent>(text));
 }

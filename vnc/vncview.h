@@ -64,6 +64,7 @@ protected:
 private:
     // Sizes the view for the zoom while not scaling
     void applyZoom();
+    bool updateFramebufferSize();
 
     VncClientThread *m_vncThread;
     bool m_initDone;
