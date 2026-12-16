@@ -429,7 +429,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >Quan el servidor sol·liciti autenticació, introduïu la seva contrasenya i, si ho sol·licita, el seu nom d'usuari. L'opció <guilabel
 >Recorda la contrasenya</guilabel
-> permet al &krdc; emmagatzemar la contrasenya introduïda mitjançant el magatzem de credencials del sistema utilitzant QtKeychain després d'una autenticació correcta. L'elecció és recorda per aquest servidor. Les contrasenyes desades anteriorment segueixen disponibles fins i tot quan aquesta opció no està marcada. La configuració global <guilabel
+> permet al &krdc; emmagatzemar la contrasenya introduïda mitjançant el magatzem de credencials del sistema utilitzant QtKeychain després d'una autenticació correcta. si un servidor RDP rebutja la contrasenya desada, el &krdc; l'oblida i torna a demanar la contrasenya. L'elecció és recorda per aquest servidor. Les contrasenyes desades anteriorment segueixen disponibles fins i tot quan aquesta opció no està marcada. La configuració global <guilabel
 >Recorda les contrasenyes</guilabel
 > controla tant la lectura com el desament de les contrasenyes; quan està desactivada, el diàleg d'autenticació no ofereix recordar la contrasenya.</para>
 
@@ -596,14 +596,16 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 ><guimenuitem
->Teclegeu text del porta-retalls</guimenuitem
-> escriu el text del porta-retalls a l'escriptori remot, per a les pantalles d'inici de sessió i altres llocs on l'enganxament no funciona. No inclou un salt de línia al final, i abans el &krdc; preguntarà quan el text tingui diverses línies, ja que cada salt de línia prem <keycap
->Retorn</keycap
->. Els servidors <acronym
+>Type Clipboard Text</guimenuitem
+> types the text on your clipboard on the remote desktop, for login screens and other places where pasting does not work. It types about 80 characters a second, so the remote desktop keeps up, and the entry becomes <guimenuitem
+>Stop Typing</guimenuitem
+> until it is done. A line break at the end is left out. &krdc; asks first when the text takes more than a minute to type, or has several lines, as each line break presses <keycap
+>Enter</keycap
+>. <acronym
 >VNC</acronym
-> i <acronym
+>, and <acronym
 >RDP</acronym
-> que accepten l'entrada Unicode, poden escriure qualsevol caràcter. En cas contrari, només es poden escriure els caràcters d'un teclat nord-americà US, i l'escriptori remot ha d'utilitzar aquesta disposició.</para>
+> servers that accept Unicode input, can type any character. Otherwise only the characters of a US keyboard can be typed, and the remote desktop must use that layout.</para>
 <para
 >Les altres entrades envien una combinació de tecles que el vostre propi ordinador gestiona d'una altra manera: <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
