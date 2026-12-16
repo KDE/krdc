@@ -14,6 +14,8 @@
 #include <QQueue>
 #include <QThread>
 
+#include <condition_variable>
+#include <mutex>
 #include <optional>
 
 extern "C" {
@@ -127,23 +129,9 @@ public:
     void setPort(int port);
     void setQuality(RemoteView::Quality quality);
     void setDevicePixelRatio(qreal dpr);
-    void setPassword(const QString &password)
-    {
-        m_password = password;
-    }
+    void provideCredentials(const QString &password, const QString &username = QString());
+    void cancelCredentials();
     void setShowLocalCursor(bool show);
-    const QString password() const
-    {
-        return m_password;
-    }
-    void setUsername(const QString &username)
-    {
-        m_username = username;
-    }
-    const QString username() const
-    {
-        return m_username;
-    }
 
     RemoteView::Quality quality() const;
     ColorDepth colorDepth() const;
@@ -192,12 +180,25 @@ private:
     rfbCredential *credentialHandler(int credentialType);
     void outputHandler(const char *format, va_list args);
 
+    bool waitForCredentials(bool includingUsername, QString &password, QString &username);
+
+    enum class CredentialState {
+        Idle,
+        Waiting,
+        Provided,
+        Canceled,
+    };
+
     QImage m_image;
     rfbClient *cl;
     int m_stopSocket = -1; // duplicate of cl->sock for stop(), as libvncclient may close its own at any time
     QString m_host;
+    std::mutex m_credentialMutex;
+    std::condition_variable m_credentialCondition;
+    CredentialState m_credentialState = CredentialState::Idle;
     QString m_password;
     QString m_username;
+    bool m_credentialsCanceled = false;
     int m_port;
     bool m_showLocalCursor;
     QMutex mutex;

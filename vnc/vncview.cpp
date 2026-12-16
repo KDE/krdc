@@ -22,8 +22,6 @@
 #include <KPasswordDialog>
 #include <KXMLGUIClient>
 
-#include <memory>
-
 // Definition of key modifier mask constants
 #define KMOD_Alt_R 0x01
 #define KMOD_Alt_L 0x02
@@ -61,7 +59,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     // Blocking slots return early once quitting. Deleting the view drops a posted call, which releases the thread.
     connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage, Qt::BlockingQueuedConnection);
     connect(m_vncThread, &VncClientThread::gotCut, this, &VncView::setCut, Qt::BlockingQueuedConnection);
-    connect(m_vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword, Qt::BlockingQueuedConnection);
+    connect(m_vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword);
     connect(m_vncThread, &VncClientThread::outputErrorMessage, this, &VncView::outputErrorMessage);
     connect(m_vncThread, &VncClientThread::clientConnected, this, [this]() {
         if (m_quitFlag) {
@@ -149,6 +147,11 @@ void VncView::startQuittingConnection()
     setStatus(Disconnecting);
 
     m_quitFlag = true;
+
+    if (m_passwordDialog) {
+        m_passwordDialog->close();
+    }
+    m_password.clear();
 
     m_vncThread->stop();
 
@@ -239,67 +242,70 @@ qreal VncView::currentZoom() const
 
 void VncView::requestPassword(bool includingUsername)
 {
-    if (m_quitFlag) {
+    if (m_quitFlag || !m_vncThread) {
         return;
     }
     qCDebug(KRDC) << "request password";
     m_savePassword = false;
+    m_password.clear();
 
     setStatus(Authenticating);
 
-    if (m_firstPasswordTry && !m_url.userName().isNull()) {
-        m_vncThread->setUsername(m_url.userName());
-    }
-
-    const QPointer<VncView> self(this); // the wallet lookup and the dialog run event loops
+    const QString urlUsername = (m_firstPasswordTry && !m_url.userName().isNull()) ? m_url.userName() : QString();
+    const QPointer<VncView> self(this); // the wallet lookup runs an event loop
 
     // just try to get the password from the wallet the first time, otherwise it will loop (see issue #226283)
     if (m_firstPasswordTry) {
         QString walletPassword = readWalletPassword();
-        if (!self || m_quitFlag) {
+        if (!self || m_quitFlag || !m_vncThread) {
             return; // quit while reading the wallet
         }
 
         if (!walletPassword.isNull()) {
-            m_vncThread->setPassword(walletPassword);
             m_firstPasswordTry = false;
+            m_username = urlUsername;
+            m_password = walletPassword;
+            m_vncThread->provideCredentials(m_password, m_username);
             return;
         }
     }
 
     if (m_firstPasswordTry && !m_url.password().isNull()) {
-        m_vncThread->setPassword(m_url.password());
         m_firstPasswordTry = false;
+        m_username = urlUsername;
+        m_password = m_url.password();
+        m_vncThread->provideCredentials(m_password, m_username);
         return;
     }
 
-    // On the heap: closing the tab while the dialog is open deletes the view, and the dialog with it.
     auto *dialog = new KPasswordDialog(this,
                                        (includingUsername ? KPasswordDialog::ShowUsernameLine : KPasswordDialog::NoFlags)
                                            | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_passwordDialog = dialog;
     initializePasswordDialog(*dialog);
     dialog->setPrompt(m_firstPasswordTry ? i18n("Access to the system requires a password.") : i18n("Authentication failed. Please try again."));
-    if (includingUsername)
+    if (includingUsername) {
         dialog->setUsername(m_url.userName());
-    const int result = dialog->exec();
-    if (!self) {
-        return;
     }
-    const std::unique_ptr<KPasswordDialog> dialogOwner(dialog);
-    if (m_quitFlag) {
-        return; // quit while the dialog was open
-    }
-    if (result == KPasswordDialog::Accepted) {
-        m_firstPasswordTry = false;
-        m_savePassword = acceptPasswordDialog(*dialog);
-        m_vncThread->setPassword(dialog->password());
-        if (includingUsername)
-            m_vncThread->setUsername(dialog->username());
-    } else {
-        qCDebug(KRDC) << "password dialog not accepted";
-        setCanceledByUser();
-        startQuitting();
-    }
+    connect(dialog, &QDialog::finished, this, [this, dialog, includingUsername, urlUsername](int result) {
+        if (m_quitFlag || !m_vncThread) {
+            return;
+        }
+        if (result == KPasswordDialog::Accepted) {
+            m_firstPasswordTry = false;
+            m_savePassword = acceptPasswordDialog(*dialog);
+            m_password = dialog->password();
+            m_username = includingUsername ? dialog->username() : urlUsername;
+            m_vncThread->provideCredentials(m_password, m_username);
+        } else {
+            qCDebug(KRDC) << "password dialog not accepted";
+            m_vncThread->cancelCredentials();
+            setCanceledByUser();
+            startQuitting();
+        }
+    });
+    dialog->open();
 }
 
 void VncView::outputErrorMessage(VncClientThread::FailureReason reason, const QString &details)
@@ -386,8 +392,8 @@ void VncView::updateImage(int x, int y, int w, int h)
     m_frame = m_vncThread->image();
 
     if (!m_initDone) {
-        if (!m_vncThread->username().isEmpty()) {
-            m_url.setUserName(m_vncThread->username());
+        if (!m_username.isEmpty()) {
+            m_url.setUserName(m_username);
         }
         setAttribute(Qt::WA_StaticContents);
         setAttribute(Qt::WA_OpaquePaintEvent);
@@ -411,8 +417,9 @@ void VncView::updateImage(int x, int y, int w, int h)
 
     if (m_savePassword) {
         m_savePassword = false;
-        saveWalletPassword(m_vncThread->password());
+        saveWalletPassword(m_password);
     }
+    m_password.clear();
 
     const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
     if (y == 0 && x == 0 && frameSize != m_frameSize) {

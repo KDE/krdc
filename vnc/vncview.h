@@ -12,6 +12,9 @@
 #include "vnchostpreferences.h"
 
 #include <QMap>
+#include <QPointer>
+
+class KPasswordDialog;
 
 extern "C" {
 #include <rfb/rfbclient.h>
@@ -68,6 +71,9 @@ private:
     bool m_quitFlag;
     bool m_firstPasswordTry;
     bool m_savePassword = false;
+    QString m_username;
+    QString m_password;
+    QPointer<KPasswordDialog> m_passwordDialog;
     qreal m_horizontalFactor;
     qreal m_verticalFactor;
     QSize m_frameSize; // the logical frame size the view was last laid out for

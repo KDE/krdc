@@ -292,16 +292,45 @@ void VncClientThread::cuttext(const char *text, int textlen, bool utf8)
     }
 }
 
+bool VncClientThread::waitForCredentials(bool includingUsername, QString &password, QString &username)
+{
+    std::unique_lock locker(m_credentialMutex);
+    if (isInterruptionRequested()) {
+        m_credentialsCanceled = true;
+        return false;
+    }
+    m_credentialState = CredentialState::Waiting;
+    locker.unlock();
+
+    Q_EMIT passwordRequest(includingUsername);
+
+    locker.lock();
+    m_credentialCondition.wait(locker, [this]() {
+        return m_credentialState != CredentialState::Waiting || isInterruptionRequested();
+    });
+    const bool provided = !isInterruptionRequested() && m_credentialState == CredentialState::Provided;
+    if (provided) {
+        password = m_password;
+        username = m_username;
+        m_password.clear();
+    } else {
+        m_credentialsCanceled = true;
+    }
+    m_credentialState = CredentialState::Idle;
+    return provided;
+}
+
 char *VncClientThread::passwdHandler()
 {
     qCDebug(KRDC) << "password request";
 
-    passwordRequest();
-    m_passwordError = true;
-    if (isInterruptionRequested()) {
+    QString password;
+    QString username;
+    if (!waitForCredentials(false, password, username)) {
         return nullptr; // makes libvncclient fail the authentication
     }
-    return strdup(m_password.toUtf8().constData());
+    m_passwordError = true;
+    return strdup(password.toUtf8().constData());
 }
 
 rfbCredential *VncClientThread::credentialHandler(int credentialType)
@@ -311,20 +340,22 @@ rfbCredential *VncClientThread::credentialHandler(int credentialType)
     rfbCredential *cred = nullptr;
 
     switch (credentialType) {
-    case rfbCredentialTypeUser:
-        passwordRequest(true);
-        m_passwordError = true;
-        if (isInterruptionRequested()) {
+    case rfbCredentialTypeUser: {
+        QString password;
+        QString username;
+        if (!waitForCredentials(true, password, username)) {
             break; // makes libvncclient fail the authentication
         }
+        m_passwordError = true;
 
         cred = new rfbCredential;
-        cred->userCredential.username = strdup(username().toUtf8().constData());
-        cred->userCredential.password = strdup(password().toUtf8().constData());
+        cred->userCredential.username = strdup(username.toUtf8().constData());
+        cred->userCredential.password = strdup(password.toUtf8().constData());
         break;
+    }
     default:
         qCritical(KRDC) << "credential request failed, unsupported credentialType:" << credentialType;
-        outputErrorMessage(FailureReason::UnsupportedAuthenticationType, QString());
+        Q_EMIT outputErrorMessage(FailureReason::UnsupportedAuthenticationType, QString());
         break;
     }
     return cred;
@@ -500,9 +531,29 @@ void VncClientThread::emitGotCut(const QString &text)
     Q_EMIT gotCut(text);
 }
 
+void VncClientThread::provideCredentials(const QString &password, const QString &username)
+{
+    std::scoped_lock locker(m_credentialMutex);
+    m_password = password;
+    m_username = username;
+    m_credentialState = CredentialState::Provided;
+    m_credentialCondition.notify_all();
+}
+
+void VncClientThread::cancelCredentials()
+{
+    std::scoped_lock locker(m_credentialMutex);
+    m_credentialState = CredentialState::Canceled;
+    m_credentialCondition.notify_all();
+}
+
 void VncClientThread::stop()
 {
-    requestInterruption();
+    {
+        std::scoped_lock locker(m_credentialMutex);
+        requestInterruption();
+        m_credentialCondition.notify_all();
+    }
 
     // Wake up a read from a stalled server. Not SHUT_RDWR: libvncclient's writes would raise SIGPIPE.
     QMutexLocker locker(&mutex);
@@ -514,6 +565,7 @@ void VncClientThread::stop()
 void VncClientThread::run()
 {
     while (!isInterruptionRequested()) { // try to connect as long as the server allows
+        m_credentialsCanceled = false;
         QMutexLocker locker(&mutex);
         m_passwordError = false;
         locker.unlock();
@@ -644,7 +696,7 @@ bool VncClientThread::clientCreate()
         QMutexLocker locker(&m_failureMutex);
         const bool failureSet = m_failureSet;
         locker.unlock();
-        if (!failureSet && !m_passwordError && !isInterruptionRequested()) {
+        if (!failureSet && !m_passwordError && !m_credentialsCanceled && !isInterruptionRequested()) {
             setPendingFailure(FailureReason::ServerClosedConnection, QStringLiteral("The server closed the connection before sending its protocol version."));
         }
         qCCritical(KRDC) << "rfbInitClient failed";
