@@ -16,6 +16,7 @@
 #include <QPainter>
 #include <QPixmap>
 #include <QPointer>
+#include <QTimer>
 
 #include "settings.h"
 #include <KActionCollection>
@@ -76,6 +77,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
         if (m_quitFlag) {
             return;
         }
+        m_hasRemoteCursor = true;
         setCursor(QCursor(QPixmap::fromImage(image), hotspot.x(), hotspot.y()));
     });
 
@@ -164,9 +166,9 @@ void VncView::startQuittingConnection()
     }
     m_password.clear();
 
-    m_vncThread->stop();
-
     unpressModifiers();
+
+    m_vncThread->stop();
 
     // Disconnect all signals so that we don't get any more callbacks from the client thread
     m_vncThread->disconnect();
@@ -175,9 +177,14 @@ void VncView::startQuittingConnection()
 
     // The thread may be stuck in a connect or handshake: let it delete itself when it exits instead of waiting.
     connect(m_vncThread, &QThread::finished, m_vncThread, &QObject::deleteLater);
+    // Wake a write blocked on a stalled server after queued key releases have had a chance to flush.
+    QTimer::singleShot(100, m_vncThread, &VncClientThread::shutdownWrite);
     // It must not outlive the application though.
     connect(qApp, &QCoreApplication::aboutToQuit, m_vncThread, [thread = m_vncThread]() {
-        thread->wait(1000);
+        thread->shutdownWrite();
+        if (!thread->wait(1000)) {
+            qCWarning(KRDC) << "VNC client thread did not stop before application exit";
+        }
     });
     if (!m_vncThread->isRunning()) {
         m_vncThread->deleteLater(); // may be emitting the signal that got us here
@@ -441,7 +448,9 @@ void VncView::updateImage()
         setAttribute(Qt::WA_StaticContents);
         setAttribute(Qt::WA_OpaquePaintEvent);
 
-        setCursor(((m_localCursorState == CursorOn) || m_forceLocalCursor) ? localDefaultCursor() : Qt::BlankCursor);
+        if (!m_hasRemoteCursor) {
+            setCursor(((m_localCursorState == CursorOn) || m_forceLocalCursor) ? localDefaultCursor() : Qt::BlankCursor);
+        }
 
         setFocusPolicy(Qt::WheelFocus);
         setStatus(Connected);
@@ -481,6 +490,7 @@ void VncView::updateImage()
 void VncView::showLocalCursor(LocalCursorState state)
 {
     RemoteView::showLocalCursor(state);
+    m_hasRemoteCursor = false;
 
     if (state == CursorOn) {
         // show local cursor, hide remote one

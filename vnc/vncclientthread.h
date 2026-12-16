@@ -30,7 +30,11 @@ class ClientEvent
 public:
     virtual ~ClientEvent();
 
-    virtual void fire(rfbClient *) = 0;
+    virtual bool fire(rfbClient *) = 0;
+    virtual bool flushOnStop() const
+    {
+        return false;
+    }
 };
 
 class ShowLocalCursorEvent : public ClientEvent
@@ -41,7 +45,7 @@ public:
     {
     }
 
-    void fire(rfbClient *) override;
+    bool fire(rfbClient *) override;
 
 private:
     bool m_show;
@@ -56,7 +60,11 @@ public:
     {
     }
 
-    void fire(rfbClient *) override;
+    bool fire(rfbClient *) override;
+    bool flushOnStop() const override
+    {
+        return !m_pressed;
+    }
 
 private:
     int m_key;
@@ -73,7 +81,7 @@ public:
     {
     }
 
-    void fire(rfbClient *) override;
+    bool fire(rfbClient *) override;
 
 private:
     int m_x;
@@ -89,7 +97,7 @@ public:
     {
     }
 
-    void fire(rfbClient *) override;
+    bool fire(rfbClient *) override;
 
 private:
     QString text;
@@ -138,6 +146,7 @@ public:
         fn(std::as_const(m_image));
     }
     void stop();
+    void shutdownWrite();
     void setHost(const QString &host);
     void setPort(int port);
     void setQuality(RemoteView::Quality quality);
@@ -208,6 +217,8 @@ private:
     QRegion m_frameDirtyRegion; // worker-only damage for the in-progress RFB update
     bool m_frameReallocated = false;
     rfbClient *cl;
+    struct DnsLookup;
+    std::shared_ptr<DnsLookup> m_dnsLookup; // active getaddrinfo() worker state, guarded by m_mutex
     int m_stopSocket = -1; // duplicate of cl->sock for stop(), as libvncclient may close its own at any time
     QString m_host;
     std::mutex m_credentialMutex;

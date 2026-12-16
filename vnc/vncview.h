@@ -83,6 +83,7 @@ private:
     int m_scrollMultiplier;
     VncHostPreferences *m_hostPreferences;
     bool m_forceLocalCursor;
+    bool m_hasRemoteCursor = false;
 
 private Q_SLOTS:
     void updateImage();

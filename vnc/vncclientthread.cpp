@@ -10,8 +10,10 @@
 #include <QDeadlineTimer>
 #include <QUrl>
 #include <cerrno>
+#include <csignal>
 #include <cstddef>
 #include <cstdint>
+#include <cstdlib>
 #include <cstring>
 #include <fcntl.h>
 #include <limits>
@@ -19,14 +21,25 @@
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <poll.h>
+#include <string>
 #include <sys/socket.h>
 #include <sys/types.h>
+#include <thread>
 #include <unistd.h>
 
 // for detecting intel AMT KVM vnc server
 static const QString INTEL_AMT_KVM_STRING = QLatin1String("Intel(r) AMT KVM");
 // Collapse complex dirty regions to their bounding rect to bound region and copy overhead.
 static constexpr int MAX_DIRTY_RECTS = 64;
+
+struct VncClientThread::DnsLookup {
+    std::mutex mutex;
+    std::condition_variable cv;
+    bool done = false;
+    bool canceled = false;
+    int result = 0;
+    addrinfo *addresses = nullptr;
+};
 
 // Dispatch from this static callback context to the member context.
 rfbBool VncClientThread::newclientStatic(rfbClient *cl)
@@ -422,7 +435,10 @@ rfbCredential *VncClientThread::credentialHandler(int credentialType)
             m_passwordError = true;
         }
 
-        cred = new rfbCredential;
+        cred = static_cast<rfbCredential *>(std::calloc(1, sizeof(rfbCredential)));
+        if (!cred) {
+            break;
+        }
         cred->userCredential.username = strdup(username.toUtf8().constData());
         cred->userCredential.password = strdup(password.toUtf8().constData());
         break;
@@ -502,8 +518,9 @@ void VncClientThread::checkOutputErrorMessage()
         const FailureReason reason = *pending;
         qCDebug(KRDC) << reason << details;
         // show authentication failure error only after the 3rd unsuccessful try
-        if (reason != FailureReason::AuthenticationFailed || passwordError)
+        if (reason != FailureReason::AuthenticationFailed || passwordError) {
             Q_EMIT outputErrorMessage(reason, details);
+        }
     }
 }
 
@@ -594,15 +611,40 @@ void VncClientThread::stop()
         m_credentialCondition.notify_all();
     }
 
-    // Wake up a read from a stalled server. Not SHUT_RDWR: libvncclient's writes would raise SIGPIPE.
+    std::shared_ptr<DnsLookup> dnsLookup;
+    {
+        std::scoped_lock locker(m_mutex);
+        if (m_stopSocket >= 0) {
+            // Wake reads first so queued key releases can flush before write shutdown.
+            shutdown(m_stopSocket, SHUT_RD);
+        }
+        dnsLookup = m_dnsLookup;
+    }
+    if (dnsLookup) {
+        std::scoped_lock dnsLock(dnsLookup->mutex);
+        dnsLookup->canceled = true;
+        dnsLookup->cv.notify_all();
+    }
+}
+
+void VncClientThread::shutdownWrite()
+{
     std::scoped_lock locker(m_mutex);
     if (m_stopSocket >= 0) {
-        shutdown(m_stopSocket, SHUT_RD);
+        shutdown(m_stopSocket, SHUT_RDWR);
     }
 }
 
 void VncClientThread::run()
 {
+#ifdef SIGPIPE
+    // Block SIGPIPE on this thread so libvncclient's write() returns EPIPE instead of killing KRDC.
+    sigset_t sigpipe;
+    sigemptyset(&sigpipe);
+    sigaddset(&sigpipe, SIGPIPE);
+    pthread_sigmask(SIG_BLOCK, &sigpipe, nullptr);
+#endif
+
     while (!isInterruptionRequested()) { // try to connect as long as the server allows
         m_credentialsCanceled = false;
         {
@@ -639,6 +681,7 @@ void VncClientThread::run()
         std::scoped_lock locker(m_failureMutex);
         m_failureSet = false;
     }
+    bool writeFailed = false;
     while (!isInterruptionRequested()) {
         // WaitForMessage only checks the socket, which may be idle while libvncclient has buffered input.
         const int i = cl->buffered > 0 ? 1 : WaitForMessage(cl, 500);
@@ -647,15 +690,45 @@ void VncClientThread::run()
         }
         if (i && !HandleRFBServerMessage(cl)) {
             qCritical(KRDC) << "HandleRFBServerMessage failed";
+            writeFailed = true;
             break;
         }
 
         std::unique_lock locker(m_mutex);
-        while (!m_eventQueue.empty()) {
+        while (!m_eventQueue.empty() && !isInterruptionRequested()) {
             std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
             m_eventQueue.pop_front();
             locker.unlock();
-            clientEvent->fire(cl);
+            const bool ok = clientEvent->fire(cl);
+            locker.lock();
+            if (!ok) {
+                qCritical(KRDC) << "Failed to send VNC client event";
+                writeFailed = true;
+                break;
+            }
+        }
+        if (writeFailed) {
+            break;
+        }
+    }
+
+    // Flush queued key releases before closing a healthy connection, without blocking if the socket cannot write.
+    if (isInterruptionRequested() && !writeFailed && cl && cl->sock >= 0) {
+        pollfd writable = {cl->sock, POLLOUT, 0};
+        std::unique_lock locker(m_mutex);
+        while (!m_eventQueue.empty()) {
+            std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
+            m_eventQueue.pop_front();
+            if (!clientEvent->flushOnStop()) {
+                continue;
+            }
+            locker.unlock();
+            if (poll(&writable, 1, 0) <= 0 || !(writable.revents & POLLOUT) || (writable.revents & (POLLERR | POLLHUP))) {
+                break;
+            }
+            if (!clientEvent->fire(cl)) {
+                break;
+            }
             locker.lock();
         }
     }
@@ -734,7 +807,7 @@ bool VncClientThread::clientCreate()
         std::scoped_lock locker(m_mutex);
         m_stopSocket = fcntl(sock, F_DUPFD_CLOEXEC, 0);
         if (isInterruptionRequested()) {
-            shutdown(sock, SHUT_RD); // stop() may have run before there was a socket
+            shutdown(sock, SHUT_RDWR); // stop() may have run before there was a socket
         }
     }
     cl->listenSpecified = TRUE; // makes rfbInitClient() use this socket instead of connecting
@@ -793,14 +866,74 @@ int VncClientThread::connectToServer(int timeoutSeconds)
         portNumber = m_port;
     }
 
-    addrinfo hints = {};
-    hints.ai_family = AF_UNSPEC;
-    hints.ai_socktype = SOCK_STREAM;
-    addrinfo *addresses = nullptr;
     const QByteArray host = hostName.toUtf8();
     const QByteArray port = QByteArray::number(portNumber);
-    if (const int result = getaddrinfo(host.constData(), port.constData(), &hints, &addresses)) {
-        setPendingFailure(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(hostName, QString::fromLocal8Bit(gai_strerror(result))));
+
+    auto lookup = std::make_shared<DnsLookup>();
+    {
+        std::scoped_lock locker(m_mutex);
+        if (isInterruptionRequested()) {
+            return -1;
+        }
+        m_dnsLookup = lookup;
+    }
+
+    // Run getaddrinfo() on a helper thread with no Qt state so stop() can interrupt a hung lookup.
+    std::thread resolver([lookup,
+                          hostStr = std::string(host.constData(), static_cast<std::size_t>(host.size())),
+                          portStr = std::string(port.constData(), static_cast<std::size_t>(port.size()))]() {
+        addrinfo hints = {};
+        hints.ai_family = AF_UNSPEC;
+        hints.ai_socktype = SOCK_STREAM;
+        addrinfo *res = nullptr;
+        const int r = getaddrinfo(hostStr.c_str(), portStr.c_str(), &hints, &res);
+
+        std::scoped_lock locker(lookup->mutex);
+        if (lookup->canceled) {
+            if (r == 0 && res) {
+                freeaddrinfo(res);
+            }
+            return;
+        }
+        lookup->result = r;
+        lookup->addresses = res;
+        lookup->done = true;
+        lookup->cv.notify_all();
+    });
+
+    int result = 0;
+    addrinfo *addresses = nullptr;
+    bool canceled = false;
+    {
+        std::unique_lock locker(lookup->mutex);
+        lookup->cv.wait(locker, [&]() {
+            return lookup->done || lookup->canceled || isInterruptionRequested();
+        });
+        if (!lookup->done) {
+            lookup->canceled = true;
+            canceled = true;
+        } else {
+            result = lookup->result;
+            addresses = lookup->addresses;
+            lookup->addresses = nullptr;
+        }
+    }
+
+    {
+        std::scoped_lock locker(m_mutex);
+        m_dnsLookup.reset();
+    }
+
+    if (canceled) {
+        resolver.detach();
+        return -1;
+    }
+    resolver.join();
+
+    if (result) {
+        if (!isInterruptionRequested()) {
+            setPendingFailure(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(hostName, QString::fromLocal8Bit(gai_strerror(result))));
+        }
         return -1;
     }
 
@@ -931,24 +1064,24 @@ ClientEvent::~ClientEvent()
 {
 }
 
-void ShowLocalCursorEvent::fire(rfbClient *cl)
+bool ShowLocalCursorEvent::fire(rfbClient *cl)
 {
     // From the server's point of view, "remote" cursor is the one local to the client.
     cl->appData.useRemoteCursor = m_show;
-    SetFormatAndEncodings(cl);
+    return SetFormatAndEncodings(cl);
 }
 
-void PointerClientEvent::fire(rfbClient *cl)
+bool PointerClientEvent::fire(rfbClient *cl)
 {
-    SendPointerEvent(cl, m_x, m_y, m_buttonMask);
+    return SendPointerEvent(cl, m_x, m_y, m_buttonMask);
 }
 
-void KeyClientEvent::fire(rfbClient *cl)
+bool KeyClientEvent::fire(rfbClient *cl)
 {
-    SendKeyEvent(cl, m_key, m_pressed);
+    return SendKeyEvent(cl, m_key, m_pressed);
 }
 
-void ClientCutEvent::fire(rfbClient *cl)
+bool ClientCutEvent::fire(rfbClient *cl)
 {
     QByteArray latin1Bytes = text.toLatin1();
     QByteArray utf8Bytes = text.toUtf8();
@@ -961,13 +1094,17 @@ void ClientCutEvent::fire(rfbClient *cl)
         rfbBool sendLatin1Result = SendClientCutText(cl, latin1Bytes.data(), latin1Bytes.length());
         if (!sendLatin1Result) {
             qCDebug(KRDC) << "SendClientCutText failed";
+            return false;
         }
     }
+    return true;
 #else
     rfbBool sendResult = SendClientCutText(cl, latin1Bytes.data(), latin1Bytes.length());
     if (!sendResult) {
         qCDebug(KRDC) << "SendClientCutText failed";
+        return false;
     }
+    return true;
 #endif
 }
 
