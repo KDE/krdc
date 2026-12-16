@@ -20,6 +20,7 @@
     "finish-args": [
         "--device=dri",
         "--env=OPENSSL_CONF=/app/share/legacy-openssl.cnf",
+        "--persist=.ssh",
         "--share=ipc",
         "--share=network",
         "--socket=fallback-x11",
