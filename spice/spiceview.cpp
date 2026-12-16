@@ -188,6 +188,10 @@ QSize SpiceView::resolveInitialSize() const
 
 void SpiceView::startQuittingConnection()
 {
+    if (m_quitFlag) {
+        return;
+    }
+
     m_quitFlag = true;
     m_firstFrame = true;
     m_firstMonitorConfig = true;
@@ -221,6 +225,7 @@ void SpiceView::startQuittingConnection()
     m_playbackChannel = nullptr;
 
     setStatus(Disconnected);
+    Q_EMIT disconnected();
 }
 
 bool SpiceView::isQuitting()
