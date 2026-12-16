@@ -161,6 +161,13 @@ void VncView::startQuittingConnection()
 
     // The thread may be stuck in a connect or handshake: let it delete itself when it exits instead of waiting.
     connect(m_vncThread, &QThread::finished, m_vncThread, &QObject::deleteLater);
+    // It must not outlive the application though.
+    connect(qApp, &QCoreApplication::aboutToQuit, m_vncThread, [thread = m_vncThread, view = QPointer<VncView>(this)]() {
+        if (view) {
+            QCoreApplication::sendPostedEvents(view, QEvent::MetaCall); // the thread may be blocked on one
+        }
+        thread->wait(1000);
+    });
     if (!m_vncThread->isRunning()) {
         m_vncThread->deleteLater(); // may be emitting the signal that got us here
     }

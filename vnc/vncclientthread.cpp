@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <fcntl.h>
 #include <limits>
 #include <netdb.h>
 #include <netinet/in.h>
@@ -502,6 +503,12 @@ void VncClientThread::emitGotCut(const QString &text)
 void VncClientThread::stop()
 {
     requestInterruption();
+
+    // Wake up a read from a stalled server. Not SHUT_RDWR: libvncclient's writes would raise SIGPIPE.
+    QMutexLocker locker(&mutex);
+    if (m_stopSocket >= 0) {
+        shutdown(m_stopSocket, SHUT_RD);
+    }
 }
 
 void VncClientThread::run()
@@ -617,6 +624,13 @@ bool VncClientThread::clientCreate()
         return false;
     }
     cl->sock = sock;
+    {
+        QMutexLocker locker(&mutex);
+        m_stopSocket = fcntl(sock, F_DUPFD_CLOEXEC, 0);
+        if (isInterruptionRequested()) {
+            shutdown(sock, SHUT_RD); // stop() may have run before there was a socket
+        }
+    }
     cl->listenSpecified = TRUE; // makes rfbInitClient() use this socket instead of connecting
     {
         QMutexLocker locker(&m_failureMutex);
@@ -624,6 +638,7 @@ bool VncClientThread::clientCreate()
     }
 
     if (!rfbInitClient(cl, nullptr, nullptr)) {
+        closeStopSocket();
         // With listenSpecified, libvncclient says nothing when the server closes the connection
         // before sending its protocol version; that is still the server hanging up.
         QMutexLocker locker(&m_failureMutex);
@@ -743,6 +758,16 @@ void VncClientThread::clientDestroy()
         // Disconnect from vnc server & cleanup allocated resources
         rfbClientCleanup(cl);
         cl = nullptr;
+    }
+    closeStopSocket();
+}
+
+void VncClientThread::closeStopSocket()
+{
+    QMutexLocker locker(&mutex);
+    if (m_stopSocket >= 0) {
+        close(m_stopSocket);
+        m_stopSocket = -1;
     }
 }
 

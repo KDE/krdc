@@ -194,6 +194,7 @@ private:
 
     QImage m_image;
     rfbClient *cl;
+    int m_stopSocket = -1; // duplicate of cl->sock for stop(), as libvncclient may close its own at any time
     QString m_host;
     QString m_password;
     QString m_username;
@@ -228,6 +229,7 @@ private:
 
     // Uninitialise the VNC client library object.
     void clientDestroy();
+    void closeStopSocket();
 
     // Turn on keepalive support.
     void clientSetKeepalive();
