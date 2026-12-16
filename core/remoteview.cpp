@@ -1164,6 +1164,7 @@ void RemoteView::sshErrorMessage(const QString &message, SshTunnelThread::Failur
         error.title = i18nc("@title connection error", "SSH host key verification failed");
         error.message = message;
         error.details.clear();
+        error.steps = {i18nc("@info", "Confirm the SSH host key fingerprint with the server administrator before connecting again.")};
         break;
     }
     // Report first: quitting emits disconnected().
