@@ -76,16 +76,16 @@ private:
     QPointer<KPasswordDialog> m_passwordDialog;
     qreal m_horizontalFactor;
     qreal m_verticalFactor;
+    QSize m_framebufferSize; // latest remote framebuffer size in pixels
     QSize m_frameSize; // the logical frame size the view was last laid out for
     int m_wheelRemainderV;
     int m_wheelRemainderH;
     int m_scrollMultiplier;
     VncHostPreferences *m_hostPreferences;
-    QImage m_frame;
     bool m_forceLocalCursor;
 
 private Q_SLOTS:
-    void updateImage(int x, int y, int w, int h);
+    void updateImage();
     void setCut(const QString &text);
     void requestPassword(bool includingUsername);
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);

@@ -57,7 +57,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
         m_port += DEFAULT_VNC_PORT;
 
     // Blocking slots return early once quitting. Deleting the view drops a posted call, which releases the thread.
-    connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage, Qt::BlockingQueuedConnection);
+    connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage);
     connect(m_vncThread, &VncClientThread::gotCut, this, &VncView::setCut, Qt::BlockingQueuedConnection);
     connect(m_vncThread, &VncClientThread::passwordRequest, this, &VncView::requestPassword);
     connect(m_vncThread, &VncClientThread::outputErrorMessage, this, &VncView::outputErrorMessage);
@@ -85,7 +85,10 @@ VncView::~VncView()
 
 QSize VncView::framebufferSize()
 {
-    return m_frame.size() / devicePixelRatioF();
+    if (m_framebufferSize.isEmpty()) {
+        return QSize();
+    }
+    return m_framebufferSize / devicePixelRatioF();
 }
 
 QSize VncView::sizeHint() const
@@ -103,8 +106,11 @@ void VncView::scaleResize(int w, int h)
     RemoteView::scaleResize(w, h);
 
     qCDebug(KRDC) << w << h;
-    if (m_scale) {
-        const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
+    if (m_scale && w > 0 && h > 0 && !m_framebufferSize.isEmpty()) {
+        const QSize frameSize = m_framebufferSize / devicePixelRatioF();
+        if (frameSize.isEmpty()) {
+            return;
+        }
 
         m_verticalFactor = static_cast<qreal>(h) / frameSize.height();
         m_horizontalFactor = static_cast<qreal>(w) / frameSize.width();
@@ -160,7 +166,7 @@ void VncView::startQuittingConnection()
     // Disconnect all signals so that we don't get any more callbacks from the client thread
     m_vncThread->disconnect();
 
-    m_frame = QImage(); // wraps the framebuffer that the thread frees
+    m_framebufferSize = QSize();
 
     // The thread may be stuck in a connect or handshake: let it delete itself when it exits instead of waiting.
     connect(m_vncThread, &QThread::finished, m_vncThread, &QObject::deleteLater);
@@ -383,13 +389,18 @@ HostPreferences *VncView::hostPreferences()
     return m_hostPreferences;
 }
 
-void VncView::updateImage(int x, int y, int w, int h)
+void VncView::updateImage()
 {
-    if (m_quitFlag) {
+    if (m_quitFlag || !m_vncThread) {
         return;
     }
 
-    m_frame = m_vncThread->image();
+    const VncClientThread::FrameUpdate frameUpdate = m_vncThread->takePendingUpdate();
+    if (frameUpdate.size.isEmpty()) {
+        return;
+    }
+
+    m_framebufferSize = frameUpdate.size;
 
     if (!m_initDone) {
         if (!m_username.isEmpty()) {
@@ -409,7 +420,7 @@ void VncView::updateImage(int x, int y, int w, int h)
             QSize frameSize = QSize(m_hostPreferences->width(), m_hostPreferences->height()) / devicePixelRatioF();
             Q_EMIT framebufferSizeChanged(frameSize.width(), frameSize.height());
             scaleResize(frameSize.width(), frameSize.height());
-            qCDebug(KRDC) << "m_frame.size():" << m_frame.size() << "size()" << size();
+            qCDebug(KRDC) << "m_framebufferSize:" << m_framebufferSize << "size()" << size();
         }
 
         m_initDone = true;
@@ -421,26 +432,36 @@ void VncView::updateImage(int x, int y, int w, int h)
     }
     m_password.clear();
 
-    const QSize frameSize = m_frame.size() / m_frame.devicePixelRatio();
-    if (y == 0 && x == 0 && frameSize != m_frameSize) {
+    const qreal dpr = devicePixelRatioF();
+    const QSize frameSize = m_framebufferSize / dpr;
+    const bool sizeChanged = (frameSize != m_frameSize);
+    if (sizeChanged) {
         // Only on resolution changes; the view size also depends on the zoom
         m_frameSize = frameSize;
         qCDebug(KRDC) << "Updating framebuffer size";
         if (m_scale) {
             setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
-            if (parentWidget())
+            if (parentWidget()) {
                 scaleResize(parentWidget()->width(), parentWidget()->height());
+            }
         } else {
-            qCDebug(KRDC) << "Resizing: " << m_frame.width() << m_frame.height();
+            qCDebug(KRDC) << "Resizing: " << m_framebufferSize.width() << m_framebufferSize.height();
             applyZoom();
             Q_EMIT framebufferSizeChanged(width(), height());
         }
     }
 
-    const auto dpr = m_frame.devicePixelRatio();
-    repaint(QRectF(x / dpr * m_horizontalFactor, y / dpr * m_verticalFactor, w / dpr * m_horizontalFactor, h / dpr * m_verticalFactor)
-                .toAlignedRect()
-                .adjusted(-1, -1, 1, 1));
+    if (sizeChanged) {
+        update();
+    } else {
+        const qreal sx = m_horizontalFactor / dpr;
+        const qreal sy = m_verticalFactor / dpr;
+        QRegion widgetRegion;
+        for (const QRect &r : frameUpdate.dirtyRegion) {
+            widgetRegion += QRectF(r.x() * sx, r.y() * sy, r.width() * sx, r.height() * sy).toAlignedRect().adjusted(-1, -1, 1, 1);
+        }
+        update(widgetRegion);
+    }
 }
 
 void VncView::showLocalCursor(LocalCursorState state)
@@ -478,7 +499,11 @@ void VncView::applyZoom()
     m_verticalFactor = m_zoom;
     m_horizontalFactor = m_zoom;
 
-    const QSize size = (QSizeF(m_frame.size() / m_frame.devicePixelRatio()) * m_zoom).toSize();
+    if (m_framebufferSize.isEmpty()) {
+        return;
+    }
+
+    const QSize size = (QSizeF(m_framebufferSize / devicePixelRatioF()) * m_zoom).toSize();
     setMaximumSize(size); // This is a hack to force Qt to center the view in the scroll area
     setMinimumSize(size);
     resize(size);
@@ -496,25 +521,36 @@ void VncView::setCut(const QString &text)
 
 void VncView::paintEvent(QPaintEvent *event)
 {
-    // qCDebug(KRDC) << "paint event: x: " << m_x << ", y: " << m_y << ", w: " << m_w << ", h: " << m_h;
-    if (m_frame.isNull() || m_frame.format() == QImage::Format_Invalid) {
-        qCDebug(KRDC) << "no valid image to paint";
+    if (!m_vncThread) {
         RemoteView::paintEvent(event);
         return;
     }
 
-    event->accept();
+    bool painted = false;
+    m_vncThread->withImage([&](const QImage &frame) {
+        if (frame.isNull() || frame.format() == QImage::Format_Invalid) {
+            return;
+        }
 
-    QPainter painter(this);
-    painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        event->accept();
 
-    const auto dpr = m_frame.devicePixelRatio();
-    const QRectF dstRect = event->rect();
-    const QRectF srcRect(dstRect.x() * dpr / m_horizontalFactor,
-                         dstRect.y() * dpr / m_verticalFactor,
-                         dstRect.width() * dpr / m_horizontalFactor,
-                         dstRect.height() * dpr / m_verticalFactor);
-    painter.drawImage(dstRect, m_frame, srcRect);
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+
+        const qreal dpr = devicePixelRatioF();
+        const qreal invX = dpr / m_horizontalFactor;
+        const qreal invY = dpr / m_verticalFactor;
+        for (const QRect &rect : event->region()) {
+            const QRectF dstRect = rect;
+            const QRectF srcRect(dstRect.x() * invX, dstRect.y() * invY, dstRect.width() * invX, dstRect.height() * invY);
+            painter.drawImage(dstRect, frame, srcRect);
+        }
+        painted = true;
+    });
+
+    if (!painted) {
+        qCDebug(KRDC) << "no valid image to paint";
+    }
 
     RemoteView::paintEvent(event);
 }

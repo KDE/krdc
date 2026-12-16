@@ -12,11 +12,14 @@
 #include <QImage>
 #include <QMutex>
 #include <QQueue>
+#include <QRegion>
 #include <QThread>
 
 #include <condition_variable>
+#include <memory>
 #include <mutex>
 #include <optional>
+#include <utility>
 
 extern "C" {
 #include <rfb/rfbclient.h>
@@ -118,11 +121,20 @@ public:
     };
     Q_ENUM(FailureReason)
 
+    struct FrameUpdate {
+        QRegion dirtyRegion;
+        QSize size;
+    };
+
     explicit VncClientThread(QObject *parent = nullptr);
     ~VncClientThread() override;
-    const QImage image(int x = 0, int y = 0, int w = 0, int h = 0);
-    void setImage(const QImage &img);
-    void emitUpdated(int x, int y, int w, int h);
+    FrameUpdate takePendingUpdate();
+    template<typename Fn>
+    void withImage(Fn &&fn)
+    {
+        std::scoped_lock locker(m_imageMutex);
+        fn(std::as_const(m_image));
+    }
     void emitGotCut(const QString &text);
     void stop();
     void setHost(const QString &host);
@@ -135,10 +147,9 @@ public:
 
     RemoteView::Quality quality() const;
     ColorDepth colorDepth() const;
-    uint8_t *frameBuffer;
 
 Q_SIGNALS:
-    void imageUpdated(int x, int y, int w, int h);
+    void imageUpdated();
     void gotCut(const QString &text);
     void gotCursor(const QCursor &cursor);
     void passwordRequest(bool includingUsername = false);
@@ -189,7 +200,13 @@ private:
         Canceled,
     };
 
-    QImage m_image;
+    std::unique_ptr<uint8_t[]> m_frameBuffer; // private to libvncclient on this thread
+    std::mutex m_imageMutex;
+    QImage m_image; // owning copy shared with the GUI under m_imageMutex
+    QRegion m_dirtyRegion; // accumulated damage for the GUI under m_imageMutex
+    bool m_updatePending = false;
+    QRegion m_frameDirtyRegion; // worker-only damage for the in-progress RFB update
+    bool m_frameReallocated = false;
     rfbClient *cl;
     int m_stopSocket = -1; // duplicate of cl->sock for stop(), as libvncclient may close its own at any time
     QString m_host;
@@ -214,8 +231,6 @@ private:
     bool m_failureSet = false; // since the current connection attempt began
     // raw libvncclient or operating system message for the pending failure
     QString m_pendingFailureDetails;
-
-    QRect m_dirtyRect;
 
     volatile bool m_passwordError;
 

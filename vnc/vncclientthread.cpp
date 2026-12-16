@@ -29,6 +29,8 @@
 
 // for detecting intel AMT KVM vnc server
 static const QString INTEL_AMT_KVM_STRING = QLatin1String("Intel(r) AMT KVM");
+// Collapse complex dirty regions to their bounding rect to bound region and copy overhead.
+static constexpr int MAX_DIRTY_RECTS = 64;
 
 // Dispatch from this static callback context to the member context.
 rfbBool VncClientThread::newclientStatic(rfbClient *cl)
@@ -202,11 +204,11 @@ rfbBool VncClientThread::newclient()
     if (width <= 0 || height <= 0 || depth <= 0 || size == 0 || size > static_cast<std::uint64_t>(std::numeric_limits<int>::max())) {
         return false;
     }
-    if (frameBuffer)
-        delete[] frameBuffer; // do not leak if we get a new framebuffer size
-    frameBuffer = new uint8_t[size];
-    cl->frameBuffer = frameBuffer;
+    m_frameBuffer = std::make_unique<uint8_t[]>(size);
+    cl->frameBuffer = m_frameBuffer.get();
     memset(cl->frameBuffer, '\0', static_cast<std::size_t>(size));
+    m_frameReallocated = true;
+    m_frameDirtyRegion = QRegion();
 
     switch (quality()) {
     case RemoteView::High:
@@ -235,45 +237,106 @@ rfbBool VncClientThread::newclient()
 
 void VncClientThread::updatefbPartial(int x, int y, int w, int h)
 {
-    //    qCDebug(KRDC) << "updated client: x: " << x << ", y: " << y << ", w: " << w << ", h: " << h;
+    if (w <= 0 || h <= 0) {
+        return;
+    }
 
-    m_dirtyRect = m_dirtyRect.united(QRect(x, y, w, h));
+    m_frameDirtyRegion += QRect(x, y, w, h);
+    if (m_frameDirtyRegion.rectCount() > MAX_DIRTY_RECTS) {
+        m_frameDirtyRegion = QRegion(m_frameDirtyRegion.boundingRect());
+    }
 }
 
 void VncClientThread::updatefbFinished()
 {
-    const int width = cl->width, height = cl->height;
-    QImage img;
-    switch (colorDepth()) {
-    case bpp8:
-        img = QImage(cl->frameBuffer, width, height, width, QImage::Format_Indexed8);
-        img.setColorTable(m_colorTable);
-        break;
-    case bpp16:
-        img = QImage(cl->frameBuffer, width, height, 2 * width, QImage::Format_RGB16);
-        break;
-    case bpp32:
-        img = QImage(cl->frameBuffer, width, height, 4 * width, QImage::Format_RGB32);
-        break;
-    }
-
-    if (img.isNull()) {
-        qCDebug(KRDC) << "image not loaded";
-    }
+    QRegion dirty = std::exchange(m_frameDirtyRegion, QRegion());
+    const bool reallocated = std::exchange(m_frameReallocated, false);
 
     if (isInterruptionRequested()) {
-        return; // sending data to a stopped thread is not a good idea
+        return;
     }
 
-    img.setDevicePixelRatio(m_devicePixelRatio);
-    setImage(img);
+    const int width = cl->width;
+    const int height = cl->height;
+    if (width <= 0 || height <= 0 || !cl->frameBuffer) {
+        return;
+    }
 
-    // Compute bounding rect.
-    QRect updateRect = m_dirtyRect;
-    m_dirtyRect = QRect();
+    QImage::Format format;
+    int bpp;
+    switch (colorDepth()) {
+    case bpp8:
+        format = QImage::Format_Indexed8;
+        bpp = 1;
+        break;
+    case bpp16:
+        format = QImage::Format_RGB16;
+        bpp = 2;
+        break;
+    case bpp32:
+    default:
+        format = QImage::Format_RGB32;
+        bpp = 4;
+        break;
+    }
 
-    //    qCDebug(KRDC) << Q_FUNC_INFO << updateRect;
-    emitUpdated(updateRect.x(), updateRect.y(), updateRect.width(), updateRect.height());
+    const QRect bounds(0, 0, width, height);
+    dirty &= bounds;
+
+    bool shouldEmit = false;
+    {
+        std::scoped_lock locker(m_imageMutex);
+        const bool resized = reallocated || m_image.width() != width || m_image.height() != height || m_image.format() != format;
+        if (resized) {
+            m_image = QImage(width, height, format);
+            if (m_image.isNull()) {
+                qCWarning(KRDC) << "Failed to allocate VNC frame image" << width << height;
+                return;
+            }
+            if (format == QImage::Format_Indexed8) {
+                m_image.setColorTable(m_colorTable);
+            }
+            dirty = QRegion(bounds);
+            m_dirtyRegion = QRegion(bounds);
+        } else if (dirty.isEmpty()) {
+            return;
+        }
+
+        const int srcStride = width * bpp;
+        const int dstStride = m_image.bytesPerLine();
+        uchar *dstBase = m_image.bits();
+        const uint8_t *srcBase = cl->frameBuffer;
+        for (const QRect &r : dirty) {
+            if (r.width() == width && srcStride == dstStride) {
+                std::memcpy(dstBase + static_cast<qsizetype>(r.y()) * dstStride,
+                            srcBase + static_cast<qsizetype>(r.y()) * srcStride,
+                            static_cast<std::size_t>(r.height()) * srcStride);
+            } else {
+                const std::size_t rowBytes = static_cast<std::size_t>(r.width()) * bpp;
+                for (int y = r.y(); y <= r.bottom(); ++y) {
+                    std::memcpy(dstBase + static_cast<qsizetype>(y) * dstStride + static_cast<qsizetype>(r.x()) * bpp,
+                                srcBase + static_cast<qsizetype>(y) * srcStride + static_cast<qsizetype>(r.x()) * bpp,
+                                rowBytes);
+                }
+            }
+        }
+
+        if (!resized) {
+            m_dirtyRegion += dirty;
+            if (m_dirtyRegion.rectCount() > MAX_DIRTY_RECTS) {
+                m_dirtyRegion = QRegion(m_dirtyRegion.boundingRect());
+            }
+        }
+
+        if (!m_updatePending) {
+            m_updatePending = true;
+            shouldEmit = true;
+        }
+    }
+
+    if (shouldEmit) {
+        Q_EMIT imageUpdated();
+    }
 }
 
 void VncClientThread::cuttext(const char *text, int textlen, bool utf8)
@@ -394,7 +457,6 @@ void VncClientThread::outputHandler(const char *format, va_list args)
 
 VncClientThread::VncClientThread(QObject *parent)
     : QThread(parent)
-    , frameBuffer(nullptr)
     , cl(nullptr)
     , m_devicePixelRatio(1.0)
 {
@@ -404,8 +466,6 @@ VncClientThread::VncClientThread(QObject *parent)
 VncClientThread::~VncClientThread()
 {
     clientDestroy();
-
-    delete[] frameBuffer;
 }
 
 void VncClientThread::setPendingFailure(FailureReason reason, const QString &details)
@@ -505,25 +565,14 @@ VncClientThread::ColorDepth VncClientThread::colorDepth() const
     return m_colorDepth;
 }
 
-void VncClientThread::setImage(const QImage &img)
+VncClientThread::FrameUpdate VncClientThread::takePendingUpdate()
 {
-    QMutexLocker locker(&mutex);
-    m_image = img;
-}
-
-const QImage VncClientThread::image(int x, int y, int w, int h)
-{
-    QMutexLocker locker(&mutex);
-
-    if (w == 0) // full image requested
-        return m_image;
-    else
-        return m_image.copy(x, y, w, h);
-}
-
-void VncClientThread::emitUpdated(int x, int y, int w, int h)
-{
-    Q_EMIT imageUpdated(x, y, w, h);
+    std::scoped_lock locker(m_imageMutex);
+    FrameUpdate update;
+    update.dirtyRegion = std::exchange(m_dirtyRegion, QRegion());
+    update.size = m_image.size();
+    m_updatePending = false;
+    return update;
 }
 
 void VncClientThread::emitGotCut(const QString &text)
