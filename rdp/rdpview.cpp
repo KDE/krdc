@@ -2,6 +2,7 @@
     SPDX-FileCopyrightText: 2002 Arend van Beelen jr. <arend@auton.nl>
     SPDX-FileCopyrightText: 2007-2012 Urs Wolfer <uwolfer@kde.org>
     SPDX-FileCopyrightText: 2012 AceLan Kao <acelan@acelan.idv.tw>
+    SPDX-FileCopyrighttext: 2026 Kai Uwe Broulik <kde@broulik.de>
 
     SPDX-License-Identifier: GPL-2.0-or-later
 */
@@ -297,6 +298,7 @@ bool RdpView::startConnection()
     connect(m_session.get(), &RdpSession::onVerifyChangedCertificate, this, &RdpView::onVerifyChangedCertificate, Qt::BlockingQueuedConnection);
 
     connect(m_session.get(), &RdpSession::cursorChanged, this, &RdpView::setRemoteCursor);
+    connect(m_session.get(), &RdpSession::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
 
     setStatus(RdpView::Connecting);
     if (!m_session->start()) {
@@ -718,6 +720,8 @@ bool RdpView::supportsClipboardSharing() const
 
 void RdpView::showLocalCursor(LocalCursorState state)
 {
+    const QRect paintedBefore = remoteCursorRect().toAlignedRect();
+
     RemoteView::showLocalCursor(state);
 
     for (QWidget *window : std::as_const(m_monitorWindows)) {
@@ -733,18 +737,55 @@ void RdpView::showLocalCursor(LocalCursorState state)
         // hide local cursor, show remote one
         updateRemoteCursor();
     }
+
+    update(paintedBefore | remoteCursorRect().toAlignedRect());
 }
 
 void RdpView::setRemoteCursor(const QCursor cursor)
 {
+    const QRect paintedBefore = remoteCursorRect().toAlignedRect();
+
     m_remoteCursor = cursor;
     if (m_localCursorState != CursorOn) {
         updateRemoteCursor();
+        update(paintedBefore | remoteCursorRect().toAlignedRect());
+    }
+}
+
+void RdpView::setRemoteCursorPosition(QPoint position)
+{
+    // A position is one the server moved its cursor to: a server reports those
+    // and not the pointer's movement here.
+    if (m_remoteCursorPosition == position) {
+        return;
+    }
+
+    const QRect paintedBefore = remoteCursorRect().toAlignedRect();
+    const bool firstPosition = !m_remoteCursorPosition;
+    m_remoteCursorPosition = position;
+    updateMonitorViewCursors();
+
+    if (m_localCursorState != CursorOn) {
+        if (firstPosition) {
+            // The cursor is painted until the pointer is next used here, the
+            // local one makes way.
+            updateRemoteCursor();
+        }
+        // Where the cursor was and where it is now, not the whole view
+        update(paintedBefore | remoteCursorRect().toAlignedRect());
     }
 }
 
 void RdpView::updateRemoteCursor()
 {
+    // When the server has moved its cursor and told where it is, the cursor is
+    // painted there, see paintEvent(). Otherwise, and for a cursor that is no
+    // image, the local cursor has the remote cursor's shape.
+    if (m_remoteCursorPosition && m_localCursorState != CursorOn && !m_remoteCursor.pixmap().isNull()) {
+        setCursor(Qt::BlankCursor);
+        return;
+    }
+
     if (!m_session) {
         setCursor(m_remoteCursor);
         return;
@@ -759,6 +800,18 @@ void RdpView::updateRemoteCursor()
     const qreal sx = width() / static_cast<qreal>(remoteSize.width());
     const qreal sy = height() / static_cast<qreal>(remoteSize.height());
     setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy), devicePixelRatioF()));
+}
+
+QRectF RdpView::remoteCursorRect() const
+{
+    if (m_localCursorState == CursorOn || !m_remoteCursorPosition || !m_session) {
+        return {};
+    }
+
+    // The view shows the whole desktop, or the primary monitor's part of it
+    // when each monitor has a window of its own.
+    const QRect remoteRect = m_fullscreenMonitorRect.isEmpty() ? QRect(QPoint(0, 0), m_session->size()) : m_fullscreenMonitorRect;
+    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, remoteRect, size());
 }
 
 bool RdpView::scaling() const
@@ -894,11 +947,7 @@ void RdpView::paintEvent(QPaintEvent *event)
         if (!sourceRect.isEmpty()) {
             painter.drawImage(rect(), image, sourceRect);
         }
-        painter.end();
-        return;
-    }
-
-    if (m_hostPreferences->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
+    } else if (m_hostPreferences->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
         // Scale while drawing, so only the repainted area is processed
         painter.setRenderHint(QPainter::SmoothPixmapTransform);
         painter.drawImage(QRectF(rect()), image, QRectF(image.rect()));
@@ -907,6 +956,13 @@ void RdpView::paintEvent(QPaintEvent *event)
         unscaledImage.setDevicePixelRatio(m_session->outputScale());
         painter.drawImage(QPoint{0, 0}, unscaledImage);
     }
+
+    if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
+        const QPixmap pixmap = m_remoteCursor.pixmap();
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
+    }
+
     painter.end();
 }
 
@@ -917,8 +973,27 @@ void RdpView::handleKeyEvent(QKeyEvent *event)
     }
 }
 
+void RdpView::localPointerUsed()
+{
+    if (!m_remoteCursorPosition) {
+        return;
+    }
+
+    // The remote cursor is about to be where the local one is, on whichever
+    // monitor that is.
+    const QRect painted = remoteCursorRect().toAlignedRect();
+    m_remoteCursorPosition.reset();
+    updateMonitorViewCursors();
+    if (m_localCursorState != CursorOn) {
+        updateRemoteCursor();
+        update(painted);
+    }
+}
+
 void RdpView::handleMouseEvent(QMouseEvent *event)
 {
+    localPointerUsed();
+
     if (m_session) {
         if (m_fullscreenMonitorRect.isEmpty()) {
             m_session->sendEvent(event, this);
@@ -930,6 +1005,8 @@ void RdpView::handleMouseEvent(QMouseEvent *event)
 
 void RdpView::handleWheelEvent(QWheelEvent *event)
 {
+    localPointerUsed();
+
     if (m_session) {
         if (m_fullscreenMonitorRect.isEmpty()) {
             m_session->sendEvent(event, this);
@@ -1103,7 +1180,9 @@ void RdpView::createMonitorWindows()
             unpressModifiers();
         });
         view->setRemoteCursor(m_remoteCursor);
+        connect(view, &RdpMonitorView::pointerUsed, this, &RdpView::localPointerUsed);
         view->showLocalCursor(m_localCursorState == CursorOn);
+        view->setRemoteCursorPosition(m_remoteCursorPosition);
         layout->addWidget(view);
 
         window->setScreen(screen);
@@ -1111,6 +1190,16 @@ void RdpView::createMonitorWindows()
         m_monitorWindows.push_back(window);
         m_monitorScreens.insert(window, screen);
         showMonitorWindowFullScreen(window);
+    }
+}
+
+void RdpView::updateMonitorViewCursors()
+{
+    // The cursor is on one monitor, and is painted or not on all of them alike
+    for (QWidget *window : std::as_const(m_monitorWindows)) {
+        if (auto *monitorView = window->findChild<RdpMonitorView *>()) {
+            monitorView->setRemoteCursorPosition(m_remoteCursorPosition);
+        }
     }
 }
 

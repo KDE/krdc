@@ -16,8 +16,12 @@
 
 #include <QCursor>
 #include <QHash>
+#include <QPoint>
 #include <QPointer>
+#include <QRectF>
 #include <QUrl>
+
+#include <optional>
 
 #define TCP_PORT_RDP 3389
 
@@ -69,6 +73,7 @@ public Q_SLOTS:
     void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate, bool gateway);
     void onLogonError(const QString &error);
     void setRemoteCursor(const QCursor cursor);
+    void setRemoteCursorPosition(QPoint position);
 
 protected:
     bool startConnection() override;
@@ -92,6 +97,8 @@ private:
     void onRectangleUpdated(const QRect &remoteRect, const QSize &remoteSize);
     void handleError(unsigned int error);
     void updateRemoteCursor();
+    void localPointerUsed();
+    QRectF remoteCursorRect() const;
 
     QString m_name;
     QString m_user;
@@ -113,9 +120,11 @@ private:
     std::shared_ptr<RdpSession> m_session;
 
     QCursor m_remoteCursor;
+    std::optional<QPoint> m_remoteCursorPosition;
 
     void createMonitorWindows();
     void destroyMonitorWindows();
+    void updateMonitorViewCursors();
     void restoreMonitorWindowsIfNeeded();
     void showMonitorWindowFullScreen(QWidget *window);
     QRect primaryMonitorRect() const;

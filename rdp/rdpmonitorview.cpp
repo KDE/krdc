@@ -32,8 +32,11 @@ RdpMonitorView::RdpMonitorView(RdpSession *session, const QRect &remoteRect, QWi
 
 void RdpMonitorView::showLocalCursor(bool show)
 {
+    const QRect paintedBefore = remoteCursorRect().toAlignedRect();
+
     m_showLocalCursor = show;
     updateRemoteCursor();
+    update(paintedBefore | remoteCursorRect().toAlignedRect());
 }
 
 void RdpMonitorView::paintEvent(QPaintEvent *event)
@@ -58,6 +61,12 @@ void RdpMonitorView::paintEvent(QPaintEvent *event)
 
     const QRect dstRect = rect();
     painter.drawImage(dstRect, *buffer, srcRect);
+
+    if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
+        const QPixmap pixmap = m_remoteCursor.pixmap();
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
+    }
 }
 
 void RdpMonitorView::keyPressEvent(QKeyEvent *event)
@@ -75,21 +84,25 @@ void RdpMonitorView::keyReleaseEvent(QKeyEvent *event)
 void RdpMonitorView::mousePressEvent(QMouseEvent *event)
 {
     setFocus(Qt::MouseFocusReason);
+    Q_EMIT pointerUsed();
     forwardInput(event);
 }
 
 void RdpMonitorView::mouseReleaseEvent(QMouseEvent *event)
 {
+    Q_EMIT pointerUsed();
     forwardInput(event);
 }
 
 void RdpMonitorView::mouseMoveEvent(QMouseEvent *event)
 {
+    Q_EMIT pointerUsed();
     forwardInput(event);
 }
 
 void RdpMonitorView::wheelEvent(QWheelEvent *event)
 {
+    Q_EMIT pointerUsed();
     forwardInput(event);
 }
 
@@ -139,14 +152,51 @@ void RdpMonitorView::onRectangleUpdated(const QRect &remoteUpdate, const QSize &
 
 void RdpMonitorView::setRemoteCursor(const QCursor &cursor)
 {
+    const QRect paintedBefore = remoteCursorRect().toAlignedRect();
+
     m_remoteCursor = cursor;
     updateRemoteCursor();
+    update(paintedBefore | remoteCursorRect().toAlignedRect());
+}
+
+void RdpMonitorView::setRemoteCursorPosition(std::optional<QPoint> position)
+{
+    if (m_remoteCursorPosition == position) {
+        return;
+    }
+
+    const QRect paintedBefore = remoteCursorRect().toAlignedRect();
+    const bool painted = m_remoteCursorPosition.has_value();
+    m_remoteCursorPosition = position;
+
+    if (painted != position.has_value()) {
+        // The local cursor makes way for the painted one, or takes over again
+        updateRemoteCursor();
+    }
+    // Where the cursor was and where it is now, not the whole view
+    update(paintedBefore | remoteCursorRect().toAlignedRect());
+}
+
+QRectF RdpMonitorView::remoteCursorRect() const
+{
+    if (m_showLocalCursor || !m_remoteCursorPosition) {
+        return {};
+    }
+
+    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, m_remoteRect, size());
 }
 
 void RdpMonitorView::updateRemoteCursor()
 {
     if (m_showLocalCursor) {
         setCursor(Qt::ArrowCursor);
+        return;
+    }
+
+    // The cursor is painted where the server says it is, see paintEvent(). A
+    // cursor that is no image can't be, it stays on the local cursor.
+    if (m_remoteCursorPosition && !m_remoteCursor.pixmap().isNull()) {
+        setCursor(Qt::BlankCursor);
         return;
     }
 

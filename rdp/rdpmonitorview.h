@@ -6,7 +6,10 @@
 #pragma once
 
 #include <QCursor>
+#include <QPoint>
 #include <QWidget>
+
+#include <optional>
 
 class RdpSession;
 class QFocusEvent;
@@ -24,7 +27,16 @@ public:
     void showLocalCursor(bool show);
     void setRemoteCursor(const QCursor &cursor);
 
+    /**
+     * Where the remote cursor is painted, in remote pixels, or nothing while
+     * the local cursor has its shape. The RdpView that owns this view decides
+     * which, for all of its monitors at once.
+     */
+    void setRemoteCursorPosition(std::optional<QPoint> position);
+
 Q_SIGNALS:
+    /// The pointer was moved or used in this view
+    void pointerUsed();
     void keyEventReceived(QKeyEvent *event);
     void focusLost();
 
@@ -47,9 +59,11 @@ private Q_SLOTS:
 private:
     void forwardInput(QEvent *event);
     void updateRemoteCursor();
+    QRectF remoteCursorRect() const;
 
     RdpSession *m_session;
     QRect m_remoteRect;
     QCursor m_remoteCursor;
+    std::optional<QPoint> m_remoteCursorPosition;
     bool m_showLocalCursor = false;
 };

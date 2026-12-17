@@ -7,6 +7,7 @@
 
 #include <QCursor>
 #include <QPixmap>
+#include <QRectF>
 
 inline QCursor scaledRemoteCursor(const QCursor &cursor, qreal scale, qreal devicePixelRatio = 1.0)
 {
@@ -27,4 +28,28 @@ inline QCursor scaledRemoteCursor(const QCursor &cursor, qreal scale, qreal devi
 
     const QPoint hotSpot{qRound(cursor.hotSpot().x() * scale), qRound(cursor.hotSpot().y() * scale)};
     return QCursor{scaledPixmap, hotSpot.x(), hotSpot.y()};
+}
+
+/**
+ * Where a view of @p viewSize that shows @p remoteRect of the remote desktop
+ * over its whole area paints the remote cursor when it is at @p position.
+ *
+ * The position, the rectangle and the cursor's image are in remote pixels.
+ * This is how RdpSession::sendEvent() maps the local cursor to the remote
+ * one, the other way around, so the painted cursor sits where a click would
+ * land. The rectangle is outside the view when the cursor is on a part of the
+ * desktop that it does not show.
+ */
+inline QRectF remoteCursorRectInView(const QCursor &cursor, QPoint position, const QRect &remoteRect, const QSize &viewSize)
+{
+    const QPixmap pixmap = cursor.pixmap();
+    if (pixmap.isNull() || remoteRect.isEmpty() || viewSize.isEmpty()) {
+        return {};
+    }
+
+    const qreal sx = viewSize.width() / static_cast<qreal>(remoteRect.width());
+    const qreal sy = viewSize.height() / static_cast<qreal>(remoteRect.height());
+    const qreal scale = qMin(sx, sy);
+    const QPointF local{(position.x() - remoteRect.x()) * sx, (position.y() - remoteRect.y()) * sy};
+    return QRectF{local - QPointF(cursor.hotSpot()) * scale, pixmap.deviceIndependentSize() * scale};
 }
