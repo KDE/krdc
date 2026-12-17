@@ -19,13 +19,21 @@
 #include <QMenu>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPointer>
 #include <QStyle>
 #include <QTimer>
+#include <QWindow>
 
 static const int actionIconSize = 22;
 static const int toolBarRBMargin = 2;
 static const double toolBarOpacity = 0.8;
-static const int visiblePixelWhenAutoHidden = 6;
+// Resting the pointer this close to the edge shows the hidden toolbar; the delay leaves the top of
+// the remote desktop usable.
+static const int revealEdgeWidth = 6;
+static const int revealDelay = 300;
+// How close the pointer has to be for the glow, and how far the glow reaches from the edge
+static const int glowDistance = 120;
+static const int glowDepth = 24;
 static const int autoHideTimeout = 500;
 static const int initialAutoHideTimeout = 2000;
 
@@ -36,6 +44,77 @@ enum AnimState {
     Hiding,
     Showing,
     Still
+};
+
+/**
+ * A glow at the edge of the screen where the hidden toolbar is, which gets stronger as the pointer gets closer.
+ */
+class EdgeGlow : public QWidget
+{
+public:
+    explicit EdgeGlow(QWidget *parent)
+        : QWidget(parent)
+    {
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        hide();
+    }
+
+    /** Shows the glow along @p bar, where the toolbar would be. @p strength is from 0, hidden, to 1. */
+    void glow(FloatingToolBar::Side side, const QRect &bar, qreal strength)
+    {
+        m_side = side;
+        m_strength = strength;
+        QRect area = bar & parentWidget()->rect();
+        switch (side) {
+        case FloatingToolBar::Left:
+            area.setWidth(glowDepth);
+            break;
+        case FloatingToolBar::Top:
+            area.setHeight(glowDepth);
+            break;
+        case FloatingToolBar::Right:
+            area.setLeft(area.right() - glowDepth + 1);
+            break;
+        case FloatingToolBar::Bottom:
+            area.setTop(area.bottom() - glowDepth + 1);
+            break;
+        }
+        setGeometry(area);
+        setVisible(strength > 0);
+        update();
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        const bool vertical = m_side == FloatingToolBar::Left || m_side == FloatingToolBar::Right;
+        QPainter p(this);
+        p.setOpacity(m_strength);
+        p.translate(m_side == FloatingToolBar::Right ? width() : (vertical ? 0 : width() / 2.0),
+                    m_side == FloatingToolBar::Bottom ? height() : (vertical ? height() / 2.0 : 0));
+
+        // Half an ellipse around the middle of the edge
+        const auto paintGlow = [&](QColor color, qreal alpha, qreal depth) {
+            QRadialGradient gradient(0, 0, 1);
+            color.setAlphaF(alpha);
+            gradient.setColorAt(0, color);
+            color.setAlphaF(alpha / 3);
+            gradient.setColorAt(0.5, color);
+            color.setAlphaF(0);
+            gradient.setColorAt(1, color);
+            p.save();
+            p.scale(vertical ? depth : width() / 2.0, vertical ? height() / 2.0 : depth);
+            p.fillRect(QRectF(-1, -1, 2, 2), gradient);
+            p.restore();
+        };
+        paintGlow(palette().color(QPalette::Active, QPalette::Highlight), 0.8, glowDepth);
+        // Stands out when the remote desktop has the same color
+        paintGlow(Qt::white, 0.7, glowDepth / 3.0);
+    }
+
+private:
+    FloatingToolBar::Side m_side = FloatingToolBar::Top;
+    qreal m_strength = 0;
 };
 
 class FloatingToolBarPrivate
@@ -59,15 +138,20 @@ public:
     // compute the visible and hidden positions along current side
     QPoint getInnerPoint() const;
     QPoint getOuterPoint() const;
+    // how far @p pos, in the anchor widget, is from the edge along the toolbar
+    int distanceFromEdge(const QPoint &pos) const;
+    void updateGlow(int distance);
 
     FloatingToolBar *q;
 
     QWidget *anchorWidget;
     FloatingToolBar::Side anchorSide;
     QWidget *offsetPlaceHolder;
+    QPointer<EdgeGlow> glow;
 
     QTimer *animTimer;
     QTimer *autoHideTimer;
+    QTimer *revealTimer;
     QPoint currentPosition;
     QPoint endPosition;
     AnimState animState;
@@ -88,6 +172,7 @@ FloatingToolBar::FloatingToolBar(QWidget *parent, QWidget *anchorWidget)
     setMouseTracking(true);
     setIconSize(QSize(actionIconSize, actionIconSize));
     d->anchorWidget = anchorWidget;
+    d->glow = new EdgeGlow(anchorWidget);
 
     d->animTimer = new QTimer(this);
     connect(d->animTimer, &QTimer::timeout, this, &FloatingToolBar::animate);
@@ -95,6 +180,11 @@ FloatingToolBar::FloatingToolBar(QWidget *parent, QWidget *anchorWidget)
     d->autoHideTimer = new QTimer(this);
     d->autoHideTimer->setSingleShot(true);
     connect(d->autoHideTimer, &QTimer::timeout, this, &FloatingToolBar::hide);
+
+    d->revealTimer = new QTimer(this);
+    d->revealTimer->setSingleShot(true);
+    connect(d->revealTimer, &QTimer::timeout, this, &FloatingToolBar::showAndAnimate);
+
     connect(qApp, &QApplication::focusChanged, this, [this](QWidget *previous, QWidget *current) {
         if (isAncestorOf(current)) {
             if (!d->visible || d->animState == Hiding) {
@@ -107,11 +197,16 @@ FloatingToolBar::FloatingToolBar(QWidget *parent, QWidget *anchorWidget)
     });
 
     d->anchorWidget->installEventFilter(this);
+    // Sees the pointer wherever it is, also over widgets that do not track it
+    if (QWindow *window = d->anchorWidget->window()->windowHandle()) {
+        window->installEventFilter(this);
+    }
 }
 
 FloatingToolBar::~FloatingToolBar()
 {
     disconnect(qApp, &QApplication::focusChanged, this, nullptr);
+    delete d->glow;
     delete d;
 }
 
@@ -158,6 +253,8 @@ void FloatingToolBar::showAndAnimate()
     show();
 
     d->reposition();
+    d->revealTimer->stop();
+    d->glow->hide();
     d->animTimer->start(20);
 
     if (!d->sticky)
@@ -180,9 +277,12 @@ void FloatingToolBar::hide()
     if (d->sticky || isAncestorOf(QApplication::focusWidget())) {
         return;
     }
-    // Not underMouse(): it stays set after a popup opened from this toolbar closes elsewhere
-    if (rect().contains(mapFromGlobal(QCursor::pos())))
+    // Not underMouse(): it stays set after a popup opened from this toolbar closes elsewhere.
+    // Check again, as there is no leave event if the pointer has not moved since the toolbar slid under it.
+    if (rect().contains(mapFromGlobal(QCursor::pos()))) {
+        d->autoHideTimer->start(autoHideTimeout);
         return;
+    }
 
     // Delay the hide() while a popup is open, such as a toolbar button's menu
     if (QApplication::activePopupWidget()) {
@@ -200,23 +300,8 @@ void FloatingToolBar::hide()
     }
 
     if (d->visible) {
-        QPoint diff;
-        switch (d->anchorSide) {
-        case Left:
-            diff = QPoint(visiblePixelWhenAutoHidden, 0);
-            break;
-        case Right:
-            diff = QPoint(-visiblePixelWhenAutoHidden, 0);
-            break;
-        case Top:
-            diff = QPoint(0, visiblePixelWhenAutoHidden);
-            break;
-        case Bottom:
-            diff = QPoint(0, -visiblePixelWhenAutoHidden);
-            break;
-        }
         d->animState = Hiding;
-        d->endPosition = d->getOuterPoint() + diff;
+        d->endPosition = d->getOuterPoint();
         d->animTimer->start(20);
     }
 }
@@ -245,7 +330,54 @@ bool FloatingToolBar::eventFilter(QObject *obj, QEvent *e)
         return true;
     }
 
+    if (obj == d->anchorWidget->window()->windowHandle()) {
+        return windowEvent(e);
+    }
+
     return QToolBar::eventFilter(obj, e);
+}
+
+bool FloatingToolBar::windowEvent(QEvent *e)
+{
+    if (d->visible || d->animState == Showing) {
+        return false;
+    }
+
+    switch (e->type()) {
+    case QEvent::Enter:
+    case QEvent::MouseMove:
+    case QEvent::MouseButtonPress: {
+        const auto *pointerEvent = static_cast<QSinglePointEvent *>(e);
+        const QPoint pos = d->anchorWidget->mapFromGlobal(pointerEvent->globalPosition().toPoint());
+        const int distance = d->distanceFromEdge(pos);
+        const bool atEdge = distance < revealEdgeWidth;
+
+        // A finger cannot hover, so swiping in from the edge shows the toolbar
+        if (atEdge && e->type() == QEvent::MouseButtonPress && pointerEvent->deviceType() == QInputDevice::DeviceType::TouchScreen) {
+            showAndAnimate();
+            return true;
+        }
+        // Not while clicking or dragging something there
+        if (pointerEvent->buttons() != Qt::NoButton) {
+            d->revealTimer->stop();
+            break;
+        }
+        d->updateGlow(distance);
+        if (!atEdge) {
+            d->revealTimer->stop();
+        } else if (!d->revealTimer->isActive()) {
+            d->revealTimer->start(revealDelay);
+        }
+        break;
+    }
+    case QEvent::Leave:
+        d->revealTimer->stop();
+        d->glow->hide();
+        break;
+    default:
+        break;
+    }
+    return false;
 }
 
 void FloatingToolBar::contextMenuEvent(QContextMenuEvent *event)
@@ -290,9 +422,8 @@ void FloatingToolBar::mousePressEvent(QMouseEvent *e)
 
 void FloatingToolBar::mouseMoveEvent(QMouseEvent *e)
 {
-    // show the toolbar again when it is auto-hidden
+    // still sliding in
     if (!d->visible) {
-        showAndAnimate();
         return;
     }
 
@@ -320,8 +451,9 @@ void FloatingToolBar::enterEvent(QEnterEvent *e)
     // Stop the autohide timer while the mouse is inside
     d->autoHideTimer->stop();
 
-    if (!d->visible)
+    if (d->animState == Hiding) {
         showAndAnimate();
+    }
     QToolBar::enterEvent(e);
 }
 
@@ -482,6 +614,33 @@ QPoint FloatingToolBarPrivate::getOuterPoint() const
     if (anchorSide == FloatingToolBar::Right)
         return QPoint(anchorWidget->width() + toolBarRBMargin, (anchorWidget->height() - q->height()) / 2);
     return QPoint((anchorWidget->width() - q->width()) / 2, anchorWidget->height() + toolBarRBMargin);
+}
+
+int FloatingToolBarPrivate::distanceFromEdge(const QPoint &pos) const
+{
+    const QRect area = anchorWidget->rect();
+    QRect edge = QRect(getInnerPoint(), q->size()) & area;
+    switch (anchorSide) {
+    case FloatingToolBar::Left:
+        edge.setRight(area.left());
+        break;
+    case FloatingToolBar::Top:
+        edge.setBottom(area.top());
+        break;
+    case FloatingToolBar::Right:
+        edge.setLeft(area.right());
+        break;
+    case FloatingToolBar::Bottom:
+        edge.setTop(area.bottom());
+        break;
+    }
+    const QPoint nearest(qBound(edge.left(), pos.x(), edge.right()), qBound(edge.top(), pos.y(), edge.bottom()));
+    return qRound(QLineF(pos, nearest).length());
+}
+
+void FloatingToolBarPrivate::updateGlow(int distance)
+{
+    glow->glow(anchorSide, QRect(getInnerPoint(), q->size()), qMax(0.0, 1.0 - qreal(distance) / glowDistance));
 }
 
 void FloatingToolBar::animate()

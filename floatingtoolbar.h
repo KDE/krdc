@@ -16,7 +16,9 @@
  *
  * This is a shaped widget that slides in from a side of the 'anchor widget'
  * it's attached to. It can be dragged and docked on {left,top,right,bottom}
- * sides and contains actions.
+ * sides and contains actions. It hides completely when not in use. Its edge glows
+ * while the pointer is close; resting the pointer there, swiping in from there, or
+ * giving one of its buttons focus shows it.
  */
 class FloatingToolBar : public QToolBar
 {
@@ -57,6 +59,8 @@ protected:
     void wheelEvent(QWheelEvent *e) override;
 
 private:
+    bool windowEvent(QEvent *e);
+
     class FloatingToolBarPrivate *d;
 
 private Q_SLOTS:
