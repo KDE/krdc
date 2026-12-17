@@ -596,16 +596,16 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 ><guimenuitem
->Type Clipboard Text</guimenuitem
-> types the text on your clipboard on the remote desktop, for login screens and other places where pasting does not work. It types about 80 characters a second, so the remote desktop keeps up, and the entry becomes <guimenuitem
->Stop Typing</guimenuitem
-> until it is done. A line break at the end is left out. &krdc; asks first when the text takes more than a minute to type, or has several lines, as each line break presses <keycap
->Enter</keycap
->. <acronym
+>Teclegeu text del porta-retalls</guimenuitem
+> escriu el text del porta-retalls a l'escriptori remot, per a les pantalles d'inici de sessió i altres llocs on l'enganxament no funciona. Escriu uns 80 caràcters per segon, de manera que l'escriptori remot està al corrent, i l'entrada es converteix en <guimenuitem
+>Atura el tecleig</guimenuitem
+> fins que es fa. No inclou un salt de línia al final. Abans el &krdc; preguntarà quan el text trigui més d'un minut en teclejar-se o quan el text tingui diverses línies, ja que cada salt de línia prem <keycap
+>Retorn</keycap
+>. Els servidors <acronym
 >VNC</acronym
->, and <acronym
+> i <acronym
 >RDP</acronym
-> servers that accept Unicode input, can type any character. Otherwise only the characters of a US keyboard can be typed, and the remote desktop must use that layout.</para>
+> que accepten l'entrada Unicode, poden escriure qualsevol caràcter. En cas contrari, només es poden escriure els caràcters d'un teclat nord-americà US, i l'escriptori remot ha d'utilitzar aquesta disposició.</para>
 <para
 >Les altres entrades envien una combinació de tecles que el vostre propi ordinador gestiona d'una altra manera: <keycombo action="simul"
 >&Ctrl;&Alt;<keycap

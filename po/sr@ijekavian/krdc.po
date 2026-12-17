@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:03+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2026-12-13 15:12+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -188,19 +188,19 @@ msgstr ""
 "површи и овог рачунара. У комбинацији са другим тастерима ради уобичајено."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:56
+#: config/general.ui:187 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Ctrl"
 msgstr "десни Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:57
+#: config/general.ui:192 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Alt"
 msgstr "десни Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:58
+#: config/general.ui:197 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Meta"
 msgstr "десни Meta"
@@ -1162,73 +1162,73 @@ msgid ""
 msgstr ""
 "Аутоматски се поново повезуј при губитку везе. Домаћини ово могу да потисну."
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1076
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Унесите ССХ лозинку."
 
-#: core/remoteview.cpp:1093
+#: core/remoteview.cpp:1097
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Не могу да поставим ССХ тунел на порту %1."
 
-#: core/remoteview.cpp:1096
+#: core/remoteview.cpp:1100
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "ССХ сервер није доступан"
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1101
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "ССХ сервер није прихватио везу на порту %1."
 
-#: core/remoteview.cpp:1099
+#: core/remoteview.cpp:1103
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Провјерите да ли је ССХ сервер покренут и да ли ослушкује на порту %1."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1104
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "Провјерите име домаћина и да ли је рачунар доступан из ове мреже."
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1105
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Провјерите да ниједан заштитни зид не блокира ССХ везе."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1109
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "ССХ пријава није успјела"
 
-#: core/remoteview.cpp:1106
+#: core/remoteview.cpp:1110
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "ССХ сервер није прихватио пријаву."
 
-#: core/remoteview.cpp:1107
+#: core/remoteview.cpp:1111
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "ССХ сервер није прихватио пријаву за „%1“."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1113
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Провјерите ССХ корисничко име у поставкама домаћина, и лозинку."
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1114
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1238,7 +1238,7 @@ msgstr ""
 "Ако користите аутентификацију кључем, додајте кључ у свој ССХ агент наредбом "
 "ssh-add и провјерите да ли је овлашћен на серверу."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1115
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1247,14 +1247,14 @@ msgstr ""
 "Ако ССХ сервер не дозвољава пријављивање лозинком, поставите аутентификацију "
 "кључем."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1119
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "Не могу да отворим ниједан слободан локални порт за тунел на овом рачунару."
 
-#: core/remoteview.cpp:1117
+#: core/remoteview.cpp:1121
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3158,7 +3158,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Повежите се на мрежу или ВПН домена."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3863,22 +3863,22 @@ msgstr "средњи квалитет (ДСЛ, кабл, брзи интерне
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "низак квалитет (модем, ИСДН, спори интернет)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Приступ систему захтијева лозинку."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Аутентификација није успјела. Покушајте поново."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:341
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "ВНЦ аутентификација није успјела због превише поновљених покушаја."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:344
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3888,20 +3888,20 @@ msgstr ""
 "Сачекајте неколико минута. Сервер неко вријеме блокира пријаве послије више "
 "неуспјелих покушаја."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:345
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Затим се поново повежите и пажљиво унесите лозинку."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:351
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Сервер захтијева метод аутентификације који КРДЦ не подржава."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:353
 #, kde-format
 msgctxt "@info"
 msgid ""

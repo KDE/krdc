@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:03+0000\n"
-"PO-Revision-Date: 2026-12-12 06:44+0100\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"PO-Revision-Date: 2026-12-16 08:38+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -182,19 +182,19 @@ msgstr ""
 "ამ კომპიუტერს შორის. სხვა ღილაკებთან კომბინაციით ის ჩვეულებრივ მუშაობს."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:56
+#: config/general.ui:187 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Ctrl"
 msgstr "მარჯვენა Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:57
+#: config/general.ui:192 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Alt"
 msgstr "მარჯვენა Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:58
+#: config/general.ui:197 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Meta"
 msgstr "მარჯვენა meta"
@@ -1148,73 +1148,73 @@ msgstr ""
 "ავტომატური თავიდან დაკავშირება, როცა კავშირი გაწყდება. ჰოსტებს შეუძლიათ ამის "
 "გადაფარვა."
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1076
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "შეიყვანეთ SSH-ის პაროლი."
 
-#: core/remoteview.cpp:1093
+#: core/remoteview.cpp:1097
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "SSH გვირაბის მორგება პორტზე %1 შეუძლებელია."
 
-#: core/remoteview.cpp:1096
+#: core/remoteview.cpp:1100
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH სერვერი ხელმიუწვდომელია"
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1101
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH სერვერმა არ მიიღო კავშირის მოთხოვნა პორტზე %1."
 
-#: core/remoteview.cpp:1099
+#: core/remoteview.cpp:1103
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "დარწმუნდით, რომ SSH სერვერი გაშვებულია და უსმენს პორტს %1."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1104
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "შეამოწმეთ ჰოსტის სახელი და რომ კომპიუტერი ხელმისაწვდომია ამ ქსელიდან."
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1105
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "შეამოწმეთ, ხომ არ ბლოკავს ქსელური ფარი SSH კავშირებს."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1109
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH-ით შესვლა ჩავარდა"
 
-#: core/remoteview.cpp:1106
+#: core/remoteview.cpp:1110
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH სერვერმა მომხმარებელი არ მიიღო."
 
-#: core/remoteview.cpp:1107
+#: core/remoteview.cpp:1111
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH სერვერმა არ მიიღო მომხმარებელი \"%1\"."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1113
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "შეამოწმეთ SSH მომხმარებლის სახელი და პაროლი ჰოსტის მორგების დიალოგში."
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1114
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1224,7 +1224,7 @@ msgstr ""
 "თუ იყენებთ გასაღებით ავთენტიკაციას, დაამატეთ გასაღები თქვენს SSH აგენტს ssh-"
 "add-ით და დარწმუნდით, რომ ის ავტორიზებულია სერვერზე."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1115
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1232,14 +1232,14 @@ msgid ""
 msgstr ""
 "თუ SSH სერვერზე პაროლით შესვლა აკრძალულია, მოირგეთ გასაღებით ავთენტიკაცია."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1119
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "ამ კომპიუტერზე გვირაბისთვის თავისუფალი ლოკალური პორტის გახსნა შეუძლებელია."
 
-#: core/remoteview.cpp:1117
+#: core/remoteview.cpp:1121
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1959,14 +1959,13 @@ msgstr "ჩანართის დახურვა"
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
-msgstr ""
+msgstr "შეწყვიტეთ აკრეფა"
 
 #: mainwindow.cpp:2071
-#, fuzzy, kde-format
-#| msgid "Type Clipboard Text"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
-msgstr "ბუფერის ტექსტის აკრეფა"
+msgstr "შეწყვიტეთ ბუფერის ტექსტის აკრეფა"
 
 #: mainwindow.cpp:2076
 #, kde-format
@@ -2015,8 +2014,8 @@ msgstr[1] ""
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
 msgid_plural "Typing %1 characters takes %2."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%1 სიმბოლოს აკრეფას სჭირდება %2."
+msgstr[1] "%1 სიმბოლოს აკრეფას სჭირდება %2."
 
 #: mainwindow.cpp:2135
 #, kde-format
@@ -2964,12 +2963,10 @@ msgid "Access to this system requires a username and password."
 msgstr "ამ სისტემაზე წვდომისთვის საჭიროა მომხმარებლის სახელი და პაროლი."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "ავტორიზაციის დეტალები \"%1\"-ისთვის მიღებული არ იყო."
+msgstr "შენახული პაროლი მიღებული არ იქნა."
 
 #: rdp/rdpview.cpp:387
 #, kde-format
@@ -3125,7 +3122,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "დომენის ქსელთან, ან VPN-თან დაკავშირება."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3827,23 +3824,23 @@ msgstr "საშუალო ხარისხი (DSL, საკაბელ�
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "დაბალი ხარისხი (მოდემი, ISDN, ნელი ინტერნეტი)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "დაშორებულ სისტემაზე წვდომის პაროლი."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "ავთენტიკაციის შეცდომა. კიდევ სცადეთ."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:341
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "VNC ავთენტიკაცია ვერ მოხერხდა ძალიან ბევრი ავთენტიკაციის მცდელობის გამო."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:344
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3853,13 +3850,13 @@ msgstr ""
 "მოითმინეთ რამდენიმე წუთი. სერვერი რაღაც დროით ბლოკავს შესვლას რამდენიმე "
 "ჩავარდნილი მცდელობის შემდეგ."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:345
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "შემდეგ დაუკავშირდით კიდევ და შეიყვანეთ სწორი პაროლი."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:351
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3867,7 +3864,7 @@ msgid ""
 msgstr ""
 "სერვერი ითხოვს ავთენტიკაციის მეთოდს, რომლის მხარდაჭერაც KRDC-ს არ აქვს."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:353
 #, kde-format
 msgctxt "@info"
 msgid ""

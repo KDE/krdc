@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:03+0000\n"
-"PO-Revision-Date: 2026-12-12 11:03+0200\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"PO-Revision-Date: 2026-12-16 12:33+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -190,19 +190,19 @@ msgstr ""
 "вона працює у звичний спосіб."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:56
+#: config/general.ui:187 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Права клавіша Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:57
+#: config/general.ui:192 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Alt"
 msgstr "Права клавіша Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:58
+#: config/general.ui:197 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Meta"
 msgstr "Права клавіша Meta"
@@ -1177,30 +1177,30 @@ msgstr ""
 "Автоматично повторно встановлювати з'єднання при розірванні з'єднання. Може "
 "бути перевизначено на рівні окремих вузлів."
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1076
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Будь ласка, введіть пароль SSH."
 
-#: core/remoteview.cpp:1093
+#: core/remoteview.cpp:1097
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Не вдалося налаштувати тунель SSH на порту %1."
 
-#: core/remoteview.cpp:1096
+#: core/remoteview.cpp:1100
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "Сервер SSH недоступний"
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1101
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "Сервер SSH не прийняв з'єднання на порту %1."
 
-#: core/remoteview.cpp:1099
+#: core/remoteview.cpp:1103
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1208,44 +1208,44 @@ msgstr ""
 "Переконайтеся, що сервер SSH запущено, і що він очікує на з'єднання на порту "
 "%1."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1104
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "Перевірте назву вузла, і чи комп'ютер доступний з цієї мережі."
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1105
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Перевірте, чи не блокує з'єднання SSH жоден брандмауер."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1109
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Помилка входу до SSH"
 
-#: core/remoteview.cpp:1106
+#: core/remoteview.cpp:1110
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "Сервер SSH не прийняв спроби входу."
 
-#: core/remoteview.cpp:1107
+#: core/remoteview.cpp:1111
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "Сервер SSH не прийняв спроби входу для «%1»."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1113
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Перевірте ім'я і пароль користувача SSH у параметрах вузла."
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1114
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1256,7 +1256,7 @@ msgstr ""
 "агента SSH за допомогою ssh-add і переконайтеся, що ключ уповноважено на "
 "сервері."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1115
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1264,7 +1264,7 @@ msgid ""
 msgstr ""
 "Якщо вхід за паролем на сервері SSH заборонено, налаштуйте розпізнавання."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1119
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1272,7 +1272,7 @@ msgstr ""
 "Для тунелю на цьому комп'ютері не може бути відкрито жоден вільний локальний "
 "порт."
 
-#: core/remoteview.cpp:1117
+#: core/remoteview.cpp:1121
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2005,14 +2005,13 @@ msgstr "Закрити вкладку"
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
-msgstr ""
+msgstr "Припинити введення"
 
 #: mainwindow.cpp:2071
-#, fuzzy, kde-format
-#| msgid "Type Clipboard Text"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
-msgstr "Ввести текст буфера обміну"
+msgstr "Припинити введення тексту з буфера обміну"
 
 #: mainwindow.cpp:2076
 #, kde-format
@@ -2067,10 +2066,10 @@ msgstr[3] ""
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
 msgid_plural "Typing %1 characters takes %2."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
+msgstr[0] "Введення %1 символу тривало %2."
+msgstr[1] "Введення %1 символів тривало %2."
+msgstr[2] "Введення %1 символів тривало %2."
+msgstr[3] "Введення %1 символу тривало %2."
 
 #: mainwindow.cpp:2135
 #, kde-format
@@ -3018,12 +3017,10 @@ msgid "Access to this system requires a username and password."
 msgstr "Для доступу до цієї системи потрібне ім'я користувача і пароль."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "Реєстраційні дані для «%1» не було прийнято."
+msgstr "Збережений пароль не прийнято."
 
 #: rdp/rdpview.cpp:387
 #, kde-format
@@ -3186,7 +3183,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Встановіть з'єднання з мережею або VPN домену."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3886,22 +3883,22 @@ msgstr "Середня якість (DSL, кабельний, швидкий І�
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Низька якість (модем, ISDN, повільний Інтернет)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Для доступу до системи необхідний пароль."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Помилка розпізнавання. Будь ласка, повторіть спробу."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:341
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "Автентифікація VNC зазнала невдачі; було занадто багато спроб входу."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:344
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3911,7 +3908,7 @@ msgstr ""
 "Зачекайте декілька хвилин. Сервер блокує спроби увійти певний час після "
 "декількох невдалих спроб."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:345
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
@@ -3919,7 +3916,7 @@ msgstr ""
 "Потім спробуйте встановити з'єднання знову і не помиліться при введенні "
 "пароля."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:351
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3927,7 +3924,7 @@ msgid ""
 msgstr ""
 "Сервер вимагає способу розпізнавання, підтримку якого у KRDC не передбачено."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:353
 #, kde-format
 msgctxt "@info"
 msgid ""

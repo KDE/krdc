@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdenetwork-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:03+0000\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
 "PO-Revision-Date: 2026-12-12 17:25+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
@@ -191,19 +191,19 @@ msgstr ""
 "Diğer düğmelerle kombine edildiğinde, normal bir biçimde çalışır."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:56
+#: config/general.ui:187 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Sağ Kontrol"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:57
+#: config/general.ui:192 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Alt"
 msgstr "Sağ Seçenek"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:58
+#: config/general.ui:197 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Meta"
 msgstr "Sağ Meta"
@@ -1153,30 +1153,30 @@ msgstr ""
 "Bağlantı kesildiğinde kendiliğinden yeniden bağlanın. Makineler bunu "
 "geçersiz kılabilir."
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1076
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Lütfen SSH parolasını girin."
 
-#: core/remoteview.cpp:1093
+#: core/remoteview.cpp:1097
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "%1 numaralı kapıdaki SSH tüneli açılamadı."
 
-#: core/remoteview.cpp:1096
+#: core/remoteview.cpp:1100
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH Sunucusuna Erişilemez"
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1101
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH sunucusu, %1 numaralı kapıdan bir bağlantıyı kabul etmedi."
 
-#: core/remoteview.cpp:1099
+#: core/remoteview.cpp:1103
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1184,7 +1184,7 @@ msgstr ""
 "SSH sunucusunun açık olduğundan ve %1 numaralı kapıdan dinlediğinden emin "
 "olun."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1104
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1193,7 +1193,7 @@ msgstr ""
 "Makine adını denetleyin ve bilgisayarın ağdan erişilebilir olduğundan emin "
 "olun."
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1105
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
@@ -1201,31 +1201,31 @@ msgstr ""
 "Herhangi bir güvenlik duvarının SSH bağlantılarını engellemediğinden emin "
 "olun."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1109
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH Oturumu Açılamadı"
 
-#: core/remoteview.cpp:1106
+#: core/remoteview.cpp:1110
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH sunucusu, oturum açma isteğini kabul etmedi."
 
-#: core/remoteview.cpp:1107
+#: core/remoteview.cpp:1111
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH sunucusu, “%1” için olan oturum açma isteğini kabul etmedi."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1113
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Makine ayarlarından SSH kullanıcı adını ve parolasını denetleyin."
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1114
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1235,7 +1235,7 @@ msgstr ""
 "Anahtar doğrulaması kullanıyorsanız ssh-add ile anahtarı SSH aracınıza "
 "ekleyin ve sunucu üzerinde yetkilendirildiğinden emin olun."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1115
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1244,13 +1244,13 @@ msgstr ""
 "SSH sunucusu, parola ile oturum açmaya izin vermiyorsa anahtar ile kimlik "
 "doğrulamayı ayarlayın."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1119
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr "Bu bilgisayarda tünel için herhangi bir boş yerel kapı açılamadı."
 
-#: core/remoteview.cpp:1117
+#: core/remoteview.cpp:1121
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3128,7 +3128,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Etki alanının ağına veya VPN’ine bağlanın."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3828,24 +3828,24 @@ msgstr "Orta Kaliteli (DSL, kablo ağ, hızlı İnternet)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Düşük Kalite (Modem, ISDN veya yavaş İnternet)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Bu sisteme erişim bir parola gerektiriyor."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr ""
 "Kimlik doğrulama başarısız oldu. Lütfen yeniden deneyin.Kimlik doğrulama "
 "başarısız oldu."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:341
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "VNC kimlik doğrulaması çok fazla deneme yapıldığından başarısız oldu."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:344
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3855,13 +3855,13 @@ msgstr ""
 "Birkaç dakika bekleyin. Sunucu, birkaç başarısız deneme sonrası oturum "
 "açmayı bir süre engelliyor olabilir."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:345
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Sonrasında yeniden bağlanın ve parolayı dikkatlice girin."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:351
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3869,7 +3869,7 @@ msgid ""
 msgstr ""
 "Sunucu, KRDC’nin desteklemediği bir kimlik doğrulama yöntemi gerektiriyor."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:353
 #, kde-format
 msgctxt "@info"
 msgid ""

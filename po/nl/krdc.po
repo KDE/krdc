@@ -11,15 +11,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-16 01:03+0000\n"
-"PO-Revision-Date: 2026-12-12 18:22+0100\n"
-"Last-Translator: freek <freekdekruijf@kde.nl>\n"
+"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"PO-Revision-Date: 2026-12-16 15:25+0100\n"
+"Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 26.04.1\n"
+"X-Generator: Lokalize 26.08.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
 #, kde-format
@@ -190,19 +190,19 @@ msgstr ""
 "zoals gebruikelijk."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:56
+#: config/general.ui:187 core/remoteview.cpp:57
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Ctrl rechts"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:57
+#: config/general.ui:192 core/remoteview.cpp:58
 #, kde-format
 msgid "Right Alt"
 msgstr "Alt rechts"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:58
+#: config/general.ui:197 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Meta"
 msgstr "Meta rechts"
@@ -1164,36 +1164,36 @@ msgstr ""
 "Automatisch opnieuw verbinding maken wanneer een verbinding verbroken is. "
 "Hosts kunnen dit overschrijven."
 
-#: core/remoteview.cpp:1072
+#: core/remoteview.cpp:1076
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Voer het SSH-wachtwoord in."
 
-#: core/remoteview.cpp:1093
+#: core/remoteview.cpp:1097
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "De SSH-tunnel op poort %1 kon niet worden opgezet."
 
-#: core/remoteview.cpp:1096
+#: core/remoteview.cpp:1100
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH-server niet bereikbaar"
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1101
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "De SSH-server weigerde een verbinding op poort %1."
 
-#: core/remoteview.cpp:1099
+#: core/remoteview.cpp:1103
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Zorg ervoor dat de SSH-server actief is en luistert op poort %1."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1104
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1201,31 +1201,31 @@ msgid ""
 msgstr ""
 "Controleer de hostnaam en of de computer vanuit dit netwerk bereikbaar is."
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1105
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Controleer of er geen firewall is die SSH-verbindingen blokkeert."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1109
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH-aanmelding is mislukt"
 
-#: core/remoteview.cpp:1106
+#: core/remoteview.cpp:1110
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "De SSH-server heeft de aanmelding niet geaccepteerd."
 
-#: core/remoteview.cpp:1107
+#: core/remoteview.cpp:1111
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "De SSH-server heeft de aanmelding voor “%1” niet geaccepteerd."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1113
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1233,7 +1233,7 @@ msgstr ""
 "Controleer de SSH-gebruikersnaam in de hostinstellingen, evenals het "
 "wachtwoord."
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1114
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1244,7 +1244,7 @@ msgstr ""
 "SSH-agent met `ssh-add` en zorg ervoor dat deze op de server is "
 "geautoriseerd."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1115
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1253,7 +1253,7 @@ msgstr ""
 "Als de SSH-server geen aanmelden met wachtwoord toestaat, stel dan "
 "authenticatie via sleutels in."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1119
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1261,7 +1261,7 @@ msgstr ""
 "Er kon op deze computer geen vrije lokale poort worden geopend voor de "
 "tunnel."
 
-#: core/remoteview.cpp:1117
+#: core/remoteview.cpp:1121
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1985,14 +1985,13 @@ msgstr "Tabblad sluiten"
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
-msgstr ""
+msgstr "Stoppen met typen"
 
 #: mainwindow.cpp:2071
-#, fuzzy, kde-format
-#| msgid "Type Clipboard Text"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
-msgstr "Tekst in klembord typen"
+msgstr "Stoppen met typen van de klembordtekst"
 
 #: mainwindow.cpp:2076
 #, kde-format
@@ -2041,8 +2040,8 @@ msgstr[1] ""
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
 msgid_plural "Typing %1 characters takes %2."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Typen van %1 teken neemt %2."
+msgstr[1] "Typen van %1 tekens neemt %2."
 
 #: mainwindow.cpp:2135
 #, kde-format
@@ -2993,12 +2992,10 @@ msgid "Access to this system requires a username and password."
 msgstr "Toegang tot dit systeem vereist een gebruikersnaam en wachtwoord."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "De aanmeldgegevens voor “%1” werden niet geaccepteerd."
+msgstr "De opgeslagen wachtwoord werd niet geaccepteerd."
 
 #: rdp/rdpview.cpp:387
 #, kde-format
@@ -3157,7 +3154,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Maak verbinding met het netwerk of de VPN van het domein."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:300
+#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3865,22 +3862,22 @@ msgstr "Gemiddelde kwaliteit ((A)DSL, kabel, breedband internet)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Lage kwaliteit (modem, ISDN, trage internetverbinding)"
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "De toegang tot het systeem vereist een wachtwoord."
 
-#: vnc/vncview.cpp:267
+#: vnc/vncview.cpp:281
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Authenticatie is mislukt. Probeer het opnieuw."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:341
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "VNC-authenticatie is mislukt vanwege teveel authenticatiepogingen."
 
-#: vnc/vncview.cpp:322
+#: vnc/vncview.cpp:344
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3890,14 +3887,14 @@ msgstr ""
 "Wacht een paar minuten. De server blokkeert aanmeldingen voor enige tijd na "
 "meerdere mislukte pogingen."
 
-#: vnc/vncview.cpp:323
+#: vnc/vncview.cpp:345
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr ""
 "Maak vervolgens opnieuw verbinding en voer het wachtwoord zorgvuldig in."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:351
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3906,7 +3903,7 @@ msgstr ""
 "De server vereist een authenticatiemethode die door KRDC niet wordt "
 "ondersteund."
 
-#: vnc/vncview.cpp:331
+#: vnc/vncview.cpp:353
 #, kde-format
 msgctxt "@info"
 msgid ""

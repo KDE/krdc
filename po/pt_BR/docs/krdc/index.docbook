@@ -606,16 +606,16 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 ><guimenuitem
->Type Clipboard Text</guimenuitem
-> types the text on your clipboard on the remote desktop, for login screens and other places where pasting does not work. It types about 80 characters a second, so the remote desktop keeps up, and the entry becomes <guimenuitem
->Stop Typing</guimenuitem
-> until it is done. A line break at the end is left out. &krdc; asks first when the text takes more than a minute to type, or has several lines, as each line break presses <keycap
+>Digitar texto da área de transferência</guimenuitem
+> digita o conteúdo da sua área de transferência na área de trabalho remota — útil para telas de login e outros locais onde a operação de colar não funciona. A digitação ocorre a uma taxa de cerca de 80 caracteres por segundo, de modo que a área de trabalho remota acompanha o processo, e o item passa a ser <gui menuitem
+>Parar de digitar</gui menuitem
+> até que a operação seja concluída. Uma quebra de linha ao final é omitida. O &krdc; solicita confirmação caso o texto contenha várias linhas, uma vez que cada quebra de linha equivale a pressionar a tecla <keycap
 >Enter</keycap
->. <acronym
+>. Servidores <acronym
 >VNC</acronym
->, and <acronym
+> e <acronym
 >RDP</acronym
-> servers that accept Unicode input, can type any character. Otherwise only the characters of a US keyboard can be typed, and the remote desktop must use that layout.</para>
+> que aceitam entrada Unicode permitem a digitação de qualquer caractere. Caso contrário, apenas caracteres presentes em um teclado com layout dos EUA podem ser digitados, e a área de trabalho remota deve estar configurada com esse mesmo layout.</para>
 <para
 >As outras opções enviam uma combinação de teclas que, de outra forma, seria processada pelo seu próprio computador: <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
