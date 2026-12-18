@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-17 03:01+0000\n"
-"PO-Revision-Date: 2026-11-19 11:10+0200\n"
+"PO-Revision-Date: 2026-12-17 16:36+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -507,13 +507,13 @@ msgstr "Подключено повторно"
 #, kde-format
 msgctxt "@info"
 msgid "KRDC keeps trying until the connection is back."
-msgstr "KRDC будет повторять попытки, пока подключение не восстановится."
+msgstr "KRDC будет повторять попытки, пока соединение не восстановится."
 
 #: connectionstatuswidget.cpp:565
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 interrupted"
-msgstr "Подключение к %1 прервано"
+msgstr "Прервано соединение с %1"
 
 #: connectionstatuswidget.cpp:567
 #, kde-format
@@ -531,13 +531,13 @@ msgstr "Ошибка на этапе: %1"
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
-msgstr "Сеанс с %1 завершён"
+msgstr "Завершён сеанс с %1"
 
 #: connectionstatuswidget.cpp:660
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
-msgstr "Подключение к %1 потеряно"
+msgstr "Потеряно соединение с %1"
 
 #: connectionstatuswidget.cpp:662
 #, kde-format
@@ -834,13 +834,13 @@ msgstr ""
 #, kde-format
 msgctxt "@title connection error"
 msgid "Network connection interrupted"
-msgstr "Сетевое подключение прервано"
+msgstr "Разрыв сетевого соединения"
 
 #: core/connectionerror.cpp:98
 #, kde-format
 msgctxt "@info"
 msgid "Check your network connection, then reconnect."
-msgstr "Проверьте сетевое подключение и подключитесь повторно."
+msgstr "Проверьте сеть и подключитесь повторно."
 
 #: core/connectionerror.cpp:99
 #, kde-format
@@ -2407,12 +2407,10 @@ msgid "Access to this system requires a username and password."
 msgstr "Для доступа к этой системе необходимы имя пользователя и пароль."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "Учётные данные для «%1» не приняты."
+msgstr "Сохранённый пароль не принят."
 
 #: rdp/rdpview.cpp:387
 #, kde-format
