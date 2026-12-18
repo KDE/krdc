@@ -15,6 +15,7 @@
 #endif
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 #include <QApplication>
@@ -1637,14 +1638,10 @@ bool RdpSession::sendEvent(QEvent *event, QWidget *source, const QRect &remoteRe
     case QEvent::MouseButtonDblClick:
     case QEvent::MouseMove: {
         auto mouseEvent = static_cast<QMouseEvent *>(event);
-        auto position = mouseEvent->position();
-        auto sourceSize = QSizeF{source->size()};
-
-        const qreal nx = position.x() / sourceSize.width();
-        const qreal ny = position.y() / sourceSize.height();
-
-        const qreal x = remoteRect.x() + nx * remoteRect.width();
-        const qreal y = remoteRect.y() + ny * remoteRect.height();
+        // The remote pixel under the pointer; the epsilon stops exact pixel positions rounding down.
+        const auto position = mouseEvent->position();
+        const qreal x = remoteRect.x() + std::floor(position.x() * remoteRect.width() / source->width() + 1e-6);
+        const qreal y = remoteRect.y() + std::floor(position.y() * remoteRect.height() / source->height() + 1e-6);
 
         bool extendedEvent = false;
         UINT16 flags = 0;
@@ -1717,14 +1714,10 @@ bool RdpSession::sendEvent(QEvent *event, QWidget *source, const QRect &remoteRe
             break;
         }
 
-        auto position = wheelEvent->position();
-        auto sourceSize = QSizeF{source->size()};
-
-        const qreal nx = position.x() / sourceSize.width();
-        const qreal ny = position.y() / sourceSize.height();
-
-        const qreal x = remoteRect.x() + nx * remoteRect.width();
-        const qreal y = remoteRect.y() + ny * remoteRect.height();
+        // The remote pixel under the pointer; the epsilon stops exact pixel positions rounding down.
+        const auto position = wheelEvent->position();
+        const qreal x = remoteRect.x() + std::floor(position.x() * remoteRect.width() / source->width() + 1e-6);
+        const qreal y = remoteRect.y() + std::floor(position.y() * remoteRect.height() / source->height() + 1e-6);
 
         freerdp_input_send_mouse_event(input, flags, uint16_t(x), uint16_t(y));
         return true;

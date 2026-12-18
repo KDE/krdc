@@ -8,6 +8,8 @@
 #include "evdev_to_xtkbd.h"
 #include "krdc_debug.h"
 
+#include <cmath>
+
 #include <QApplication>
 #include <QBuffer>
 #include <QClipboard>
@@ -466,8 +468,9 @@ void SpiceView::handleMouseEvent(QMouseEvent *event)
 
     // event->position() is in logical pixels.
     // factor = logicalW / physicalFrameW, so position in frame = pos / factor.
-    const int x = static_cast<int>(event->position().x() / m_horizontalFactor);
-    const int y = static_cast<int>(event->position().y() / m_verticalFactor);
+    // The epsilon stops exact pixel positions rounding down.
+    const int x = std::floor(event->position().x() / m_horizontalFactor + 1e-6);
+    const int y = std::floor(event->position().y() / m_verticalFactor + 1e-6);
 
     m_buttonMask = qtButtonsToSpiceMask(event->buttons());
 

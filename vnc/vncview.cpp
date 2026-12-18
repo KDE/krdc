@@ -8,6 +8,8 @@
 #include "vncview.h"
 #include "krdc_debug.h"
 
+#include <cmath>
+
 #include <QApplication>
 #include <QCursor>
 #include <QImage>
@@ -617,7 +619,10 @@ void VncView::handleMouseEvent(QMouseEvent *e)
     // We need to restore mouse position in device coordinates.
     // QMouseEvent::localPos() can be rounded (bug in Qt), but QMouseEvent::screenPos() is not.
     QPointF pos = (e->pos() + (screenPos - screenPos.toPoint())) * dpr;
-    m_vncThread->mouseEvent(qRound(pos.x() / m_horizontalFactor), qRound(pos.y() / m_verticalFactor), m_buttonMask);
+    // The framebuffer pixel under the pointer; the epsilon stops exact pixel positions rounding down.
+    const int x = std::floor(pos.x() / m_horizontalFactor + 1e-6);
+    const int y = std::floor(pos.y() / m_verticalFactor + 1e-6);
+    m_vncThread->mouseEvent(x, y, m_buttonMask);
 }
 
 void VncView::handleWheelEvent(QWheelEvent *event)
@@ -639,8 +644,8 @@ void VncView::handleWheelEvent(QWheelEvent *event)
     // We need to restore mouse position in device coordinates.
     const QPointF pos = event->position() * dpr;
 
-    const int x = qRound(pos.x() / m_horizontalFactor);
-    const int y = qRound(pos.y() / m_verticalFactor);
+    const int x = std::floor(pos.x() / m_horizontalFactor + 1e-6);
+    const int y = std::floor(pos.y() / m_verticalFactor + 1e-6);
 
     // Fast movement might generate more than one tick, loop for each axis.
     // Each tick is sent m_scrollMultiplier times, as some servers (e.g. macOS
