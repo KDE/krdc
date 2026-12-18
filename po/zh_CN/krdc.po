@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"POT-Creation-Date: 2026-12-18 01:03+0000\n"
 "PO-Revision-Date: 2024-04-22 16:04\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -57,12 +57,14 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"当连接断开或远程计算机重启时，持续尝试重新连接直到连接恢复。每个主机都可以在"
+"其设置中覆盖此行为。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "连接丢失时自动重新连接"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -171,19 +173,19 @@ msgstr ""
 "按此键可在远程桌面与本机之间切换键盘。此键与其他键组合使用时回退为正常功能。"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:57
+#: config/general.ui:187 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Ctrl"
 msgstr "右 Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:58
+#: config/general.ui:192 core/remoteview.cpp:60
 #, kde-format
 msgid "Right Alt"
 msgstr "右 Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:59
+#: config/general.ui:197 core/remoteview.cpp:61
 #, kde-format
 msgid "Right Meta"
 msgstr "右 Meta"
@@ -364,7 +366,7 @@ msgstr "信息"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "自动重新连接(&U)"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -373,6 +375,8 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"主机连接丢失时，持续尝试重新连接，并在每次尝试之间延长等待时间。此设置会被保"
+"存在此主机的设置中。"
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -408,39 +412,39 @@ msgstr "取消(&C)"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr ""
+msgstr "将在 %1 秒内自动重新连接"
 
 #: connectionstatuswidget.cpp:388
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr ""
+msgstr "正在自动重新连接"
 
 #: connectionstatuswidget.cpp:396
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr ""
+msgstr "自动重新连接，第 %1 次尝试"
 
 #: connectionstatuswidget.cpp:397
 #, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr ""
+msgstr "正在重新连接到 %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
+msgstr[0] "将在 %1 秒后重新连接…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
+msgstr[0] "%1 次尝试已失败。"
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -626,13 +630,13 @@ msgstr "无法连接到 %1"
 #, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr ""
+msgstr "立即重新连接(&N)"
 
 #: connectionstatuswidget.cpp:795
 #, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr ""
+msgstr "停止重新连接(&O)"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -640,7 +644,7 @@ msgctxt "@info:tooltip"
 msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
-msgstr ""
+msgstr "出现此错误后，不再尝试重新连接。下次主机将持续尝试自动重新连接。"
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -676,7 +680,7 @@ msgstr "关闭标签页(&T)"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "已停止自动重新连接"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1043,7 +1047,7 @@ msgstr "&URL："
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "连接丢失时自动重新连接(&R)"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1053,6 +1057,8 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"主机连接丢失或远程计算机重启时，持续尝试重新连接，直到连接恢复。如果不更改此"
+"处设置，则遵循全局设置。"
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1083,75 +1089,109 @@ msgstr "用于在远程桌面和本机之间切换键盘的按键。"
 #, kde-format
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
+msgstr "连接丢失时自动重新连接。主机可覆盖此设置。"
+
+#: core/remoteview.cpp:1069
+#, kde-format
+msgctxt "@title:window"
+msgid "Verify SSH Host Key"
+msgstr ""
+
+#: core/remoteview.cpp:1074
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The SSH server %1 on port %2 presented an unknown host key.\n"
+"\n"
+"Fingerprint: %3"
 msgstr ""
 
 #: core/remoteview.cpp:1076
 #, kde-format
+msgctxt "@info"
+msgid ""
+"Compare the fingerprint with one obtained from your server administrator "
+"through a trusted channel. If it matches, save the key and continue "
+"connecting."
+msgstr ""
+
+#: core/remoteview.cpp:1078
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "Header of the connections list, the last time this connection was "
+#| "initiated"
+#| msgid "Last Connected"
+msgctxt "@action:button"
+msgid "Trust and Connect"
+msgstr "上次连接"
+
+#: core/remoteview.cpp:1114
+#, kde-format
 msgid "Please enter the SSH password."
 msgstr "请输入 SSH 密码。"
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1135
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "无法建立端口 %1 上的 SSH 隧道。"
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1138
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH 服务器无法访问"
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH 服务器没有在端口 %1 上接受连接。"
 
-#: core/remoteview.cpp:1103
+#: core/remoteview.cpp:1141
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "请确保 SSH 服务器正在运行，并监听 %1 端口。"
 
-#: core/remoteview.cpp:1104
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "请检查主机名，并确认该计算机可从当前网络访问。"
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "检查是否有防火墙阻止了 SSH 连接。"
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1147
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH 登录失败"
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH 服务器没有接受登录。"
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH 服务器拒绝了“%1”的登录请求。"
 
-#: core/remoteview.cpp:1113
+#: core/remoteview.cpp:1151
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "请检查主机设置中的 SSH 用户名和密码。"
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1161,20 +1201,20 @@ msgstr ""
 "如果使用密钥认证，请使用 ssh-add 将密钥添加到 SSH 代理中，并确保该密钥已在服"
 "务器上获得授权。"
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr "如果 SSH 服务器不允许密码登录，请设置密钥认证。"
 
-#: core/remoteview.cpp:1119
+#: core/remoteview.cpp:1157
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr "无法在此计算机上为隧道打开任何可用的本地端口。"
 
-#: core/remoteview.cpp:1121
+#: core/remoteview.cpp:1159
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1182,19 +1222,78 @@ msgid ""
 "again."
 msgstr "关闭其他打开大量网络连接的应用程序，然后重新连接。"
 
-#: core/sshtunnelthread.cpp:104
+#: core/remoteview.cpp:1164
+#, fuzzy, kde-format
+#| msgctxt "@title connection error"
+#| msgid "Authentication failed"
+msgctxt "@title connection error"
+msgid "SSH host key verification failed"
+msgstr "身份验证失败"
+
+#: core/remoteview.cpp:1167
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgctxt "@info"
+msgid ""
+"Confirm the SSH host key fingerprint with the server administrator before "
+"connecting again."
+msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+
+#: core/sshtunnelthread.cpp:103
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "连接到 %1 时出错：%2"
 
-#: core/sshtunnelthread.cpp:129
+#: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
+#, kde-format
+msgid "Could not read the SSH server's host key fingerprint."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:135
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key after confirmation. Verify the "
+"change with the server administrator."
+msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+
+#: core/sshtunnelthread.cpp:151
+#, kde-format
+msgid "Could not save the SSH host key to the known hosts file: %1"
+msgstr ""
+
+#: core/sshtunnelthread.cpp:161
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key than the one on record. Verify "
+"the change with the server administrator."
+msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+
+#: core/sshtunnelthread.cpp:164
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Could not connect to %1"
+msgid "Could not check the SSH host key: %1"
+msgstr "无法连接到 %1"
+
+#: core/sshtunnelthread.cpp:230
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "使用密码认证时出错：%1"
 
-#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
-#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
-#: core/sshtunnelthread.cpp:181
+#: core/sshtunnelthread.cpp:236 core/sshtunnelthread.cpp:254
+#: core/sshtunnelthread.cpp:261 core/sshtunnelthread.cpp:269
+#: core/sshtunnelthread.cpp:282
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "创建隧道插槽失败"
@@ -1229,31 +1328,31 @@ msgstr "端口："
 msgid "Tunnel via loopback address"
 msgstr "通过回环地址的隧道"
 
-#: floatingtoolbar.cpp:254
+#: floatingtoolbar.cpp:386
 #, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
 msgstr "移动工具栏"
 
-#: floatingtoolbar.cpp:264
+#: floatingtoolbar.cpp:396
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
 msgstr "顶部(&T)"
 
-#: floatingtoolbar.cpp:265
+#: floatingtoolbar.cpp:397
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "底部(&B)"
 
-#: floatingtoolbar.cpp:266
+#: floatingtoolbar.cpp:398
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "左侧(&L)"
 
-#: floatingtoolbar.cpp:267
+#: floatingtoolbar.cpp:399
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
@@ -1871,14 +1970,13 @@ msgstr "关闭标签页"
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
-msgstr ""
+msgstr "停止键入"
 
 #: mainwindow.cpp:2071
-#, fuzzy, kde-format
-#| msgid "Type Clipboard Text"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
-msgstr "键入剪贴板文本"
+msgstr "停止键入剪贴板文本"
 
 #: mainwindow.cpp:2076
 #, kde-format
@@ -1920,7 +2018,7 @@ msgstr[0] ""
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
 msgid_plural "Typing %1 characters takes %2."
-msgstr[0] ""
+msgstr[0] "键入 %1 需要 %2。"
 
 #: mainwindow.cpp:2135
 #, kde-format
@@ -2814,7 +2912,7 @@ msgstr ""
 "启用此选项后，将使用 Kerberos 配置中的默认域作为备用登录后缀。桌面和网关登录"
 "名可能会发送到该域。如果默认域与此连接无关，请取消勾选此选项。"
 
-#: rdp/rdpsession.cpp:1420
+#: rdp/rdpsession.cpp:1424
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2830,75 +2928,73 @@ msgstr ""
 "颁发机构：%5\n"
 "指纹：%6\n"
 
-#: rdp/rdpview.cpp:338
+#: rdp/rdpview.cpp:340
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "访问此网关和系统需要用户名和密码。"
 
-#: rdp/rdpview.cpp:339
+#: rdp/rdpview.cpp:341
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "访问此系统需要用户名和密码。"
 
-#: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#: rdp/rdpview.cpp:347
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "“%1”的登录凭据没有被接受。"
+msgstr "保存的密码不被接受。"
 
-#: rdp/rdpview.cpp:387
+#: rdp/rdpview.cpp:389
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "访问网关 %1 需要用户名和密码。"
 
-#: rdp/rdpview.cpp:408
+#: rdp/rdpview.cpp:410
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "此网关的证书未知。您确定要继续吗？"
 
-#: rdp/rdpview.cpp:409
+#: rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "此系统的证书未知。您确定要继续吗？"
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:412
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "验证证书"
 
-#: rdp/rdpview.cpp:415 rdp/rdpview.cpp:447
+#: rdp/rdpview.cpp:417 rdp/rdpview.cpp:449
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "记住此证书"
 
-#: rdp/rdpview.cpp:440
+#: rdp/rdpview.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "此网关的证书已经改变。您确定要继续吗？"
 
-#: rdp/rdpview.cpp:441
+#: rdp/rdpview.cpp:443
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "此系统的证书已经改变。您确定要继续吗？"
 
-#: rdp/rdpview.cpp:442
+#: rdp/rdpview.cpp:444
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "证书已改变"
 
-#: rdp/rdpview.cpp:445
+#: rdp/rdpview.cpp:447
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2912,49 +3008,49 @@ msgstr ""
 "新的证书：\n"
 "%2"
 
-#: rdp/rdpview.cpp:495
+#: rdp/rdpview.cpp:497
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "“%1”的登录凭据没有被接受。"
 
-#: rdp/rdpview.cpp:498
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr "请检查主机设置中的 RD 网关登录凭据。"
 
-#: rdp/rdpview.cpp:519
+#: rdp/rdpview.cpp:521
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "此账户无法远程登录。"
 
-#: rdp/rdpview.cpp:520
+#: rdp/rdpview.cpp:522
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "“%1”无法远程登录。"
 
-#: rdp/rdpview.cpp:522 rdp/rdpview.cpp:616 rdp/rdpview.cpp:624
+#: rdp/rdpview.cpp:524 rdp/rdpview.cpp:618 rdp/rdpview.cpp:626
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "访问被拒绝"
 
-#: rdp/rdpview.cpp:525
+#: rdp/rdpview.cpp:527
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr "网关或远程计算机已拒绝此次登录。"
 
-#: rdp/rdpview.cpp:531
+#: rdp/rdpview.cpp:533
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr "请检查账户是否被锁定、禁用或已过期。"
 
-#: rdp/rdpview.cpp:533
+#: rdp/rdpview.cpp:535
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2963,19 +3059,19 @@ msgid ""
 msgstr ""
 "请让远程计算机的管理员将该账户添加到“远程桌面用户”组，或使用其他账户登录。"
 
-#: rdp/rdpview.cpp:541
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr "必须先更改密码，然后才能使用新密码进行远程登录。"
 
-#: rdp/rdpview.cpp:542
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "密码已过期"
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:546
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2983,37 +3079,37 @@ msgid ""
 "administrator to reset it."
 msgstr "请在远程计算机上本地登录来更改密码，或请管理员重置密码。"
 
-#: rdp/rdpview.cpp:549
+#: rdp/rdpview.cpp:551
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "无法连接到 Kerberos 域控制器。"
 
-#: rdp/rdpview.cpp:551
+#: rdp/rdpview.cpp:553
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "请在登录时检查您输入的域名。"
 
-#: rdp/rdpview.cpp:552
+#: rdp/rdpview.cpp:554
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "连接到该域的网络或 VPN。"
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "没有找到此主机名对应的 IP 地址。"
 
-#: rdp/rdpview.cpp:568
+#: rdp/rdpview.cpp:570
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr "服务器与 KRDC 无法就安全协议达成一致。"
 
-#: rdp/rdpview.cpp:571
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3021,7 +3117,7 @@ msgid ""
 "a security protocol."
 msgstr "登录网关失败，或服务器与 KRDC 无法就安全协议达成一致。"
 
-#: rdp/rdpview.cpp:575
+#: rdp/rdpview.cpp:577
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3030,7 +3126,7 @@ msgid ""
 msgstr ""
 "此主机的 NTLM 已关闭。除非可以访问域控制器，否则请在主机设置中将其开启。"
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:580
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3039,19 +3135,19 @@ msgid ""
 msgstr ""
 "请在主机设置中将 TLS 安全级别设为“任意”。服务器可能不支持之前选择的安全级别。"
 
-#: rdp/rdpview.cpp:582
+#: rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr "服务器要求使用网络级身份验证 (NLA)。"
 
-#: rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:585
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "请在此主机的安全设置中启用网络级别身份验证 (NLA)。"
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:603
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3059,13 +3155,13 @@ msgid ""
 "unreachable or reject the connection."
 msgstr "请检查此主机的 RD 网关设置。网关“%1”可能无法访问或拒绝连接。"
 
-#: rdp/rdpview.cpp:608
+#: rdp/rdpview.cpp:610
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "远程计算机未能及时完成会话的启动。"
 
-#: rdp/rdpview.cpp:609
+#: rdp/rdpview.cpp:611
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3073,20 +3169,20 @@ msgid ""
 "minute, then connect again."
 msgstr "远程计算机可能仍在启动中或负载较重。请稍等片刻，然后重新连接。"
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:617
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "网关不允许此账户连接到“%1”。"
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:620
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
 msgstr "尝试使用计算机的全名。网关可能只能通过此名称识别该计算机。"
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:621
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3094,13 +3190,13 @@ msgid ""
 "its resource authorization policy."
 msgstr "请要求网关管理员在其资源授权策略中允许此账户和此计算机。"
 
-#: rdp/rdpview.cpp:623
+#: rdp/rdpview.cpp:625
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "网关不允许此设备连接。"
 
-#: rdp/rdpview.cpp:625
+#: rdp/rdpview.cpp:627
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3108,13 +3204,13 @@ msgid ""
 "policy."
 msgstr "请要求网关管理员检查其连接授权策略。"
 
-#: rdp/rdpview.cpp:628
+#: rdp/rdpview.cpp:630
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "网关无法连接到“%1”。"
 
-#: rdp/rdpview.cpp:630
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3122,61 +3218,61 @@ msgid ""
 "by this name."
 msgstr "请确保远程计算机正在运行，并且网关能够通过此名称访问它。"
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:636
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "远程计算机接受了连接，但随后拒绝启动会话。"
 
-#: rdp/rdpview.cpp:635
+#: rdp/rdpview.cpp:637
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "会话被拒绝"
 
-#: rdp/rdpview.cpp:639
+#: rdp/rdpview.cpp:641
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr "服务器没有接受为此主机选择的选项。"
 
-#: rdp/rdpview.cpp:642
+#: rdp/rdpview.cpp:644
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "管理员或其他程序已断开此会话。"
 
-#: rdp/rdpview.cpp:646
+#: rdp/rdpview.cpp:648
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "管理员已退出此会话。"
 
-#: rdp/rdpview.cpp:650
+#: rdp/rdpview.cpp:652
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "会话已与远程计算机断开连接。"
 
-#: rdp/rdpview.cpp:658
+#: rdp/rdpview.cpp:660
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr "由于其他人连接到此会话，连接已断开。"
 
-#: rdp/rdpview.cpp:659
+#: rdp/rdpview.cpp:661
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr "重新连接以恢复会话，这将断开另一用户的连接。"
 
-#: rdp/rdpview.cpp:664
+#: rdp/rdpview.cpp:666
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "会话因长时间闲置而被关闭。"
 
-#: rdp/rdpview.cpp:665
+#: rdp/rdpview.cpp:667
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3184,13 +3280,13 @@ msgid ""
 "the server."
 msgstr "重新连接以继续。闲置时间限制由服务器管理员设置。"
 
-#: rdp/rdpview.cpp:680
+#: rdp/rdpview.cpp:682
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "远程计算机在登录时报告了问题。"
 
-#: rdp/rdpview.cpp:681
+#: rdp/rdpview.cpp:683
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3198,7 +3294,7 @@ msgid ""
 "is not busy."
 msgstr "请检查该用户是否可以登录到远程计算机，以及会话是否处于忙碌状态。"
 
-#: rdp/rdpview.cpp:1090
+#: rdp/rdpview.cpp:1167
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3454,7 +3550,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "为此虚拟机打开一个新的 .vv 文件。"
 
-#: spice/spiceview.cpp:886
+#: spice/spiceview.cpp:891
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3463,18 +3559,18 @@ msgid ""
 msgstr ""
 "服务器拒绝了连接文件中的密码，该密码可能已过期。请打开新文件，或输入密码。"
 
-#: spice/spiceview.cpp:888
+#: spice/spiceview.cpp:893
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "连接到 <b>%1</b> 需要身份验证。"
 
-#: spice/spiceview.cpp:958
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS 握手失败。"
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:964
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3482,13 +3578,13 @@ msgid ""
 "certificate is trusted."
 msgstr "请检查服务器是否仅在独立端口上接受 TLS，且已信任其证书。"
 
-#: spice/spiceview.cpp:962
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "服务器拒绝了 SPICE 连接。"
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:968
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3496,7 +3592,7 @@ msgid ""
 "version."
 msgstr "请确认此端口属于运行着兼容协议版本的 SPICE 服务器。"
 
-#: spice/spiceview.cpp:973
+#: spice/spiceview.cpp:978
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3654,22 +3750,22 @@ msgstr "中质量(DSL、有线电视网、快速 Internet)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "低质量(调制解调器、ISDN、慢速 Internet)"
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "访问此系统需要密码。"
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "认证失败，请再试一次。"
 
-#: vnc/vncview.cpp:341
+#: vnc/vncview.cpp:365
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "VNC 认证失败，因为连接尝试次数过多。"
 
-#: vnc/vncview.cpp:344
+#: vnc/vncview.cpp:368
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3677,20 +3773,20 @@ msgid ""
 "failed attempts."
 msgstr "请稍等几分钟。服务器在多次登录失败后会暂时阻止登录。"
 
-#: vnc/vncview.cpp:345
+#: vnc/vncview.cpp:369
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "然后重新连接并小心输入密码。"
 
-#: vnc/vncview.cpp:351
+#: vnc/vncview.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "服务器要求一种 KRDC 不支持的身份认证方式。"
 
-#: vnc/vncview.cpp:353
+#: vnc/vncview.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid ""

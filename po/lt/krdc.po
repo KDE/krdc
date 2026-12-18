@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"POT-Creation-Date: 2026-12-18 01:03+0000\n"
 "PO-Revision-Date: 2026-12-17 01:57+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -177,19 +177,19 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:57
+#: config/general.ui:187 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Dešinysis Vald"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:58
+#: config/general.ui:192 core/remoteview.cpp:60
 #, kde-format
 msgid "Right Alt"
 msgstr "Dešinysis Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:59
+#: config/general.ui:197 core/remoteview.cpp:61
 #, kde-format
 msgid "Right Meta"
 msgstr "Dešinysis Meta"
@@ -1163,36 +1163,70 @@ msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
 
+#: core/remoteview.cpp:1069
+#, kde-format
+msgctxt "@title:window"
+msgid "Verify SSH Host Key"
+msgstr ""
+
+#: core/remoteview.cpp:1074
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The SSH server %1 on port %2 presented an unknown host key.\n"
+"\n"
+"Fingerprint: %3"
+msgstr ""
+
 #: core/remoteview.cpp:1076
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Compare the fingerprint with one obtained from your server administrator "
+"through a trusted channel. If it matches, save the key and continue "
+"connecting."
+msgstr ""
+
+#: core/remoteview.cpp:1078
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "Header of the connections list, the last time this connection was "
+#| "initiated"
+#| msgid "Last Connected"
+msgctxt "@action:button"
+msgid "Trust and Connect"
+msgstr "Paskutinis prisijungimas"
+
+#: core/remoteview.cpp:1114
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Įveskite SSH slaptažodį."
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1135
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Nepavyko paruošti SSH tunelio prievade %1."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1138
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH serveris nepasiekiamas"
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH serveris nepriėmė ryšio prievade %1."
 
-#: core/remoteview.cpp:1103
+#: core/remoteview.cpp:1141
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Įsitikinkite, kad SSH serveris veikia ir klausosi prievado %1."
 
-#: core/remoteview.cpp:1104
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1200,31 +1234,31 @@ msgid ""
 msgstr ""
 "Patikrinkite mazgo pavadinimą ir ar kompiuteris pasiekiamas iš šio tinklo."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Patikrinkite, ar jokia užkarda neblokuoja SSH ryšių."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1147
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH prisijungimas patyrė nesėkmę"
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH serveris nepriėmė prisijungimo prie kompiuterio."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH serveris nepriėmė prisijungimo, skirto „%1“."
 
-#: core/remoteview.cpp:1113
+#: core/remoteview.cpp:1151
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1232,7 +1266,7 @@ msgstr ""
 "Patikrinkite mazgo nuostatose SSH naudotojo vardą, o taip pat patikrinkite "
 "slaptažodį."
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1243,7 +1277,7 @@ msgstr ""
 "naudodami ssh-add ir įsitikinkite, kad serveryje jam suteiktos prieigos "
 "teisės."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1252,7 +1286,7 @@ msgstr ""
 "Jei SSH serveris neleidžia prisijungimo prie kompiuterio paskyros naudojant "
 "slaptažodį, tada nusistatykite ir paruoškite tapatybės nustatymą raktu."
 
-#: core/remoteview.cpp:1119
+#: core/remoteview.cpp:1157
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1260,7 +1294,7 @@ msgstr ""
 "Šiame kompiuteryje nepavyko atverti jokio laisvo vietinio prievado, skirto "
 "tuneliui."
 
-#: core/remoteview.cpp:1121
+#: core/remoteview.cpp:1159
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1270,19 +1304,83 @@ msgstr ""
 "Užverkite kitas programas, atveriančias daug tinklo ryšių, o tada bandykite "
 "dar kartą."
 
-#: core/sshtunnelthread.cpp:104
+#: core/remoteview.cpp:1164
+#, fuzzy, kde-format
+#| msgid "Host key verification failed"
+msgctxt "@title connection error"
+msgid "SSH host key verification failed"
+msgstr "Nepavyko patikrinti kompiuterio rakto."
+
+#: core/remoteview.cpp:1167
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgctxt "@info"
+msgid ""
+"Confirm the SSH host key fingerprint with the server administrator before "
+"connecting again."
+msgstr ""
+"Jei serverio liudijimas netikėtai pasikeitė, prieš jį priimdami, "
+"patvirtinkite pakeitimą pas serverio administratorių."
+
+#: core/sshtunnelthread.cpp:103
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "Klaida jungiantis prie %1: %2"
 
-#: core/sshtunnelthread.cpp:129
+#: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
+#, kde-format
+msgid "Could not read the SSH server's host key fingerprint."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:135
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key after confirmation. Verify the "
+"change with the server administrator."
+msgstr ""
+"Jei serverio liudijimas netikėtai pasikeitė, prieš jį priimdami, "
+"patvirtinkite pakeitimą pas serverio administratorių."
+
+#: core/sshtunnelthread.cpp:151
+#, kde-format
+msgid "Could not save the SSH host key to the known hosts file: %1"
+msgstr ""
+
+#: core/sshtunnelthread.cpp:161
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key than the one on record. Verify "
+"the change with the server administrator."
+msgstr ""
+"Jei serverio liudijimas netikėtai pasikeitė, prieš jį priimdami, "
+"patvirtinkite pakeitimą pas serverio administratorių."
+
+#: core/sshtunnelthread.cpp:164
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Could not connect to %1"
+msgid "Could not check the SSH host key: %1"
+msgstr "Nepavyko prisijungti prie %1"
+
+#: core/sshtunnelthread.cpp:230
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "Klaida nustatant tapatybę naudojant slaptažodį: %1"
 
-#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
-#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
-#: core/sshtunnelthread.cpp:181
+#: core/sshtunnelthread.cpp:236 core/sshtunnelthread.cpp:254
+#: core/sshtunnelthread.cpp:261 core/sshtunnelthread.cpp:269
+#: core/sshtunnelthread.cpp:282
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "Klaida kuriant tunelio lizdą"
@@ -1317,33 +1415,33 @@ msgstr "Prievadas:"
 msgid "Tunnel via loopback address"
 msgstr "Tunelis per kilpinio sujunginio adresą"
 
-#: floatingtoolbar.cpp:254
+#: floatingtoolbar.cpp:386
 #, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
 msgstr "Perkelti įrankių juostą"
 
-#: floatingtoolbar.cpp:264
+#: floatingtoolbar.cpp:396
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
 msgstr ""
 
-#: floatingtoolbar.cpp:265
+#: floatingtoolbar.cpp:397
 #, fuzzy, kde-format
 #| msgid "Bottom"
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "Apačioje"
 
-#: floatingtoolbar.cpp:266
+#: floatingtoolbar.cpp:398
 #, fuzzy, kde-format
 #| msgid "Left"
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "Kairėje"
 
-#: floatingtoolbar.cpp:267
+#: floatingtoolbar.cpp:399
 #, fuzzy, kde-format
 #| msgid "Right"
 msgctxt "@action:inmenu"
@@ -2981,7 +3079,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1420
+#: rdp/rdpsession.cpp:1424
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2997,7 +3095,7 @@ msgstr ""
 "Išdavė: %5\n"
 "Kontrolinis kodas: %6\n"
 
-#: rdp/rdpview.cpp:338
+#: rdp/rdpview.cpp:340
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
@@ -3005,14 +3103,14 @@ msgstr ""
 "Norint gauti prieigą prie tinklų sietuvo ir šio kompiuterio, reikia nurodyti "
 "naudotojo vardą ir slaptažodį."
 
-#: rdp/rdpview.cpp:339
+#: rdp/rdpview.cpp:341
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr ""
 "Prieigai prie šios sistemos reikia nurodyti naudotojo vardą ir slaptažodį."
 
-#: rdp/rdpview.cpp:345
+#: rdp/rdpview.cpp:347
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The credentials for “%1” were not accepted."
@@ -3020,7 +3118,7 @@ msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "Prisijungimo duomenys, skirti „%1“, nebuvo priimti."
 
-#: rdp/rdpview.cpp:387
+#: rdp/rdpview.cpp:389
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
@@ -3028,49 +3126,49 @@ msgstr ""
 "Norint gauti prieigą prie tinklų sietuvo %1, reikia nurodyti naudotojo vardą "
 "ir slaptažodį."
 
-#: rdp/rdpview.cpp:408
+#: rdp/rdpview.cpp:410
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Šio tinklų sietuvo liudijimas yra nežinomas. Ar norite tęsti?"
 
-#: rdp/rdpview.cpp:409
+#: rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Šios sistemos liudijimas yra nežinomas. Ar norite tęsti?"
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:412
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Patvirtinti liudijimą"
 
-#: rdp/rdpview.cpp:415 rdp/rdpview.cpp:447
+#: rdp/rdpview.cpp:417 rdp/rdpview.cpp:449
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Prisiminti šį liudijimą"
 
-#: rdp/rdpview.cpp:440
+#: rdp/rdpview.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Šio tinklų sietuvo liudijimas pasikeitė. Ar norite tęsti?"
 
-#: rdp/rdpview.cpp:441
+#: rdp/rdpview.cpp:443
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Šios sistemos liudijimas pasikeitė. Ar norite tęsti?"
 
-#: rdp/rdpview.cpp:442
+#: rdp/rdpview.cpp:444
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Liudijimas pasikeitė"
 
-#: rdp/rdpview.cpp:445
+#: rdp/rdpview.cpp:447
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3084,37 +3182,37 @@ msgstr ""
 "Naujas liudijimas:\n"
 "%2"
 
-#: rdp/rdpview.cpp:495
+#: rdp/rdpview.cpp:497
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "Prisijungimo duomenys, skirti „%1“, nebuvo priimti."
 
-#: rdp/rdpview.cpp:498
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr "Patikrinkite mazgo nuostatose RD tinklų sietuvo prisijungimo duomenis."
 
-#: rdp/rdpview.cpp:519
+#: rdp/rdpview.cpp:521
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "Ši paskyra negali prisijungti nuotoliniu būdu."
 
-#: rdp/rdpview.cpp:520
+#: rdp/rdpview.cpp:522
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "„%1“ negali prisijungti nuotoliniu būdu."
 
-#: rdp/rdpview.cpp:522 rdp/rdpview.cpp:616 rdp/rdpview.cpp:624
+#: rdp/rdpview.cpp:524 rdp/rdpview.cpp:618 rdp/rdpview.cpp:626
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "Prieiga negalima"
 
-#: rdp/rdpview.cpp:525
+#: rdp/rdpview.cpp:527
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
@@ -3122,14 +3220,14 @@ msgstr ""
 "Tinklų sietuvas ar nuotolinis kompiuteris atsisakė šio prisijungimo prie "
 "paskyros."
 
-#: rdp/rdpview.cpp:531
+#: rdp/rdpview.cpp:533
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr ""
 "Patikrinkite, ar paskyra nėra užrakinta, išjungta ir, ar vis dar tebegalioja."
 
-#: rdp/rdpview.cpp:533
+#: rdp/rdpview.cpp:535
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3140,7 +3238,7 @@ msgstr ""
 "nuotolinio darbalaukio naudotojų grupę, arba prisijunkite naudodami kitą "
 "paskyrą."
 
-#: rdp/rdpview.cpp:541
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
@@ -3148,13 +3246,13 @@ msgstr ""
 "Slaptažodis privalo būti pakeistas dar prieš tai, kai galima bus jį naudoti "
 "nuotoliniam prisijungimui."
 
-#: rdp/rdpview.cpp:542
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "Slaptažodis nebegalioja"
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:546
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3165,38 +3263,38 @@ msgstr ""
 "nuotoliniame kompiuteryje, arba paprašykite kompiuterio administratoriaus, "
 "kad atstatytų slaptažodį."
 
-#: rdp/rdpview.cpp:549
+#: rdp/rdpview.cpp:551
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "Nepavyko pasiekti Kerberos domeno valdiklio."
 
-#: rdp/rdpview.cpp:551
+#: rdp/rdpview.cpp:553
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "Patikrinkite domeną, kurį įvedėte prisijungdami."
 
-#: rdp/rdpview.cpp:552
+#: rdp/rdpview.cpp:554
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Prisijunkite prie domeno tinklo ar VPN."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "Šiuo pavadinimu nerastas joks IP adresas."
 
-#: rdp/rdpview.cpp:568
+#: rdp/rdpview.cpp:570
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr ""
 "Serveriui ir KRDC nepavyko sutarti dėl to, kokį saugumo protokolą naudoti."
 
-#: rdp/rdpview.cpp:571
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3206,7 +3304,7 @@ msgstr ""
 "Nepavyko prisijungti prie tinklų sietuvo paskyros, arba serveris ir KRDC "
 "nesutarė dėl saugumo protokolo."
 
-#: rdp/rdpview.cpp:575
+#: rdp/rdpview.cpp:577
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3216,7 +3314,7 @@ msgstr ""
 "Šiam mazgui NTLM yra išjungtas. Įjunkite jį mazgo nuostatose, nebent gali "
 "būti pasiektas domeno valdiklis."
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:580
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3226,7 +3324,7 @@ msgstr ""
 "Mazgo nuostatose nustatykite TLS saugumo lygį į „Bet koks“. Gali būti, kad "
 "serveris nepalaiko pasirinkto lygio."
 
-#: rdp/rdpview.cpp:582
+#: rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
@@ -3234,13 +3332,13 @@ msgstr ""
 "Serveris reikalauja tinklo lygmens tapatybės nustatymo (Network Level "
 "Authentication (NLA))."
 
-#: rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:585
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "Šiam mazgui saugumo nuostatose įjunkite NLA."
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:603
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3250,13 +3348,13 @@ msgstr ""
 "Patikrinkite šio mazgo RD tinklų sietuvo nuostatas. Gali būti, kad tinklų "
 "sietuvas „%1“ yra nepasiekiamas arba atmeta ryšį."
 
-#: rdp/rdpview.cpp:608
+#: rdp/rdpview.cpp:610
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "Nuotolinis kompiuteris neužbaigė seanso paleidimą laiku."
 
-#: rdp/rdpview.cpp:609
+#: rdp/rdpview.cpp:611
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3266,13 +3364,13 @@ msgstr ""
 "Gali būti, kad nuotolinis kompiuteris vis dar pasileidžia arba patiria "
 "didelį krūvį. Palaukite minutėlę, o tada bandykite prisijungti dar kartą."
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:617
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "Šis tinklų sietuvas neleidžia šiai paskyrai prisijungti prie „%1“."
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:620
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3281,7 +3379,7 @@ msgstr ""
 "Pabandykite visą kompiuterio pavadinimą. Gali būti, kad tinklų sietuvas "
 "pažįsta kompiuterį tik pagal tą pavadinimą."
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:621
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3291,13 +3389,13 @@ msgstr ""
 "Paprašykite tinklų sietuvo administratoriaus, kad prieigos teisių suteikimo "
 "ištekliams taisyklėse suteiktų šiai paskyrai ir kompiuteriui leidimą."
 
-#: rdp/rdpview.cpp:623
+#: rdp/rdpview.cpp:625
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "Tinklų sietuvas neleidžia šiam įrenginiui prisijungti."
 
-#: rdp/rdpview.cpp:625
+#: rdp/rdpview.cpp:627
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3307,13 +3405,13 @@ msgstr ""
 "Paprašykite tinklų sietuvo administratoriaus, kad patikrintų prieigos teisių "
 "suteikimo ryšiams taisykles."
 
-#: rdp/rdpview.cpp:628
+#: rdp/rdpview.cpp:630
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "Tinklų sietuvui nepavyko pasiekti „%1“."
 
-#: rdp/rdpview.cpp:630
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3323,49 +3421,49 @@ msgstr ""
 "Įsitikinkite, kad nuotolinis kompiuteris veikia ir kad tinklų sietuvas gali "
 "jį pasiekti pagal jo pavadinimą."
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:636
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "Jis priėmė ryšį, o tada atsisakė pradėti seansą."
 
-#: rdp/rdpview.cpp:635
+#: rdp/rdpview.cpp:637
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "Seanso atsisakyta"
 
-#: rdp/rdpview.cpp:639
+#: rdp/rdpview.cpp:641
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr "Serveris nepriėmė šiam mazgui pasirinktų parinkčių."
 
-#: rdp/rdpview.cpp:642
+#: rdp/rdpview.cpp:644
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "Administratorius arba kita programa atjungė šį seansą."
 
-#: rdp/rdpview.cpp:646
+#: rdp/rdpview.cpp:648
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "Administratorius atjungė šį seansą nuo kompiuterio paskyros."
 
-#: rdp/rdpview.cpp:650
+#: rdp/rdpview.cpp:652
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "Seansas buvo atjungtas nuo nuotolinio kompiuterio."
 
-#: rdp/rdpview.cpp:658
+#: rdp/rdpview.cpp:660
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr "Atsijungta, nes kažkas kitas prisijungė prie šio seanso."
 
-#: rdp/rdpview.cpp:659
+#: rdp/rdpview.cpp:661
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
@@ -3373,13 +3471,13 @@ msgstr ""
 "Prisijunkite iš naujo, kad susigrąžintumėte seansą. Tai atjungs kitą "
 "naudotoją."
 
-#: rdp/rdpview.cpp:664
+#: rdp/rdpview.cpp:666
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "Seansas buvo užbaigtas po to, kai pernelyg ilgą laiką buvo neveiklus."
 
-#: rdp/rdpview.cpp:665
+#: rdp/rdpview.cpp:667
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3389,14 +3487,14 @@ msgstr ""
 "Prisijunkite iš naujo norėdami tęsti. Neveiklumo laiko ribą nustato serverio "
 "administratorius."
 
-#: rdp/rdpview.cpp:680
+#: rdp/rdpview.cpp:682
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr ""
 "Nuotolinis kompiuteris pranešė apie problemą prisijungiant prie paskyros."
 
-#: rdp/rdpview.cpp:681
+#: rdp/rdpview.cpp:683
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3406,7 +3504,7 @@ msgstr ""
 "Patikrinkite, ar šis naudotojas gali prisijungti prie nuotolinio "
 "kompiuterio, ir ar seansas nėra užimtas."
 
-#: rdp/rdpview.cpp:1090
+#: rdp/rdpview.cpp:1167
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3671,7 +3769,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Atverti šiai virtualiai mašinai naują .vv failą."
 
-#: spice/spiceview.cpp:886
+#: spice/spiceview.cpp:891
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3681,18 +3779,18 @@ msgstr ""
 "Serveris atmetė ryšio faile esantį slaptažodį, kuris, galimai, nebegalioja. "
 "Atverkite naują failą arba įveskite slaptažodį."
 
-#: spice/spiceview.cpp:888
+#: spice/spiceview.cpp:893
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Norint prisijungti prie <b>%1</b>, reikia nustatyti tapatybę."
 
-#: spice/spiceview.cpp:958
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS išankstinis suderinimas patyrė nesėkmę."
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:964
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3702,13 +3800,13 @@ msgstr ""
 "Patikrinkite, ar serveris atskirame prievade priima tik TLS ir, ar jo "
 "liudijimas yra patikimas."
 
-#: spice/spiceview.cpp:962
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Serveris atmetė SPICE ryšį."
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:968
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3718,7 +3816,7 @@ msgstr ""
 "Patikrinkite, ar šis prievadas priklauso SPICE serveriui, naudojančiam "
 "suderinamą protokolo versiją."
 
-#: spice/spiceview.cpp:973
+#: spice/spiceview.cpp:978
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3888,24 +3986,24 @@ msgstr "Vidutinė kokybė (DSL, kabelis, greitas internetas)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Žema kokybė (modemas, ISDN, lėtas internetas)"
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Norint gauti prieigą prie kompiuterio, reikia nurodyti slaptažodį."
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Tapatybės nustatymas patyrė nesėkmę. Bandykite dar kartą."
 
-#: vnc/vncview.cpp:341
+#: vnc/vncview.cpp:365
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "VNC tapatybės patvirtinimas patyrė nesėkmę dėl per daug bandymų nustatyti "
 "tapatybę."
 
-#: vnc/vncview.cpp:344
+#: vnc/vncview.cpp:368
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3915,20 +4013,20 @@ msgstr ""
 "Palaukite kelias minutes. Serveris po keleto nesėkmingų bandymų tam tikrą "
 "laiką blokuoja prisijungimus prie kompiuterio paskyros."
 
-#: vnc/vncview.cpp:345
+#: vnc/vncview.cpp:369
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Tada prisijunkite dar kartą ir atidžiai įveskite slaptažodį."
 
-#: vnc/vncview.cpp:351
+#: vnc/vncview.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Serveris reikalauja tapatybės nustatymo metodo, kurio KRDC nepalaiko."
 
-#: vnc/vncview.cpp:353
+#: vnc/vncview.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -4314,9 +4412,6 @@ msgstr ""
 #~ msgstr "Neteisingas naudotojo vardas arba spaltažodis"
 
 #~ msgid "The host key verification has failed."
-#~ msgstr "Nepavyko patikrinti kompiuterio rakto."
-
-#~ msgid "Host key verification failed"
 #~ msgstr "Nepavyko patikrinti kompiuterio rakto."
 
 #~ msgid "Process error"

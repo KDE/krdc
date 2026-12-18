@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:00+0000\n"
+"POT-Creation-Date: 2026-12-18 01:03+0000\n"
 "PO-Revision-Date: 2026-07-05 16:39+0200\n"
 "Last-Translator: Karl Ove Hufthammer <karl@huftis.org>\n"
 "Language-Team: Norwegian Nynorsk <l10n-no@nuug.no>\n"
@@ -178,21 +178,21 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:57
+#: config/general.ui:187 core/remoteview.cpp:59
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Ctrl"
 msgstr "Til høgre"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:58
+#: config/general.ui:192 core/remoteview.cpp:60
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Alt"
 msgstr "Til høgre"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:59
+#: config/general.ui:197 core/remoteview.cpp:61
 #, fuzzy, kde-format
 #| msgid "Right"
 msgid "Right Meta"
@@ -1152,74 +1152,108 @@ msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
 
+#: core/remoteview.cpp:1069
+#, kde-format
+msgctxt "@title:window"
+msgid "Verify SSH Host Key"
+msgstr ""
+
+#: core/remoteview.cpp:1074
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The SSH server %1 on port %2 presented an unknown host key.\n"
+"\n"
+"Fingerprint: %3"
+msgstr ""
+
 #: core/remoteview.cpp:1076
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Compare the fingerprint with one obtained from your server administrator "
+"through a trusted channel. If it matches, save the key and continue "
+"connecting."
+msgstr ""
+
+#: core/remoteview.cpp:1078
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "Header of the connections list, the last time this connection was "
+#| "initiated"
+#| msgid "Last Connected"
+msgctxt "@action:button"
+msgid "Trust and Connect"
+msgstr "Siste kopla til"
+
+#: core/remoteview.cpp:1114
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Skriv inn SSH-passordet."
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1135
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1138
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr ""
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1103
+#: core/remoteview.cpp:1141
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1104
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1147
 #, fuzzy, kde-format
 #| msgid "SSH Tunnel failure"
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Feil ved SSH-tunell"
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr ""
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr ""
 
-#: core/remoteview.cpp:1113
+#: core/remoteview.cpp:1151
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1227,20 +1261,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteview.cpp:1119
+#: core/remoteview.cpp:1157
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteview.cpp:1121
+#: core/remoteview.cpp:1159
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1248,19 +1282,64 @@ msgid ""
 "again."
 msgstr ""
 
-#: core/sshtunnelthread.cpp:104
+#: core/remoteview.cpp:1164
+#, fuzzy, kde-format
+#| msgid "VNC authentication failed."
+msgctxt "@title connection error"
+msgid "SSH host key verification failed"
+msgstr "Feil ved VNC-brukargodkjenning."
+
+#: core/remoteview.cpp:1167
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Confirm the SSH host key fingerprint with the server administrator before "
+"connecting again."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:103
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "Klarte ikkje kopla til %1: %2"
 
-#: core/sshtunnelthread.cpp:129
+#: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
+#, kde-format
+msgid "Could not read the SSH server's host key fingerprint."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:135
+#, kde-format
+msgid ""
+"The SSH server presented a different host key after confirmation. Verify the "
+"change with the server administrator."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:151
+#, kde-format
+msgid "Could not save the SSH host key to the known hosts file: %1"
+msgstr ""
+
+#: core/sshtunnelthread.cpp:161
+#, kde-format
+msgid ""
+"The SSH server presented a different host key than the one on record. Verify "
+"the change with the server administrator."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:164
+#, fuzzy, kde-format
+#| msgid "Connected to %1"
+msgid "Could not check the SSH host key: %1"
+msgstr "Kopla til %1"
+
+#: core/sshtunnelthread.cpp:230
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "Feil ved brukargodkjenning med passord: %1"
 
-#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
-#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
-#: core/sshtunnelthread.cpp:181
+#: core/sshtunnelthread.cpp:236 core/sshtunnelthread.cpp:254
+#: core/sshtunnelthread.cpp:261 core/sshtunnelthread.cpp:269
+#: core/sshtunnelthread.cpp:282
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "Klarte ikkje oppretta tunell-socket"
@@ -1295,34 +1374,34 @@ msgstr "Portnummer:"
 msgid "Tunnel via loopback address"
 msgstr "Tunell via loopback-adresse"
 
-#: floatingtoolbar.cpp:254
+#: floatingtoolbar.cpp:386
 #, fuzzy, kde-format
 #| msgid "Remote View Toolbar"
 msgctxt "@title:menu"
 msgid "Move Toolbar"
 msgstr "Verktøylinje for fjernvising"
 
-#: floatingtoolbar.cpp:264
+#: floatingtoolbar.cpp:396
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
 msgstr ""
 
-#: floatingtoolbar.cpp:265
+#: floatingtoolbar.cpp:397
 #, fuzzy, kde-format
 #| msgid "Bottom"
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "Nede"
 
-#: floatingtoolbar.cpp:266
+#: floatingtoolbar.cpp:398
 #, fuzzy, kde-format
 #| msgid "Left"
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "Til venstre"
 
-#: floatingtoolbar.cpp:267
+#: floatingtoolbar.cpp:399
 #, fuzzy, kde-format
 #| msgid "Right"
 msgctxt "@action:inmenu"
@@ -2929,7 +3008,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1420
+#: rdp/rdpsession.cpp:1424
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2940,75 +3019,75 @@ msgid ""
 "Fingerprint: %6\n"
 msgstr ""
 
-#: rdp/rdpview.cpp:338
+#: rdp/rdpview.cpp:340
 #, fuzzy, kde-format
 #| msgid "Access to the system requires a password."
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "Du må oppgje passord for å få tilgang til dette systemet."
 
-#: rdp/rdpview.cpp:339
+#: rdp/rdpview.cpp:341
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr ""
 
-#: rdp/rdpview.cpp:345
+#: rdp/rdpview.cpp:347
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr ""
 
-#: rdp/rdpview.cpp:387
+#: rdp/rdpview.cpp:389
 #, fuzzy, kde-format
 #| msgid "Access to the system requires a password."
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Du må oppgje passord for å få tilgang til dette systemet."
 
-#: rdp/rdpview.cpp:408
+#: rdp/rdpview.cpp:410
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:409
+#: rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:412
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr ""
 
-#: rdp/rdpview.cpp:415 rdp/rdpview.cpp:447
+#: rdp/rdpview.cpp:417 rdp/rdpview.cpp:449
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr ""
 
-#: rdp/rdpview.cpp:440
+#: rdp/rdpview.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:441
+#: rdp/rdpview.cpp:443
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:442
+#: rdp/rdpview.cpp:444
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr ""
 
-#: rdp/rdpview.cpp:445
+#: rdp/rdpview.cpp:447
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3018,49 +3097,49 @@ msgid ""
 "%2"
 msgstr ""
 
-#: rdp/rdpview.cpp:495
+#: rdp/rdpview.cpp:497
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr ""
 
-#: rdp/rdpview.cpp:498
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr ""
 
-#: rdp/rdpview.cpp:519
+#: rdp/rdpview.cpp:521
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:520
+#: rdp/rdpview.cpp:522
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:522 rdp/rdpview.cpp:616 rdp/rdpview.cpp:624
+#: rdp/rdpview.cpp:524 rdp/rdpview.cpp:618 rdp/rdpview.cpp:626
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr ""
 
-#: rdp/rdpview.cpp:525
+#: rdp/rdpview.cpp:527
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr ""
 
-#: rdp/rdpview.cpp:531
+#: rdp/rdpview.cpp:533
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr ""
 
-#: rdp/rdpview.cpp:533
+#: rdp/rdpview.cpp:535
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3068,19 +3147,19 @@ msgid ""
 "Remote Desktop Users group, or log in with a different account."
 msgstr ""
 
-#: rdp/rdpview.cpp:541
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:542
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr ""
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:546
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3088,37 +3167,37 @@ msgid ""
 "administrator to reset it."
 msgstr ""
 
-#: rdp/rdpview.cpp:549
+#: rdp/rdpview.cpp:551
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:551
+#: rdp/rdpview.cpp:553
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr ""
 
-#: rdp/rdpview.cpp:552
+#: rdp/rdpview.cpp:554
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr ""
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr ""
 
-#: rdp/rdpview.cpp:568
+#: rdp/rdpview.cpp:570
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:571
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3126,7 +3205,7 @@ msgid ""
 "a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:575
+#: rdp/rdpview.cpp:577
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3134,7 +3213,7 @@ msgid ""
 "domain controller can be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:580
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3142,19 +3221,19 @@ msgid ""
 "support the level selected."
 msgstr ""
 
-#: rdp/rdpview.cpp:582
+#: rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr ""
 
-#: rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:585
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:603
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3162,13 +3241,13 @@ msgid ""
 "unreachable or reject the connection."
 msgstr ""
 
-#: rdp/rdpview.cpp:608
+#: rdp/rdpview.cpp:610
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr ""
 
-#: rdp/rdpview.cpp:609
+#: rdp/rdpview.cpp:611
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3176,20 +3255,20 @@ msgid ""
 "minute, then connect again."
 msgstr ""
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:617
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr ""
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:620
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
 msgstr ""
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:621
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3197,13 +3276,13 @@ msgid ""
 "its resource authorization policy."
 msgstr ""
 
-#: rdp/rdpview.cpp:623
+#: rdp/rdpview.cpp:625
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr ""
 
-#: rdp/rdpview.cpp:625
+#: rdp/rdpview.cpp:627
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3211,13 +3290,13 @@ msgid ""
 "policy."
 msgstr ""
 
-#: rdp/rdpview.cpp:628
+#: rdp/rdpview.cpp:630
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr ""
 
-#: rdp/rdpview.cpp:630
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3225,62 +3304,62 @@ msgid ""
 "by this name."
 msgstr ""
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:636
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr ""
 
-#: rdp/rdpview.cpp:635
+#: rdp/rdpview.cpp:637
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "Økter"
 
-#: rdp/rdpview.cpp:639
+#: rdp/rdpview.cpp:641
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:642
+#: rdp/rdpview.cpp:644
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr ""
 
-#: rdp/rdpview.cpp:646
+#: rdp/rdpview.cpp:648
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr ""
 
-#: rdp/rdpview.cpp:650
+#: rdp/rdpview.cpp:652
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr ""
 
-#: rdp/rdpview.cpp:658
+#: rdp/rdpview.cpp:660
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr ""
 
-#: rdp/rdpview.cpp:659
+#: rdp/rdpview.cpp:661
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr ""
 
-#: rdp/rdpview.cpp:664
+#: rdp/rdpview.cpp:666
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr ""
 
-#: rdp/rdpview.cpp:665
+#: rdp/rdpview.cpp:667
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3288,13 +3367,13 @@ msgid ""
 "the server."
 msgstr ""
 
-#: rdp/rdpview.cpp:680
+#: rdp/rdpview.cpp:682
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr ""
 
-#: rdp/rdpview.cpp:681
+#: rdp/rdpview.cpp:683
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3302,7 +3381,7 @@ msgid ""
 "is not busy."
 msgstr ""
 
-#: rdp/rdpview.cpp:1090
+#: rdp/rdpview.cpp:1167
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3556,7 +3635,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr ""
 
-#: spice/spiceview.cpp:886
+#: spice/spiceview.cpp:891
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3564,18 +3643,18 @@ msgid ""
 "expired. Open a new file, or enter the password."
 msgstr ""
 
-#: spice/spiceview.cpp:888
+#: spice/spiceview.cpp:893
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr ""
 
-#: spice/spiceview.cpp:958
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr ""
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:964
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3583,14 +3662,14 @@ msgid ""
 "certificate is trusted."
 msgstr ""
 
-#: spice/spiceview.cpp:962
+#: spice/spiceview.cpp:967
 #, fuzzy, kde-format
 #| msgid "VNC server closed connection."
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "VNC-tenaren avslutta sambandet."
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:968
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3598,7 +3677,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: spice/spiceview.cpp:973
+#: spice/spiceview.cpp:978
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3764,23 +3843,23 @@ msgstr "Mellomkvalitet (DSL, kabel, raskt Internett)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Låg kvalitet (modem, ISDN, tregt Internett)"
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Du må oppgje passord for å få tilgang til dette systemet."
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Feil ved brukargodkjenning. Prøv på nytt."
 
-#: vnc/vncview.cpp:341
+#: vnc/vncview.cpp:365
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "Feil ved VNC-brukargodkjenning på grunn av for mange godkjenningsforsøk."
 
-#: vnc/vncview.cpp:344
+#: vnc/vncview.cpp:368
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3788,20 +3867,20 @@ msgid ""
 "failed attempts."
 msgstr ""
 
-#: vnc/vncview.cpp:345
+#: vnc/vncview.cpp:369
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr ""
 
-#: vnc/vncview.cpp:351
+#: vnc/vncview.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr ""
 
-#: vnc/vncview.cpp:353
+#: vnc/vncview.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid ""

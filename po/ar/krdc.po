@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 01:00+0000\n"
-"PO-Revision-Date: 2026-12-10 09:59+0400\n"
+"POT-Creation-Date: 2026-12-18 01:03+0000\n"
+"PO-Revision-Date: 2026-12-17 10:57+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -63,12 +63,14 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"عندما يُفقد الاتصال أو يُعاد تشغيل الحاسوب البعيد، استمر في محاولة الاتصال "
+"مجددًا حتى يعود. يمكن لكل مضيف تجاوز هذا في إعداداته."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "أعد الاتصال آليًا عند فقد الاتصال"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -163,6 +165,8 @@ msgid ""
 "While the remote desktop has focus, every key goes to it, including "
 "shortcuts such as Alt+Tab."
 msgstr ""
+"بينما يكون سطح المكتب البعيد ذا التركيز، يذهب كل مفتاح إليه، بما في ذلك "
+"الاختصارات مثل Alt+Tab."
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
 #: config/general.ui:173
@@ -172,31 +176,28 @@ msgstr "مفتاح المضيف:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Press this key to use the next shortcut on this computer. Combined with "
-#| "other keys it works as normal."
+#, kde-format
 msgid ""
 "Tap this key to switch the keyboard between the remote desktop and this "
 "computer. Combined with other keys it works as normal."
 msgstr ""
-"اضغط هذا المفتاح لاستخدام الاختصار التالي على هذا الحاسوب. عند دمجه مع "
-"مفاتيح أخرى يعمل كالمعتاد."
+"انقر هذا المفتاح لتبديل لوحة المفاتيح بين سطح المكتب البعيد وهذا الحاسوب. "
+"عند دمجه مع مفاتيح أخرى يعمل كالمعتاد."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:57
+#: config/general.ui:187 core/remoteview.cpp:59
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Ctrl اليمين"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:58
+#: config/general.ui:192 core/remoteview.cpp:60
 #, kde-format
 msgid "Right Alt"
 msgstr "Alt اليمين"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:59
+#: config/general.ui:197 core/remoteview.cpp:61
 #, kde-format
 msgid "Right Meta"
 msgstr "Meta اليمين"
@@ -402,7 +403,7 @@ msgstr "معلومات"
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "أ&عد الاتصال آليًا"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
@@ -411,6 +412,8 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"استمر في محاولة الاتصال مجددًا كلما فُقد الاتصال بهذا المضيف، مع فترات انتظار "
+"أطول بين المحاولات. يُحفظ في إعدادات هذا المضيف."
 
 #: connectionstatuswidget.cpp:233
 #, kde-format
@@ -443,59 +446,52 @@ msgid "&Cancel"
 msgstr "أل&غِ"
 
 #: connectionstatuswidget.cpp:362
-#, fuzzy, kde-format
-#| msgctxt "@info diagnostic timeline"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "يتصل بـ %1"
+msgstr "إعادة الاتصال آليًا خلال %1 ث"
 
 #: connectionstatuswidget.cpp:388
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "يعيد الاتصال"
+msgstr "إعادة الاتصال آليًا"
 
 #: connectionstatuswidget.cpp:396
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "يحضر الاتصال بـ %1"
+msgstr "محاولة إعادة الاتصال الآلية %1"
 
 #: connectionstatuswidget.cpp:397
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "يتصل بـ %1"
+msgstr "إعادة الاتصال بـ %1"
 
 #: connectionstatuswidget.cpp:408
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "إعادة الاتصال خلال %1 ثانية…"
+msgstr[1] "إعادة الاتصال خلال ثانية واحدة…"
+msgstr[2] "إعادة الاتصال خلال ثانيتين…"
+msgstr[3] "إعادة الاتصال خلال %1 ثوانٍ…"
+msgstr[4] "إعادة الاتصال خلال %1 ثانية…"
+msgstr[5] "إعادة الاتصال خلال %1 ثانية…"
 
 #: connectionstatuswidget.cpp:410
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "لم تفشل أي محاولة حتى الآن."
+msgstr[1] "فشلت محاولة واحدة حتى الآن."
+msgstr[2] "فشلت محاولتان حتى الآن."
+msgstr[3] "فشلت %1 محاولات حتى الآن."
+msgstr[4] "فشلت %1 محاولة حتى الآن."
+msgstr[5] "فشلت %1 محاولة حتى الآن."
 
 #: connectionstatuswidget.cpp:440
 #, kde-format
@@ -678,20 +674,16 @@ msgid "Could not connect to %1"
 msgstr "تعذّر الاتصال بـ %1"
 
 #: connectionstatuswidget.cpp:793
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Reconnect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "أ&عد الاتصال"
+msgstr "أعد الاتصال &الآن"
 
 #: connectionstatuswidget.cpp:795
-#, fuzzy, kde-format
-#| msgctxt "@info connection step"
-#| msgid "Reconnecting"
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "يعيد الاتصال"
+msgstr "أ&وقف إعادة الاتصال"
 
 #: connectionstatuswidget.cpp:796
 #, kde-format
@@ -700,6 +692,8 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"أوقف محاولة إعادة الاتصال بعد هذا الخطأ. يستمر المضيف في إعادة الاتصال آليًا "
+"في المرة التالية."
 
 #: connectionstatuswidget.cpp:798
 #, kde-format
@@ -735,7 +729,7 @@ msgstr "أ&غلق اللسان"
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "أُوقفت إعادة الاتصال الآلية"
 
 #: connectionstatuswidget.cpp:856
 #, kde-format
@@ -1112,7 +1106,7 @@ msgstr "ال&عنوان:"
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "أعد الا&تصال آليًا عند فقد الاتصال"
 
 #: core/hostpreferences.cpp:405
 #, kde-format
@@ -1122,6 +1116,8 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"عندما يُفقد الاتصال بهذا المضيف أو يُعاد تشغيل الحاسوب البعيد، استمر في محاولة "
+"الاتصال مجددًا حتى يعود. دون تغيير هنا، يتبع هذا الإعداد العام."
 
 #: core/hostpreferences.cpp:414
 #, kde-format
@@ -1142,86 +1138,119 @@ msgstr "الجلسات"
 
 #. i18n: ectx: label, entry (HostKey), group (General)
 #: core/krdc.kcfg:31
-#, fuzzy, kde-format
-#| msgid "Key that releases the keyboard from the remote desktop."
+#, kde-format
 msgid ""
 "Key that switches the keyboard between the remote desktop and this computer."
-msgstr "المفتاح الذي يحرّر لوحة المفاتيح من سطح المكتب البعيد."
+msgstr "المفتاح الذي يبدّل لوحة المفاتيح بين سطح المكتب البعيد وهذا الحاسوب."
 
 #. i18n: ectx: label, entry (AutoReconnect), group (General)
 #: core/krdc.kcfg:47
 #, kde-format
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
+msgstr "أعد الاتصال آليًا عند فقد الاتصال. يمكن للمضيفين تجاوزه."
+
+#: core/remoteview.cpp:1069
+#, kde-format
+msgctxt "@title:window"
+msgid "Verify SSH Host Key"
+msgstr ""
+
+#: core/remoteview.cpp:1074
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The SSH server %1 on port %2 presented an unknown host key.\n"
+"\n"
+"Fingerprint: %3"
 msgstr ""
 
 #: core/remoteview.cpp:1076
 #, kde-format
+msgctxt "@info"
+msgid ""
+"Compare the fingerprint with one obtained from your server administrator "
+"through a trusted channel. If it matches, save the key and continue "
+"connecting."
+msgstr ""
+
+#: core/remoteview.cpp:1078
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "Header of the connections list, the last time this connection was "
+#| "initiated"
+#| msgid "Last Connected"
+msgctxt "@action:button"
+msgid "Trust and Connect"
+msgstr "أخر اتصال"
+
+#: core/remoteview.cpp:1114
+#, kde-format
 msgid "Please enter the SSH password."
 msgstr "الرجاء إدخال كلمة السر SSH."
 
-#: core/remoteview.cpp:1097
+#: core/remoteview.cpp:1135
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "تعذر إعداد نفق SSH على المنفذ %1."
 
-#: core/remoteview.cpp:1100
+#: core/remoteview.cpp:1138
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "خادم SSH غير قابل للوصول"
 
-#: core/remoteview.cpp:1101
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "لم يقبل خادم SSH اتصالا على المنفذ %1."
 
-#: core/remoteview.cpp:1103
+#: core/remoteview.cpp:1141
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "تأكد من أن خادم SSH قيد التشغيل ويستمع على المنفذ %1."
 
-#: core/remoteview.cpp:1104
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "تحقق من اسم المضيف، ومن أن الحاسوب قابل للوصول من هذه الشبكة."
 
-#: core/remoteview.cpp:1105
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "تحقق من أن أيا من الجدر النارية لا يحجب اتصالات SSH."
 
-#: core/remoteview.cpp:1109
+#: core/remoteview.cpp:1147
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "فشل تسجيل الدخول عبر SSH"
 
-#: core/remoteview.cpp:1110
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "لم يقبل خادم SSH تسجيل الدخول."
 
-#: core/remoteview.cpp:1111
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "لم يقبل خادم SSH تسجيل الدخول لـ «%1»."
 
-#: core/remoteview.cpp:1113
+#: core/remoteview.cpp:1151
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "تحقق من اسم مستخدم SSH في إعدادات المضيف، ومن كلمة السر."
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1231,7 +1260,7 @@ msgstr ""
 "إذا كنت تستخدم استيثاق المفتاح، فأضف المفتاح إلى وكيل SSH لديك باستخدام ssh-"
 "add، وتأكد من أنه مصرح به على الخادم."
 
-#: core/remoteview.cpp:1115
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1239,13 +1268,13 @@ msgid ""
 msgstr ""
 "إذا كان خادم SSH لا يسمح بتسجيل الدخول بكلمة السر، فأعد استيثاق المفتاح."
 
-#: core/remoteview.cpp:1119
+#: core/remoteview.cpp:1157
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr "تعذر فتح منفذ محلي حر للنفق على هذا الحاسوب."
 
-#: core/remoteview.cpp:1121
+#: core/remoteview.cpp:1159
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1253,19 +1282,80 @@ msgid ""
 "again."
 msgstr "أغلق التطبيقات الأخرى التي تفتح اتصالات شبكة كثيرة، ثم اتصل مجددًا."
 
-#: core/sshtunnelthread.cpp:104
+#: core/remoteview.cpp:1164
+#, fuzzy, kde-format
+#| msgid "Host key verification failed"
+msgctxt "@title connection error"
+msgid "SSH host key verification failed"
+msgstr "التأكد من مفتاح المضيف فشل"
+
+#: core/remoteview.cpp:1167
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgctxt "@info"
+msgid ""
+"Confirm the SSH host key fingerprint with the server administrator before "
+"connecting again."
+msgstr ""
+"إذا تغيرت شهادة الخادم بشكل غير متوقع، فأكد التغيير مع مدير الخادم قبل قبوله."
+
+#: core/sshtunnelthread.cpp:103
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "خطأ في  الاتّصال ب%1: %2"
 
-#: core/sshtunnelthread.cpp:129
+#: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
+#, kde-format
+msgid "Could not read the SSH server's host key fingerprint."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:135
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key after confirmation. Verify the "
+"change with the server administrator."
+msgstr ""
+"إذا تغيرت شهادة الخادم بشكل غير متوقع، فأكد التغيير مع مدير الخادم قبل قبوله."
+
+#: core/sshtunnelthread.cpp:151
+#, kde-format
+msgid "Could not save the SSH host key to the known hosts file: %1"
+msgstr ""
+
+#: core/sshtunnelthread.cpp:161
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key than the one on record. Verify "
+"the change with the server administrator."
+msgstr ""
+"إذا تغيرت شهادة الخادم بشكل غير متوقع، فأكد التغيير مع مدير الخادم قبل قبوله."
+
+#: core/sshtunnelthread.cpp:164
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Could not connect to %1"
+msgid "Could not check the SSH host key: %1"
+msgstr "تعذّر الاتصال بـ %1"
+
+#: core/sshtunnelthread.cpp:230
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "خطأ في الاستيثاق بكلمة السر: %1"
 
-#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
-#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
-#: core/sshtunnelthread.cpp:181
+#: core/sshtunnelthread.cpp:236 core/sshtunnelthread.cpp:254
+#: core/sshtunnelthread.cpp:261 core/sshtunnelthread.cpp:269
+#: core/sshtunnelthread.cpp:282
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "خطأ في إنشاء قابس النفق"
@@ -1300,31 +1390,31 @@ msgstr "المنفذ:"
 msgid "Tunnel via loopback address"
 msgstr "النفق عبر عنوان الاسترجاع"
 
-#: floatingtoolbar.cpp:254
+#: floatingtoolbar.cpp:386
 #, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
 msgstr "انقل شريط الأدوات"
 
-#: floatingtoolbar.cpp:264
+#: floatingtoolbar.cpp:396
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
 msgstr "أ&على"
 
-#: floatingtoolbar.cpp:265
+#: floatingtoolbar.cpp:397
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "أ&سفل"
 
-#: floatingtoolbar.cpp:266
+#: floatingtoolbar.cpp:398
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "&يسار"
 
-#: floatingtoolbar.cpp:267
+#: floatingtoolbar.cpp:399
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
@@ -1457,21 +1547,16 @@ msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
 #: mainwindow.cpp:186
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "In a remote desktop session, the shortcut goes to the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
-msgstr "في جلسة سطح مكتب بعيد، يذهب الاختصار إلى سطح المكتب البعيد."
+msgstr "بينما يكون سطح المكتب البعيد ذا التركيز، يذهب الاختصار إليه."
 
 #: mainwindow.cpp:187
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-#| msgid "In a remote desktop session, press %1 first."
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
-msgstr "في جلسة سطح مكتب بعيد، اضغط %1 أولًا."
+msgstr "بينما يكون سطح المكتب البعيد ذا التركيز، انقر %1 أولًا."
 
 #: mainwindow.cpp:299
 #, kde-format
@@ -1616,14 +1701,12 @@ msgid "Zoom"
 msgstr "تكبير"
 
 #: mainwindow.cpp:507
-#, fuzzy, kde-format
-#| msgid "Send Shortcuts to Remote Desktop"
+#, kde-format
 msgid "Send Keyboard to Remote Desktop"
-msgstr "أرسل الاختصارات إلى سطح المكتب البعيد"
+msgstr "أرسل لوحة المفاتيح إلى سطح المكتب البعيد"
 
 #: mainwindow.cpp:508
-#, fuzzy, kde-format
-#| msgid "Keyboard"
+#, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "لوحة المفاتيح"
@@ -1769,59 +1852,43 @@ msgid "Full Screen"
 msgstr "ملء الشاشة"
 
 #: mainwindow.cpp:1277
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Keyboard released for one shortcut. Click the remote desktop to cancel."
+#, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
-msgstr "حُرّرت لوحة المفاتيح لاختصار واحد. انقر سطح المكتب البعيد للإلغاء."
+msgstr ""
+"تذهب المفاتيح إلى هذا الحاسوب. انقر سطح المكتب البعيد لإرسال المفاتيح إليه."
 
 #: mainwindow.cpp:1279
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Keyboard released for one shortcut. Press %1 or click the remote desktop "
-#| "to cancel."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
 "Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
 "it."
 msgstr ""
-"حُرّرت لوحة المفاتيح لاختصار واحد. اضغط %1 أو انقر سطح المكتب البعيد للإلغاء."
+"تذهب المفاتيح إلى هذا الحاسوب. انقر %1 أو انقر سطح المكتب البعيد لإرسال "
+"المفاتيح إليه."
 
 #: mainwindow.cpp:1287
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
-"تذهب الاختصارات إلى سطح المكتب البعيد. انقر لاستخدام أحدها على هذا الحاسوب."
+"تذهب المفاتيح إلى سطح المكتب البعيد. انقر %1 لاستخدامها على هذا الحاسوب."
 
 #: mainwindow.cpp:1294
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click or press %1 to use one on this "
-#| "computer."
+#, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
-"تذهب الاختصارات إلى سطح المكتب البعيد. انقر أو اضغط %1 لاستخدام أحدها على "
-"هذا الحاسوب."
+"تذهب المفاتيح إلى سطح المكتب البعيد. اضغط %1 لاستخدامها على هذا الحاسوب."
 
 #: mainwindow.cpp:1296
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid ""
-#| "Shortcuts go to the remote desktop. Click to use one on this computer."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
-"تذهب الاختصارات إلى سطح المكتب البعيد. انقر لاستخدام أحدها على هذا الحاسوب."
+"تذهب المفاتيح إلى سطح المكتب البعيد. انقر خارجه لاستخدامها على هذا الحاسوب."
 
 #: mainwindow.cpp:1547
 #, kde-format
@@ -1921,20 +1988,16 @@ msgid "&Close Tab"
 msgstr "أ&غلق اللسان"
 
 #: mainwindow.cpp:1862
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Shortcuts go to the remote desktop."
+#, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
-msgstr "تذهب الاختصارات إلى سطح المكتب البعيد."
+msgstr "اكتب أو انقر لإرسال المفاتيح إلى سطح المكتب البعيد."
 
 #: mainwindow.cpp:1863
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Shortcuts go to the remote desktop."
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
-msgstr "تذهب الاختصارات إلى سطح المكتب البعيد."
+msgstr "انقر %1 أو اكتب أو انقر لإرسال المفاتيح إلى سطح المكتب البعيد."
 
 #: mainwindow.cpp:1936
 #, kde-format
@@ -2000,13 +2063,14 @@ msgstr ""
 "فيها اللصق"
 
 #: mainwindow.cpp:2088
-#, fuzzy, kde-format
-#| msgid "Shortcuts are sent to the remote desktop while it has focus."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid ""
 "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
 "while it has focus"
-msgstr "تُرسَل الاختصارات إلى سطح المكتب البعيد عندما يكون التركيز عليه."
+msgstr ""
+"يرسل كل مفتاح، بما في ذلك الاختصارات مثل Alt+Tab، إلى سطح المكتب البعيد "
+"أثناء امتلاكه التركيز"
 
 #: mainwindow.cpp:2111
 #, kde-format
@@ -2951,7 +3015,7 @@ msgstr ""
 "كيربيروس. قد تُرسَل أسماء تسجيل الدخول لسطح المكتب والبوابة إلى ذلك النطاق. "
 "اتركه دون تحديد إذا كان النطاق المبدئي غير مرتبط بهذا الاتصال."
 
-#: rdp/rdpsession.cpp:1420
+#: rdp/rdpsession.cpp:1424
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2967,19 +3031,19 @@ msgstr ""
 "المُصدر: %5\n"
 "بصمة الإصبع: %6\n"
 
-#: rdp/rdpview.cpp:338
+#: rdp/rdpview.cpp:340
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "يتطلب الوصول إلى البوابة وهذا النظام اسم مستخدم وكلمة سر."
 
-#: rdp/rdpview.cpp:339
+#: rdp/rdpview.cpp:341
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "يتطلب الوصول إلى هذا النظام اسم مستخدم وكلمة سر."
 
-#: rdp/rdpview.cpp:345
+#: rdp/rdpview.cpp:347
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The credentials for “%1” were not accepted."
@@ -2987,55 +3051,55 @@ msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "لم تُقبل بيانات اعتماد «%1»."
 
-#: rdp/rdpview.cpp:387
+#: rdp/rdpview.cpp:389
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "يتطلب الوصول إلى البوابة %1 اسم مستخدم وكلمة سر."
 
-#: rdp/rdpview.cpp:408
+#: rdp/rdpview.cpp:410
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "شهادة هذه البوابة غير معروفة. هل تريد المتابعة؟"
 
-#: rdp/rdpview.cpp:409
+#: rdp/rdpview.cpp:411
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "الشهادة لهذا النظام غير معروفة. هل ترغب في الاستمرار؟"
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:412
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "تحقق صحة الشهادة"
 
-#: rdp/rdpview.cpp:415 rdp/rdpview.cpp:447
+#: rdp/rdpview.cpp:417 rdp/rdpview.cpp:449
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "تذكر هذه الشهادة"
 
-#: rdp/rdpview.cpp:440
+#: rdp/rdpview.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "تغيّرت شهادة هذه البوابة. هل تريد المتابعة؟"
 
-#: rdp/rdpview.cpp:441
+#: rdp/rdpview.cpp:443
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "تغيرت الشهادة لهذا النظام. هل ترغب في الاستمرار؟"
 
-#: rdp/rdpview.cpp:442
+#: rdp/rdpview.cpp:444
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "تغيرت الشهادة"
 
-#: rdp/rdpview.cpp:445
+#: rdp/rdpview.cpp:447
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3049,49 +3113,49 @@ msgstr ""
 "الشهادة الجديدة:\n"
 "%2"
 
-#: rdp/rdpview.cpp:495
+#: rdp/rdpview.cpp:497
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "لم تُقبل بيانات اعتماد «%1»."
 
-#: rdp/rdpview.cpp:498
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr "تحقق من بيانات اعتماد بوابة سطح المكتب البعيد في إعدادات المضيف."
 
-#: rdp/rdpview.cpp:519
+#: rdp/rdpview.cpp:521
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "قد لا يُسمح لهذا الحساب بتسجيل الدخول عن بُعد."
 
-#: rdp/rdpview.cpp:520
+#: rdp/rdpview.cpp:522
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "قد لا يُسمح لـ«%1» بتسجيل الدخول عن بُعد."
 
-#: rdp/rdpview.cpp:522 rdp/rdpview.cpp:616 rdp/rdpview.cpp:624
+#: rdp/rdpview.cpp:524 rdp/rdpview.cpp:618 rdp/rdpview.cpp:626
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "رُفض النّفاذ"
 
-#: rdp/rdpview.cpp:525
+#: rdp/rdpview.cpp:527
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr "رفضت البوابة أو الحاسوب البعيد هذا الدخول."
 
-#: rdp/rdpview.cpp:531
+#: rdp/rdpview.cpp:533
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr "تحقق مما إذا كان الحساب مقفلًا أو معطّلًا أو منتهي الصلاحية."
 
-#: rdp/rdpview.cpp:533
+#: rdp/rdpview.cpp:535
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3101,19 +3165,19 @@ msgstr ""
 "اطلب من مدير الحاسوب البعيد إضافة الحساب إلى مجموعة مستخدمي سطح المكتب "
 "البعيد، أو سجّل الدخول بحساب آخر."
 
-#: rdp/rdpview.cpp:541
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr "يجب تغيير كلمة السر قبل استخدامها لتسجيل الدخول عن بُعد."
 
-#: rdp/rdpview.cpp:542
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "انتهت صلاحية كلمة السر"
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:546
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3123,37 +3187,37 @@ msgstr ""
 "غيّر كلمة السر بتسجيل الدخول محليًا على الحاسوب البعيد، أو اطلب من مديره إعادة "
 "تعيينها."
 
-#: rdp/rdpview.cpp:549
+#: rdp/rdpview.cpp:551
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "تعذّر الوصول إلى متحكم نطاق Kerberos."
 
-#: rdp/rdpview.cpp:551
+#: rdp/rdpview.cpp:553
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "تحقق من النطاق الذي أدخلته عند تسجيل الدخول."
 
-#: rdp/rdpview.cpp:552
+#: rdp/rdpview.cpp:554
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "اتصل بشبكة النطاق أو شبكته الافتراضية الخاصة."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:322
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "لم يُعثر على عنوان IP لهذا الاسم."
 
-#: rdp/rdpview.cpp:568
+#: rdp/rdpview.cpp:570
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr "تعذّر على الخادم وKRDC الاتفاق على بروتوكول أمان."
 
-#: rdp/rdpview.cpp:571
+#: rdp/rdpview.cpp:573
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3161,7 +3225,7 @@ msgid ""
 "a security protocol."
 msgstr "فشل الدخول إلى البوابة، أو لم يتفق الخادم و كردس على بروتوكول أمان."
 
-#: rdp/rdpview.cpp:575
+#: rdp/rdpview.cpp:577
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3171,7 +3235,7 @@ msgstr ""
 "NTLM معطّل لهذا المضيف. شغّله في إعدادات المضيف ما لم يكن وحدة تحكم النطاق "
 "قابلة للوصول."
 
-#: rdp/rdpview.cpp:578
+#: rdp/rdpview.cpp:580
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3181,19 +3245,19 @@ msgstr ""
 "اضبط مستوى أمان TLS في إعدادات المضيف على «أي». قد لا يدعم الخادم المستوى "
 "المحدد."
 
-#: rdp/rdpview.cpp:582
+#: rdp/rdpview.cpp:584
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr "يتطلب الخادم الاستيثاق على مستوى الشبكة (NLA)."
 
-#: rdp/rdpview.cpp:583
+#: rdp/rdpview.cpp:585
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "فعّل NLA في إعدادات الأمان لهذا المضيف."
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:603
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3203,13 +3267,13 @@ msgstr ""
 "تحقق من إعدادات بوابة سطح المكتب البعيد لهذا المضيف. قد تكون البوابة «%1» "
 "غير قابلة للوصول أو ترفض الاتصال."
 
-#: rdp/rdpview.cpp:608
+#: rdp/rdpview.cpp:610
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "لم يُكمل الحاسوب البعيد بدء الجلسة في الوقت المحدد."
 
-#: rdp/rdpview.cpp:609
+#: rdp/rdpview.cpp:611
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3219,20 +3283,20 @@ msgstr ""
 "قد يكون الحاسوب البعيد لا يزال قيد التشغيل أو تحت حمل ثقيل. انتظر دقيقة ثم "
 "اتصل مجددًا."
 
-#: rdp/rdpview.cpp:615
+#: rdp/rdpview.cpp:617
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "لا تسمح البوابة لهذا الحساب بالاتصال بـ «%1»."
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:620
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
 msgstr "جرّب الاسم الكامل للحاسوب. قد لا تعرفه البوابة إلا بهذا الاسم."
 
-#: rdp/rdpview.cpp:619
+#: rdp/rdpview.cpp:621
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3242,13 +3306,13 @@ msgstr ""
 "اطلب من مدير البوابة السماح لهذا الحساب والحاسوب في سياسة تخويل الموارد "
 "لديها."
 
-#: rdp/rdpview.cpp:623
+#: rdp/rdpview.cpp:625
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "لا تسمح البوابة لهذا الجهاز بالاتصال."
 
-#: rdp/rdpview.cpp:625
+#: rdp/rdpview.cpp:627
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3256,13 +3320,13 @@ msgid ""
 "policy."
 msgstr "اطلب من مدير البوابة التحقق من سياسة تخويل الاتصال لديها."
 
-#: rdp/rdpview.cpp:628
+#: rdp/rdpview.cpp:630
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "تعذّر على البوابة الوصول إلى «%1»."
 
-#: rdp/rdpview.cpp:630
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3271,61 +3335,61 @@ msgid ""
 msgstr ""
 "تأكد من أن الحاسوب البعيد يعمل، وأن البوابة تستطيع الوصول إليه بهذا الاسم."
 
-#: rdp/rdpview.cpp:634
+#: rdp/rdpview.cpp:636
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "قبل الاتصال ثم رفض بدء جلسة."
 
-#: rdp/rdpview.cpp:635
+#: rdp/rdpview.cpp:637
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "رُفضت الجلسة"
 
-#: rdp/rdpview.cpp:639
+#: rdp/rdpview.cpp:641
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr "لم يقبل الخادم الخيارات المحددة لهذا المضيف."
 
-#: rdp/rdpview.cpp:642
+#: rdp/rdpview.cpp:644
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "فصل مسؤول أو برنامج آخر هذه الجلسة."
 
-#: rdp/rdpview.cpp:646
+#: rdp/rdpview.cpp:648
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "سجّل مسؤول الخروج من هذه الجلسة."
 
-#: rdp/rdpview.cpp:650
+#: rdp/rdpview.cpp:652
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "فُصلت الجلسة من الحاسوب البعيد."
 
-#: rdp/rdpview.cpp:658
+#: rdp/rdpview.cpp:660
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr "فُصل الاتصال لأن شخصًا آخر اتصل بهذه الجلسة."
 
-#: rdp/rdpview.cpp:659
+#: rdp/rdpview.cpp:661
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr "أعد الاتصال لاستعادة الجلسة. سيؤدي هذا إلى فصل المستخدم الآخر."
 
-#: rdp/rdpview.cpp:664
+#: rdp/rdpview.cpp:666
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "أُغلقت الجلسة بعد خمول طويل."
 
-#: rdp/rdpview.cpp:665
+#: rdp/rdpview.cpp:667
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3333,13 +3397,13 @@ msgid ""
 "the server."
 msgstr "أعد الاتصال للمتابعة. يحدد مسؤول الخادم حد وقت الخمول."
 
-#: rdp/rdpview.cpp:680
+#: rdp/rdpview.cpp:682
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "أبلغ الحاسوب البعيد عن مشكلة أثناء تسجيل الدخول."
 
-#: rdp/rdpview.cpp:681
+#: rdp/rdpview.cpp:683
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3349,7 +3413,7 @@ msgstr ""
 "تحقق من أن هذا المستخدم يستطيع تسجيل الدخول إلى الحاسوب البعيد، وأن الجلسة "
 "غير مشغولة."
 
-#: rdp/rdpview.cpp:1090
+#: rdp/rdpview.cpp:1167
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3608,7 +3672,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "افتح ملف .vv جديدًا لهذه الآلة الافتراضية."
 
-#: spice/spiceview.cpp:886
+#: spice/spiceview.cpp:891
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3618,18 +3682,18 @@ msgstr ""
 "رفض الخادم كلمة السر في ملف الاتصال، والتي ربما انتهت صلاحيتها. افتح ملفًا "
 "جديدًا، أو أدخل كلمة السر."
 
-#: spice/spiceview.cpp:888
+#: spice/spiceview.cpp:893
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "الاستيثاق مطلوب للاتصال بـ <b>%1</b>."
 
-#: spice/spiceview.cpp:958
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "فشلت مصافحة TLS."
 
-#: spice/spiceview.cpp:959
+#: spice/spiceview.cpp:964
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3638,13 +3702,13 @@ msgid ""
 msgstr ""
 "تحقق مما إذا كان الخادم يقبل TLS على منفذ منفصل فقط، وأن شهادته موثوقة."
 
-#: spice/spiceview.cpp:962
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "رفض الخادم اتصال SPICE."
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:968
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3652,7 +3716,7 @@ msgid ""
 "version."
 msgstr "تحقق من أن هذا المنفذ يخص خادم SPICE بإصدار بروتوكول متوافق."
 
-#: spice/spiceview.cpp:973
+#: spice/spiceview.cpp:978
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3814,22 +3878,22 @@ msgstr "متوسط الجودة (خط مشترك رقمي (DSL)، كابل، ا�
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "منخفض الجودة (مودم, ISDN, انترنت بطيء)"
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "الدخول إلى النظام يتطلب كلمة سر."
 
-#: vnc/vncview.cpp:281
+#: vnc/vncview.cpp:301
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "الاستيثاق فشل. الرجاء المحاولة مرة أخرى."
 
-#: vnc/vncview.cpp:341
+#: vnc/vncview.cpp:365
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "فشل استيثاق VNC بسبب وجود محاولات كثيرة جدا للاستيثاق."
 
-#: vnc/vncview.cpp:344
+#: vnc/vncview.cpp:368
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3838,20 +3902,20 @@ msgid ""
 msgstr ""
 "انتظر بضع دقائق. يحجب الخادم عمليات تسجيل الدخول لفترة بعد عدة محاولات فاشلة."
 
-#: vnc/vncview.cpp:345
+#: vnc/vncview.cpp:369
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "ثم اتصل مجددًا وأدخل كلمة المرور بعناية."
 
-#: vnc/vncview.cpp:351
+#: vnc/vncview.cpp:375
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "يتطلب الخادم طريقة استيثاق لا يدعمها KRDC."
 
-#: vnc/vncview.cpp:353
+#: vnc/vncview.cpp:377
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -4308,9 +4372,6 @@ msgstr ""
 #~ msgstr "كلمة السر أو اسم المستخدم غير صالح"
 
 #~ msgid "The host key verification has failed."
-#~ msgstr "التأكد من مفتاح المضيف فشل"
-
-#~ msgid "Host key verification failed"
 #~ msgstr "التأكد من مفتاح المضيف فشل"
 
 #~ msgid "Process error"
