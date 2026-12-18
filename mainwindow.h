@@ -25,7 +25,6 @@ class KTabWidget;
 class BookmarkManager;
 class ConnectionStatusWidget;
 class FloatingToolBar;
-class MinimizePixel;
 class OverlayMessage;
 class RemoteDesktopsModel;
 class RemoteView;
@@ -189,38 +188,11 @@ private:
     bool m_fullscreenActive = false;
     bool m_updatingFullscreen = false;
     KConfigGroup m_windowedAutoSaveGroup;
-    MinimizePixel *m_minimizePixel = nullptr;
 
     OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations
     bool m_keyboardAnnouncedCaptured = false; // whether the last keyboard message said keys go to the remote desktop
     bool m_keyboardParked = false; // focus left the remote desktop because the window was deactivated
     QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
-};
-
-#include <QApplication>
-#include <QMouseEvent>
-#include <QScreen>
-
-class MinimizePixel : public QWidget
-{
-    Q_OBJECT
-public:
-    explicit MinimizePixel(QWidget *parent)
-        : QWidget(parent)
-    {
-        setFixedSize(1, 1);
-        move(screen()->geometry().width() - 1, 0);
-    }
-
-Q_SIGNALS:
-    void rightClicked();
-
-protected:
-    void mousePressEvent(QMouseEvent *event) override
-    {
-        if (event->button() == Qt::RightButton)
-            Q_EMIT rightClicked();
-    }
 };
 
 #include <QScrollArea>

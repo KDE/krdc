@@ -14,6 +14,7 @@
 #include <KCrash>
 #include <KLocalizedString>
 
+#include <QApplication>
 #include <QCommandLineOption>
 #include <QCommandLineParser>
 #include <QDir>

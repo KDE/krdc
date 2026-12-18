@@ -35,6 +35,7 @@
 #include <KXMLGUIFactory>
 
 #include <QAbstractItemView>
+#include <QApplication>
 #include <QActionGroup>
 #include <QClipboard>
 #include <QContextMenuEvent>
@@ -1100,9 +1101,6 @@ void MainWindow::applyFullscreenState(bool fullscreen)
             view->enableScaling(view->hostPreferences()->windowedScale());
         }
 
-        delete m_minimizePixel;
-        m_minimizePixel = nullptr;
-
         if (m_toolBar) {
             m_toolBar->hideAndDestroy();
             m_toolBar->deleteLater();
@@ -1133,9 +1131,6 @@ void MainWindow::applyFullscreenState(bool fullscreen)
 
         m_tabWidget->tabBar()->hide();
         m_tabWidget->setDocumentMode(true);
-
-        m_minimizePixel = new MinimizePixel(this);
-        connect(m_minimizePixel, &MinimizePixel::rightClicked, this, &MainWindow::minimizeFullScreen);
 
         for (RemoteView *currentView : std::as_const(m_remoteViewMap)) {
             currentView->enableScaling(currentView->hostPreferences()->fullscreenScale());
