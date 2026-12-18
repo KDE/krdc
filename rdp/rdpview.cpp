@@ -881,8 +881,8 @@ void RdpView::setFullscreenMinimized(bool minimized)
     // WindowStateChange for every monitor and those events must not trigger
     // another group restore.
     m_monitorWindowsMinimized = minimized;
-    if (!minimized) {
-        Q_EMIT fullScreenRequested(m_primaryScreen ? m_primaryScreen.data() : QGuiApplication::primaryScreen());
+    if (!minimized && m_hostPreferences->resolution() == RdpHostPreferences::Resolution::AllScreens) {
+        Q_EMIT fullScreenRequested(m_primaryScreen);
     }
     for (QWidget *window : std::as_const(m_monitorWindows)) {
         if (minimized) {
