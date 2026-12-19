@@ -125,6 +125,7 @@ private:
     void zoomStep(bool zoomIn);
     void setupActions();
     void loadAllPlugins();
+    void updateProtocolInput();
     void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString(), const QString &bookmarkName = QString());
     QScrollArea *createScrollArea(QWidget *parent, RemoteView *remoteView);
     QUrl getInputUrl();
@@ -168,6 +169,8 @@ private:
 
     QMap<QWidget *, RemoteView *> m_remoteViewMap;
     QMap<int, RemoteViewFactory *> m_remoteViewFactories;
+    // Instantiated factories by plugin id, kept when disabled so open views stay valid
+    QHash<QString, RemoteViewFactory *> m_loadedFactories;
 
     bool m_switchFullscreenWhenConnected;
 

@@ -21,11 +21,14 @@ class PreferencesDialog : public KConfigDialog
 public:
     PreferencesDialog(QWidget *parent, KConfigSkeleton *config);
 
+Q_SIGNALS:
+    void pluginsChanged();
+
 protected:
     bool isDefault() override;
+    void updateSettings() override;
 
 private Q_SLOTS:
-    void saveState();
     void loadDefaults();
     void settingsChanged();
 

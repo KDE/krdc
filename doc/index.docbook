@@ -566,8 +566,8 @@ to change its protocol settings. <guibutton>Remove</guibutton> deletes the
 saved host configuration. Bookmarks and connection history are managed
 separately.</para></listitem></varlistentry>
 <varlistentry><term><guilabel>Plugins</guilabel></term>
-<listitem><para>Enable or disable installed protocol plugins. Restart &krdc;
-after changing plugin availability. The configuration button of a protocol
+<listitem><para>Enable or disable installed protocol plugins. Sessions that are
+already open keep running. The configuration button of a protocol
 plugin opens its default settings.</para></listitem></varlistentry>
 </variablelist>
 </sect1>
@@ -864,7 +864,7 @@ if it asks for that.</para>
 <qandaentry>
 <question><para>Why is a protocol missing or an address rejected?</para></question>
 <answer><para>Check that the corresponding plugin is installed and enabled in
-<guilabel>Plugins</guilabel>, then restart &krdc;. Check the selected protocol
+<guilabel>Plugins</guilabel>. Restart &krdc; after installing a new plugin. Check the selected protocol
 and address syntax in <xref linkend="compatible-versions"/>.
 RDP support uses the FreeRDP libraries directly; it does not require launching
 an external <command>xfreerdp</command> executable.</para></answer>

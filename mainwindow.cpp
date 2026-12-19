@@ -590,19 +590,39 @@ void MainWindow::loadAllPlugins()
     const QVector<KPluginMetaData> offers = KPluginMetaData::findPlugins(QStringLiteral("krdc"));
     const KConfigGroup conf = KSharedConfig::openConfig()->group(QStringLiteral("Plugins"));
 
+    m_remoteViewFactories.clear();
     for (const KPluginMetaData &plugin : offers) {
-        const bool enabled = plugin.isEnabled(conf);
-
-        if (enabled) {
-            const auto result = KPluginFactory::instantiatePlugin<RemoteViewFactory>(plugin);
-
-            if (result) {
-                RemoteViewFactory *component = result.plugin;
-                const int sorting = plugin.value(QStringLiteral("X-KDE-KRDC-Sorting"), 0);
-                m_remoteViewFactories.insert(sorting, component);
-            }
+        if (!plugin.isEnabled(conf)) {
+            continue;
         }
+
+        RemoteViewFactory *component = m_loadedFactories.value(plugin.pluginId());
+        if (!component) {
+            const auto result = KPluginFactory::instantiatePlugin<RemoteViewFactory>(plugin);
+            if (!result) {
+                continue;
+            }
+            component = result.plugin;
+            m_loadedFactories.insert(plugin.pluginId(), component);
+        }
+        const int sorting = plugin.value(QStringLiteral("X-KDE-KRDC-Sorting"), 0);
+        m_remoteViewFactories.insert(sorting, component);
     }
+    updateProtocolInput();
+}
+
+void MainWindow::updateProtocolInput()
+{
+    if (!m_protocolInput) {
+        return;
+    }
+
+    const QString current = m_protocolInput->currentText();
+    m_protocolInput->clear();
+    for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
+        m_protocolInput->addItem(factory->scheme());
+    }
+    m_protocolInput->setCurrentText(m_protocolInput->findText(current) >= 0 ? current : Settings::defaultProtocol());
 }
 
 void MainWindow::restoreOpenSessions()
@@ -2160,6 +2180,7 @@ void MainWindow::preferences()
     // User edited the configuration - update your local copies of the
     // configuration data
     connect(dialog, &KConfigDialog::settingsChanged, this, &MainWindow::updateConfiguration);
+    connect(dialog, &PreferencesDialog::pluginsChanged, this, &MainWindow::loadAllPlugins);
     // The Hosts page saves host settings without changing the dialog's own.
     connect(dialog, &QDialog::finished, this, &MainWindow::updateAutoReconnect);
 
@@ -2392,10 +2413,7 @@ QWidget *MainWindow::newConnectionWidget()
         m_addressInput->setPlaceholderText(i18n("Type here to connect to an address and filter the list."));
         connect(m_addressInput, &QLineEdit::textChanged, remoteDesktopsModelProxy, &QSortFilterProxyModel::setFilterFixedString);
 
-        for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-            m_protocolInput->addItem(factory->scheme());
-        }
-        m_protocolInput->setCurrentText(Settings::defaultProtocol());
+        updateProtocolInput();
 
         connect(m_addressInput, &QLineEdit::returnPressed, this, [this]() {
             newConnection();

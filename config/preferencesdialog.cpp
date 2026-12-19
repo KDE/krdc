@@ -33,16 +33,17 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, KConfigSkeleton *skeleton)
     m_pluginSelector->addPlugins(offers, i18n("Plugins"));
     addPage(m_pluginSelector, i18n("Plugins"), QStringLiteral("preferences-plugin"), i18n("Plugin Configuration"));
 
-    connect(this, &QDialog::accepted, this, &PreferencesDialog::saveState);
     QPushButton *defaultsButton = buttonBox()->button(QDialogButtonBox::RestoreDefaults);
     connect(defaultsButton, &QPushButton::clicked, this, &PreferencesDialog::loadDefaults);
     connect(m_pluginSelector, &KPluginWidget::changed, this, &PreferencesDialog::settingsChanged);
 }
 
-void PreferencesDialog::saveState()
+void PreferencesDialog::updateSettings()
 {
-    // TODO: reload plugins at runtime?
-    m_pluginSelector->save();
+    if (m_pluginSelector->isSaveNeeded()) {
+        m_pluginSelector->save();
+        Q_EMIT pluginsChanged();
+    }
 }
 
 void PreferencesDialog::loadDefaults()
