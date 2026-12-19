@@ -184,6 +184,16 @@ void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorD
         cl->format.greenMax = 7;
         cl->format.blueMax = 3;
         break;
+    case bpp16:
+        cl->format.depth = 16;
+        cl->format.bitsPerPixel = 16;
+        cl->format.redShift = 11;
+        cl->format.greenShift = 5;
+        cl->format.blueShift = 0;
+        cl->format.redMax = 0x1f;
+        cl->format.greenMax = 0x3f;
+        cl->format.blueMax = 0x1f;
+        break;
     case bpp32:
     default:
         cl->format.depth = 24;
@@ -217,31 +227,22 @@ rfbBool VncClientThread::newclient()
     m_frameReallocated = true;
     m_frameDirtyRegion = QRegion();
 
-    switch (quality()) {
-    case RemoteView::High:
-        // Lossless, with light compression.
-        cl->appData.encodingsString = "copyrect tight zrle zlib hextile raw";
-        cl->appData.compressLevel = 1;
-        cl->appData.qualityLevel = 9;
-        cl->appData.enableJPEG = false;
-        break;
-    case RemoteView::Medium:
-        cl->appData.encodingsString = "copyrect tight zrle ultra zlib hextile corre rre raw";
-        cl->appData.compressLevel = 5;
-        cl->appData.qualityLevel = 7;
-        cl->appData.enableJPEG = true;
-        break;
-    case RemoteView::Low:
-    case RemoteView::Unknown:
-    default:
-        // bpp8 and tight encoding is not supported in libvnc
+    const bool is8Bit = (colorDepth() == bpp8);
+    if (is8Bit) {
+        // bpp8 and tight encoding is not supported in libvncclient
         cl->appData.encodingsString = "copyrect zrle ultra zlib hextile corre rre raw";
-        cl->appData.compressLevel = 9;
-        cl->appData.qualityLevel = 1;
+    } else if (m_qualitySettings.enableJpeg) {
+        cl->appData.encodingsString = "copyrect tight zrle ultra zlib hextile corre rre raw";
+    } else {
+        cl->appData.encodingsString = "copyrect tight zrle zlib hextile raw";
     }
+    cl->appData.compressLevel = qBound(vncMinQualityLevel, m_qualitySettings.compressLevel, vncMaxQualityLevel);
+    cl->appData.qualityLevel = qBound(vncMinQualityLevel, m_qualitySettings.jpegQuality, vncMaxQualityLevel);
+    cl->appData.enableJPEG = !is8Bit && m_qualitySettings.enableJpeg;
 
     SetFormatAndEncodings(cl);
-    qCDebug(KRDC) << "Client created";
+    qCDebug(KRDC) << "Client created: bpp=" << cl->format.bitsPerPixel << "encodings=" << cl->appData.encodingsString
+                  << "compress=" << cl->appData.compressLevel << "jpeg=" << bool(cl->appData.enableJPEG) << "quality=" << cl->appData.qualityLevel;
     return true;
 }
 
@@ -278,6 +279,10 @@ void VncClientThread::updatefbFinished()
     case bpp8:
         format = QImage::Format_Indexed8;
         bpp = 1;
+        break;
+    case bpp16:
+        format = QImage::Format_RGB16;
+        bpp = 2;
         break;
     case bpp32:
     default:
@@ -538,20 +543,27 @@ void VncClientThread::setShowLocalCursor(bool show)
     }
 }
 
-void VncClientThread::setQuality(RemoteView::Quality quality)
+void VncClientThread::setQualitySettings(VncColorDepth colorDepth, const VncQualitySettings &settings)
 {
-    m_quality = quality;
-    setColorDepth(quality == RemoteView::Low ? bpp8 : bpp32);
+    m_qualitySettings = settings;
+    switch (colorDepth) {
+    case VncColorDepth::LowColor8:
+        setColorDepth(bpp8);
+        break;
+    case VncColorDepth::HighColor16:
+        setColorDepth(bpp16);
+        break;
+    case VncColorDepth::TrueColor24:
+    case VncColorDepth::Auto:
+    default:
+        setColorDepth(bpp32);
+        break;
+    }
 }
 
 void VncClientThread::setColorDepth(ColorDepth colorDepth)
 {
     m_colorDepth = colorDepth;
-}
-
-RemoteView::Quality VncClientThread::quality() const
-{
-    return m_quality;
 }
 
 VncClientThread::ColorDepth VncClientThread::colorDepth() const

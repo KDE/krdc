@@ -5,18 +5,29 @@
 */
 
 #include "vncpreferences.h"
-#include "remoteviewfactory.h"
 #include "settings.h"
+#include "settingsform.h"
 
-#include "vncsettingsform.h"
+#include <KPluginFactory>
 
 K_PLUGIN_CLASS(VncPreferences)
+
+static bool defaultScaling()
+{
+    return Settings::self()->findItem(QStringLiteral("Scaling"))->getDefault().toBool();
+}
 
 VncPreferences::VncPreferences(QObject *parent)
     : KCModule(parent)
 {
-    m_ui.setupUi(widget());
-    setupVncSettingsForm(m_ui);
+    migrateVncDefaults();
+
+    m_form.setup(widget());
+    // An SSH tunnel is set up per host.
+    m_form.ui.sshTunnelSection->hide();
+    alignLabelColumns(widget());
+
+    connect(m_form.ui.scalingComboBox, &QComboBox::currentIndexChanged, this, &VncPreferences::updateScalingState);
 
     addConfig(Settings::self(), widget());
 }
@@ -27,19 +38,37 @@ VncPreferences::~VncPreferences()
 
 void VncPreferences::load()
 {
-    KCModule::load();
-    selectVncScalingSize(m_ui);
+    m_form.runWhileSyncing([this]() {
+        KCModule::load();
+        m_form.selectScalingSize(Settings::scaling());
+        m_form.syncQualityPreset();
+    });
+    updateScalingState();
 }
 
 void VncPreferences::defaults()
 {
-    KCModule::defaults();
-    selectVncScalingSize(m_ui);
+    m_form.runWhileSyncing([this]() {
+        KCModule::defaults();
+        m_form.selectScalingSize(defaultScaling());
+        m_form.syncQualityPreset();
+    });
+    updateScalingState();
 }
 
 void VncPreferences::save()
 {
     KCModule::save();
+    Settings::setScaling(m_form.scalingEnabled());
+    Settings::self()->save();
+    updateScalingState();
+}
+
+void VncPreferences::updateScalingState()
+{
+    const bool scaling = m_form.scalingEnabled();
+    unmanagedWidgetChangeState(scaling != Settings::scaling());
+    unmanagedWidgetDefaultState(scaling == defaultScaling());
 }
 
 #include "vncpreferences.moc"

@@ -589,18 +589,30 @@ plugin opens its default settings.</para></listitem></varlistentry>
 </screenshot>
 </para>
 
-<para><guilabel>Connection type:</guilabel> offers
-<guilabel>High Quality (LAN, direct connection)</guilabel>,
-<guilabel>Medium Quality (DSL, Cable, fast Internet)</guilabel>, and
-<guilabel>Low Quality (Modem, ISDN, slow Internet)</guilabel>.
-Choose a quality appropriate to the whole connection, including the remote
-computer's network link. A lower quality can help on slow connections.</para>
+<para>The VNC configuration dialog is divided into three tabs:
+<guilabel>Display</guilabel>, <guilabel>Input</guilabel>, and
+<guilabel>Connection</guilabel>.</para>
 
-<para><guilabel>Scale to Size:</guilabel> sets the size used to display the
-remote desktop, with predefined and custom dimensions. The password-manager
-option prevents sending clipboard content marked as a password by supported
-password managers, such as KeePassXC. It cannot identify passwords copied by
-applications that do not provide that marker.</para>
+<para>On the <guilabel>Display</guilabel> tab, <guilabel>Scaling:</guilabel>
+chooses whether to display the remote desktop at its original size or scale it
+to a preset, screen, or custom size. <guilabel>Color depth:</guilabel> follows
+the selected quality preset by default, or can be set to 24-bit, 16-bit, or
+8-bit color.</para>
+
+<para>On the <guilabel>Input</guilabel> tab, <guilabel>Scroll multiplier:</guilabel>
+adjusts how many scroll events are sent for each mouse wheel step, and
+<guilabel>Block passwords from password managers</guilabel> prevents sending
+clipboard content marked as a password by supported password managers, such as
+KeePassXC. It cannot identify passwords copied by applications that do not
+provide that marker.</para>
+
+<para>On the <guilabel>Connection</guilabel> tab, <guilabel>Quality:</guilabel>
+offers <guilabel>High (Lossless)</guilabel>, <guilabel>Medium (Balanced)</guilabel>,
+<guilabel>Low (Slow Connection)</guilabel>, and <guilabel>Custom</guilabel>
+presets. Selecting a preset populates the <guilabel>Compression:</guilabel> and
+<guilabel>JPEG</guilabel> controls below, which can be adjusted individually to
+switch to a custom configuration. Per-host settings also include an option to
+connect through an SSH tunnel.</para>
 </sect1>
 
 <sect1 id="rdp-settings">

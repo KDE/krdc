@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>440</width>
-    <height>300</height>
+    <width>480</width>
+    <height>320</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
@@ -24,343 +24,586 @@
     <number>0</number>
    </property>
    <item>
-    <layout class="QFormLayout" name="formLayout">
-     <property name="leftMargin">
+    <widget class="QTabWidget" name="settingsTabs">
+     <property name="currentIndex">
       <number>0</number>
      </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
-      <number>0</number>
-     </property>
-     <item row="0" column="0" colspan="2">
-      <widget class="QLabel" name="displayHeading">
-       <property name="font">
-        <font>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="text">
-        <string>Display</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <widget class="QCheckBox" name="kcfg_Scaling">
-       <property name="text">
-        <string>Scale to Size:</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="1">
-      <widget class="QWidget" name="scalingField">
-       <layout class="QVBoxLayout" name="scalingFieldLayout">
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="KComboBox" name="resolutionComboBox">
-          <property name="enabled">
-           <bool>false</bool>
+     <widget class="QWidget" name="displayTab">
+      <attribute name="title">
+       <string>Display</string>
+      </attribute>
+      <layout class="QFormLayout" name="displayLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="scalingLabel">
+         <property name="text">
+          <string>&amp;Scaling:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>scalingComboBox</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QWidget" name="scalingField">
+         <layout class="QVBoxLayout" name="scalingFieldLayout">
+          <property name="leftMargin">
+           <number>0</number>
           </property>
-          <property name="minimumSize">
-           <size>
-            <width>280</width>
-            <height>0</height>
-           </size>
+          <property name="topMargin">
+           <number>0</number>
           </property>
-          <property name="whatsThis">
-           <string>Here you can specify the resolution of the remote desktop. This resolution determines the size of the desktop that will be presented to you.</string>
+          <property name="rightMargin">
+           <number>0</number>
           </property>
-          <property name="currentIndex">
-           <number>1</number>
+          <property name="bottomMargin">
+           <number>0</number>
           </property>
           <item>
-           <property name="text">
-            <string>Minimal (640x480)</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Small (800x600)</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Normal (1024x768)</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Large (1280x1024)</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Very Large (1600x1200)</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Current Screen Resolution</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Custom Resolution (…)</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item>
-         <widget class="QWidget" name="customSize">
-          <layout class="QHBoxLayout" name="customSizeLayout">
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QLabel" name="widthLabel">
+           <widget class="KComboBox" name="scalingComboBox">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="minimumSize">
+             <size>
+              <width>280</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="toolTip">
+             <string>Choose whether to display the remote desktop at its original size or scale it to a target window size.</string>
+            </property>
+            <property name="whatsThis">
+             <string>Choose whether to display the remote desktop at its original size or scale it to a target window size.</string>
+            </property>
+            <item>
              <property name="text">
-              <string>&amp;Width:</string>
+              <string>Original Size (No Scaling)</string>
              </property>
-             <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
-             </property>
-             <property name="buddy">
-              <cstring>kcfg_ScalingWidth</cstring>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QSpinBox" name="kcfg_ScalingWidth">
-             <property name="whatsThis">
-              <string>This is the width of the remote desktop. You can only change this value manually if you select Custom as desktop resolution above.</string>
-             </property>
-             <property name="maximum">
-              <number>9999</number>
-             </property>
-             <property name="value">
-              <number>800</number>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QLabel" name="heightLabel">
+            </item>
+            <item>
              <property name="text">
-              <string>H&amp;eight:</string>
+              <string>Small (1280×720)</string>
              </property>
-             <property name="alignment">
-              <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
+            </item>
+            <item>
+             <property name="text">
+              <string>Medium (1600×900)</string>
              </property>
-             <property name="buddy">
-              <cstring>kcfg_ScalingHeight</cstring>
+            </item>
+            <item>
+             <property name="text">
+              <string>Large (1920×1080)</string>
              </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QSpinBox" name="kcfg_ScalingHeight">
-             <property name="whatsThis">
-              <string>This is the height of the remote desktop. You can only change this value manually if you select Custom as desktop resolution above.</string>
+            </item>
+            <item>
+             <property name="text">
+              <string>Current Screen Resolution</string>
              </property>
-             <property name="maximum">
-              <number>9999</number>
+            </item>
+            <item>
+             <property name="text">
+              <string>Custom Size (…)</string>
              </property>
-             <property name="value">
-              <number>600</number>
+            </item>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="customSize">
+            <layout class="QHBoxLayout" name="customSizeLayout">
+             <property name="leftMargin">
+              <number>0</number>
              </property>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item row="2" column="0" colspan="2">
-      <spacer name="localResourcesHeadingSpacing">
-       <property name="orientation">
-        <enum>Qt::Orientation::Vertical</enum>
-       </property>
-       <property name="sizeType">
-        <enum>QSizePolicy::Policy::Fixed</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>0</width>
-         <height>8</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item row="3" column="0" colspan="2">
-      <widget class="QLabel" name="localResourcesHeading">
-       <property name="font">
-        <font>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="text">
-        <string>Local Resources</string>
-       </property>
-      </widget>
-     </item>
-     <item row="4" column="1">
-      <widget class="QCheckBox" name="dont_copy_passwords">
-       <property name="text">
-        <string>Don't copy passwords from supported password managers to remote hosts</string>
-       </property>
-       <property name="toolTip">
-        <string>Supported password managers (like KeePassXC) mark copied passwords with an additional MIME type "x-kde-passwordManagerHint" which is used for filtering.</string>
-       </property>
-      </widget>
-     </item>
-     <item row="5" column="0">
-      <widget class="QLabel" name="scrollMultiplierLabel">
-       <property name="text">
-        <string>Scroll &amp;multiplier:</string>
-       </property>
-       <property name="buddy">
-        <cstring>kcfg_ScrollMultiplier</cstring>
-       </property>
-      </widget>
-     </item>
-     <item row="5" column="1">
-      <widget class="QSpinBox" name="kcfg_ScrollMultiplier">
-       <property name="toolTip">
-        <string>Number of scroll events sent to the remote desktop for each mouse wheel step.</string>
-       </property>
-       <property name="whatsThis">
-        <string>Number of scroll events sent to the remote desktop for each mouse wheel step. Increase this if scrolling is too slow, for example with macOS Screen Sharing.</string>
-       </property>
-       <property name="minimum">
-        <number>1</number>
-       </property>
-       <property name="maximum">
-        <number>128</number>
-       </property>
-       <property name="value">
-        <number>1</number>
-       </property>
-      </widget>
-     </item>
-     <item row="6" column="0" colspan="2">
-      <spacer name="networkHeadingSpacing">
-       <property name="orientation">
-        <enum>Qt::Orientation::Vertical</enum>
-       </property>
-       <property name="sizeType">
-        <enum>QSizePolicy::Policy::Fixed</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>0</width>
-         <height>8</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item row="7" column="0" colspan="2">
-      <widget class="QLabel" name="networkHeading">
-       <property name="font">
-        <font>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="text">
-        <string>Network</string>
-       </property>
-      </widget>
-     </item>
-     <item row="8" column="0">
-      <widget class="QLabel" name="connectionLabel">
-       <property name="text">
-        <string>Connection &amp;type:</string>
-       </property>
-       <property name="buddy">
-        <cstring>kcfg_Quality</cstring>
-       </property>
-      </widget>
-     </item>
-     <item row="8" column="1">
-      <widget class="KComboBox" name="kcfg_Quality">
-       <property name="minimumSize">
-        <size>
-         <width>280</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="whatsThis">
-        <string>Use this to specify the performance of your connection. Note that you should select the speed of the weakest link - even if you have a high speed connection, it will not help you if the remote computer uses a slow modem. Choosing a level of quality that is too high on a slow link will cause slower response times. Choosing a lower quality will increase latencies in high speed connections and results in lower image quality, especially in 'Low Quality' mode.</string>
-       </property>
-       <item>
-        <property name="text">
-         <string>High Quality (LAN, direct connection)</string>
-        </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="widthLabel">
+               <property name="text">
+                <string>&amp;Width:</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+               <property name="buddy">
+                <cstring>kcfg_ScalingWidth</cstring>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="kcfg_ScalingWidth">
+               <property name="whatsThis">
+                <string>Target scaled width in pixels when Custom Size is selected above.</string>
+               </property>
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+               <property name="value">
+                <number>1280</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="heightLabel">
+               <property name="text">
+                <string>H&amp;eight:</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+               </property>
+               <property name="buddy">
+                <cstring>kcfg_ScalingHeight</cstring>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="kcfg_ScalingHeight">
+               <property name="whatsThis">
+                <string>Target scaled height in pixels when Custom Size is selected above.</string>
+               </property>
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+               <property name="value">
+                <number>720</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="customSizeSpacer">
+               <property name="orientation">
+                <enum>Qt::Orientation::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>0</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
        </item>
-       <item>
-        <property name="text">
-         <string>Medium Quality (DSL, Cable, fast Internet)</string>
-        </property>
+       <item row="1" column="0">
+        <widget class="QLabel" name="colorDepthLabel">
+         <property name="text">
+          <string>Color &amp;depth:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_VncColorDepth</cstring>
+         </property>
+        </widget>
        </item>
-       <item>
-        <property name="text">
-         <string>Low Quality (Modem, ISDN, slow Internet)</string>
-        </property>
+       <item row="1" column="1">
+        <widget class="KComboBox" name="kcfg_VncColorDepth">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>280</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Color depth requested from the VNC server. Automatic uses 24-bit color for High, Medium, and Custom quality, and 8-bit color for Low quality.</string>
+         </property>
+         <item>
+          <property name="text">
+           <string>Automatic (Match Quality)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>True Color (24-bit)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>High Color (16-bit)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Low Color (8-bit, 256 colors)</string>
+          </property>
+         </item>
+        </widget>
        </item>
-      </widget>
-     </item>
-     <item row="9" column="0" colspan="2">
-      <layout class="QHBoxLayout" name="sshTunnelLayout">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
       </layout>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Orientation::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>0</width>
-       <height>0</height>
-      </size>
-     </property>
-    </spacer>
+     </widget>
+     <widget class="QWidget" name="inputTab">
+      <attribute name="title">
+       <string>Input</string>
+      </attribute>
+      <layout class="QFormLayout" name="inputLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="scrollMultiplierLabel">
+         <property name="text">
+          <string>Scroll m&amp;ultiplier:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_ScrollMultiplier</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QSpinBox" name="kcfg_ScrollMultiplier">
+         <property name="toolTip">
+          <string>Number of scroll events sent to the remote desktop for each mouse wheel step.</string>
+         </property>
+         <property name="whatsThis">
+          <string>Number of scroll events sent to the remote desktop for each mouse wheel step. Increase this if scrolling is too slow, for example with macOS Screen Sharing.</string>
+         </property>
+         <property name="suffix">
+          <string>×</string>
+         </property>
+         <property name="minimum">
+          <number>1</number>
+         </property>
+         <property name="maximum">
+          <number>128</number>
+         </property>
+         <property name="value">
+          <number>1</number>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="clipboardLabel">
+         <property name="text">
+          <string>Clipboard:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_DontCopyPasswords</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QCheckBox" name="kcfg_DontCopyPasswords">
+         <property name="text">
+          <string>&amp;Block passwords from password managers</string>
+         </property>
+         <property name="toolTip">
+          <string>Supported password managers (like KeePassXC) mark copied passwords with the MIME type "x-kde-passwordManagerHint", which KRDC uses to avoid sending them to the remote clipboard.</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="connectionTab">
+      <attribute name="title">
+       <string>Connection</string>
+      </attribute>
+      <layout class="QFormLayout" name="connectionLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="qualityLabel">
+         <property name="text">
+          <string>&amp;Quality:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_Quality</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="KComboBox" name="kcfg_Quality">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="minimumSize">
+          <size>
+           <width>280</width>
+           <height>0</height>
+          </size>
+         </property>
+         <property name="toolTip">
+          <string>Select a preset for compression and JPEG settings, or adjust the individual controls below for a custom configuration.</string>
+         </property>
+         <property name="whatsThis">
+          <string>Select a preset for compression and JPEG settings, or adjust the individual controls below for a custom configuration.</string>
+         </property>
+         <property name="currentIndex">
+          <number>1</number>
+         </property>
+         <item>
+          <property name="text">
+           <string>High (Lossless)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Medium (Balanced)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Low (Slow Connection)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Custom</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="compressionLabel">
+         <property name="text">
+          <string>Com&amp;pression:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_VncCompressLevel</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QWidget" name="compressionField">
+         <layout class="QHBoxLayout" name="compressionLayout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QSlider" name="kcfg_VncCompressLevel">
+            <property name="toolTip">
+             <string>Compression level for image updates (0 = fastest, 9 = smallest bandwidth).</string>
+            </property>
+            <property name="maximum">
+             <number>9</number>
+            </property>
+            <property name="value">
+             <number>5</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="tickPosition">
+             <enum>QSlider::TickPosition::TicksBelow</enum>
+            </property>
+            <property name="tickInterval">
+             <number>1</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="compressionValueLabel">
+            <property name="minimumSize">
+             <size>
+              <width>20</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string notr="true">5</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="jpegLabel">
+         <property name="text">
+          <string>JPEG:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_VncEnableJpeg</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QCheckBox" name="kcfg_VncEnableJpeg">
+         <property name="text">
+          <string>&amp;Allow JPEG compression</string>
+         </property>
+         <property name="toolTip">
+          <string>Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit connections.</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="jpegQualityLabel">
+         <property name="text">
+          <string>&amp;JPEG quality:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_VncJpegQuality</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QWidget" name="jpegQualityField">
+         <layout class="QHBoxLayout" name="jpegQualityLayout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QSlider" name="kcfg_VncJpegQuality">
+            <property name="toolTip">
+             <string>JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = highest quality).</string>
+            </property>
+            <property name="maximum">
+             <number>9</number>
+            </property>
+            <property name="value">
+             <number>7</number>
+            </property>
+            <property name="orientation">
+             <enum>Qt::Orientation::Horizontal</enum>
+            </property>
+            <property name="tickPosition">
+             <enum>QSlider::TickPosition::TicksBelow</enum>
+            </property>
+            <property name="tickInterval">
+             <number>1</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="jpegQualityValueLabel">
+            <property name="minimumSize">
+             <size>
+              <width>20</width>
+              <height>0</height>
+             </size>
+            </property>
+            <property name="text">
+             <string notr="true">7</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item row="4" column="0" colspan="2">
+        <widget class="QWidget" name="sshTunnelSection">
+         <layout class="QVBoxLayout" name="sshTunnelSectionLayout">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <spacer name="sshTunnelSpacing">
+            <property name="orientation">
+             <enum>Qt::Orientation::Vertical</enum>
+            </property>
+            <property name="sizeType">
+             <enum>QSizePolicy::Policy::Fixed</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>8</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <layout class="QHBoxLayout" name="sshTunnelLayout">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+           </layout>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
    </item>
   </layout>
  </widget>
@@ -372,14 +615,18 @@
   </customwidget>
  </customwidgets>
  <tabstops>
-  <tabstop>kcfg_Scaling</tabstop>
-  <tabstop>resolutionComboBox</tabstop>
+  <tabstop>settingsTabs</tabstop>
+  <tabstop>scalingComboBox</tabstop>
   <tabstop>kcfg_ScalingWidth</tabstop>
   <tabstop>kcfg_ScalingHeight</tabstop>
-  <tabstop>dont_copy_passwords</tabstop>
+  <tabstop>kcfg_VncColorDepth</tabstop>
   <tabstop>kcfg_ScrollMultiplier</tabstop>
+  <tabstop>kcfg_DontCopyPasswords</tabstop>
   <tabstop>kcfg_Quality</tabstop>
+  <tabstop>kcfg_VncCompressLevel</tabstop>
+  <tabstop>kcfg_VncEnableJpeg</tabstop>
+  <tabstop>kcfg_VncJpegQuality</tabstop>
  </tabstops>
- <resources />
- <connections />
+ <resources/>
+ <connections/>
 </ui>

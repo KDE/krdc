@@ -8,6 +8,7 @@
 #define VNCCLIENTTHREAD_H
 
 #include "remoteview.h"
+#include "vncquality.h"
 
 #include <QImage>
 #include <QPoint>
@@ -112,6 +113,7 @@ class VncClientThread : public QThread
 public:
     enum ColorDepth {
         bpp32,
+        bpp16,
         bpp8,
     };
     Q_ENUM(ColorDepth)
@@ -150,12 +152,11 @@ public:
     void shutdownWrite();
     void setHost(const QString &host);
     void setPort(int port);
-    void setQuality(RemoteView::Quality quality);
+    void setQualitySettings(VncColorDepth colorDepth, const VncQualitySettings &settings);
     void provideCredentials(const QString &password, const QString &username = QString());
     void cancelCredentials();
     void setShowLocalCursor(bool show);
 
-    RemoteView::Quality quality() const;
     ColorDepth colorDepth() const;
 
 Q_SIGNALS:
@@ -231,7 +232,7 @@ private:
     int m_port = 0;
     bool m_showLocalCursor = false;
     std::mutex m_mutex; // protects m_host, m_port, m_showLocalCursor, m_stopSocket, and m_eventQueue
-    RemoteView::Quality m_quality = RemoteView::Unknown;
+    VncQualitySettings m_qualitySettings;
     ColorDepth m_colorDepth = bpp32;
     std::deque<std::unique_ptr<ClientEvent>> m_eventQueue;
     // color table for 8bit indexed colors

@@ -41,7 +41,7 @@ public:
     void setFullscreenScale(bool scale);
 
     /** Whether scaling is enabled when session is not full screen */
-    bool windowedScale();
+    virtual bool windowedScale();
     void setWindowedScale(bool scale);
 
     /** Zoom in percent when not scaling; 100 is the actual size */
@@ -62,10 +62,10 @@ public:
     static void setAutoReconnect(KConfigGroup configGroup, bool reconnect);
 
     /** Saved height. Generally used for the viewsize. */
-    int height();
+    virtual int height();
     void setHeight(int height);
     /** Saved width. Generally used for the viewsize. */
-    int width();
+    virtual int width();
     void setWidth(int width);
 
     /**

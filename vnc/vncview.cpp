@@ -220,14 +220,12 @@ bool VncView::startConnection()
     }
 
     m_vncThread->setHost(m_host);
-    RemoteView::Quality quality;
-    quality = m_hostPreferences->quality();
-
-    m_vncThread->setQuality(quality);
+    const VncQualityPreset preset = m_hostPreferences->qualityPreset();
+    m_vncThread->setQualitySettings(m_hostPreferences->resolvedColorDepth(), m_hostPreferences->effectiveQualitySettings());
     m_scrollMultiplier = m_hostPreferences->scrollMultiplier();
 
     // set local cursor on by default because low quality mostly means slow internet connection
-    if (quality == RemoteView::Low) {
+    if (preset == VncQualityPreset::Low) {
         showLocalCursor(RemoteView::CursorOn);
         // KRDC does always just have one main window, so at(0) is safe
         KXMLGUIClient *mainWindow = dynamic_cast<KXMLGUIClient *>(KMainWindow::memberList().at(0));
