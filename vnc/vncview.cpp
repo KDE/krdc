@@ -387,7 +387,7 @@ void VncView::outputErrorMessage(VncClientThread::FailureReason reason, const QS
         error = ConnectionError::create(ConnectionError::Stage::Security,
                                         i18nc("@label", "The server requires an authentication method that KRDC does not support."),
                                         details);
-        error.steps = {i18nc("@info", "Configure the VNC server to use standard VNC password authentication, or connect through an SSH tunnel.")};
+        error.steps = {i18nc("@info", "Configure the VNC server to use VNC password authentication.")};
         error.actions = ConnectionError::EditSettings;
         break;
     case Reason::ServerClosedConnection:
