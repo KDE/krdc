@@ -866,19 +866,27 @@ void RemoteView::forwardKeyEvent(QKeyEvent *event)
     const int key = event->key();
     if (isModifierKey(key)) {
         if (event->type() == QEvent::KeyPress) {
-            ModifierKey modifierToAdd = {event->nativeScanCode(), event->nativeVirtualKey()};
-            m_modifiers[key] = modifierToAdd;
-        } else if (const auto pressed = m_modifiers.constFind(key); pressed != m_modifiers.cend()) {
-            const ModifierKey modifier = *pressed;
-            m_modifiers.erase(pressed);
-            if (modifier.synthesized) {
-                // Release the key KRDC pressed, which may be the other one of a left/right pair
-                QKeyEvent release(QEvent::KeyRelease, key, event->modifiers(), modifier.nativeScanCode, modifier.nativeVirtualKey, 0);
-                handleKeyEvent(&release);
-                return;
-            }
+            m_modifiers[event->nativeScanCode()] = {key, event->nativeVirtualKey()};
         } else {
-            unpressModifiers();
+            auto pressed = m_modifiers.find(event->nativeScanCode());
+            if (pressed == m_modifiers.end()) {
+                pressed = std::find_if(m_modifiers.begin(), m_modifiers.end(), [key](const ModifierKey &modifier) {
+                    return modifier.synthesized && modifier.key == key;
+                });
+            }
+            if (pressed != m_modifiers.end()) {
+                const quint32 scanCode = pressed.key();
+                const ModifierKey modifier = *pressed;
+                m_modifiers.erase(pressed);
+                if (modifier.synthesized) {
+                    // Release the key KRDC pressed, which may be the other one of a left/right pair
+                    QKeyEvent release(QEvent::KeyRelease, key, event->modifiers(), scanCode, modifier.nativeVirtualKey, 0);
+                    handleKeyEvent(&release);
+                    return;
+                }
+            } else {
+                unpressModifiers();
+            }
         }
     } else if (const quint32 scanCode = event->nativeScanCode()) {
         if (event->type() == QEvent::KeyPress) {
@@ -898,11 +906,14 @@ void RemoteView::sendTypedKey(QKeyEvent *event)
         return;
     }
     // The Shift press went to the other widget, so the remote desktop needs its own
-    if (event->modifiers().testFlag(Qt::ShiftModifier) && !m_modifiers.contains(Qt::Key_Shift)) {
+    const bool shiftDown = std::ranges::any_of(m_modifiers, [](const ModifierKey &modifier) {
+        return modifier.key == Qt::Key_Shift;
+    });
+    if (event->modifiers().testFlag(Qt::ShiftModifier) && !shiftDown) {
         const NativeKey *shift = nativeKey(Qt::Key_Shift);
         QKeyEvent press(QEvent::KeyPress, Qt::Key_Shift, Qt::ShiftModifier, shift->scanCode, shift->keysym, 0);
         handleKeyEvent(&press);
-        m_modifiers[Qt::Key_Shift] = {shift->scanCode, shift->keysym, true};
+        m_modifiers[shift->scanCode] = {Qt::Key_Shift, shift->keysym, true};
     }
     forwardKeyEvent(event);
 }
@@ -1008,21 +1019,11 @@ void RemoteView::unpressKeys()
 
 void RemoteView::unpressModifiers()
 {
-    for (auto it = m_modifiers.begin(); it != m_modifiers.end(); ++it) {
-        ModifierKey modifierToUnpress = it.value();
-        QKeyEvent *event = new QKeyEvent(QEvent::KeyRelease,
-                                         it.key(),
-                                         Qt::NoModifier,
-                                         modifierToUnpress.nativeScanCode,
-                                         modifierToUnpress.nativeVirtualKey,
-                                         0,
-                                         QString(),
-                                         false,
-                                         1,
-                                         QInputDevice::primaryKeyboard());
-        handleKeyEvent(event);
+    const auto modifiers = std::exchange(m_modifiers, {});
+    for (auto it = modifiers.cbegin(); it != modifiers.cend(); ++it) {
+        QKeyEvent event(QEvent::KeyRelease, it->key, Qt::NoModifier, it.key(), it->nativeVirtualKey, 0, QString(), false, 1, QInputDevice::primaryKeyboard());
+        handleKeyEvent(&event);
     }
-    m_modifiers.clear();
 }
 
 void RemoteView::setKeyboardGrabbed(bool grab)

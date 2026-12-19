@@ -34,7 +34,7 @@
 #endif
 
 struct ModifierKey {
-    quint32 nativeScanCode;
+    int key;
     quint32 nativeVirtualKey;
     // Pressed by KRDC for a key typed elsewhere, see sendTypedKey()
     bool synthesized = false;
@@ -595,7 +595,8 @@ protected:
     qreal m_zoom;
     QClipboard *m_clipboard;
     quint64 m_clipboardSourceId;
-    QMap<int, ModifierKey> m_modifiers;
+    // By scan code: Qt::Key can't tell left from right, and both may be down
+    QMap<quint32, ModifierKey> m_modifiers;
     KModifierKeyInfo *m_modifierKeyInfo;
 
 #ifdef HAVE_WAYLAND
