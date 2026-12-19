@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:03+0000\n"
+"POT-Creation-Date: 2026-12-19 00:59+0000\n"
 "PO-Revision-Date: 2026-12-17 01:57+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -265,13 +265,13 @@ msgstr "&Konfigūruoti…"
 msgid "&Remove"
 msgstr "Ša&linti"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:728 mainwindow.cpp:1547
-#: mainwindow.cpp:1563
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1542
+#: mainwindow.cpp:1558
 #, kde-format
 msgid "Unusable URL"
 msgstr "Netinkamas naudoti URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1563
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1558
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Nepavyko apdoroti pasirinkto mazgo."
@@ -1097,7 +1097,7 @@ msgstr ""
 "Turėkite omenyje, kad gali būti, jog nuostatos bus pritaikytos tik kitą "
 "kartą jungiantis prie šio mazgo."
 
-#: core/hostpreferences.cpp:341 mainwindow.cpp:2408
+#: core/hostpreferences.cpp:341 mainwindow.cpp:2403
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
@@ -1460,17 +1460,17 @@ msgstr "Se&ansas"
 msgid "Remote View Toolbar"
 msgstr "Nuotolinio rodinio įrankių juosta"
 
-#: main.cpp:33
+#: main.cpp:34
 #, kde-format
 msgid "KRDC"
 msgstr "KRDC"
 
-#: main.cpp:33 systemtrayicon.cpp:24
+#: main.cpp:34 systemtrayicon.cpp:24
 #, kde-format
 msgid "KDE Remote Desktop Client"
 msgstr "KDE nuotolinio darbalaukio kliento programa"
 
-#: main.cpp:36
+#: main.cpp:37
 #, kde-format
 msgid ""
 "(c) 2007-2016, Urs Wolfer\n"
@@ -1491,67 +1491,67 @@ msgstr ""
 "(c) 1999-2003, Matthew Chapman\n"
 "(c) 2009, Collabora Ltd"
 
-#: main.cpp:45
+#: main.cpp:46
 #, kde-format
 msgid "Urs Wolfer"
 msgstr "Urs Wolfer"
 
-#: main.cpp:45
+#: main.cpp:46
 #, kde-format
 msgid "Developer, Maintainer"
 msgstr "Plėtotojas, prižiūrėtojas"
 
-#: main.cpp:46
+#: main.cpp:47
 #, kde-format
 msgid "Tony Murray"
 msgstr "Tony Murray"
 
-#: main.cpp:46
+#: main.cpp:47
 #, kde-format
 msgid "Developer"
 msgstr "Plėtotojas"
 
-#: main.cpp:47
+#: main.cpp:48
 #, kde-format
 msgid "Tim Jansen"
 msgstr "Tim Jansen"
 
-#: main.cpp:47
+#: main.cpp:48
 #, kde-format
 msgid "Former Developer"
 msgstr "Ankstesnis plėtotojas"
 
-#: main.cpp:48
+#: main.cpp:49
 #, kde-format
 msgid "Arend van Beelen jr."
 msgstr "Arend van Beelen jr."
 
-#: main.cpp:48
+#: main.cpp:49
 #, kde-format
 msgid "Initial RDP backend"
 msgstr "Pradinė RDP vidinė pusė"
 
-#: main.cpp:49
+#: main.cpp:50
 #, kde-format
 msgid "Brad Hards"
 msgstr "Brad Hards"
 
-#: main.cpp:49
+#: main.cpp:50
 #, kde-format
 msgid "Google Summer of Code 2007 KRDC project mentor"
 msgstr "2007-ųjų „Google vasaros kodo“ KRDC projekto vadovas"
 
-#: main.cpp:50
+#: main.cpp:51
 #, kde-format
 msgid "LibVNCServer / LibVNCClient developers"
 msgstr "LibVNCServer / LibVNCClient plėtotojai"
 
-#: main.cpp:51
+#: main.cpp:52
 #, kde-format
 msgid "VNC client library"
 msgstr "VNC kliento programos biblioteka"
 
-#: main.cpp:66
+#: main.cpp:67
 #, kde-format
 msgid ""
 "Start KRDC with the provided URL in fullscreen mode (works only with one URL)"
@@ -1559,24 +1559,24 @@ msgstr ""
 "Paleisti KRDC viso ekrano veiksenoje su nurodytu URL (veikia tik su vienu "
 "URL)"
 
-#: main.cpp:67
+#: main.cpp:68
 #, kde-format
 msgid "URLs to connect after startup"
 msgstr "Paleidus programą jungtis prie šių URL"
 
-#: mainwindow.cpp:110
+#: mainwindow.cpp:111
 #, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:184
+#: mainwindow.cpp:185
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:186
+#: mainwindow.cpp:187
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1586,213 +1586,213 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:187
+#: mainwindow.cpp:188
 #, fuzzy, kde-format
 #| msgid "Scale Remote Screen to Fit Window Size"
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Keisti nuotolinio ekrano mastelį taip, kad tilptų į langą"
 
-#: mainwindow.cpp:299
+#: mainwindow.cpp:300
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Prisijungimas"
 
-#: mainwindow.cpp:328
+#: mainwindow.cpp:329
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE nuotolinio darbalaukio kliento programa paleista"
 
-#: mainwindow.cpp:333 mainwindow.cpp:353 mainwindow.cpp:2364
-#: mainwindow.cpp:2468
+#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2359
+#: mainwindow.cpp:2463
 #, kde-format
 msgid "New Connection"
 msgstr "Naujas ryšys"
 
-#: mainwindow.cpp:361
+#: mainwindow.cpp:362
 #, fuzzy, kde-format
 #| msgid "Goto Address"
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Eiti adresu"
 
-#: mainwindow.cpp:382
+#: mainwindow.cpp:383
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Kita kortelė"
 
-#: mainwindow.cpp:384
+#: mainwindow.cpp:385
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "Ankstesnė kortelė"
 
-#: mainwindow.cpp:399
+#: mainwindow.cpp:400
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr ""
 
-#: mainwindow.cpp:400
+#: mainwindow.cpp:401
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr ""
 
-#: mainwindow.cpp:403
+#: mainwindow.cpp:404
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr ""
 
-#: mainwindow.cpp:412
+#: mainwindow.cpp:413
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr "Kopijuoti ekrano kopiją į iškarpinę"
 
-#: mainwindow.cpp:413
+#: mainwindow.cpp:414
 #, kde-format
 msgid "Screenshot"
 msgstr "Ekrano kopija"
 
-#: mainwindow.cpp:428
+#: mainwindow.cpp:429
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Suskleisti viso ekrano langą"
 
-#: mainwindow.cpp:429
+#: mainwindow.cpp:430
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Suskleisti"
 
-#: mainwindow.cpp:436
+#: mainwindow.cpp:437
 #, kde-format
 msgid "View Only"
 msgstr "Tik žiūrėti"
 
-#: mainwindow.cpp:438
+#: mainwindow.cpp:439
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
 "Stebėti nuotolinį darbalaukį nesiunčiant jam klaviatūros ar pelės įvesties"
 
-#: mainwindow.cpp:443
+#: mainwindow.cpp:444
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr "Iškarpinės bendrinimas"
 
-#: mainwindow.cpp:445
+#: mainwindow.cpp:446
 #, fuzzy, kde-format
 #| msgid "Here you can specify the desktop environment of the remote desktop."
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "Čia galite nurodyti nutolusio darbastalio aplinką."
 
-#: mainwindow.cpp:449 mainwindow.cpp:2036
+#: mainwindow.cpp:450 mainwindow.cpp:2031
 #, kde-format
 msgid "Disconnect"
 msgstr "Atsijungti"
 
-#: mainwindow.cpp:457
+#: mainwindow.cpp:458
 #, kde-format
 msgid "Show Local Cursor"
 msgstr "Rodyti vietinį žymeklį"
 
-#: mainwindow.cpp:458
+#: mainwindow.cpp:459
 #, kde-format
 msgid "Local Cursor"
 msgstr "Vietinis žymeklis"
 
-#: mainwindow.cpp:464
+#: mainwindow.cpp:465
 #, fuzzy, kde-format
 #| msgid "Switch to Window Mode"
 msgid "Fit to Window"
 msgstr "Perjungti į lango veikseną"
 
-#: mainwindow.cpp:465
+#: mainwindow.cpp:466
 #, fuzzy, kde-format
 #| msgid "Scale Remote Screen to Fit Window Size"
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
 msgstr "Keisti nuotolinio ekrano mastelį taip, kad tilptų į langą"
 
-#: mainwindow.cpp:477
+#: mainwindow.cpp:478
 #, kde-format
 msgid "Zoom In"
 msgstr ""
 
-#: mainwindow.cpp:481
+#: mainwindow.cpp:482
 #, kde-format
 msgid "Zoom Out"
 msgstr ""
 
-#: mainwindow.cpp:487
+#: mainwindow.cpp:488
 #, kde-format
 msgid "Actual Size"
 msgstr "Faktinis dydis"
 
-#: mainwindow.cpp:494
+#: mainwindow.cpp:495
 #, kde-format
 msgid "Zoom"
 msgstr ""
 
-#: mainwindow.cpp:507
+#: mainwindow.cpp:508
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgid "Send Keyboard to Remote Desktop"
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:508
+#: mainwindow.cpp:509
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Klaviatūra"
 
-#: mainwindow.cpp:528
+#: mainwindow.cpp:529
 #, kde-format
 msgid "Send Key Combination"
 msgstr ""
 
-#: mainwindow.cpp:529
+#: mainwindow.cpp:530
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr "Siųsti klavišus"
 
-#: mainwindow.cpp:535
+#: mainwindow.cpp:536
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "Siųsti %1"
 
-#: mainwindow.cpp:546 mainwindow.cpp:2073
+#: mainwindow.cpp:547 mainwindow.cpp:2068
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:556
+#: mainwindow.cpp:557
 #, kde-format
 msgid "Virtual Terminal"
 msgstr "Virtualus terminalas"
 
-#: mainwindow.cpp:564
+#: mainwindow.cpp:565
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
 msgid "Host Settings…"
 msgstr "Taisyti mazgo nuostatas…"
 
-#: mainwindow.cpp:578
+#: mainwindow.cpp:579
 #, kde-format
 msgid "Bookmarks"
 msgstr "Žymelės"
 
-#: mainwindow.cpp:685
+#: mainwindow.cpp:686
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1801,12 +1801,12 @@ msgstr ""
 "Nepavyko įkelti ryšio duomenų iš „%1“.\n"
 "Gali būti, kad failas yra pažeistas arba tokio formato, kurio KRDC nepalaiko."
 
-#: mainwindow.cpp:686
+#: mainwindow.cpp:687
 #, kde-format
 msgid "Load failed"
 msgstr "Nepavyko įkelti"
 
-#: mainwindow.cpp:693
+#: mainwindow.cpp:694
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1818,12 +1818,12 @@ msgstr ""
 "Naudokite tokią formą [naudotojo_vardas@]mazgas[:prievadas], pavyzdžiui, "
 "naudotojas@192.168.1.10:5900"
 
-#: mainwindow.cpp:695
+#: mainwindow.cpp:696
 #, kde-format
 msgid "Malformed URL"
 msgstr "Netaisyklingas URL"
 
-#: mainwindow.cpp:727
+#: mainwindow.cpp:728
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1832,7 +1832,7 @@ msgstr ""
 "Joks įdiegtas įskiepis negali apdoroti „%1“ protokolo.\n"
 "Palaikomi protokolai: %2"
 
-#: mainwindow.cpp:779
+#: mainwindow.cpp:780
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1846,55 +1846,55 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:1000
+#: mainwindow.cpp:1001
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Jungiamasi prie %1"
 
-#: mainwindow.cpp:1004
+#: mainwindow.cpp:1005
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Nustatoma tapatybė ties %1"
 
-#: mainwindow.cpp:1008
+#: mainwindow.cpp:1009
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Ruošiamasi prisijungti prie %1"
 
-#: mainwindow.cpp:1012
+#: mainwindow.cpp:1013
 #, kde-format
 msgid "Connected to %1"
 msgstr "Prisijungta prie %1"
 
-#: mainwindow.cpp:1048
+#: mainwindow.cpp:1049
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Ekrano kopija nukopijuota į iškarpinę."
 
-#: mainwindow.cpp:1161
+#: mainwindow.cpp:1156
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Išjungti viso ekrano veikseną"
 
-#: mainwindow.cpp:1162
+#: mainwindow.cpp:1157
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Išjungti viso ekrano veikseną"
 
-#: mainwindow.cpp:1165
+#: mainwindow.cpp:1160
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Viso ekrano veiksena"
 
-#: mainwindow.cpp:1166
+#: mainwindow.cpp:1161
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Visas ekranas"
 
-#: mainwindow.cpp:1277
+#: mainwindow.cpp:1272
 #, fuzzy, kde-format
 #| msgid ""
 #| "A folder on this computer that the remote computer can read and write."
@@ -1904,7 +1904,7 @@ msgstr ""
 "Šiame kompiuteryje esantis aplankas, kurį nuotolinis kompiuteris galės "
 "skaityti ir į kurį galės rašyti."
 
-#: mainwindow.cpp:1279
+#: mainwindow.cpp:1274
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1912,7 +1912,7 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1287
+#: mainwindow.cpp:1282
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1922,7 +1922,7 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1294
+#: mainwindow.cpp:1289
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1932,7 +1932,7 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1296
+#: mainwindow.cpp:1291
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1943,25 +1943,25 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1547
+#: mainwindow.cpp:1542
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Šio tipo ryšys negali apdoroti įvesto adreso."
 
-#: mainwindow.cpp:1599
+#: mainwindow.cpp:1594
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Prisijungti"
 
-#: mainwindow.cpp:1600
+#: mainwindow.cpp:1595
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Pe&rvadinti…"
 
-#: mainwindow.cpp:1602 mainwindow.cpp:1786
+#: mainwindow.cpp:1597 mainwindow.cpp:1781
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
@@ -1969,151 +1969,151 @@ msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Taisyti mazgo nuostatas…"
 
-#: mainwindow.cpp:1605
+#: mainwindow.cpp:1600
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1609
+#: mainwindow.cpp:1604
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "&Ištrinti"
 
-#: mainwindow.cpp:1625
+#: mainwindow.cpp:1620
 #, kde-format
 msgid "Rename %1"
 msgstr "Pervadinti %1"
 
-#: mainwindow.cpp:1625
+#: mainwindow.cpp:1620
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Pervadinti %1 į"
 
-#: mainwindow.cpp:1634
+#: mainwindow.cpp:1629
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Ar tikrai norite ištrinti %1?"
 
-#: mainwindow.cpp:1634
+#: mainwindow.cpp:1629
 #, kde-format
 msgid "Delete %1"
 msgstr "Ištrinti %1"
 
-#: mainwindow.cpp:1643
+#: mainwindow.cpp:1638
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "Rikiuoti &pagal"
 
-#: mainwindow.cpp:1661
+#: mainwindow.cpp:1656
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1667
+#: mainwindow.cpp:1662
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1783
+#: mainwindow.cpp:1778
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Pridėti žymelę"
 
-#: mainwindow.cpp:1803
+#: mainwindow.cpp:1798
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Perkelti kortelę &pirmyn"
 
-#: mainwindow.cpp:1804
+#: mainwindow.cpp:1799
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Perkelti kortelę a&tgal"
 
-#: mainwindow.cpp:1806
+#: mainwindow.cpp:1801
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&Užverti kortelę"
 
-#: mainwindow.cpp:1862
+#: mainwindow.cpp:1857
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:1863
+#: mainwindow.cpp:1858
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:1936
+#: mainwindow.cpp:1931
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Filtras"
 
-#: mainwindow.cpp:1937
+#: mainwindow.cpp:1932
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1939
+#: mainwindow.cpp:1934
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Mastelis: %1"
 
-#: mainwindow.cpp:1954
+#: mainwindow.cpp:1949
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1961
+#: mainwindow.cpp:1956
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1967
+#: mainwindow.cpp:1962
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Prisijungimas"
 
-#: mainwindow.cpp:2039
+#: mainwindow.cpp:2034
 #, kde-format
 msgid "Close Tab"
 msgstr "Užverti kortelę"
 
-#: mainwindow.cpp:2069
+#: mainwindow.cpp:2064
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2071
+#: mainwindow.cpp:2066
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Kopijuoti ekrano kopiją į iškarpinę"
 
-#: mainwindow.cpp:2076
+#: mainwindow.cpp:2071
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2121,7 +2121,7 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:2088
+#: mainwindow.cpp:2083
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -2133,13 +2133,13 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:2111
+#: mainwindow.cpp:2106
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:2119
+#: mainwindow.cpp:2114
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2153,7 +2153,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:2127
+#: mainwindow.cpp:2122
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2163,47 +2163,47 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:2135
+#: mainwindow.cpp:2130
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:2136
+#: mainwindow.cpp:2131
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Tipas"
 
-#: mainwindow.cpp:2219
+#: mainwindow.cpp:2214
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Ar tikrai norite išjungti KDE nuotolinio darbalaukio kliento programą?"
 
-#: mainwindow.cpp:2220
+#: mainwindow.cpp:2215
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Patvirtinti išjungimą"
 
-#: mainwindow.cpp:2388
+#: mainwindow.cpp:2383
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Prisijungti &prie:"
 
-#: mainwindow.cpp:2390
+#: mainwindow.cpp:2385
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protokolas"
 
-#: mainwindow.cpp:2395
+#: mainwindow.cpp:2390
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Rašykite čia, norėdami prisijungti prie adreso ir filtruoti sąrašą."
 
-#: mainwindow.cpp:2406
+#: mainwindow.cpp:2401
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2212,37 +2212,37 @@ msgstr ""
 "Čia įveskite IP arba DNS vardą. Išvalykite eilutę norėdami gauti "
 "prisijungimo metodų sąrašą."
 
-#: mainwindow.cpp:2409
+#: mainwindow.cpp:2404
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Prisijungti prie adreso"
 
-#: mainwindow.cpp:2501
+#: mainwindow.cpp:2496
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:2529
+#: mainwindow.cpp:2524
 #, kde-format
 msgid "Filter"
 msgstr "Filtras"
 
-#: mainwindow.cpp:2530
+#: mainwindow.cpp:2525
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:2597
+#: mainwindow.cpp:2592
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 "Gali būti, kad nuotolinis kompiuteris išsijungė arba pasileido iš naujo."
 
-#: mainwindow.cpp:2601
+#: mainwindow.cpp:2596
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"

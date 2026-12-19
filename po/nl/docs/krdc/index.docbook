@@ -593,13 +593,15 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 ><guimenuitem
 >Tekst van klembord typen</guimenuitem
-> typt de tekst die op uw klembord staat in het externe bureaublad; dit is handig voor inlogschermen en andere situaties waarin plakken niet werkt. Een regeleinde aan het einde wordt weggelaten. Als de tekst uit meerdere regels bestaat, vraagt ​​&krdc; eerst om bevestiging, aangezien elk regeleinde overeenkomt met het indrukken van de toets <keycap
+> typt de tekst die op uw klembord staat in het externe bureaublad; dit is handig voor inlogschermen en andere situaties waarin plakken niet werkt. De tekst wordt met een snelheid van ongeveer 80 tekens per seconde ingevoerd, zodat het externe bureaublad het kan bijhouden. Tijdens dit proces verandert de optie in <guimenuitem
+>Stoppen met typen</guimenuitem
+> totdat de actie is voltooid. Een regeleinde aan het einde van de tekst wordt niet meegetypt. &krdc; vraagt ​​eerst om bevestiging als het typen van de tekst langer dan een minuut zou duren of als de tekst uit meerdere regels bestaat (aangezien elk regeleinde wordt vertaald naar een druk op de <keycap
 >Enter</keycap
->. Bij <acronym
+>-toets). <acronym
 >VNC</acronym
 >- en <acronym
 >RDP</acronym
->-servers die Unicode-invoer ondersteunen, kunnen alle tekens worden getypt. In andere gevallen kunnen alleen tekens van een Amerikaans (US) toetsenbord worden ingevoerd, en moet het externe bureaublad ook die toetsenbordindeling gebruiken.</para>
+>-servers die Unicode-invoer ondersteunen, kunnen elk willekeurig teken typen. In andere gevallen kunnen alleen tekens van een Amerikaans (US) toetsenbord worden ingevoerd, en moet het externe bureaublad ook die toetsenbordindeling gebruiken.</para>
 <para
 >De overige opties sturen een toetscombinatie die anders door uw eigen computer zou worden verwerkt: <keycombo action="simul"
 >&Ctrl;&Alt;<keycap
@@ -669,7 +671,9 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Geef het externe bureaublad weer in volledig scherm. De knop verandert in <guibutton
 >Volledig scherm verlaten</guibutton
->; hiermee keert u terug naar het normale venster. In de modus voor volledig scherm bevat een zwevende werkbalk bovenaan het scherm dezelfde bedieningselementen. Met <guimenuitem
+>; hiermee keert u terug naar het normale venster. In de modus voor volledig scherm bevat een zwevende werkbalk bovenaan het scherm dezelfde bedieningselementen. Deze wordt verborgen wanneer u hem niet gebruikt, en de rand van het scherm licht op zodra de aanwijzer in de buurt komt. Om de werkbalk weer te geven, houd u de aanwijzer even bij de rand, veegt u vanaf de rand naar binnen (op een aanraakscherm) of drukt u op de <link linkend="keyboard-input"
+>hosttoets</link
+>. Met <guimenuitem
 >Werkbalk zichtbaar houden</guimenuitem
 > voorkomt u dat deze wordt verborgen, en met <guimenuitem
 >Venster voor volledig scherm minimaliseren</guimenuitem

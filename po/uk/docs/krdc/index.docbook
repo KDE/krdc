@@ -294,15 +294,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ></step>
 <step
 ><para
->Введіть адресу сервера у форматі <userinput
->[ім'я_користувача@]вузол[:порт]</userinput
->, а потім натисніть <keycap
+>Enter the server address in the form <userinput
+>[username@]host[:port]</userinput
+>, then press <keycap
 >Enter</keycap
-> або або натисніть кнопку <guibutton
->З'єднатися</guibutton
->. Адреса, що починається з протоколу, наприклад <userinput
->rdp://megan</userinput
->, обирає відповідний протокол.</para
+> or click the arrow button next to the address. The protocol is already selected, so do not prepend it to this field.</para
 ></step>
 <step
 ><para
@@ -378,19 +374,13 @@ as Authors, publish date, the abstract, and Keywords -->
 </variablelist>
 
 <para
->На сторінці з'єднань також буде показано закладки, журнал з'єднань та служби <acronym
+>The connection page also lists bookmarks, connection history, and <acronym
 >VNC</acronym
->, оголошені в локальній мережі за допомогою Zeroconf. Введення тексту до поля адреси фільтрує цей список. Двічі клацніть на потрібному з'єднанні у списку, щоб встановити з'єднання, або скористайтеся пунктом <guimenuitem
->З'єднатися</guimenuitem
-> у контекстному меню. Доки курсор перебуває у полі адреси, натисніть клавішу <keycap
->Стрілка вниз</keycap
->, щоб перейти до списку, а потім — <keycap
->Enter</keycap
-> для встановлення з'єднання або клавішу <keycap
->Меню</keycap
-> для відкриття контекстного меню. Клацніть правою кнопкою миші на заголовках стовпців, щоб вибрати, які з них слід показувати. Панель <guilabel
->Віддалені стільниці</guilabel
-> пропонує ще один спосіб пошуку збережених або виявлених з’єднань.</para>
+> services advertised on the local network through Zeroconf. Typing in the address field filters this list. You can select a listed connection and use <guimenuitem
+>Connect</guimenuitem
+> from its context menu. The <guilabel
+>Remote Desktops</guilabel
+> panel provides another way to find saved and discovered connections.</para>
 </sect1>
 
 <sect1 id="connection">
@@ -468,29 +458,6 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 >Піктограма на вкладці вказує на стан з'єднання. Після успішного розпізнавання ви зможете переглядати віддалену стільницю або керувати нею.</para>
-
-<para
->Якщо з'єднання не вдається встановити або вже встановлене з’єднання буде розірвано, на вкладці буде показано відомості про те, що саме пішло не так і що варто перевірити. Натисніть <guibutton
->Повторно з'єднатися</guibutton
-> або <guibutton
->З'єднатися знову</guibutton
->, щоб спробувати ще раз із тими самими параметрами.</para>
-
-<para
->&krdc; також може автоматично відновлювати з'єднання — наприклад, якщо з'єднання буде розірвано або віддалений комп'ютер буде перезавантажено. Щоб увімкнути цю можливість для певного вузла, позначте пункт <guilabel
->Автоматично відновлювати з’єднання</guilabel
-> на відповідній сторінці. Після цього &krdc; продовжуватиме спроби підключення, щоразу збільшуючи інтервал очікування (максимум до однієї хвилини). Кнопка <guibutton
->Повторно встановити з'єднання</guibutton
-> надає змогу пропустити очікування, а кнопка <guibutton
->Припинити повторні спроби з'єднання</guibutton
-> — зупинити спроби, не змінюючи параметрів. &krdc; не відновлює з'єднання автоматично, якщо ви розірвали його власноруч, відмовилися вводити пароль або якщо сталася помилка, яка потребує втручання (наприклад, через неправильний пароль).</para>
-
-<para
->Типові параметри для всіх вузлів задають у налаштуваннях розділу <guilabel
->Загальне</guilabel
->. Для кожного окремого вузла це значення можна змінити в його власних налаштуваннях — у розділі <guibutton
->Усі параметри…</guibutton
->.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -517,13 +484,7 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->На панелі інструментів, зліва праворуч, розташовані вказані нижче кнопки. У меню <guimenu
->Сеанс</guimenu
-> містяться ті самі пункти керування, а також пункт <guimenuitem
->Показувати локальний вказівник</guimenuitem
-> (який призводить до показу локального вказівника миші, допомагаючи відстежувати його розташування на віддаленій стільниці) і пункт <guimenuitem
->Параметри вузла…</guimenuitem
-> для поточного з’єднання.</para>
+>From left to right, the toolbar contains the following buttons:</para>
 
 <variablelist>
 <varlistentry>
@@ -539,43 +500,27 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Масштаб</guibutton
+>На весь екран</guibutton
 ></term>
 <listitem
 ><para
->Виберіть розмір, у якому буде показано віддалену стільницю. Кнопка показує поточний масштаб і відкриває меню масштабування; кнопки обабіч неї надають змогу зменшувати або збільшувати зображення. Пункт <guimenuitem
->Підібрати за вікном</guimenuitem
-> масштабує віддалену стільницю відповідно до доступної області вікна; &krdc; запам'ятовує окремі налаштування для віконного та повноекранного режимів. Пункти <guimenuitem
->Збільшити</guimenuitem
->, <guimenuitem
->Зменшити</guimenuitem
-> та <guimenuitem
->Фактичний розмір</guimenuitem
-> встановлюють фіксований масштаб (від 25% до 400%); &krdc; запам’ятовує це значення для кожного вузла. Масштабування змінює лише розмір показаного зображення і, за потреби, додає смуги гортання. Воно ніколи не змінює роздільну здатність на віддаленій стороні: якщо роздільна здатність прив'язана до розміру вікна (як у випадку з <acronym
->SPICE</acronym
-> або при виборі параметра <guilabel
->Поточний розмір вікна</guilabel
-> для <acronym
->RDP</acronym
->), вона й надалі відповідатиме розмірам вікна. Для керування масштабом передбачено такі комбінації клавіш: <keycombo action="simul"
->&Ctrl;<keycap
->+</keycap
-></keycombo
->, <keycombo action="simul"
->&Ctrl;<keycap
->-</keycap
-></keycombo
-> та <keycombo action="simul"
->&Ctrl;<keycap
->0</keycap
-></keycombo
->. <keycombo action="simul"
->&Ctrl;<keycap
->9</keycap
-></keycombo
-> вмикає і вимикає режим <guimenuitem
->Підібрати за вікном</guimenuitem
->. Спочатку натисніть клавішу вузла, коли фокус перебуває на віддаленій стільниці.</para
+>Display the remote desktop in full screen. The button changes to <guibutton
+>Window Mode</guibutton
+>, which returns to the normal window. In full screen, use the floating toolbar to access session controls. <guimenuitem
+>Stick Toolbar</guimenuitem
+> keeps it visible, and <guimenuitem
+>Minimize Full Screen Window</guimenuitem
+> gives access to your local desktop.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Знімок вікна</guibutton
+></term>
+<listitem
+><para
+>Copy an image of the remote desktop to the local clipboard. Paste it into an image editor or another application to save it.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -586,68 +531,6 @@ as Authors, publish date, the abstract, and Keywords -->
 <listitem
 ><para
 >Спостерігати за віддаленою стільницею, не надсилаючи команди з клавіатури чи миші. Якщо позначити цей пункт, спільний доступ до буфера обміну даними також буде вимкнено. Натисніть кнопку ще раз, щоб відновити керування віддаленою стільницею.</para
-></listitem>
-</varlistentry>
-<varlistentry>
-<term
-><guibutton
->Клавіатура</guibutton
-></term>
-<listitem
-><para
->Позначено, коли ваші натискання клавіш буде надіслано на віддалену стільницю, вона перебуває у фокусі. У підказці до цього елемента вказано, куди саме передаються натискання клавіш. Клацніть на ньому, щоб перемкнутися. Див. <xref linkend="keyboard-input"/>.</para
-></listitem>
-</varlistentry>
-<varlistentry>
-<term
-><guibutton
->Надсилати клавіші</guibutton
-></term>
-<listitem
-><para
-><guimenuitem
->Ввести текст із буфера обміну</guimenuitem
-> — ця можливість вводить текст із вашого буфера обміну на віддаленій стільниці; вона корисна для екранів входу до системи та інших місць, де звичайне вставлення тексту не працює. Швидкість введення становить близько 80 символів за секунду, тому віддалена стільниця встигає показувати дані, а пункт меню змінюється на <guimenuitem
->Припинити введення</guimenuitem
->, доки процес не завершиться. Символ переходу на новий рядок у кінці тексту буде проігноровано; крім того, якщо введення тексту триває понад одну хвилину або текст складається з кількох рядків, &krdc; спочатку запитає підтвердження, оскільки кожен перехід на новий рядок відповідає натисканню клавіші <keycap
->Enter</keycap
->. Сервери <acronym
->VNC</acronym
-> та <acronym
->RDP</acronym
->, у яких передбачено підтримку введення символів Unicode, надають змогу вводити будь-які символи. В іншому випадку можна вводити лише ті символи, що є на стандартній американській розкладці клавіатури, причому на віддаленій стільниці також має бути встановлена ​​ця розкладка.</para>
-<para
->Інші пункти надсилають комбінації клавіш, які в інших випадках оброблялися б вашим локальним комп’ютером: <keycombo action="simul"
->&Ctrl;&Alt;<keycap
->Del</keycap
-></keycombo
->, <keycap
->Meta</keycap
-> або <keycap
->Print</keycap
->. У &krdc; <keycombo action="simul"
->&Ctrl;&Alt;<keycap
->End</keycap
-></keycombo
-> надсилає <keycombo action="simul"
->&Ctrl;&Alt;<keycap
->Del</keycap
-></keycombo
-> на віддалену стільницю. Підменю <guisubmenu
->Віртуальний термінал</guisubmenu
-> надсилає комбінації від <keycombo action="simul"
->&Ctrl;&Alt;<keycap
->F1</keycap
-></keycombo
-> до <keycap
->F12</keycap
->, які в Linux перемикають консолі. Ви можете призначити для них власні клавіатурні скорочення у меню <menuchoice
-><guimenu
->Параметри</guimenu
-><guimenuitem
->Налаштувати клавіатурні скорочення…</guimenuitem
-></menuchoice
->.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -665,31 +548,31 @@ as Authors, publish date, the abstract, and Keywords -->
 <varlistentry>
 <term
 ><guibutton
->Знімок вікна</guibutton
+>Local Cursor</guibutton
 ></term>
 <listitem
 ><para
->Скопіювати зображення віддаленої стільниці до локального буфера обміну за допомогою <keycombo action="simul"
->&Ctrl;&Shift;<keycap
->S</keycap
-></keycombo
->. ​​Вставте його до графічного редактора або іншої програми, щоб зберегти його.</para
+>Show a local mouse pointer to help track its position over the remote desktop. Click the button again to turn this option off.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
 <term
 ><guibutton
->На весь екран</guibutton
+>Grab Keys</guibutton
 ></term>
 <listitem
 ><para
->Показати віддалену стільницю у повноекранному режимі. Кнопка змінить назву на <guibutton
->Вийти з повноекранного режиму</guibutton
->; її натискання поверне вікно до звичайного вигляду. У повноекранному режимі у верхній частині екрана з’являється рухома панель інструментів, що містить ті самі елементи керування. Параметр <guimenuitem
->Завжди показувати панель інструментів</guimenuitem
-> запобігає її приховуванню, а <guimenuitem
->Згорнути повноекранне вікно</guimenuitem
-> надає доступ до вашої локальної стільниці.</para
+>Send as many keyboard shortcuts as possible to the remote desktop. Some shortcuts may remain reserved by the local desktop or window system. Turn this option off to handle shortcuts locally again. Automatic keyboard grabbing on entering full screen can be enabled in the general settings.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Scale</guibutton
+></term>
+<listitem
+><para
+>Scale the remote image to fit the available window area. Turn this option off to view the desktop without scaling. &krdc; remembers separate scaling choices for window and full screen modes. This changes the displayed image size, rather than the remote desktop resolution.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -703,86 +586,6 @@ as Authors, publish date, the abstract, and Keywords -->
 ></listitem>
 </varlistentry>
 </variablelist>
-</sect1>
-
-<sect1 id="keyboard-input">
-<title
->Клавіатурні скорочення</title>
-
-<para
->Доки фокус перебуває на віддаленій стільниці, дані щодо кожного натискання клавіші передаються туди, включно зі скороченнями, такими як <keycombo action="simul"
->&Alt;&Tab;</keycombo
-> і скороченнями &krdc;. Інакше кожна клавіша спрацьовуватиме у вашій системі. У першому випадку на панелі інструментів буде позначено кнопку <guibutton
->Клавіатура</guibutton
->, і з’являтиметься коротке повідомлення про те, що буде застосовано, при зміні стану. Втім, декілька клавіатурних скорочень може бути зарезервовано і вашою системою.</para>
-
-<para
->Натисніть <firstterm
->клавішу вузла</firstterm
-> (типово права &Ctrl;), щоб перемкнути клавіатуру між віддаленою стільницею і вашим власним комп’ютером. Натиснувши її, ви перемістите фокус на кнопку <guibutton
->Клавіатура</guibutton
->, а повторним натисканням будь-де в &krdc; повернете фокус на віддалену стільницю поточної вкладки. Наприклад, натисніть клавішу вузла, натисніть <keycombo action="simul"
->&Ctrl;&Tab;</keycombo
->, щоб перемкнутися між вкладками, і знову натисніть клавішу вузла. Утримувана разом з іншими клавішами, клавіша вузла працює як будь-яка інша клавіша.</para>
-
-<para
->Ви також можете клацнути на віддаленій стільниці, ввести текст на її вкладці, натиснути там <keycap
->Enter</keycap
-> або перемістити фокус на неї за допомогою &Tab; або <keycap
->F6</keycap
->. Клацніть поза стільницею, щоб використовувати клавіатуру на своєму комп’ютері. Коли ви повертаєтеся до &krdc; в іншому вікні, фокус чекатиме на вкладці сеансу, тож ви можете натиснути клавішу вузла, ввести щось або клацнути, щоб продовжити роботу.</para>
-
-<para
->Меню та підказки на панелі інструментів показують клавіатурні скорочення &krdc;, а підказки нагадують вам про те, що спочатку слід натиснути клавішу вузла, доки фокус перебуває на віддаленій стільниці. Ви можете змінити клавіатурні скорочення за допомогою пункту меню <menuchoice
-><guimenu
->Параметри</guimenu
-><guimenuitem
->Налаштувати клавіатурні скорочення…</guimenuitem
-></menuchoice
->, а також змінити клавішу вузла у загальних параметрах. Якщо клавішу вузла вимкнено, натомість натисніть <keycombo action="simul"
->&Ctrl;&Alt;<keycap
->Home</keycap
-></keycombo
->, щоб пересунути фокус на елементи керування &krdc;, зокрема рухому панель інструментів у повноекранному режимі. Щоб змінити це скорочення, знайдіть <guimenuitem
->Фокусувати керування сеансами</guimenuitem
-> у налаштуваннях клавіатурних скорочень.</para>
-
-<para
->Натискайте <keycap
->F6</keycap
-> або <keycombo action="simul"
->&Shift;<keycap
->F6</keycap
-></keycombo
-> для пересування між областями вікна, а &Tab; і <keycombo action="simul"
->&Shift;&Tab;</keycombo
-> — для пересування між елементами керування. Якщо фокус встановлено на вкладці, списку з'єднань або панелі інструментів повноекранного режиму, натисніть клавішу <keycap
->Menu</keycap
-> або скористайтеся комбінацією <keycombo action="simul"
->&Shift;<keycap
->F10</keycap
-></keycombo
->, щоб відкрити контекстне меню. Меню списку з'єднань також надає змогу упорядковувати список і вибирати, які стовпчики буде показано. Скористайтеся комбінацією <keycombo action="simul"
->&Ctrl;<keycap
->L</keycap
-></keycombo
-> або пунктом меню <menuchoice
-><guimenu
->Файл</guimenu
-><guimenuitem
->Перейти за адресою</guimenuitem
-></menuchoice
->, щоб перевести фокус у поле адреси. Для перемикання між вкладками скористайтеся <keycombo action="simul"
->&Ctrl;&Tab;</keycombo
-> або <keycombo action="simul"
->&Ctrl;&Shift;&Tab;</keycombo
->. У меню <guimenu
->Сеанс</guimenu
-> також є пункти <guimenuitem
->Наступна вкладка</guimenuitem
-> та <guimenuitem
->Попередня вкладка</guimenuitem
->.</para>
 </sect1>
 
 <sect1 id="bookmarks">
@@ -817,15 +620,15 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Якщо позначено пункт <guilabel
->Пам'ятати історію з'єднань</guilabel
->, успішні з'єднання буде записано у розділі <menuchoice
+>When <guilabel
+>Remember connection history</guilabel
+> is enabled, successful connections are recorded under <menuchoice
 ><guimenu
->Закладки</guimenu
+>Bookmarks</guimenu
 ><guimenuitem
->Журнал</guimenuitem
+>History</guimenuitem
 ></menuchoice
-> і їх буде показано у списку з'єднань. Клацніть правою кнопкою миші на збереженому записі у списку, щоб встановити з'єднання, перейменувати запис, змінити його параметри, позначити його як вибраного або вилучити його.</para>
+> and appear in the connection list. Right-click a saved entry in the list to connect, rename it, change its settings, or delete it.</para>
 
 <para
 >Для з'єднання із закладкою у діалоговому вікні налаштувань також можна змінити його <guilabel
@@ -876,11 +679,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Виберіть, чи потрібно відновлювати відкриті сеанси під час запуску, запам'ятовувати журнал і паролі, <link linkend="connection"
->автоматично повторно встановлювати з'єднання при розірванні з'єднання</link
->, показувати піктограму у системному лотку або рядок стану, а також зберігати співвідношення сторін під час масштабування. Ви також можете налаштувати типовий протокол, діалогове вікно початкового налаштування основної системи, зміну розміру вікна, автоматичний перехід у повноекранний режим, <link linkend="keyboard-input"
->клавіатурні скорочення і клавіша основної системи</link
->, а також вигляд вкладок і поведінку під час їх закриття.</para
+>Choose whether to restore open sessions on startup, remember history and passwords, display a system tray icon or status bar, and preserve the aspect ratio when scaling. You can also configure the default protocol, initial host configuration dialog, window resizing, automatic full screen and keyboard grabbing, and tab appearance and closing behavior.</para
 ></listitem
 ></varlistentry>
 <varlistentry
@@ -1364,20 +1163,6 @@ as Authors, publish date, the abstract, and Keywords -->
 <answer
 ><para
 >Перевірте назву вузла, порт, мережеве або VPN-з'єднання, а також чи запущено сервер віддаленої стільниці. Переконайтеся, що налаштування брандмауера уможливлюють це з'єднання. Якщо маєте помилки розпізнавання, перевірте ім'я користувача, пароль, домен і наявність дозволу на віддалений вхід. Якщо ви використовуєте проксі-сервер, шлюз або SSH-тунель, також перевірте їхні налаштування та облікові дані.</para
-></answer>
-</qandaentry>
-<qandaentry>
-<question
-><para
->Ви може &krdc; автоматично відновлювати з'єднання, якщо з'єднання буде розірвано?</para
-></question>
-<answer
-><para
->Так. Позначте пункт <guilabel
->Автоматичне відновлення з'єднання</guilabel
-> на сторінці, яка з'явиться у відповідь на розірвання з'єднання, або увімкніть цю можливість для всіх вузлів у розділі <guilabel
->Загальне</guilabel
-> налаштувань. Див. <xref linkend="connection"/>.</para
 ></answer>
 </qandaentry>
 <qandaentry>
