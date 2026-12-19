@@ -240,6 +240,12 @@ protected:
         Q_EMIT resized(width() - 2 * frameWidth(), height() - 2 * frameWidth());
     }
 
+    // QScrollArea would scroll to the view, which centers it when the tab is hidden while it has focus.
+    bool focusNextPrevChild(bool next) override
+    {
+        return QWidget::focusNextPrevChild(next);
+    }
+
 private:
     ConnectionStatusWidget *m_statusWidget = nullptr;
 };
