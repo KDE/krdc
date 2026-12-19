@@ -887,6 +887,8 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     if (!background) {
         m_tabWidget->setCurrentIndex(newIndex);
         focusCurrentPage(Qt::OtherFocusReason);
+        // Lay out a tab bar that the new tab just showed, so that the view starts at its final size.
+        QCoreApplication::sendPostedEvents(m_tabWidget, QEvent::LayoutRequest);
     }
 
     view->start();
