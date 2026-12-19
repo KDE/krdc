@@ -29,7 +29,7 @@
 #endif
 
 struct ModifierKey {
-    quint32 nativeScanCode;
+    int key;
     quint32 nativeVirtualKey;
 };
 
@@ -500,7 +500,8 @@ protected:
     qreal m_factor;
     QClipboard *m_clipboard;
     quint64 m_clipboardSourceId;
-    QMap<int, ModifierKey> m_modifiers;
+    // By scan code: Qt::Key can't tell left from right, and both may be down
+    QMap<quint32, ModifierKey> m_modifiers;
     KModifierKeyInfo *m_modifierKeyInfo;
 
 #ifdef HAVE_WAYLAND

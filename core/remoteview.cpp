@@ -530,11 +530,8 @@ bool RemoteView::event(QEvent *event)
         case Qt::Key_Hyper_L:
         case Qt::Key_Hyper_R:
             if (event->type() == QEvent::KeyPress) {
-                ModifierKey modifierToAdd = {keyEvent->nativeScanCode(), keyEvent->nativeVirtualKey()};
-                m_modifiers[key] = modifierToAdd;
-            } else if (m_modifiers.contains(key)) {
-                m_modifiers.remove(key);
-            } else {
+                m_modifiers[keyEvent->nativeScanCode()] = {key, keyEvent->nativeVirtualKey()};
+            } else if (!m_modifiers.remove(keyEvent->nativeScanCode())) {
                 unpressModifiers();
             }
             break;
@@ -666,21 +663,11 @@ void RemoteView::remoteClipboardChanged(QMimeData *data)
 
 void RemoteView::unpressModifiers()
 {
-    for (auto it = m_modifiers.begin(); it != m_modifiers.end(); ++it) {
-        ModifierKey modifierToUnpress = it.value();
-        QKeyEvent *event = new QKeyEvent(QEvent::KeyRelease,
-                                         it.key(),
-                                         Qt::NoModifier,
-                                         modifierToUnpress.nativeScanCode,
-                                         modifierToUnpress.nativeVirtualKey,
-                                         0,
-                                         QString(),
-                                         false,
-                                         1,
-                                         QInputDevice::primaryKeyboard());
-        handleKeyEvent(event);
+    const auto modifiers = std::exchange(m_modifiers, {});
+    for (auto it = modifiers.cbegin(); it != modifiers.cend(); ++it) {
+        QKeyEvent event(QEvent::KeyRelease, it->key, Qt::NoModifier, it.key(), it->nativeVirtualKey, 0, QString(), false, 1, QInputDevice::primaryKeyboard());
+        handleKeyEvent(&event);
     }
-    m_modifiers.clear();
 }
 
 void RemoteView::grabKeyboard()
