@@ -337,6 +337,11 @@ void VncClientThread::outputHandler(const char *format, va_list args)
         setPendingFailure(FailureReason::TooManyAuthenticationTries, message);
     }
 
+    // Also matches "Unknown VeNCrypt authentication scheme from VNC server".
+    if (message.contains(QLatin1String("authentication scheme from VNC server"))) {
+        setPendingFailure(FailureReason::UnsupportedAuthenticationType, message);
+    }
+
     if (message.contains(QLatin1String("VNC server closed connection"))) {
         setPendingFailure(FailureReason::ServerClosedConnection, message);
     }
