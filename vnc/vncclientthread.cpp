@@ -1078,6 +1078,10 @@ bool PointerClientEvent::fire(rfbClient *cl)
 
 bool KeyClientEvent::fire(rfbClient *cl)
 {
+    // The server maps the scan code with its own layout, so keys need not exist on its keymap
+    if (m_keycode && SupportsClient2Server(cl, rfbQemuEvent)) {
+        return SendExtendedKeyEvent(cl, m_key, m_keycode, m_pressed);
+    }
     return SendKeyEvent(cl, m_key, m_pressed);
 }
 
@@ -1118,14 +1122,14 @@ void VncClientThread::mouseEvent(int x, int y, int buttonMask)
     m_eventQueue.push_back(std::make_unique<PointerClientEvent>(x, y, buttonMask));
 }
 
-void VncClientThread::keyEvent(int key, bool pressed)
+void VncClientThread::keyEvent(int key, quint32 keycode, bool pressed)
 {
     if (!isRunning()) {
         return;
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.push_back(std::make_unique<KeyClientEvent>(key, pressed));
+    m_eventQueue.push_back(std::make_unique<KeyClientEvent>(key, keycode, pressed));
 }
 
 void VncClientThread::clientCut(const QString &text)

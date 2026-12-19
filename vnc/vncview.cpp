@@ -6,6 +6,7 @@
 */
 
 #include "vncview.h"
+#include "evdev_to_xtkbd.h"
 #include "krdc_debug.h"
 
 #include <cmath>
@@ -36,6 +37,16 @@
 
 // Default VNC port, and the base of display numbers (:1 is port 5901)
 static constexpr int DEFAULT_VNC_PORT = 5900;
+
+// The XT scan code of an XKB keycode (evdev + 8), encoded for QEMU extended key events (E0 xx as 0x80 | xx)
+static quint32 qemuKeycode(quint32 xkbKeycode)
+{
+    if (xkbKeycode < 8 || xkbKeycode - 8 >= evdevToXtKbdMap.size()) {
+        return 0;
+    }
+    const quint16 xt = evdevToXtKbdMap[xkbKeycode - 8];
+    return (xt & 0x100) ? 0x80 | (xt & 0x7f) : xt;
+}
 
 VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     : RemoteView(parent)
@@ -681,8 +692,23 @@ void VncView::handleKeyEvent(QKeyEvent *e)
     }
 
     const bool pressed = (e->type() == QEvent::KeyPress);
+    const quint32 scanCode = e->nativeScanCode();
+    quint32 keycode = 0;
+    if (pressed) {
+        // Only physical keys go as scan codes; typed text and key combinations go as keysyms, which work on any layout
+        keycode = e->spontaneous() ? qemuKeycode(scanCode) : 0;
+        if (scanCode) {
+            m_pressedKeys.insert(scanCode, {k, keycode});
+        }
+    } else if (const auto it = m_pressedKeys.constFind(scanCode); it != m_pressedKeys.cend()) {
+        // The keysym can change if a modifier is released first
+        k = it->keysym;
+        keycode = it->keycode;
+        m_pressedKeys.erase(it);
+    }
+
     if (k && m_vncThread) {
-        m_vncThread->keyEvent(k, pressed);
+        m_vncThread->keyEvent(k, keycode, pressed);
     }
 }
 
@@ -698,8 +724,8 @@ bool VncView::typeCharacter(char32_t character)
 
     // Latin-1 keysyms match the code point, the rest are offset Unicode keysyms
     const rfbKeySym keysym = character < 0x100 ? character : 0x01000000 | character;
-    m_vncThread->keyEvent(keysym, true);
-    m_vncThread->keyEvent(keysym, false);
+    m_vncThread->keyEvent(keysym, 0, true);
+    m_vncThread->keyEvent(keysym, 0, false);
     return true;
 }
 

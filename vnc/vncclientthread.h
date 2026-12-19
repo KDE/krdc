@@ -54,8 +54,9 @@ private:
 class KeyClientEvent : public ClientEvent
 {
 public:
-    KeyClientEvent(int key, int pressed)
+    KeyClientEvent(int key, quint32 keycode, int pressed)
         : m_key(key)
+        , m_keycode(keycode)
         , m_pressed(pressed)
     {
     }
@@ -68,6 +69,7 @@ public:
 
 private:
     int m_key;
+    quint32 m_keycode; // XT scan code for QEMU extended key events, or 0
     int m_pressed;
 };
 
@@ -168,7 +170,7 @@ Q_SIGNALS:
 
 public Q_SLOTS:
     void mouseEvent(int x, int y, int buttonMask);
-    void keyEvent(int key, bool pressed);
+    void keyEvent(int key, quint32 keycode, bool pressed);
     void clientCut(const QString &text);
 
 protected:

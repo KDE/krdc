@@ -11,6 +11,7 @@
 #include "vncclientthread.h"
 #include "vnchostpreferences.h"
 
+#include <QHash>
 #include <QPointer>
 
 class KPasswordDialog;
@@ -84,6 +85,11 @@ private:
     VncHostPreferences *m_hostPreferences;
     bool m_forceLocalCursor;
     bool m_hasRemoteCursor = false;
+    struct PressedKey {
+        rfbKeySym keysym;
+        quint32 keycode;
+    };
+    QHash<quint32, PressedKey> m_pressedKeys; // by native scan code, to release what was pressed
 
 private Q_SLOTS:
     void updateImage();
