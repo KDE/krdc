@@ -207,6 +207,21 @@ void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorD
     }
 }
 
+static void applyQualityToClient(rfbClient *cl, const VncQualitySettings &settings, bool is8Bit)
+{
+    if (is8Bit) {
+        // bpp8 and tight encoding is not supported in libvncclient
+        cl->appData.encodingsString = "copyrect zrle ultra zlib hextile corre rre raw";
+    } else if (settings.enableJpeg) {
+        cl->appData.encodingsString = "copyrect tight zrle ultra zlib hextile corre rre raw";
+    } else {
+        cl->appData.encodingsString = "copyrect tight zrle zlib hextile raw";
+    }
+    cl->appData.compressLevel = qBound(vncMinQualityLevel, settings.compressLevel, vncMaxQualityLevel);
+    cl->appData.qualityLevel = qBound(vncMinQualityLevel, settings.jpegQuality, vncMaxQualityLevel);
+    cl->appData.enableJPEG = !is8Bit && settings.enableJpeg;
+}
+
 rfbBool VncClientThread::newclient()
 {
     // 8bit color hack for Intel(r) AMT KVM "classic vnc" = vnc server built in in Intel Vpro chipsets.
@@ -227,18 +242,12 @@ rfbBool VncClientThread::newclient()
     m_frameReallocated = true;
     m_frameDirtyRegion = QRegion();
 
-    const bool is8Bit = (colorDepth() == bpp8);
-    if (is8Bit) {
-        // bpp8 and tight encoding is not supported in libvncclient
-        cl->appData.encodingsString = "copyrect zrle ultra zlib hextile corre rre raw";
-    } else if (m_qualitySettings.enableJpeg) {
-        cl->appData.encodingsString = "copyrect tight zrle ultra zlib hextile corre rre raw";
-    } else {
-        cl->appData.encodingsString = "copyrect tight zrle zlib hextile raw";
+    VncQualitySettings qualitySettings;
+    {
+        std::scoped_lock locker(m_mutex);
+        qualitySettings = m_qualitySettings;
     }
-    cl->appData.compressLevel = qBound(vncMinQualityLevel, m_qualitySettings.compressLevel, vncMaxQualityLevel);
-    cl->appData.qualityLevel = qBound(vncMinQualityLevel, m_qualitySettings.jpegQuality, vncMaxQualityLevel);
-    cl->appData.enableJPEG = !is8Bit && m_qualitySettings.enableJpeg;
+    applyQualityToClient(cl, qualitySettings, colorDepth() == bpp8);
 
     SetFormatAndEncodings(cl);
     qCDebug(KRDC) << "Client created: bpp=" << cl->format.bitsPerPixel << "encodings=" << cl->appData.encodingsString
@@ -545,7 +554,10 @@ void VncClientThread::setShowLocalCursor(bool show)
 
 void VncClientThread::setQualitySettings(VncColorDepth colorDepth, const VncQualitySettings &settings)
 {
-    m_qualitySettings = settings;
+    {
+        std::scoped_lock locker(m_mutex);
+        m_qualitySettings = settings;
+    }
     switch (colorDepth) {
     case VncColorDepth::LowColor8:
         setColorDepth(bpp8);
@@ -558,6 +570,18 @@ void VncClientThread::setQualitySettings(VncColorDepth colorDepth, const VncQual
     default:
         setColorDepth(bpp32);
         break;
+    }
+}
+
+void VncClientThread::updateQualitySettings(const VncQualitySettings &settings)
+{
+    std::scoped_lock locker(m_mutex);
+    if (m_qualitySettings == settings) {
+        return;
+    }
+    m_qualitySettings = settings;
+    if (isRunning()) {
+        m_eventQueue.push_back(std::make_unique<UpdateQualityEvent>(settings));
     }
 }
 
@@ -1062,6 +1086,14 @@ bool ShowLocalCursorEvent::fire(rfbClient *cl)
 {
     // From the server's point of view, "remote" cursor is the one local to the client.
     cl->appData.useRemoteCursor = m_show;
+    return SetFormatAndEncodings(cl);
+}
+
+bool UpdateQualityEvent::fire(rfbClient *cl)
+{
+    applyQualityToClient(cl, m_settings, cl->format.bitsPerPixel == 8);
+    qCDebug(KRDC) << "Updated VNC quality live: bpp=" << cl->format.bitsPerPixel << "encodings=" << cl->appData.encodingsString
+                  << "compress=" << cl->appData.compressLevel << "jpeg=" << bool(cl->appData.enableJPEG) << "quality=" << cl->appData.qualityLevel;
     return SetFormatAndEncodings(cl);
 }
 

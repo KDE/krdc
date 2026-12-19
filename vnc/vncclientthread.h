@@ -52,6 +52,20 @@ private:
     bool m_show;
 };
 
+class UpdateQualityEvent : public ClientEvent
+{
+public:
+    explicit UpdateQualityEvent(const VncQualitySettings &settings)
+        : m_settings(settings)
+    {
+    }
+
+    bool fire(rfbClient *) override;
+
+private:
+    VncQualitySettings m_settings;
+};
+
 class KeyClientEvent : public ClientEvent
 {
 public:
@@ -153,6 +167,7 @@ public:
     void setHost(const QString &host);
     void setPort(int port);
     void setQualitySettings(VncColorDepth colorDepth, const VncQualitySettings &settings);
+    void updateQualitySettings(const VncQualitySettings &settings);
     void provideCredentials(const QString &password, const QString &username = QString());
     void cancelCredentials();
     void setShowLocalCursor(bool show);

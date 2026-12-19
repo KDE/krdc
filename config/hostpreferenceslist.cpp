@@ -93,7 +93,10 @@ void HostPreferencesList::configureHost()
         }
 
         if (prefs) {
-            prefs->showDialog(this);
+            prefs->setShownWhileConnected(m_mainWindow->isHostConnected(urlString));
+            if (prefs->showDialog(this)) {
+                m_mainWindow->applyHostConfiguration(urlString);
+            }
             delete prefs;
         } else {
             KMessageBox::error(this, i18n("The selected host cannot be handled."), i18n("Unusable URL"));

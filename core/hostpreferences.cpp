@@ -24,9 +24,15 @@
 #include <QIcon>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMetaMethod>
+#include <QMetaProperty>
 #include <QPointer>
 #include <QPushButton>
+#include <QScrollBar>
+#include <QStackedWidget>
 #include <QStyle>
+#include <QTabBar>
+#include <QToolButton>
 #include <QVBoxLayout>
 
 #ifdef USE_SSH_TUNNEL
@@ -109,6 +115,20 @@ QString hostDisplayName(const QString &urlString)
     // The authority brackets an IPv6 address, so its port stays apart from it.
     return url.adjusted(QUrl::RemoveUserInfo).authority();
 }
+
+bool isHiddenOnPage(const QWidget *widget, const QWidget *root)
+{
+    for (const QWidget *w = widget; w && w != root; w = w->parentWidget()) {
+        if (qobject_cast<const QStackedWidget *>(w->parentWidget())) {
+            // An inactive tab page is still logically enabled.
+            continue;
+        }
+        if (w->isHidden()) {
+            return true;
+        }
+    }
+    return false;
+}
 }
 
 HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
@@ -123,6 +143,7 @@ HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
     , autoReconnectCheckBox(nullptr)
     , connectionNameLineEdit(nullptr)
     , connectionUrlLineEdit(nullptr)
+    , reconnectNotice(nullptr)
 {
     m_hostConfigured = m_configGroup.hasKey("showConfigAgain");
 
@@ -303,6 +324,100 @@ void HostPreferences::addQuickSetting(QWidget *field)
     m_quickSettings.append(field);
 }
 
+void HostPreferences::addLiveSetting(QWidget *field, std::function<bool()> isLive)
+{
+    if (field) {
+        m_liveSettings.append({field, std::move(isLive)});
+    }
+}
+
+void HostPreferences::setupReconnectTracking(QWidget *root)
+{
+    struct TrackedSetting {
+        QWidget *widget = nullptr;
+        QMetaProperty property;
+        QVariant initialValue;
+        std::function<bool()> isLive;
+    };
+
+    QList<TrackedSetting> tracked;
+    const auto collect = [this, &tracked](auto &self, QWidget *widget, const std::function<bool()> &inheritedIsLive) -> void {
+        std::function<bool()> isLive = inheritedIsLive;
+        for (const LiveSetting &live : std::as_const(m_liveSettings)) {
+            if (live.field == widget) {
+                if (!live.isLive) {
+                    return;
+                }
+                isLive = live.isLive;
+                break;
+            }
+        }
+
+        if (qobject_cast<QTabBar *>(widget) || qobject_cast<QScrollBar *>(widget) || qobject_cast<QPushButton *>(widget) || qobject_cast<QToolButton *>(widget)
+            || qobject_cast<QDialogButtonBox *>(widget)) {
+            return;
+        }
+
+        const QMetaProperty prop = widget->metaObject()->userProperty();
+        if (prop.isValid() && prop.hasNotifySignal()) {
+            tracked.append({widget, prop, prop.read(widget), isLive});
+            return;
+        }
+
+        for (QObject *child : widget->children()) {
+            if (auto *childWidget = qobject_cast<QWidget *>(child)) {
+                self(self, childWidget, isLive);
+            }
+        }
+    };
+    collect(collect, root, {});
+
+    const QMetaMethod slot = metaObject()->method(metaObject()->indexOfSlot("updateReconnectNotice()"));
+    for (const TrackedSetting &entry : std::as_const(tracked)) {
+        connect(entry.widget, entry.property.notifySignal(), this, slot);
+    }
+
+    m_reconnectCheck = [root, tracked = std::move(tracked)]() {
+        for (const TrackedSetting &entry : tracked) {
+            if (isHiddenOnPage(entry.widget, root)) {
+                continue;
+            }
+            if (entry.isLive) {
+                if (!entry.isLive()) {
+                    return true;
+                }
+            } else if (entry.property.read(entry.widget) != entry.initialValue) {
+                return true;
+            }
+        }
+        return false;
+    };
+}
+
+void HostPreferences::updateReconnectNotice()
+{
+    if (!reconnectNotice || !m_reconnectCheck) {
+        return;
+    }
+
+    const bool needsReconnect = m_reconnectCheck();
+    if (reconnectNotice->isVisibleTo(reconnectNotice->parentWidget()) == needsReconnect) {
+        return;
+    }
+    reconnectNotice->setVisible(needsReconnect);
+    if (needsReconnect) {
+        if (QWidget *dialog = reconnectNotice->window()) {
+            if (QLayout *layout = dialog->layout()) {
+                layout->activate();
+            }
+            const int neededHeight = dialog->hasHeightForWidth() ? dialog->heightForWidth(dialog->width()) : dialog->sizeHint().height();
+            if (dialog->height() < neededHeight) {
+                dialog->resize(dialog->width(), neededHeight);
+            }
+        }
+    }
+}
+
 bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
 {
     const QPointer<QWidget> previousFocus = QApplication::focusWidget();
@@ -314,17 +429,21 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     }
     auto *dialogLayout = new QVBoxLayout(dialog);
 
+    reconnectNotice = nullptr;
+    m_reconnectCheck = nullptr;
     if (m_connected) {
-        auto *note = new KMessageWidget(i18n("Note that settings might only apply when you connect next time to this host."), dialog);
-        note->setMessageType(KMessageWidget::Information);
-        note->setIcon(QIcon::fromTheme(QStringLiteral("dialog-information")));
-        note->setCloseButtonVisible(false);
+        reconnectNotice = new KMessageWidget(i18nc("@info", "Some changes will only take effect after you reconnect to this host."), dialog);
+        reconnectNotice->setMessageType(KMessageWidget::Information);
+        reconnectNotice->setIcon(QIcon::fromTheme(QStringLiteral("dialog-information")));
+        reconnectNotice->setCloseButtonVisible(false);
+        reconnectNotice->setWordWrap(true);
         // Keyboard focus belongs to the first setting, not to this note.
-        const auto noteChildren = note->findChildren<QWidget *>();
+        const auto noteChildren = reconnectNotice->findChildren<QWidget *>();
         for (QWidget *child : noteChildren) {
             child->setFocusPolicy(Qt::NoFocus);
         }
-        dialogLayout->addWidget(note);
+        reconnectNotice->hide();
+        dialogLayout->addWidget(reconnectNotice);
     }
 
     auto *body = new QWidget(dialog);
@@ -376,6 +495,10 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     }
 
     m_quickSettings.clear();
+    m_liveSettings.clear();
+    if (connectionNameLineEdit) {
+        addLiveSetting(connectionNameLineEdit);
+    }
 
 #ifdef USE_SSH_TUNNEL
     sshTunnelWidget = new SshTunnelWidget;
@@ -405,10 +528,15 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
                                             "When the connection to this host is lost or the remote computer restarts, keep trying to connect again "
                                             "until it is back. Without a change here, this follows the global setting."));
     autoReconnectCheckBox->setChecked(autoReconnect(m_configGroup));
+    addLiveSetting(autoReconnectCheckBox);
     auto *autoReconnectLayout = new QFormLayout;
     autoReconnectLayout->addRow(new QWidget(allSettings), autoReconnectCheckBox);
     allSettingsLayout->addSpacing(allSettings->style()->pixelMetric(QStyle::PM_LayoutVerticalSpacing));
     allSettingsLayout->addLayout(autoReconnectLayout);
+
+    if (m_connected) {
+        setupReconnectTracking(allSettings);
+    }
 
     showAgainCheckBox = new QCheckBox(body);
     showAgainCheckBox->setText(i18n("Sho&w this dialog again for this host"));
@@ -470,6 +598,9 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
         acceptConfig();
     }
 
+    reconnectNotice = nullptr;
+    m_reconnectCheck = nullptr;
+    m_liveSettings.clear();
     delete guard.data();
     if (previousFocus && previousFocus->isVisible() && previousFocus->isEnabled()) {
         previousFocus->setFocus(Qt::OtherFocusReason);

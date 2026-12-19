@@ -612,7 +612,9 @@ offers <guilabel>High (Lossless)</guilabel>, <guilabel>Medium (Balanced)</guilab
 presets. Selecting a preset populates the <guilabel>Compression:</guilabel> and
 <guilabel>JPEG</guilabel> controls below, which can be adjusted individually to
 switch to a custom configuration. Per-host settings also include an option to
-connect through an SSH tunnel.</para>
+connect through an SSH tunnel. Changes to scaling, input, compression, and JPEG
+settings apply immediately to an open VNC session; color depth and SSH tunnel
+changes take effect after reconnecting.</para>
 </sect1>
 
 <sect1 id="rdp-settings">

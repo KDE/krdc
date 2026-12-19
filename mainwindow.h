@@ -50,6 +50,8 @@ public:
     QMap<QWidget *, RemoteView *> remoteViewList() const;
     QList<RemoteViewFactory *> remoteViewFactoriesList() const;
     RemoteView *currentRemoteView() const;
+    bool isHostConnected(const QString &urlString) const;
+    void applyHostConfiguration(const QString &urlString);
 
 public Q_SLOTS:
     void newConnection(const QUrl &newUrl = QUrl(), bool switchFullscreenWhenConnected = false, const QString &tabName = QString());

@@ -1501,7 +1501,7 @@ void MainWindow::openTabSettings(int index)
 
 void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress, const QString &bookmarkName)
 {
-    HostPreferences *prefs = nullptr;
+    std::unique_ptr<HostPreferences> prefs;
     RemoteViewFactory *preferencesFactory = nullptr;
     const QUrl originalUrl = QUrl::fromUserInput(url);
     const QString originalUrlString = originalUrl.toDisplayString(QUrl::StripTrailingSlash);
@@ -1535,7 +1535,7 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
     for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
         if (factory->supportsUrl(originalUrl)) {
             preferencesFactory = factory;
-            prefs = factory->createHostPreferences(Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(originalUrlString), this);
+            prefs.reset(factory->createHostPreferences(Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(originalUrlString), this));
             if (prefs) {
                 qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "): " << prefs->metaObject()->className();
             } else {
@@ -1545,36 +1545,40 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
     }
 
     if (prefs) {
-        // Settings changed while a connection to this host is open may only apply after reconnecting.
-        const bool hostOpen = std::any_of(m_remoteViewMap.cbegin(), m_remoteViewMap.cend(), [&originalUrlString](RemoteView *view) {
-            return view->url().toDisplayString(QUrl::StripTrailingSlash) == originalUrlString;
-        });
-        prefs->setShownWhileConnected(hostOpen);
+        prefs->setShownWhileConnected(isHostConnected(originalUrlString));
         if (!selectedBookmarkAddress.isEmpty()) {
             prefs->setConnectionDetails(selectedBookmarkName, originalUrl);
         }
 
         const bool accepted = prefs->showDialog(this);
         if (accepted) {
-            updateAutoReconnect();
-        }
-        if (accepted && !selectedBookmarkAddress.isEmpty()) {
-            const QUrl newUrl = prefs->connectionUrl();
-            if (!preferencesFactory->supportsUrl(newUrl)) {
-                KMessageBox::error(this, i18n("The entered address cannot be handled by this connection type."), i18n("Unusable URL"));
-                return;
+            bool urlChanged = false;
+            if (!selectedBookmarkAddress.isEmpty()) {
+                const QUrl newUrl = prefs->connectionUrl();
+                if (!preferencesFactory->supportsUrl(newUrl)) {
+                    applyHostConfiguration(originalUrlString);
+                    KMessageBox::error(this, i18n("The entered address cannot be handled by this connection type."), i18n("Unusable URL"));
+                    return;
+                }
+
+                const QString newUrlString = newUrl.toDisplayString(QUrl::StripTrailingSlash);
+                if (newUrlString != originalUrlString) {
+                    urlChanged = true;
+                    KConfigGroup oldGroup = prefs->configGroup();
+                    KConfigGroup newGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(newUrlString);
+                    oldGroup.copyTo(&newGroup);
+                    oldGroup.deleteGroup();
+                    Settings::self()->config()->sync();
+                }
+
+                m_bookmarkManager->updateBookmark(selectedBookmarkAddress, prefs->connectionName(), newUrl);
             }
 
-            const QString newUrlString = newUrl.toDisplayString(QUrl::StripTrailingSlash);
-            if (newUrlString != originalUrlString) {
-                KConfigGroup oldGroup = prefs->configGroup();
-                KConfigGroup newGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(newUrlString);
-                oldGroup.copyTo(&newGroup);
-                oldGroup.deleteGroup();
-                Settings::self()->config()->sync();
+            if (urlChanged) {
+                updateAutoReconnect();
+            } else {
+                applyHostConfiguration(originalUrlString);
             }
-
-            m_bookmarkManager->updateBookmark(selectedBookmarkAddress, prefs->connectionName(), newUrl);
         }
     } else {
         KMessageBox::error(this, i18n("The selected host cannot be handled."), i18n("Unusable URL"));
@@ -2187,6 +2191,32 @@ void MainWindow::preferences()
     dialog->show();
 }
 
+bool MainWindow::isHostConnected(const QString &urlString) const
+{
+    const QString normalized = QUrl::fromUserInput(urlString).toDisplayString(QUrl::StripTrailingSlash);
+    return std::any_of(m_remoteViewMap.cbegin(), m_remoteViewMap.cend(), [&normalized](RemoteView *view) {
+        return view->url().toDisplayString(QUrl::StripTrailingSlash) == normalized;
+    });
+}
+
+void MainWindow::applyHostConfiguration(const QString &urlString)
+{
+    Settings::self()->config()->sync();
+    updateAutoReconnect();
+
+    const QString normalized = QUrl::fromUserInput(urlString).toDisplayString(QUrl::StripTrailingSlash);
+    bool updatedOpenView = false;
+    for (RemoteView *view : std::as_const(m_remoteViewMap)) {
+        if (view->url().toDisplayString(QUrl::StripTrailingSlash) == normalized) {
+            view->updateConfiguration();
+            updatedOpenView = true;
+        }
+    }
+    if (updatedOpenView) {
+        updateZoomStatus();
+    }
+}
+
 void MainWindow::updateConfiguration()
 {
     if (!Settings::showStatusBar())
@@ -2226,6 +2256,7 @@ void MainWindow::updateConfiguration()
     for (RemoteView *view : std::as_const(m_remoteViewMap)) {
         view->updateConfiguration();
     }
+    updateZoomStatus();
     updateKeyboardState();
 }
 

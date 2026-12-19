@@ -149,6 +149,7 @@ void VncView::scaleResize(int w, int h)
             const QSize savedSize = QSize(w, h) * devicePixelRatioF();
             m_hostPreferences->setWidth(savedSize.width());
             m_hostPreferences->setHeight(savedSize.height());
+            m_lastConfiguredScaleSize = savedSize;
         }
     }
 }
@@ -157,8 +158,35 @@ void VncView::updateConfiguration()
 {
     RemoteView::updateConfiguration();
 
-    // Update the scaling mode in case KeepAspectRatio changed
-    scaleResize(parentWidget()->width(), parentWidget()->height());
+    m_scrollMultiplier = m_hostPreferences->scrollMultiplier();
+
+    if (m_vncThread) {
+        m_vncThread->updateQualitySettings(m_hostPreferences->effectiveQualitySettings());
+    }
+
+    if (m_initDone && parentWidget() && (!window() || !window()->isFullScreen())) {
+        const bool wantScale = m_hostPreferences->windowedScale();
+        const QSize wantSize(m_hostPreferences->width(), m_hostPreferences->height());
+        const bool scaleChanged = (wantScale != m_scale);
+        const bool sizeChanged = (wantSize != m_lastConfiguredScaleSize);
+        m_lastConfiguredScaleSize = wantSize;
+
+        if (scaleChanged) {
+            enableScaling(wantScale);
+        }
+        if (m_scale && !wantSize.isEmpty() && (scaleChanged || sizeChanged)) {
+            const QSize frameSize = wantSize / devicePixelRatioF();
+            Q_EMIT framebufferSizeChanged(frameSize.width(), frameSize.height());
+        }
+        if (scaleChanged) {
+            return;
+        }
+    }
+
+    if (parentWidget()) {
+        // Update the scaling mode in case KeepAspectRatio changed
+        scaleResize(parentWidget()->width(), parentWidget()->height());
+    }
 }
 
 void VncView::startQuittingConnection()
@@ -467,9 +495,10 @@ void VncView::updateImage()
         setStatus(Connected);
         Q_EMIT connected();
 
+        m_lastConfiguredScaleSize = QSize(m_hostPreferences->width(), m_hostPreferences->height());
         if (m_scale) {
             qCDebug(KRDC) << "Setting initial size w:" << m_hostPreferences->width() << " h:" << m_hostPreferences->height();
-            QSize frameSize = QSize(m_hostPreferences->width(), m_hostPreferences->height()) / devicePixelRatioF();
+            QSize frameSize = m_lastConfiguredScaleSize / devicePixelRatioF();
             Q_EMIT framebufferSizeChanged(frameSize.width(), frameSize.height());
             scaleResize(frameSize.width(), frameSize.height());
             qCDebug(KRDC) << "m_framebufferSize:" << m_framebufferSize << "size()" << size();

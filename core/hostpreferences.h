@@ -15,6 +15,9 @@
 
 #include <QList>
 
+#include <functional>
+
+class KMessageWidget;
 class QCheckBox;
 class QLineEdit;
 class QWidget;
@@ -108,6 +111,17 @@ protected:
      */
     void addQuickSetting(QWidget *field);
 
+    /**
+     * Mark @p field (and any input widgets inside it) as applying immediately to an open
+     * session without reconnecting. Settings that are not marked live show a reconnect notice
+     * when changed while connected.
+     *
+     * Optional @p isLive may return false when @p field's current state still requires
+     * reconnecting (for example, a preset that also changes a non-live setting).
+     * Call this from createProtocolSpecificConfigPage().
+     */
+    void addLiveSetting(QWidget *field, std::function<bool()> isLive = {});
+
     /** Called when the user validates the config dialog. */
     virtual void acceptConfig();
 
@@ -116,8 +130,17 @@ protected:
 
     KConfigGroup m_configGroup;
 
+private Q_SLOTS:
+    void updateReconnectNotice();
+
 private:
+    struct LiveSetting {
+        QWidget *field = nullptr;
+        std::function<bool()> isLive;
+    };
+
     bool execDialog(QWidget *parent, bool beforeConnecting);
+    void setupReconnectTracking(QWidget *root);
     void setShowConfigAgain(bool show);
 
 #ifdef USE_SSH_TUNNEL
@@ -137,11 +160,14 @@ private:
     QUrl m_connectionUrl;
 
     QList<QWidget *> m_quickSettings;
+    QList<LiveSetting> m_liveSettings;
+    std::function<bool()> m_reconnectCheck;
 
     QCheckBox *showAgainCheckBox;
     QCheckBox *autoReconnectCheckBox;
     QLineEdit *connectionNameLineEdit;
     QLineEdit *connectionUrlLineEdit;
+    KMessageWidget *reconnectNotice;
 };
 
 #endif

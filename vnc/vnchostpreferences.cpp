@@ -68,6 +68,21 @@ QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
         m_form.syncQualityPreset();
     });
 
+    const VncColorDepth initialColorDepth = resolvedColorDepth();
+    const auto colorDepthUnchanged = [this, initialColorDepth]() {
+        const auto depth = static_cast<VncColorDepth>(qBound(0, m_form.ui.kcfg_VncColorDepth->currentIndex(), int(VncColorDepth::LowColor8)));
+        const auto preset = static_cast<VncQualityPreset>(qBound(0, m_form.ui.kcfg_Quality->currentIndex(), int(VncQualityPreset::Custom)));
+        return vncResolvedColorDepth(depth, preset) == initialColorDepth;
+    };
+    addLiveSetting(m_form.ui.scalingField);
+    addLiveSetting(m_form.ui.kcfg_ScrollMultiplier);
+    addLiveSetting(m_form.ui.kcfg_DontCopyPasswords);
+    addLiveSetting(m_form.ui.kcfg_VncCompressLevel);
+    addLiveSetting(m_form.ui.kcfg_VncEnableJpeg);
+    addLiveSetting(m_form.ui.kcfg_VncJpegQuality);
+    addLiveSetting(m_form.ui.kcfg_Quality, colorDepthUnchanged);
+    addLiveSetting(m_form.ui.kcfg_VncColorDepth, colorDepthUnchanged);
+
     return vncPage;
 }
 
