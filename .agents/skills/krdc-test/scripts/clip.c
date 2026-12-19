@@ -15,8 +15,9 @@
 
 static const char *text;
 
-// Detach so callers like $(clip set x) don't wait for the owner to exit.
-static void daemonize(void)
+// Detach so callers like $(clip set x) don't wait for the owner to exit. Every inherited fd but
+// the display connection is closed, or a pipe the caller reads (`krdc-test.sh run | tail`) never ends.
+static void daemonize(int keep)
 {
     if (fork() > 0) {
         _exit(0);
@@ -24,6 +25,11 @@ static void daemonize(void)
     setsid();
     int null = open("/dev/null", O_RDWR);
     dup2(null, 0), dup2(null, 1), dup2(null, 2);
+    for (int fd = 3; fd < 1024; fd++) {
+        if (fd != keep) {
+            close(fd);
+        }
+    }
 }
 
 // ---- X11 ----
@@ -73,7 +79,7 @@ static int x11(int set)
         return 1;
     }
     XSync(dpy, False);
-    daemonize();
+    daemonize(ConnectionNumber(dpy));
     for (;;) {
         XEvent ev;
         XNextEvent(dpy, &ev);
@@ -192,7 +198,7 @@ static int wayland(int set)
         ext_data_control_source_v1_offer(source, "UTF8_STRING");
         ext_data_control_device_v1_set_selection(device, source);
         wl_display_roundtrip(display);
-        daemonize();
+        daemonize(wl_display_get_fd(display));
         while (!done && wl_display_dispatch(display) != -1) { }
         return 0;
     }

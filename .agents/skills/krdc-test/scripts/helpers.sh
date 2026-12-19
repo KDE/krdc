@@ -73,11 +73,14 @@ start_audio() {
 }
 
 start_krdc() {
-    # shellcheck disable=SC2086 # KRDC_ARGS is a word list, e.g. --fullscreen
+    if [ -n "${KRDC_XKB:-}" ] && ! wayland; then
+        setxkbmap "$KRDC_XKB" || { echo "KRDC_XKB needs setxkbmap (Arch: xorg-setxkbmap; Debian/Ubuntu: x11-xkb-utils)" >&2; exit 1; }
+    fi
+    # shellcheck disable=SC2086 # KRDC_WRAPPER and KRDC_ARGS are word lists
     if [ "$KRDC_URL" = - ]; then
-        "$KRDC_BIN" ${KRDC_ARGS:-} > "$LOG" 2>&1 3>&- &
+        ${KRDC_WRAPPER:-} "$KRDC_BIN" ${KRDC_ARGS:-} > "$LOG" 2>&1 3>&- &
     else
-        "$KRDC_BIN" ${KRDC_ARGS:-} "$KRDC_URL" > "$LOG" 2>&1 3>&- &
+        ${KRDC_WRAPPER:-} "$KRDC_BIN" ${KRDC_ARGS:-} "$KRDC_URL" > "$LOG" 2>&1 3>&- &
     fi
     KRDC_PID=$!
     local i
@@ -317,7 +320,8 @@ action() {
     local name pid
     for name in $(gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.ListNames | grep -o "':[0-9.]*'" | tr -d "'"); do
         pid=$(gdbus call --session -d org.freedesktop.DBus -o /org/freedesktop/DBus -m org.freedesktop.DBus.GetConnectionUnixProcessID "$name" 2>/dev/null | grep -o '[0-9]\+' | tail -1)
-        if [ "$pid" = "$KRDC_PID" ]; then
+        # Under KRDC_WRAPPER=gdb..., KRDC is the wrapper's child.
+        if [ -n "$pid" ] && { [ "$pid" = "$KRDC_PID" ] || [ "$(ps -o ppid= -p "$pid" | tr -d ' ')" = "$KRDC_PID" ]; }; then
             gdbus call --session -d "$name" -o "/krdc/MainWindow_1/actions/$1" -m org.qtproject.Qt.QAction.trigger > /dev/null
             return
         fi
@@ -354,11 +358,14 @@ rdp_events() {
 # Same for `server vnc-log`: "key down 0x77 'w'", "pointer 400 262 mask 1", "cuttext ...".
 vnc_events() { grep -sE '^(key|pointer|cuttext|client)' "$SRV/vnc-log.log" || true; }
 
-# Same for `server spice` (qemu input trace): "key down h", "key down ctrl", "button down left".
+# Same for `server spice` and `server vnc` (qemu input traces): "key down h", "key down ctrl",
+# "button down left". The names are qemu's, for the physical key it maps the input to.
+spice_events() { qemu_events "$SRV/spice-input.log"; }
+qemu_vnc_events() { qemu_events "$SRV/qemu-vnc-input.log"; }
 # tr: qemu keeps its write offset when run_krdc truncates the trace, leaving NULs at the start.
-spice_events() {
-    [ -f "$SRV/spice-input.log" ] || return 0
-    tr -d '\000' < "$SRV/spice-input.log" | sed -nE \
+qemu_events() {
+    [ -f "$1" ] || return 0
+    tr -d '\000' < "$1" | sed -nE \
         -e 's/^input_event_key_qcode .*key qcode ([^,]+), down 1$/key down \1/p' \
         -e 's/^input_event_key_qcode .*key qcode ([^,]+), down 0$/key up \1/p' \
         -e 's/^input_event_btn .*button ([^,]+), down 1$/button down \1/p' \

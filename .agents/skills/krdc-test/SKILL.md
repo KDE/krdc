@@ -41,10 +41,19 @@ second `run` in a directory that is already in use. The directory holds `krdc.lo
 `session.log` (dbus/portal noise), `compositor.log`, `servers/*.log` and `shots/*.png`. Each
 `run` clears `shots/`.
 
-Servers start on a free port and print their URL. Always use the printed URL. `stop` and
-`smoke` only stop servers started from the same `KRDC_TEST_DIR`, and `smoke` stops them before
-it starts its own. Each run has its own display, compositor, D-Bus and audio, so runs never see
+Servers start on a free port and print their URL. Always use the printed URL, never a port
+number from an example or an earlier run. `smoke` stops this directory's servers before it
+starts its own. Each run has its own display, compositor, D-Bus and audio, so runs never see
 each other's input or windows.
+
+`$H stop` stops everything started from your `KRDC_TEST_DIR`: a run that hangs or was started in
+the background, the servers, and leftover `clip set` helpers. Never kill harness processes by
+name (`pkill -f krdpserver`, `pkill -f clip`, `killall Xvfb`). That kills other agents' runs,
+and `pkill -f` usually matches your own shell too.
+
+Don't edit the skill while you use it for another task: other agents are running the same
+files. If you need a variant, copy the script into your own directory, and mention in your
+summary what the harness was missing.
 
 Two things are shared:
 
@@ -63,6 +72,7 @@ it in the background.
 | Main window, tabs, toolbar, menus, dialogs, focus | `run test://host steps.sh` (no server needed) |
 | RDP code (`rdp/`) | `server rdp`, then `run` with your steps, then `events rdp` |
 | VNC code (`vnc/`) | `server vnc-log`, then `run`, then `events vnc` |
+| Keyboard layouts, keysym mapping | `KRDC_XKB=<layout>`, `server vnc` (qemu), then `events qemu-vnc` |
 | SPICE code (`spice/`) | `server spice`, then `run`, then `events spice` |
 | Wayland-specific code (`core/waylandinhibition*`, `platformName()` checks) | `KRDC_WAYLAND=kwin` with `run` or `smoke` |
 | Clipboard, or the remote desktop following the window size | `server krdp`, `examples/resize-clipboard.sh` |
@@ -139,6 +149,13 @@ Helpers available in steps files:
 Environment for `run` and `smoke`:
 
 - `KRDC_RC=$'[Group]\nKey=value'` appends to the fresh `krdcrc`.
+- `KRDC_HOST_RC=$'resolution=5\nwidth=1280\nheight=720'` sets per-host settings for the run's
+  URL (the `[hostpreferences][<url>]` group, which is keyed by the exact URL). Use it rather
+  than writing that group yourself, because server ports change between runs. Add
+  `showConfigAgain=true` to get the host settings dialog on connect.
+- `KRDC_XKB=de` sets the local keyboard layout (setxkbmap on X11, `kxkbrc` on kwin). Press keys
+  by keycode with it (`key 24` is the physical Q key, `key 108+24` AltGr+Q), because key names
+  may be looked up in the US layout.
 - `KRDC_ARGS=--fullscreen` adds KRDC command line options.
 - `KRDC_SCREEN=1920x1080` sets the size of each screen (default 1280x900).
 - `KRDC_SCREENS=2` puts that many monitors side by side. On X11 this uses Xorg's dummy driver,
@@ -148,6 +165,8 @@ Environment for `run` and `smoke`:
 - `KRDC_TIMEOUT` limits the whole run (default 90 s).
 - `KRDC_PASSWORD` is the password `examples/connect.sh` logs in with (default `secret`).
 - `QT_LOGGING_RULES` replaces the default `KRDC.debug=true`.
+- `KRDC_WRAPPER='gdb -q -batch -ex run -ex bt --args'` runs KRDC under a debugger or
+  `valgrind`. The output goes to `krdc.log`.
 
 `$H env` prints the environment `run` uses (config, plugins, logging) so you can run something
 else the same way, such as a test that loads the plugins. It doesn't provide a display. Use
@@ -187,11 +206,17 @@ else the same way, such as a test that loads the plugins. It doesn't provide a d
   The control FIFO `$KRDC_TEST_DIR/servers/vnc-log.in` takes `clip <text>`, `resize WxH`,
   `redraw HZ|max|0` and `cursor`.
 - **`vnc`**: qemu's VNC server (720x400 SeaBIOS screen). Use it when you need a real third-party
-  server. It doesn't log input.
+  server. qemu turns the keysyms KRDC sends into physical keys with its own US keymap, so it shows
+  layout bugs that `vnc-log` can't. `events qemu-vnc` lists them as qemu key names, like
+  `events spice`.
 - **`spice`**: qemu with SPICE and QXL (SeaBIOS screen). qemu traces the input it receives, and
   `events spice` decodes it as qemu key names (`key down h`, `key down ctrl`,
   `button down left`). It has no clipboard (no guest agent).
 - **`listen [port]`**: a plain TCP listener, for URL and scheme handling checks.
+
+For a server the harness doesn't have (TigerVNC's `Xvnc`, x11vnc, a qemu with other options),
+start it yourself on `$($H port <base>)`, pick a base nobody else uses (6000 and up), check that
+it really listens, and stop it yourself when you're done.
 
 ## Wayland
 
@@ -222,6 +247,15 @@ For realistic key routing through Qt's shortcut map, inject keys with
 `QWindowSystemInterface::handleExtendedKeyEvent` (needs `Qt::GuiPrivate`, already linked).
 `QTest::keyClick` bypasses shortcuts.
 
+## Crashes
+
+`run` sets `KDE_DEBUG=1`, so KCrash doesn't restart KRDC after a crash: the steps file sees
+`$KRDC_PID` gone, and `coredumpctl` has the core dump. For a backtrace in the log, use
+`KRDC_WRAPPER` with gdb (see above), or `QT_MESSAGE_PATTERN='%{message}%{if-fatal}%{backtrace depth=30}%{endif}'`
+for Qt fatal messages. For memory errors, make an AddressSanitizer build in a directory of its
+own (`cmake -S . -B build-asan -DCMAKE_BUILD_TYPE=Debug -DECM_ENABLE_SANITIZERS=address`) and
+run with `KRDC_BUILD=$PWD/build-asan`.
+
 ## Pitfalls
 
 - Never start `build/bin/krdc` yourself. Your shell may have the user's `DISPLAY` or
@@ -242,6 +276,14 @@ For realistic key routing through Qt's shortcut map, inject keys with
   before trusting it.
 - To simulate a desktop-wide shortcut on X11, run a small Xlib client that does
   `XGrabKey(Mod4+e)` on the root window. Wait until it prints "ready" after `XSync`.
+- X11 dialogs sometimes don't get Return or Escape without a window manager, so their buttons
+  don't react. Click the button, or run the scenario with `KRDC_WAYLAND=kwin`.
+- `type_text` types about 15 characters a second. For long text, put it on the clipboard with
+  `clip_set` and use `action type_clipboard` or a paste, or raise `KRDC_TIMEOUT`.
+- There's no keychain, so passwords are never saved. To test a wrong saved password, put the
+  password in the URL: KRDC tries it first the same way.
+- The protocol smoke tests need Ctrl+W to reach the server. Release branches older than 27.04
+  close the tab instead, and the smoke test says so.
 - To see exactly what the app forwards in the test plugin, add a temporary print in
   `TestView::handleKeyEvent` (`test/testview.cpp`), then revert it.
 

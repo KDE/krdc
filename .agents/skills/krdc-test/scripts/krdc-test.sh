@@ -5,12 +5,13 @@
 #   krdc-test.sh smoke test|vnc|rdp|spice|krdp|windows|wayland
 #   krdc-test.sh server vnc|vnc-log|rdp|krdp|windows|spice|listen [args]   # prints the URL
 #   krdc-test.sh run <url|-> <steps.sh>
-#   krdc-test.sh events rdp|vnc|spice|windows   # input the server received in the last run
-#   krdc-test.sh stop                     # stop the servers started from this KRDC_TEST_DIR
+#   krdc-test.sh events rdp|vnc|qemu-vnc|spice|windows   # input the server received in the last run
+#   krdc-test.sh stop                     # stop this KRDC_TEST_DIR's run, servers and clipboard helpers
 #   krdc-test.sh env                      # the environment `run` starts KRDC in
+#   krdc-test.sh port <base>              # a free port from base up, for a server of your own
 #   krdc-test.sh windows-build <evaluation .vhdx>   # one-time Windows Server VM setup
 #
-# Everything except `check` needs KRDC_TEST_DIR: a directory of your own, one per agent.
+# Everything except `check`, `port` and `windows-build` needs KRDC_TEST_DIR: a directory of your own, one per agent.
 
 set -u
 
@@ -271,7 +272,7 @@ wait_display() {
     return 1
 }
 
-setup_env() {
+setup_env() { # [url]
     local home=$DIR/home
     rm -rf "$home" "$DIR/plugins"
     mkdir -p "$home/.config" "$home/.local/share" "$home/.cache" "$DIR/plugins/krdc"
@@ -290,6 +291,12 @@ EOF
     fi
     write_audio_config "$home/.config"
     [ -n "${KRDC_RC:-}" ] && printf '\n%s\n' "$KRDC_RC" >> "$home/.config/krdcrc"
+    # KRDC keys host settings by the URL without its password or trailing slash.
+    if [ -n "${KRDC_HOST_RC:-}" ] && [ -n "${1:-}" ] && [ "$1" != - ]; then
+        printf '\n[hostpreferences][%s]\n%s\n' "$(sed -E 's#^([a-z]+://[^:@/]*):[^@/]*@#\1@#; s#/$##' <<< "$1")" \
+            "$KRDC_HOST_RC" >> "$home/.config/krdcrc"
+    fi
+    [ -n "${KRDC_XKB:-}" ] && printf '[Layout]\nLayoutList=%s\nUse=true\n' "$KRDC_XKB" > "$home/.config/kxkbrc"
     # Breeze light so screenshots have sane colours without a desktop session.
     if [ -f /usr/share/color-schemes/BreezeLight.colors ]; then
         { cat /usr/share/color-schemes/BreezeLight.colors
@@ -324,6 +331,8 @@ export LD_LIBRARY_PATH=$BUILD/bin QT_PLUGIN_PATH=$DIR/plugins
 export QT_FORCE_STDERR_LOGGING=1 QT_LOGGING_RULES='${QT_LOGGING_RULES:-KRDC.debug=true}'
 # No Kerberos: the system krb5.conf may name a real realm, and NLA would try its KDC first.
 export KRB5_CONFIG=/dev/null
+# No KCrash: a crash ends the run with a core dump (coredumpctl) instead of restarting KRDC.
+export KDE_DEBUG=1
 EOF
 }
 
@@ -331,10 +340,11 @@ EOF
 
 launch_qemu_vnc() {
     qemu-system-x86_64 -display none -vnc "127.0.0.1:$(($1 - 5900))" -m 64 -nodefaults -vga std \
+        -trace 'input_event_key_qcode',file="$SRV/qemu-vnc-input.log" -trace 'input_event_btn',file="$SRV/qemu-vnc-input.log" \
         -daemonize -pidfile "$SRV/qemu-vnc.pid" > "$SRV/vnc.log" 2>&1 || return 1
     PID=$(cat "$SRV/qemu-vnc.pid")
 }
-server_vnc() { # qemu's built-in VNC server showing the SeaBIOS screen (720x400)
+server_vnc() { # qemu's built-in VNC server showing the SeaBIOS screen (720x400); input traced to qemu-vnc-input.log
     need vnc || exit 1
     start_server vnc 5901 launch_qemu_vnc
     echo "vnc://127.0.0.1:$PORT"
@@ -532,16 +542,39 @@ server_listen() { # [port]: plain TCP listener, proves a URL reached the right p
 }
 
 stop_servers() {
+    local pid name rt i
+    stop_clips
     [ -f "$SRV/pids" ] || return 0
-    local pid name rt
     while read -r pid name; do kill -- "$pid" 2> /dev/null; done < "$SRV/pids"
-    rm -f "$SRV/pids" "$SRV"/*.port
     if [ -f "$SRV/krdp-runtime" ]; then
         rt=$(cat "$SRV/krdp-runtime")
-        sleep 1
+        # Session services (gvfsd, portals) recreate files there until they exit.
+        pid=$(awk '$2 == "krdp" { print $1 }' "$SRV/pids")
+        for ((i = 0; i < 50; i++)); do kill -0 -- "$pid" 2> /dev/null || break; sleep 0.1; done
+        kill -9 -- "$pid" 2> /dev/null
         fusermount3 -u "$rt/doc" 2> /dev/null
+        fusermount3 -u "$rt/gvfs" 2> /dev/null
         rm -rf "$rt" "$SRV/krdp-runtime"
     fi
+    rm -f "$SRV/pids" "$SRV"/*.port
+}
+
+# `clip set` daemons outlive the run that started them; kill this directory's.
+stop_clips() {
+    local p
+    for p in /proc/[0-9]*; do
+        [ "$(readlink "$p/exe" 2> /dev/null)" = "$SRV/clip" ] && kill "${p#/proc/}" 2> /dev/null
+    done
+}
+
+# A run still going in this directory (hung, or started in the background) and everything under it.
+stop_run() {
+    local pid i
+    flock -n "$DIR/run.lock" true 2> /dev/null && return 0
+    pid=$(cat "$DIR/run.pid" 2> /dev/null) || return 0
+    kill "$pid" 2> /dev/null # timeout passes it on to the whole run
+    for ((i = 0; i < 50; i++)); do kill -0 "$pid" 2> /dev/null || return 0; sleep 0.1; done
+    echo "krdc-test: the run in $DIR didn't stop" >&2
 }
 
 # ---- Running KRDC ----
@@ -571,7 +604,7 @@ run_x() {
             9> "$DIR/x-display" > /dev/null 2>&1 3>&- &
     else
         # shellcheck disable=SC2086
-        Xvfb -displayfd 9 -screen 0 "${size}x24" $XVFB_CRTCS -nolisten tcp 9> "$DIR/x-display" > "$DIR/xvfb.log" 2>&1 3>&- &
+        Xvfb -displayfd 9 -screen 0 "${size}x24" $XVFB_CRTCS -noreset -nolisten tcp 9> "$DIR/x-display" > "$DIR/xvfb.log" 2>&1 3>&- &
     fi
     xpid=$!
     d=$(wait_display "$DIR/x-display") || { kill $xpid; echo "X server didn't start" >&2; return 1; }
@@ -600,12 +633,12 @@ run_krdc() { # url steps
     # One run per KRDC_TEST_DIR: a second would overwrite this one's config, logs and shots.
     exec 8> "$DIR/run.lock"
     flock -n 8 || die "another run is using $DIR; give each agent its own KRDC_TEST_DIR"
-    setup_env
+    setup_env "$url"
     build_tool clip /usr/share/wayland-protocols/staging/ext-data-control/ext-data-control-v1.xml "wayland-client x11"
     build_tool wl-input /usr/share/plasma-wayland-protocols/fake-input.xml "wayland-client xkbcommon"
     rm -f "$DIR"/shots/*.png "$DIR/compositor.log"
     # Each run starts with empty event logs (servers append, so truncating is safe).
-    for f in "$SRV/rdp-input.log" "$SRV/vnc-log.log" "$SRV/spice-input.log"; do [ -f "$f" ] && : > "$f"; done
+    for f in "$SRV/rdp-input.log" "$SRV/vnc-log.log" "$SRV/spice-input.log" "$SRV/qemu-vnc-input.log"; do [ -f "$f" ] && : > "$f"; done
     eval "$(print_env)"
     export KRDC_BIN=$BUILD/bin/krdc KRDC_URL=$url KRDC_HELPERS=$SCRIPT_DIR/helpers.sh
     export CLIP=$SRV/clip WL_INPUT=$SRV/wl-input WIN_DIR
@@ -620,7 +653,7 @@ run_krdc() { # url steps
         if [ -n "${KRDC_WAYLAND:-}" ]; then
             unset DISPLAY
             timeout "${KRDC_TIMEOUT:-90}" dbus-run-session -- bash -c "source \"\$KRDC_HELPERS\"; start_compositor || exit 1; $body" "$steps" \
-                3>&2 2> "$DIR/session.log"
+                3>&2 2> "$DIR/session.log" &
         else
             if [ -n "${KRDC_SCALE:-}" ]; then
                 local scales factors i
@@ -632,10 +665,14 @@ run_krdc() { # url steps
             export DIR XVFB_CRTCS
             XVFB_CRTCS=$(xvfb_crtcs)
             timeout "${KRDC_TIMEOUT:-90}" bash -c "$(declare -f run_x wait_display); run_x dbus-run-session -- bash -c \"\$1\" \"\$2\"" _ "$body" "$steps" \
-                3>&2 2> "$DIR/session.log"
+                3>&2 2> "$DIR/session.log" &
         fi
+        # For `stop`: timeout runs the whole run in its own process group and passes signals on.
+        echo $! > "$DIR/run.pid"
+        wait $!
     ) 8>&-
     rc=$?
+    rm -f "$DIR/run.pid"
     exec 8>&-
     # The document portal's FUSE mount can outlive the session by a moment.
     fusermount3 -u "$rt/doc" 2> /dev/null
@@ -699,6 +736,8 @@ smoke() { # proto: start its server, run examples/input.sh, check what arrived
     stop_servers
     if [ "$got" != "$expect" ]; then
         echo "krdc-test: expected key presses:" $expect "got:" $got >&2
+        [ "$got" = "${expect%$'\n'*}" ] && echo "krdc-test: everything but Ctrl+W arrived. Before 'Send shortcuts to the" \
+            "remote session' (27.04), KRDC closes the tab on Ctrl+W, so release branches fail this step." >&2
         return 1
     fi
     [ $rc = 0 ] && echo "krdc-test: $proto smoke test passed"
@@ -706,7 +745,7 @@ smoke() { # proto: start its server, run examples/input.sh, check what arrived
 }
 
 case ${1:-} in
-check | windows-build) ;;
+check | windows-build | port) ;;
 smoke | server | run | stop | events | env) init_state ;;
 *) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 1 ;;
 esac
@@ -729,10 +768,14 @@ server)
     ;;
 windows-build) windows_build "${2:-}" ;;
 run) [ $# -eq 3 ] || die "run <url|-> <steps.sh>"; run_krdc "$2" "$3" ;;
-stop) stop_servers ;;
+stop) stop_run; stop_servers ;;
 events)
     source "$SCRIPT_DIR/helpers.sh"
-    case ${2:-} in rdp) rdp_events ;; vnc) vnc_events ;; spice) spice_events ;; windows) windows_events ;; *) die "events rdp|vnc|spice|windows" ;; esac
+    case ${2:-} in
+    rdp) rdp_events ;; vnc) vnc_events ;; qemu-vnc) qemu_vnc_events ;; spice) spice_events ;; windows) windows_events ;;
+    *) die "events rdp|vnc|qemu-vnc|spice|windows" ;;
+    esac
     ;;
+port) [[ ${2:-} =~ ^[0-9]+$ ]] || die "port <base>"; free_port "$2" ;;
 env) setup_env; print_env ;;
 esac
