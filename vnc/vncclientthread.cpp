@@ -148,11 +148,10 @@ void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorD
             m_colorTable.resize(256);
             int r, g, b;
             for (int i = 0; i < 256; ++i) {
-                // pick out the red (3 bits), green (3 bits) and blue (2 bits) bits and make them maximum significant in 8bits
-                // this gives a colortable for 8bit true colors
-                r = (i & 0x07) << 5;
-                g = (i & 0x38) << 2;
-                b = i & 0xc0;
+                // Scale the 3-bit red, 3-bit green and 2-bit blue fields to the full 0-255 range.
+                r = (i & 0x07) * 255 / 7;
+                g = ((i >> 3) & 0x07) * 255 / 7;
+                b = ((i >> 6) & 0x03) * 255 / 3;
                 m_colorTable[i] = qRgb(r, g, b);
             }
         }
@@ -164,16 +163,6 @@ void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorD
         cl->format.redMax = 7;
         cl->format.greenMax = 7;
         cl->format.blueMax = 3;
-        break;
-    case bpp16:
-        cl->format.depth = 16;
-        cl->format.bitsPerPixel = 16;
-        cl->format.redShift = 11;
-        cl->format.greenShift = 5;
-        cl->format.blueShift = 0;
-        cl->format.redMax = 0x1f;
-        cl->format.greenMax = 0x3f;
-        cl->format.blueMax = 0x1f;
         break;
     case bpp32:
     default:
@@ -210,14 +199,17 @@ rfbBool VncClientThread::newclient()
 
     switch (quality()) {
     case RemoteView::High:
-        cl->appData.encodingsString = "copyrect zlib hextile raw";
-        cl->appData.compressLevel = 0;
+        // Lossless, with light compression.
+        cl->appData.encodingsString = "copyrect tight zrle zlib hextile raw";
+        cl->appData.compressLevel = 1;
         cl->appData.qualityLevel = 9;
+        cl->appData.enableJPEG = false;
         break;
     case RemoteView::Medium:
         cl->appData.encodingsString = "copyrect tight zrle ultra zlib hextile corre rre raw";
         cl->appData.compressLevel = 5;
         cl->appData.qualityLevel = 7;
+        cl->appData.enableJPEG = true;
         break;
     case RemoteView::Low:
     case RemoteView::Unknown:
@@ -248,9 +240,6 @@ void VncClientThread::updatefbFinished()
     case bpp8:
         img = QImage(cl->frameBuffer, width, height, width, QImage::Format_Indexed8);
         img.setColorTable(m_colorTable);
-        break;
-    case bpp16:
-        img = QImage(cl->frameBuffer, width, height, 2 * width, QImage::Format_RGB16);
         break;
     case bpp32:
         img = QImage(cl->frameBuffer, width, height, 4 * width, QImage::Format_RGB32);
@@ -465,18 +454,7 @@ void VncClientThread::setShowLocalCursor(bool show)
 void VncClientThread::setQuality(RemoteView::Quality quality)
 {
     m_quality = quality;
-    // set color depth dependent on quality
-    switch (quality) {
-    case RemoteView::Low:
-        setColorDepth(bpp8);
-        break;
-    case RemoteView::High:
-        setColorDepth(bpp32);
-        break;
-    case RemoteView::Medium:
-    default:
-        setColorDepth(bpp16);
-    }
+    setColorDepth(quality == RemoteView::Low ? bpp8 : bpp32);
 }
 
 void VncClientThread::setDevicePixelRatio(qreal dpr)

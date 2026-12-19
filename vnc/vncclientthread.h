@@ -97,7 +97,6 @@ class VncClientThread : public QThread
 public:
     enum ColorDepth {
         bpp32,
-        bpp16,
         bpp8,
     };
     Q_ENUM(ColorDepth)
