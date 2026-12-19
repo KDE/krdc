@@ -451,6 +451,8 @@ void MainWindow::openConnection(const QUrl &newUrl,
         insertIndex >= 0 ? m_tabWidget->insertTab(insertIndex, scrollArea, tabIcon, tabTitle) : m_tabWidget->addTab(scrollArea, tabIcon, tabTitle);
     m_tabWidget->setTabToolTip(newIndex, Qt::convertFromPlainText(tabTitle));
     m_tabWidget->setCurrentIndex(newIndex);
+    // Lay out a tab bar that the new tab just showed, so that the view starts at its final size.
+    QCoreApplication::sendPostedEvents(m_tabWidget, QEvent::LayoutRequest);
     m_remoteViewMap.insert(m_tabWidget->widget(newIndex), view);
     tabChanged(newIndex); // force to update m_currentRemoteView (tabChanged is not emitted when start page has been disabled)
 
