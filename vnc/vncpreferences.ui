@@ -36,176 +36,31 @@
        <item row="0" column="0">
         <widget class="QLabel" name="scalingLabel">
          <property name="text">
-          <string>&amp;Scaling:</string>
+          <string>Scaling:</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
          </property>
-         <property name="buddy">
-          <cstring>scalingComboBox</cstring>
-         </property>
         </widget>
        </item>
        <item row="0" column="1">
-        <widget class="QWidget" name="scalingField">
-         <layout class="QVBoxLayout" name="scalingFieldLayout">
-          <property name="leftMargin">
-           <number>0</number>
-          </property>
-          <property name="topMargin">
-           <number>0</number>
-          </property>
-          <property name="rightMargin">
-           <number>0</number>
-          </property>
-          <property name="bottomMargin">
-           <number>0</number>
-          </property>
-          <item>
-           <widget class="KComboBox" name="scalingComboBox">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
-            </property>
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
-            </property>
-            <property name="toolTip">
-             <string>Choose whether to display the remote desktop at its original size or scale it to a target window size.</string>
-            </property>
-            <property name="whatsThis">
-             <string>Choose whether to display the remote desktop at its original size or scale it to a target window size.</string>
-            </property>
-            <item>
-             <property name="text">
-              <string>Original Size (No Scaling)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Small (1280×720)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Medium (1600×900)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Large (1920×1080)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Current Screen Resolution</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Custom Size (…)</string>
-             </property>
-            </item>
-           </widget>
-          </item>
-          <item>
-           <widget class="QWidget" name="customSize">
-            <layout class="QHBoxLayout" name="customSizeLayout">
-             <property name="leftMargin">
-              <number>0</number>
-             </property>
-             <property name="topMargin">
-              <number>0</number>
-             </property>
-             <property name="rightMargin">
-              <number>0</number>
-             </property>
-             <property name="bottomMargin">
-              <number>0</number>
-             </property>
-             <item>
-              <widget class="QLabel" name="widthLabel">
-               <property name="text">
-                <string>&amp;Width:</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-               </property>
-               <property name="buddy">
-                <cstring>kcfg_ScalingWidth</cstring>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QSpinBox" name="kcfg_ScalingWidth">
-               <property name="whatsThis">
-                <string>Target scaled width in pixels when Custom Size is selected above.</string>
-               </property>
-               <property name="minimum">
-                <number>1</number>
-               </property>
-               <property name="maximum">
-                <number>9999</number>
-               </property>
-               <property name="value">
-                <number>1280</number>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="heightLabel">
-               <property name="text">
-                <string>H&amp;eight:</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-               </property>
-               <property name="buddy">
-                <cstring>kcfg_ScalingHeight</cstring>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QSpinBox" name="kcfg_ScalingHeight">
-               <property name="whatsThis">
-                <string>Target scaled height in pixels when Custom Size is selected above.</string>
-               </property>
-               <property name="minimum">
-                <number>1</number>
-               </property>
-               <property name="maximum">
-                <number>9999</number>
-               </property>
-               <property name="value">
-                <number>720</number>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <spacer name="customSizeSpacer">
-               <property name="orientation">
-                <enum>Qt::Orientation::Horizontal</enum>
-               </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>0</width>
-                 <height>0</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-            </layout>
-           </widget>
-          </item>
-         </layout>
+        <widget class="QRadioButton" name="originalSizeRadio">
+         <property name="text">
+          <string>&amp;Original size (no scaling)</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
         </widget>
        </item>
-       <item row="1" column="0">
+       <item row="1" column="1">
+        <widget class="QRadioButton" name="scaleToWindowRadio">
+         <property name="text">
+          <string>&amp;Scale to fit window</string>
+         </property>
+        </widget>
+       </item>
+       <item row="2" column="0">
         <widget class="QLabel" name="colorDepthLabel">
          <property name="text">
           <string>Color &amp;depth:</string>
@@ -218,7 +73,7 @@
          </property>
         </widget>
        </item>
-       <item row="1" column="1">
+       <item row="2" column="1">
         <widget class="KComboBox" name="kcfg_VncColorDepth">
          <property name="sizePolicy">
           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
@@ -616,9 +471,8 @@
  </customwidgets>
  <tabstops>
   <tabstop>settingsTabs</tabstop>
-  <tabstop>scalingComboBox</tabstop>
-  <tabstop>kcfg_ScalingWidth</tabstop>
-  <tabstop>kcfg_ScalingHeight</tabstop>
+  <tabstop>originalSizeRadio</tabstop>
+  <tabstop>scaleToWindowRadio</tabstop>
   <tabstop>kcfg_VncColorDepth</tabstop>
   <tabstop>kcfg_ScrollMultiplier</tabstop>
   <tabstop>kcfg_DontCopyPasswords</tabstop>

@@ -33,16 +33,6 @@ bool VncHostPreferences::windowedScale()
     return m_configGroup.readEntry("windowedScale", Settings::scaling());
 }
 
-int VncHostPreferences::width()
-{
-    return m_configGroup.readEntry("width", Settings::scalingWidth());
-}
-
-int VncHostPreferences::height()
-{
-    return m_configGroup.readEntry("height", Settings::scalingHeight());
-}
-
 QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
 {
     auto *vncPage = new QWidget();
@@ -55,8 +45,6 @@ QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
 
     m_form.runWhileSyncing([this]() {
         const VncQualitySettings qualitySettings = effectiveQualitySettings();
-        m_form.ui.kcfg_ScalingWidth->setValue(width());
-        m_form.ui.kcfg_ScalingHeight->setValue(height());
         m_form.ui.kcfg_VncColorDepth->setCurrentIndex(int(colorDepth()));
         m_form.ui.kcfg_ScrollMultiplier->setValue(scrollMultiplier());
         m_form.ui.kcfg_DontCopyPasswords->setChecked(dontCopyPasswords());
@@ -64,7 +52,7 @@ QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
         m_form.ui.kcfg_VncCompressLevel->setValue(qualitySettings.compressLevel);
         m_form.ui.kcfg_VncEnableJpeg->setChecked(qualitySettings.enableJpeg);
         m_form.ui.kcfg_VncJpegQuality->setValue(qualitySettings.jpegQuality);
-        m_form.selectScalingSize(windowedScale());
+        m_form.setScalingEnabled(windowedScale());
         m_form.syncQualityPreset();
     });
 
@@ -74,7 +62,8 @@ QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
         const auto preset = static_cast<VncQualityPreset>(qBound(0, m_form.ui.kcfg_Quality->currentIndex(), int(VncQualityPreset::Custom)));
         return vncResolvedColorDepth(depth, preset) == initialColorDepth;
     };
-    addLiveSetting(m_form.ui.scalingField);
+    addLiveSetting(m_form.ui.originalSizeRadio);
+    addLiveSetting(m_form.ui.scaleToWindowRadio);
     addLiveSetting(m_form.ui.kcfg_ScrollMultiplier);
     addLiveSetting(m_form.ui.kcfg_DontCopyPasswords);
     addLiveSetting(m_form.ui.kcfg_VncCompressLevel);
@@ -90,12 +79,7 @@ void VncHostPreferences::acceptConfig()
 {
     HostPreferences::acceptConfig();
 
-    const bool scaling = m_form.scalingEnabled();
-    setWindowedScale(scaling);
-    if (scaling) {
-        setWidth(m_form.ui.kcfg_ScalingWidth->value());
-        setHeight(m_form.ui.kcfg_ScalingHeight->value());
-    }
+    setWindowedScale(m_form.scalingEnabled());
     setColorDepth(static_cast<VncColorDepth>(m_form.ui.kcfg_VncColorDepth->currentIndex()));
     setScrollMultiplier(m_form.ui.kcfg_ScrollMultiplier->value());
     setDontCopyPasswords(m_form.ui.kcfg_DontCopyPasswords->isChecked());

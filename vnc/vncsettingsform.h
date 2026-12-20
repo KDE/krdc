@@ -13,15 +13,7 @@
 
 #include <KConfigGroup>
 
-#include <QGuiApplication>
 #include <QScopedValueRollback>
-#include <QScreen>
-#include <QSignalBlocker>
-#include <QSize>
-#include <QWindow>
-
-#include <algorithm>
-#include <array>
 
 /**
  * Older versions only saved VNC/Quality without the compression and JPEG keys.
@@ -65,20 +57,6 @@ public:
     {
         ui.setupUi(parent);
 
-        QObject::connect(ui.scalingComboBox, &QComboBox::currentIndexChanged, ui.scalingComboBox, [this](int index) {
-            QSize size;
-            if (index > noneIndex && index < screenIndex) {
-                size = presets[index - noneIndex - 1];
-            } else if (index == screenIndex) {
-                size = screenSize();
-            }
-            if (size.isValid()) {
-                ui.kcfg_ScalingWidth->setValue(size.width());
-                ui.kcfg_ScalingHeight->setValue(size.height());
-            }
-            updateScalingFields();
-        });
-
         QObject::connect(ui.kcfg_Quality, &QComboBox::currentIndexChanged, ui.kcfg_Quality, [this]() {
             if (!m_syncing) {
                 syncQualityPreset();
@@ -108,26 +86,16 @@ public:
 
     bool scalingEnabled() const
     {
-        return ui.scalingComboBox->currentIndex() != noneIndex;
+        return ui.scaleToWindowRadio->isChecked();
     }
 
-    void selectScalingSize(bool enabled)
+    void setScalingEnabled(bool enabled) const
     {
-        int index = noneIndex;
         if (enabled) {
-            const QSize size(ui.kcfg_ScalingWidth->value(), ui.kcfg_ScalingHeight->value());
-            const auto preset = std::find(presets.cbegin(), presets.cend(), size);
-            if (preset != presets.cend()) {
-                index = noneIndex + 1 + int(preset - presets.cbegin());
-            } else if (const QSize screen = screenSize(); screen.isValid() && size == screen) {
-                index = screenIndex;
-            } else {
-                index = customIndex;
-            }
+            ui.scaleToWindowRadio->setChecked(true);
+        } else {
+            ui.originalSizeRadio->setChecked(true);
         }
-        const QSignalBlocker blocker(ui.scalingComboBox);
-        ui.scalingComboBox->setCurrentIndex(index);
-        updateScalingFields();
     }
 
     void syncQualityPreset()
@@ -151,24 +119,6 @@ public:
     }
 
 private:
-    // The entries of scalingComboBox: no scaling, these sizes, the screen size, then a custom size.
-    static constexpr int noneIndex = 0;
-    static constexpr std::array<QSize, 3> presets = {QSize(1280, 720), QSize(1600, 900), QSize(1920, 1080)};
-    static constexpr int screenIndex = noneIndex + 1 + int(presets.size());
-    static constexpr int customIndex = screenIndex + 1;
-
-    QSize screenSize() const
-    {
-        QWindow *window = ui.kcfg_ScalingWidth->window()->windowHandle();
-        QScreen *screen = window ? window->screen() : qGuiApp->primaryScreen();
-        return screen ? screen->size() * screen->devicePixelRatio() : QSize();
-    }
-
-    void updateScalingFields() const
-    {
-        ui.customSize->setVisible(ui.scalingComboBox->currentIndex() == customIndex);
-    }
-
     void updateQualityControls() const
     {
         ui.compressionValueLabel->setText(QString::number(ui.kcfg_VncCompressLevel->value()));

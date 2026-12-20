@@ -20,8 +20,6 @@ public:
     ~VncHostPreferences() override;
 
     bool windowedScale() override;
-    int width() override;
-    int height() override;
 
     void setQualityPreset(VncQualityPreset preset);
     VncQualityPreset qualityPreset() const;

@@ -143,14 +143,6 @@ void VncView::scaleResize(int w, int h)
         const qreal newH = frameSize.height() * m_verticalFactor;
         setMaximumSize(newW, newH); // This is a hack to force Qt to center the view in the scroll area
         resize(newW, newH);
-
-        // Skip sizes the user did not choose for the window: before setup and in full screen.
-        if (m_initDone && !window()->isFullScreen()) {
-            const QSize savedSize = QSize(w, h) * devicePixelRatioF();
-            m_hostPreferences->setWidth(savedSize.width());
-            m_hostPreferences->setHeight(savedSize.height());
-            m_lastConfiguredScaleSize = savedSize;
-        }
     }
 }
 
@@ -166,19 +158,8 @@ void VncView::updateConfiguration()
 
     if (m_initDone && parentWidget() && (!window() || !window()->isFullScreen())) {
         const bool wantScale = m_hostPreferences->windowedScale();
-        const QSize wantSize(m_hostPreferences->width(), m_hostPreferences->height());
-        const bool scaleChanged = (wantScale != m_scale);
-        const bool sizeChanged = (wantSize != m_lastConfiguredScaleSize);
-        m_lastConfiguredScaleSize = wantSize;
-
-        if (scaleChanged) {
+        if (wantScale != m_scale) {
             enableScaling(wantScale);
-        }
-        if (m_scale && !wantSize.isEmpty() && (scaleChanged || sizeChanged)) {
-            const QSize frameSize = wantSize / devicePixelRatioF();
-            Q_EMIT framebufferSizeChanged(frameSize.width(), frameSize.height());
-        }
-        if (scaleChanged) {
             return;
         }
     }
@@ -494,15 +475,6 @@ void VncView::updateImage()
         setFocusPolicy(Qt::WheelFocus);
         setStatus(Connected);
         Q_EMIT connected();
-
-        m_lastConfiguredScaleSize = QSize(m_hostPreferences->width(), m_hostPreferences->height());
-        if (m_scale) {
-            qCDebug(KRDC) << "Setting initial size w:" << m_hostPreferences->width() << " h:" << m_hostPreferences->height();
-            QSize frameSize = m_lastConfiguredScaleSize / devicePixelRatioF();
-            Q_EMIT framebufferSizeChanged(frameSize.width(), frameSize.height());
-            scaleResize(frameSize.width(), frameSize.height());
-            qCDebug(KRDC) << "m_framebufferSize:" << m_framebufferSize << "size()" << size();
-        }
 
         m_initDone = true;
     }

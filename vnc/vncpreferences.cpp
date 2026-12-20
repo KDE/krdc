@@ -27,7 +27,7 @@ VncPreferences::VncPreferences(QObject *parent)
     m_form.ui.sshTunnelSection->hide();
     alignLabelColumns(widget());
 
-    connect(m_form.ui.scalingComboBox, &QComboBox::currentIndexChanged, this, &VncPreferences::updateScalingState);
+    connect(m_form.ui.scaleToWindowRadio, &QRadioButton::toggled, this, &VncPreferences::updateScalingState);
 
     addConfig(Settings::self(), widget());
 }
@@ -40,7 +40,7 @@ void VncPreferences::load()
 {
     m_form.runWhileSyncing([this]() {
         KCModule::load();
-        m_form.selectScalingSize(Settings::scaling());
+        m_form.setScalingEnabled(Settings::scaling());
         m_form.syncQualityPreset();
     });
     updateScalingState();
@@ -50,7 +50,7 @@ void VncPreferences::defaults()
 {
     m_form.runWhileSyncing([this]() {
         KCModule::defaults();
-        m_form.selectScalingSize(defaultScaling());
+        m_form.setScalingEnabled(defaultScaling());
         m_form.syncQualityPreset();
     });
     updateScalingState();

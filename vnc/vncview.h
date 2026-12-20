@@ -79,7 +79,6 @@ private:
     qreal m_verticalFactor;
     QSize m_framebufferSize; // latest remote framebuffer size in pixels
     QSize m_frameSize; // the logical frame size the view was last laid out for
-    QSize m_lastConfiguredScaleSize;
     int m_wheelRemainderV;
     int m_wheelRemainderH;
     int m_scrollMultiplier;
