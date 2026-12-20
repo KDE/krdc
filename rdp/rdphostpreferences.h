@@ -26,6 +26,7 @@ public:
         MatchScreen,
         Custom,
         AllScreens,
+        FixedWindow, // Current window size on connect only, without dynamic resizing
     };
 
     enum class Sound {
@@ -213,8 +214,6 @@ protected:
     void acceptConfig() override;
 
 private:
-    void updateWidthHeight(Resolution resolution);
-
     Ui::RdpPreferences rdpUi;
 };
 

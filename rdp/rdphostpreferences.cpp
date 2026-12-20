@@ -14,10 +14,6 @@
 #include <KConfig>
 #include <KConfigGroup>
 
-#include <QGuiApplication>
-#include <QScreen>
-#include <QWindow>
-
 #ifdef HAVE_DBUS
 #include <QDBusArgument>
 #include <QDBusConnection>
@@ -369,7 +365,7 @@ QWidget *RdpHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
     rdpUi.kcfg_PreventSessionLock->setChecked(preventSessionLock());
     rdpUi.kcfg_Height->setValue(height());
     rdpUi.kcfg_Width->setValue(width());
-    rdpUi.kcfg_Resolution->setCurrentIndex(int(resolution()));
+    applyResolutionToForm(rdpUi, resolution());
     rdpUi.kcfg_Acceleration->setCurrentIndex(int(acceleration()));
     rdpUi.kcfg_ColorDepth->setCurrentIndex(int(colorDepth()));
     rdpUi.kcfg_DesktopScaleFactor->setCurrentIndex(int(desktopScaleFactor()));
@@ -401,54 +397,8 @@ QWidget *RdpHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
     rdpUi.kcfg_UseDefaultKerberosRealm->setChecked(useDefaultKerberosRealm());
 
     setupRdpSettingsForm(rdpUi);
-    updateWidthHeight(resolution());
-    connect(rdpUi.kcfg_Resolution, &QComboBox::currentIndexChanged, this, [this](int index) {
-        updateWidthHeight(Resolution(index));
-    });
 
     return rdpPage;
-}
-
-void RdpHostPreferences::updateWidthHeight(Resolution resolution)
-{
-    switch (resolution) {
-    case Resolution::Small:
-        rdpUi.kcfg_Width->setValue(1280);
-        rdpUi.kcfg_Height->setValue(720);
-        break;
-    case Resolution::Medium:
-        rdpUi.kcfg_Width->setValue(1600);
-        rdpUi.kcfg_Height->setValue(900);
-        break;
-    case Resolution::Large:
-        rdpUi.kcfg_Width->setValue(1920);
-        rdpUi.kcfg_Height->setValue(1080);
-        break;
-    case Resolution::MatchWindow: {
-        auto *window = qApp->activeWindow();
-        if (window && window->parentWidget()) {
-            window = window->parentWidget();
-        }
-        if (window) {
-            rdpUi.kcfg_Width->setValue(window->width() * window->devicePixelRatio());
-            rdpUi.kcfg_Height->setValue(window->height() * window->devicePixelRatio());
-        }
-        break;
-    }
-    case Resolution::MatchScreen:
-    case Resolution::AllScreens: {
-        QWindow *window = rdpUi.kcfg_Width->window()->windowHandle();
-        QScreen *screen = window ? window->screen() : qGuiApp->primaryScreen();
-        const QSize size = screen->size() * screen->devicePixelRatio();
-
-        rdpUi.kcfg_Width->setValue(size.width());
-        rdpUi.kcfg_Height->setValue(size.height());
-        break;
-    }
-    case Resolution::Custom:
-    default:
-        break;
-    }
 }
 
 void RdpHostPreferences::acceptConfig()
@@ -460,7 +410,7 @@ void RdpHostPreferences::acceptConfig()
     setPreventSessionLock(rdpUi.kcfg_PreventSessionLock->isChecked());
     setWidth(rdpUi.kcfg_Width->value());
     setHeight(rdpUi.kcfg_Height->value());
-    setResolution(Resolution(rdpUi.kcfg_Resolution->currentIndex()));
+    setResolution(resolutionFromForm(rdpUi));
     setAcceleration(Acceleration(rdpUi.kcfg_Acceleration->currentIndex()));
     setColorDepth(ColorDepth(rdpUi.kcfg_ColorDepth->currentIndex()));
     setDesktopScaleFactor(DesktopScaleFactor(rdpUi.kcfg_DesktopScaleFactor->currentIndex()));
@@ -494,7 +444,7 @@ void RdpHostPreferences::acceptConfig()
 
 bool RdpHostPreferences::scaleToSize() const
 {
-    return m_configGroup.readEntry("scaleToSize", true);
+    return m_configGroup.readEntry("scaleToSize", Settings::scaleToSize());
 }
 
 void RdpHostPreferences::setScaleToSize(bool scale)

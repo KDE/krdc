@@ -209,7 +209,8 @@ bool RdpView::startConnection()
     connect(m_session.get(), &RdpSession::sizeChanged, this, [this]() {
         resize(sizeHint());
         qCDebug(KRDC) << "freerdp resized rdp view" << sizeHint();
-        if (m_hostPreferences->resolution() != RdpHostPreferences::Resolution::MatchWindow) {
+        if (m_hostPreferences->resolution() != RdpHostPreferences::Resolution::MatchWindow
+            && m_hostPreferences->resolution() != RdpHostPreferences::Resolution::FixedWindow) {
             Q_EMIT framebufferSizeChanged(width(), height());
         }
     });
@@ -908,6 +909,7 @@ QSize RdpView::initialSize()
     case RdpHostPreferences::Resolution::Custom:
         return QSize{m_hostPreferences->width(), m_hostPreferences->height()};
     case RdpHostPreferences::Resolution::MatchWindow:
+    case RdpHostPreferences::Resolution::FixedWindow:
     default:
         return parentWidget()->size() * devicePixelRatio();
     }

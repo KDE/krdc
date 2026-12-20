@@ -643,18 +643,23 @@ connection settings may take effect only after reconnecting.</para>
 remote desktop, and the <guilabel>Local Resources</guilabel> tab the sound,
 keyboard, and resources shared with the remote session.</para>
 
-<para><guilabel>Resolution</guilabel> selects the desktop size requested from
-the server. Choose a preset, the current window or screen size, or a custom
-width and height. <guilabel>Use All Screens Resolution</guilabel> requests a
-multi-monitor session; in full screen, the remote monitors are displayed on
-the corresponding local screens. Availability depends on the server and your
-local display configuration.</para>
+<para><guilabel>Display:</guilabel> controls how the remote desktop is sized.
+<guilabel>Resize remote desktop to fit window</guilabel> keeps the remote
+desktop matched to the &krdc; window as you resize it.
+<guilabel>Fixed resolution</guilabel> requests a single fixed size (a preset,
+<guilabel>Current Window Size</guilabel>, <guilabel>Current Screen</guilabel>,
+or a <guilabel>Custom</guilabel> width and height) without resizing the remote
+desktop when the &krdc; window changes; <guilabel>Scale to fit window</guilabel>
+scales that image locally to fit instead of showing scrollbars.
+<guilabel>Use all screens (multi-monitor)</guilabel> requests a multi-monitor
+session; in full screen, the remote monitors are displayed on the corresponding
+local screens. Availability depends on the server and your local display
+configuration.</para>
 
-<para><guilabel>Scale window contents to match resolution</guilabel> controls
-local image scaling. <guilabel>Desktop scale factor:</guilabel> and
-<guilabel>Device scale factor:</guilabel> instead specify scaling information
-sent to the server. Use these to adjust the size of remote interface elements
-on high-resolution displays, where supported by the server.</para>
+<para><guilabel>Desktop scale factor:</guilabel> and
+<guilabel>Device scale factor:</guilabel> specify scaling information sent to
+the server. Use these to adjust the size of remote interface elements on
+high-resolution displays, where supported by the server.</para>
 
 <para><guilabel>Acceleration:</guilabel> selects the graphics encoding mode,
 including H.264, RemoteFX, or disabling acceleration.

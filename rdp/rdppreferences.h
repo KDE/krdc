@@ -7,7 +7,7 @@
 #ifndef RDPPREFERENCES_H
 #define RDPPREFERENCES_H
 
-#include "rdphostpreferences.h"
+#include "ui_rdppreferences.h"
 
 #include <KCModule>
 
@@ -24,9 +24,9 @@ public:
     void defaults() override;
 
 private:
-    void updateKeyboardLayoutState();
+    void updateUnmanagedState();
 
-    QComboBox *m_keyboardLayout;
+    Ui::RdpPreferences m_ui;
 };
 
 #endif // RDPPREFERENCES_H

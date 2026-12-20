@@ -36,7 +36,7 @@
        <item row="0" column="0">
         <widget class="QLabel" name="resolutionLabel">
          <property name="text">
-          <string>Resolution:</string>
+          <string>Display:</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
@@ -59,65 +59,25 @@
            <number>0</number>
           </property>
           <item>
-           <widget class="KComboBox" name="kcfg_Resolution">
-            <property name="sizePolicy">
-             <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-              <horstretch>0</horstretch>
-              <verstretch>0</verstretch>
-             </sizepolicy>
+           <widget class="QRadioButton" name="dynamicResolutionRadio">
+            <property name="text">
+             <string>Resize remote desktop to fit window</string>
             </property>
-            <property name="minimumSize">
-             <size>
-              <width>280</width>
-              <height>0</height>
-             </size>
+            <property name="checked">
+             <bool>true</bool>
             </property>
-            <property name="whatsThis">
-             <string>Here you can specify the resolution of the remote desktop. This resolution determines the size of the desktop that will be presented to you.</string>
-            </property>
-            <property name="currentIndex">
-             <number>0</number>
-            </property>
-            <item>
-             <property name="text">
-              <string>Small (1280x720)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Medium (1600x900)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Large (1920x1080)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Current Window Size</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Current Screen Resolution</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Custom Resolution (…)</string>
-             </property>
-            </item>
-            <item>
-             <property name="text">
-              <string>Use All Screens Resolution</string>
-             </property>
-            </item>
            </widget>
           </item>
           <item>
-           <widget class="QWidget" name="customResolution">
-            <layout class="QHBoxLayout" name="customResolutionLayout">
+           <widget class="QRadioButton" name="fixedResolutionRadio">
+            <property name="text">
+             <string>Fixed resolution</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="fixedResolutionOptions">
+            <layout class="QVBoxLayout" name="fixedResolutionOptionsLayout">
              <property name="leftMargin">
               <number>0</number>
              </property>
@@ -131,80 +91,145 @@
               <number>0</number>
              </property>
              <item>
-              <widget class="QLabel" name="widthLabel">
+              <layout class="QHBoxLayout" name="fixedSizeRowLayout">
+               <item>
+                <widget class="KComboBox" name="fixedResolutionCombo">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="whatsThis">
+                  <string>The fixed resolution requested from the remote desktop.</string>
+                 </property>
+                 <property name="currentIndex">
+                  <number>3</number>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Small (1280×720)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Medium (1600×900)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Large (1920×1080)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Current Window Size</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Current Screen</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Custom</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item>
+                <widget class="QWidget" name="customResolution">
+                 <layout class="QHBoxLayout" name="customResolutionLayout">
+                  <property name="leftMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <item>
+                   <widget class="QSpinBox" name="kcfg_Width">
+                    <property name="accessibleName">
+                     <string>Width</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Width in pixels</string>
+                    </property>
+                    <property name="whatsThis">
+                     <string>This is the width of the remote desktop when Custom resolution is selected.</string>
+                    </property>
+                    <property name="maximum">
+                     <number>9999</number>
+                    </property>
+                    <property name="value">
+                     <number>800</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="customSizeSeparator">
+                    <property name="text">
+                     <string>×</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QSpinBox" name="kcfg_Height">
+                    <property name="accessibleName">
+                     <string>Height</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Height in pixels</string>
+                    </property>
+                    <property name="whatsThis">
+                     <string>This is the height of the remote desktop when Custom resolution is selected.</string>
+                    </property>
+                    <property name="maximum">
+                     <number>9999</number>
+                    </property>
+                    <property name="value">
+                     <number>600</number>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="kcfg_ScaleToSize">
+               <property name="toolTip">
+                <string>Scale the remote desktop image locally to fit inside the KRDC window instead of showing scrollbars.</string>
+               </property>
                <property name="text">
-                <string>&amp;Width:</string>
+                <string>Scale to fit window</string>
                </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-               </property>
-               <property name="buddy">
-                <cstring>kcfg_Width</cstring>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QSpinBox" name="kcfg_Width">
-               <property name="whatsThis">
-                <string>This is the width of the remote desktop. You can only change this value manually if you select Custom as desktop resolution above.</string>
-               </property>
-               <property name="maximum">
-                <number>9999</number>
-               </property>
-               <property name="value">
-                <number>800</number>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QLabel" name="heightLabel">
-               <property name="text">
-                <string>H&amp;eight:</string>
-               </property>
-               <property name="alignment">
-                <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-               </property>
-               <property name="buddy">
-                <cstring>kcfg_Height</cstring>
-               </property>
-              </widget>
-             </item>
-             <item>
-              <widget class="QSpinBox" name="kcfg_Height">
-               <property name="whatsThis">
-                <string>This is the height of the remote desktop. You can only change this value manually if you select Custom as desktop resolution above.</string>
-               </property>
-               <property name="maximum">
-                <number>9999</number>
-               </property>
-               <property name="value">
-                <number>600</number>
+               <property name="checked">
+                <bool>true</bool>
                </property>
               </widget>
              </item>
             </layout>
            </widget>
           </item>
+          <item>
+           <widget class="QRadioButton" name="allScreensRadio">
+            <property name="text">
+             <string>Use all screens (multi-monitor)</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>
-       <item row="1" column="1">
-        <widget class="QCheckBox" name="kcfg_ScaleToSize">
-         <property name="minimumSize">
-          <size>
-           <width>0</width>
-           <height>0</height>
-          </size>
-         </property>
-         <property name="text">
-          <string>Scale window contents to match resolution</string>
-         </property>
-         <property name="checked">
-          <bool>true</bool>
-         </property>
-        </widget>
-       </item>
-       <item row="2" column="0">
+       <item row="1" column="0">
         <widget class="QLabel" name="desktopScaleFactorLabel">
          <property name="text">
           <string>Desktop scale factor:</string>
@@ -217,7 +242,7 @@
          </property>
         </widget>
        </item>
-       <item row="2" column="1">
+       <item row="1" column="1">
         <layout class="QHBoxLayout" name="desktopScaleFactorLayout">
          <property name="leftMargin">
           <number>0</number>
@@ -277,7 +302,7 @@
          </item>
         </layout>
        </item>
-       <item row="3" column="0">
+       <item row="2" column="0">
         <widget class="QLabel" name="deviceScaleFactorLabel">
          <property name="text">
           <string>Device scale factor:</string>
@@ -290,7 +315,7 @@
          </property>
         </widget>
        </item>
-       <item row="3" column="1">
+       <item row="2" column="1">
         <widget class="KComboBox" name="kcfg_DeviceScaleFactor">
          <property name="sizePolicy">
           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
@@ -326,7 +351,7 @@
          </item>
         </widget>
        </item>
-       <item row="4" column="0">
+       <item row="3" column="0">
         <widget class="QLabel" name="accelerationLabel">
          <property name="text">
           <string>Acceleration:</string>
@@ -336,7 +361,7 @@
          </property>
         </widget>
        </item>
-       <item row="4" column="1">
+       <item row="3" column="1">
         <widget class="KComboBox" name="kcfg_Acceleration">
          <property name="sizePolicy">
           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
@@ -372,7 +397,7 @@
          </item>
         </widget>
        </item>
-       <item row="5" column="0">
+       <item row="4" column="0">
         <widget class="QLabel" name="colorDepthLabel">
          <property name="text">
           <string>Color &amp;depth:</string>
@@ -385,7 +410,7 @@
          </property>
         </widget>
        </item>
-       <item row="5" column="1">
+       <item row="4" column="1">
         <widget class="KComboBox" name="kcfg_ColorDepth">
          <property name="sizePolicy">
           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
@@ -1196,10 +1221,13 @@
  </customwidgets>
  <tabstops>
   <tabstop>settingsTabs</tabstop>
-  <tabstop>kcfg_Resolution</tabstop>
+  <tabstop>dynamicResolutionRadio</tabstop>
+  <tabstop>fixedResolutionRadio</tabstop>
+  <tabstop>fixedResolutionCombo</tabstop>
   <tabstop>kcfg_Width</tabstop>
   <tabstop>kcfg_Height</tabstop>
   <tabstop>kcfg_ScaleToSize</tabstop>
+  <tabstop>allScreensRadio</tabstop>
   <tabstop>kcfg_DesktopScaleFactor</tabstop>
   <tabstop>kcfg_DesktopScaleFactorCustom</tabstop>
   <tabstop>kcfg_DeviceScaleFactor</tabstop>

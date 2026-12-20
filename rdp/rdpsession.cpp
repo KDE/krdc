@@ -1549,7 +1549,8 @@ bool RdpSession::start()
         }
         break;
     }
-    case RdpHostPreferences::Resolution::MatchWindow: {
+    case RdpHostPreferences::Resolution::MatchWindow:
+    case RdpHostPreferences::Resolution::FixedWindow: {
         if (QWidget *parent = m_view->parentWidget()) {
             const QSize logicalSize = parent->size();
             m_size = QSize{qRound(logicalSize.width() * scale), qRound(logicalSize.height() * scale)};

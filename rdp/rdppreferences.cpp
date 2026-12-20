@@ -17,22 +17,29 @@ static int defaultKeyboardLayout()
     return Settings::self()->findItem(QStringLiteral("KeyboardLayout"))->getDefault().toInt();
 }
 
+static int defaultResolution()
+{
+    return Settings::self()->findItem(QStringLiteral("Resolution"))->getDefault().toInt();
+}
+
 RdpPreferences::RdpPreferences(QObject *parent)
     : KCModule(parent)
 {
     migrateRdpDefaults();
 
-    Ui::RdpPreferences rdpUi;
-    rdpUi.setupUi(widget());
+    m_ui.setupUi(widget());
     // An SSH tunnel is set up per host.
-    rdpUi.sshTunnelSection->hide();
-    setupRdpSettingsForm(rdpUi);
+    m_ui.sshTunnelSection->hide();
+    setupRdpSettingsForm(m_ui);
     alignLabelColumns(widget());
 
-    // The list order differs from the stored values, so the layout is not managed by addConfig().
-    m_keyboardLayout = rdpUi.kcfg_KeyboardLayout;
-    m_keyboardLayout->setObjectName(QStringLiteral("keyboardLayout"));
-    connect(m_keyboardLayout, &QComboBox::currentIndexChanged, this, &RdpPreferences::updateKeyboardLayoutState);
+    // The list order and radio layout differ from the stored values, so these are not managed by addConfig().
+    m_ui.kcfg_KeyboardLayout->setObjectName(QStringLiteral("keyboardLayout"));
+    connect(m_ui.kcfg_KeyboardLayout, &QComboBox::currentIndexChanged, this, &RdpPreferences::updateUnmanagedState);
+    connect(m_ui.dynamicResolutionRadio, &QRadioButton::toggled, this, &RdpPreferences::updateUnmanagedState);
+    connect(m_ui.fixedResolutionRadio, &QRadioButton::toggled, this, &RdpPreferences::updateUnmanagedState);
+    connect(m_ui.allScreensRadio, &QRadioButton::toggled, this, &RdpPreferences::updateUnmanagedState);
+    connect(m_ui.fixedResolutionCombo, &QComboBox::currentIndexChanged, this, &RdpPreferences::updateUnmanagedState);
 
     addConfig(Settings::self(), widget());
 }
@@ -44,29 +51,34 @@ RdpPreferences::~RdpPreferences()
 void RdpPreferences::load()
 {
     KCModule::load();
-    m_keyboardLayout->setCurrentIndex(RdpHostPreferences::keyboardLayoutRow(Settings::keyboardLayout()));
-    updateKeyboardLayoutState();
+    m_ui.kcfg_KeyboardLayout->setCurrentIndex(RdpHostPreferences::keyboardLayoutRow(Settings::keyboardLayout()));
+    applyResolutionToForm(m_ui, RdpHostPreferences::Resolution(Settings::resolution()));
+    updateUnmanagedState();
 }
 
 void RdpPreferences::save()
 {
     KCModule::save();
-    Settings::setKeyboardLayout(RdpHostPreferences::keyboardLayoutFromRow(m_keyboardLayout->currentIndex()));
+    Settings::setKeyboardLayout(RdpHostPreferences::keyboardLayoutFromRow(m_ui.kcfg_KeyboardLayout->currentIndex()));
+    Settings::setResolution(int(resolutionFromForm(m_ui)));
     Settings::self()->save();
-    updateKeyboardLayoutState();
+    updateUnmanagedState();
 }
 
 void RdpPreferences::defaults()
 {
     KCModule::defaults();
-    m_keyboardLayout->setCurrentIndex(RdpHostPreferences::keyboardLayoutRow(defaultKeyboardLayout()));
+    m_ui.kcfg_KeyboardLayout->setCurrentIndex(RdpHostPreferences::keyboardLayoutRow(defaultKeyboardLayout()));
+    applyResolutionToForm(m_ui, RdpHostPreferences::Resolution(defaultResolution()));
+    updateUnmanagedState();
 }
 
-void RdpPreferences::updateKeyboardLayoutState()
+void RdpPreferences::updateUnmanagedState()
 {
-    const int keyboardLayout = RdpHostPreferences::keyboardLayoutFromRow(m_keyboardLayout->currentIndex());
-    unmanagedWidgetChangeState(keyboardLayout != Settings::keyboardLayout());
-    unmanagedWidgetDefaultState(keyboardLayout == defaultKeyboardLayout());
+    const int keyboardLayout = RdpHostPreferences::keyboardLayoutFromRow(m_ui.kcfg_KeyboardLayout->currentIndex());
+    const int resolution = int(resolutionFromForm(m_ui));
+    unmanagedWidgetChangeState(keyboardLayout != Settings::keyboardLayout() || resolution != Settings::resolution());
+    unmanagedWidgetDefaultState(keyboardLayout == defaultKeyboardLayout() && resolution == defaultResolution());
 }
 
 #include "rdppreferences.moc"

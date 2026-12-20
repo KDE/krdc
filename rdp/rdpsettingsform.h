@@ -14,9 +14,53 @@
 
 #include <KConfigGroup>
 
+#include <QStyle>
 #include <QUrl>
 
 #include <algorithm>
+#include <array>
+
+inline constexpr std::array<RdpHostPreferences::Resolution, 6> fixedResolutionItems = {
+    RdpHostPreferences::Resolution::Small,
+    RdpHostPreferences::Resolution::Medium,
+    RdpHostPreferences::Resolution::Large,
+    RdpHostPreferences::Resolution::FixedWindow,
+    RdpHostPreferences::Resolution::MatchScreen,
+    RdpHostPreferences::Resolution::Custom,
+};
+inline constexpr int defaultFixedResolutionIndex = 3;
+static_assert(fixedResolutionItems[defaultFixedResolutionIndex] == RdpHostPreferences::Resolution::FixedWindow);
+
+inline void applyResolutionToForm(const Ui::RdpPreferences &ui, RdpHostPreferences::Resolution resolution)
+{
+    switch (resolution) {
+    case RdpHostPreferences::Resolution::MatchWindow:
+        ui.dynamicResolutionRadio->setChecked(true);
+        break;
+    case RdpHostPreferences::Resolution::AllScreens:
+        ui.allScreensRadio->setChecked(true);
+        break;
+    default: {
+        ui.fixedResolutionRadio->setChecked(true);
+        const auto it = std::find(fixedResolutionItems.cbegin(), fixedResolutionItems.cend(), resolution);
+        const int index = it != fixedResolutionItems.cend() ? int(it - fixedResolutionItems.cbegin()) : defaultFixedResolutionIndex;
+        ui.fixedResolutionCombo->setCurrentIndex(index);
+        break;
+    }
+    }
+}
+
+inline RdpHostPreferences::Resolution resolutionFromForm(const Ui::RdpPreferences &ui)
+{
+    if (ui.dynamicResolutionRadio->isChecked()) {
+        return RdpHostPreferences::Resolution::MatchWindow;
+    }
+    if (ui.allScreensRadio->isChecked()) {
+        return RdpHostPreferences::Resolution::AllScreens;
+    }
+    const int index = qBound(0, ui.fixedResolutionCombo->currentIndex(), int(fixedResolutionItems.size()) - 1);
+    return fixedResolutionItems.at(index);
+}
 
 /**
  * The settings page of older versions saved the shared folder as a URL, which FreeRDP does not
@@ -57,12 +101,31 @@ inline void migrateRdpDefaults()
  */
 inline void setupRdpSettingsForm(const Ui::RdpPreferences &ui)
 {
-    QWidget *customResolution = ui.customResolution;
-    const auto updateResolution = [customResolution](int index) {
-        customResolution->setVisible(index == int(RdpHostPreferences::Resolution::Custom));
+    if (QStyle *style = ui.fixedResolutionRadio->style()) {
+        const int indent = style->pixelMetric(QStyle::PM_ExclusiveIndicatorWidth, nullptr, ui.fixedResolutionRadio)
+            + style->pixelMetric(QStyle::PM_RadioButtonLabelSpacing, nullptr, ui.fixedResolutionRadio);
+        ui.fixedResolutionOptionsLayout->setContentsMargins(indent, 0, 0, 0);
+    }
+
+    const auto updateDisplayMode = [ui]() {
+        const bool isFixed = ui.fixedResolutionRadio->isChecked();
+        ui.fixedResolutionOptions->setVisible(isFixed);
+        ui.customResolution->setVisible(resolutionFromForm(ui) == RdpHostPreferences::Resolution::Custom);
+        if (isFixed) {
+            if (QWidget *dialog = ui.fixedResolutionOptions->window(); dialog && dialog->isVisible()) {
+                if (QLayout *layout = dialog->layout()) {
+                    layout->activate();
+                }
+                const QSize needed = dialog->size().expandedTo(dialog->sizeHint());
+                if (needed != dialog->size()) {
+                    dialog->resize(needed);
+                }
+            }
+        }
     };
-    updateResolution(ui.kcfg_Resolution->currentIndex());
-    QObject::connect(ui.kcfg_Resolution, &QComboBox::currentIndexChanged, customResolution, updateResolution);
+    updateDisplayMode();
+    QObject::connect(ui.fixedResolutionRadio, &QRadioButton::toggled, ui.fixedResolutionOptions, updateDisplayMode);
+    QObject::connect(ui.fixedResolutionCombo, &QComboBox::currentIndexChanged, ui.fixedResolutionOptions, updateDisplayMode);
 
     QWidget *customScaleFactor = ui.kcfg_DesktopScaleFactorCustom;
     const auto updateScaleFactor = [customScaleFactor](int index) {
