@@ -28,6 +28,8 @@ target_link_libraries(krdc_vncplugin
     krdccore
 )
 
+target_compile_definitions(krdc_vncplugin PRIVATE SUPPORT_UTF8_CLIPBOARD=${SUPPORT_UTF8_CLIPBOARD})
+
 if(HAIKU)
     target_link_libraries(krdc_vncplugin network)
 endif()

@@ -51,7 +51,6 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
     CoreAddons
     WidgetsAddons
     WindowSystem
-    NotifyConfig
     I18n
     KIO
     Crash
@@ -64,27 +63,11 @@ find_package(KF6DocTools)
 
 find_package(Threads REQUIRED)
 
-# use sane compile flags
-add_definitions(
-  -DQT_USE_QSTRINGBUILDER
-  -DQT_NO_CAST_TO_ASCII
-  -DQT_NO_CAST_FROM_ASCII
-  -DQT_STRICT_ITERATORS
-  -DQT_NO_URL_CAST_FROM_STRING
-  -DQT_NO_CAST_FROM_BYTEARRAY
-  -DQT_NO_KEYWORDS
-  -DQT_NO_FOREACH
-)
 ecm_setup_version(${RELEASE_SERVICE_VERSION}
     VARIABLE_PREFIX KRDC
     SOVERSION 7
     VERSION_HEADER krdc_version.h
 )
-
-if(WIN32)
-    set(CMAKE_REQUIRED_LIBRARIES ${KDEWIN32_LIBRARIES})
-    set(CMAKE_REQUIRED_INCLUDES  ${KDEWIN32_INCLUDES})
-endif(WIN32)
 
 option(WITH_VNC "Enable VNC support." ON)
 add_feature_info(VNC WITH_VNC "Building with support for the VNC protocol. Disable with -DWITH_VNC=NO")
@@ -114,11 +97,11 @@ if(WITH_VNC)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(VNCCLIENT libvncclient>=0.9.15 QUIET IMPORTED_TARGET)
     if(VNCCLIENT_FOUND)
-        add_definitions(-DSUPPORT_UTF8_CLIPBOARD=1)
+        set(SUPPORT_UTF8_CLIPBOARD 1)
         message(STATUS "Found libvncclient version ${VNCCLIENT_VERSION}")
     else()
         pkg_check_modules(VNCCLIENT libvncclient REQUIRED IMPORTED_TARGET)
-        add_definitions(-DSUPPORT_UTF8_CLIPBOARD=0)
+        set(SUPPORT_UTF8_CLIPBOARD 0)
         message(WARNING "UTF-8 clipboard requires libvncclient>=0.9.15 (found ${VNCCLIENT_VERSION})")
     endif()
 
