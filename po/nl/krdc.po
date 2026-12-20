@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-17 03:01+0000\n"
+"POT-Creation-Date: 2026-12-20 03:12+0000\n"
 "PO-Revision-Date: 2026-12-17 18:51+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -219,13 +219,13 @@ msgstr "Configureren…"
 msgid "Remove"
 msgstr "Verwijderen"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:338 mainwindow.cpp:957
-#: mainwindow.cpp:973
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:338 mainwindow.cpp:959
+#: mainwindow.cpp:975
 #, kde-format
 msgid "Unusable URL"
 msgstr "Onbruikbaar URL-adres"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:973
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:975
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "De geselecteerde host kan niet worden afgehandeld."
@@ -983,36 +983,70 @@ msgstr "Alle instellingen…"
 msgid "Sessions"
 msgstr "Sessies"
 
-#: core/remoteview.cpp:729
+#: core/remoteview.cpp:710
+#, kde-format
+msgctxt "@title:window"
+msgid "Verify SSH Host Key"
+msgstr ""
+
+#: core/remoteview.cpp:715
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The SSH server %1 on port %2 presented an unknown host key.\n"
+"\n"
+"Fingerprint: %3"
+msgstr ""
+
+#: core/remoteview.cpp:717
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Compare the fingerprint with one obtained from your server administrator "
+"through a trusted channel. If it matches, save the key and continue "
+"connecting."
+msgstr ""
+
+#: core/remoteview.cpp:719
+#, fuzzy, kde-format
+#| msgctxt ""
+#| "Header of the connections list, the last time this connection was "
+#| "initiated"
+#| msgid "Last Connected"
+msgctxt "@action:button"
+msgid "Trust and Connect"
+msgstr "Laatst verbonden"
+
+#: core/remoteview.cpp:755
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Voer het SSH-wachtwoord in."
 
-#: core/remoteview.cpp:750
+#: core/remoteview.cpp:776
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "De SSH-tunnel op poort %1 kon niet worden opgezet."
 
-#: core/remoteview.cpp:753
+#: core/remoteview.cpp:779
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH-server niet bereikbaar"
 
-#: core/remoteview.cpp:754
+#: core/remoteview.cpp:780
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "De SSH-server weigerde een verbinding op poort %1."
 
-#: core/remoteview.cpp:756
+#: core/remoteview.cpp:782
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Zorg ervoor dat de SSH-server actief is en luistert op poort %1."
 
-#: core/remoteview.cpp:757
+#: core/remoteview.cpp:783
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1020,31 +1054,31 @@ msgid ""
 msgstr ""
 "Controleer de hostnaam en of de computer vanuit dit netwerk bereikbaar is."
 
-#: core/remoteview.cpp:758
+#: core/remoteview.cpp:784
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Controleer of er geen firewall is die SSH-verbindingen blokkeert."
 
-#: core/remoteview.cpp:762
+#: core/remoteview.cpp:788
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH-aanmelding is mislukt"
 
-#: core/remoteview.cpp:763
+#: core/remoteview.cpp:789
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "De SSH-server heeft de aanmelding niet geaccepteerd."
 
-#: core/remoteview.cpp:764
+#: core/remoteview.cpp:790
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "De SSH-server heeft de aanmelding voor “%1” niet geaccepteerd."
 
-#: core/remoteview.cpp:766
+#: core/remoteview.cpp:792
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1052,7 +1086,7 @@ msgstr ""
 "Controleer de SSH-gebruikersnaam in de hostinstellingen, evenals het "
 "wachtwoord."
 
-#: core/remoteview.cpp:767
+#: core/remoteview.cpp:793
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1063,7 +1097,7 @@ msgstr ""
 "SSH-agent met `ssh-add` en zorg ervoor dat deze op de server is "
 "geautoriseerd."
 
-#: core/remoteview.cpp:768
+#: core/remoteview.cpp:794
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1072,7 +1106,7 @@ msgstr ""
 "Als de SSH-server geen aanmelden met wachtwoord toestaat, stel dan "
 "authenticatie via sleutels in."
 
-#: core/remoteview.cpp:772
+#: core/remoteview.cpp:798
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1080,7 +1114,7 @@ msgstr ""
 "Er kon op deze computer geen vrije lokale poort worden geopend voor de "
 "tunnel."
 
-#: core/remoteview.cpp:774
+#: core/remoteview.cpp:800
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1090,19 +1124,83 @@ msgstr ""
 "Sluit andere programma's die veel netwerkverbindingen openen en maak "
 "vervolgens opnieuw verbinding."
 
-#: core/sshtunnelthread.cpp:104
+#: core/remoteview.cpp:805
+#, fuzzy, kde-format
+#| msgid "Host key verification failed"
+msgctxt "@title connection error"
+msgid "SSH host key verification failed"
+msgstr "Verificatie van de hostsleutel is mislukt"
+
+#: core/remoteview.cpp:808
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgctxt "@info"
+msgid ""
+"Confirm the SSH host key fingerprint with the server administrator before "
+"connecting again."
+msgstr ""
+"Als het servercertificaat onverwacht is gewijzigd, verifieer de wijziging "
+"dan bij de serverbeheerder voordat u deze accepteert."
+
+#: core/sshtunnelthread.cpp:103
 #, kde-format
 msgid "Error connecting to %1: %2"
 msgstr "Fout bij verbinden met %1: %2"
 
-#: core/sshtunnelthread.cpp:129
+#: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
+#, kde-format
+msgid "Could not read the SSH server's host key fingerprint."
+msgstr ""
+
+#: core/sshtunnelthread.cpp:135
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key after confirmation. Verify the "
+"change with the server administrator."
+msgstr ""
+"Als het servercertificaat onverwacht is gewijzigd, verifieer de wijziging "
+"dan bij de serverbeheerder voordat u deze accepteert."
+
+#: core/sshtunnelthread.cpp:151
+#, kde-format
+msgid "Could not save the SSH host key to the known hosts file: %1"
+msgstr ""
+
+#: core/sshtunnelthread.cpp:161
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "If the server certificate changed unexpectedly, confirm the change with "
+#| "the server administrator before accepting it."
+msgid ""
+"The SSH server presented a different host key than the one on record. Verify "
+"the change with the server administrator."
+msgstr ""
+"Als het servercertificaat onverwacht is gewijzigd, verifieer de wijziging "
+"dan bij de serverbeheerder voordat u deze accepteert."
+
+#: core/sshtunnelthread.cpp:164
+#, fuzzy, kde-format
+#| msgctxt "@title"
+#| msgid "Could not connect to %1"
+msgid "Could not check the SSH host key: %1"
+msgstr "Kon niet verbinden met %1"
+
+#: core/sshtunnelthread.cpp:230
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr "Fout bij authenticeren met wachtwoord: %1"
 
-#: core/sshtunnelthread.cpp:135 core/sshtunnelthread.cpp:153
-#: core/sshtunnelthread.cpp:160 core/sshtunnelthread.cpp:168
-#: core/sshtunnelthread.cpp:181
+#: core/sshtunnelthread.cpp:236 core/sshtunnelthread.cpp:254
+#: core/sshtunnelthread.cpp:261 core/sshtunnelthread.cpp:269
+#: core/sshtunnelthread.cpp:282
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr "Fout bij aanmaken van tunnelsocket"
@@ -1258,8 +1356,8 @@ msgstr "URL-adressen om mee te verbinden na het opstarten"
 msgid "KDE Remote Desktop Client started"
 msgstr "Verbinding met bureaublad op afstand gestart"
 
-#: mainwindow.cpp:116 mainwindow.cpp:133 mainwindow.cpp:1427
-#: mainwindow.cpp:1524
+#: mainwindow.cpp:116 mainwindow.cpp:133 mainwindow.cpp:1429
+#: mainwindow.cpp:1526
 #, kde-format
 msgid "New Connection"
 msgstr "Nieuwe verbinding"
@@ -1274,12 +1372,12 @@ msgstr "Schermafdruk naar klembord kopiëren"
 msgid "Screenshot"
 msgstr "Schermafdruk"
 
-#: mainwindow.cpp:148 mainwindow.cpp:680
+#: mainwindow.cpp:148 mainwindow.cpp:682
 #, kde-format
 msgid "Switch to Full Screen Mode"
 msgstr "Beeld schermvullend maken"
 
-#: mainwindow.cpp:149 mainwindow.cpp:681
+#: mainwindow.cpp:149 mainwindow.cpp:683
 #, kde-format
 msgid "Full Screen"
 msgstr "Volledig scherm"
@@ -1380,135 +1478,135 @@ msgstr ""
 "Geen enkele geïnstalleerde plug-in kan het “%1”-protocol verwerken.\n"
 "Ondersteunde protocollen: %2"
 
-#: mainwindow.cpp:562
+#: mainwindow.cpp:564
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Verbindt met %1"
 
-#: mainwindow.cpp:566
+#: mainwindow.cpp:568
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Authenticeert op %1"
 
-#: mainwindow.cpp:570
+#: mainwindow.cpp:572
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Bereidt verbinding naar %1 voor"
 
-#: mainwindow.cpp:574
+#: mainwindow.cpp:576
 #, kde-format
 msgid "Connected to %1"
 msgstr "Verbonden met %1"
 
-#: mainwindow.cpp:727
+#: mainwindow.cpp:729
 #, kde-format
 msgid "Switch to Window Mode"
 msgstr "Ga naar venstermodus"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:730
 #, kde-format
 msgid "Window Mode"
 msgstr "Venstermodus"
 
-#: mainwindow.cpp:957
+#: mainwindow.cpp:959
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr ""
 "Het invoerde adres kon niet worden afgehandeld door dit type verbinding."
 
-#: mainwindow.cpp:992
+#: mainwindow.cpp:994
 #, kde-format
 msgid "Connect"
 msgstr "Verbinden"
 
-#: mainwindow.cpp:993
+#: mainwindow.cpp:995
 #, kde-format
 msgid "Rename"
 msgstr "Hernoemen"
 
-#: mainwindow.cpp:994
+#: mainwindow.cpp:996
 #, kde-format
 msgid "Settings"
 msgstr "Instellingen"
 
-#: mainwindow.cpp:995
+#: mainwindow.cpp:997
 #, kde-format
 msgid "Delete"
 msgstr "Verwijderen"
 
-#: mainwindow.cpp:998 remotedesktopsmodel.cpp:108
+#: mainwindow.cpp:1000 remotedesktopsmodel.cpp:108
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Bladwijzers"
 
-#: mainwindow.cpp:998 remotedesktopsmodel.cpp:110
+#: mainwindow.cpp:1000 remotedesktopsmodel.cpp:110
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "Geschiedenis"
 
-#: mainwindow.cpp:1010
+#: mainwindow.cpp:1012
 #, kde-format
 msgid "Rename %1"
 msgstr "%1 hernoemen"
 
-#: mainwindow.cpp:1010
+#: mainwindow.cpp:1012
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1 hernoemen naar"
 
-#: mainwindow.cpp:1017
+#: mainwindow.cpp:1019
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Wilt u %1 verwijderen?"
 
-#: mainwindow.cpp:1017
+#: mainwindow.cpp:1019
 #, kde-format
 msgid "Delete %1"
 msgstr "%1 verwijderen"
 
-#: mainwindow.cpp:1041
+#: mainwindow.cpp:1043
 #, kde-format
 msgid "Add Bookmark"
 msgstr "Bladwijzer toevoegen"
 
-#: mainwindow.cpp:1042
+#: mainwindow.cpp:1044
 #, kde-format
 msgid "Close Tab"
 msgstr "Tabblad sluiten"
 
-#: mainwindow.cpp:1159
+#: mainwindow.cpp:1161
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Schermvullend venster minimaliseren"
 
-#: mainwindow.cpp:1176
+#: mainwindow.cpp:1178
 #, kde-format
 msgid "Stick Toolbar"
 msgstr "Werkbalk vastzetten"
 
-#: mainwindow.cpp:1295
+#: mainwindow.cpp:1297
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Wilt u KDE Remote Desktop Client afsluiten?"
 
-#: mainwindow.cpp:1296
+#: mainwindow.cpp:1298
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Afsluiten bevestigen"
 
-#: mainwindow.cpp:1450
+#: mainwindow.cpp:1452
 #, kde-format
 msgid "Connect to:"
 msgstr "Verbinden met:"
 
-#: mainwindow.cpp:1454
+#: mainwindow.cpp:1456
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Typ hier om te verbinden naar een adres en de lijst te filteren."
 
-#: mainwindow.cpp:1465
+#: mainwindow.cpp:1467
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -1517,28 +1615,28 @@ msgstr ""
 "Type hier een IP-adres of DNS-naam. Wis de regel om een lijst met "
 "verbindingensmethoden te krijgen."
 
-#: mainwindow.cpp:1468
+#: mainwindow.cpp:1470
 #, kde-format
 msgid "Goto Address"
 msgstr "Ga naar adres"
 
-#: mainwindow.cpp:1560
+#: mainwindow.cpp:1562
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Bureaubladen op afstand"
 
-#: mainwindow.cpp:1589
+#: mainwindow.cpp:1591
 #, kde-format
 msgid "Filter"
 msgstr "Filter"
 
-#: mainwindow.cpp:1642
+#: mainwindow.cpp:1644
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "De externe computer is mogelijk afgesloten of opnieuw opgestart."
 
-#: mainwindow.cpp:1646
+#: mainwindow.cpp:1648
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2380,7 +2478,7 @@ msgstr ""
 "verzonden. Laat dit uitgeschakeld als het standaarddomein geen verband houdt "
 "met deze verbinding."
 
-#: rdp/rdpsession.cpp:1420
+#: rdp/rdpsession.cpp:1421
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2573,7 +2671,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Maak verbinding met het netwerk of de VPN van het domein."
 
-#: rdp/rdpview.cpp:557 spice/spiceview.cpp:959 vnc/vncview.cpp:298
+#: rdp/rdpview.cpp:557 spice/spiceview.cpp:967 vnc/vncview.cpp:300
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -2799,7 +2897,7 @@ msgstr ""
 "Controleer of deze gebruiker zich mag aanmelden op de externe computer en of "
 "de sessie niet in gebruik is."
 
-#: rdp/rdpview.cpp:1048
+#: rdp/rdpview.cpp:1058
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3033,19 +3131,19 @@ msgstr "Speel geluid van de externe host af op deze machine."
 msgid "Network"
 msgstr "Netwerk"
 
-#: spice/spiceview.cpp:90
+#: spice/spiceview.cpp:92
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr "Deze verbinding heeft haar verbindingsbestand nodig."
 
-#: spice/spiceview.cpp:91
+#: spice/spiceview.cpp:93
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Open een nieuw .vv-bestand voor deze virtuele machine."
 
-#: spice/spiceview.cpp:878
+#: spice/spiceview.cpp:886
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3055,18 +3153,18 @@ msgstr ""
 "De server heeft het wachtwoord in het verbindingsbestand geweigerd; mogelijk "
 "is dit wachtwoord verlopen. Open een nieuw bestand of voer het wachtwoord in."
 
-#: spice/spiceview.cpp:880
+#: spice/spiceview.cpp:888
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Authenticatie is vereist om met <b>%1</b> te verbinden."
 
-#: spice/spiceview.cpp:950
+#: spice/spiceview.cpp:958
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "De TLS-handdruk is mislukt."
 
-#: spice/spiceview.cpp:951
+#: spice/spiceview.cpp:959
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3076,13 +3174,13 @@ msgstr ""
 "Controleer of de server TLS uitsluitend op een aparte poort accepteert en of "
 "het certificaat ervan wordt vertrouwd."
 
-#: spice/spiceview.cpp:954
+#: spice/spiceview.cpp:962
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "De server weigerde de SPICE-verbinding."
 
-#: spice/spiceview.cpp:955
+#: spice/spiceview.cpp:963
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3092,7 +3190,7 @@ msgstr ""
 "Controleer of deze poort toebehoort aan een SPICE-server met een compatibele "
 "protocolversie."
 
-#: spice/spiceview.cpp:965
+#: spice/spiceview.cpp:973
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3136,27 +3234,27 @@ msgstr ""
 "<html>Voer hier het adres in.<br /><i>Voorbeeld: spice://myhost:5900</i></"
 "html>"
 
-#: vnc/vncclientthread.cpp:360
+#: vnc/vncclientthread.cpp:354
 #, kde-format
 msgid "Disconnected: %1."
 msgstr "Verbinding verbroken: %1."
 
-#: vnc/vncclientthread.cpp:587
+#: vnc/vncclientthread.cpp:570
 #, kde-format
 msgid "Reconnecting."
 msgstr "Bezig opnieuw te verbinden."
 
-#: vnc/vncclientthread.cpp:687
+#: vnc/vncclientthread.cpp:670
 #, kde-format
 msgid "Reconnected."
 msgstr "Opnieuw verbonden"
 
-#: vnc/vncclientthread.cpp:689
+#: vnc/vncclientthread.cpp:672
 #, kde-format
 msgid "Connected."
 msgstr "Verbonden."
 
-#: vnc/vncclientthread.cpp:794
+#: vnc/vncclientthread.cpp:777
 #, kde-format
 msgid "Server not found."
 msgstr "Server niet gevonden."
@@ -3261,22 +3359,22 @@ msgstr "Gemiddelde kwaliteit ((A)DSL, kabel, breedband internet)"
 msgid "Low Quality (Modem, ISDN, slow Internet)"
 msgstr "Lage kwaliteit (modem, ISDN, trage internetverbinding)"
 
-#: vnc/vncview.cpp:265
+#: vnc/vncview.cpp:267
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "De toegang tot het systeem vereist een wachtwoord."
 
-#: vnc/vncview.cpp:265
+#: vnc/vncview.cpp:267
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Authenticatie is mislukt. Probeer het opnieuw."
 
-#: vnc/vncview.cpp:317
+#: vnc/vncview.cpp:319
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "VNC-authenticatie is mislukt vanwege teveel authenticatiepogingen."
 
-#: vnc/vncview.cpp:320
+#: vnc/vncview.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3286,14 +3384,14 @@ msgstr ""
 "Wacht een paar minuten. De server blokkeert aanmeldingen voor enige tijd na "
 "meerdere mislukte pogingen."
 
-#: vnc/vncview.cpp:321
+#: vnc/vncview.cpp:323
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr ""
 "Maak vervolgens opnieuw verbinding en voer het wachtwoord zorgvuldig in."
 
-#: vnc/vncview.cpp:327
+#: vnc/vncview.cpp:329
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3302,7 +3400,7 @@ msgstr ""
 "De server vereist een authenticatiemethode die door KRDC niet wordt "
 "ondersteund."
 
-#: vnc/vncview.cpp:329
+#: vnc/vncview.cpp:331
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3701,9 +3799,6 @@ msgstr ""
 
 #~ msgid "The host key verification has failed."
 #~ msgstr "De verificatie van de hostsleutel is mislukt."
-
-#~ msgid "Host key verification failed"
-#~ msgstr "Verificatie van de hostsleutel is mislukt"
 
 #~ msgid "Process error"
 #~ msgstr "Procesfout"
