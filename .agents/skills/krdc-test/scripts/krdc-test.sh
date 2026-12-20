@@ -2,16 +2,17 @@
 # Headless test harness for KRDC. See ../SKILL.md.
 #
 #   krdc-test.sh check [feature...]       # missing tools and packages; no feature = all
-#   krdc-test.sh smoke test|vnc|rdp|spice|krdp|windows|wayland
-#   krdc-test.sh server vnc|vnc-log|rdp|krdp|windows|spice|listen [args]   # prints the URL
+#   krdc-test.sh smoke test|vnc|rdp|spice|spice-guest|krdp|windows|wayland
+#   krdc-test.sh server vnc|vnc-log|rdp|krdp|windows|spice|spice-guest|listen [args]   # prints the URL
 #   krdc-test.sh run <url|-> <steps.sh>
 #   krdc-test.sh events rdp|vnc|qemu-vnc|spice|windows   # input the server received in the last run
 #   krdc-test.sh stop                     # stop this KRDC_TEST_DIR's run, servers and clipboard helpers
 #   krdc-test.sh env                      # the environment `run` starts KRDC in
 #   krdc-test.sh port <base>              # a free port from base up, for a server of your own
 #   krdc-test.sh windows-build <evaluation .vhdx>   # one-time Windows Server VM setup
+#   krdc-test.sh spice-guest-build        # one-time Linux SPICE guest setup (downloads Debian's cloud image)
 #
-# Everything except `check`, `port` and `windows-build` needs KRDC_TEST_DIR: a directory of your own, one per agent.
+# Everything except `check`, `port` and the builds needs KRDC_TEST_DIR: a directory of your own, one per agent.
 
 set -u
 
@@ -20,6 +21,8 @@ ROOT=${KRDC_ROOT:-$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel)}
 BUILD=${KRDC_BUILD:-$ROOT/build}
 WIN_DIR=${KRDC_WINDOWS_DIR:-$HOME/.local/share/krdc-test/windows}
 WIN_PASSWORD=Krdc-test1
+GUEST_DIR=${KRDC_SPICE_GUEST_DIR:-$HOME/.local/share/krdc-test/spice-guest}
+GUEST_IMAGE=https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2
 
 die() { echo "krdc-test: $*" >&2; exit 1; }
 
@@ -115,6 +118,23 @@ cmd mcopy|setup disk|mtools|mtools
 cmd flock|build lock|util-linux|util-linux
 EOF
     ;;
+    spice-guest-vm) deps spice; cat <<'EOF'
+test [ -w /dev/kvm ]|KVM access: add the user to the kvm group|-|-
+test qemu_has_spice_guest|qemu SPICE agent channel and audio modules|qemu-chardev-spice qemu-audio-spice|qemu-system-modules-spice
+cmd ssh|guest commands|openssh|openssh-client
+cmd pactl|lists KRDC's audio streams (audio_streams)|libpulse|pulseaudio-utils
+EOF
+    ;;
+    spice-guest-build) deps spice-guest-vm; cat <<'EOF'
+cmd qemu-img|disk image conversion|qemu-img|qemu-utils
+cmd curl|downloads the Debian cloud image|curl|curl
+cmd sha512sum|checks the download|coreutils|coreutils
+cmd ssh-keygen|guest login key|openssh|openssh-client
+cmd flock|build lock|util-linux|util-linux
+EOF
+    ;;
+    spice-guest) deps spice-guest-vm
+        echo "test [ -f \"\$GUEST_DIR/base.qcow2\" ]|SPICE guest image in $GUEST_DIR: run spice-guest-build|-|-" ;;
     windows) deps windows-vm
         echo "test [ -f \"\$WIN_DIR/base.qcow2\" ]|Windows image in $WIN_DIR: ask the user for the Windows Server evaluation VHDX from Microsoft, then run windows-build|-|-" ;;
     listen) echo "cmd python3|TCP listener|python|python3" ;;
@@ -126,12 +146,18 @@ EOF
     *) return 1 ;;
     esac
 }
-FEATURES="x11 x11-screens wayland weston rdp krdp vnc vnc-log spice windows-build windows listen unittest"
+FEATURES="x11 x11-screens wayland weston rdp krdp vnc vnc-log spice spice-guest-build spice-guest windows-build windows listen unittest"
 
 qemu_has_spice() {
     # The subshell keeps the segfault notice qemu gives without the module quiet.
     (timeout 2 qemu-system-x86_64 -machine none -nodefaults -display none -spice port=0,disable-ticketing=on -S; r=$?; exit $r) > /dev/null 2>&1
     [ $? = 124 ] && qemu-system-x86_64 -device help 2> /dev/null | grep -q '"qxl"'
+}
+
+qemu_has_spice_guest() { # module backends aren't listed by -chardev help, so start one
+    (timeout 2 qemu-system-x86_64 -machine none -nodefaults -display none -spice port=0,disable-ticketing=on \
+        -chardev spicevmc,id=v,name=vdagent -audiodev spice,id=a -S; r=$?; exit $r) > /dev/null 2>&1
+    [ $? = 124 ]
 }
 
 ovmf() { # CODE|VARS: the 4 MB UEFI firmware file
@@ -275,8 +301,10 @@ wait_display() {
 setup_env() { # [url]
     local home=$DIR/home
     rm -rf "$home" "$DIR/plugins"
-    mkdir -p "$home/.config" "$home/.local/share" "$home/.cache" "$DIR/plugins/krdc"
+    mkdir -p "$home/.config" "$home/.local/share" "$home/.cache" "$DIR/plugins/krdc/kcms"
     ln -sf "$BUILD"/bin/krdc_*plugin.so "$DIR/plugins/krdc/"
+    # The plugins' settings pages; without these, Settings shows the installed version's.
+    ln -sf "$BUILD"/bin/libkcm_krdc_*plugin.so "$DIR/plugins/krdc/kcms/"
     cat > "$home/.config/krdcrc" <<'EOF'
 [General]
 ShowPreferencesForNewConnections=false
@@ -341,8 +369,8 @@ EOF
 launch_qemu_vnc() {
     qemu-system-x86_64 -display none -vnc "127.0.0.1:$(($1 - 5900))" -m 64 -nodefaults -vga std \
         -trace 'input_event_key_qcode',file="$SRV/qemu-vnc-input.log" -trace 'input_event_btn',file="$SRV/qemu-vnc-input.log" \
-        -daemonize -pidfile "$SRV/qemu-vnc.pid" > "$SRV/vnc.log" 2>&1 || return 1
-    PID=$(cat "$SRV/qemu-vnc.pid")
+        -daemonize -pidfile "$SRV/qemu-vnc-$1.pid" > "$SRV/vnc.log" 2>&1 || return 1
+    PID=$(cat "$SRV/qemu-vnc-$1.pid")
 }
 server_vnc() { # qemu's built-in VNC server showing the SeaBIOS screen (720x400); input traced to qemu-vnc-input.log
     need vnc || exit 1
@@ -402,8 +430,8 @@ launch_qemu_spice() {
     qemu-system-x86_64 -display none -vga qxl -m 64 -nodefaults \
         -spice port="$1",addr=127.0.0.1,disable-ticketing=on \
         -trace 'input_event_key_qcode',file="$SRV/spice-input.log" -trace 'input_event_btn',file="$SRV/spice-input.log" \
-        -daemonize -pidfile "$SRV/qemu-spice.pid" > "$SRV/spice.log" 2>&1 || return 1
-    PID=$(cat "$SRV/qemu-spice.pid")
+        -daemonize -pidfile "$SRV/qemu-spice-$1.pid" > "$SRV/spice.log" 2>&1 || return 1
+    PID=$(cat "$SRV/qemu-spice-$1.pid")
 }
 server_spice() { # qemu SPICE server; input it receives is traced to spice-input.log
     # Exit 2 tells `smoke spice` to fall back to a plain listener.
@@ -488,11 +516,11 @@ launch_windows() {
     local ssh
     ssh=$(free_port 2222) || return 1
     echo "$ssh" > "$SRV/windows.ssh"
-    if ! windows_qemu "$WIN_DIR/base.qcow2" "$1" "$ssh" -snapshot -daemonize -pidfile "$SRV/windows.pid" > "$SRV/windows.log" 2>&1; then
+    if ! windows_qemu "$WIN_DIR/base.qcow2" "$1" "$ssh" -snapshot -daemonize -pidfile "$SRV/windows-$1.pid" > "$SRV/windows.log" 2>&1; then
         port_busy "$ssh" && return 75
         return 1
     fi
-    PID=$(cat "$SRV/windows.pid")
+    PID=$(cat "$SRV/windows-$1.pid")
 }
 server_windows() { # Windows Server VM, booted from a throwaway snapshot of the built image
     need windows || exit 1
@@ -513,6 +541,81 @@ server_windows() { # Windows Server VM, booted from a throwaway snapshot of the 
     done
     [ $i -lt 30 ] || die "can't read the Windows RDP certificate"
     echo "rdp://tester@127.0.0.1:$PORT   password: $WIN_PASSWORD   guest: win_ps, win_session"
+}
+
+# guest_qemu <disk> <spice-port> <ssh-port> [qemu args]: the Linux SPICE guest. Like a virt-manager VM:
+# QXL, the agent channel, webdav for shared folders, and sound with a microphone. Only SSH reaches it.
+guest_qemu() {
+    local disk=$1 spice=$2 ssh=$3
+    shift 3
+    qemu-system-x86_64 -name krdc-test-spice-guest -enable-kvm -machine q35 -cpu host -smp 2 -m 1536 \
+        -drive file="$disk",if=none,id=disk,discard=unmap -device virtio-blk-pci,drive=disk,bootindex=0 \
+        -netdev user,id=net,restrict=${GUEST_RESTRICT:-on},hostfwd=tcp:127.0.0.1:$ssh-:22 -device virtio-net-pci,netdev=net \
+        -device qxl-vga -spice port="$spice",addr=127.0.0.1,disable-ticketing=on \
+        -device virtio-serial-pci \
+        -chardev spicevmc,id=vdagent,name=vdagent -device virtserialport,chardev=vdagent,name=com.redhat.spice.0 \
+        -chardev spiceport,id=webdav,name=org.spice-space.webdav.0 -device virtserialport,chardev=webdav,name=org.spice-space.webdav.0 \
+        -audiodev spice,id=snd -device intel-hda -device hda-duplex,audiodev=snd \
+        -display none "$@"
+}
+
+spice_guest_build() { # download Debian's cloud image and set it up with cloud-init (scripts/spice-guest)
+    local disk=$GUEST_DIR/building.qcow2 seed=$GUEST_DIR/seed pid i
+    need spice-guest-build || exit 1
+    mkdir -p "$GUEST_DIR"
+    exec 9> "$GUEST_DIR/build.lock"
+    flock -n 9 || die "another spice-guest-build is running"
+    [ -e "$GUEST_DIR/base.qcow2" ] && die "$GUEST_DIR/base.qcow2 exists; delete it to rebuild"
+    local image=$GUEST_DIR/${GUEST_IMAGE##*/}
+    if [ ! -f "$image" ]; then
+        echo "krdc-test: downloading $GUEST_IMAGE"
+        curl -fL --retry 3 --progress-bar -o "$image.part" "$GUEST_IMAGE" || die "download failed"
+        local sum
+        sum=$(curl -fsS "${GUEST_IMAGE%/*}/SHA512SUMS" | awk -v f="${image##*/}" '$2 == f { print $1 }')
+        [ -n "$sum" ] && [ "$(sha512sum < "$image.part" | cut -d' ' -f1)" = "$sum" ] || { rm -f "$image.part"; die "checksum mismatch"; }
+        mv "$image.part" "$image"
+    fi
+    [ -f "$GUEST_DIR/id_ed25519" ] || ssh-keygen -q -t ed25519 -N '' -C krdc-test-spice-guest -f "$GUEST_DIR/id_ed25519"
+    qemu-img create -q -f qcow2 -F qcow2 -b "$image" "$disk" 6G || die "can't create $disk"
+    # NoCloud seed: a directory qemu shows the guest as a FAT disk labelled cidata.
+    rm -rf "$seed"
+    mkdir -p "$seed"
+    cp "$SCRIPT_DIR/spice-guest/meta-data" "$seed/"
+    sed "s#@SSH_KEY@#$(cat "$GUEST_DIR/id_ed25519.pub")#" "$SCRIPT_DIR/spice-guest/user-data" > "$seed/user-data"
+    echo "krdc-test: setting up the guest; the VM powers off when it's done (a few minutes)"
+    GUEST_RESTRICT=off guest_qemu "$disk" "$(free_port 5990)" "$(free_port 2240)" \
+        -drive driver=vvfat,dir="$seed",label=cidata,read-only=on,if=none,id=seed -device virtio-blk-pci,drive=seed \
+        -serial file:"$GUEST_DIR/build.log" > "$GUEST_DIR/qemu.log" 2>&1 &
+    pid=$!
+    for ((i = 0; i < 1200; i++)); do kill -0 $pid 2> /dev/null || break; sleep 1; done
+    kill $pid 2> /dev/null && die "setup didn't finish in 20 minutes; see $GUEST_DIR/build.log"
+    grep -q 'krdc-setup done' "$GUEST_DIR/build.log" || die "setup failed; see $GUEST_DIR/build.log and $GUEST_DIR/qemu.log"
+    # A standalone, compressed image: a few hundred MB instead of the image plus an overlay.
+    qemu-img convert -c -O qcow2 "$disk" "$GUEST_DIR/base.qcow2" || die "can't convert $disk"
+    rm -rf "$disk" "$seed" "$image"
+    chmod a-w "$GUEST_DIR/base.qcow2"
+    echo "krdc-test: SPICE guest ready in $GUEST_DIR ($(du -h "$GUEST_DIR/base.qcow2" | cut -f1))"
+}
+
+launch_spice_guest() {
+    local ssh
+    ssh=$(free_port 2240) || return 1
+    echo "$ssh" > "$SRV/spice-guest.ssh"
+    if ! guest_qemu "$GUEST_DIR/base.qcow2" "$1" "$ssh" -snapshot \
+        -trace 'input_event_key_qcode',file="$SRV/spice-input.log" -trace 'input_event_btn',file="$SRV/spice-input.log" \
+        -serial file:"$SRV/spice-guest-console.log" -daemonize -pidfile "$SRV/spice-guest-$1.pid" > "$SRV/spice-guest.log" 2>&1; then
+        port_busy "$ssh" && return 75
+        return 1
+    fi
+    PID=$(cat "$SRV/spice-guest-$1.pid")
+}
+server_spice_guest() { # Debian guest with the SPICE agent, booted from a throwaway snapshot of the built image
+    need spice-guest || exit 1
+    start_server spice-guest 5981 launch_spice_guest
+    export GUEST_DIR
+    source "$SCRIPT_DIR/helpers.sh"
+    poll 120 spice_guest 'pgrep -u tester -x spice-vdagent' > /dev/null || die "the guest's X session didn't come up, see $SRV/spice-guest-console.log"
+    echo "spice://127.0.0.1:$PORT   guest: spice_guest <command>"
 }
 
 launch_listen() {
@@ -641,7 +744,7 @@ run_krdc() { # url steps
     for f in "$SRV/rdp-input.log" "$SRV/vnc-log.log" "$SRV/spice-input.log" "$SRV/qemu-vnc-input.log"; do [ -f "$f" ] && : > "$f"; done
     eval "$(print_env)"
     export KRDC_BIN=$BUILD/bin/krdc KRDC_URL=$url KRDC_HELPERS=$SCRIPT_DIR/helpers.sh
-    export CLIP=$SRV/clip WL_INPUT=$SRV/wl-input WIN_DIR
+    export CLIP=$SRV/clip WL_INPUT=$SRV/wl-input WIN_DIR GUEST_DIR
     # The trap also stops KRDC and the compositor when a steps file calls exit.
     local body='exec 2>&3; source "$KRDC_HELPERS"; trap stop_krdc EXIT; start_audio; start_krdc; source "$0"'
     # Private runtime dir: own audio server and portals, and Wayland socket paths must fit in 108
@@ -726,7 +829,8 @@ smoke() { # proto: start its server, run examples/input.sh, check what arrived
     wayland) smoke_wayland; return ;;
     krdp) smoke_url krdp resize-clipboard.sh; return ;;
     windows) KRDC_PASSWORD=$WIN_PASSWORD KRDC_TIMEOUT=${KRDC_TIMEOUT:-240} smoke_url windows windows.sh; return ;;
-    *) die "smoke test|vnc|rdp|spice|krdp|windows|wayland" ;;
+    spice-guest) smoke_url spice_guest spice-guest.sh; return ;;
+    *) die "smoke test|vnc|rdp|spice|spice-guest|krdp|windows|wayland" ;;
     esac
     [ -n "$url" ] || { stop_servers; die "$proto server failed to start"; }
     run_krdc "$url" "$SCRIPT_DIR/../examples/input.sh"
@@ -745,7 +849,7 @@ smoke() { # proto: start its server, run examples/input.sh, check what arrived
 }
 
 case ${1:-} in
-check | windows-build | port) ;;
+check | windows-build | spice-guest-build | port) ;;
 smoke | server | run | stop | events | env) init_state ;;
 *) awk 'NR > 1 && /^#/ { sub(/^# ?/, ""); print; next } NR > 1 { exit }' "$0"; exit 1 ;;
 esac
@@ -762,12 +866,18 @@ server)
     krdp) server_krdp ;;
     windows) server_windows ;;
     spice) server_spice ;;
+    spice-guest) server_spice_guest ;;
     listen) server_listen "${2:-}" ;;
-    *) die "server vnc|vnc-log|rdp|krdp|windows|spice|listen [port]" ;;
+    *) die "server vnc|vnc-log|rdp|krdp|windows|spice|spice-guest|listen [port]" ;;
     esac
     ;;
 windows-build) windows_build "${2:-}" ;;
-run) [ $# -eq 3 ] || die "run <url|-> <steps.sh>"; run_krdc "$2" "$3" ;;
+spice-guest-build) spice_guest_build ;;
+run)
+    [ $# -eq 3 ] || die "run <url|-> <steps.sh>"
+    [ -n "$2" ] || die "run: empty URL; did the server start?"
+    run_krdc "$2" "$3"
+    ;;
 stop) stop_run; stop_servers ;;
 events)
     source "$SCRIPT_DIR/helpers.sh"

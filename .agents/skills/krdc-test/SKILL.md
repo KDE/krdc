@@ -24,14 +24,15 @@ export KRDC_TEST_DIR=<a new directory of your own>
    `cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug` first.
 2. `$H check [feature...]` lists every missing tool with its Arch and Debian/Ubuntu package.
    The features are `x11`, `x11-screens`, `wayland`, `weston`, `rdp`, `krdp`, `vnc`, `vnc-log`,
-   `spice`, `windows-build`, `windows`, `listen` and `unittest`. `run`, `server` and `smoke` do
+   `spice`, `spice-guest-build`, `spice-guest`, `windows-build`, `windows`, `listen` and `unittest`. `run`, `server` and `smoke` do
    the same check and stop before starting anything.
 3. If something is missing, don't install it yourself. Tell the user which packages each feature
    needs (quote the `check` lines), then go on with what is available. The package names are
    hints. If one doesn't exist on their distro, look up the command (`pacman -F`,
    `apt-file search`, `dnf provides`).
 
-The Windows VM also needs KVM access and a one-time image build. The image is made from the
+The Windows VM and the SPICE guest also need KVM access and a one-time image build. The SPICE guest
+builds by itself (`$H spice-guest-build`, about 5 minutes). The Windows image is made from the
 Windows Server evaluation VHDX, which the user has to download from Microsoft (see Servers).
 
 ## Parallel agents
@@ -59,7 +60,8 @@ Two things are shared:
 
 - **The build dir.** Don't rebuild while another agent is testing with it. Agents that change
   code in parallel should each have their own worktree and build dir.
-- **The Windows image.** Several VMs can boot from it at once, but each takes 4 GB of RAM.
+- **The VM images.** Several VMs can boot from one at once. A Windows VM takes 4 GB of RAM, the
+  SPICE guest 1.5 GB.
 
 Runs take 10–40 s (Windows about 2 min). Give the shell call a timeout of at least 150 s, or run
 it in the background.
@@ -73,18 +75,20 @@ it in the background.
 | RDP code (`rdp/`) | `server rdp`, then `run` with your steps, then `events rdp` |
 | VNC code (`vnc/`) | `server vnc-log`, then `run`, then `events vnc` |
 | Keyboard layouts, keysym mapping | `KRDC_XKB=<layout>`, `server vnc` (qemu), then `events qemu-vnc` |
-| SPICE code (`spice/`) | `server spice`, then `run`, then `events spice` |
+| SPICE input (`spice/`) | `server spice`, then `run`, then `events spice` |
+| SPICE guest agent: resizing, clipboard, sound, microphone | `server spice-guest`, `examples/spice-guest.sh` |
 | Wayland-specific code (`core/waylandinhibition*`, `platformName()` checks) | `KRDC_WAYLAND=kwin` with `run` or `smoke` |
 | Clipboard, or the remote desktop following the window size | `server krdp`, `examples/resize-clipboard.sh` |
 | Several monitors, HiDPI | `KRDC_SCREENS=2`, `KRDC_SCALE=2` with `run` |
 | Real Windows behaviour (NLA logon, session start, Windows key) | `server windows`, `smoke windows` |
 | Logic that doesn't need a window (state machines, parsing, key mapping) | unit test (below) |
-| Behaviour only a real server has (gateways, audio, drives) | build it, then give the user manual steps |
+| Plugin settings pages (Settings > Plugins) | `run -` with `action options_configure`; the pages are this build's |
+| Behaviour only a real server has (RDP gateways, audio, drives) | build it, then give the user manual steps |
 
 ## Smoke tests
 
 ```sh
-$H smoke test; $H smoke vnc; $H smoke rdp; $H smoke spice; $H smoke krdp; $H smoke wayland
+$H smoke test; $H smoke vnc; $H smoke rdp; $H smoke spice; $H smoke krdp; $H smoke wayland; $H smoke spice-guest
 ```
 
 The protocol smoke tests connect, click into the view, type `hi` and press Ctrl+W. They pass if
@@ -92,6 +96,7 @@ the server got h, i, Ctrl and w and the tab is still open. The others work diffe
 
 - `smoke krdp` checks resize and clipboard.
 - `smoke windows` checks keys, resize and clipboard against the Windows VM.
+- `smoke spice-guest` checks keys, resize, clipboard and sound against the SPICE guest.
 - `smoke wayland` runs a full screen `test://` session and then `smoke vnc`, both on kwin.
 - `smoke spice` falls back to checking that KRDC reaches the port if qemu lacks SPICE.
 
@@ -128,10 +133,15 @@ Helpers available in steps files:
 - `login [password]` fills the password dialog. `accept_certificate` presses Continue on Verify
   Certificate.
 - `focus_view [x y]`, `focus [wid]`, `focus_window <title ERE>`, `click x y [button]`
+- `click_window <title ERE> x y` clicks inside a dialog, for example on a tab. `window_id <title ERE>`
+  prints a dialog's X window id for `shot_window`. The titles: `Connect to <host> — KRDC` (host
+  settings before connecting), `Host Configuration — KRDC` (`action host_settings`),
+  `Configure — KRDC` (`action options_configure`) and `<plugin> — KRDC` (a plugin's settings page).
 - `key <xdotool keys>`, `type_text <text>`
 - `shot <name>` captures the whole screen. `shot_window <name> [wid]` captures only KRDC; use it
   for MR images.
-- `resize <w> <h>` resizes KRDC's window. `remote_size` prints the krdp or Windows desktop size.
+- `resize <w> <h>` resizes KRDC's window. `remote_size` prints the krdp, Windows or SPICE guest
+  desktop size.
 - `action <name>` triggers a KRDC action over D-Bus, whatever has focus. The names come from
   `actionCollection()`: `switch_fullscreen`, `minimize_fullscreen`, `disconnect`. Use it when
   keys would go to the remote desktop.
@@ -139,11 +149,15 @@ Helpers available in steps files:
   `move_window <x> <y>` moves the main window, for example onto another output.
   `restore_window` unminimizes and activates it.
 - `clip_set <text>` and `clip_get` work on KRDC's side. `remote_clip_set` and `remote_clip_get`
-  work on the server's side (`vnc-log`, `krdp`, `windows`).
+  work on the server's side (`vnc-log`, `krdp`, `windows`, `spice-guest`).
+- `audio_streams` prints `playback` and `record` for the audio streams KRDC has open.
 - Windows guest: `win_ps <powershell>` runs as Administrator over SSH. `win_session <powershell>`
   runs in tester's RDP session (5–15 s per call). Also `windows_session_ready` and
   `windows_keylog_start`.
-- `rdp_events`, `vnc_events`, `spice_events`, `windows_events`
+- SPICE guest: `spice_guest [-n] <command>` runs a shell command in tester's X session over SSH
+  (`-n` in the background). `spice_guest -n 'speaker-test -c 2 -t sine -l 3'` plays sound,
+  `spice_guest -n 'arecord -d 5 /tmp/mic.wav'` records from KRDC's microphone.
+- `rdp_events`, `vnc_events`, `spice_events` (`server spice` and `server spice-guest`), `windows_events`
 - Variables: `$WID`, `$KRDC_PID`, `$LOG`, `$SRV`, `$KRDC_URL`
 
 Environment for `run` and `smoke`:
@@ -165,6 +179,8 @@ Environment for `run` and `smoke`:
 - `KRDC_TIMEOUT` limits the whole run (default 90 s).
 - `KRDC_PASSWORD` is the password `examples/connect.sh` logs in with (default `secret`).
 - `QT_LOGGING_RULES` replaces the default `KRDC.debug=true`.
+- `SPICE_DEBUG=1` adds spice-gtk's own debug output to `krdc.log`: channels, agent messages, and the
+  settings it sends, such as `changing preferred compression to 7`.
 - `KRDC_WRAPPER='gdb -q -batch -ex run -ex bt --args'` runs KRDC under a debugger or
   `valgrind`. The output goes to `krdc.log`.
 
@@ -211,7 +227,16 @@ else the same way, such as a test that loads the plugins. It doesn't provide a d
   `events spice`.
 - **`spice`**: qemu with SPICE and QXL (SeaBIOS screen). qemu traces the input it receives, and
   `events spice` decodes it as qemu key names (`key down h`, `key down ctrl`,
-  `button down left`). It has no clipboard (no guest agent).
+  `button down left`). It has no guest agent, so no resizing or clipboard, and no sound device.
+- **`spice-guest`**: Debian in qemu/KVM, set up like a virt-manager VM: QXL, the SPICE agent
+  (spice-vdagent in tester's X session: resizing, clipboard), a webdav channel (spice-webdavd, for
+  shared folders), and an HDA sound card with a microphone. It boots a throwaway snapshot in about
+  15 s; `server` returns once the agent runs. Input is traced like `spice`. It has no network
+  beyond the forwarded SSH port. `spice_guest` runs commands in it, and `sudo` needs no password.
+  The image lives in `~/.local/share/krdc-test/spice-guest` (override with `KRDC_SPICE_GUEST_DIR`).
+  If `check spice-guest` reports it missing, run `$H spice-guest-build` once: it downloads Debian's
+  cloud image (about 420 MB) and installs the guest packages with cloud-init
+  (`scripts/spice-guest/user-data`). Delete `base.qcow2` and build again to add packages.
 - **`listen [port]`**: a plain TCP listener, for URL and scheme handling checks.
 
 For a server the harness doesn't have (TigerVNC's `Xvnc`, x11vnc, a qemu with other options),

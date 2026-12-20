@@ -1,0 +1,53 @@
+#cloud-config
+# One-time setup of the SPICE test guest (krdc-test.sh spice-guest-build). @SSH_KEY@ is filled in.
+hostname: krdc-guest
+users:
+  - name: tester
+    plain_text_passwd: secret
+    lock_passwd: false
+    shell: /bin/bash
+    groups: [audio, video]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - @SSH_KEY@
+ssh_pwauth: false
+write_files:
+  # tester logs in on tty1 and starts X there: no display manager to wait for.
+  - path: /etc/systemd/system/getty@tty1.service.d/autologin.conf
+    content: |
+      [Service]
+      ExecStart=
+      ExecStart=-/sbin/agetty --autologin tester --noclear %I $TERM
+  - path: /home/tester/.bash_profile
+    owner: tester:tester
+    defer: true
+    content: |
+      [ "$(tty)" = /dev/tty1 ] && exec startx -- -nolisten tcp > ~/.xsession.log 2>&1
+  - path: /home/tester/.xinitrc
+    owner: tester:tester
+    defer: true
+    content: |
+      xsetroot -solid '#3a6ea5'
+      # The session agent: display resizing, clipboard, and client mouse mode.
+      spice-vdagent
+      # Like a desktop: use the size the agent asks for, which the kernel offers as the preferred mode.
+      xev -root -event randr | while read -r event _; do
+          [ "$event" = RRScreenChangeNotify ] || continue
+          for output in $(xrandr | awk '/ connected/ { print $1 }'); do
+              xrandr --output "$output" --auto
+          done
+      done &
+      xterm -geometry 80x20+40+40 &
+      exec openbox
+runcmd:
+  - [sh, -c, 'apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends
+      xserver-xorg-core xserver-xorg-input-libinput xinit xauth x11-xserver-utils xfonts-base openbox xterm
+      spice-vdagent spice-webdavd x11-utils xclip alsa-utils > /dev/ttyS0 2>&1']
+  - [apt-get, clean]
+  # Later boots have no seed; searching for one would hold them up.
+  - [touch, /etc/cloud/cloud-init.disabled]
+  - [fstrim, -av]
+  - [sh, -c, 'command -v spice-vdagent && command -v startx && echo krdc-setup done > /dev/ttyS0']
+power_state:
+  mode: poweroff
+  condition: true

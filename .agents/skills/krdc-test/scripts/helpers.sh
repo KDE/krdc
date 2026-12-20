@@ -181,6 +181,7 @@ remote_clip_set() {
     vnc-log) echo "clip $1" > "$SRV/vnc-log.in" ;;
     krdp) krdp_env "$CLIP" set "$1" ;;
     windows) local quoted=${1//"'"/"''"}; win_session "Set-Clipboard -Value '$quoted'" ;;
+    spice-guest) printf '%s' "$1" | spice_guest 'xclip -selection clipboard > /dev/null 2>&1' ;;
     *) echo "remote_clip_set: no clipboard for $KRDC_URL" >&2; return 1 ;;
     esac
 }
@@ -189,6 +190,7 @@ remote_clip_get() {
     vnc-log) sed -n 's/^cuttext "\(.*\)"$/\1/p' "$SRV/vnc-log.log" | tail -1 ;;
     krdp) krdp_env "$CLIP" get ;;
     windows) win_session 'Get-Clipboard -Raw' ;;
+    spice-guest) spice_guest 'xclip -selection clipboard -o' ;;
     *) echo "remote_clip_get: no clipboard for $KRDC_URL" >&2; return 1 ;;
     esac
 }
@@ -196,11 +198,12 @@ remote_clip_get() {
 # Run a command in the krdp server's Wayland session.
 krdp_env() { XDG_RUNTIME_DIR=$(cat "$SRV/krdp-runtime") WAYLAND_DISPLAY=w DISPLAY= "$@"; }
 
-# The server's desktop size, e.g. 1024x768 (krdp and Windows follow KRDC's display control requests).
+# The server's desktop size, e.g. 1024x768 (krdp, Windows and the SPICE guest follow KRDC's resize requests).
 remote_size() {
     case $(url_server) in
     windows) win_session 'Add-Type -AssemblyName System.Windows.Forms; $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; "$($b.Width)x$($b.Height)"' ;;
     krdp) krdp_env wayland-info 2>/dev/null | sed -nE 's/.*logical_width: ([0-9]+), logical_height: ([0-9]+).*/\1x\2/p' | head -1 ;;
+    spice-guest) spice_guest 'xrandr --current' | sed -nE 's/.* current ([0-9]+) x ([0-9]+),.*/\1x\2/p' ;;
     *) echo "remote_size: no desktop size for $KRDC_URL" >&2; return 1 ;;
     esac
 }
@@ -210,6 +213,27 @@ poll() {
     local end=$((SECONDS + $1))
     while ((SECONDS < end)); do "${@:2}" && return 0; sleep 0.5; done
     return 1
+}
+
+# spice_guest [-n] <command>: a shell command in the SPICE guest's X session, as tester over SSH (sudo
+# works without a password). Stdin is passed on. -n starts it in the background instead.
+spice_guest() {
+    local cmd
+    if [ "$1" = -n ]; then
+        cmd="nohup sh -c '${2//"'"/"'\\''"}' > /dev/null 2>&1 &"
+    else
+        cmd=$1
+    fi
+    ssh -q -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 \
+        -i "$GUEST_DIR/id_ed25519" -p "$(cat "$SRV/spice-guest.ssh")" tester@127.0.0.1 \
+        "export DISPLAY=:0 XDG_RUNTIME_DIR=/run/user/\$(id -u); $cmd"
+}
+
+# audio_streams: KRDC's open audio streams in the run's PipeWire, "playback" and/or "record".
+audio_streams() {
+    pactl list sink-inputs 2>/dev/null | grep -q 'application.process.binary = "krdc"' && echo playback
+    pactl list source-outputs 2>/dev/null | grep -q 'application.process.binary = "krdc"' && echo record
+    return 0
 }
 
 # PowerShell in the Windows VM, as Administrator over SSH (a service session: no desktop or clipboard).
@@ -280,6 +304,36 @@ focus_window() {
     done
     echo "no window named /$1/" >&2
     return 1
+}
+
+# window_id <title ERE> [seconds]: print the X window id of a top-level window (dialog), for shot_window.
+# Titles: "Connect to <host> — KRDC" (host settings before connecting), "Host Configuration — KRDC"
+# (action host_settings), "Configure — KRDC" (action options_configure), "<plugin> — KRDC" (its settings page).
+window_id() {
+    local w i
+    for ((i = 0; i < ${2:-10} * 10; i++)); do
+        w=$(xdotool search --onlyvisible --name "$1" 2>/dev/null | tail -1)
+        [ -n "$w" ] && { echo "$w"; return 0; }
+        sleep 0.1
+    done
+    echo "no window named /$1/" >&2
+    return 1
+}
+
+# click_window <title ERE> <x> <y> [button]: click at x,y inside a window's client area, e.g. a dialog's tab.
+click_window() {
+    local X Y WIDTH HEIGHT w
+    if wayland; then
+        need_kwin click_window || return 1
+        read -r X Y < <(kwin_js "if (/$1/.test(w.caption)) { workspace.activeWindow = w; const g = w.clientGeometry; PRINT Math.round(g.x), Math.round(g.y)); }")
+        [ -n "$X" ] || { echo "no window named /$1/" >&2; return 1; }
+    else
+        w=$(window_id "$1") || return 1
+        focus "$w"
+        eval "$(xdotool getwindowgeometry --shell "$w")"
+    fi
+    click $((X + $2)) $((Y + $3)) "${4:-1}"
+    sleep 0.3
 }
 
 # Fill the RDP/VNC password dialog. Remember-password is left as is (keychain is unavailable anyway).
