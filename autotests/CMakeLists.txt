@@ -10,3 +10,12 @@ function(krdc_add_test name)
         ENVIRONMENT QT_QPA_PLATFORM=offscreen
     )
 endfunction()
+
+krdc_add_test(typetexttest)
+
+if(WITH_RDP)
+    krdc_add_test(rdpfiletest)
+    # Loaded by path, so the test uses this build's plugin and not an installed one.
+    target_compile_definitions(rdpfiletest PRIVATE RDP_PLUGIN_FILE="$<TARGET_FILE:krdc_rdpplugin>")
+    add_dependencies(rdpfiletest krdc_rdpplugin)
+endif()
