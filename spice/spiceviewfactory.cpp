@@ -109,8 +109,6 @@ SpiceViewFactory::SpiceViewFactory(QObject *parent, const QVariantList &args)
     : RemoteViewFactory(parent)
 {
     Q_UNUSED(args);
-
-    KLocalizedString::setApplicationDomain("krdc");
 }
 
 SpiceViewFactory::~SpiceViewFactory()

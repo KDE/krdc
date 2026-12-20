@@ -14,8 +14,6 @@ VncViewFactory::VncViewFactory(QObject *parent, const QVariantList &args)
     : RemoteViewFactory(parent)
 {
     Q_UNUSED(args);
-
-    KLocalizedString::setApplicationDomain("krdc");
 }
 
 VncViewFactory::~VncViewFactory()

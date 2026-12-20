@@ -1,4 +1,5 @@
 add_library(krdc_vncplugin MODULE)
+target_compile_definitions(krdc_vncplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_vncplugin PRIVATE
     vnchostpreferences.cpp
@@ -35,6 +36,7 @@ if(HAIKU)
 endif()
 
 add_library(kcm_krdc_vncplugin)
+target_compile_definitions(kcm_krdc_vncplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(kcm_krdc_vncplugin PRIVATE
     vncpreferences.cpp

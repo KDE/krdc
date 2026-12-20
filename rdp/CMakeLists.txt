@@ -1,4 +1,5 @@
 add_library(krdc_rdpplugin MODULE)
+target_compile_definitions(krdc_rdpplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_rdpplugin PRIVATE
     rdpcliprdr.cpp
@@ -64,6 +65,7 @@ if(Qt6DBus_FOUND)
 endif()
 
 add_library(kcm_krdc_rdpplugin)
+target_compile_definitions(kcm_krdc_rdpplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(kcm_krdc_rdpplugin PRIVATE
     rdppreferences.cpp

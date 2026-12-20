@@ -5,6 +5,7 @@ set_target_properties(krdccore PROPERTIES
     VERSION   ${KRDC_VERSION}
     SOVERSION ${KRDC_SOVERSION}
 )
+target_compile_definitions(krdccore PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdccore PRIVATE
     remoteviewfactory.cpp

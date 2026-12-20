@@ -7,6 +7,7 @@ if(NOT BUILD_TEST)
 endif()
 
 add_library(krdc_testplugin MODULE)
+target_compile_definitions(krdc_testplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_testplugin PRIVATE
     testviewfactory.cpp

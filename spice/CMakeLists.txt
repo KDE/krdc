@@ -1,4 +1,5 @@
 add_library(krdc_spiceplugin MODULE)
+target_compile_definitions(krdc_spiceplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_spiceplugin PRIVATE
     spicehostpreferences.cpp
@@ -29,6 +30,7 @@ target_link_libraries(krdc_spiceplugin
 )
 
 add_library(kcm_krdc_spiceplugin)
+target_compile_definitions(kcm_krdc_spiceplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(kcm_krdc_spiceplugin PRIVATE
     spicepreferences.cpp

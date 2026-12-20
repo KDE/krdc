@@ -6,16 +6,12 @@
 
 #include "testviewfactory.h"
 
-#include <KLocalizedString>
-
 K_PLUGIN_CLASS_WITH_JSON(TestViewFactory, "krdc_test.json")
 
 TestViewFactory::TestViewFactory(QObject *parent, const QVariantList &args)
     : RemoteViewFactory(parent)
 {
     Q_UNUSED(args);
-
-    KLocalizedString::setApplicationDomain("krdc");
 }
 
 TestViewFactory::~TestViewFactory()

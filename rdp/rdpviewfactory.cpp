@@ -106,8 +106,6 @@ RdpViewFactory::RdpViewFactory(QObject *parent, const QVariantList &args)
     : RemoteViewFactory(parent)
 {
     Q_UNUSED(args);
-
-    KLocalizedString::setApplicationDomain("krdc");
 }
 
 RdpViewFactory::~RdpViewFactory()
