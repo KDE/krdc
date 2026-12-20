@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-20 03:12+0000\n"
-"PO-Revision-Date: 2026-12-18 07:47+0200\n"
+"PO-Revision-Date: 2026-12-20 07:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -994,7 +994,7 @@ msgstr "Сеансы"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Проверка ключа хоста SSH"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -1004,6 +1004,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"Сервер SSH %1 на порту %2 предъявил неизвестный ключ хоста.\n"
+"\n"
+"Отпечаток: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -1013,16 +1016,14 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Сравните отпечаток с полученным от администратора сервера по надёжному "
+"каналу. Если они совпадают, сохраните ключ и продолжите подключение."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Последнее подключение"
+msgstr "Доверять и подключиться"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1127,25 +1128,20 @@ msgstr ""
 "подключитесь снова."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Ошибка проверки ключа хоста"
+msgstr "Ошибка проверки ключа хоста SSH"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Если сертификат сервера неожиданно изменился, прежде чем принять его, "
-"уточните у администратора сервера, что изменение было."
+"Прежде чем подключаться снова, сверьте отпечаток ключа хоста SSH с "
+"администратором сервера."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1155,45 +1151,35 @@ msgstr "Ошибка подключения к %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Не удалось прочитать отпечаток ключа хоста сервера SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Если сертификат сервера неожиданно изменился, прежде чем принять его, "
-"уточните у администратора сервера, что изменение было."
+"После подтверждения сервер SSH предъявил другой ключ хоста. Уточните это "
+"изменение у администратора сервера."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "Не удалось сохранить ключ хоста SSH в файл известных хостов: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Если сертификат сервера неожиданно изменился, прежде чем принять его, "
-"уточните у администратора сервера, что изменение было."
+"Сервер SSH предъявил ключ хоста, отличный от сохранённого. Уточните это "
+"изменение у администратора сервера."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Не удалось подключиться к %1"
+msgstr "Не удалось проверить ключ хоста SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
