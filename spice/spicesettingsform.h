@@ -20,8 +20,8 @@ inline void setupSpiceSettingsForm(const Ui::SpicePreferences &ui)
     const auto updateResolution = [customResolution](int index) {
         customResolution->setVisible(index == int(SpiceHostPreferences::Resolution::Custom));
     };
-    updateResolution(ui.kcfg_Resolution->currentIndex());
-    QObject::connect(ui.kcfg_Resolution, &QComboBox::currentIndexChanged, customResolution, updateResolution);
+    updateResolution(ui.kcfg_SpiceResolution->currentIndex());
+    QObject::connect(ui.kcfg_SpiceResolution, &QComboBox::currentIndexChanged, customResolution, updateResolution);
 }
 
 #endif

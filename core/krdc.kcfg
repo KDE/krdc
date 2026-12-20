@@ -81,6 +81,24 @@
       <default>600</default>
     </entry>
   </group>
+  <group name="SPICE">
+    <entry name="SpiceResolution" type="Int">
+      <!-- Resize to fit window, SpiceHostPreferences::Resolution::MatchWindow -->
+      <default>3</default>
+    </entry>
+    <entry name="SpiceWidth" type="Int">
+      <default>1920</default>
+    </entry>
+    <entry name="SpiceHeight" type="Int">
+      <default>1080</default>
+    </entry>
+    <entry name="SpiceScaleToWindow" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="SpiceEnableAudio" type="Bool">
+      <default>true</default>
+    </entry>
+  </group>
   <group name="RDP">
     <entry name="Width" type="Int">
       <default>1920</default>

@@ -75,7 +75,7 @@
          <number>0</number>
         </property>
         <item>
-         <widget class="KComboBox" name="kcfg_Resolution">
+         <widget class="KComboBox" name="kcfg_SpiceResolution">
           <property name="sizePolicy">
            <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
             <horstretch>0</horstretch>
@@ -144,12 +144,12 @@
               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
              <property name="buddy">
-              <cstring>kcfg_Width</cstring>
+              <cstring>kcfg_SpiceWidth</cstring>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QSpinBox" name="kcfg_Width">
+            <widget class="QSpinBox" name="kcfg_SpiceWidth">
              <property name="whatsThis">
               <string>Custom desktop width. Only editable when Custom Resolution is selected above.</string>
              </property>
@@ -170,12 +170,12 @@
               <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
              </property>
              <property name="buddy">
-              <cstring>kcfg_Height</cstring>
+              <cstring>kcfg_SpiceHeight</cstring>
              </property>
             </widget>
            </item>
            <item>
-            <widget class="QSpinBox" name="kcfg_Height">
+            <widget class="QSpinBox" name="kcfg_SpiceHeight">
              <property name="whatsThis">
               <string>Custom desktop height. Only editable when Custom Resolution is selected above.</string>
              </property>
@@ -194,7 +194,7 @@
       </widget>
      </item>
      <item row="2" column="1">
-      <widget class="QCheckBox" name="kcfg_ScaleToWindow">
+      <widget class="QCheckBox" name="kcfg_SpiceScaleToWindow">
        <property name="text">
         <string>Scale window contents to match resolution</string>
        </property>
@@ -232,7 +232,7 @@
       </widget>
      </item>
      <item row="5" column="1">
-      <widget class="QCheckBox" name="kcfg_EnableAudio">
+      <widget class="QCheckBox" name="kcfg_SpiceEnableAudio">
        <property name="text">
         <string>Enable &amp;audio playback</string>
        </property>
@@ -328,11 +328,11 @@
   </customwidget>
  </customwidgets>
  <tabstops>
-  <tabstop>kcfg_Resolution</tabstop>
-  <tabstop>kcfg_Width</tabstop>
-  <tabstop>kcfg_Height</tabstop>
-  <tabstop>kcfg_ScaleToWindow</tabstop>
-  <tabstop>kcfg_EnableAudio</tabstop>
+  <tabstop>kcfg_SpiceResolution</tabstop>
+  <tabstop>kcfg_SpiceWidth</tabstop>
+  <tabstop>kcfg_SpiceHeight</tabstop>
+  <tabstop>kcfg_SpiceScaleToWindow</tabstop>
+  <tabstop>kcfg_SpiceEnableAudio</tabstop>
  </tabstops>
  <resources />
  <connections />
