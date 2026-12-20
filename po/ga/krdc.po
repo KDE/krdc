@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdenetwork/krdc.po\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
+"POT-Creation-Date: 2026-12-20 01:00+0000\n"
 "PO-Revision-Date: 2004-12-03 14:52-0500\n"
 "Last-Translator: Kevin Scannell <kscanne@gmail.com>\n"
 "Language-Team: Irish <gaeilge-gnulinux@lists.sourceforge.net>\n"
@@ -262,13 +262,13 @@ msgstr ""
 msgid "&Remove"
 msgstr "Bain"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1542
-#: mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:749 mainwindow.cpp:1564
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Unusable URL"
 msgstr "URL do-úsáidte"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1580
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Ní féidir an t-óstríomhaire roghnaithe a láimhseáil."
@@ -1092,7 +1092,7 @@ msgstr ""
 "Tabhair faoi deara seans nach mbeidh na socruithe curtha i bhfeidhm go dtí "
 "an chéad uair eile a cheanglóidh tú leis an óstríomhaire seo."
 
-#: core/hostpreferences.cpp:341 mainwindow.cpp:2403
+#: core/hostpreferences.cpp:341 mainwindow.cpp:2423
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:button"
@@ -1159,13 +1159,13 @@ msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
 
-#: core/remoteview.cpp:1069
+#: core/remoteview.cpp:1070
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr ""
 
-#: core/remoteview.cpp:1074
+#: core/remoteview.cpp:1075
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1174,7 +1174,7 @@ msgid ""
 "Fingerprint: %3"
 msgstr ""
 
-#: core/remoteview.cpp:1076
+#: core/remoteview.cpp:1077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1183,79 +1183,79 @@ msgid ""
 "connecting."
 msgstr ""
 
-#: core/remoteview.cpp:1078
+#: core/remoteview.cpp:1079
 #, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr ""
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1115
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr ""
 
-#: core/remoteview.cpp:1135
+#: core/remoteview.cpp:1136
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteview.cpp:1138
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr ""
 
-#: core/remoteview.cpp:1139
+#: core/remoteview.cpp:1140
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1141
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1142
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
 
-#: core/remoteview.cpp:1143
+#: core/remoteview.cpp:1144
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 
-#: core/remoteview.cpp:1147
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr ""
 
-#: core/remoteview.cpp:1148
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr ""
 
-#: core/remoteview.cpp:1149
+#: core/remoteview.cpp:1150
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr ""
 
-#: core/remoteview.cpp:1151
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteview.cpp:1152
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1263,20 +1263,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteview.cpp:1153
+#: core/remoteview.cpp:1154
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteview.cpp:1157
+#: core/remoteview.cpp:1158
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteview.cpp:1159
+#: core/remoteview.cpp:1160
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1284,14 +1284,14 @@ msgid ""
 "again."
 msgstr ""
 
-#: core/remoteview.cpp:1164
+#: core/remoteview.cpp:1165
 #, fuzzy, kde-format
 #| msgid "VNC authentication failed."
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "Theip ar fhíordheimhniú VNC."
 
-#: core/remoteview.cpp:1167
+#: core/remoteview.cpp:1168
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1555,8 +1555,8 @@ msgstr "Ceangal"
 msgid "KDE Remote Desktop Client started"
 msgstr "Tosaíodh an Cliant Deisce Cianda KDE"
 
-#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2359
-#: mainwindow.cpp:2463
+#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2382
+#: mainwindow.cpp:2483
 #, kde-format
 msgid "New Connection"
 msgstr "Ceangal Nua"
@@ -1641,7 +1641,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr ""
 
-#: mainwindow.cpp:450 mainwindow.cpp:2031
+#: mainwindow.cpp:450 mainwindow.cpp:2053
 #, kde-format
 msgid "Disconnect"
 msgstr "Dícheangail"
@@ -1719,7 +1719,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr ""
 
-#: mainwindow.cpp:547 mainwindow.cpp:2068
+#: mainwindow.cpp:547 mainwindow.cpp:2090
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
@@ -1740,19 +1740,19 @@ msgstr "Socruithe"
 msgid "Bookmarks"
 msgstr "Leabharmharcanna"
 
-#: mainwindow.cpp:686
+#: mainwindow.cpp:706
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
 "The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
 
-#: mainwindow.cpp:687
+#: mainwindow.cpp:707
 #, kde-format
 msgid "Load failed"
 msgstr ""
 
-#: mainwindow.cpp:694
+#: mainwindow.cpp:714
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1760,19 +1760,19 @@ msgid ""
 "Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
 
-#: mainwindow.cpp:696
+#: mainwindow.cpp:716
 #, kde-format
 msgid "Malformed URL"
 msgstr "URL míchumtha"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:748
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
 "Supported protocols: %2"
 msgstr ""
 
-#: mainwindow.cpp:780
+#: mainwindow.cpp:800
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1787,66 +1787,66 @@ msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 
-#: mainwindow.cpp:1001
+#: mainwindow.cpp:1023
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Ag dul i dteagmháil le %1"
 
-#: mainwindow.cpp:1005
+#: mainwindow.cpp:1027
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Fíordheimhniú ag %1"
 
-#: mainwindow.cpp:1009
+#: mainwindow.cpp:1031
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Ceangal le %1 á ullmhú"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1035
 #, kde-format
 msgid "Connected to %1"
 msgstr "Ceangailte le %1"
 
-#: mainwindow.cpp:1049
+#: mainwindow.cpp:1071
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Cóipeáil Seat den Scáileán sa Ghearrthaisce"
 
-#: mainwindow.cpp:1156
+#: mainwindow.cpp:1178
 #, fuzzy, kde-format
 #| msgid "Switch to Full Screen Mode"
 msgid "Exit Full Screen Mode"
 msgstr "Athraigh go Mód Lánscáileáin"
 
-#: mainwindow.cpp:1157
+#: mainwindow.cpp:1179
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Lánscáileán"
 
-#: mainwindow.cpp:1160
+#: mainwindow.cpp:1182
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Full Screen Mode"
 msgstr "Lánscáileán"
 
-#: mainwindow.cpp:1161
+#: mainwindow.cpp:1183
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Lánscáileán"
 
-#: mainwindow.cpp:1272
+#: mainwindow.cpp:1294
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1296
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1854,199 +1854,199 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1282
+#: mainwindow.cpp:1304
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1289
+#: mainwindow.cpp:1311
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1313
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1542
+#: mainwindow.cpp:1564
 #, fuzzy, kde-format
 #| msgid "The entered address cannot be handled."
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Ní féidir an seoladh iontráilte a láimhseáil."
 
-#: mainwindow.cpp:1594
+#: mainwindow.cpp:1616
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Ceangail"
 
-#: mainwindow.cpp:1595
+#: mainwindow.cpp:1617
 #, fuzzy, kde-format
 #| msgid "Rename"
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Athainmnigh"
 
-#: mainwindow.cpp:1597 mainwindow.cpp:1781
+#: mainwindow.cpp:1619 mainwindow.cpp:1803
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Socruithe"
 
-#: mainwindow.cpp:1600
+#: mainwindow.cpp:1622
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1604
+#: mainwindow.cpp:1626
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "Scrios"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1"
 msgstr "Athainmnigh %1"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Athainmnigh %1 mar"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "An bhfuil tú cinnte gur mian leat %1 a scriosadh?"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Delete %1"
 msgstr "Scrios %1"
 
-#: mainwindow.cpp:1638
+#: mainwindow.cpp:1660
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr ""
 
-#: mainwindow.cpp:1656
+#: mainwindow.cpp:1678
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1662
+#: mainwindow.cpp:1684
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1778
+#: mainwindow.cpp:1800
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Cuir Leabharmharc Leis"
 
-#: mainwindow.cpp:1798
+#: mainwindow.cpp:1820
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr ""
 
-#: mainwindow.cpp:1799
+#: mainwindow.cpp:1821
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr ""
 
-#: mainwindow.cpp:1801
+#: mainwindow.cpp:1823
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Dún Cluaisín"
 
-#: mainwindow.cpp:1857
+#: mainwindow.cpp:1879
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Ceangail le Deasc Chianda VNC"
 
-#: mainwindow.cpp:1858
+#: mainwindow.cpp:1880
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "Ceangail le Deasc Chianda VNC"
 
-#: mainwindow.cpp:1931
+#: mainwindow.cpp:1953
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Scagaire"
 
-#: mainwindow.cpp:1932
+#: mainwindow.cpp:1954
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr ""
 
-#: mainwindow.cpp:1934
+#: mainwindow.cpp:1956
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr ""
 
-#: mainwindow.cpp:1949
+#: mainwindow.cpp:1971
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1956
+#: mainwindow.cpp:1978
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1984
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Ceangal"
 
-#: mainwindow.cpp:2034
+#: mainwindow.cpp:2056
 #, kde-format
 msgid "Close Tab"
 msgstr "Dún Cluaisín"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2086
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2066
+#: mainwindow.cpp:2088
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Cóipeáil Seat den Scáileán sa Ghearrthaisce"
 
-#: mainwindow.cpp:2071
+#: mainwindow.cpp:2093
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2054,7 +2054,7 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:2083
+#: mainwindow.cpp:2105
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2062,13 +2062,13 @@ msgid ""
 "while it has focus"
 msgstr ""
 
-#: mainwindow.cpp:2106
+#: mainwindow.cpp:2128
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2136
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2083,7 +2083,7 @@ msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 
-#: mainwindow.cpp:2122
+#: mainwindow.cpp:2144
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2094,47 +2094,47 @@ msgstr[2] ""
 msgstr[3] ""
 msgstr[4] ""
 
-#: mainwindow.cpp:2130
+#: mainwindow.cpp:2152
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:2131
+#: mainwindow.cpp:2153
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr ""
 
-#: mainwindow.cpp:2214
+#: mainwindow.cpp:2237
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "An bhfuil tú cinnte gur mian leat an Cliant Deisce Cianda KDE a scor?"
 
-#: mainwindow.cpp:2215
+#: mainwindow.cpp:2238
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Deimhnigh Scor"
 
-#: mainwindow.cpp:2383
+#: mainwindow.cpp:2406
 #, fuzzy, kde-format
 #| msgid "Connect to:"
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Ceangail le:"
 
-#: mainwindow.cpp:2385
+#: mainwindow.cpp:2408
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr ""
 
-#: mainwindow.cpp:2390
+#: mainwindow.cpp:2413
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Clóscríobh anseo chun ceangal le seoladh agus an liosta a scagadh."
 
-#: mainwindow.cpp:2401
+#: mainwindow.cpp:2421
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2143,37 +2143,37 @@ msgstr ""
 "Cuir seoladh IP nó ainm DNS anseo. Glan an líne chun liosta de mhodhanna "
 "ceangail a fháil."
 
-#: mainwindow.cpp:2404
+#: mainwindow.cpp:2424
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Ag dul i dteagmháil le %1"
 
-#: mainwindow.cpp:2496
+#: mainwindow.cpp:2516
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Deasca Cianda"
 
-#: mainwindow.cpp:2524
+#: mainwindow.cpp:2544
 #, kde-format
 msgid "Filter"
 msgstr "Scagaire"
 
-#: mainwindow.cpp:2525
+#: mainwindow.cpp:2545
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Deasca Cianda"
 
-#: mainwindow.cpp:2592
+#: mainwindow.cpp:2612
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 
-#: mainwindow.cpp:2596
+#: mainwindow.cpp:2616
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2182,7 +2182,7 @@ msgstr ""
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #. i18n: ectx: property (text), widget (QLabel, displayHeading)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
-#: vnc/vncpreferences.ui:48
+#: vnc/vncpreferences.ui:33
 #, kde-format
 msgid "Display"
 msgstr ""
@@ -2195,8 +2195,7 @@ msgid "Resolution:"
 msgstr "Taifeach"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -2230,17 +2229,15 @@ msgid "Current Window Size"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
-#: vnc/vncpreferences.ui:118
+#: vnc/vncpreferences.ui:106
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "Taifeach Reatha"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
-#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr ""
@@ -2254,14 +2251,13 @@ msgstr "Taifeach Reatha"
 
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
 #: rdp/rdppreferences.ui:136 spice/spicepreferences.ui:141
-#: vnc/vncpreferences.ui:146
+#: vnc/vncpreferences.ui:134
 #, kde-format
 msgid "&Width:"
 msgstr "&Leithead:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:149 vnc/vncpreferences.ui:159
+#: rdp/rdppreferences.ui:149
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -2272,14 +2268,13 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:167
-#: vnc/vncpreferences.ui:172
+#: vnc/vncpreferences.ui:163
 #, kde-format
 msgid "H&eight:"
 msgstr "A&irde:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:175 vnc/vncpreferences.ui:185
+#: rdp/rdppreferences.ui:175
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -2317,7 +2312,8 @@ msgid "Do not scale"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:254
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: rdp/rdppreferences.ui:254 vnc/vncpreferences.ui:385
 #, kde-format
 msgid "Custom"
 msgstr ""
@@ -2379,7 +2375,7 @@ msgstr ""
 
 # focal.ie
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:378 vnc/vncpreferences.ui:211
 #, kde-format
 msgid "Color &depth:"
 msgstr "&Doimhneacht datha:"
@@ -2418,7 +2414,6 @@ msgstr "Ísealdhath (8-Giotán)"
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
 #: rdp/rdppreferences.ui:433 spice/spicepreferences.ui:230
-#: vnc/vncpreferences.ui:225
 #, fuzzy, kde-format
 #| msgid "Local Cursor"
 msgid "Local Resources"
@@ -2714,7 +2709,7 @@ msgid "Shared smartcard:"
 msgstr ""
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:752
+#: rdp/rdppreferences.ui:752 vnc/vncpreferences.ui:329
 #, kde-format
 msgid "Connection"
 msgstr "Ceangal"
@@ -2999,7 +2994,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1424
+#: rdp/rdpsession.cpp:1425
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3176,7 +3171,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr ""
 
-#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:975 vnc/vncview.cpp:357
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3608,24 +3603,24 @@ msgid "Play audio from the remote host on this machine."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, networkHeading)
-#: spice/spicepreferences.ui:283 vnc/vncpreferences.ui:292
+#: spice/spicepreferences.ui:283
 #, kde-format
 msgid "Network"
 msgstr ""
 
-#: spice/spiceview.cpp:90
+#: spice/spiceview.cpp:92
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr ""
 
-#: spice/spiceview.cpp:91
+#: spice/spiceview.cpp:93
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr ""
 
-#: spice/spiceview.cpp:891
+#: spice/spiceview.cpp:894
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3633,18 +3628,18 @@ msgid ""
 "expired. Open a new file, or enter the password."
 msgstr ""
 
-#: spice/spiceview.cpp:893
+#: spice/spiceview.cpp:896
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr ""
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:966
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr ""
 
-#: spice/spiceview.cpp:964
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3652,14 +3647,14 @@ msgid ""
 "certificate is trusted."
 msgstr ""
 
-#: spice/spiceview.cpp:967
+#: spice/spiceview.cpp:970
 #, fuzzy, kde-format
 #| msgid "VNC server closed connection."
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Dhún an freastalaí VNC an ceangal."
 
-#: spice/spiceview.cpp:968
+#: spice/spiceview.cpp:971
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3667,7 +3662,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: spice/spiceview.cpp:978
+#: spice/spiceview.cpp:981
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3712,72 +3707,121 @@ msgstr ""
 "<html>Iontráil an seoladh anseo.<br /><i>Sampla: vncserver:1 (ósta:port / "
 "scáileán)</i></html>"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:55
+#. i18n: ectx: property (text), widget (QLabel, scalingLabel)
+#: vnc/vncpreferences.ui:39
 #, kde-format
-msgid "Scale to Size:"
+msgid "&Scaling:"
 msgstr ""
 
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:93
-#, kde-format
-msgid "Minimal (640x480)"
-msgstr "An-Bheag (640×480)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:98
-#, kde-format
-msgid "Small (800x600)"
-msgstr "Beag (800×600)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:103
-#, kde-format
-msgid "Normal (1024x768)"
-msgstr "Gnáthmhéid (1024×768)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:108
-#, kde-format
-msgid "Large (1280x1024)"
-msgstr "Mór (1280×1024)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:113
-#, kde-format
-msgid "Very Large (1600x1200)"
-msgstr "An-Mhór (1600×1200)"
-
-#. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:232
-#, kde-format
-msgid "Don't copy passwords from supported password managers to remote hosts"
-msgstr ""
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:235
+#. i18n: ectx: property (toolTip), widget (KComboBox, scalingComboBox)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:79 vnc/vncpreferences.ui:82
 #, kde-format
 msgid ""
-"Supported password managers (like KeePassXC) mark copied passwords with an "
-"additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-"filtering."
+"Choose whether to display the remote desktop at its original size or scale "
+"it to a target window size."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:86
+#, kde-format
+msgid "Original Size (No Scaling)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:91
+#, fuzzy, kde-format
+#| msgid "Small (800x600)"
+msgid "Small (1280×720)"
+msgstr "Beag (800×600)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:96
+#, kde-format
+msgid "Medium (1600×900)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:101
+#, fuzzy, kde-format
+#| msgid "Large (1280x1024)"
+msgid "Large (1920×1080)"
+msgstr "Mór (1280×1024)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:111
+#, kde-format
+msgid "Custom Size (…)"
+msgstr ""
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
+#: vnc/vncpreferences.ui:147
+#, kde-format
+msgid "Target scaled width in pixels when Custom Size is selected above."
+msgstr ""
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
+#: vnc/vncpreferences.ui:176
+#, kde-format
+msgid "Target scaled height in pixels when Custom Size is selected above."
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:236
+#, kde-format
+msgid ""
+"Color depth requested from the VNC server. Automatic uses 24-bit color for "
+"High, Medium, and Custom quality, and 8-bit color for Low quality."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:240
+#, kde-format
+msgid "Automatic (Match Quality)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:245
+#, fuzzy, kde-format
+#| msgid "True Color (24 Bit)"
+msgid "True Color (24-bit)"
+msgstr "Fíordhathanna (24-Giotán)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:250
+#, fuzzy, kde-format
+#| msgid "High Color (16 Bit)"
+msgid "High Color (16-bit)"
+msgstr "Ard-Dath (16-Giotán)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:255
+#, fuzzy, kde-format
+#| msgid "Low Color (8 Bit)"
+msgid "Low Color (8-bit, 256 colors)"
+msgstr "Ísealdhath (8-Giotán)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, inputTab)
+#: vnc/vncpreferences.ui:264
+#, kde-format
+msgid "Input"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
-#: vnc/vncpreferences.ui:242
+#: vnc/vncpreferences.ui:270
 #, kde-format
-msgid "Scroll &multiplier:"
+msgid "Scroll m&ultiplier:"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:252
+#: vnc/vncpreferences.ui:283
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
 msgstr ""
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:255
+#: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel "
@@ -3785,67 +3829,133 @@ msgid ""
 "Sharing."
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:299
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
+#: vnc/vncpreferences.ui:289
 #, kde-format
-msgid "Connection &type:"
+msgid "×"
 msgstr ""
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:315
+#. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
+#: vnc/vncpreferences.ui:305
+#, fuzzy, kde-format
+#| msgid "Copy Screenshot to Clipboard"
+msgid "Clipboard:"
+msgstr "Cóipeáil Seat den Scáileán sa Ghearrthaisce"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:318
+#, kde-format
+msgid "&Block passwords from password managers"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:321
 #, kde-format
 msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
+"Supported password managers (like KeePassXC) mark copied passwords with the "
+"MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
+"them to the remote clipboard."
 msgstr ""
-"Úsáid é seo chun cáilíocht do cheangail a roghnú. Tabhair faoi deara gur "
-"chóir duit luas na coda is moille a roghnú - fiú má tá ceangal ardluais "
-"agat, níl aon mhaith ann má bhaineann an ríomhaire cianda úsáid as móideim "
-"mhall. Má roghnaíonn tú leibhéal cáilíochta ró-ard le ceangal mall, cuirfidh "
-"sé moill ar an gceangal. Má roghnaíonn tú leibhéal cáilíochta ró-íseal le "
-"ceangal ardluais, méadóidh sé tréimhse folaigh agus beidh cáilíocht na n-"
-"íomhánna níos measa dá bharr sin, go háirithe sa mhód 'Cáilíocht Íseal'."
+
+#. i18n: ectx: property (text), widget (QLabel, qualityLabel)
+#: vnc/vncpreferences.ui:335
+#, kde-format
+msgid "&Quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:360 vnc/vncpreferences.ui:363
+#, kde-format
+msgid ""
+"Select a preset for compression and JPEG settings, or adjust the individual "
+"controls below for a custom configuration."
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:319
+#: vnc/vncpreferences.ui:370
 #, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "Ardcháilíocht (LAN, ceangal díreach)"
+msgid "High (Lossless)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:324
+#: vnc/vncpreferences.ui:375
 #, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Gnáthcháilíocht (DSL, Cábla, Idirlíon gasta)"
+msgid "Medium (Balanced)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:329
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "Cáilíocht Íseal (Móideim, ISDN, Idirlíon mall)"
+#: vnc/vncpreferences.ui:380
+#, fuzzy, kde-format
+#| msgid "New Connection"
+msgid "Low (Slow Connection)"
+msgstr "Ceangal Nua"
 
-#: vnc/vncview.cpp:301
+#. i18n: ectx: property (text), widget (QLabel, compressionLabel)
+#: vnc/vncpreferences.ui:393
+#, fuzzy, kde-format
+#| msgid "Sessions"
+msgid "Com&pression:"
+msgstr "Seisiúin"
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
+#: vnc/vncpreferences.ui:421
+#, kde-format
+msgid ""
+"Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegLabel)
+#: vnc/vncpreferences.ui:462
+#, kde-format
+msgid "JPEG:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:475
+#, kde-format
+msgid "&Allow JPEG compression"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:478
+#, kde-format
+msgid ""
+"Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
+"connections."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
+#: vnc/vncpreferences.ui:488
+#, kde-format
+msgid "&JPEG quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
+#: vnc/vncpreferences.ui:516
+#, kde-format
+msgid ""
+"JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
+"highest quality)."
+msgstr ""
+
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Tá focal faire de dhíth chun an córas a rochtain."
 
-#: vnc/vncview.cpp:301
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Theip ar fhíordheimhniú. Bain triail eile as."
 
-#: vnc/vncview.cpp:365
+#: vnc/vncview.cpp:376
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "Theip ar fhíordheimhniú VNC de bharr an iomarca iarrachtaí ar fhíordheimhniú."
 
-#: vnc/vncview.cpp:368
+#: vnc/vncview.cpp:379
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3853,25 +3963,23 @@ msgid ""
 "failed attempts."
 msgstr ""
 
-#: vnc/vncview.cpp:369
+#: vnc/vncview.cpp:380
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr ""
 
-#: vnc/vncview.cpp:375
+#: vnc/vncview.cpp:386
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr ""
 
-#: vnc/vncview.cpp:377
+#: vnc/vncview.cpp:388
 #, kde-format
 msgctxt "@info"
-msgid ""
-"Configure the VNC server to use standard VNC password authentication, or "
-"connect through an SSH tunnel."
+msgid "Configure the VNC server to use VNC password authentication."
 msgstr ""
 
 #: vnc/vncviewfactory.cpp:47
@@ -3892,6 +4000,42 @@ msgid ""
 msgstr ""
 "<html>Iontráil an seoladh anseo.<br /><i>Sampla: vncserver:1 (ósta:port / "
 "scáileán)</i></html>"
+
+#~ msgid "Minimal (640x480)"
+#~ msgstr "An-Bheag (640×480)"
+
+#~ msgid "Normal (1024x768)"
+#~ msgstr "Gnáthmhéid (1024×768)"
+
+#~ msgid "Very Large (1600x1200)"
+#~ msgstr "An-Mhór (1600×1200)"
+
+#~ msgid ""
+#~ "Use this to specify the performance of your connection. Note that you "
+#~ "should select the speed of the weakest link - even if you have a high "
+#~ "speed connection, it will not help you if the remote computer uses a slow "
+#~ "modem. Choosing a level of quality that is too high on a slow link will "
+#~ "cause slower response times. Choosing a lower quality will increase "
+#~ "latencies in high speed connections and results in lower image quality, "
+#~ "especially in 'Low Quality' mode."
+#~ msgstr ""
+#~ "Úsáid é seo chun cáilíocht do cheangail a roghnú. Tabhair faoi deara gur "
+#~ "chóir duit luas na coda is moille a roghnú - fiú má tá ceangal ardluais "
+#~ "agat, níl aon mhaith ann má bhaineann an ríomhaire cianda úsáid as "
+#~ "móideim mhall. Má roghnaíonn tú leibhéal cáilíochta ró-ard le ceangal "
+#~ "mall, cuirfidh sé moill ar an gceangal. Má roghnaíonn tú leibhéal "
+#~ "cáilíochta ró-íseal le ceangal ardluais, méadóidh sé tréimhse folaigh "
+#~ "agus beidh cáilíocht na n-íomhánna níos measa dá bharr sin, go háirithe "
+#~ "sa mhód 'Cáilíocht Íseal'."
+
+#~ msgid "High Quality (LAN, direct connection)"
+#~ msgstr "Ardcháilíocht (LAN, ceangal díreach)"
+
+#~ msgid "Medium Quality (DSL, Cable, fast Internet)"
+#~ msgstr "Gnáthcháilíocht (DSL, Cábla, Idirlíon gasta)"
+
+#~ msgid "Low Quality (Modem, ISDN, slow Internet)"
+#~ msgstr "Cáilíocht Íseal (Móideim, ISDN, Idirlíon mall)"
 
 #~ msgid "Server not found."
 #~ msgstr "Freastalaí gan aimsiú."

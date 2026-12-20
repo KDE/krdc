@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
-"PO-Revision-Date: 2026-12-16 08:38+0100\n"
+"POT-Creation-Date: 2026-12-20 01:00+0000\n"
+"PO-Revision-Date: 2026-12-19 06:09+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -270,13 +270,13 @@ msgstr "&მორგება…"
 msgid "&Remove"
 msgstr "&წაშლა"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1542
-#: mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:749 mainwindow.cpp:1564
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Unusable URL"
 msgstr "გამოუყენებადი URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1580
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "მითითებული ჰოსტის მართვა შეუძლებელია."
@@ -1077,7 +1077,7 @@ msgstr ""
 "გაითვალისწინეთ, რომ პარამეტრები ჰოსტთან შემდეგი მიერთებისას იქნება "
 "გამოყენებული."
 
-#: core/hostpreferences.cpp:341 mainwindow.cpp:2403
+#: core/hostpreferences.cpp:341 mainwindow.cpp:2423
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
@@ -1148,13 +1148,13 @@ msgstr ""
 "ავტომატური თავიდან დაკავშირება, როცა კავშირი გაწყდება. ჰოსტებს შეუძლიათ ამის "
 "გადაფარვა."
 
-#: core/remoteview.cpp:1069
+#: core/remoteview.cpp:1070
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "SSH ჰოსტის გასაღების გადამოწმება"
 
-#: core/remoteview.cpp:1074
+#: core/remoteview.cpp:1075
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1162,8 +1162,11 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"SSH სერვერმა %1 პორტზე %2 უცნობი ჰოსტის გასაღები წარმოადგინა.\n"
+"\n"
+"თითის ანაბეჭდი: %3"
 
-#: core/remoteview.cpp:1076
+#: core/remoteview.cpp:1077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1171,84 +1174,82 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"შეადარეთ თითის ანაბეჭდი იმას, რომელიც თქვენი ადმინისტრატორისგან, დაცული "
+"არხით მიიღეთ. თუ ის ემთხვევა, შეინახეთ გასაღები და გააგრძელეთ დაკავშირება."
 
-#: core/remoteview.cpp:1078
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#: core/remoteview.cpp:1079
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "ბოლო კავშირი"
+msgstr "ნდობა და დაკავშირება"
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1115
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "შეიყვანეთ SSH-ის პაროლი."
 
-#: core/remoteview.cpp:1135
+#: core/remoteview.cpp:1136
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "SSH გვირაბის მორგება პორტზე %1 შეუძლებელია."
 
-#: core/remoteview.cpp:1138
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH სერვერი ხელმიუწვდომელია"
 
-#: core/remoteview.cpp:1139
+#: core/remoteview.cpp:1140
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH სერვერმა არ მიიღო კავშირის მოთხოვნა პორტზე %1."
 
-#: core/remoteview.cpp:1141
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "დარწმუნდით, რომ SSH სერვერი გაშვებულია და უსმენს პორტს %1."
 
-#: core/remoteview.cpp:1142
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "შეამოწმეთ ჰოსტის სახელი და რომ კომპიუტერი ხელმისაწვდომია ამ ქსელიდან."
 
-#: core/remoteview.cpp:1143
+#: core/remoteview.cpp:1144
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "შეამოწმეთ, ხომ არ ბლოკავს ქსელური ფარი SSH კავშირებს."
 
-#: core/remoteview.cpp:1147
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH-ით შესვლა ჩავარდა"
 
-#: core/remoteview.cpp:1148
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH სერვერმა მომხმარებელი არ მიიღო."
 
-#: core/remoteview.cpp:1149
+#: core/remoteview.cpp:1150
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH სერვერმა არ მიიღო მომხმარებელი \"%1\"."
 
-#: core/remoteview.cpp:1151
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "შეამოწმეთ SSH მომხმარებლის სახელი და პაროლი ჰოსტის მორგების დიალოგში."
 
-#: core/remoteview.cpp:1152
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1258,7 +1259,7 @@ msgstr ""
 "თუ იყენებთ გასაღებით ავთენტიკაციას, დაამატეთ გასაღები თქვენს SSH აგენტს ssh-"
 "add-ით და დარწმუნდით, რომ ის ავტორიზებულია სერვერზე."
 
-#: core/remoteview.cpp:1153
+#: core/remoteview.cpp:1154
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1266,14 +1267,14 @@ msgid ""
 msgstr ""
 "თუ SSH სერვერზე პაროლით შესვლა აკრძალულია, მოირგეთ გასაღებით ავთენტიკაცია."
 
-#: core/remoteview.cpp:1157
+#: core/remoteview.cpp:1158
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "ამ კომპიუტერზე გვირაბისთვის თავისუფალი ლოკალური პორტის გახსნა შეუძლებელია."
 
-#: core/remoteview.cpp:1159
+#: core/remoteview.cpp:1160
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1283,27 +1284,21 @@ msgstr ""
 "დახურეთ სხვა აპლიკაციები, რომლებსაც ბევრი ქსელური კავშირის გახსნა შეუძლია და "
 "თავიდან დაუკავშირდით."
 
-#: core/remoteview.cpp:1164
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#: core/remoteview.cpp:1165
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "ავთენტიკაცია ჩავარდა"
+msgstr "SSH ჰოსტის გასაღების გადამოწმება ჩავარდა"
 
-#: core/remoteview.cpp:1167
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#: core/remoteview.cpp:1168
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"თუ სერვერის სერტიფიკატი მოულოდნელად შეიცვალა, მის მიღებამდე დაადასტურეთ "
-"ცვლილება სერვერის ადმინისტრატორთან."
+"თავიდან დაკავშირებამდე გადაამოწმეთ SSH ჰოსტის გასაღების თითის ანაბეჭდი "
+"სერვერის ადმინისტრატორთან."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1313,45 +1308,35 @@ msgstr "%1-სთან მიერთების შეცდომა: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "SSH სერვერის ჰოსტის გასაღების თითის ანაბეჭდის წაკითხვა შეუძლებელია."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"თუ სერვერის სერტიფიკატი მოულოდნელად შეიცვალა, მის მიღებამდე დაადასტურეთ "
-"ცვლილება სერვერის ადმინისტრატორთან."
+"SSH სერვერმა დადასტურების შემდეგ სხვა ჰოსტის გასაღები წარმოადგინა. "
+"გადაამოწმეთ ცვლილება სერვერის ადმინისტრატორთან."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "SSH ჰოსტის გასაღების ცნობილი ჰოსტების ფაილში შენახვა შეუძლებელია: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"თუ სერვერის სერტიფიკატი მოულოდნელად შეიცვალა, მის მიღებამდე დაადასტურეთ "
-"ცვლილება სერვერის ადმინისტრატორთან."
+"SSH სერვერმა წარმოადგინა ჰოსტის გასაღები, რომელიც ჩაწერილისგან განსხვავდება. "
+"გადაამოწმეთ ცვლილება სერვერის ადმინისტრატორთან."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "%1-სთან დაკავშირება შეუძლებელია"
+msgstr "SSH ჰოსტის გასაღების შემოწმება შეუძლებელია: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1575,8 +1560,8 @@ msgstr "კავშირის ჩანართები"
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE Remote Desktop -ს კლიენტი გაეშვა"
 
-#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2359
-#: mainwindow.cpp:2463
+#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2382
+#: mainwindow.cpp:2483
 #, kde-format
 msgid "New Connection"
 msgstr "ახალი შეერთება"
@@ -1662,7 +1647,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "ამ კომპიუტერისა და დაშორებული სამუშაო მაგიდის ბუფერის გაზიარება"
 
-#: mainwindow.cpp:450 mainwindow.cpp:2031
+#: mainwindow.cpp:450 mainwindow.cpp:2053
 #, kde-format
 msgid "Disconnect"
 msgstr "გათიშვა"
@@ -1736,7 +1721,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "%1-ის გაგზავნა"
 
-#: mainwindow.cpp:547 mainwindow.cpp:2068
+#: mainwindow.cpp:547 mainwindow.cpp:2090
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "ბუფერის ტექსტის აკრეფა"
@@ -1756,7 +1741,7 @@ msgstr "ჰოსტის მორგება…"
 msgid "Bookmarks"
 msgstr "სანიშნები"
 
-#: mainwindow.cpp:686
+#: mainwindow.cpp:706
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1765,12 +1750,12 @@ msgstr ""
 "\"%1\"-დან კავშირის მონაცემების ჩატვირთვა სეუძლებელია.\n"
 "შეიძლება, ფაილი დაზიანებულია, ან KRDC-ს მისი ფორმატის მხარდაჭერა არ გააჩნია."
 
-#: mainwindow.cpp:687
+#: mainwindow.cpp:707
 #, kde-format
 msgid "Load failed"
 msgstr "ჩატვირთვის შეცდომა"
 
-#: mainwindow.cpp:694
+#: mainwindow.cpp:714
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1781,12 +1766,12 @@ msgstr ""
 "\n"
 "გამოიყენეთ ფორმა [მომხმარებელი@]ჰოსტი[:პორტი]. მაგ: user@192.168.1.10:5900"
 
-#: mainwindow.cpp:696
+#: mainwindow.cpp:716
 #, kde-format
 msgid "Malformed URL"
 msgstr "არასწორი URL"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:748
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1795,7 +1780,7 @@ msgstr ""
 "პროტოკოლისთვის \"%1\" დამატება დაყენებული არაა.\n"
 "მხარდაჭერილი პროტოკოლებია: %2"
 
-#: mainwindow.cpp:780
+#: mainwindow.cpp:800
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1811,55 +1796,55 @@ msgstr[1] ""
 "%1 სიმბოლოს აკრეფა შეუძლებელია, რადგან დაშორებულ სამუშაო მაგიდას ეს ღილაკები "
 "არ აქვს."
 
-#: mainwindow.cpp:1001
+#: mainwindow.cpp:1023
 #, kde-format
 msgid "Connecting to %1"
 msgstr "%1-სთან შეერთება"
 
-#: mainwindow.cpp:1005
+#: mainwindow.cpp:1027
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "%1-ზე ავთენტიკაცია"
 
-#: mainwindow.cpp:1009
+#: mainwindow.cpp:1031
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "%1-თან მიერთების მომზადება"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1035
 #, kde-format
 msgid "Connected to %1"
 msgstr "შეერთებული %1-სთან"
 
-#: mainwindow.cpp:1049
+#: mainwindow.cpp:1071
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "ეკრანის ანაბეჭდი დაკოპირდა ბუფერში."
 
-#: mainwindow.cpp:1156
+#: mainwindow.cpp:1178
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "სრული ეკრანის რეჟიმიდან გასვლა"
 
-#: mainwindow.cpp:1157
+#: mainwindow.cpp:1179
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "სრული ეკრანიდან გასვლა"
 
-#: mainwindow.cpp:1160
+#: mainwindow.cpp:1182
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "სრულეკრანიანი რეჟიმი"
 
-#: mainwindow.cpp:1161
+#: mainwindow.cpp:1183
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "სრულეკრანიანი რეჟიმი"
 
-#: mainwindow.cpp:1272
+#: mainwindow.cpp:1294
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1867,7 +1852,7 @@ msgstr ""
 "ღილაკები ამ კომპიუტერზე მიდის. იმისათვის, რომ ღილაკები სამუშაო მაგიდას "
 "გაეგზავნოს, დააწკაპუნეთ ზედ."
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1296
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1877,7 +1862,7 @@ msgstr ""
 "ღილაკები ამ კომპიუტერზე მიდის. იმისათვის, რომ ღილაკები სამუშაო მაგიდას "
 "გაეგზავნოს, დაატყაპუნეთ %1-ზე, ან დააწკაპუნეთ ზედ."
 
-#: mainwindow.cpp:1282
+#: mainwindow.cpp:1304
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1885,7 +1870,7 @@ msgstr ""
 "ღილაკები დაშორებულ სამუშაო მაგიდას გადაეცემა. ამ კომპიუტერზე გამოსაყენებლად "
 "დაატყაპუნეთ %1-ზე."
 
-#: mainwindow.cpp:1289
+#: mainwindow.cpp:1311
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1893,7 +1878,7 @@ msgstr ""
 "მალსახმობები დაშორებულ სამუშაო მაგიდას ეგზავნება. ამ კომპიუტერზე "
 "გამოსაყენებლად დააჭირეთ %1-ს."
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1313
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1902,111 +1887,111 @@ msgstr ""
 "ღილაკები დაშორებულ სამუშაო მაგიდას ეგზავნება. ამ კომპიუტერზე გამოსაყენებლად "
 "დააწკაპუნეთ მის გარეთ."
 
-#: mainwindow.cpp:1542
+#: mainwindow.cpp:1564
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "შეყვანილი მისამართს ეს კავშირის ტიპი ვერ დაამუშავებს."
 
-#: mainwindow.cpp:1594
+#: mainwindow.cpp:1616
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "და&კავშირება"
 
-#: mainwindow.cpp:1595
+#: mainwindow.cpp:1617
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "&სახელის გადარქმევა…"
 
-#: mainwindow.cpp:1597 mainwindow.cpp:1781
+#: mainwindow.cpp:1619 mainwindow.cpp:1803
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "&ჰოსტის მორგება…"
 
-#: mainwindow.cpp:1600
+#: mainwindow.cpp:1622
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr "&რჩეული"
 
-#: mainwindow.cpp:1604
+#: mainwindow.cpp:1626
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "&წაშლა"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1"
 msgstr "%1-ის გადარქმევა"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1-ის გადარქმევა"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "დარწმუნებული ბრძანდებით, რომ გნებავთ %1-ის წაშლა?"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Delete %1"
 msgstr "%1-ის წაშლა"
 
-#: mainwindow.cpp:1638
+#: mainwindow.cpp:1660
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "დალაგე&ბის პირობა"
 
-#: mainwindow.cpp:1656
+#: mainwindow.cpp:1678
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr "&დაღმავალი"
 
-#: mainwindow.cpp:1662
+#: mainwindow.cpp:1684
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr "&სვეტები"
 
-#: mainwindow.cpp:1778
+#: mainwindow.cpp:1800
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "&სანიშნეს დამატება"
 
-#: mainwindow.cpp:1798
+#: mainwindow.cpp:1820
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "&ჩანართის გადატანა უკან"
 
-#: mainwindow.cpp:1799
+#: mainwindow.cpp:1821
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "ჩანართის გადატანა &წინ"
 
-#: mainwindow.cpp:1801
+#: mainwindow.cpp:1823
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&ჩანართის დახურვა"
 
-#: mainwindow.cpp:1857
+#: mainwindow.cpp:1879
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr ""
 "ღილაკების დაშორებულ სამუშაო მაგიდაზე გასაგზავნად აკრიფეთ ან დააწკაპუნეთ ზედ."
 
-#: mainwindow.cpp:1858
+#: mainwindow.cpp:1880
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -2014,59 +1999,59 @@ msgstr ""
 "ღილაკების დაშორებულ სამუშაო მაგიდაზე გასაგზავნად დაატყაპუნეთ %1-ზე, აკრიფეთ "
 "ან დააწკაპუნეთ ზედ."
 
-#: mainwindow.cpp:1931
+#: mainwindow.cpp:1953
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "ჩატევა"
 
-#: mainwindow.cpp:1932
+#: mainwindow.cpp:1954
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1934
+#: mainwindow.cpp:1956
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "გადიდება: %1"
 
-#: mainwindow.cpp:1949
+#: mainwindow.cpp:1971
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "სრული ეკრანის სესიის კონტროლის ელემენტები"
 
-#: mainwindow.cpp:1956
+#: mainwindow.cpp:1978
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "ხელსაწყოთა პანელის ხილულად დატოვება"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1984
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "კავშირის ჩანართები"
 
-#: mainwindow.cpp:2034
+#: mainwindow.cpp:2056
 #, kde-format
 msgid "Close Tab"
 msgstr "ჩანართის დახურვა"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2086
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr "შეწყვიტეთ აკრეფა"
 
-#: mainwindow.cpp:2066
+#: mainwindow.cpp:2088
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "შეწყვიტეთ ბუფერის ტექსტის აკრეფა"
 
-#: mainwindow.cpp:2071
+#: mainwindow.cpp:2093
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2076,7 +2061,7 @@ msgstr ""
 "აკრიფეთ ტექსტი ბუფერში შესვლის ეკრანებისთვის და სხვა ადგილებისთვის, სადაც "
 "ჩასმა არ მუშაობს"
 
-#: mainwindow.cpp:2083
+#: mainwindow.cpp:2105
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2086,13 +2071,13 @@ msgstr ""
 "უგზავნის ყველა ღილაკს, ისეთი მალსახმობების ჩათვლით, როგორიცაა Alt+Tab, "
 "დაშორებულ სამუშაო მაგიდას, სანამ ფოკუსი მას აქვს"
 
-#: mainwindow.cpp:2106
+#: mainwindow.cpp:2128
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "ბუფერი ტექსტს არ შეიცავს."
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2136
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2108,7 +2093,7 @@ msgstr[1] ""
 "ტექსტს აქვს %1 ხაზი. მისი აკრეფა თითოეული ხაზის შემდეგ აჭერს Enter-ს, რასაც "
 "ბრძანებების გაშვება შეუძლია."
 
-#: mainwindow.cpp:2122
+#: mainwindow.cpp:2144
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2116,47 +2101,47 @@ msgid_plural "Typing %1 characters takes %2."
 msgstr[0] "%1 სიმბოლოს აკრეფას სჭირდება %2."
 msgstr[1] "%1 სიმბოლოს აკრეფას სჭირდება %2."
 
-#: mainwindow.cpp:2130
+#: mainwindow.cpp:2152
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "ბუფერის ტექსტის აკრეფა"
 
-#: mainwindow.cpp:2131
+#: mainwindow.cpp:2153
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "ტექსტის აკრეფა"
 
-#: mainwindow.cpp:2214
+#: mainwindow.cpp:2237
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 "დარწმუნებული ბრძანდებით, რომ გნებავთ KDE Remote Desktop-ის კლიენტიდან გასვლა?"
 
-#: mainwindow.cpp:2215
+#: mainwindow.cpp:2238
 #, kde-format
 msgid "Confirm Quit"
 msgstr "გასვლის დადასტურება"
 
-#: mainwindow.cpp:2383
+#: mainwindow.cpp:2406
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "დაკავშირება ჰოს&ტთან:"
 
-#: mainwindow.cpp:2385
+#: mainwindow.cpp:2408
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "პროტოკოლი"
 
-#: mainwindow.cpp:2390
+#: mainwindow.cpp:2413
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "მისამართთან მისაერთებლად და სიის გასაფილტრად აქ აკრიფეთ."
 
-#: mainwindow.cpp:2401
+#: mainwindow.cpp:2421
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2165,35 +2150,35 @@ msgstr ""
 "აკრიფეთ IP ან DNS სახელი. მიერთების მეთოდების სიის მისაღებად კი გაასუფთავეთ "
 "ხაზი."
 
-#: mainwindow.cpp:2404
+#: mainwindow.cpp:2424
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "დაკავშირება მისამართთან"
 
-#: mainwindow.cpp:2496
+#: mainwindow.cpp:2516
 #, kde-format
 msgid "Remote Desktops"
 msgstr "დისტანციური სამუშაო მაგიდები"
 
-#: mainwindow.cpp:2524
+#: mainwindow.cpp:2544
 #, kde-format
 msgid "Filter"
 msgstr "ფილტრი"
 
-#: mainwindow.cpp:2525
+#: mainwindow.cpp:2545
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "დაშორებული სამუშაო მაგიდების გაფილტვრა"
 
-#: mainwindow.cpp:2592
+#: mainwindow.cpp:2612
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "დაშორებული კომპიუტერი ან გამორთეს, ან გადატვირთეს."
 
-#: mainwindow.cpp:2596
+#: mainwindow.cpp:2616
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2202,7 +2187,7 @@ msgstr "დაიხურა სესიის დაწყებამდე"
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #. i18n: ectx: property (text), widget (QLabel, displayHeading)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
-#: vnc/vncpreferences.ui:48
+#: vnc/vncpreferences.ui:33
 #, kde-format
 msgid "Display"
 msgstr "ჩვენება"
@@ -2214,8 +2199,7 @@ msgid "Resolution:"
 msgstr "გარჩევადობა:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -2249,17 +2233,15 @@ msgid "Current Window Size"
 msgstr "მიმდინარე ფანჯრის ზომა"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
-#: vnc/vncpreferences.ui:118
+#: vnc/vncpreferences.ui:106
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "მიმდინარე ეკრანის გაფართოება"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
-#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr "გარჩევადობის მითითება (…)"
@@ -2272,14 +2254,13 @@ msgstr "ყველა ეკრანის გარჩევადობი�
 
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
 #: rdp/rdppreferences.ui:136 spice/spicepreferences.ui:141
-#: vnc/vncpreferences.ui:146
+#: vnc/vncpreferences.ui:134
 #, kde-format
 msgid "&Width:"
 msgstr "&სიგანე:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:149 vnc/vncpreferences.ui:159
+#: rdp/rdppreferences.ui:149
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -2290,14 +2271,13 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:167
-#: vnc/vncpreferences.ui:172
+#: vnc/vncpreferences.ui:163
 #, kde-format
 msgid "H&eight:"
 msgstr "&სიმაღლე:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:175 vnc/vncpreferences.ui:185
+#: rdp/rdppreferences.ui:175
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -2335,7 +2315,8 @@ msgid "Do not scale"
 msgstr "მასშტაბის გარეშე"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:254
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: rdp/rdppreferences.ui:254 vnc/vncpreferences.ui:385
 #, kde-format
 msgid "Custom"
 msgstr "ხელით"
@@ -2396,7 +2377,7 @@ msgid "Disable All Acceleration"
 msgstr "აჩქარების სრულად გათიშვა"
 
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:378 vnc/vncpreferences.ui:211
 #, kde-format
 msgid "Color &depth:"
 msgstr "ფერის &სიღრმე:"
@@ -2435,7 +2416,6 @@ msgstr "ცოტა ფერი (8 ბიტი)"
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
 #: rdp/rdppreferences.ui:433 spice/spicepreferences.ui:230
-#: vnc/vncpreferences.ui:225
 #, kde-format
 msgid "Local Resources"
 msgstr "ლოკალური რესურსები"
@@ -2731,7 +2711,7 @@ msgid "Shared smartcard:"
 msgstr "გაზიარებული Smartcard:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:752
+#: rdp/rdppreferences.ui:752 vnc/vncpreferences.ui:329
 #, kde-format
 msgid "Connection"
 msgstr "კავშირი"
@@ -3031,7 +3011,7 @@ msgstr ""
 "მარშრუტიზატორზე შესვლის დეტალები, შეიძლება, ამ რეალმს გაეგზავნოს. დატოვეთ "
 "გამორთული, თუ ნაგულისხმევი რეალმი ამ კავშირს არ ეხება."
 
-#: rdp/rdpsession.cpp:1424
+#: rdp/rdpsession.cpp:1425
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3221,7 +3201,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "დომენის ქსელთან, ან VPN-თან დაკავშირება."
 
-#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:975 vnc/vncview.cpp:357
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3689,24 +3669,24 @@ msgid "Play audio from the remote host on this machine."
 msgstr "აუდიოს დაკვრა დაშორებული ჰოსტიდან ამ მანქანაზე."
 
 #. i18n: ectx: property (text), widget (QLabel, networkHeading)
-#: spice/spicepreferences.ui:283 vnc/vncpreferences.ui:292
+#: spice/spicepreferences.ui:283
 #, kde-format
 msgid "Network"
 msgstr "ქსელი"
 
-#: spice/spiceview.cpp:90
+#: spice/spiceview.cpp:92
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr "ამ კავშირს თავისი კავშირის ფაილი სჭირდება."
 
-#: spice/spiceview.cpp:91
+#: spice/spiceview.cpp:93
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "ახალი .vv ფაილის გახსნა ამ ვირტუალური მანქანისთვის."
 
-#: spice/spiceview.cpp:891
+#: spice/spiceview.cpp:894
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3716,18 +3696,18 @@ msgstr ""
 "სერვერმა უარჰყო პაროლი კავშირის ფაილიდან, რომლის ვადაც შეიძლება, ამოიწურა. "
 "გახსენით ახალი ფაილი ან შეიყვანეთ პაროლი."
 
-#: spice/spiceview.cpp:893
+#: spice/spiceview.cpp:896
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "<b>%1</b>-სთან დაკავშირებას ავთენტიკაცია სჭირდება."
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:966
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS მიმოცვლა ჩავარდა."
 
-#: spice/spiceview.cpp:964
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3737,13 +3717,13 @@ msgstr ""
 "შეამოწმეთ, აქვს, თუ არა სერვერს TLS-ის მხარდაჭერა სხვა პორტზე და რომ "
 "სერტიფიკატი სანდოა."
 
-#: spice/spiceview.cpp:967
+#: spice/spiceview.cpp:970
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "სერვერმა უარჰყო SPICE-ით მიერთებს მოთხოვნა."
 
-#: spice/spiceview.cpp:968
+#: spice/spiceview.cpp:971
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3753,7 +3733,7 @@ msgstr ""
 "შეამოწმეთ, რომ ეს პორტი ეკუთვნის SPICE -ის სერვერს თავსებადი პროტოკოლის "
 "ვერსიით."
 
-#: spice/spiceview.cpp:978
+#: spice/spiceview.cpp:981
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3797,70 +3777,128 @@ msgid ""
 msgstr ""
 "<html>აქ მისამართი შეიყვანეთ.<br /><i>მაგალითად: spice://5900</i></html>"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:55
-#, kde-format
-msgid "Scale to Size:"
-msgstr "მასშტაბის ზომა:"
+#. i18n: ectx: property (text), widget (QLabel, scalingLabel)
+#: vnc/vncpreferences.ui:39
+#, fuzzy, kde-format
+#| msgid "Scaling Factor"
+msgid "&Scaling:"
+msgstr "გადიდების მასშტაბი"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:93
-#, kde-format
-msgid "Minimal (640x480)"
-msgstr "მინიმალური (640x480)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:98
-#, kde-format
-msgid "Small (800x600)"
-msgstr "პატარა (800x600)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:103
-#, kde-format
-msgid "Normal (1024x768)"
-msgstr "ნორმალური (1024x768)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:108
-#, kde-format
-msgid "Large (1280x1024)"
-msgstr "დიდი (1280x1024)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:113
-#, kde-format
-msgid "Very Large (1600x1200)"
-msgstr "ძალიან დიდი (1600x1200)"
-
-#. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:232
-#, kde-format
-msgid "Don't copy passwords from supported password managers to remote hosts"
-msgstr ""
-"მხარდაჭერილი პაროლების მმართველებიდან პაროლები დაშორებულ ჰოსტებზე არ "
-"დაკოპირდება"
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:235
+#. i18n: ectx: property (toolTip), widget (KComboBox, scalingComboBox)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:79 vnc/vncpreferences.ui:82
 #, kde-format
 msgid ""
-"Supported password managers (like KeePassXC) mark copied passwords with an "
-"additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-"filtering."
+"Choose whether to display the remote desktop at its original size or scale "
+"it to a target window size."
 msgstr ""
-"მხარდაჭერილი პაროლების მმართველები (მაგ: KeePassXC) კოპირებულ პაროლებს "
-"დამატებითი MIME ტიპით, \"x-kde-passwordManagerHint\" ნიშნავს, რომელიც "
-"ფილტრაციისთვის გამოიყენება."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:86
+#, kde-format
+msgid "Original Size (No Scaling)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:91
+#, fuzzy, kde-format
+#| msgid "Small (1280x720)"
+msgid "Small (1280×720)"
+msgstr "პატარა (1280x720)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:96
+#, fuzzy, kde-format
+#| msgid "Medium (1600x900)"
+msgid "Medium (1600×900)"
+msgstr "საშუალო (1600x900)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:101
+#, fuzzy, kde-format
+#| msgid "Large (1920x1080)"
+msgid "Large (1920×1080)"
+msgstr "დიდი (1920x1080)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:111
+#, fuzzy, kde-format
+#| msgid "Custom Resolution (…)"
+msgid "Custom Size (…)"
+msgstr "გარჩევადობის მითითება (…)"
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
+#: vnc/vncpreferences.ui:147
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop width. Only editable when Custom Resolution is selected "
+#| "above."
+msgid "Target scaled width in pixels when Custom Size is selected above."
+msgstr ""
+"სამუშაო მაგიდის მორგებული სიგანე. ჩასწორება, მხოლოდ, მაშინაა შესაძლებელი, "
+"როცა ზემოთ არჩეულია მორგებული გარჩევადობა."
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
+#: vnc/vncpreferences.ui:176
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop height. Only editable when Custom Resolution is selected "
+#| "above."
+msgid "Target scaled height in pixels when Custom Size is selected above."
+msgstr ""
+"სამუშაო მაგიდის მორგებული სიმაღლე. ჩასწორება, მხოლოდ, მაშინაა შესაძლებელი, "
+"როცა ზემოთ არჩეულია მორგებული გარჩევადობა."
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:236
+#, kde-format
+msgid ""
+"Color depth requested from the VNC server. Automatic uses 24-bit color for "
+"High, Medium, and Custom quality, and 8-bit color for Low quality."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:240
+#, kde-format
+msgid "Automatic (Match Quality)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:245
+#, fuzzy, kde-format
+#| msgid "True Color (24 Bit)"
+msgid "True Color (24-bit)"
+msgstr "ნამდვილი ფერი (24 ბიტი)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:250
+#, fuzzy, kde-format
+#| msgid "High Color (16 Bit)"
+msgid "High Color (16-bit)"
+msgstr "მაღალი ფერი (16 ბიტი)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:255
+#, fuzzy, kde-format
+#| msgid "Low Color (8 Bit)"
+msgid "Low Color (8-bit, 256 colors)"
+msgstr "ცოტა ფერი (8 ბიტი)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, inputTab)
+#: vnc/vncpreferences.ui:264
+#, kde-format
+msgid "Input"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
-#: vnc/vncpreferences.ui:242
-#, kde-format
-msgid "Scroll &multiplier:"
+#: vnc/vncpreferences.ui:270
+#, fuzzy, kde-format
+#| msgid "Scroll &multiplier:"
+msgid "Scroll m&ultiplier:"
 msgstr "გადახვევის &მამრავლი:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:252
+#: vnc/vncpreferences.ui:283
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
@@ -3869,7 +3907,7 @@ msgstr ""
 "თაგუნას ბორბლის თითოეული ნაბიჯისთვის."
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:255
+#: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel "
@@ -3880,66 +3918,144 @@ msgstr ""
 "თაგუნას ბორბლის თითოეული ნაბიჯისთვის. გაზარდეთ, თუ გადახვევა ნელია. მაგ: "
 "macOS-ის ეკრანის გაზიარებისთვის."
 
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:299
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
+#: vnc/vncpreferences.ui:289
 #, kde-format
-msgid "Connection &type:"
-msgstr "შეერთების &ტიპი:"
+msgid "×"
+msgstr ""
 
+#. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
+#: vnc/vncpreferences.ui:305
+#, fuzzy, kde-format
+#| msgid "Clipboard Sharing"
+msgid "Clipboard:"
+msgstr "ბუფერის გაზიარება"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:318
+#, fuzzy, kde-format
+#| msgid ""
+#| "Don't copy passwords from supported password managers to remote hosts"
+msgid "&Block passwords from password managers"
+msgstr ""
+"მხარდაჭერილი პაროლების მმართველებიდან პაროლები დაშორებულ ჰოსტებზე არ "
+"დაკოპირდება"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:321
+#, fuzzy, kde-format
+#| msgid ""
+#| "Supported password managers (like KeePassXC) mark copied passwords with "
+#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
+#| "filtering."
+msgid ""
+"Supported password managers (like KeePassXC) mark copied passwords with the "
+"MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
+"them to the remote clipboard."
+msgstr ""
+"მხარდაჭერილი პაროლების მმართველები (მაგ: KeePassXC) კოპირებულ პაროლებს "
+"დამატებითი MIME ტიპით, \"x-kde-passwordManagerHint\" ნიშნავს, რომელიც "
+"ფილტრაციისთვის გამოიყენება."
+
+#. i18n: ectx: property (text), widget (QLabel, qualityLabel)
+#: vnc/vncpreferences.ui:335
+#, kde-format
+msgid "&Quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:315
+#: vnc/vncpreferences.ui:360 vnc/vncpreferences.ui:363
 #, kde-format
 msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
+"Select a preset for compression and JPEG settings, or adjust the individual "
+"controls below for a custom configuration."
 msgstr ""
-"გამოიყენეთ თქვენი ქსელის მიერთების ხარისხის მისათითებლად. დაიმახსოვრეთ, რომ "
-"არჩევა უსუსტესიდან უნდა დაიწყოთ, მაშინაც კი, როცა ჩქაროსნული შეერთება "
-"გაგაჩნიათ. ის არ დაგეხმარებათ, თუ სერვერი მოდემს იყენებს. მეტისმეტად მაღალი "
-"ხარისხის არჩევით დაბალსიჩქარიან შეერთებაზე შეიძლება დაყოვნების პრობლემა "
-"შეგექმნათ. დაბალი ხარისხის არჩევა გაზრდის დაყოვნებას ჩქაროსნულ მიერთებისას, "
-"განსაკუთრებით \"დაბალი ხარისხის\" რეჟიმში."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:319
+#: vnc/vncpreferences.ui:370
 #, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "მაღალი ხარისხი (LAN, პირდაპირი მიერთება"
+msgid "High (Lossless)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:324
+#: vnc/vncpreferences.ui:375
 #, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "საშუალო ხარისხი (DSL, საკაბელო, სწრაფი ინტერნეტი)"
+msgid "Medium (Balanced)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:329
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "დაბალი ხარისხი (მოდემი, ISDN, ნელი ინტერნეტი)"
+#: vnc/vncpreferences.ui:380
+#, fuzzy, kde-format
+#| msgid "New Connection"
+msgid "Low (Slow Connection)"
+msgstr "ახალი შეერთება"
 
-#: vnc/vncview.cpp:301
+#. i18n: ectx: property (text), widget (QLabel, compressionLabel)
+#: vnc/vncpreferences.ui:393
+#, fuzzy, kde-format
+#| msgid "Session:"
+msgid "Com&pression:"
+msgstr "სესია:"
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
+#: vnc/vncpreferences.ui:421
+#, kde-format
+msgid ""
+"Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegLabel)
+#: vnc/vncpreferences.ui:462
+#, kde-format
+msgid "JPEG:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:475
+#, kde-format
+msgid "&Allow JPEG compression"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:478
+#, kde-format
+msgid ""
+"Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
+"connections."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
+#: vnc/vncpreferences.ui:488
+#, kde-format
+msgid "&JPEG quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
+#: vnc/vncpreferences.ui:516
+#, kde-format
+msgid ""
+"JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
+"highest quality)."
+msgstr ""
+
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "დაშორებულ სისტემაზე წვდომის პაროლი."
 
-#: vnc/vncview.cpp:301
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "ავთენტიკაციის შეცდომა. კიდევ სცადეთ."
 
-#: vnc/vncview.cpp:365
+#: vnc/vncview.cpp:376
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "VNC ავთენტიკაცია ვერ მოხერხდა ძალიან ბევრი ავთენტიკაციის მცდელობის გამო."
 
-#: vnc/vncview.cpp:368
+#: vnc/vncview.cpp:379
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3949,13 +4065,13 @@ msgstr ""
 "მოითმინეთ რამდენიმე წუთი. სერვერი რაღაც დროით ბლოკავს შესვლას რამდენიმე "
 "ჩავარდნილი მცდელობის შემდეგ."
 
-#: vnc/vncview.cpp:369
+#: vnc/vncview.cpp:380
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "შემდეგ დაუკავშირდით კიდევ და შეიყვანეთ სწორი პაროლი."
 
-#: vnc/vncview.cpp:375
+#: vnc/vncview.cpp:386
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3963,12 +4079,14 @@ msgid ""
 msgstr ""
 "სერვერი ითხოვს ავთენტიკაციის მეთოდს, რომლის მხარდაჭერაც KRDC-ს არ აქვს."
 
-#: vnc/vncview.cpp:377
-#, kde-format
+#: vnc/vncview.cpp:388
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "Configure the VNC server to use standard VNC password authentication, or "
+#| "connect through an SSH tunnel."
 msgctxt "@info"
-msgid ""
-"Configure the VNC server to use standard VNC password authentication, or "
-"connect through an SSH tunnel."
+msgid "Configure the VNC server to use VNC password authentication."
 msgstr ""
 "მოირგეთ VNC, რომ მან გამოიყენოს სტანდარტული VNC-ის პაროლით ავთენტიკაცია, ან "
 "დაუკავშირდით SSH გვირაბის გავლით."
@@ -3991,6 +4109,52 @@ msgid ""
 msgstr ""
 "<html>აქ მისამართი შეიყვანეთ.<br /><i>მაგალითად: vncserver:1 (host:port / "
 "screen)</i></html>"
+
+#~ msgid "Scale to Size:"
+#~ msgstr "მასშტაბის ზომა:"
+
+#~ msgid "Minimal (640x480)"
+#~ msgstr "მინიმალური (640x480)"
+
+#~ msgid "Small (800x600)"
+#~ msgstr "პატარა (800x600)"
+
+#~ msgid "Normal (1024x768)"
+#~ msgstr "ნორმალური (1024x768)"
+
+#~ msgid "Large (1280x1024)"
+#~ msgstr "დიდი (1280x1024)"
+
+#~ msgid "Very Large (1600x1200)"
+#~ msgstr "ძალიან დიდი (1600x1200)"
+
+#~ msgid "Connection &type:"
+#~ msgstr "შეერთების &ტიპი:"
+
+#~ msgid ""
+#~ "Use this to specify the performance of your connection. Note that you "
+#~ "should select the speed of the weakest link - even if you have a high "
+#~ "speed connection, it will not help you if the remote computer uses a slow "
+#~ "modem. Choosing a level of quality that is too high on a slow link will "
+#~ "cause slower response times. Choosing a lower quality will increase "
+#~ "latencies in high speed connections and results in lower image quality, "
+#~ "especially in 'Low Quality' mode."
+#~ msgstr ""
+#~ "გამოიყენეთ თქვენი ქსელის მიერთების ხარისხის მისათითებლად. დაიმახსოვრეთ, "
+#~ "რომ არჩევა უსუსტესიდან უნდა დაიწყოთ, მაშინაც კი, როცა ჩქაროსნული შეერთება "
+#~ "გაგაჩნიათ. ის არ დაგეხმარებათ, თუ სერვერი მოდემს იყენებს. მეტისმეტად "
+#~ "მაღალი ხარისხის არჩევით დაბალსიჩქარიან შეერთებაზე შეიძლება დაყოვნების "
+#~ "პრობლემა შეგექმნათ. დაბალი ხარისხის არჩევა გაზრდის დაყოვნებას ჩქაროსნულ "
+#~ "მიერთებისას, განსაკუთრებით \"დაბალი ხარისხის\" რეჟიმში."
+
+#~ msgid "High Quality (LAN, direct connection)"
+#~ msgstr "მაღალი ხარისხი (LAN, პირდაპირი მიერთება"
+
+#~ msgid "Medium Quality (DSL, Cable, fast Internet)"
+#~ msgstr "საშუალო ხარისხი (DSL, საკაბელო, სწრაფი ინტერნეტი)"
+
+#~ msgid "Low Quality (Modem, ISDN, slow Internet)"
+#~ msgstr "დაბალი ხარისხი (მოდემი, ISDN, ნელი ინტერნეტი)"
 
 #~ msgid "Disconnected: %1."
 #~ msgstr "გათიშულია: %1."
@@ -4078,9 +4242,6 @@ msgstr ""
 
 #~ msgid "Scale"
 #~ msgstr "მასშტაბირება"
-
-#~ msgid "Scaling Factor"
-#~ msgstr "გადიდების მასშტაბი"
 
 #~ msgid "Window Mode"
 #~ msgstr "ფანჯრის რეჟიმი"

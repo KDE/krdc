@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
+"POT-Creation-Date: 2026-12-20 01:00+0000\n"
 "PO-Revision-Date: 2026-11-21 20:08+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -269,13 +269,13 @@ msgstr "&Sozlaş…"
 msgid "&Remove"
 msgstr "&Olib taşlaş"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1542
-#: mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:749 mainwindow.cpp:1564
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Unusable URL"
 msgstr "Yaroqsiz URL manzil"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1580
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Tanlangan xostni qayta işlab bölmaydi."
@@ -1074,7 +1074,7 @@ msgstr ""
 "Şuni yodda tutingki, sozlamalar faqat uşbu xostga keyingi safar "
 "ulanganingizda qöllanilişi mumkin."
 
-#: core/hostpreferences.cpp:341 mainwindow.cpp:2403
+#: core/hostpreferences.cpp:341 mainwindow.cpp:2423
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
@@ -1144,13 +1144,13 @@ msgid ""
 msgstr ""
 "Ulaniş uzilganda avtomatik qayta ulaniş. Xostlar buni bekor qilişi mumkin."
 
-#: core/remoteview.cpp:1069
+#: core/remoteview.cpp:1070
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr ""
 
-#: core/remoteview.cpp:1074
+#: core/remoteview.cpp:1075
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1159,7 +1159,7 @@ msgid ""
 "Fingerprint: %3"
 msgstr ""
 
-#: core/remoteview.cpp:1076
+#: core/remoteview.cpp:1077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1168,7 +1168,7 @@ msgid ""
 "connecting."
 msgstr ""
 
-#: core/remoteview.cpp:1078
+#: core/remoteview.cpp:1079
 #, fuzzy, kde-format
 #| msgctxt ""
 #| "Header of the connections list, the last time this connection was "
@@ -1178,30 +1178,30 @@ msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr "Oxirgi ulaniş"
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1115
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Iltimos, SSH parolini kiriting."
 
-#: core/remoteview.cpp:1135
+#: core/remoteview.cpp:1136
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "%1-portdagi SSH tunnelini sozlab bölmadi."
 
-#: core/remoteview.cpp:1138
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH serveriga ulanib bölmadi"
 
-#: core/remoteview.cpp:1139
+#: core/remoteview.cpp:1140
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH serveri %1-portda ulanişni qabul qilmadi."
 
-#: core/remoteview.cpp:1141
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1209,7 +1209,7 @@ msgstr ""
 "SSH serveri işlayotganligiga va %1-portni tinglayotganligiga işonç hosil "
 "qiling."
 
-#: core/remoteview.cpp:1142
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1217,38 +1217,38 @@ msgid ""
 msgstr ""
 "Xost nomini va kompyuterga uşbu tarmoqdan ulaniş mumkinligini tekşiring."
 
-#: core/remoteview.cpp:1143
+#: core/remoteview.cpp:1144
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 "SSH ulanişlarini heç qanday xavfsizlik devori bloklamayotganini tekşiring."
 
-#: core/remoteview.cpp:1147
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH kiriş amalga oşmadi"
 
-#: core/remoteview.cpp:1148
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH serveri kirişni qabul qilmadi."
 
-#: core/remoteview.cpp:1149
+#: core/remoteview.cpp:1150
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH serveri “%1” uçun kirişni qabul qilmadi."
 
-#: core/remoteview.cpp:1151
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Xost sozlamalaridagi SSH foydalanuvçi nomini va parolni tekşiring."
 
-#: core/remoteview.cpp:1152
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1259,7 +1259,7 @@ msgstr ""
 "kalitni SSH agentingizga qöşing va u serverda tasdiqlanganligiga işonç hosil "
 "qiling."
 
-#: core/remoteview.cpp:1153
+#: core/remoteview.cpp:1154
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1268,13 +1268,13 @@ msgstr ""
 "Agar SSH serveri parol bilan kirişga ruxsat bermasa, kalit orqali "
 "autentifikatsiyani sozlang."
 
-#: core/remoteview.cpp:1157
+#: core/remoteview.cpp:1158
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr "Uşbu kompyuterda tunnel uçun böş mahalliy port oçib bölmadi."
 
-#: core/remoteview.cpp:1159
+#: core/remoteview.cpp:1160
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1284,7 +1284,7 @@ msgstr ""
 "Köp tarmoq ulanişlarini oçadigan boşqa ilovalarni yoping, söngra qayta "
 "ulaning."
 
-#: core/remoteview.cpp:1164
+#: core/remoteview.cpp:1165
 #, fuzzy, kde-format
 #| msgctxt "@title connection error"
 #| msgid "Authentication failed"
@@ -1292,7 +1292,7 @@ msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "Autentifikatsiya amalga oşmadi"
 
-#: core/remoteview.cpp:1167
+#: core/remoteview.cpp:1168
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid ""
@@ -1577,8 +1577,8 @@ msgstr "Ulaniş varaqlari"
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE masofaviy iş stoli mijozi işga tuşdi"
 
-#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2359
-#: mainwindow.cpp:2463
+#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2382
+#: mainwindow.cpp:2483
 #, kde-format
 msgid "New Connection"
 msgstr "Yangi ulaniş"
@@ -1664,7 +1664,7 @@ msgid "Share the clipboard between this computer and the remote desktop"
 msgstr ""
 "Uşbu kompyuter va masofaviy iş stoli örtaşida vaqtinçalik xotirani ulaşiş"
 
-#: mainwindow.cpp:450 mainwindow.cpp:2031
+#: mainwindow.cpp:450 mainwindow.cpp:2053
 #, kde-format
 msgid "Disconnect"
 msgstr "Uziş"
@@ -1738,7 +1738,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "%1 ni yuboriş"
 
-#: mainwindow.cpp:547 mainwindow.cpp:2068
+#: mainwindow.cpp:547 mainwindow.cpp:2090
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "Vaqtinçalik xotira matnini teriş"
@@ -1758,7 +1758,7 @@ msgstr "Xost sozlamalari…"
 msgid "Bookmarks"
 msgstr "Xatçöplar"
 
-#: mainwindow.cpp:686
+#: mainwindow.cpp:706
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1767,12 +1767,12 @@ msgstr ""
 "“%1” dan ulaniş maʼlumotlarini yuklab bölmadi.\n"
 "Fayl buzilgan bölişi mumkin yoki u KRDC qöllab-quvvatlamaydigan formatda."
 
-#: mainwindow.cpp:687
+#: mainwindow.cpp:707
 #, kde-format
 msgid "Load failed"
 msgstr "Yuklaş amalga oşmadi"
 
-#: mainwindow.cpp:694
+#: mainwindow.cpp:714
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1784,12 +1784,12 @@ msgstr ""
 "[foydalanuvçi_nomi@]xost[:port] şaklidan foydalaning, masalan: "
 "user@192.168.1.10:5900"
 
-#: mainwindow.cpp:696
+#: mainwindow.cpp:716
 #, kde-format
 msgid "Malformed URL"
 msgstr "Notöğri tuzilgan URL"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:748
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1798,7 +1798,7 @@ msgstr ""
 "Örnatilgan plaginlardan heç biri “%1” protokolini qayta işlay olmaydi.\n"
 "Qöllab-quvvatlanadigan protokollar: %2"
 
-#: mainwindow.cpp:780
+#: mainwindow.cpp:800
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1812,55 +1812,55 @@ msgstr[0] ""
 msgstr[1] ""
 "%1 ta belgini terib bölmadi, çunki masofaviy iş stolida ular uçun tugma yöq."
 
-#: mainwindow.cpp:1001
+#: mainwindow.cpp:1023
 #, kde-format
 msgid "Connecting to %1"
 msgstr "%1 ga ulanmoqda"
 
-#: mainwindow.cpp:1005
+#: mainwindow.cpp:1027
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "%1 da autentifikatsiya qilinmoqda"
 
-#: mainwindow.cpp:1009
+#: mainwindow.cpp:1031
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "%1 ga ulaniş tayyorlanmoqda"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1035
 #, kde-format
 msgid "Connected to %1"
 msgstr "%1 ga ulandi"
 
-#: mainwindow.cpp:1049
+#: mainwindow.cpp:1071
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Ekran rasmi vaqtinçalik xotiraga nusxalandi."
 
-#: mainwindow.cpp:1156
+#: mainwindow.cpp:1178
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Töliq ekran rejimidan çiqiş"
 
-#: mainwindow.cpp:1157
+#: mainwindow.cpp:1179
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Töliq ekrandan çiqiş"
 
-#: mainwindow.cpp:1160
+#: mainwindow.cpp:1182
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Töliq ekran rejimi"
 
-#: mainwindow.cpp:1161
+#: mainwindow.cpp:1183
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Töliq ekran"
 
-#: mainwindow.cpp:1272
+#: mainwindow.cpp:1294
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1868,7 +1868,7 @@ msgstr ""
 "Tugmalar uşbu kompyuterga ketadi. Tugmalarni masofaviy iş stoliga yuboriş "
 "uçun unga bosing."
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1296
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1878,7 +1878,7 @@ msgstr ""
 "Tugmalar uşbu kompyuterga ketadi. Tugmalarni masofaviy iş stoliga yuboriş "
 "uçun %1 tugmasini bosing yoki unga bosing."
 
-#: mainwindow.cpp:1282
+#: mainwindow.cpp:1304
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1886,7 +1886,7 @@ msgstr ""
 "Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
 "%1 tugmasini bosing."
 
-#: mainwindow.cpp:1289
+#: mainwindow.cpp:1311
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1894,7 +1894,7 @@ msgstr ""
 "Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
 "%1 ni bosing."
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1313
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1903,110 +1903,110 @@ msgstr ""
 "Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
 "uning taşqarisiga bosing."
 
-#: mainwindow.cpp:1542
+#: mainwindow.cpp:1564
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Kiritilgan manzilni uşbu ulaniş turi bilan qayta işlab bölmaydi."
 
-#: mainwindow.cpp:1594
+#: mainwindow.cpp:1616
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "&Ulaniş"
 
-#: mainwindow.cpp:1595
+#: mainwindow.cpp:1617
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "&Qayta nomlaş…"
 
-#: mainwindow.cpp:1597 mainwindow.cpp:1781
+#: mainwindow.cpp:1619 mainwindow.cpp:1803
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "&Xost sozlamalari…"
 
-#: mainwindow.cpp:1600
+#: mainwindow.cpp:1622
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr "&Sevimli"
 
-#: mainwindow.cpp:1604
+#: mainwindow.cpp:1626
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "&Öçiriş"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1"
 msgstr "%1 ni qayta nomlaş"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1 nomini özgartiriş:"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "%1 ni öçirişga işonçingiz komilmi?"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Delete %1"
 msgstr "%1 ni öçiriş"
 
-#: mainwindow.cpp:1638
+#: mainwindow.cpp:1660
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "Saralaş &turi"
 
-#: mainwindow.cpp:1656
+#: mainwindow.cpp:1678
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr "&Kamayiş tartibida"
 
-#: mainwindow.cpp:1662
+#: mainwindow.cpp:1684
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr "&Ustunlar"
 
-#: mainwindow.cpp:1778
+#: mainwindow.cpp:1800
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "&Xatçöp qöşiş"
 
-#: mainwindow.cpp:1798
+#: mainwindow.cpp:1820
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Varaqni &orqaga suriş"
 
-#: mainwindow.cpp:1799
+#: mainwindow.cpp:1821
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Varaqni &oldinga suriş"
 
-#: mainwindow.cpp:1801
+#: mainwindow.cpp:1823
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&Varaqni yopiş"
 
-#: mainwindow.cpp:1857
+#: mainwindow.cpp:1879
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Tugmalarni masofaviy iş stoliga yuboriş uçun yozing yoki bosing."
 
-#: mainwindow.cpp:1858
+#: mainwindow.cpp:1880
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -2014,60 +2014,60 @@ msgstr ""
 "Tugmalarni masofaviy iş stoliga yuboriş uçun %1 tugmasini bosing, yozing "
 "yoki bosing."
 
-#: mainwindow.cpp:1931
+#: mainwindow.cpp:1953
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Moslaş"
 
-#: mainwindow.cpp:1932
+#: mainwindow.cpp:1954
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1934
+#: mainwindow.cpp:1956
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Miqyas: %1"
 
-#: mainwindow.cpp:1949
+#: mainwindow.cpp:1971
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Töliq ekranli seans boşqaruvlari"
 
-#: mainwindow.cpp:1956
+#: mainwindow.cpp:1978
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Asboblar panelini körinadigan qilib saqlaş"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1984
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Ulaniş varaqlari"
 
-#: mainwindow.cpp:2034
+#: mainwindow.cpp:2056
 #, kde-format
 msgid "Close Tab"
 msgstr "Tabni yopiş"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2086
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2066
+#: mainwindow.cpp:2088
 #, fuzzy, kde-format
 #| msgid "Type Clipboard Text"
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Vaqtinçalik xotira matnini teriş"
 
-#: mainwindow.cpp:2071
+#: mainwindow.cpp:2093
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2077,7 +2077,7 @@ msgstr ""
 "Qöyiş işlamaydigan kiriş ekranlari va boşqa joylar uçun vaqtinçalik "
 "xotiradagi matnni teriş"
 
-#: mainwindow.cpp:2083
+#: mainwindow.cpp:2105
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2087,13 +2087,13 @@ msgstr ""
 "Masofaviy iş stoli fokusda bölganida, har bir tugmani, jumladan Alt+Tab kabi "
 "tezkor tugmalarni ham unga yuboradi"
 
-#: mainwindow.cpp:2106
+#: mainwindow.cpp:2128
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "Vaqtinçalik xotirada matn yöq."
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2136
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2109,7 +2109,7 @@ msgstr[1] ""
 "Matnda %1 ta satr bor. Uni teriş har bir satrdan söng Enter tugmasini "
 "bosadi, bu esa buyruqlarni işga tuşirişi mumkin."
 
-#: mainwindow.cpp:2122
+#: mainwindow.cpp:2144
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2117,46 +2117,46 @@ msgid_plural "Typing %1 characters takes %2."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:2130
+#: mainwindow.cpp:2152
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "Vaqtinçalik xotira matnini teriş"
 
-#: mainwindow.cpp:2131
+#: mainwindow.cpp:2153
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Matnni teriş"
 
-#: mainwindow.cpp:2214
+#: mainwindow.cpp:2237
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "KDE masofaviy iş stoli mijozidan çiqişga işonçingiz komilmi?"
 
-#: mainwindow.cpp:2215
+#: mainwindow.cpp:2238
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Çiqişni tasdiqlaş"
 
-#: mainwindow.cpp:2383
+#: mainwindow.cpp:2406
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "&Ulaniş manzili:"
 
-#: mainwindow.cpp:2385
+#: mainwindow.cpp:2408
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protokol"
 
-#: mainwindow.cpp:2390
+#: mainwindow.cpp:2413
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Manzilga ulaniş va röyxatni filtrlaş uçun bu yerga yozing."
 
-#: mainwindow.cpp:2401
+#: mainwindow.cpp:2421
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2165,35 +2165,35 @@ msgstr ""
 "Bu yerga IP yoki DNS nomini yozing. Ulaniş usullari röyxatini oliş uçun "
 "satrni tozalang."
 
-#: mainwindow.cpp:2404
+#: mainwindow.cpp:2424
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Manzilga ulaniş"
 
-#: mainwindow.cpp:2496
+#: mainwindow.cpp:2516
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Masofaviy iş stollari"
 
-#: mainwindow.cpp:2524
+#: mainwindow.cpp:2544
 #, kde-format
 msgid "Filter"
 msgstr "Filtr"
 
-#: mainwindow.cpp:2525
+#: mainwindow.cpp:2545
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Masofaviy iş stollarini filtrlaş"
 
-#: mainwindow.cpp:2592
+#: mainwindow.cpp:2612
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "Masofaviy kompyuter öçgan yoki qayta işga tuşgan bölişi mumkin."
 
-#: mainwindow.cpp:2596
+#: mainwindow.cpp:2616
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2202,7 +2202,7 @@ msgstr "Seans boşlanişidan oldin yopildi"
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #. i18n: ectx: property (text), widget (QLabel, displayHeading)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
-#: vnc/vncpreferences.ui:48
+#: vnc/vncpreferences.ui:33
 #, kde-format
 msgid "Display"
 msgstr "Displey"
@@ -2214,8 +2214,7 @@ msgid "Resolution:"
 msgstr "Ekran ölçami:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -2249,17 +2248,15 @@ msgid "Current Window Size"
 msgstr "Joriy oyna ölçami"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
-#: vnc/vncpreferences.ui:118
+#: vnc/vncpreferences.ui:106
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "Joriy ekran aniqligi"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
-#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr "Ixtiyoriy aniqlik (…)"
@@ -2272,14 +2269,13 @@ msgstr "Barça ekranlar aniqligidan foydalaniş"
 
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
 #: rdp/rdppreferences.ui:136 spice/spicepreferences.ui:141
-#: vnc/vncpreferences.ui:146
+#: vnc/vncpreferences.ui:134
 #, kde-format
 msgid "&Width:"
 msgstr "&Qalinligi:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:149 vnc/vncpreferences.ui:159
+#: rdp/rdppreferences.ui:149
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -2291,14 +2287,13 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:167
-#: vnc/vncpreferences.ui:172
+#: vnc/vncpreferences.ui:163
 #, kde-format
 msgid "H&eight:"
 msgstr "&Böyi:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:175 vnc/vncpreferences.ui:185
+#: rdp/rdppreferences.ui:175
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -2337,7 +2332,8 @@ msgid "Do not scale"
 msgstr "Miqyoslamaslik"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:254
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: rdp/rdppreferences.ui:254 vnc/vncpreferences.ui:385
 #, kde-format
 msgid "Custom"
 msgstr "Maxsus"
@@ -2398,7 +2394,7 @@ msgid "Disable All Acceleration"
 msgstr "Barça tezlaşuvni öçiriş"
 
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:378 vnc/vncpreferences.ui:211
 #, kde-format
 msgid "Color &depth:"
 msgstr "Rang çu&qurligi:"
@@ -2437,7 +2433,6 @@ msgstr "Past rang (8 bit)"
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
 #: rdp/rdppreferences.ui:433 spice/spicepreferences.ui:230
-#: vnc/vncpreferences.ui:225
 #, kde-format
 msgid "Local Resources"
 msgstr "Mahalliy resurslar"
@@ -2732,7 +2727,7 @@ msgid "Shared smartcard:"
 msgstr "Umumiy smart-karta:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:752
+#: rdp/rdppreferences.ui:752 vnc/vncpreferences.ui:329
 #, kde-format
 msgid "Connection"
 msgstr "Ulaniş"
@@ -3031,7 +3026,7 @@ msgstr ""
 "yuborilişi mumkin. Agar standart soha uşbu ulanişga aloqador bölmasa, buni "
 "belgilanmagan holda qoldiring."
 
-#: rdp/rdpsession.cpp:1424
+#: rdp/rdpsession.cpp:1425
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3222,7 +3217,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Domen tarmoğiga yoki VPN ga ulaning."
 
-#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:975 vnc/vncview.cpp:357
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3684,24 +3679,24 @@ msgid "Play audio from the remote host on this machine."
 msgstr "Masofaviy xostdan audioni uşbu kompyuterda ijro etiş."
 
 #. i18n: ectx: property (text), widget (QLabel, networkHeading)
-#: spice/spicepreferences.ui:283 vnc/vncpreferences.ui:292
+#: spice/spicepreferences.ui:283
 #, kde-format
 msgid "Network"
 msgstr "Tarmoq"
 
-#: spice/spiceview.cpp:90
+#: spice/spiceview.cpp:92
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr "Uşbu ulaniş uçun uning ulaniş fayli kerak."
 
-#: spice/spiceview.cpp:91
+#: spice/spiceview.cpp:93
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Uşbu virtual maşina uçun yangi .vv faylini oçing."
 
-#: spice/spiceview.cpp:891
+#: spice/spiceview.cpp:894
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3711,18 +3706,18 @@ msgstr ""
 "Server ulaniş faylidagi parolni rad etdi, uning muddati tugagan bölişi "
 "mumkin. Yangi fayl oçing yoki parolni kiriting."
 
-#: spice/spiceview.cpp:893
+#: spice/spiceview.cpp:896
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "<b>%1</b> ga ulaniş uçun autentifikatsiya talab qilinadi."
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:966
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS aloqasini örnatiş amalga oşmadi."
 
-#: spice/spiceview.cpp:964
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3732,13 +3727,13 @@ msgstr ""
 "Server TLS ni faqat alohida portda qabul qilişini va uning sertifikati "
 "işonçli ekanligini tekşiring."
 
-#: spice/spiceview.cpp:967
+#: spice/spiceview.cpp:970
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Server SPICE ulanişini rad etdi."
 
-#: spice/spiceview.cpp:968
+#: spice/spiceview.cpp:971
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3748,7 +3743,7 @@ msgstr ""
 "Uşbu port mos keladigan protokol versiyasiga ega SPICE serveriga tegişli "
 "ekanligini tekşiring."
 
-#: spice/spiceview.cpp:978
+#: spice/spiceview.cpp:981
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3792,70 +3787,128 @@ msgstr ""
 "<html>Bu yerga manzilni kiriting.<br /><i>Masalan: spice://myhost:5900</i></"
 "html>"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:55
-#, kde-format
-msgid "Scale to Size:"
-msgstr "Ölçamga miqyoslaş:"
+#. i18n: ectx: property (text), widget (QLabel, scalingLabel)
+#: vnc/vncpreferences.ui:39
+#, fuzzy, kde-format
+#| msgid "Scaling Factor"
+msgid "&Scaling:"
+msgstr "Miqyoslaş omili"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:93
-#, kde-format
-msgid "Minimal (640x480)"
-msgstr "Minimal (640x480)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:98
-#, kde-format
-msgid "Small (800x600)"
-msgstr "Kiçik (800x600)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:103
-#, kde-format
-msgid "Normal (1024x768)"
-msgstr "Oddiy (1024x768)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:108
-#, kde-format
-msgid "Large (1280x1024)"
-msgstr "Katta (1280x1024)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:113
-#, kde-format
-msgid "Very Large (1600x1200)"
-msgstr "Juda katta (1600x1200)"
-
-#. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:232
-#, kde-format
-msgid "Don't copy passwords from supported password managers to remote hosts"
-msgstr ""
-"Qöllab-quvvatlanadigan parol menejerlaridan parollarni masofaviy xostlarga "
-"nusxalamaslik"
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:235
+#. i18n: ectx: property (toolTip), widget (KComboBox, scalingComboBox)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:79 vnc/vncpreferences.ui:82
 #, kde-format
 msgid ""
-"Supported password managers (like KeePassXC) mark copied passwords with an "
-"additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-"filtering."
+"Choose whether to display the remote desktop at its original size or scale "
+"it to a target window size."
 msgstr ""
-"Qöllab-quvvatlanadigan parol menejerlari (masalan, KeePassXC) nusxalangan "
-"parollarni filtrlaş uçun işlatiladigan qöşimça \"x-kde-passwordManagerHint\" "
-"MIME turi bilan belgilaydi."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:86
+#, kde-format
+msgid "Original Size (No Scaling)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:91
+#, fuzzy, kde-format
+#| msgid "Small (1280x720)"
+msgid "Small (1280×720)"
+msgstr "Kiçik (1280x720)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:96
+#, fuzzy, kde-format
+#| msgid "Medium (1600x900)"
+msgid "Medium (1600×900)"
+msgstr "Örta (1600x900)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:101
+#, fuzzy, kde-format
+#| msgid "Large (1920x1080)"
+msgid "Large (1920×1080)"
+msgstr "Katta (1920x1080)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:111
+#, fuzzy, kde-format
+#| msgid "Custom Resolution (…)"
+msgid "Custom Size (…)"
+msgstr "Ixtiyoriy aniqlik (…)"
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
+#: vnc/vncpreferences.ui:147
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop width. Only editable when Custom Resolution is selected "
+#| "above."
+msgid "Target scaled width in pixels when Custom Size is selected above."
+msgstr ""
+"Ixtiyoriy iş stoli eni. Faqat yuqorida Ixtiyoriy aniqlik tanlangandagina "
+"tahrirlaş mumkin."
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
+#: vnc/vncpreferences.ui:176
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop height. Only editable when Custom Resolution is selected "
+#| "above."
+msgid "Target scaled height in pixels when Custom Size is selected above."
+msgstr ""
+"Ixtiyoriy iş stoli böyi. Faqat yuqorida Ixtiyoriy aniqlik tanlangandagina "
+"tahrirlaş mumkin."
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:236
+#, kde-format
+msgid ""
+"Color depth requested from the VNC server. Automatic uses 24-bit color for "
+"High, Medium, and Custom quality, and 8-bit color for Low quality."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:240
+#, kde-format
+msgid "Automatic (Match Quality)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:245
+#, fuzzy, kde-format
+#| msgid "True Color (24 Bit)"
+msgid "True Color (24-bit)"
+msgstr "Haqiqiy rang (24 bit)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:250
+#, fuzzy, kde-format
+#| msgid "High Color (16 Bit)"
+msgid "High Color (16-bit)"
+msgstr "Yuqori rang (16 bit)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:255
+#, fuzzy, kde-format
+#| msgid "Low Color (8 Bit)"
+msgid "Low Color (8-bit, 256 colors)"
+msgstr "Past rang (8 bit)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, inputTab)
+#: vnc/vncpreferences.ui:264
+#, kde-format
+msgid "Input"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
-#: vnc/vncpreferences.ui:242
-#, kde-format
-msgid "Scroll &multiplier:"
+#: vnc/vncpreferences.ui:270
+#, fuzzy, kde-format
+#| msgid "Scroll &multiplier:"
+msgid "Scroll m&ultiplier:"
 msgstr "Aylantiriş &köpaytirgiçi:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:252
+#: vnc/vncpreferences.ui:283
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
@@ -3864,7 +3917,7 @@ msgstr ""
 "yuboriladigan aylantiriş hodisalari soni."
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:255
+#: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel "
@@ -3875,68 +3928,145 @@ msgstr ""
 "yuboriladigan aylantiriş hodisalari soni. Agar aylantiriş juda sekin bölsa, "
 "masalan macOS Ekran Ulaşiş bilan, buni oşiring."
 
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:299
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
+#: vnc/vncpreferences.ui:289
 #, kde-format
-msgid "Connection &type:"
-msgstr "Ulaniş &turi:"
+msgid "×"
+msgstr ""
 
+#. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
+#: vnc/vncpreferences.ui:305
+#, fuzzy, kde-format
+#| msgid "Clipboard Sharing"
+msgid "Clipboard:"
+msgstr "Vaqtinçalik xotirani ulaşiş"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:318
+#, fuzzy, kde-format
+#| msgid ""
+#| "Don't copy passwords from supported password managers to remote hosts"
+msgid "&Block passwords from password managers"
+msgstr ""
+"Qöllab-quvvatlanadigan parol menejerlaridan parollarni masofaviy xostlarga "
+"nusxalamaslik"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:321
+#, fuzzy, kde-format
+#| msgid ""
+#| "Supported password managers (like KeePassXC) mark copied passwords with "
+#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
+#| "filtering."
+msgid ""
+"Supported password managers (like KeePassXC) mark copied passwords with the "
+"MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
+"them to the remote clipboard."
+msgstr ""
+"Qöllab-quvvatlanadigan parol menejerlari (masalan, KeePassXC) nusxalangan "
+"parollarni filtrlaş uçun işlatiladigan qöşimça \"x-kde-passwordManagerHint\" "
+"MIME turi bilan belgilaydi."
+
+#. i18n: ectx: property (text), widget (QLabel, qualityLabel)
+#: vnc/vncpreferences.ui:335
+#, kde-format
+msgid "&Quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:315
+#: vnc/vncpreferences.ui:360 vnc/vncpreferences.ui:363
 #, kde-format
 msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
+"Select a preset for compression and JPEG settings, or adjust the individual "
+"controls below for a custom configuration."
 msgstr ""
-"Ulanişingiz unumdorligini belgilaş uçun bundan foydalaning. Eng zaif böğin "
-"tezligini tanlaşingiz kerakligini unutmang — yuqori tezlikdagi ulanişingiz "
-"bölsa ham, agar masofaviy kompyuter sekin modemdan foydalansa, bu yordam "
-"bermaydi. Sekin aloqada juda yuqori sifat darajasini tanlaş javob beriş "
-"vaqtini sekinlaştiradi. Pastroq sifatni tanlaş yuqori tezlikdagi ulanişlarda "
-"keçikişlarni oşiradi va ayniqsa 'Past sifat' rejimida tasvir sifatining "
-"pasayişiga olib keladi."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:319
+#: vnc/vncpreferences.ui:370
 #, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "Yuqori sifat (LAN, töğridan-töğri ulaniş)"
+msgid "High (Lossless)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:324
+#: vnc/vncpreferences.ui:375
 #, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Örta sifat (DSL, Kabel, tez Internet)"
+msgid "Medium (Balanced)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:329
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "Past sifat (Modem, ISDN, sekin Internet)"
+#: vnc/vncpreferences.ui:380
+#, fuzzy, kde-format
+#| msgid "New Connection"
+msgid "Low (Slow Connection)"
+msgstr "Yangi ulaniş"
 
-#: vnc/vncview.cpp:301
+#. i18n: ectx: property (text), widget (QLabel, compressionLabel)
+#: vnc/vncpreferences.ui:393
+#, fuzzy, kde-format
+#| msgid "Session:"
+msgid "Com&pression:"
+msgstr "Seans:"
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
+#: vnc/vncpreferences.ui:421
+#, kde-format
+msgid ""
+"Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegLabel)
+#: vnc/vncpreferences.ui:462
+#, kde-format
+msgid "JPEG:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:475
+#, kde-format
+msgid "&Allow JPEG compression"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:478
+#, kde-format
+msgid ""
+"Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
+"connections."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
+#: vnc/vncpreferences.ui:488
+#, kde-format
+msgid "&JPEG quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
+#: vnc/vncpreferences.ui:516
+#, kde-format
+msgid ""
+"JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
+"highest quality)."
+msgstr ""
+
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Tizimga kiriş uçun parol talab qilinadi."
 
-#: vnc/vncview.cpp:301
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Autentifikatsiya amalga oşmadi. Qaytadan urinib köring."
 
-#: vnc/vncview.cpp:365
+#: vnc/vncview.cpp:376
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "Juda köp autentifikatsiya urinişlari tufayli VNC autentifikatsiyasi amalga "
 "oşmadi."
 
-#: vnc/vncview.cpp:368
+#: vnc/vncview.cpp:379
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3946,13 +4076,13 @@ msgstr ""
 "Bir neça daqiqa kuting. Server bir neçta muvaffaqiyatsiz urinişdan söng "
 "kirişlarni biroz vaqtga bloklaydi."
 
-#: vnc/vncview.cpp:369
+#: vnc/vncview.cpp:380
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Söngra qayta ulaning va parolni ehtiyotkorlik bilan kiriting."
 
-#: vnc/vncview.cpp:375
+#: vnc/vncview.cpp:386
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3960,12 +4090,14 @@ msgid ""
 msgstr ""
 "Server KRDC qöllab-quvvatlamaydigan autentifikatsiya usulini talab qiladi."
 
-#: vnc/vncview.cpp:377
-#, kde-format
+#: vnc/vncview.cpp:388
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "Configure the VNC server to use standard VNC password authentication, or "
+#| "connect through an SSH tunnel."
 msgctxt "@info"
-msgid ""
-"Configure the VNC server to use standard VNC password authentication, or "
-"connect through an SSH tunnel."
+msgid "Configure the VNC server to use VNC password authentication."
 msgstr ""
 "VNC serverini standart VNC parol autentifikatsiyasidan foydalaniş uçun "
 "sozlang yoki SSH tunneli orqali ulaning."
@@ -3988,6 +4120,53 @@ msgid ""
 msgstr ""
 "<html>Bu yerga manzilni kiriting.<br /><i>Masalan: vncserver:1 (xost:port / "
 "ekran)</i></html>"
+
+#~ msgid "Scale to Size:"
+#~ msgstr "Ölçamga miqyoslaş:"
+
+#~ msgid "Minimal (640x480)"
+#~ msgstr "Minimal (640x480)"
+
+#~ msgid "Small (800x600)"
+#~ msgstr "Kiçik (800x600)"
+
+#~ msgid "Normal (1024x768)"
+#~ msgstr "Oddiy (1024x768)"
+
+#~ msgid "Large (1280x1024)"
+#~ msgstr "Katta (1280x1024)"
+
+#~ msgid "Very Large (1600x1200)"
+#~ msgstr "Juda katta (1600x1200)"
+
+#~ msgid "Connection &type:"
+#~ msgstr "Ulaniş &turi:"
+
+#~ msgid ""
+#~ "Use this to specify the performance of your connection. Note that you "
+#~ "should select the speed of the weakest link - even if you have a high "
+#~ "speed connection, it will not help you if the remote computer uses a slow "
+#~ "modem. Choosing a level of quality that is too high on a slow link will "
+#~ "cause slower response times. Choosing a lower quality will increase "
+#~ "latencies in high speed connections and results in lower image quality, "
+#~ "especially in 'Low Quality' mode."
+#~ msgstr ""
+#~ "Ulanişingiz unumdorligini belgilaş uçun bundan foydalaning. Eng zaif "
+#~ "böğin tezligini tanlaşingiz kerakligini unutmang — yuqori tezlikdagi "
+#~ "ulanişingiz bölsa ham, agar masofaviy kompyuter sekin modemdan "
+#~ "foydalansa, bu yordam bermaydi. Sekin aloqada juda yuqori sifat "
+#~ "darajasini tanlaş javob beriş vaqtini sekinlaştiradi. Pastroq sifatni "
+#~ "tanlaş yuqori tezlikdagi ulanişlarda keçikişlarni oşiradi va ayniqsa "
+#~ "'Past sifat' rejimida tasvir sifatining pasayişiga olib keladi."
+
+#~ msgid "High Quality (LAN, direct connection)"
+#~ msgstr "Yuqori sifat (LAN, töğridan-töğri ulaniş)"
+
+#~ msgid "Medium Quality (DSL, Cable, fast Internet)"
+#~ msgstr "Örta sifat (DSL, Kabel, tez Internet)"
+
+#~ msgid "Low Quality (Modem, ISDN, slow Internet)"
+#~ msgstr "Past sifat (Modem, ISDN, sekin Internet)"
 
 #~ msgid "Disconnected: %1."
 #~ msgstr "Uzildi: %1."
@@ -4091,9 +4270,6 @@ msgstr ""
 
 #~ msgid "Scale"
 #~ msgstr "Masştablaş"
-
-#~ msgid "Scaling Factor"
-#~ msgstr "Miqyoslaş omili"
 
 #~ msgid "Switch to Window Mode"
 #~ msgstr "Oyna rejimiga ötiş"

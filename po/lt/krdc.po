@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 00:59+0000\n"
+"POT-Creation-Date: 2026-12-20 01:00+0000\n"
 "PO-Revision-Date: 2026-12-17 01:57+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -265,13 +265,13 @@ msgstr "&Konfigūruoti…"
 msgid "&Remove"
 msgstr "Ša&linti"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:729 mainwindow.cpp:1542
-#: mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:749 mainwindow.cpp:1564
+#: mainwindow.cpp:1580
 #, kde-format
 msgid "Unusable URL"
 msgstr "Netinkamas naudoti URL"
 
-#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1558
+#: config/hostpreferenceslist.cpp:99 mainwindow.cpp:1580
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Nepavyko apdoroti pasirinkto mazgo."
@@ -1097,7 +1097,7 @@ msgstr ""
 "Turėkite omenyje, kad gali būti, jog nuostatos bus pritaikytos tik kitą "
 "kartą jungiantis prie šio mazgo."
 
-#: core/hostpreferences.cpp:341 mainwindow.cpp:2403
+#: core/hostpreferences.cpp:341 mainwindow.cpp:2423
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
@@ -1163,13 +1163,13 @@ msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
 
-#: core/remoteview.cpp:1069
+#: core/remoteview.cpp:1070
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr ""
 
-#: core/remoteview.cpp:1074
+#: core/remoteview.cpp:1075
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1178,7 +1178,7 @@ msgid ""
 "Fingerprint: %3"
 msgstr ""
 
-#: core/remoteview.cpp:1076
+#: core/remoteview.cpp:1077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1187,7 +1187,7 @@ msgid ""
 "connecting."
 msgstr ""
 
-#: core/remoteview.cpp:1078
+#: core/remoteview.cpp:1079
 #, fuzzy, kde-format
 #| msgctxt ""
 #| "Header of the connections list, the last time this connection was "
@@ -1197,36 +1197,36 @@ msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr "Paskutinis prisijungimas"
 
-#: core/remoteview.cpp:1114
+#: core/remoteview.cpp:1115
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Įveskite SSH slaptažodį."
 
-#: core/remoteview.cpp:1135
+#: core/remoteview.cpp:1136
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Nepavyko paruošti SSH tunelio prievade %1."
 
-#: core/remoteview.cpp:1138
+#: core/remoteview.cpp:1139
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "SSH serveris nepasiekiamas"
 
-#: core/remoteview.cpp:1139
+#: core/remoteview.cpp:1140
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "SSH serveris nepriėmė ryšio prievade %1."
 
-#: core/remoteview.cpp:1141
+#: core/remoteview.cpp:1142
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Įsitikinkite, kad SSH serveris veikia ir klausosi prievado %1."
 
-#: core/remoteview.cpp:1142
+#: core/remoteview.cpp:1143
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1234,31 +1234,31 @@ msgid ""
 msgstr ""
 "Patikrinkite mazgo pavadinimą ir ar kompiuteris pasiekiamas iš šio tinklo."
 
-#: core/remoteview.cpp:1143
+#: core/remoteview.cpp:1144
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Patikrinkite, ar jokia užkarda neblokuoja SSH ryšių."
 
-#: core/remoteview.cpp:1147
+#: core/remoteview.cpp:1148
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "SSH prisijungimas patyrė nesėkmę"
 
-#: core/remoteview.cpp:1148
+#: core/remoteview.cpp:1149
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "SSH serveris nepriėmė prisijungimo prie kompiuterio."
 
-#: core/remoteview.cpp:1149
+#: core/remoteview.cpp:1150
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "SSH serveris nepriėmė prisijungimo, skirto „%1“."
 
-#: core/remoteview.cpp:1151
+#: core/remoteview.cpp:1152
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1266,7 +1266,7 @@ msgstr ""
 "Patikrinkite mazgo nuostatose SSH naudotojo vardą, o taip pat patikrinkite "
 "slaptažodį."
 
-#: core/remoteview.cpp:1152
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1277,7 +1277,7 @@ msgstr ""
 "naudodami ssh-add ir įsitikinkite, kad serveryje jam suteiktos prieigos "
 "teisės."
 
-#: core/remoteview.cpp:1153
+#: core/remoteview.cpp:1154
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1286,7 +1286,7 @@ msgstr ""
 "Jei SSH serveris neleidžia prisijungimo prie kompiuterio paskyros naudojant "
 "slaptažodį, tada nusistatykite ir paruoškite tapatybės nustatymą raktu."
 
-#: core/remoteview.cpp:1157
+#: core/remoteview.cpp:1158
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
@@ -1294,7 +1294,7 @@ msgstr ""
 "Šiame kompiuteryje nepavyko atverti jokio laisvo vietinio prievado, skirto "
 "tuneliui."
 
-#: core/remoteview.cpp:1159
+#: core/remoteview.cpp:1160
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1304,14 +1304,14 @@ msgstr ""
 "Užverkite kitas programas, atveriančias daug tinklo ryšių, o tada bandykite "
 "dar kartą."
 
-#: core/remoteview.cpp:1164
+#: core/remoteview.cpp:1165
 #, fuzzy, kde-format
 #| msgid "Host key verification failed"
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "Nepavyko patikrinti kompiuterio rakto."
 
-#: core/remoteview.cpp:1167
+#: core/remoteview.cpp:1168
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid ""
@@ -1605,8 +1605,8 @@ msgstr "Prisijungimas"
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE nuotolinio darbalaukio kliento programa paleista"
 
-#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2359
-#: mainwindow.cpp:2463
+#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2382
+#: mainwindow.cpp:2483
 #, kde-format
 msgid "New Connection"
 msgstr "Naujas ryšys"
@@ -1693,7 +1693,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "Čia galite nurodyti nutolusio darbastalio aplinką."
 
-#: mainwindow.cpp:450 mainwindow.cpp:2031
+#: mainwindow.cpp:450 mainwindow.cpp:2053
 #, kde-format
 msgid "Disconnect"
 msgstr "Atsijungti"
@@ -1770,7 +1770,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "Siųsti %1"
 
-#: mainwindow.cpp:547 mainwindow.cpp:2068
+#: mainwindow.cpp:547 mainwindow.cpp:2090
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
@@ -1792,7 +1792,7 @@ msgstr "Taisyti mazgo nuostatas…"
 msgid "Bookmarks"
 msgstr "Žymelės"
 
-#: mainwindow.cpp:686
+#: mainwindow.cpp:706
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1801,12 +1801,12 @@ msgstr ""
 "Nepavyko įkelti ryšio duomenų iš „%1“.\n"
 "Gali būti, kad failas yra pažeistas arba tokio formato, kurio KRDC nepalaiko."
 
-#: mainwindow.cpp:687
+#: mainwindow.cpp:707
 #, kde-format
 msgid "Load failed"
 msgstr "Nepavyko įkelti"
 
-#: mainwindow.cpp:694
+#: mainwindow.cpp:714
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1818,12 +1818,12 @@ msgstr ""
 "Naudokite tokią formą [naudotojo_vardas@]mazgas[:prievadas], pavyzdžiui, "
 "naudotojas@192.168.1.10:5900"
 
-#: mainwindow.cpp:696
+#: mainwindow.cpp:716
 #, kde-format
 msgid "Malformed URL"
 msgstr "Netaisyklingas URL"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:748
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1832,7 +1832,7 @@ msgstr ""
 "Joks įdiegtas įskiepis negali apdoroti „%1“ protokolo.\n"
 "Palaikomi protokolai: %2"
 
-#: mainwindow.cpp:780
+#: mainwindow.cpp:800
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1846,55 +1846,55 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:1001
+#: mainwindow.cpp:1023
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Jungiamasi prie %1"
 
-#: mainwindow.cpp:1005
+#: mainwindow.cpp:1027
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Nustatoma tapatybė ties %1"
 
-#: mainwindow.cpp:1009
+#: mainwindow.cpp:1031
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Ruošiamasi prisijungti prie %1"
 
-#: mainwindow.cpp:1013
+#: mainwindow.cpp:1035
 #, kde-format
 msgid "Connected to %1"
 msgstr "Prisijungta prie %1"
 
-#: mainwindow.cpp:1049
+#: mainwindow.cpp:1071
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Ekrano kopija nukopijuota į iškarpinę."
 
-#: mainwindow.cpp:1156
+#: mainwindow.cpp:1178
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Išjungti viso ekrano veikseną"
 
-#: mainwindow.cpp:1157
+#: mainwindow.cpp:1179
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Išjungti viso ekrano veikseną"
 
-#: mainwindow.cpp:1160
+#: mainwindow.cpp:1182
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Viso ekrano veiksena"
 
-#: mainwindow.cpp:1161
+#: mainwindow.cpp:1183
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Visas ekranas"
 
-#: mainwindow.cpp:1272
+#: mainwindow.cpp:1294
 #, fuzzy, kde-format
 #| msgid ""
 #| "A folder on this computer that the remote computer can read and write."
@@ -1904,7 +1904,7 @@ msgstr ""
 "Šiame kompiuteryje esantis aplankas, kurį nuotolinis kompiuteris galės "
 "skaityti ir į kurį galės rašyti."
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1296
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1912,7 +1912,7 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1282
+#: mainwindow.cpp:1304
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1922,7 +1922,7 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1289
+#: mainwindow.cpp:1311
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1932,7 +1932,7 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1313
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1943,25 +1943,25 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1542
+#: mainwindow.cpp:1564
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Šio tipo ryšys negali apdoroti įvesto adreso."
 
-#: mainwindow.cpp:1594
+#: mainwindow.cpp:1616
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Prisijungti"
 
-#: mainwindow.cpp:1595
+#: mainwindow.cpp:1617
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Pe&rvadinti…"
 
-#: mainwindow.cpp:1597 mainwindow.cpp:1781
+#: mainwindow.cpp:1619 mainwindow.cpp:1803
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
@@ -1969,151 +1969,151 @@ msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Taisyti mazgo nuostatas…"
 
-#: mainwindow.cpp:1600
+#: mainwindow.cpp:1622
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1604
+#: mainwindow.cpp:1626
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "&Ištrinti"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1"
 msgstr "Pervadinti %1"
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1642
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Pervadinti %1 į"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Ar tikrai norite ištrinti %1?"
 
-#: mainwindow.cpp:1629
+#: mainwindow.cpp:1651
 #, kde-format
 msgid "Delete %1"
 msgstr "Ištrinti %1"
 
-#: mainwindow.cpp:1638
+#: mainwindow.cpp:1660
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "Rikiuoti &pagal"
 
-#: mainwindow.cpp:1656
+#: mainwindow.cpp:1678
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1662
+#: mainwindow.cpp:1684
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1778
+#: mainwindow.cpp:1800
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Pridėti žymelę"
 
-#: mainwindow.cpp:1798
+#: mainwindow.cpp:1820
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Perkelti kortelę &pirmyn"
 
-#: mainwindow.cpp:1799
+#: mainwindow.cpp:1821
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Perkelti kortelę a&tgal"
 
-#: mainwindow.cpp:1801
+#: mainwindow.cpp:1823
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&Užverti kortelę"
 
-#: mainwindow.cpp:1857
+#: mainwindow.cpp:1879
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:1858
+#: mainwindow.cpp:1880
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:1931
+#: mainwindow.cpp:1953
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Filtras"
 
-#: mainwindow.cpp:1932
+#: mainwindow.cpp:1954
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1934
+#: mainwindow.cpp:1956
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Mastelis: %1"
 
-#: mainwindow.cpp:1949
+#: mainwindow.cpp:1971
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1956
+#: mainwindow.cpp:1978
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1984
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Prisijungimas"
 
-#: mainwindow.cpp:2034
+#: mainwindow.cpp:2056
 #, kde-format
 msgid "Close Tab"
 msgstr "Užverti kortelę"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2086
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2066
+#: mainwindow.cpp:2088
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Kopijuoti ekrano kopiją į iškarpinę"
 
-#: mainwindow.cpp:2071
+#: mainwindow.cpp:2093
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2121,7 +2121,7 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:2083
+#: mainwindow.cpp:2105
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -2133,13 +2133,13 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:2106
+#: mainwindow.cpp:2128
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2136
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2153,7 +2153,7 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:2122
+#: mainwindow.cpp:2144
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2163,47 +2163,47 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-#: mainwindow.cpp:2130
+#: mainwindow.cpp:2152
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:2131
+#: mainwindow.cpp:2153
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Tipas"
 
-#: mainwindow.cpp:2214
+#: mainwindow.cpp:2237
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Ar tikrai norite išjungti KDE nuotolinio darbalaukio kliento programą?"
 
-#: mainwindow.cpp:2215
+#: mainwindow.cpp:2238
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Patvirtinti išjungimą"
 
-#: mainwindow.cpp:2383
+#: mainwindow.cpp:2406
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Prisijungti &prie:"
 
-#: mainwindow.cpp:2385
+#: mainwindow.cpp:2408
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protokolas"
 
-#: mainwindow.cpp:2390
+#: mainwindow.cpp:2413
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Rašykite čia, norėdami prisijungti prie adreso ir filtruoti sąrašą."
 
-#: mainwindow.cpp:2401
+#: mainwindow.cpp:2421
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2212,37 +2212,37 @@ msgstr ""
 "Čia įveskite IP arba DNS vardą. Išvalykite eilutę norėdami gauti "
 "prisijungimo metodų sąrašą."
 
-#: mainwindow.cpp:2404
+#: mainwindow.cpp:2424
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Prisijungti prie adreso"
 
-#: mainwindow.cpp:2496
+#: mainwindow.cpp:2516
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:2524
+#: mainwindow.cpp:2544
 #, kde-format
 msgid "Filter"
 msgstr "Filtras"
 
-#: mainwindow.cpp:2525
+#: mainwindow.cpp:2545
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:2592
+#: mainwindow.cpp:2612
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 "Gali būti, kad nuotolinis kompiuteris išsijungė arba pasileido iš naujo."
 
-#: mainwindow.cpp:2596
+#: mainwindow.cpp:2616
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2251,7 +2251,7 @@ msgstr "Užbaigtas dar neprasidėjus seansui"
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #. i18n: ectx: property (text), widget (QLabel, displayHeading)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
-#: vnc/vncpreferences.ui:48
+#: vnc/vncpreferences.ui:33
 #, kde-format
 msgid "Display"
 msgstr "Rodyti"
@@ -2263,8 +2263,7 @@ msgid "Resolution:"
 msgstr "Skiriamoji geba:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (whatsThis), widget (KComboBox, resolutionComboBox)
-#: rdp/rdppreferences.ui:76 vnc/vncpreferences.ui:86
+#: rdp/rdppreferences.ui:76
 #, kde-format
 msgid ""
 "Here you can specify the resolution of the remote desktop. This resolution "
@@ -2298,17 +2297,15 @@ msgid "Current Window Size"
 msgstr "Dabartinis lango dydis"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
-#: vnc/vncpreferences.ui:118
+#: vnc/vncpreferences.ui:106
 #, kde-format
 msgid "Current Screen Resolution"
 msgstr "Dabartinė ekrano skiriamoji geba"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
-#: vnc/vncpreferences.ui:123
 #, kde-format
 msgid "Custom Resolution (…)"
 msgstr "Tinkinta skiriamoji geba (…)"
@@ -2321,14 +2318,13 @@ msgstr "Naudoti visų ekranų skiriamąją gebą"
 
 #. i18n: ectx: property (text), widget (QLabel, widthLabel)
 #: rdp/rdppreferences.ui:136 spice/spicepreferences.ui:141
-#: vnc/vncpreferences.ui:146
+#: vnc/vncpreferences.ui:134
 #, kde-format
 msgid "&Width:"
 msgstr "&Plotis:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: rdp/rdppreferences.ui:149 vnc/vncpreferences.ui:159
+#: rdp/rdppreferences.ui:149
 #, kde-format
 msgid ""
 "This is the width of the remote desktop. You can only change this value "
@@ -2340,14 +2336,13 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, heightLabel)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:167
-#: vnc/vncpreferences.ui:172
+#: vnc/vncpreferences.ui:163
 #, kde-format
 msgid "H&eight:"
 msgstr "&Aukštis:"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: rdp/rdppreferences.ui:175 vnc/vncpreferences.ui:185
+#: rdp/rdppreferences.ui:175
 #, kde-format
 msgid ""
 "This is the height of the remote desktop. You can only change this value "
@@ -2386,7 +2381,8 @@ msgid "Do not scale"
 msgstr "Nekeisti mastelio"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:254
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: rdp/rdppreferences.ui:254 vnc/vncpreferences.ui:385
 #, kde-format
 msgid "Custom"
 msgstr "Tinkintas"
@@ -2447,7 +2443,7 @@ msgid "Disable All Acceleration"
 msgstr "Išjungti visą spartinimą"
 
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:378
+#: rdp/rdppreferences.ui:378 vnc/vncpreferences.ui:211
 #, kde-format
 msgid "Color &depth:"
 msgstr "Spalvų &skaičius:"
@@ -2486,7 +2482,6 @@ msgstr "Mažai spalvų (8 bitų)"
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
 #: rdp/rdppreferences.ui:433 spice/spicepreferences.ui:230
-#: vnc/vncpreferences.ui:225
 #, kde-format
 msgid "Local Resources"
 msgstr "Vietiniai ištekliai"
@@ -2782,7 +2777,7 @@ msgid "Shared smartcard:"
 msgstr "Bendrinama lustinė kortelė:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:752
+#: rdp/rdppreferences.ui:752 vnc/vncpreferences.ui:329
 #, kde-format
 msgid "Connection"
 msgstr "Prisijungimas"
@@ -3079,7 +3074,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1424
+#: rdp/rdpsession.cpp:1425
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3281,7 +3276,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Prisijunkite prie domeno tinklo ar VPN."
 
-#: rdp/rdpview.cpp:559 spice/spiceview.cpp:972 vnc/vncview.cpp:346
+#: rdp/rdpview.cpp:559 spice/spiceview.cpp:975 vnc/vncview.cpp:357
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3752,24 +3747,24 @@ msgid "Play audio from the remote host on this machine."
 msgstr "Atkurti šiame kompiuteryje garsą iš nuotolinio mazgo."
 
 #. i18n: ectx: property (text), widget (QLabel, networkHeading)
-#: spice/spicepreferences.ui:283 vnc/vncpreferences.ui:292
+#: spice/spicepreferences.ui:283
 #, kde-format
 msgid "Network"
 msgstr "Tinklas"
 
-#: spice/spiceview.cpp:90
+#: spice/spiceview.cpp:92
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr "Šiam ryšiui reikia jo ryšio failo."
 
-#: spice/spiceview.cpp:91
+#: spice/spiceview.cpp:93
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Atverti šiai virtualiai mašinai naują .vv failą."
 
-#: spice/spiceview.cpp:891
+#: spice/spiceview.cpp:894
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3779,18 +3774,18 @@ msgstr ""
 "Serveris atmetė ryšio faile esantį slaptažodį, kuris, galimai, nebegalioja. "
 "Atverkite naują failą arba įveskite slaptažodį."
 
-#: spice/spiceview.cpp:893
+#: spice/spiceview.cpp:896
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Norint prisijungti prie <b>%1</b>, reikia nustatyti tapatybę."
 
-#: spice/spiceview.cpp:963
+#: spice/spiceview.cpp:966
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS išankstinis suderinimas patyrė nesėkmę."
 
-#: spice/spiceview.cpp:964
+#: spice/spiceview.cpp:967
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3800,13 +3795,13 @@ msgstr ""
 "Patikrinkite, ar serveris atskirame prievade priima tik TLS ir, ar jo "
 "liudijimas yra patikimas."
 
-#: spice/spiceview.cpp:967
+#: spice/spiceview.cpp:970
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Serveris atmetė SPICE ryšį."
 
-#: spice/spiceview.cpp:968
+#: spice/spiceview.cpp:971
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3816,7 +3811,7 @@ msgstr ""
 "Patikrinkite, ar šis prievadas priklauso SPICE serveriui, naudojančiam "
 "suderinamą protokolo versiją."
 
-#: spice/spiceview.cpp:978
+#: spice/spiceview.cpp:981
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3859,70 +3854,128 @@ msgid ""
 msgstr ""
 "<html>Įrašykite adresą.<br /><i>Pavyzdys: spice://manomazgas:5900</i></html>"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_Scaling)
-#: vnc/vncpreferences.ui:55
-#, kde-format
-msgid "Scale to Size:"
-msgstr "Keisti į dydį:"
+#. i18n: ectx: property (text), widget (QLabel, scalingLabel)
+#: vnc/vncpreferences.ui:39
+#, fuzzy, kde-format
+#| msgid "Scaling Factor"
+msgid "&Scaling:"
+msgstr "Mastelio keitimo veiksnys"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:93
-#, kde-format
-msgid "Minimal (640x480)"
-msgstr "Minimalus (640x480)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:98
-#, kde-format
-msgid "Small (800x600)"
-msgstr "Mažas (800x600)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:103
-#, kde-format
-msgid "Normal (1024x768)"
-msgstr "Normalus (1024x768)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:108
-#, kde-format
-msgid "Large (1280x1024)"
-msgstr "Didelis (1280x1024)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
-#: vnc/vncpreferences.ui:113
-#, kde-format
-msgid "Very Large (1600x1200)"
-msgstr "Labai didelis (1600x1200)"
-
-#. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:232
-#, kde-format
-msgid "Don't copy passwords from supported password managers to remote hosts"
-msgstr ""
-"Nekopijuoti į nuotolinius mazgus slaptažodžių iš palaikomų slaptažodžių "
-"tvarkytuvių"
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, dont_copy_passwords)
-#: vnc/vncpreferences.ui:235
+#. i18n: ectx: property (toolTip), widget (KComboBox, scalingComboBox)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:79 vnc/vncpreferences.ui:82
 #, kde-format
 msgid ""
-"Supported password managers (like KeePassXC) mark copied passwords with an "
-"additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-"filtering."
+"Choose whether to display the remote desktop at its original size or scale "
+"it to a target window size."
 msgstr ""
-"Palaikomos slaptažodžių tvarkytuvės (pavyzdžiui, KeePassXC) pažymi "
-"nukopijuotus slaptažodžius papildomu MIME tipu „x-kde-passwordManagerHint“, "
-"kuris yra naudojamas filtravimui."
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:86
+#, kde-format
+msgid "Original Size (No Scaling)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:91
+#, fuzzy, kde-format
+#| msgid "Small (1280x720)"
+msgid "Small (1280×720)"
+msgstr "Mažas (1280x720)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:96
+#, fuzzy, kde-format
+#| msgid "Medium (1600x900)"
+msgid "Medium (1600×900)"
+msgstr "Vidutinis (1600x900)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:101
+#, fuzzy, kde-format
+#| msgid "Large (1920x1080)"
+msgid "Large (1920×1080)"
+msgstr "Didelis (1920x1080)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
+#: vnc/vncpreferences.ui:111
+#, fuzzy, kde-format
+#| msgid "Custom Resolution (…)"
+msgid "Custom Size (…)"
+msgstr "Tinkinta skiriamoji geba (…)"
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
+#: vnc/vncpreferences.ui:147
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop width. Only editable when Custom Resolution is selected "
+#| "above."
+msgid "Target scaled width in pixels when Custom Size is selected above."
+msgstr ""
+"Tinkintas darbalaukio plotis. Prieinamas taisyti tik tada, kai aukščiau "
+"pasirinkta tinkinta skiriamoji geba."
+
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
+#: vnc/vncpreferences.ui:176
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop height. Only editable when Custom Resolution is selected "
+#| "above."
+msgid "Target scaled height in pixels when Custom Size is selected above."
+msgstr ""
+"Tinkintas darbalaukio aukštis. Prieinamas taisyti tik tada, kai aukščiau "
+"pasirinkta tinkinta skiriamoji geba."
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:236
+#, kde-format
+msgid ""
+"Color depth requested from the VNC server. Automatic uses 24-bit color for "
+"High, Medium, and Custom quality, and 8-bit color for Low quality."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:240
+#, kde-format
+msgid "Automatic (Match Quality)"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:245
+#, fuzzy, kde-format
+#| msgid "True Color (24 Bit)"
+msgid "True Color (24-bit)"
+msgstr "Tikros spalvos (24 bitų)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:250
+#, fuzzy, kde-format
+#| msgid "High Color (16 Bit)"
+msgid "High Color (16-bit)"
+msgstr "Daug spalvų (16 bitų)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
+#: vnc/vncpreferences.ui:255
+#, fuzzy, kde-format
+#| msgid "Low Color (8 Bit)"
+msgid "Low Color (8-bit, 256 colors)"
+msgstr "Mažai spalvų (8 bitų)"
+
+#. i18n: ectx: attribute (title), widget (QWidget, inputTab)
+#: vnc/vncpreferences.ui:264
+#, kde-format
+msgid "Input"
+msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
-#: vnc/vncpreferences.ui:242
-#, kde-format
-msgid "Scroll &multiplier:"
+#: vnc/vncpreferences.ui:270
+#, fuzzy, kde-format
+#| msgid "Scroll &multiplier:"
+msgid "Scroll m&ultiplier:"
 msgstr "Slinkimo &daugiklis:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:252
+#: vnc/vncpreferences.ui:283
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
@@ -3931,7 +3984,7 @@ msgstr ""
 "pelės ratuko žingsniu."
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:255
+#: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel "
@@ -3942,68 +3995,145 @@ msgstr ""
 "pelės ratuko žingsniu. Padidinkite šią reikšmę, jei slinkimas yra per lėtas, "
 "pavyzdžiui, kai naudojate macOS ekrano bendrinimo programą."
 
-#. i18n: ectx: property (text), widget (QLabel, connectionLabel)
-#: vnc/vncpreferences.ui:299
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
+#: vnc/vncpreferences.ui:289
 #, kde-format
-msgid "Connection &type:"
-msgstr "Ryšio &tipas:"
+msgid "×"
+msgstr ""
 
+#. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
+#: vnc/vncpreferences.ui:305
+#, fuzzy, kde-format
+#| msgid "Clipboard Sharing"
+msgid "Clipboard:"
+msgstr "Iškarpinės bendrinimas"
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:318
+#, fuzzy, kde-format
+#| msgid ""
+#| "Don't copy passwords from supported password managers to remote hosts"
+msgid "&Block passwords from password managers"
+msgstr ""
+"Nekopijuoti į nuotolinius mazgus slaptažodžių iš palaikomų slaptažodžių "
+"tvarkytuvių"
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
+#: vnc/vncpreferences.ui:321
+#, fuzzy, kde-format
+#| msgid ""
+#| "Supported password managers (like KeePassXC) mark copied passwords with "
+#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
+#| "filtering."
+msgid ""
+"Supported password managers (like KeePassXC) mark copied passwords with the "
+"MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
+"them to the remote clipboard."
+msgstr ""
+"Palaikomos slaptažodžių tvarkytuvės (pavyzdžiui, KeePassXC) pažymi "
+"nukopijuotus slaptažodžius papildomu MIME tipu „x-kde-passwordManagerHint“, "
+"kuris yra naudojamas filtravimui."
+
+#. i18n: ectx: property (text), widget (QLabel, qualityLabel)
+#: vnc/vncpreferences.ui:335
+#, kde-format
+msgid "&Quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:315
+#: vnc/vncpreferences.ui:360 vnc/vncpreferences.ui:363
 #, kde-format
 msgid ""
-"Use this to specify the performance of your connection. Note that you should "
-"select the speed of the weakest link - even if you have a high speed "
-"connection, it will not help you if the remote computer uses a slow modem. "
-"Choosing a level of quality that is too high on a slow link will cause "
-"slower response times. Choosing a lower quality will increase latencies in "
-"high speed connections and results in lower image quality, especially in "
-"'Low Quality' mode."
+"Select a preset for compression and JPEG settings, or adjust the individual "
+"controls below for a custom configuration."
 msgstr ""
-"Parinkite ryšio spartos kokybę. Atkreipkite dėmesį, kad reikia nurodyti "
-"silpniausios grandies ryšio spartą. Net jei jūsų ryšys labai spartus, tačiau "
-"kitas kompiuteris ryšiui naudoja lėtą modemą, reikia nurodyti lėto ryšio "
-"kokybę. Parinkus pernelyg aukštą ryšio kokybės lygį esant prastam ryšiui, "
-"dirbant bus jaučiamos didelės pauzės. Parinkus pernelyg žemą kokybės lygį "
-"bus pastebimas duomenų perdavimo vėlavimas ir vaizdas bus prastos kokybės, "
-"ypač jei parinkote „Žemos kokybės“ lygį."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:319
+#: vnc/vncpreferences.ui:370
 #, kde-format
-msgid "High Quality (LAN, direct connection)"
-msgstr "Aukšta kokybė (vietinis tinklas, tiesioginis ryšys)"
+msgid "High (Lossless)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:324
+#: vnc/vncpreferences.ui:375
 #, kde-format
-msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Vidutinė kokybė (DSL, kabelis, greitas internetas)"
+msgid "Medium (Balanced)"
+msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:329
-#, kde-format
-msgid "Low Quality (Modem, ISDN, slow Internet)"
-msgstr "Žema kokybė (modemas, ISDN, lėtas internetas)"
+#: vnc/vncpreferences.ui:380
+#, fuzzy, kde-format
+#| msgid "New Connection"
+msgid "Low (Slow Connection)"
+msgstr "Naujas ryšys"
 
-#: vnc/vncview.cpp:301
+#. i18n: ectx: property (text), widget (QLabel, compressionLabel)
+#: vnc/vncpreferences.ui:393
+#, fuzzy, kde-format
+#| msgid "Session:"
+msgid "Com&pression:"
+msgstr "Seansas:"
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
+#: vnc/vncpreferences.ui:421
+#, kde-format
+msgid ""
+"Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegLabel)
+#: vnc/vncpreferences.ui:462
+#, kde-format
+msgid "JPEG:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:475
+#, kde-format
+msgid "&Allow JPEG compression"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
+#: vnc/vncpreferences.ui:478
+#, kde-format
+msgid ""
+"Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
+"connections."
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
+#: vnc/vncpreferences.ui:488
+#, kde-format
+msgid "&JPEG quality:"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
+#: vnc/vncpreferences.ui:516
+#, kde-format
+msgid ""
+"JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
+"highest quality)."
+msgstr ""
+
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Norint gauti prieigą prie kompiuterio, reikia nurodyti slaptažodį."
 
-#: vnc/vncview.cpp:301
+#: vnc/vncview.cpp:312
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Tapatybės nustatymas patyrė nesėkmę. Bandykite dar kartą."
 
-#: vnc/vncview.cpp:365
+#: vnc/vncview.cpp:376
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "VNC tapatybės patvirtinimas patyrė nesėkmę dėl per daug bandymų nustatyti "
 "tapatybę."
 
-#: vnc/vncview.cpp:368
+#: vnc/vncview.cpp:379
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -4013,25 +4143,27 @@ msgstr ""
 "Palaukite kelias minutes. Serveris po keleto nesėkmingų bandymų tam tikrą "
 "laiką blokuoja prisijungimus prie kompiuterio paskyros."
 
-#: vnc/vncview.cpp:369
+#: vnc/vncview.cpp:380
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Tada prisijunkite dar kartą ir atidžiai įveskite slaptažodį."
 
-#: vnc/vncview.cpp:375
+#: vnc/vncview.cpp:386
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Serveris reikalauja tapatybės nustatymo metodo, kurio KRDC nepalaiko."
 
-#: vnc/vncview.cpp:377
-#, kde-format
+#: vnc/vncview.cpp:388
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid ""
+#| "Configure the VNC server to use standard VNC password authentication, or "
+#| "connect through an SSH tunnel."
 msgctxt "@info"
-msgid ""
-"Configure the VNC server to use standard VNC password authentication, or "
-"connect through an SSH tunnel."
+msgid "Configure the VNC server to use VNC password authentication."
 msgstr ""
 "Sukonfigūruokite VNC serverį, kad naudotų standartinį VNC tapatybės "
 "nustatymą slaptažodžiu arba prisijunkite per SSH tunelį."
@@ -4054,6 +4186,53 @@ msgid ""
 msgstr ""
 "<html>Įrašykite adresą.<br /><i>Pavyzdys: vncserveris:1 (mazgas:prievadas / "
 "ekranas)</i></html>"
+
+#~ msgid "Scale to Size:"
+#~ msgstr "Keisti į dydį:"
+
+#~ msgid "Minimal (640x480)"
+#~ msgstr "Minimalus (640x480)"
+
+#~ msgid "Small (800x600)"
+#~ msgstr "Mažas (800x600)"
+
+#~ msgid "Normal (1024x768)"
+#~ msgstr "Normalus (1024x768)"
+
+#~ msgid "Large (1280x1024)"
+#~ msgstr "Didelis (1280x1024)"
+
+#~ msgid "Very Large (1600x1200)"
+#~ msgstr "Labai didelis (1600x1200)"
+
+#~ msgid "Connection &type:"
+#~ msgstr "Ryšio &tipas:"
+
+#~ msgid ""
+#~ "Use this to specify the performance of your connection. Note that you "
+#~ "should select the speed of the weakest link - even if you have a high "
+#~ "speed connection, it will not help you if the remote computer uses a slow "
+#~ "modem. Choosing a level of quality that is too high on a slow link will "
+#~ "cause slower response times. Choosing a lower quality will increase "
+#~ "latencies in high speed connections and results in lower image quality, "
+#~ "especially in 'Low Quality' mode."
+#~ msgstr ""
+#~ "Parinkite ryšio spartos kokybę. Atkreipkite dėmesį, kad reikia nurodyti "
+#~ "silpniausios grandies ryšio spartą. Net jei jūsų ryšys labai spartus, "
+#~ "tačiau kitas kompiuteris ryšiui naudoja lėtą modemą, reikia nurodyti lėto "
+#~ "ryšio kokybę. Parinkus pernelyg aukštą ryšio kokybės lygį esant prastam "
+#~ "ryšiui, dirbant bus jaučiamos didelės pauzės. Parinkus pernelyg žemą "
+#~ "kokybės lygį bus pastebimas duomenų perdavimo vėlavimas ir vaizdas bus "
+#~ "prastos kokybės, ypač jei parinkote „Žemos kokybės“ lygį."
+
+#~ msgid "High Quality (LAN, direct connection)"
+#~ msgstr "Aukšta kokybė (vietinis tinklas, tiesioginis ryšys)"
+
+#~ msgid "Medium Quality (DSL, Cable, fast Internet)"
+#~ msgstr "Vidutinė kokybė (DSL, kabelis, greitas internetas)"
+
+#~ msgid "Low Quality (Modem, ISDN, slow Internet)"
+#~ msgstr "Žema kokybė (modemas, ISDN, lėtas internetas)"
 
 #~ msgid "Disconnected: %1."
 #~ msgstr "Atsijungta: %1."
@@ -4095,9 +4274,6 @@ msgstr ""
 
 #~ msgid "Scale"
 #~ msgstr "Keisti mastelį"
-
-#~ msgid "Scaling Factor"
-#~ msgstr "Mastelio keitimo veiksnys"
 
 #~ msgid "Window Mode"
 #~ msgstr "Lango veiksena"
