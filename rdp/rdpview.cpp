@@ -332,9 +332,9 @@ bool RdpView::askForLogin(bool savedPasswordRejected)
     setStatus(Authenticating);
 
     std::unique_ptr<KPasswordDialog> dialog;
-    dialog =
-        std::make_unique<KPasswordDialog>(nullptr, KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
-                                              | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    dialog = std::make_unique<KPasswordDialog>(nullptr,
+                                               KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
+                                                   | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
     initializePasswordDialog(*dialog);
     // Without its own user name, the gateway uses this login too.
     const bool sharedWithGateway = m_hostPreferences->useGateway() && m_hostPreferences->gatewayUsername().isEmpty();
@@ -384,8 +384,9 @@ void RdpView::onGatewayAuthRequested()
     m_enteredGatewayPassword.clear();
     setStatus(Authenticating);
 
-    KPasswordDialog dialog(nullptr, KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
-                                      | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    KPasswordDialog dialog(nullptr,
+                           KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
+                               | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
     initializePasswordDialog(dialog);
     dialog.setPrompt(i18nc("@label %1 is a server address", "Access to the gateway %1 requires a username and password.", m_hostPreferences->gatewayServer()));
     dialog.setUsername(m_session->gatewayUser());

@@ -35,8 +35,8 @@
 #include <KXMLGUIFactory>
 
 #include <QAbstractItemView>
-#include <QApplication>
 #include <QActionGroup>
+#include <QApplication>
 #include <QClipboard>
 #include <QContextMenuEvent>
 #include <QDockWidget>
@@ -74,9 +74,9 @@
 
 #include <algorithm>
 #include <array>
+#include <functional>
 #include <memory>
 #include <optional>
-#include <functional>
 #include <utility>
 
 namespace
@@ -181,11 +181,14 @@ protected:
 
         const QAction *action = button->defaultAction();
         const QString hostKey = RemoteView::hostKeyName();
-        const QString toolTip =
-            i18nc("@info:tooltip %1 is the tooltip of an action, %2 its shortcut", "%1 (%2)", action->toolTip(), action->shortcut().toString(QKeySequence::NativeText))
+        const QString toolTip = i18nc("@info:tooltip %1 is the tooltip of an action, %2 its shortcut",
+                                      "%1 (%2)",
+                                      action->toolTip(),
+                                      action->shortcut().toString(QKeySequence::NativeText))
             + QLatin1Char('\n')
-            + (hostKey.isEmpty() ? i18nc("@info:tooltip", "While the remote desktop has focus, the shortcut goes to it.")
-                                 : i18nc("@info:tooltip %1 is the name of a key, such as Right Ctrl", "While the remote desktop has focus, tap %1 first.", hostKey));
+            + (hostKey.isEmpty()
+                   ? i18nc("@info:tooltip", "While the remote desktop has focus, the shortcut goes to it.")
+                   : i18nc("@info:tooltip %1 is the name of a key, such as Right Ctrl", "While the remote desktop has focus, tap %1 first.", hostKey));
         QToolTip::showText(static_cast<QHelpEvent *>(event)->globalPos(), toolTip, button);
         return true;
     }
@@ -365,27 +368,24 @@ void MainWindow::setupActions()
         newConnectionPage(false);
     });
 
-    const auto addTabAction = [this](const QString &name, const QString &text, KStandardShortcut::StandardShortcut standard, QKeyCombination alternate, int offset) {
-        QAction *action = actionCollection()->addAction(name);
-        action->setText(text);
-        auto shortcuts = KStandardShortcut::shortcut(standard);
-        if (!shortcuts.contains(alternate)) {
-            shortcuts.append(alternate);
-        }
-        actionCollection()->setDefaultShortcuts(action, shortcuts);
-        connect(action, &QAction::triggered, this, [this, offset]() {
-            const int count = m_tabWidget->count();
-            if (count > 1) {
-                m_tabWidget->setCurrentIndex((m_tabWidget->currentIndex() + count + offset) % count);
+    const auto addTabAction =
+        [this](const QString &name, const QString &text, KStandardShortcut::StandardShortcut standard, QKeyCombination alternate, int offset) {
+            QAction *action = actionCollection()->addAction(name);
+            action->setText(text);
+            auto shortcuts = KStandardShortcut::shortcut(standard);
+            if (!shortcuts.contains(alternate)) {
+                shortcuts.append(alternate);
             }
-        });
-    };
+            actionCollection()->setDefaultShortcuts(action, shortcuts);
+            connect(action, &QAction::triggered, this, [this, offset]() {
+                const int count = m_tabWidget->count();
+                if (count > 1) {
+                    m_tabWidget->setCurrentIndex((m_tabWidget->currentIndex() + count + offset) % count);
+                }
+            });
+        };
     addTabAction(QStringLiteral("next_tab"), i18nc("@action", "Next Tab"), KStandardShortcut::TabNext, Qt::CTRL | Qt::Key_Tab, 1);
-    addTabAction(QStringLiteral("previous_tab"),
-                 i18nc("@action", "Previous Tab"),
-                 KStandardShortcut::TabPrev,
-                 Qt::CTRL | Qt::SHIFT | Qt::Key_Tab,
-                 -1);
+    addTabAction(QStringLiteral("previous_tab"), i18nc("@action", "Previous Tab"), KStandardShortcut::TabPrev, Qt::CTRL | Qt::SHIFT | Qt::Key_Tab, -1);
 
     // Register the focus shortcuts on the window so they work without menu items.
     const auto addAreaAction = [this](const QString &name, const QString &text, QKeyCombination shortcut, bool forward) {
@@ -533,7 +533,8 @@ void MainWindow::setupActions()
     m_sendKeysActions->addAction(sendKeysMenu);
     const auto addSendKeysAction = [this](KActionMenu *menu, const QString &name, QKeyCombination combination) {
         QAction *action = actionCollection()->addAction(name);
-        action->setText(i18nc("@action %1 is a key combination, such as Ctrl+Alt+Del", "Send %1", QKeySequence(combination).toString(QKeySequence::NativeText)));
+        action->setText(
+            i18nc("@action %1 is a key combination, such as Ctrl+Alt+Del", "Send %1", QKeySequence(combination).toString(QKeySequence::NativeText)));
         connect(action, &QAction::triggered, this, [this, combination]() {
             if (RemoteView *view = currentRemoteView()) {
                 view->sendKeyCombination(combination);
@@ -694,7 +695,8 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
             connectionFile = factory->loadConnectionFile(url);
             if (connectionFile.url.isValid()) {
-                qCDebug(KRDC) << "Loaded file (" << url.path() << ") resulted in url (" << connectionFile.url << ") using " << factory->metaObject()->className();
+                qCDebug(KRDC) << "Loaded file (" << url.path() << ") resulted in url (" << connectionFile.url << ") using "
+                              << factory->metaObject()->className();
                 break;
             }
         }
@@ -1308,7 +1310,9 @@ QString MainWindow::keyboardCapturedMessage() const
         return !shortcut.isEmpty();
     });
     if (shortcut != shortcuts.cend()) {
-        return i18nc("@info %1 is a shortcut", "Keys go to the remote desktop. Press %1 to use them on this computer.", shortcut->toString(QKeySequence::NativeText));
+        return i18nc("@info %1 is a shortcut",
+                     "Keys go to the remote desktop. Press %1 to use them on this computer.",
+                     shortcut->toString(QKeySequence::NativeText));
     }
     return i18nc("@info", "Keys go to the remote desktop. Click outside it to use them on this computer.");
 }
@@ -1880,8 +1884,9 @@ void MainWindow::updateKeyboardState()
         const QString hostKey = RemoteView::hostKeyName();
         QString message;
         if (parked) {
-            message = hostKey.isEmpty() ? i18nc("@info", "Type or click to send keys to the remote desktop.")
-                                        : i18nc("@info %1 is the name of a key, such as Right Ctrl", "Tap %1, type or click to send keys to the remote desktop.", hostKey);
+            message = hostKey.isEmpty()
+                ? i18nc("@info", "Type or click to send keys to the remote desktop.")
+                : i18nc("@info %1 is the name of a key, such as Right Ctrl", "Tap %1, type or click to send keys to the remote desktop.", hostKey);
         } else {
             message = keyboardLocalMessage();
         }
@@ -1954,8 +1959,7 @@ void MainWindow::updateZoomStatus()
     zoomMenu->setEnabled(view);
     zoomMenu->setVisible(!view || view->supportsScaling());
     zoomMenu->setIcon(QIcon::fromTheme(fit ? QStringLiteral("zoom-fit-best") : QStringLiteral("zoom")));
-    const QString level = fit ? i18nc("@action:button zoom level", "Fit")
-                              : i18nc("@action:button zoom level, %1 is a percentage", "%1%", qRound(zoom * 100));
+    const QString level = fit ? i18nc("@action:button zoom level", "Fit") : i18nc("@action:button zoom level, %1 is a percentage", "%1%", qRound(zoom * 100));
     zoomMenu->setIconText(level);
     zoomMenu->setToolTip(i18nc("@info:tooltip %1 is a zoom level, such as Fit or 150%", "Zoom: %1", level));
 
@@ -2104,9 +2108,10 @@ void MainWindow::updateKeyboardActions()
     if (captured) {
         captureAction->setToolTip(keyboardCapturedMessage());
     } else {
-        captureAction->setToolTip(captureAction->isEnabled()
-                                      ? keyboardLocalMessage()
-                                      : i18nc("@info:tooltip", "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop while it has focus"));
+        captureAction->setToolTip(
+            captureAction->isEnabled()
+                ? keyboardLocalMessage()
+                : i18nc("@info:tooltip", "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop while it has focus"));
     }
 }
 
@@ -2451,7 +2456,8 @@ QWidget *MainWindow::newConnectionWidget()
         });
         m_addressInput->setToolTip(i18n("Type an IP or DNS Name here. Clear the line to get a list of connection methods."));
 
-        QPushButton *connectButton = new QPushButton(QIcon::fromTheme(QStringLiteral("network-connect")), i18nc("@action:button", "Co&nnect"), m_newConnectionWidget);
+        QPushButton *connectButton =
+            new QPushButton(QIcon::fromTheme(QStringLiteral("network-connect")), i18nc("@action:button", "Co&nnect"), m_newConnectionWidget);
         connectButton->setToolTip(i18nc("@info:tooltip", "Connect to the address"));
         connect(connectButton, &QPushButton::clicked, this, [this]() {
             newConnection();

@@ -197,13 +197,14 @@ QByteArray qImageToDibV5(const QImage &image)
 QByteArray encodeHtmlClipboardFormat(const QString &html)
 {
     QByteArray fragment = html.toUtf8();
-    const char headerFmt[] = "Version:0.9\n"
-                             "StartHTML:%010u\n"
-                             "EndHTML:%010u\n"
-                             "StartFragment:%010u\n"
-                             "EndFragment:%010u\n"
-                             "StartSelection:%010u\n"
-                             "EndSelection:%010u\n";
+    const char headerFmt[] =
+        "Version:0.9\n"
+        "StartHTML:%010u\n"
+        "EndHTML:%010u\n"
+        "StartFragment:%010u\n"
+        "EndFragment:%010u\n"
+        "StartSelection:%010u\n"
+        "EndSelection:%010u\n";
 
     const char *prefix = "<html><body>\n<!--StartFragment-->";
     const char *suffix = "<!--EndFragment-->\n</body></html>";

@@ -336,8 +336,8 @@ BOOL RdpSession::authenticateEx(freerdp *instance, char **username, char **passw
 
     // Without a gateway user name, the gateway uses the same login as the remote computer.
     const bool gateway = reason == GW_AUTH_HTTP || reason == GW_AUTH_RDG || reason == GW_AUTH_RPC;
-    const bool authenticated = gateway && *username && **username ? session->onAuthenticateGateway(username, password, domain)
-                                                                  : session->onAuthenticate(username, password, domain);
+    const bool authenticated =
+        gateway && *username && **username ? session->onAuthenticateGateway(username, password, domain) : session->onAuthenticate(username, password, domain);
     if (!authenticated) {
         return false;
     }
