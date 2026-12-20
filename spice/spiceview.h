@@ -53,7 +53,7 @@ public:
     ~SpiceView() override;
 
     QSize framebufferSize() override;
-    bool isQuitting() override;
+    bool isQuitting() const override;
     bool supportsScaling() const override;
     bool supportsLocalCursor() const override;
     bool supportsViewOnly() const override;

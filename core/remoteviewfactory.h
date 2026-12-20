@@ -66,22 +66,6 @@ public:
     virtual QString scheme() const = 0;
 
     /**
-     * Returns the text of the action in the file menu (by default).
-     */
-    virtual QString connectActionText() const = 0;
-
-    /**
-     * Returns the text of the connect button on the startscreen.
-     */
-    virtual QString connectButtonText() const = 0;
-
-    /**
-     * Returns the tooltip next to the url navigator when the user presses
-     * the connect action.
-     */
-    virtual QString connectToolTipText() const = 0;
-
-    /**
      * Imports @p settings, from the ConnectionFile that loadConnectionFile() returned, into
      * @p configGroup, the settings of the host that it names.
      * The file is untrusted, so ask the user before importing a setting that is not safe for any

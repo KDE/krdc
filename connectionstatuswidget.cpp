@@ -658,31 +658,6 @@ bool ConnectionStatusWidget::observed(ConnectionError::Stage stage, ConnectionEr
     }
 }
 
-void ConnectionStatusWidget::setReconnecting(bool reconnecting, const QString &details)
-{
-    log(reconnecting ? i18nc("@info diagnostic timeline", "Connection dropped, reconnecting: %1", details) : i18nc("@info diagnostic timeline", "Reconnected"));
-    if (!reconnecting) {
-        return;
-    }
-
-    for (Row *r : std::as_const(m_rows)) {
-        setRowState(r, State::Hidden);
-    }
-    Row *r = row(ConnectionError::Stage::ConnectionLost);
-    if (!r) {
-        r = addRow(ConnectionError::Stage::ConnectionLost);
-    }
-    setRowState(r, State::Active);
-    r->body->setText(i18nc("@info", "KRDC keeps trying until the connection is back."));
-    r->body->setForegroundRole(QPalette::WindowText);
-    r->body->show();
-
-    m_heading->setText(i18nc("@title", "Connection to %1 interrupted", m_url.host()));
-    clearButtons();
-    addButton(i18nc("@action:button", "&Disconnect"), QStringLiteral("network-disconnect"), &ConnectionStatusWidget::cancelRequested);
-    settleLayout();
-}
-
 void ConnectionStatusWidget::setError(const ConnectionError &error)
 {
     using Stage = ConnectionError::Stage;

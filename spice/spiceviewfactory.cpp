@@ -198,21 +198,4 @@ QString SpiceViewFactory::scheme() const
     return QLatin1String("spice");
 }
 
-QString SpiceViewFactory::connectActionText() const
-{
-    return i18n("New SPICE Connection…");
-}
-
-QString SpiceViewFactory::connectButtonText() const
-{
-    return i18n("Connect to a SPICE Remote Desktop");
-}
-
-QString SpiceViewFactory::connectToolTipText() const
-{
-    return i18n(
-        "<html>Enter the address here.<br />"
-        "<i>Example: spice://myhost:5900</i></html>");
-}
-
 #include "spiceviewfactory.moc"

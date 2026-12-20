@@ -63,7 +63,7 @@ QSize TestView::sizeHint() const
     return maximumSize();
 }
 
-bool TestView::isQuitting()
+bool TestView::isQuitting() const
 {
     return false;
 }

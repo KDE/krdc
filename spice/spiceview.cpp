@@ -251,7 +251,7 @@ void SpiceView::startQuittingConnection()
     Q_EMIT disconnected();
 }
 
-bool SpiceView::isQuitting()
+bool SpiceView::isQuitting() const
 {
     return m_quitFlag;
 }
@@ -902,7 +902,6 @@ QString SpiceView::resolveSilentPassword()
 void SpiceView::applyPasswordAndConnect(const QString &password)
 {
     g_object_set(m_spiceSession, "password", password.toUtf8().constData(), nullptr);
-    Q_EMIT showingPasswordDialog(false);
     spice_session_connect(m_spiceSession);
 }
 
@@ -910,7 +909,6 @@ void SpiceView::requestPassword()
 {
     m_passwordToSave.clear();
     setStatus(Authenticating);
-    Q_EMIT showingPasswordDialog(true);
 
     // If the wallet credential was used on the previous attempt and the server
     // rejected it, the stored password is stale — remove it now so it won't be
@@ -946,7 +944,6 @@ void SpiceView::requestPassword()
 
     if (dialog.exec() != KPasswordDialog::Accepted) {
         qCDebug(KRDC) << "SpiceView: password dialog cancelled";
-        Q_EMIT showingPasswordDialog(false);
         setCanceledByUser();
         startQuitting();
         return;

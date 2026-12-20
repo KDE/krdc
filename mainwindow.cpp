@@ -810,26 +810,6 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         handleConnectionError(view, error);
     });
     view->setFocusControlsAction(actionCollection()->action(QStringLiteral("focus_session_controls")));
-    connect(view, &RemoteView::reconnectingChanged, this, [this, view](bool reconnecting, const QString &details) {
-        ConnectionStatusWidget *statusWidget = statusWidgetFor(view);
-        if (!statusWidget) {
-            return;
-        }
-        const bool hadFocus = view == focusWidget() || statusWidget->isAncestorOf(focusWidget());
-        if (reconnecting) {
-            statusWidget->show();
-            statusWidget->raise();
-        }
-        statusWidget->setReconnecting(reconnecting, details);
-        if (!reconnecting) {
-            statusWidget->hide();
-        }
-        if (hadFocus && view == currentRemoteView()) {
-            focusCurrentPage(Qt::OtherFocusReason);
-        }
-        m_tabWidget->setTabIcon(m_tabWidget->indexOf(m_remoteViewMap.key(view)),
-                                QIcon::fromTheme(reconnecting ? QStringLiteral("network-connect") : QStringLiteral("krdc")));
-    });
     connect(view, &RemoteView::fullScreenRequested, this, [this, view](QScreen *screen) {
         if (view != currentRemoteView()) {
             return;

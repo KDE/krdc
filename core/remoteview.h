@@ -61,8 +61,7 @@ class QWindow;
  * @li if you override mouseMoveEvent()
  *     you must ignore the QEvent, because the KRDC widget will
  *     need it for stuff like toolbar auto-hide and bump
- *     scrolling. If you use x11Event(), make sure that
- *     MotionNotify events will be forwarded.
+ *     scrolling.
  *
  */
 class KRDCCORE_EXPORT RemoteView : public QWidget
@@ -70,14 +69,6 @@ class KRDCCORE_EXPORT RemoteView : public QWidget
     Q_OBJECT
 
 public:
-    enum Quality {
-        Unknown,
-        High,
-        Medium,
-        Low,
-    };
-    Q_ENUM(Quality)
-
     /**
      * Describes the state of a local cursor, if there is such a concept in the backend.
      * With local cursors, there are two cursors: the cursor on the local machine (client),
@@ -89,8 +80,6 @@ public:
     enum LocalCursorState {
         CursorOn, ///< Always show local cursor based on remote one (or fallback to default).
         CursorOff, ///< Never show local cursor, only the remote one.
-        /// Try to measure the lag and enable the local cursor if the latency is too high.
-        CursorAuto,
     };
     Q_ENUM(LocalCursorState)
 
@@ -118,19 +107,6 @@ public:
         Disconnected = -2,
     };
     Q_ENUM(RemoteStatus)
-
-    enum ErrorCode {
-        None = 0,
-        Internal,
-        Connection,
-        Protocol,
-        IO,
-        Name,
-        NoServer,
-        ServerBlocked,
-        Authentication,
-    };
-    Q_ENUM(ErrorCode)
 
     ~RemoteView() override;
 
@@ -164,8 +140,7 @@ public:
     /**
      * Sets the state of the dot cursor, if supported by the backend.
      * The default implementation does nothing.
-     * @param state the new state (CursorOn, CursorOff or
-     *        CursorAuto)
+     * @param state the new state (CursorOn or CursorOff)
      * @see localCursorState()
      * @see supportsLocalCursor()
      */
@@ -194,7 +169,7 @@ public:
      * Checks whether the view is in view-only mode. This means
      * that all input is ignored.
      */
-    virtual bool viewOnly();
+    virtual bool viewOnly() const;
 
     /**
      * Checks whether the backend supports clipboard sharing. The
@@ -287,17 +262,17 @@ public:
      * @see startQuitting()
      * @see setStatus()
      */
-    virtual bool isQuitting();
+    virtual bool isQuitting() const;
 
     /**
      * @return the host the view is connected to
      */
-    virtual QString host();
+    virtual QString host() const;
 
     /**
      * @return the port the view is connected to
      */
-    virtual int port();
+    virtual int port() const;
 
     /**
      * Initialize the view (for example by showing configuration
@@ -309,7 +284,7 @@ public:
      *         otherwise
      * @see connected()
      * @see disconnected()
-     * @see disconnectedError()
+     * @see connectionError()
      * @see statusChanged()
      */
     bool start();
@@ -348,7 +323,7 @@ public:
      * @return the status of the connection
      * @see setStatus()
      */
-    RemoteStatus status();
+    RemoteStatus status() const;
 
     /** Whether the user canceled a backend prompt. @see setCanceledByUser() */
     bool canceledByUser() const;
@@ -356,7 +331,7 @@ public:
     /**
      * @return the current url
      */
-    QUrl url();
+    QUrl url() const;
 
 public Q_SLOTS:
     /**
@@ -449,18 +424,10 @@ Q_SIGNALS:
     void disconnected();
 
     /**
-     * Emitted when the view disconnected with error.
-     */
-    void disconnectedError();
-
-    /**
      * Emitted when connecting failed or an established connection ended.
      * The view may still be alive; the application closes it.
      */
     void connectionError(const ConnectionError &error);
-
-    /** Emitted when the backend starts and finishes restoring a dropped connection. */
-    void reconnectingChanged(bool reconnecting, const QString &details);
 
     /**
      * Emitted when keys start or stop going to the remote desktop.
@@ -494,21 +461,6 @@ Q_SIGNALS:
      * @param screen the local screen that should contain the main window
      */
     void fullScreenRequested(QScreen *screen);
-
-    /**
-     * Emitted when the password dialog is shown or hidden.
-     * @param b true when the dialog is shown, false when it has been hidden
-     */
-    void showingPasswordDialog(bool b);
-
-    /**
-     * Emitted when the mouse on the remote side has been moved.
-     * @param x the new x coordinate
-     * @param y the new y coordinate
-     * @param buttonMask the mask of mouse buttons (bit 0 for first mouse
-     *                   button, 1 for second button etc)a
-     */
-    void mouseStateChanged(int x, int y, int buttonMask);
 
 protected:
     RemoteView(QWidget *parent = nullptr);

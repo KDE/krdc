@@ -270,7 +270,7 @@ RemoteView::~RemoteView()
 #endif
 }
 
-RemoteView::RemoteStatus RemoteView::status()
+RemoteView::RemoteStatus RemoteView::status() const
 {
     return m_status;
 }
@@ -443,7 +443,7 @@ bool RemoteView::typeCharacter(char32_t character)
     return true;
 }
 
-QString RemoteView::host()
+QString RemoteView::host() const
 {
     return m_host;
 }
@@ -465,12 +465,12 @@ void RemoteView::startQuitting()
 #endif
 }
 
-bool RemoteView::isQuitting()
+bool RemoteView::isQuitting() const
 {
     return false;
 }
 
-int RemoteView::port()
+int RemoteView::port() const
 {
     return m_port;
 }
@@ -518,7 +518,7 @@ void RemoteView::keyEvent(QKeyEvent *)
 {
 }
 
-bool RemoteView::viewOnly()
+bool RemoteView::viewOnly() const
 {
     return m_viewOnly;
 }
@@ -619,7 +619,7 @@ void RemoteView::scaleResize(int, int)
 {
 }
 
-QUrl RemoteView::url()
+QUrl RemoteView::url() const
 {
     return m_url;
 }

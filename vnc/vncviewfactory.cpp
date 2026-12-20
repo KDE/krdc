@@ -42,21 +42,4 @@ QString VncViewFactory::scheme() const
     return QLatin1String("vnc");
 }
 
-QString VncViewFactory::connectActionText() const
-{
-    return i18n("New VNC Connection…");
-}
-
-QString VncViewFactory::connectButtonText() const
-{
-    return i18n("Connect to a VNC Remote Desktop");
-}
-
-QString VncViewFactory::connectToolTipText() const
-{
-    return i18n(
-        "<html>Enter the address here.<br />"
-        "<i>Example: vncserver:1 (host:port / screen)</i></html>");
-}
-
 #include "vncviewfactory.moc"

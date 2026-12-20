@@ -31,7 +31,7 @@ public:
     QSize framebufferSize() override;
     QSize sizeHint() const override;
     QSize minimumSizeHint() const override;
-    bool isQuitting() override;
+    bool isQuitting() const override;
     bool supportsScaling() const override;
     bool supportsLocalCursor() const override;
     bool supportsViewOnly() const override;

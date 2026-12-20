@@ -38,8 +38,6 @@ public:
 
     void setStatus(RemoteView::RemoteStatus status);
     void setError(const ConnectionError &error);
-    /// Show that an established connection dropped and the backend is restoring it.
-    void setReconnecting(bool reconnecting, const QString &details);
     bool hasError() const;
     bool hasFatalError() const;
     /// Whether the current error describes an ended session or a lost connection.

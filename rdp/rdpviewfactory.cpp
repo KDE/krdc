@@ -108,8 +108,6 @@ RdpViewFactory::RdpViewFactory(QObject *parent, const QVariantList &args)
     Q_UNUSED(args);
 
     KLocalizedString::setApplicationDomain("krdc");
-
-    m_connectToolTipString = i18n("Connect to a Windows Remote Desktop (RDP)");
 }
 
 RdpViewFactory::~RdpViewFactory()
@@ -275,23 +273,6 @@ HostPreferences *RdpViewFactory::createHostPreferences(KConfigGroup configGroup,
 QString RdpViewFactory::scheme() const
 {
     return QStringLiteral("rdp");
-}
-
-QString RdpViewFactory::connectActionText() const
-{
-    return i18n("New RDP Connection…");
-}
-
-QString RdpViewFactory::connectButtonText() const
-{
-    return m_connectToolTipString;
-}
-
-QString RdpViewFactory::connectToolTipText() const
-{
-    return i18n(
-        "<html>Enter the address here. Port is optional.<br />"
-        "<i>Example: rdpserver:3389 (host:port)</i></html>");
 }
 
 #include "rdpviewfactory.moc"

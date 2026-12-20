@@ -92,7 +92,7 @@ void VncHostPreferences::acceptConfig()
 void VncHostPreferences::setQualityPreset(VncQualityPreset preset)
 {
     const int index = qBound(0, int(preset), int(VncQualityPreset::Custom));
-    // Stored 1-based for compatibility with legacy RemoteView::Quality values (High=1, Medium=2, Low=3).
+    // Stored 1-based so existing configs keep their meaning (High=1, Medium=2, Low=3).
     m_configGroup.writeEntry(quality_config_key, index + 1);
 }
 

@@ -217,7 +217,7 @@ void VncView::startQuittingConnection()
     setStatus(Disconnected);
 }
 
-bool VncView::isQuitting()
+bool VncView::isQuitting() const
 {
     return m_quitFlag;
 }

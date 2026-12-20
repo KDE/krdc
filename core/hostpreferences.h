@@ -39,7 +39,7 @@ public:
     bool walletSupport();
     void setWalletSupport(bool walletSupport);
 
-    /** Whether scaling is enabled when session is full screen. Note: only windowedScale seems to be used. */
+    /** Whether scaling is enabled when session is full screen */
     bool fullscreenScale();
     void setFullscreenScale(bool scale);
 

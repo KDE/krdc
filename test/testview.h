@@ -26,7 +26,7 @@ public:
     QSize framebufferSize() override;
     QSize sizeHint() const override;
 
-    bool isQuitting() override;
+    bool isQuitting() const override;
     HostPreferences *hostPreferences() override;
 
 protected:

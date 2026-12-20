@@ -166,7 +166,7 @@ void RdpView::startQuittingConnection()
     setStatus(Disconnected);
 }
 
-bool RdpView::isQuitting()
+bool RdpView::isQuitting() const
 {
     return m_quitting;
 }

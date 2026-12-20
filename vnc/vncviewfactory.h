@@ -27,12 +27,6 @@ public:
     HostPreferences *createHostPreferences(KConfigGroup configGroup, QWidget *parent) override;
 
     QString scheme() const override;
-
-    QString connectActionText() const override;
-
-    QString connectButtonText() const override;
-
-    QString connectToolTipText() const override;
 };
 
 #endif // VNCVIEWFACTORY_H

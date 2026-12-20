@@ -45,21 +45,4 @@ QString TestViewFactory::scheme() const
     return QLatin1String("test");
 }
 
-QString TestViewFactory::connectActionText() const
-{
-    return QLatin1String("New Test Connection..."); // no i18n required, just internal test plugin!
-}
-
-QString TestViewFactory::connectButtonText() const
-{
-    return QLatin1String("KRDC Test Connection"); // no i18n required, just internal test plugin!
-}
-
-QString TestViewFactory::connectToolTipText() const
-{
-    return QLatin1String(
-        "<html>Enter the address here. Port is optional.<br />"
-        "<i>Example: testserver (host)</i></html>"); // no i18n required, just internal test plugin!
-}
-
 #include "testviewfactory.moc"

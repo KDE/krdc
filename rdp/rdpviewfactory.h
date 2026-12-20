@@ -31,16 +31,7 @@ public:
 
     QString scheme() const override;
 
-    QString connectActionText() const override;
-
-    QString connectButtonText() const override;
-
-    QString connectToolTipText() const override;
-
     bool importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const override;
-
-private:
-    QString m_connectToolTipString;
 };
 
 #endif // RDPVIEWFACTORY_H

@@ -36,12 +36,6 @@ public:
 
     QString scheme() const override;
 
-    QString connectActionText() const override;
-
-    QString connectButtonText() const override;
-
-    QString connectToolTipText() const override;
-
 private:
     // The connection that importFileSettings() accepted, for the createView() that follows it.
     mutable std::optional<SpiceFileConnection> m_acceptedConnection;

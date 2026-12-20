@@ -47,7 +47,7 @@ public:
     QSize framebufferSize() override; // returns the size of the remote view
     QSize sizeHint() const override; // returns the suggested size
 
-    bool isQuitting() override; // are we currently closing the connection?
+    bool isQuitting() const override; // are we currently closing the connection?
 
     HostPreferences *hostPreferences() override;
 
