@@ -120,6 +120,31 @@
       <max>9</max>
     </entry>
   </group>
+  <group name="SPICE">
+    <entry name="SpiceResolution" type="Int">
+      <!-- Resize to fit window, SpiceHostPreferences::Resolution::MatchWindow -->
+      <default>3</default>
+    </entry>
+    <entry name="SpiceWidth" type="Int">
+      <default>1920</default>
+    </entry>
+    <entry name="SpiceHeight" type="Int">
+      <default>1080</default>
+    </entry>
+    <entry name="SpiceScaleToWindow" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="SpiceEnableAudio" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="SpiceEnableMicrophone" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="SpiceImageCompression" type="Int">
+      <!-- Server default, SPICE_IMAGE_COMPRESSION_INVALID -->
+      <default>0</default>
+    </entry>
+  </group>
   <group name="RDP">
     <entry name="Width" type="Int">
       <default>1920</default>

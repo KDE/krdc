@@ -800,10 +800,34 @@ Users accounts, uncheck <guilabel>NTLM</guilabel>.</para>
 </screenshot>
 </para>
 
-<para>Choose the requested remote resolution from the presets, the current
-window or screen size, or custom dimensions. Dynamic resizing requires
-<application>spice-vdagent</application> in the guest. You can also enable local
-scaling and audio playback. Clipboard exchange depends on support in the guest.</para>
+<para><guilabel>Display:</guilabel> on the <guilabel>Display</guilabel> tab
+controls how the remote desktop is sized. <guilabel>Resize remote desktop to
+fit window</guilabel> keeps the remote desktop matched to the &krdc; window as
+you resize it. <guilabel>Fixed resolution</guilabel> requests a single fixed
+size (a preset, <guilabel>Current Window Size</guilabel>, <guilabel>Current
+Screen</guilabel>, or a <guilabel>Custom</guilabel> width and height) without
+resizing the remote desktop when the &krdc; window changes; <guilabel>Scale to
+fit window</guilabel> scales that image locally to fit instead of showing
+scrollbars. Changing the resolution requires
+<application>spice-vdagent</application> in the guest. These settings apply to
+an open connection without reconnecting.</para>
+
+<para>On the <guilabel>Local Resources</guilabel> tab, <guilabel>Sound:</guilabel>
+plays audio from the guest on this computer, and
+<guilabel>Microphone:</guilabel> lets the guest record from this computer's
+microphone. Clipboard exchange depends on support in the guest.</para>
+
+<para>On the <guilabel>Connection</guilabel> tab, <guilabel>Image
+compression:</guilabel> selects the compression the server should prefer for
+images. <guilabel>Server Default</guilabel> leaves the choice to the server.
+The automatic methods use QUIC for photographic images and GLZ or LZ for the
+rest. GLZ needs the least bandwidth; LZ4 and <guilabel>Off</guilabel> need the
+least processing time and suit fast local networks.</para>
+
+<para>If SSH tunnel support is available, the host configuration dialog also
+offers <guilabel>Connect via SSH tunnel</guilabel> on the
+<guilabel>Connection</guilabel> tab. See <xref linkend="ssh-tunnels"/> for its
+options.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">

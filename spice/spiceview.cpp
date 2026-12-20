@@ -21,6 +21,7 @@
 #include <QScreen>
 #include <QTimer>
 #include <QUrlQuery>
+#include <QWindow>
 
 #include <KLocalizedString>
 #include <KPasswordDialog>
@@ -41,6 +42,9 @@ SpiceView::SpiceView(QWidget *parent, const QUrl &url, KConfigGroup configGroup,
     , m_inputsChannel(nullptr)
     , m_playbackChannel(nullptr)
     , m_resizeTimer(new QTimer(this))
+    , m_resolution(SpiceHostPreferences::Resolution::MatchWindow)
+    , m_enableAudio(false)
+    , m_enableMicrophone(false)
     , m_firstMonitorConfig(true)
     , m_displayMarked(false)
     , m_firstFrame(true)
@@ -110,14 +114,21 @@ bool SpiceView::startConnection()
     // Wire audio to the system backend (GStreamer/PulseAudio via spice-client-glib).
     // spice_audio_get() is a session-scoped singleton; it registers itself on the
     // session and is freed automatically when the session is unreffed.
-    if (m_hostPreferences->enableAudio()) {
+    m_enableAudio = m_hostPreferences->enableAudio();
+    m_enableMicrophone = m_hostPreferences->enableMicrophone();
+    g_object_set(m_spiceSession, "enable-audio", gboolean(m_enableAudio || m_enableMicrophone), nullptr);
+    if (m_enableAudio || m_enableMicrophone) {
         if (!spice_audio_get(m_spiceSession, nullptr))
             qCWarning(KRDC) << "SpiceView: could not initialize the audio backend";
     }
 
-    // Apply saved resolution preference.  m_pendingResize is in logical pixels;
-    // sendMonitorConfig() will scale by DPR when it fires after the first frame.
-    m_pendingResize = resolveInitialSize();
+    if (const int compression = m_hostPreferences->imageCompression()) {
+        g_object_set(m_spiceSession, "preferred-compression", compression, nullptr);
+    }
+
+    // A fixed resolution is requested once the guest agent is available; otherwise scaleResize() follows the window.
+    applyResolutionSetting();
+    m_pendingResize = m_fixedSize;
 
     connectSession();
 
@@ -162,30 +173,39 @@ void SpiceView::applyFileConnection()
     }
 }
 
-QSize SpiceView::resolveInitialSize() const
+void SpiceView::applyResolutionSetting()
 {
-    switch (m_hostPreferences->resolution()) {
+    const SpiceHostPreferences::Resolution resolution = m_hostPreferences->resolution();
+    switch (resolution) {
     case SpiceHostPreferences::Resolution::Small:
-        return QSize(1280, 720);
+        m_fixedSize = QSize(1280, 720);
+        break;
     case SpiceHostPreferences::Resolution::Medium:
-        return QSize(1600, 900);
+        m_fixedSize = QSize(1600, 900);
+        break;
     case SpiceHostPreferences::Resolution::Large:
-        return QSize(1920, 1080);
+        m_fixedSize = QSize(1920, 1080);
+        break;
     case SpiceHostPreferences::Resolution::MatchScreen: {
-        QScreen *screen = qGuiApp->primaryScreen();
-        return screen->size() * screen->devicePixelRatio();
+        const QWindow *windowHandle = window()->windowHandle();
+        const QScreen *screen = windowHandle ? windowHandle->screen() : qGuiApp->primaryScreen();
+        m_fixedSize = screen->size() * screen->devicePixelRatio();
+        break;
     }
     case SpiceHostPreferences::Resolution::Custom:
-        return QSize(m_hostPreferences->width(), m_hostPreferences->height());
+        m_fixedSize = QSize(m_hostPreferences->width(), m_hostPreferences->height());
+        break;
+    case SpiceHostPreferences::Resolution::FixedWindow:
+        // The window size is taken when this resolution is chosen, not on later resizes.
+        if (m_resolution != resolution || !m_fixedSize.isValid()) {
+            m_fixedSize = parentWidget() ? parentWidget()->size() * devicePixelRatioF() : QSize();
+        }
+        break;
     case SpiceHostPreferences::Resolution::MatchWindow:
-        // The scroll-area viewport may not have its final size until Qt finishes
-        // the initial layout pass (which happens after startConnection returns).
-        // Return an invalid size here; scaleResize() will set it correctly when
-        // the scroll area fires its resized() signal during layout.
-        return QSize();
-    default:
-        return QSize();
+        m_fixedSize = QSize();
+        break;
     }
+    m_resolution = resolution;
 }
 
 void SpiceView::startQuittingConnection()
@@ -198,6 +218,7 @@ void SpiceView::startQuittingConnection()
     m_firstFrame = true;
     m_firstMonitorConfig = true;
     m_lastSentPhysicalSize = QSize();
+    m_fixedSize = QSize();
     m_serverMouseMode = false;
     m_resizeTimer->stop();
 
@@ -329,10 +350,10 @@ void SpiceView::scaleResize(int w, int h)
 
         // Queue monitor config after first frame so server renders at our viewport size.
         // Zoom only changes the displayed size, the resolution follows the viewport.
-        if (!m_firstFrame && w > 0 && h > 0 && m_mainChannel && !m_quitFlag) {
+        if (!m_fixedSize.isValid() && !m_firstFrame && w > 0 && h > 0 && m_mainChannel && !m_quitFlag) {
             const QSize physicalRequest(qRound(w * dpr), qRound(h * dpr));
             if (physicalRequest != m_lastSentPhysicalSize) {
-                m_pendingResize = QSize(w, h);
+                m_pendingResize = physicalRequest;
                 if (m_firstMonitorConfig) {
                     // Send immediately on the first config — no debounce — so the
                     // server resizes before the user sees the old framebuffer size.
@@ -351,10 +372,34 @@ void SpiceView::handleDevicePixelRatioChange()
         if (m_scale && parentWidget())
             scaleResize(parentWidget()->width(), parentWidget()->height());
         // Re-request at the new physical resolution.
-        if (m_mainChannel) {
-            m_pendingResize = QSize(width(), height());
+        if (m_mainChannel && !m_fixedSize.isValid()) {
+            m_pendingResize = size() * devicePixelRatioF();
             m_resizeTimer->start();
         }
+    }
+}
+
+void SpiceView::updateConfiguration()
+{
+    RemoteView::updateConfiguration();
+
+    if (m_quitFlag || m_frame.isNull()) {
+        return;
+    }
+
+    if (!window()->isFullScreen() && m_hostPreferences->windowedScale() != m_scale) {
+        enableScaling(m_hostPreferences->windowedScale());
+    }
+
+    applyResolutionSetting();
+    if (!m_fixedSize.isValid()) {
+        if (parentWidget()) {
+            scaleResize(parentWidget()->width(), parentWidget()->height());
+        }
+    } else if (m_fixedSize != m_lastSentPhysicalSize) {
+        m_resizeTimer->stop();
+        m_pendingResize = m_fixedSize;
+        sendMonitorConfig();
     }
 }
 
@@ -595,13 +640,16 @@ void SpiceView::cbChannelNew(SpiceSession * /*session*/, SpiceChannel *channel, 
 
     } else if (SPICE_IS_PLAYBACK_CHANNEL(channel)) {
         self->m_playbackChannel = SPICE_PLAYBACK_CHANNEL(channel);
-        // SpiceAudio connects playback channel after installing its handlers
-        shouldConnect = false;
+        // SpiceAudio connects the audio channels after installing its handlers. It leaves out a channel
+        // that is already connected, so connecting an unwanted one here keeps it from playing or recording.
+        shouldConnect = !self->m_enableAudio;
+
+    } else if (SPICE_IS_RECORD_CHANNEL(channel)) {
+        shouldConnect = !self->m_enableMicrophone;
     }
 
-    // spice_session_connect() handles the main channel; SpiceAudio connects the
-    // playback channel after installing its own handlers. All other channels
-    // must be connected explicitly here.
+    // spice_session_connect() handles the main channel and SpiceAudio the wanted
+    // audio channels. All other channels must be connected explicitly here.
     if (shouldConnect) {
         spice_channel_connect(channel);
     }
@@ -1006,6 +1054,9 @@ void SpiceView::onDisplayPrimary(QImage frame)
         setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
         // Unzoomed: the guest agent sizes the desktop to the window, which a zoomed window would grow
         Q_EMIT framebufferSizeChanged(logicalSize.width(), logicalSize.height());
+    } else if (sizeChanged && m_fixedSize.isValid()) {
+        // Only a fixed resolution resizes the window: when the guest follows the window, both chasing each other would oscillate.
+        Q_EMIT framebufferSizeChanged(logicalSize.width(), logicalSize.height());
     }
 
     if (m_scale) {
@@ -1020,9 +1071,6 @@ void SpiceView::onDisplayPrimary(QImage frame)
         applyZoomFactors();
         if (sizeChanged)
             resize(qRound(m_frame.width() * m_horizontalFactor), qRound(m_frame.height() * m_verticalFactor));
-        // Do NOT emit framebufferSizeChanged on subsequent frames — the window
-        // must not chase the server framebuffer; the server chases the window
-        // (via monitor config).  Chasing in both directions causes oscillation.
     }
 
     update();
@@ -1074,12 +1122,9 @@ void SpiceView::sendMonitorConfig()
         return;
     }
 
-    // m_pendingResize is in logical pixels; multiply by DPR to request physical
-    // pixels from the SPICE server.
-    const qreal dpr = devicePixelRatioF();
-    const int w = qRound(m_pendingResize.width() * dpr);
-    const int h = qRound(m_pendingResize.height() * dpr);
-    qCDebug(KRDC) << "SpiceView: sending monitor config" << w << "x" << h << "(logical:" << m_pendingResize << " dpr:" << dpr << ")";
+    const int w = m_pendingResize.width();
+    const int h = m_pendingResize.height();
+    qCDebug(KRDC) << "SpiceView: sending monitor config" << w << "x" << h;
     // Ensure the display is marked enabled, then update its resolution.
     // update=TRUE on update_display sends the config immediately; we also
     // call send_monitor_config explicitly for older agent versions.

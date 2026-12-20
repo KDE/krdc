@@ -7,6 +7,8 @@
 #ifndef SPICEPREFERENCES_H
 #define SPICEPREFERENCES_H
 
+#include "ui_spicepreferences.h"
+
 #include <KCModule>
 
 class SpicePreferences : public KCModule
@@ -19,6 +21,12 @@ public:
 
     void save() override;
     void load() override;
+    void defaults() override;
+
+private:
+    void updateResolutionState();
+
+    Ui::SpicePreferences m_ui;
 };
 
 #endif // SPICEPREFERENCES_H

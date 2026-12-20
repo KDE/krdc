@@ -24,267 +24,338 @@
     <number>0</number>
    </property>
    <item>
-    <layout class="QFormLayout" name="formLayout">
-     <property name="leftMargin">
+    <widget class="QTabWidget" name="settingsTabs">
+     <property name="currentIndex">
       <number>0</number>
      </property>
-     <property name="topMargin">
-      <number>0</number>
-     </property>
-     <property name="rightMargin">
-      <number>0</number>
-     </property>
-     <property name="bottomMargin">
-      <number>0</number>
-     </property>
-     <item row="0" column="0" colspan="2">
-      <widget class="QLabel" name="displayHeading">
-       <property name="font">
-        <font>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="text">
-        <string>Display</string>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="0">
-      <widget class="QLabel" name="resolutionLabel">
-       <property name="text">
-        <string>Resolution:</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-       </property>
-      </widget>
-     </item>
-     <item row="1" column="1">
-      <widget class="QWidget" name="resolutionField">
-       <layout class="QVBoxLayout" name="resolutionFieldLayout">
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="KComboBox" name="kcfg_Resolution">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
+     <widget class="QWidget" name="displayTab">
+      <attribute name="title">
+       <string>Display</string>
+      </attribute>
+      <layout class="QFormLayout" name="displayLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="resolutionLabel">
+         <property name="text">
+          <string>Display:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QWidget" name="resolutionField">
+         <layout class="QVBoxLayout" name="resolutionFieldLayout">
+          <property name="leftMargin">
+           <number>0</number>
           </property>
-          <property name="whatsThis">
-           <string>The resolution requested from the remote desktop. The guest must have spice-vdagent running for dynamic resize to work.</string>
+          <property name="topMargin">
+           <number>0</number>
           </property>
-          <property name="currentIndex">
-           <number>3</number>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
           </property>
           <item>
-           <property name="text">
-            <string>Small (1280x720)</string>
-           </property>
+           <widget class="QRadioButton" name="dynamicResolutionRadio">
+            <property name="text">
+             <string>Resize remote desktop to fit window</string>
+            </property>
+            <property name="toolTip">
+             <string>Keep the remote desktop the size of the window. The guest must run spice-vdagent.</string>
+            </property>
+            <property name="checked">
+             <bool>true</bool>
+            </property>
+           </widget>
           </item>
           <item>
-           <property name="text">
-            <string>Medium (1600x900)</string>
-           </property>
+           <widget class="QRadioButton" name="fixedResolutionRadio">
+            <property name="text">
+             <string>Fixed resolution</string>
+            </property>
+           </widget>
           </item>
           <item>
-           <property name="text">
-            <string>Large (1920x1080)</string>
-           </property>
+           <widget class="QWidget" name="fixedResolutionOptions">
+            <layout class="QVBoxLayout" name="fixedResolutionOptionsLayout">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <layout class="QHBoxLayout" name="fixedSizeRowLayout">
+               <item>
+                <widget class="KComboBox" name="fixedResolutionCombo">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="whatsThis">
+                  <string>The fixed resolution requested from the remote desktop. The guest must run spice-vdagent to change its resolution.</string>
+                 </property>
+                 <property name="currentIndex">
+                  <number>3</number>
+                 </property>
+                 <item>
+                  <property name="text">
+                   <string>Small (1280×720)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Medium (1600×900)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Large (1920×1080)</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Current Window Size</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Current Screen</string>
+                  </property>
+                 </item>
+                 <item>
+                  <property name="text">
+                   <string>Custom</string>
+                  </property>
+                 </item>
+                </widget>
+               </item>
+               <item>
+                <widget class="QWidget" name="customResolution">
+                 <layout class="QHBoxLayout" name="customResolutionLayout">
+                  <property name="leftMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <item>
+                   <widget class="QSpinBox" name="kcfg_SpiceWidth">
+                    <property name="accessibleName">
+                     <string>Width</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Width in pixels</string>
+                    </property>
+                    <property name="whatsThis">
+                     <string>This is the width of the remote desktop when Custom resolution is selected.</string>
+                    </property>
+                    <property name="minimum">
+                     <number>320</number>
+                    </property>
+                    <property name="maximum">
+                     <number>9999</number>
+                    </property>
+                    <property name="value">
+                     <number>1920</number>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="customSizeSeparator">
+                    <property name="text">
+                     <string>×</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QSpinBox" name="kcfg_SpiceHeight">
+                    <property name="accessibleName">
+                     <string>Height</string>
+                    </property>
+                    <property name="toolTip">
+                     <string>Height in pixels</string>
+                    </property>
+                    <property name="whatsThis">
+                     <string>This is the height of the remote desktop when Custom resolution is selected.</string>
+                    </property>
+                    <property name="minimum">
+                     <number>200</number>
+                    </property>
+                    <property name="maximum">
+                     <number>9999</number>
+                    </property>
+                    <property name="value">
+                     <number>1080</number>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="kcfg_SpiceScaleToWindow">
+               <property name="toolTip">
+                <string>Scale the remote desktop image locally to fit inside the KRDC window instead of showing scrollbars.</string>
+               </property>
+               <property name="text">
+                <string>Scale to fit window</string>
+               </property>
+               <property name="checked">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
           </item>
-          <item>
-           <property name="text">
-            <string>Current Window Size</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Current Screen Resolution</string>
-           </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Custom Resolution (…)</string>
-           </property>
-          </item>
-         </widget>
-        </item>
-        <item>
-         <widget class="QWidget" name="customResolution">
-          <layout class="QHBoxLayout" name="customResolutionLayout">
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QLabel" name="widthLabel">
-             <property name="text">
-              <string>&amp;Width:</string>
-             </property>
-             <property name="alignment">
-              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-             </property>
-             <property name="buddy">
-              <cstring>kcfg_Width</cstring>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QSpinBox" name="kcfg_Width">
-             <property name="whatsThis">
-              <string>Custom desktop width. Only editable when Custom Resolution is selected above.</string>
-             </property>
-             <property name="maximum">
-              <number>9999</number>
-             </property>
-             <property name="value">
-              <number>1280</number>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QLabel" name="heightLabel">
-             <property name="text">
-              <string>H&amp;eight:</string>
-             </property>
-             <property name="alignment">
-              <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
-             </property>
-             <property name="buddy">
-              <cstring>kcfg_Height</cstring>
-             </property>
-            </widget>
-           </item>
-           <item>
-            <widget class="QSpinBox" name="kcfg_Height">
-             <property name="whatsThis">
-              <string>Custom desktop height. Only editable when Custom Resolution is selected above.</string>
-             </property>
-             <property name="maximum">
-              <number>9999</number>
-             </property>
-             <property name="value">
-              <number>720</number>
-             </property>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item row="2" column="1">
-      <widget class="QCheckBox" name="kcfg_ScaleToWindow">
-       <property name="text">
-        <string>Scale window contents to match resolution</string>
-       </property>
-       <property name="checked">
-        <bool>true</bool>
-       </property>
-      </widget>
-     </item>
-     <item row="3" column="0" colspan="2">
-      <spacer name="localResourcesHeadingSpacing">
-       <property name="orientation">
-        <enum>Qt::Orientation::Vertical</enum>
-       </property>
-       <property name="sizeType">
-        <enum>QSizePolicy::Policy::Fixed</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>0</width>
-         <height>8</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item row="4" column="0" colspan="2">
-      <widget class="QLabel" name="localResourcesHeading">
-       <property name="font">
-        <font>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="text">
-        <string>Local Resources</string>
-       </property>
-      </widget>
-     </item>
-     <item row="5" column="1">
-      <widget class="QCheckBox" name="kcfg_EnableAudio">
-       <property name="text">
-        <string>Enable &amp;audio playback</string>
-       </property>
-       <property name="toolTip">
-        <string>Play audio from the remote host on this machine.</string>
-       </property>
-      </widget>
-     </item>
-     <item row="6" column="0" colspan="2">
-      <widget class="QWidget" name="networkSection">
-       <layout class="QVBoxLayout" name="networkSectionLayout">
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <spacer name="networkSpacing">
-          <property name="orientation">
-           <enum>Qt::Orientation::Vertical</enum>
-          </property>
-          <property name="sizeType">
-           <enum>QSizePolicy::Policy::Fixed</enum>
-          </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>0</width>
-            <height>8</height>
-           </size>
-          </property>
-         </spacer>
-        </item>
-        <item>
-         <widget class="QLabel" name="networkHeading">
-          <property name="font">
-           <font>
-            <bold>true</bold>
-           </font>
-          </property>
+         </layout>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="localResourcesTab">
+      <attribute name="title">
+       <string>Local Resources</string>
+      </attribute>
+      <layout class="QFormLayout" name="localResourcesLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="soundLabel">
+         <property name="text">
+          <string comment="label for soundsettings in preferences dialog">Sound:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QCheckBox" name="kcfg_SpiceEnableAudio">
+         <property name="text">
+          <string>&amp;Play on this computer</string>
+         </property>
+         <property name="toolTip">
+          <string>Play audio from the remote desktop on this computer.</string>
+         </property>
+         <property name="checked">
+          <bool>true</bool>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="microphoneLabel">
+         <property name="text">
+          <string>Microphone:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QCheckBox" name="kcfg_SpiceEnableMicrophone">
+         <property name="text">
+          <string>&amp;Use this computer's microphone</string>
+         </property>
+         <property name="toolTip">
+          <string>Let the remote desktop record from this computer's microphone.</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="connectionTab">
+      <attribute name="title">
+       <string>Connection</string>
+      </attribute>
+      <layout class="QFormLayout" name="connectionLayout">
+       <item row="0" column="0">
+        <widget class="QLabel" name="imageCompressionLabel">
+         <property name="text">
+          <string>Image &amp;compression:</string>
+         </property>
+         <property name="alignment">
+          <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+         </property>
+         <property name="buddy">
+          <cstring>kcfg_SpiceImageCompression</cstring>
+         </property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="KComboBox" name="kcfg_SpiceImageCompression">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+         <property name="whatsThis">
+          <string>The compression the server should prefer for images. The automatic modes use QUIC for photographic images, and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and Off need the least processing time, for fast local networks. The server may not support every method.</string>
+         </property>
+         <item>
           <property name="text">
-           <string>Network</string>
+           <string>Server Default</string>
           </property>
-         </widget>
-        </item>
-        <item>
+         </item>
+         <item>
+          <property name="text">
+           <string>Off</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Automatic (GLZ)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Automatic (LZ)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>QUIC</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>GLZ</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>LZ</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>LZ4</string>
+          </property>
+         </item>
+        </widget>
+       </item>
+       <item row="1" column="0" colspan="2">
+        <widget class="QWidget" name="sshTunnelSection">
          <layout class="QHBoxLayout" name="sshTunnelLayout">
           <property name="leftMargin">
            <number>0</number>
@@ -299,24 +370,11 @@
            <number>0</number>
           </property>
          </layout>
-        </item>
-       </layout>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <spacer name="verticalSpacer">
-     <property name="orientation">
-      <enum>Qt::Orientation::Vertical</enum>
-     </property>
-     <property name="sizeHint" stdset="0">
-      <size>
-       <width>0</width>
-       <height>0</height>
-      </size>
-     </property>
-    </spacer>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
    </item>
   </layout>
  </widget>
@@ -328,12 +386,17 @@
   </customwidget>
  </customwidgets>
  <tabstops>
-  <tabstop>kcfg_Resolution</tabstop>
-  <tabstop>kcfg_Width</tabstop>
-  <tabstop>kcfg_Height</tabstop>
-  <tabstop>kcfg_ScaleToWindow</tabstop>
-  <tabstop>kcfg_EnableAudio</tabstop>
+  <tabstop>settingsTabs</tabstop>
+  <tabstop>dynamicResolutionRadio</tabstop>
+  <tabstop>fixedResolutionRadio</tabstop>
+  <tabstop>fixedResolutionCombo</tabstop>
+  <tabstop>kcfg_SpiceWidth</tabstop>
+  <tabstop>kcfg_SpiceHeight</tabstop>
+  <tabstop>kcfg_SpiceScaleToWindow</tabstop>
+  <tabstop>kcfg_SpiceEnableAudio</tabstop>
+  <tabstop>kcfg_SpiceEnableMicrophone</tabstop>
+  <tabstop>kcfg_SpiceImageCompression</tabstop>
  </tabstops>
- <resources />
- <connections />
+ <resources/>
+ <connections/>
 </ui>

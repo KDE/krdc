@@ -66,6 +66,7 @@ public:
     void showLocalCursor(LocalCursorState state) override;
 
     void handleDevicePixelRatioChange() override;
+    void updateConfiguration() override;
 
 public Q_SLOTS:
     void scaleResize(int w, int h) override;
@@ -92,7 +93,14 @@ private:
 
     // Debounce timer for monitor config requests
     QTimer *m_resizeTimer;
+    // Physical size of the next monitor config to send
     QSize m_pendingResize;
+    SpiceHostPreferences::Resolution m_resolution;
+    // Physical size of a fixed resolution; invalid while the remote desktop follows the window
+    QSize m_fixedSize;
+    // The audio channels the user wants; SpiceAudio handles them
+    bool m_enableAudio;
+    bool m_enableMicrophone;
     // Physical size of the last monitor config we sent; used to suppress
     // re-sending when the window adjusts after receiving the new framebuffer.
     QSize m_lastSentPhysicalSize;
@@ -143,9 +151,9 @@ private:
     QString resolveSilentPassword();
     void applyPasswordAndConnect(const QString &password);
 
-    // Compute the initial pending resize from host preferences
     void applyFileConnection();
-    QSize resolveInitialSize() const;
+    // Reads the resolution from the host preferences into m_resolution and m_fixedSize
+    void applyResolutionSetting();
 
     // Translate a Qt mouse button state into a SPICE button mask
     static gint qtButtonsToSpiceMask(Qt::MouseButtons buttons);
