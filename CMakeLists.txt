@@ -159,6 +159,10 @@ endif()
 
 add_subdirectory(test)
 
+if(BUILD_TESTING)
+    add_subdirectory(autotests)
+endif()
+
 if(KF6DocTools_FOUND)
     add_subdirectory(doc)
 else()

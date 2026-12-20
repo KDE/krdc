@@ -255,8 +255,12 @@ keyboard shortcuts inhibitor. Only waits and whole-screen shots work there.
 
 ## Unit tests
 
-There are no autotests in the tree. For logic checks, copy `unittest/` to a directory of your
-own (`U`), edit `krdc_unittest.cpp`, then run:
+In-tree unit tests live in `autotests/`. Follow the rules in `autotests/README.md` before
+adding one, and run them with `ctest --test-dir build --output-on-failure` (the build needs
+`-DBUILD_TESTING=ON`, the default).
+
+For throwaway logic checks that don't belong in the repo, copy `unittest/` to a directory of
+your own (`U`), edit `krdc_unittest.cpp`, then run:
 
 ```sh
 cmake -S $U -B $U/build -DKRDC_ROOT=$PWD && cmake --build $U/build && QT_QPA_PLATFORM=offscreen $U/build/krdc_unittest
@@ -265,8 +269,8 @@ cmake -S $U -B $U/build -DKRDC_ROOT=$PWD && cmake --build $U/build && QT_QPA_PLA
 It links `build/bin/libkrdccore.so` and has a `FakeView`: a `RemoteView` with in-memory
 `HostPreferences` that records the keys it forwards. To compile app or plugin sources in, pass
 `-DKRDC_EXTRA_SOURCES="mainwindow.cpp;..."`. Plugin classes also need that plugin's libraries
-linked (FreeRDP 3, libvncclient, spice-client-glib). Don't add these tests to the repo unless the
-user asks.
+linked (FreeRDP 3, libvncclient, spice-client-glib). Don't add these scratch tests to the repo;
+a check worth keeping goes in `autotests/` under its rules.
 
 For realistic key routing through Qt's shortcut map, inject keys with
 `QWindowSystemInterface::handleExtendedKeyEvent` (needs `Qt::GuiPrivate`, already linked).
