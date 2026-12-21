@@ -338,8 +338,13 @@ MainWindow::MainWindow(QWidget *parent)
     m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
     updateNewConnectionTabCloseButton();
 
-    if (Settings::rememberSessions()) // give some time to create and show the window first
+    if (Settings::rememberSessions()) {
+        // Read now, so that quitting before the restore starts keeps them
+        m_unopenedSessions = Settings::openSessions();
+        m_unopenedSessions.removeAll(QString());
+        // give some time to create and show the window first
         QTimer::singleShot(100, this, &MainWindow::restoreOpenSessions);
+    }
 
     if (Settings::systemTrayIcon()) {
         m_systemTrayIcon = new SystemTrayIcon(this);
@@ -633,17 +638,15 @@ void MainWindow::updateProtocolInput()
 
 void MainWindow::restoreOpenSessions()
 {
-    const QStringList list = Settings::openSessions();
-    for (const QString &entry : list) {
-        const QUrl url(entry);
-        if (url.isEmpty()) {
-            continue;
-        }
+    // Entries stay until tried, so that quitting from a dialog meanwhile saves them
+    qsizetype i = 0;
+    while (i < m_unopenedSessions.size() && !m_quitting) {
+        const QUrl url(m_unopenedSessions.at(i));
         if (factoryFor(url)) {
             newConnection(url);
+            m_unopenedSessions.removeAt(i);
         } else {
-            // Kept for when its plugin is enabled again
-            m_unopenedSessions.append(entry);
+            ++i; // Kept for when its plugin is enabled again
         }
     }
 }
@@ -2259,7 +2262,13 @@ void MainWindow::quit(bool systemEvent)
                 const QUrl url = tab->view() ? tab->view()->url() : tab->url();
                 list.append(url.toDisplayString(QUrl::StripTrailingSlash));
             }
-            Settings::setOpenSessions(list + m_unopenedSessions);
+            // A tab may have opened one meanwhile, after its plugin was enabled
+            for (const QString &url : std::as_const(m_unopenedSessions)) {
+                if (!list.contains(url)) {
+                    list.append(url);
+                }
+            }
+            Settings::setOpenSessions(list);
         }
 
         if (isFullScreen()) {
