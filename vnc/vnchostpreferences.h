@@ -19,7 +19,7 @@ public:
     explicit VncHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
     ~VncHostPreferences() override;
 
-    bool windowedScale() override;
+    bool windowedScale() const override;
 
     void setQualityPreset(VncQualityPreset preset);
     VncQualityPreset qualityPreset() const;

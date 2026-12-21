@@ -60,17 +60,17 @@ void SpiceHostPreferences::acceptConfig()
     setImageCompression(spiceUi.kcfg_SpiceImageCompression->currentIndex());
 }
 
-bool SpiceHostPreferences::windowedScale()
+bool SpiceHostPreferences::windowedScale() const
 {
     return m_configGroup.readEntry("windowedScale", Settings::spiceScaleToWindow());
 }
 
-int SpiceHostPreferences::width()
+int SpiceHostPreferences::width() const
 {
     return m_configGroup.readEntry("width", Settings::spiceWidth());
 }
 
-int SpiceHostPreferences::height()
+int SpiceHostPreferences::height() const
 {
     return m_configGroup.readEntry("height", Settings::spiceHeight());
 }

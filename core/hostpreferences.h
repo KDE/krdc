@@ -8,10 +8,9 @@
 #ifndef HOSTPREFERENCES_H
 #define HOSTPREFERENCES_H
 
+#include "hostsettings.h"
 #include "krdccore_export.h"
 #include "remoteview.h"
-
-#include <KConfigGroup>
 
 #include <QList>
 
@@ -26,50 +25,12 @@ class QWidget;
 class SshTunnelWidget;
 #endif
 
-class KRDCCORE_EXPORT HostPreferences : public QObject
+class KRDCCORE_EXPORT HostPreferences : public QObject, public HostSettings
 {
     Q_OBJECT
 
 public:
     ~HostPreferences() override;
-
-    KConfigGroup configGroup();
-
-    // Default for the remember checkbox; saved credentials can still be used.
-    bool walletSupport();
-    void setWalletSupport(bool walletSupport);
-
-    /** Whether scaling is enabled when session is full screen */
-    bool fullscreenScale();
-    void setFullscreenScale(bool scale);
-
-    /** Whether scaling is enabled when session is not full screen */
-    virtual bool windowedScale();
-    void setWindowedScale(bool scale);
-
-    /** Zoom in percent when not scaling; 100 is the actual size */
-    int zoomFactor();
-    void setZoomFactor(int percent);
-
-    bool showLocalCursor();
-    void setShowLocalCursor(bool show);
-
-    bool viewOnly();
-    void setViewOnly(bool view);
-
-    bool clipboardSharing();
-    void setClipboardSharing(bool share);
-
-    /** Whether to reconnect when the connection is lost; follows the global setting until set for the host. */
-    static bool autoReconnect(const KConfigGroup &configGroup);
-    static void setAutoReconnect(KConfigGroup configGroup, bool reconnect);
-
-    /** Saved height. Generally used for the viewsize. */
-    virtual int height();
-    void setHeight(int height);
-    /** Saved width. Generally used for the viewsize. */
-    virtual int width();
-    void setWidth(int width);
 
     /**
      * Show the configuration dialog if needed, ie. if the user did
@@ -90,13 +51,6 @@ public:
     void setConnectionName(const QString &name);
     QString connectionName() const;
     QUrl connectionUrl() const;
-
-#ifdef USE_SSH_TUNNEL
-    bool useSshTunnel() const;
-    bool useSshTunnelLoopback() const;
-    int sshTunnelPort() const;
-    QString sshTunnelUserName() const;
-#endif
 
 protected:
     HostPreferences(KConfigGroup configGroup, QObject *parent);
@@ -125,11 +79,6 @@ protected:
     /** Called when the user validates the config dialog. */
     virtual void acceptConfig();
 
-    bool hostConfigured();
-    bool showConfigAgain();
-
-    KConfigGroup m_configGroup;
-
 private Q_SLOTS:
     void updateReconnectNotice();
 
@@ -141,18 +90,11 @@ private:
 
     bool execDialog(QWidget *parent, bool beforeConnecting);
     void setupReconnectTracking(QWidget *root);
-    void setShowConfigAgain(bool show);
 
 #ifdef USE_SSH_TUNNEL
-    void setUseSshTunnel(bool useSshTunnel);
-    void setUseSshTunnelLoopback(bool useSshTunnelLoopback);
-    void setSshTunnelPort(int port);
-    void setSshTunnelUserName(const QString &userName);
-
     SshTunnelWidget *sshTunnelWidget;
 #endif
 
-    bool m_hostConfigured;
     bool m_connected;
     bool m_editConnectionDetails;
 

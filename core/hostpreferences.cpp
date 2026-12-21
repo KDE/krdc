@@ -37,14 +37,7 @@
 
 #ifdef USE_SSH_TUNNEL
 #include "sshtunnelwidget.h"
-
-static const char use_ssh_tunnel_config_key[] = "use_ssh_tunnel";
-static const char use_ssh_tunnel_loopback_config_key[] = "use_ssh_tunnel_loopback";
-static const char ssh_tunnel_port_config_key[] = "ssh_tunnel_port";
-static const char ssh_tunnel_user_name_config_key[] = "ssh_tunnel_user_name";
 #endif
-
-static const char auto_reconnect_config_key[] = "autoReconnect";
 
 namespace
 {
@@ -133,7 +126,7 @@ bool isHiddenOnPage(const QWidget *widget, const QWidget *root)
 
 HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
     : QObject(parent)
-    , m_configGroup(configGroup)
+    , HostSettings(configGroup)
 #ifdef USE_SSH_TUNNEL
     , sshTunnelWidget(nullptr)
 #endif
@@ -145,21 +138,10 @@ HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
     , connectionUrlLineEdit(nullptr)
     , reconnectNotice(nullptr)
 {
-    m_hostConfigured = m_configGroup.hasKey("showConfigAgain");
-
-    // Obsolete, replaced by "zoomFactor"
-    if (m_configGroup.hasKey("scaleFactor")) {
-        m_configGroup.deleteEntry("scaleFactor");
-    }
 }
 
 HostPreferences::~HostPreferences()
 {
-}
-
-KConfigGroup HostPreferences::configGroup()
-{
-    return m_configGroup;
 }
 
 void HostPreferences::acceptConfig()
@@ -178,123 +160,6 @@ void HostPreferences::acceptConfig()
     if (autoReconnectCheckBox && autoReconnectCheckBox->isChecked() != autoReconnect(m_configGroup)) {
         setAutoReconnect(m_configGroup, autoReconnectCheckBox->isChecked());
     }
-}
-
-bool HostPreferences::hostConfigured()
-{
-    return m_hostConfigured;
-}
-
-void HostPreferences::setShowConfigAgain(bool show)
-{
-    m_configGroup.writeEntry("showConfigAgain", show);
-}
-
-bool HostPreferences::showConfigAgain()
-{
-    return m_configGroup.readEntry("showConfigAgain", true);
-}
-
-void HostPreferences::setWalletSupport(bool walletSupport)
-{
-    m_configGroup.writeEntry("walletSupport", walletSupport);
-}
-
-bool HostPreferences::walletSupport()
-{
-    return m_configGroup.readEntry("walletSupport", true);
-}
-
-void HostPreferences::setHeight(int height)
-{
-    if (height >= 0)
-        m_configGroup.writeEntry("height", height);
-}
-
-int HostPreferences::height()
-{
-    return m_configGroup.readEntry("height", Settings::height());
-}
-
-void HostPreferences::setWidth(int width)
-{
-    if (width >= 0)
-        m_configGroup.writeEntry("width", width);
-}
-
-int HostPreferences::width()
-{
-    return m_configGroup.readEntry("width", Settings::width());
-}
-
-bool HostPreferences::fullscreenScale()
-{
-    return m_configGroup.readEntry("fullscreenScale", false);
-}
-
-void HostPreferences::setFullscreenScale(bool scale)
-{
-    m_configGroup.writeEntry("fullscreenScale", scale);
-}
-
-bool HostPreferences::windowedScale()
-{
-    return m_configGroup.readEntry("windowedScale", false);
-}
-
-void HostPreferences::setWindowedScale(bool scale)
-{
-    m_configGroup.writeEntry("windowedScale", scale);
-}
-
-int HostPreferences::zoomFactor()
-{
-    return m_configGroup.readEntry("zoomFactor", 100);
-}
-
-void HostPreferences::setZoomFactor(int percent)
-{
-    m_configGroup.writeEntry("zoomFactor", percent);
-}
-
-bool HostPreferences::showLocalCursor()
-{
-    return m_configGroup.readEntry("showLocalCursor", false);
-}
-
-void HostPreferences::setShowLocalCursor(bool show)
-{
-    m_configGroup.writeEntry("showLocalCursor", show);
-}
-
-bool HostPreferences::viewOnly()
-{
-    return m_configGroup.readEntry("viewOnly", false);
-}
-
-void HostPreferences::setViewOnly(bool view)
-{
-    m_configGroup.writeEntry("viewOnly", view);
-}
-
-bool HostPreferences::clipboardSharing()
-{
-    return m_configGroup.readEntry("clipboardSharing", true);
-}
-
-void HostPreferences::setClipboardSharing(bool share)
-{
-    m_configGroup.writeEntry("clipboardSharing", share);
-}
-
-bool HostPreferences::autoReconnect(const KConfigGroup &configGroup)
-{
-    return configGroup.readEntry(auto_reconnect_config_key, Settings::autoReconnect());
-}
-
-void HostPreferences::setAutoReconnect(KConfigGroup configGroup, bool reconnect)
-{
-    configGroup.writeEntry(auto_reconnect_config_key, reconnect);
 }
 
 bool HostPreferences::showDialogIfNeeded(QWidget *parent)
@@ -641,45 +506,3 @@ QUrl HostPreferences::connectionUrl() const
 {
     return m_connectionUrl;
 }
-
-#ifdef USE_SSH_TUNNEL
-bool HostPreferences::useSshTunnel() const
-{
-    return m_configGroup.readEntry(use_ssh_tunnel_config_key, false);
-}
-
-void HostPreferences::setUseSshTunnel(bool useSshTunnel)
-{
-    m_configGroup.writeEntry(use_ssh_tunnel_config_key, useSshTunnel);
-}
-
-bool HostPreferences::useSshTunnelLoopback() const
-{
-    return m_configGroup.readEntry(use_ssh_tunnel_loopback_config_key, false);
-}
-
-void HostPreferences::setUseSshTunnelLoopback(bool useSshTunnelLoopback)
-{
-    m_configGroup.writeEntry(use_ssh_tunnel_loopback_config_key, useSshTunnelLoopback);
-}
-
-int HostPreferences::sshTunnelPort() const
-{
-    return m_configGroup.readEntry(ssh_tunnel_port_config_key, 22);
-}
-
-void HostPreferences::setSshTunnelPort(int port)
-{
-    m_configGroup.writeEntry(ssh_tunnel_port_config_key, port);
-}
-
-QString HostPreferences::sshTunnelUserName() const
-{
-    return m_configGroup.readEntry(ssh_tunnel_user_name_config_key, QString());
-}
-
-void HostPreferences::setSshTunnelUserName(const QString &userName)
-{
-    m_configGroup.writeEntry(ssh_tunnel_user_name_config_key, userName);
-}
-#endif

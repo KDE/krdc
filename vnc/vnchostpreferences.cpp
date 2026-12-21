@@ -28,7 +28,7 @@ VncHostPreferences::~VncHostPreferences()
 {
 }
 
-bool VncHostPreferences::windowedScale()
+bool VncHostPreferences::windowedScale() const
 {
     return m_configGroup.readEntry("windowedScale", Settings::scaling());
 }

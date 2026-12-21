@@ -11,6 +11,7 @@ target_sources(krdccore PRIVATE
     remoteviewfactory.cpp
     remoteview.cpp
     hostpreferences.cpp
+    hostsettings.cpp
     connectionerror.cpp
 )
 
@@ -70,6 +71,7 @@ set(krdccore_HDRS
     remoteviewfactory.h
     remoteview.h
     hostpreferences.h
+    hostsettings.h
     connectionerror.h
 )
 

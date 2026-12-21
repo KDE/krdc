@@ -28,9 +28,9 @@ public:
     explicit SpiceHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
     ~SpiceHostPreferences() override;
 
-    bool windowedScale() override;
-    int width() override;
-    int height() override;
+    bool windowedScale() const override;
+    int width() const override;
+    int height() const override;
 
     /** Whether to enable audio playback from the remote host. */
     bool enableAudio() const;
