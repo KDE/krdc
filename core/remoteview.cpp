@@ -495,6 +495,9 @@ bool RemoteView::start()
         m_host = QStringLiteral("127.0.0.1");
 
         connect(m_sshTunnelThread, &SshTunnelThread::listenReady, this, [this] {
+            if (!m_sshTunnelThread) {
+                return; // quit after the tunnel's thread queued this
+            }
             if (m_saveSshPassword) {
                 m_saveSshPassword = false;
                 saveWalletSshPassword();
