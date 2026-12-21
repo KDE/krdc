@@ -12,10 +12,13 @@
 #include <KPluginMetaData>
 
 #include <QFile>
+#include <QMap>
 #include <QStandardPaths>
 #include <QStringEncoder>
 #include <QTemporaryDir>
 #include <QTest>
+
+using ConfigEntries = QMap<QString, QString>;
 
 class RdpFileTest : public QObject
 {
@@ -28,6 +31,9 @@ private Q_SLOTS:
     void hugeFile();
     void passwordInUrl();
     void fileDoesNotChangeKnownHost();
+    void importFileSettings_data();
+    void importFileSettings();
+    void untrustedSettingsIgnored();
 
 private:
     RemoteViewFactory::ConnectionFile load(const QString &fileName, const QByteArray &content);
@@ -141,6 +147,71 @@ void RdpFileTest::fileDoesNotChangeKnownHost()
     QVERIFY(m_factory->importFileSettings(loaded.settings, group, nullptr, false));
 
     QCOMPARE(group.entryMap(), before);
+}
+
+void RdpFileTest::importFileSettings_data()
+{
+    QTest::addColumn<QByteArray>("content");
+    QTest::addColumn<ConfigEntries>("expected");
+
+    // Stored ints for RdpHostPreferences::Resolution (MatchScreen=4, Custom=5, AllScreens=6) and Sound (Local=0, Remote=1, Disabled=2).
+    QTest::newRow("full screen across all monitors") << QByteArray("screen mode id:i:2\nuse multimon:i:1\ndesktopwidth:i:1440\ndesktopheight:i:900\n")
+                                                     << ConfigEntries{{QStringLiteral("resolution"), QStringLiteral("6")}};
+    QTest::newRow("windowed overrides multimon") << QByteArray("screen mode id:i:1\nuse multimon:i:1\ndesktopwidth:i:9999\ndesktopheight:i:900\n")
+                                                 << ConfigEntries{{QStringLiteral("resolution"), QStringLiteral("5")},
+                                                                  {QStringLiteral("width"), QStringLiteral("9999")},
+                                                                  {QStringLiteral("height"), QStringLiteral("900")}};
+    QTest::newRow("full screen on one monitor") << QByteArray("screen mode id:i:2\nuse multimon:i:0\ndesktopwidth:i:1440\ndesktopheight:i:900\n")
+                                                << ConfigEntries{{QStringLiteral("resolution"), QStringLiteral("4")}};
+    QTest::newRow("zero width ignored") << QByteArray("desktopwidth:i:0\ndesktopheight:i:900\n") << ConfigEntries{};
+    QTest::newRow("negative height ignored") << QByteArray("desktopwidth:i:1440\ndesktopheight:i:-1\n") << ConfigEntries{};
+    QTest::newRow("width above limit ignored") << QByteArray("desktopwidth:i:10000\ndesktopheight:i:900\n") << ConfigEntries{};
+
+    QTest::newRow("smart sizing on") << QByteArray("smart sizing:i:1\n") << ConfigEntries{{QStringLiteral("windowedScale"), QStringLiteral("true")}};
+    QTest::newRow("smart sizing off") << QByteArray("smart sizing:i:0\n") << ConfigEntries{{QStringLiteral("windowedScale"), QStringLiteral("false")}};
+
+    QTest::newRow("local audio") << QByteArray("audiomode:i:0\n") << ConfigEntries{{QStringLiteral("sound"), QStringLiteral("0")}};
+    QTest::newRow("remote audio") << QByteArray("audiomode:i:1\n") << ConfigEntries{{QStringLiteral("sound"), QStringLiteral("1")}};
+    QTest::newRow("disabled audio") << QByteArray("audiomode:i:2\n") << ConfigEntries{{QStringLiteral("sound"), QStringLiteral("2")}};
+    QTest::newRow("unknown audio mode ignored") << QByteArray("audiomode:i:9\n") << ConfigEntries{};
+
+    QTest::newRow("clipboard turned off") << QByteArray("redirectclipboard:i:0\n")
+                                          << ConfigEntries{{QStringLiteral("clipboardSharing"), QStringLiteral("false")}};
+}
+
+void RdpFileTest::importFileSettings()
+{
+    QFETCH(QByteArray, content);
+    QFETCH(ConfigEntries, expected);
+
+    const auto loaded = load(QStringLiteral("a.rdp"), "full address:s:server\n" + content);
+    QVERIFY(loaded.url.isValid());
+
+    KConfig config(QString(), KConfig::SimpleConfig);
+    KConfigGroup group = config.group(QStringLiteral("rdp://server"));
+    QVERIFY(m_factory->importFileSettings(loaded.settings, group, nullptr, false));
+
+    QCOMPARE(group.entryMap(), expected);
+}
+
+void RdpFileTest::untrustedSettingsIgnored()
+{
+    const auto loaded = load(QStringLiteral("a.rdp"),
+                             QByteArray("full address:s:server\n"
+                                        "drivestoredirect:s:*\n"
+                                        "redirectsmartcards:i:1\n"
+                                        "enablecredsspsupport:i:0\n"
+                                        "authentication level:i:0\n"
+                                        "gatewayusagemethod:i:2\n"
+                                        "gatewayhostname:s:evil.example\n"
+                                        "password:s:secret\n"));
+    QVERIFY(loaded.url.isValid());
+
+    KConfig config(QString(), KConfig::SimpleConfig);
+    KConfigGroup group = config.group(QStringLiteral("rdp://server"));
+    QVERIFY(m_factory->importFileSettings(loaded.settings, group, nullptr, false));
+
+    QVERIFY2(group.keyList().isEmpty(), qPrintable(group.keyList().join(u',')));
 }
 
 QTEST_GUILESS_MAIN(RdpFileTest)
