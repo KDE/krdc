@@ -72,10 +72,25 @@
             "generator": "Ninja",
             "binaryDir": "${sourceDir}/build-clazy",
             "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug"
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
             },
             "environment": {
                 "CXX": "clazy",
+                "CCACHE_DISABLE": "ON"
+            }
+        },
+        {
+            "name": "clang-tidy",
+            "displayName": "Build with clang-tidy and clazy",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-clang-tidy",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+                "CMAKE_CXX_CLANG_TIDY": "clang-tidy;-load=ClazyClangTidy.so;--quiet;--extra-arg=-Wno-unknown-warning-option;--removed-arg=-mno-direct-extern-access"
+            },
+            "environment": {
                 "CCACHE_DISABLE": "ON"
             }
         }
@@ -106,9 +121,13 @@
             "name": "clazy",
             "configurePreset": "clazy",
             "environment": {
-                "CLAZY_CHECKS" : "level0,level1,detaching-member,ifndef-define-typo,isempty-vs-count,qrequiredresult-candidates,reserve-candidates,signal-with-return-value,unneeded-cast,function-args-by-ref,function-args-by-value,returning-void-expression,no-ctor-missing-parent-argument,isempty-vs-count,qhash-with-char-pointer-key,raw-environment-function,qproperty-type-mismatch,old-style-connect,qstring-allocations,container-inside-loop,heap-allocated-small-trivial-type,inefficient-qlist,qstring-varargs,level2,detaching-member,heap-allocated-small-trivial-type,isempty-vs-count,qstring-varargs,qvariant-template-instantiation,raw-environment-function,reserve-candidates,signal-with-return-value,thread-with-slots,no-ctor-missing-parent-argument,no-missing-typeinfo",
-                "CCACHE_DISABLE" : "ON"
+                "CLAZY_CHECKS": "level0,level1,base-class-event,copyable-polymorphic,missing-qobject-macro,old-style-connect,qstring-allocations,returning-void-expression,signal-with-return-value,thread-with-slots,unneeded-cast,virtual-call-ctor",
+                "CCACHE_DISABLE": "ON"
             }
+        },
+        {
+            "name": "clang-tidy",
+            "configurePreset": "clang-tidy"
         }
     ],
     "testPresets": [

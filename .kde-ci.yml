@@ -23,3 +23,10 @@ Dependencies:
 
 Options:
  require-passing-tests-on: ['Linux', 'FreeBSD', 'Windows']
+ run-clang-tidy: true
+ require-clang-tidy-clean: false
+ run-cppcheck: true
+ cppcheck-arguments: '--enable=warning,style,performance'
+ cppcheck-ignore-files: ['.agents/']
+ require-cppcheck-clean: false
+ report-compiler-warnings: false
