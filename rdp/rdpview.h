@@ -114,6 +114,7 @@ private:
     bool m_retryLogin = false;
     ConnectionError m_retryLoginError;
     void readLoginPassword();
+    void readOutputScaleFactors();
     void readGatewayPassword();
     void startSession();
     void askForLogin(bool savedPasswordRejected = false);

@@ -115,6 +115,12 @@ public:
         m_savedGatewayPassword = password;
     }
 
+    /** Scales KScreen reported, by screen name. The others use their device pixel ratio. */
+    void setOutputScaleFactors(const QHash<QString, qreal> &scaleFactors)
+    {
+        m_outputScaleFactors = scaleFactors;
+    }
+
     /** Ask for the gateway password even if one is saved. */
     void setIgnoreSavedGatewayPassword(bool ignore)
     {

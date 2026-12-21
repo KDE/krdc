@@ -31,12 +31,6 @@
 #include <krb5.h>
 #endif
 
-#ifdef HAVE_KSCREEN
-#include <KScreen/Config>
-#include <KScreen/GetConfigOperation>
-#include <KScreen/Output>
-#endif
-
 #include <freerdp/addin.h>
 #include <freerdp/channels/rdpdr.h>
 #include <freerdp/channels/rdpgfx.h>
@@ -67,27 +61,6 @@ struct LocalScreenGeometry {
     qreal scale;
     bool placed = false;
 };
-
-QHash<QString, qreal> outputScaleFactors()
-{
-    QHash<QString, qreal> result;
-#ifdef HAVE_KSCREEN
-    KScreen::GetConfigOperation operation{KScreen::ConfigOperation::NoEDID};
-    if (operation.exec()) {
-        const auto config = operation.config();
-        if (config) {
-            for (const auto &output : config->outputs()) {
-                if (output && output->isConnected() && output->isEnabled()) {
-                    result.insert(output->name(), output->scale());
-                }
-            }
-        }
-    } else {
-        qCWarning(KRDC) << "Unable to read output scale factors from KScreen:" << operation.errorString();
-    }
-#endif
-    return result;
-}
 
 int intervalGap(int firstStart, int firstLength, int secondStart, int secondLength)
 {
@@ -1553,9 +1526,6 @@ qreal RdpSession::outputScale() const
 
 bool RdpSession::start()
 {
-    // KScreen communicates with the compositor through D-Bus and must be
-    // queried from Qt's GUI thread, before FreeRDP starts its worker thread.
-    m_outputScaleFactors = outputScaleFactors();
     m_errorEmitted = false;
     m_useDefaultKerberosRealm = m_preferences->useDefaultKerberosRealm();
 

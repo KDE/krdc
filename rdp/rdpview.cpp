@@ -34,6 +34,12 @@
 #include <QVBoxLayout>
 #include <QWindow>
 
+#ifdef HAVE_KSCREEN
+#include <KScreen/Config>
+#include <KScreen/GetConfigOperation>
+#include <KScreen/Output>
+#endif
+
 #include "rdpmonitorview.h"
 
 static QUrl urlWithLogin(QUrl url, const QString &user, const QString &domain)
@@ -294,14 +300,42 @@ void RdpView::readLoginPassword()
     m_passwordFromWallet = false;
     if (!m_password.isEmpty()) {
         m_session->setPassword(m_password);
-        readGatewayPassword();
+        readOutputScaleFactors();
         return;
     }
     readWalletPasswordForKey(passwordKey(), [this](const QString &password) {
         m_passwordFromWallet = !password.isEmpty();
         m_session->setPassword(password);
+        readOutputScaleFactors();
+    });
+}
+
+void RdpView::readOutputScaleFactors()
+{
+#ifdef HAVE_KSCREEN
+    // Deletes itself when finished
+    auto *operation = new KScreen::GetConfigOperation(KScreen::ConfigOperation::NoEDID);
+    connect(operation, &KScreen::ConfigOperation::finished, this, [this, operation]() {
+        if (m_quitting) {
+            return;
+        }
+
+        QHash<QString, qreal> scaleFactors;
+        if (operation->hasError()) {
+            qCWarning(KRDC) << "Unable to read output scale factors from KScreen:" << operation->errorString();
+        } else if (const auto config = operation->config()) {
+            for (const auto &output : config->outputs()) {
+                if (output && output->isConnected() && output->isEnabled()) {
+                    scaleFactors.insert(output->name(), output->scale());
+                }
+            }
+        }
+        m_session->setOutputScaleFactors(scaleFactors);
         readGatewayPassword();
     });
+#else
+    readGatewayPassword();
+#endif
 }
 
 // Read last, as the gateway can change in the host settings during a read.
