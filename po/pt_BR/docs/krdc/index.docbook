@@ -906,7 +906,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Ativa ou desativa os plugins de protocolo instalados. Reinicie o &krdc; após alterar a disponibilidade dos plugins. O botão de configuração de um plugin de protocolo abre as suas definições padrão.</para
+>Ativa ou desativa os plugins de protocolo instalados. As sessões que já estiverem abertas continuam em execução. O botão de configuração de um plugin de protocolo abre as suas definições padrão.</para
 ></listitem
 ></varlistentry>
 </variablelist>
@@ -937,20 +937,50 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
-><guilabel
->Tipo de conexão:</guilabel
-> oferece <guilabel
->Alta qualidade (LAN, conexão direta)</guilabel
+>A janela de configuração do VNC está dividida em três abas: <guilabel
+>Exibição</guilabel
 >, <guilabel
->Qualidade média (DSL, cabo, Internet rápida)</guilabel
+>Entrada</guilabel
 > e <guilabel
->Baixa qualidade (modem, ISDN, Internet lenta)</guilabel
->. Escolha uma qualidade adequada para toda a conexão, incluindo o link de rede do computador remoto. Uma qualidade mais baixa pode ajudar em conexões lentas.</para>
+>Conexão</guilabel
+>.</para>
 
 <para
-><guilabel
->Dimensionar para o tamanho:</guilabel
-> define o tamanho usado para exibir a área de trabalho remota, com dimensões predefinidas e personalizadas. A opção do gerenciador de senhas impede o envio de conteúdo da área de transferência marcado como senha por gerenciadores de senhas compatíveis, como o KeePassXC. Ela não consegue identificar senhas copiadas por aplicativos que não fornecem essa marcação.</para>
+>On the <guilabel
+>Display</guilabel
+> tab, <guilabel
+>Scaling:</guilabel
+> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
+>Color depth:</guilabel
+> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+
+<para
+>Na aba <guilabel
+>Entrada</guilabel
+>, a opção <guilabel
+>Multiplicador de rolagem:</guilabel
+> ajusta quantos eventos de rolagem são enviados a cada passo da roda do mouse; já a opção <guilabel
+>Bloquear senhas provenientes de gerenciadores de senhas</guilabel
+> impede o envio de conteúdo da área de transferência que tenha sido marcado como senha por gerenciadores de senhas compatíveis, como o KeePassXC. O recurso não consegue identificar senhas copiadas por aplicativos que não fornecem essa marcação.</para>
+
+<para
+>Na aba <guilabel
+>Conexão</guilabel
+>, a opção <guilabel
+>Qualidade:</guilabel
+> oferece as predefinições <guilabel
+>Alta (sem perdas)</guilabel
+>, <guilabel
+>Média (equilibrada)</guilabel
+>, <guilabel
+>Baixa (conexão lenta)</guilabel
+> e <guilabel
+>Personalizada</guilabel
+>. Ao selecionar uma predefinição, os controles <guilabel
+>Compressão:</guilabel
+> e <guilabel
+>JPEG</guilabel
+> abaixo são preenchidos automaticamente; eles podem ser ajustados individualmente para criar uma configuração personalizada. As definições por host também incluem uma opção para conectar-se por meio de um túnel SSH. Alterações nas configurações de escala, entrada, compressão e JPEG são aplicadas imediatamente a uma sessão VNC aberta; já as alterações na profundidade de cor e no túnel SSH entram em vigor após a reconexão.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -992,19 +1022,29 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Resolução</guilabel
-> seleciona o tamanho da área de trabalho solicitado ao servidor. Escolha uma opção predefinida, o tamanho atual da janela ou da tela, ou uma largura e altura personalizadas. <guilabel
->Usar resolução de todas as telas</guilabel
-> solicita uma sessão com múltiplos monitores; no modo de tela cheia, os monitores remotos são exibidos nas telas locais correspondentes. A disponibilidade depende do servidor e da configuração de exibição local.</para>
+>Display:</guilabel
+> controls how the remote desktop is sized. <guilabel
+>Resize remote desktop to fit window</guilabel
+> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
+>Fixed resolution</guilabel
+> requests a single fixed size (a preset, <guilabel
+>Current Window Size</guilabel
+>, <guilabel
+>Current Screen</guilabel
+>, or a <guilabel
+>Custom</guilabel
+> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
+>Scale to fit window</guilabel
+> scales that image locally to fit instead of showing scrollbars. <guilabel
+>Use all screens (multi-monitor)</guilabel
+> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
 
 <para
->A opção <guilabel
->Dimensionar o conteúdo da janela para corresponder à resolução</guilabel
-> controla o dimensionamento local da imagem. Já as opções <guilabel
->Fator de escala da área de trabalho:</guilabel
-> e <guilabel
->Fator de escala do dispositivo:</guilabel
-> especificam as informações de escala enviadas ao servidor. Utilize-as para ajustar o tamanho dos elementos da interface remota em telas de alta resolução, caso o servidor ofereça suporte a esse recurso.</para>
+><guilabel
+>Desktop scale factor:</guilabel
+> and <guilabel
+>Device scale factor:</guilabel
+> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
 
 <para
 ><guilabel
@@ -1225,9 +1265,52 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Escolha a resolução remota desejada a partir das predefinições, do tamanho atual da janela ou da tela, ou de dimensões personalizadas. O redimensionamento dinâmico requer o <application
+><guilabel
+>Display:</guilabel
+> on the <guilabel
+>Display</guilabel
+> tab controls how the remote desktop is sized. <guilabel
+>Resize remote desktop to fit window</guilabel
+> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
+>Fixed resolution</guilabel
+> requests a single fixed size (a preset, <guilabel
+>Current Window Size</guilabel
+>, <guilabel
+>Current Screen</guilabel
+>, or a <guilabel
+>Custom</guilabel
+> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
+>Scale to fit window</guilabel
+> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
 >spice-vdagent</application
-> no sistema convidado. Você também pode habilitar o escalonamento local e a reprodução de áudio. O compartilhamento da área de transferência depende de suporte no sistema convidado.</para>
+> in the guest. These settings apply to an open connection without reconnecting.</para>
+
+<para
+>On the <guilabel
+>Local Resources</guilabel
+> tab, <guilabel
+>Sound:</guilabel
+> plays audio from the guest on this computer, and <guilabel
+>Microphone:</guilabel
+> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+
+<para
+>On the <guilabel
+>Connection</guilabel
+> tab, <guilabel
+>Image compression:</guilabel
+> selects the compression the server should prefer for images. <guilabel
+>Server Default</guilabel
+> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
+>Off</guilabel
+> need the least processing time and suit fast local networks.</para>
+
+<para
+>If SSH tunnel support is available, the host configuration dialog also offers <guilabel
+>Connect via SSH tunnel</guilabel
+> on the <guilabel
+>Connection</guilabel
+> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">
@@ -1355,7 +1438,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Verifique se o plugin correspondente está instalado e habilitado em <guilabel
 >Plugins</guilabel
-> e, em seguida, reinicie o &krdc;. Verifique o protocolo selecionado e a sintaxe do endereço em <xref linkend="compatible-versions"/>. O suporte a RDP utiliza diretamente as bibliotecas FreeRDP; não é necessário iniciar um executável externo <command
+>. Reinicie o &krdc; após instalar um novo plugin. Verifique o protocolo selecionado e a sintaxe do endereço em <xref linkend="compatible-versions"/>. O suporte a RDP utiliza diretamente as bibliotecas FreeRDP; não é necessário iniciar um executável externo <command
 >xfreerdp</command
 >.</para
 ></answer>

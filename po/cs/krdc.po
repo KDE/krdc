@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 06:49+0000\n"
-"PO-Revision-Date: 2026-12-18 10:36+0100\n"
+"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"PO-Revision-Date: 2026-12-20 23:18+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -273,13 +273,13 @@ msgstr "Na&stavit…"
 msgid "&Remove"
 msgstr "Odst&ranit"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:749 mainwindow.cpp:1560
-#: mainwindow.cpp:1584
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1564
+#: mainwindow.cpp:1588
 #, kde-format
 msgid "Unusable URL"
 msgstr "Nepoužitelné URL"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1584
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1588
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Zvoleného hostitele nelze obsloužit."
@@ -1090,7 +1090,7 @@ msgstr ""
 "Pamatujte, že toto nastavení je možné použít až při následujícím připojení k "
 "tomuto počítači."
 
-#: core/hostpreferences.cpp:460 mainwindow.cpp:2454
+#: core/hostpreferences.cpp:460 mainwindow.cpp:2460
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
@@ -1555,48 +1555,48 @@ msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:187
+#: mainwindow.cpp:190
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr "Pokud je vzdálená plocha zaměřena, klávesová zkratka se na ni přesune."
 
-#: mainwindow.cpp:188
+#: mainwindow.cpp:191
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Když je vzdálená plocha zaměřena, klepněte nejprve na %1."
 
-#: mainwindow.cpp:300
+#: mainwindow.cpp:303
 #, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Karty připojení"
 
-#: mainwindow.cpp:329
+#: mainwindow.cpp:332
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Klient vzdálené plochy pro KDE spuštěn"
 
-#: mainwindow.cpp:334 mainwindow.cpp:354 mainwindow.cpp:2413
-#: mainwindow.cpp:2514
+#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2418
+#: mainwindow.cpp:2520
 #, kde-format
 msgid "New Connection"
 msgstr "Nové připojení"
 
-#: mainwindow.cpp:362
+#: mainwindow.cpp:365
 #, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Přejít na adresu"
 
-#: mainwindow.cpp:383
+#: mainwindow.cpp:387
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Následující karta"
 
-#: mainwindow.cpp:385
+#: mainwindow.cpp:388
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
@@ -1665,7 +1665,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "Sdílet schránku mezi tímto počítačem a vzdálenou plochou"
 
-#: mainwindow.cpp:450 mainwindow.cpp:2057
+#: mainwindow.cpp:450 mainwindow.cpp:2061
 #, kde-format
 msgid "Disconnect"
 msgstr "Odpojit"
@@ -1733,33 +1733,33 @@ msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr "Odeslat klávesy"
 
-#: mainwindow.cpp:536
+#: mainwindow.cpp:537
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "Odeslat %1"
 
-#: mainwindow.cpp:547 mainwindow.cpp:2094
+#: mainwindow.cpp:548 mainwindow.cpp:2098
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "Zadat text ze schránky"
 
-#: mainwindow.cpp:557
+#: mainwindow.cpp:558
 #, kde-format
 msgid "Virtual Terminal"
 msgstr "Virtuální terminál"
 
-#: mainwindow.cpp:565
+#: mainwindow.cpp:566
 #, kde-format
 msgid "Host Settings…"
 msgstr "Nastavení hostitele…"
 
-#: mainwindow.cpp:579
+#: mainwindow.cpp:580
 #, kde-format
 msgid "Bookmarks"
 msgstr "Záložky"
 
-#: mainwindow.cpp:706
+#: mainwindow.cpp:708
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
@@ -1768,12 +1768,12 @@ msgstr ""
 "Nelze načíst údaje o připojení ze souboru \"%1\".\n"
 "Soubor je možná poškozený nebo je v formátu, který KRDC nepodporuje."
 
-#: mainwindow.cpp:707
+#: mainwindow.cpp:709
 #, kde-format
 msgid "Load failed"
 msgstr "Načtení selhalo"
 
-#: mainwindow.cpp:714
+#: mainwindow.cpp:716
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1785,12 +1785,12 @@ msgstr ""
 "Použijte formát [uživatelské jméno@]host[:port], například: "
 "user@192.168.1.10:5900"
 
-#: mainwindow.cpp:716
+#: mainwindow.cpp:718
 #, kde-format
 msgid "Malformed URL"
 msgstr "Neplatné URL"
 
-#: mainwindow.cpp:748
+#: mainwindow.cpp:750
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
@@ -1799,7 +1799,7 @@ msgstr ""
 "Žádný nainstalovaný modul neumí zpracovat protokol \"%1\".\n"
 "Podporované protokoly: %2"
 
-#: mainwindow.cpp:800
+#: mainwindow.cpp:802
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1818,55 +1818,55 @@ msgstr[2] ""
 "%1 znaků nebylo možné zadat, protože vzdálená plocha pro něj nemá žádnou "
 "klávesu."
 
-#: mainwindow.cpp:1023
+#: mainwindow.cpp:1025
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Připojuji se k %1"
 
-#: mainwindow.cpp:1027
+#: mainwindow.cpp:1029
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Probíhá ověřování na %1"
 
-#: mainwindow.cpp:1031
+#: mainwindow.cpp:1033
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Probíhá příprava připojení s %1"
 
-#: mainwindow.cpp:1035
+#: mainwindow.cpp:1037
 #, kde-format
 msgid "Connected to %1"
 msgstr "Připojen k %1"
 
-#: mainwindow.cpp:1071
+#: mainwindow.cpp:1073
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Snímek obrazovky byl zkopírován do schránky."
 
-#: mainwindow.cpp:1178
+#: mainwindow.cpp:1180
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Ukončit celoobrazovkový režim"
 
-#: mainwindow.cpp:1179
+#: mainwindow.cpp:1181
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Ukončit celoobrazovkový režim"
 
-#: mainwindow.cpp:1182
+#: mainwindow.cpp:1184
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Celoobrazovkový režim"
 
-#: mainwindow.cpp:1183
+#: mainwindow.cpp:1185
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Celá obrazovka"
 
-#: mainwindow.cpp:1294
+#: mainwindow.cpp:1296
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1874,7 +1874,7 @@ msgstr ""
 "Klávesy vedou na tento počítač. Kliknutím na vzdálenou plochu je na něj "
 "odešlete."
 
-#: mainwindow.cpp:1296
+#: mainwindow.cpp:1298
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1884,7 +1884,7 @@ msgstr ""
 "Klávesy vedou na tento počítač. Klepněte na %1 nebo klikněte na vzdálenou "
 "plochu, abyste na ni odeslali klávesové zkratky."
 
-#: mainwindow.cpp:1304
+#: mainwindow.cpp:1306
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1892,7 +1892,7 @@ msgstr ""
 "Klávesy vedou na vzdálenou plochu. Klepnutím na %1 je můžete použít na tomto "
 "počítači."
 
-#: mainwindow.cpp:1311
+#: mainwindow.cpp:1314
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1900,7 +1900,7 @@ msgstr ""
 "Klávesy vedou na vzdálenou plochu. Stisknutím klávesy %1 je můžete použít na "
 "tomto počítači."
 
-#: mainwindow.cpp:1313
+#: mainwindow.cpp:1317
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1909,104 +1909,104 @@ msgstr ""
 "Klávesy vedou na vzdálenou plochu. Chcete-li je použít na tomto počítači, "
 "klikněte mimo ni."
 
-#: mainwindow.cpp:1560
+#: mainwindow.cpp:1564
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Tento typ připojení nedokáže zpracovat zadanou adresu."
 
-#: mainwindow.cpp:1620
+#: mainwindow.cpp:1624
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Připo&jit"
 
-#: mainwindow.cpp:1621
+#: mainwindow.cpp:1625
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Pře&jmenovat..."
 
-#: mainwindow.cpp:1623 mainwindow.cpp:1807
+#: mainwindow.cpp:1627 mainwindow.cpp:1811
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Nastavení &hostitele…"
 
-#: mainwindow.cpp:1626
+#: mainwindow.cpp:1630
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr "Oblíb&ené"
 
-#: mainwindow.cpp:1630
+#: mainwindow.cpp:1634
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "&Smazat"
 
-#: mainwindow.cpp:1646
+#: mainwindow.cpp:1650
 #, kde-format
 msgid "Rename %1"
 msgstr "Přejmenovat %1"
 
-#: mainwindow.cpp:1646
+#: mainwindow.cpp:1650
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Přejmenovat %1 na"
 
-#: mainwindow.cpp:1655
+#: mainwindow.cpp:1659
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Opravdu si přejete smazat %1?"
 
-#: mainwindow.cpp:1655
+#: mainwindow.cpp:1659
 #, kde-format
 msgid "Delete %1"
 msgstr "Smazat %1"
 
-#: mainwindow.cpp:1664
+#: mainwindow.cpp:1668
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "Řadit po&dle"
 
-#: mainwindow.cpp:1682
+#: mainwindow.cpp:1686
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr "&Sestupně"
 
-#: mainwindow.cpp:1688
+#: mainwindow.cpp:1692
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr "Sloup&ce"
 
-#: mainwindow.cpp:1804
+#: mainwindow.cpp:1808
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Přid&at záložku"
 
-#: mainwindow.cpp:1824
+#: mainwindow.cpp:1828
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Přesunout kartu &zpět"
 
-#: mainwindow.cpp:1825
+#: mainwindow.cpp:1829
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Přesunout kartu &vpřed"
 
-#: mainwindow.cpp:1827
+#: mainwindow.cpp:1831
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Zavřít &kartu"
 
-#: mainwindow.cpp:1883
+#: mainwindow.cpp:1888
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
@@ -2014,7 +2014,7 @@ msgstr ""
 "Zadejte text nebo klikněte, abyste odeslali klávesové zkratky na vzdálenou "
 "plochu."
 
-#: mainwindow.cpp:1884
+#: mainwindow.cpp:1889
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -2022,59 +2022,59 @@ msgstr ""
 "Klepněte na %1, zadejte text nebo klikněte, abyste odeslali klávesy na "
 "vzdálenou plochu."
 
-#: mainwindow.cpp:1957
+#: mainwindow.cpp:1962
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Přizpůsobit"
 
-#: mainwindow.cpp:1958
+#: mainwindow.cpp:1962
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1960
+#: mainwindow.cpp:1964
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Zvětšení: %1"
 
-#: mainwindow.cpp:1975
+#: mainwindow.cpp:1979
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Ovládací prvky sezení na celé obrazovce"
 
-#: mainwindow.cpp:1982
+#: mainwindow.cpp:1986
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Ponechat panel nástrojů viditelný"
 
-#: mainwindow.cpp:1988
+#: mainwindow.cpp:1992
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Karty připojení"
 
-#: mainwindow.cpp:2060
+#: mainwindow.cpp:2064
 #, kde-format
 msgid "Close Tab"
 msgstr "Uzavřít záložku"
 
-#: mainwindow.cpp:2090
+#: mainwindow.cpp:2094
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr "Přestat psát"
 
-#: mainwindow.cpp:2092
+#: mainwindow.cpp:2096
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Přestat psát text ze schránky"
 
-#: mainwindow.cpp:2097
+#: mainwindow.cpp:2101
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2084,7 +2084,7 @@ msgstr ""
 "Zadejte text ze schránky na přihlašovacích obrazovkách a v dalších "
 "případech, kdy vkládání nefunguje"
 
-#: mainwindow.cpp:2109
+#: mainwindow.cpp:2114
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2094,13 +2094,13 @@ msgstr ""
 "Odesílá každou klávesu, včetně klávesových zkratek jako Alt+Tab, na "
 "vzdálenou plochu, pokud má tato plocha aktivní zaměření"
 
-#: mainwindow.cpp:2132
+#: mainwindow.cpp:2137
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "Schránka neobsahuje žádný text."
 
-#: mainwindow.cpp:2140
+#: mainwindow.cpp:2145
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2119,7 +2119,7 @@ msgstr[2] ""
 "Text má %1 řádků. Při psaní se po každém řádku stiskne klávesa Enter, což "
 "může spustit příkazy."
 
-#: mainwindow.cpp:2148
+#: mainwindow.cpp:2153
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2128,46 +2128,46 @@ msgstr[0] "Zadání %1 znaku trvá %2."
 msgstr[1] "Zadání %1 znaků trvá %2."
 msgstr[2] "Zadání %1 znaků trvá %2."
 
-#: mainwindow.cpp:2156
+#: mainwindow.cpp:2161
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "Zadat text ze schránky"
 
-#: mainwindow.cpp:2157
+#: mainwindow.cpp:2162
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Zadat text"
 
-#: mainwindow.cpp:2268
+#: mainwindow.cpp:2273
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Opravdu si přejete ukončit klienta vzdálené plochy pro KDE?"
 
-#: mainwindow.cpp:2269
+#: mainwindow.cpp:2274
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Potvrdit ukončení"
 
-#: mainwindow.cpp:2437
+#: mainwindow.cpp:2442
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Připoji&t se k:"
 
-#: mainwindow.cpp:2439
+#: mainwindow.cpp:2444
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protokol"
 
-#: mainwindow.cpp:2444
+#: mainwindow.cpp:2449
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Zde pište pro připojení k adrese nebo filtrování seznamu."
 
-#: mainwindow.cpp:2452
+#: mainwindow.cpp:2457
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2176,151 +2176,210 @@ msgstr ""
 "Zde zadejte IP adresu nebo DNS název. Pro zobrazení způsobů připojení "
 "vymažte řádek."
 
-#: mainwindow.cpp:2455
+#: mainwindow.cpp:2461
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Připojit se na adresu"
 
-#: mainwindow.cpp:2547
+#: mainwindow.cpp:2553
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Vzdálené plochy"
 
-#: mainwindow.cpp:2575
+#: mainwindow.cpp:2581
 #, kde-format
 msgid "Filter"
 msgstr "Filtr"
 
-#: mainwindow.cpp:2576
+#: mainwindow.cpp:2582
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Filtr vzdálené plochy"
 
-#: mainwindow.cpp:2643
+#: mainwindow.cpp:2649
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "Vzdálený počítač se možná vypnul nebo restartoval."
 
-#: mainwindow.cpp:2647
+#: mainwindow.cpp:2653
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
 msgstr "Ukončeno ještě před začátkem sezení"
 
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
-#. i18n: ectx: property (text), widget (QLabel, displayHeading)
-#: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:48
+#: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:33
 #: vnc/vncpreferences.ui:33
 #, kde-format
 msgid "Display"
 msgstr "Zobrazení"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
-#: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
-#, kde-format
-msgid "Resolution:"
-msgstr "Rozlišení:"
+#: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:39
+#, fuzzy, kde-format
+#| msgid "Display"
+msgid "Display:"
+msgstr "Zobrazení"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:76
-#, kde-format
-msgid ""
-"Here you can specify the resolution of the remote desktop. This resolution "
-"determines the size of the desktop that will be presented to you."
+#. i18n: ectx: property (text), widget (QRadioButton, dynamicResolutionRadio)
+#: rdp/rdppreferences.ui:64 spice/spicepreferences.ui:64
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Scale the remote desktop to fit the window"
+msgid "Resize remote desktop to fit window"
+msgstr "Přizpůsobit velikost vzdálené plochy tak, aby se vešla do okna"
+
+#. i18n: ectx: property (text), widget (QRadioButton, fixedResolutionRadio)
+#: rdp/rdppreferences.ui:74 spice/spicepreferences.ui:77
+#, fuzzy, kde-format
+#| msgid "Resolution"
+msgid "Fixed resolution"
+msgstr "Rozlišení"
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
+#: rdp/rdppreferences.ui:104
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Type or click to send keys to the remote desktop."
+msgid "The fixed resolution requested from the remote desktop."
 msgstr ""
-"Zde můžete zadat rozlišení vzdálené plochy. Toto rozlišení určuje velikost "
-"plochy, kterou uvidíte."
+"Zadejte text nebo klikněte, abyste odeslali klávesové zkratky na vzdálenou "
+"plochu."
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
+#. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
+#: rdp/rdppreferences.ui:111 spice/spicepreferences.ui:114
 #, kde-format
-msgid "Small (1280x720)"
-msgstr "Malé (1280x720)"
+msgid "Small (1280×720)"
+msgstr "Malá (1280×720)"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
+#. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
+#: rdp/rdppreferences.ui:116 spice/spicepreferences.ui:119
 #, kde-format
-msgid "Medium (1600x900)"
-msgstr "Střední (1600x900)"
+msgid "Medium (1600×900)"
+msgstr "Střední (1600×900)"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
+#. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
+#: rdp/rdppreferences.ui:121 spice/spicepreferences.ui:124
 #, kde-format
-msgid "Large (1920x1080)"
-msgstr "Velké (1920x1080)"
+msgid "Large (1920×1080)"
+msgstr "Velká (1920×1080)"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
+#. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
+#: rdp/rdppreferences.ui:126 spice/spicepreferences.ui:129
 #, kde-format
 msgid "Current Window Size"
 msgstr "Současná velikost okna"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
-#: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
-#: vnc/vncpreferences.ui:106
-#, kde-format
-msgid "Current Screen Resolution"
+#. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
+#: rdp/rdppreferences.ui:131 spice/spicepreferences.ui:134
+#, fuzzy, kde-format
+#| msgid "Current Screen Resolution"
+msgid "Current Screen"
 msgstr "Aktuální rozlišení obrazovky"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
+#. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: rdp/rdppreferences.ui:136 rdp/rdppreferences.ui:279
+#: spice/spicepreferences.ui:139 vnc/vncpreferences.ui:240
 #, kde-format
-msgid "Custom Resolution (…)"
-msgstr "Vlastní rozlišení (…)"
+msgid "Custom"
+msgstr "Vlastní"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
-#: rdp/rdppreferences.ui:113
-#, kde-format
-msgid "Use All Screens Resolution"
-msgstr "Použít všechna rozlišení obrazovek"
-
-#. i18n: ectx: property (text), widget (QLabel, widthLabel)
-#: rdp/rdppreferences.ui:136 spice/spicepreferences.ui:141
-#: vnc/vncpreferences.ui:134
-#, kde-format
-msgid "&Width:"
+#. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceWidth)
+#: rdp/rdppreferences.ui:159 spice/spicepreferences.ui:162
+#, fuzzy, kde-format
+#| msgid "&Width:"
+msgid "Width"
 msgstr "Šíř&ka:"
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#: rdp/rdppreferences.ui:149
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceWidth)
+#: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:165
 #, kde-format
-msgid ""
-"This is the width of the remote desktop. You can only change this value "
-"manually if you select Custom as desktop resolution above."
+msgid "Width in pixels"
 msgstr ""
-"Toto je šířka vzdálené plochy. Tuto hodnotu lze ručně změnit pouze v "
-"případě, že jste výše vybrali 'Vlastní' velikost."
 
-#. i18n: ectx: property (text), widget (QLabel, heightLabel)
-#: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:167
-#: vnc/vncpreferences.ui:163
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
+#: rdp/rdppreferences.ui:165 spice/spicepreferences.ui:168
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop width. Only editable when Custom Resolution is selected "
+#| "above."
+msgid ""
+"This is the width of the remote desktop when Custom resolution is selected."
+msgstr ""
+"Vlastní šířka pracovní plochy. Lze upravit pouze v případě, že je výše "
+"vybrána možnost Vlastní rozlišení."
+
+#. i18n: ectx: property (text), widget (QLabel, customSizeSeparator)
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
+#: rdp/rdppreferences.ui:178 spice/spicepreferences.ui:184
+#: vnc/vncpreferences.ui:144
 #, kde-format
-msgid "H&eight:"
+msgid "×"
+msgstr "×"
+
+#. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceHeight)
+#: rdp/rdppreferences.ui:185 spice/spicepreferences.ui:191
+#, fuzzy, kde-format
+#| msgid "H&eight:"
+msgid "Height"
 msgstr "Výš&ka:"
 
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceHeight)
+#: rdp/rdppreferences.ui:188 spice/spicepreferences.ui:194
+#, kde-format
+msgid "Height in pixels"
+msgstr ""
+
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#: rdp/rdppreferences.ui:175
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
+#: rdp/rdppreferences.ui:191 spice/spicepreferences.ui:197
+#, fuzzy, kde-format
+#| msgid ""
+#| "Custom desktop height. Only editable when Custom Resolution is selected "
+#| "above."
+msgid ""
+"This is the height of the remote desktop when Custom resolution is selected."
+msgstr ""
+"Vlastní výška pracovní plochy. Lze upravit pouze v případě, že je výše "
+"vybrána možnost Vlastní rozlišení."
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ScaleToSize)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceScaleToWindow)
+#: rdp/rdppreferences.ui:209 spice/spicepreferences.ui:218
 #, kde-format
 msgid ""
-"This is the height of the remote desktop. You can only change this value "
-"manually if you select Custom as desktop resolution above."
+"Scale the remote desktop image locally to fit inside the KRDC window instead "
+"of showing scrollbars."
 msgstr ""
-"Toto je výška vzdálené plochy. Tuto hodnotu lze ručně změnit pouze v "
-"případě, že jste výše vybrali 'Vlastní' velikost."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
-#: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
-#, kde-format
-msgid "Scale window contents to match resolution"
-msgstr "Upravit měřítko okna aby odpovídalo rozlišení"
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
+#: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:221
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Scale the remote desktop to fit the window"
+msgid "Scale to fit window"
+msgstr "Přizpůsobit velikost vzdálené plochy tak, aby se vešla do okna"
+
+#. i18n: ectx: property (text), widget (QRadioButton, allScreensRadio)
+#: rdp/rdppreferences.ui:225
+#, fuzzy, kde-format
+#| msgid "Use All Screens Resolution"
+msgid "Use all screens (multi-monitor)"
+msgstr "Použít všechna rozlišení obrazovek"
 
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
-#: rdp/rdppreferences.ui:210
+#: rdp/rdppreferences.ui:235
 #, kde-format
 msgid "Desktop scale factor:"
 msgstr "Faktor měřítka plochy:"
@@ -2328,157 +2387,149 @@ msgstr "Faktor měřítka plochy:"
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:244 rdp/rdppreferences.ui:309
-#: rdp/rdppreferences.ui:869
+#: rdp/rdppreferences.ui:269 rdp/rdppreferences.ui:334
+#: rdp/rdppreferences.ui:894
 #, kde-format
 msgid "Auto"
 msgstr "Automaticky"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:249
+#: rdp/rdppreferences.ui:274
 #, kde-format
 msgid "Do not scale"
 msgstr "Neměnit"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: rdp/rdppreferences.ui:254 vnc/vncpreferences.ui:385
-#, kde-format
-msgid "Custom"
-msgstr "Vlastní"
-
 #. i18n: ectx: property (text), widget (QLabel, deviceScaleFactorLabel)
-#: rdp/rdppreferences.ui:283
+#: rdp/rdppreferences.ui:308
 #, kde-format
 msgid "Device scale factor:"
 msgstr "Faktor měřítka zařízení:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:314
+#: rdp/rdppreferences.ui:339
 #, kde-format
 msgid "100"
 msgstr "100"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:319
+#: rdp/rdppreferences.ui:344
 #, kde-format
 msgid "140"
 msgstr "140"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#: rdp/rdppreferences.ui:324
+#: rdp/rdppreferences.ui:349
 #, kde-format
 msgid "180"
 msgstr "180"
 
 #. i18n: ectx: property (text), widget (QLabel, accelerationLabel)
-#: rdp/rdppreferences.ui:332
+#: rdp/rdppreferences.ui:357
 #, kde-format
 msgid "Acceleration:"
 msgstr "Zrychlení:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:355
+#: rdp/rdppreferences.ui:380
 #, kde-format
 msgctxt "Use best acceleration supported by both the server and krdc"
 msgid "Use Best Available"
 msgstr "Použijte nejlepší dostupné"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:360
+#: rdp/rdppreferences.ui:385
 #, kde-format
 msgid "Force H.264"
 msgstr "Vynutit H.264"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:365
+#: rdp/rdppreferences.ui:390
 #, kde-format
 msgid "Force RemoteFX"
 msgstr "Vynutit RemoteFX"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Acceleration)
-#: rdp/rdppreferences.ui:370
+#: rdp/rdppreferences.ui:395
 #, kde-format
 msgid "Disable All Acceleration"
 msgstr "Vypnout veškerou akceleraci"
 
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:378 vnc/vncpreferences.ui:211
+#: rdp/rdppreferences.ui:403 vnc/vncpreferences.ui:66
 #, kde-format
 msgid "Color &depth:"
 msgstr "Barevná &hloubka:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:404
+#: rdp/rdppreferences.ui:429
 #, kde-format
 msgctxt "Use best color depth supported by both the server and krdc"
 msgid "Use Best Available"
 msgstr "Použijte nejlepší dostupné"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:409
+#: rdp/rdppreferences.ui:434
 #, kde-format
 msgid "True Color with Alpha (32 Bit)"
-msgstr "Pravé barvy s alfa kanálem (24 bitů)"
+msgstr "True Color s alfa kanálem (32 Bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:414
+#: rdp/rdppreferences.ui:439
 #, kde-format
 msgid "True Color (24 Bit)"
-msgstr "Pravé barvy (24 bitů)"
+msgstr "True Color (24 Bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:419
+#: rdp/rdppreferences.ui:444
 #, kde-format
 msgid "High Color (16 Bit)"
-msgstr "Mnoho barev (16 bitů)"
+msgstr "High Color (16 Bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
-#: rdp/rdppreferences.ui:424
+#: rdp/rdppreferences.ui:449
 #, kde-format
 msgid "Low Color (8 Bit)"
-msgstr "Málo barev (8 bitů)"
+msgstr "Low Color (8 Bit)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
-#. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
-#: rdp/rdppreferences.ui:433 spice/spicepreferences.ui:230
+#: rdp/rdppreferences.ui:458 spice/spicepreferences.ui:238
 #, kde-format
 msgid "Local Resources"
 msgstr "Lokální zdroje"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:439
+#: rdp/rdppreferences.ui:464 spice/spicepreferences.ui:244
 #, kde-format
 msgctxt "label for soundsettings in preferences dialog"
 msgid "Sound:"
 msgstr "Zvuk:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:465
+#: rdp/rdppreferences.ui:490
 #, kde-format
 msgid "On This Computer"
 msgstr "Na tomto počítači"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:470
+#: rdp/rdppreferences.ui:495
 #, kde-format
 msgid "On Remote Computer"
 msgstr "Na vzdáleném počítači"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:475
+#: rdp/rdppreferences.ui:500
 #, kde-format
 msgid "Disable Sound"
 msgstr "Zakázat zvuk"
 
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:483
+#: rdp/rdppreferences.ui:508
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "&Rozvržení klávesnice:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:533
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -2488,241 +2539,241 @@ msgstr ""
 "odesílání kódů kláves na server."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:515
+#: rdp/rdppreferences.ui:540
 #, kde-format
 msgid "Same as This Computer"
 msgstr "Stejné jako tento počítač"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:520
+#: rdp/rdppreferences.ui:545
 #, kde-format
 msgid "Arabic (ar)"
 msgstr "Arabské (ar)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:525
+#: rdp/rdppreferences.ui:550
 #, kde-format
 msgid "Czech (cs)"
 msgstr "České (cs)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:530
+#: rdp/rdppreferences.ui:555
 #, kde-format
 msgid "Danish (da)"
 msgstr "Dánské (da)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:535
+#: rdp/rdppreferences.ui:560
 #, kde-format
 msgid "German (de)"
 msgstr "Německé (de)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:540
+#: rdp/rdppreferences.ui:565
 #, kde-format
 msgid "Swiss German (de-ch)"
 msgstr "Švýcarská němčina (de-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:545
+#: rdp/rdppreferences.ui:570
 #, kde-format
 msgid "American Dvorak (en-dv)"
 msgstr "Americké Dvorak (en-dv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:550
+#: rdp/rdppreferences.ui:575
 #, kde-format
 msgid "British English (en-gb)"
 msgstr "Anglické GB (en-gb)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:555
+#: rdp/rdppreferences.ui:580
 #, kde-format
 msgid "US English (en-us)"
 msgstr "Anglické US (en-us)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:560
+#: rdp/rdppreferences.ui:585
 #, kde-format
 msgid "Spanish (es)"
 msgstr "Španělské (es)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:565
+#: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Estonian (et)"
 msgstr "Estonské (et)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:570
+#: rdp/rdppreferences.ui:595
 #, kde-format
 msgid "Finnish (fi)"
 msgstr "Finské (fi)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:575
+#: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Faroese (fo)"
 msgstr "Faerské (fo)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:580
+#: rdp/rdppreferences.ui:605
 #, kde-format
 msgid "French (fr)"
 msgstr "Francouzské (fr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:585
+#: rdp/rdppreferences.ui:610
 #, kde-format
 msgid "Belgian (fr-be)"
 msgstr "Belgické (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:590
+#: rdp/rdppreferences.ui:615
 #, kde-format
 msgid "French Canadian (fr-ca)"
 msgstr "Kanadská francouzština (fr-ca)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:595
+#: rdp/rdppreferences.ui:620
 #, kde-format
 msgid "Swiss French (fr-ch)"
 msgstr "Švýcarský francouzština (fr-ch)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:600
+#: rdp/rdppreferences.ui:625
 #, kde-format
 msgid "Hebrew (he)"
 msgstr "Hebrejské (he)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:605
+#: rdp/rdppreferences.ui:630
 #, kde-format
 msgid "Croatian (hr)"
 msgstr "Chorvatské (hr)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:610
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "Hungarian (hu)"
 msgstr "Maďarské (hu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:615
+#: rdp/rdppreferences.ui:640
 #, kde-format
 msgid "Icelandic (is)"
 msgstr "Islandské (is)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:620
+#: rdp/rdppreferences.ui:645
 #, kde-format
 msgid "Italian (it)"
 msgstr "Italské (it)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:625
+#: rdp/rdppreferences.ui:650
 #, kde-format
 msgid "Japanese (ja)"
 msgstr "Japonské (ja)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:630
+#: rdp/rdppreferences.ui:655
 #, kde-format
 msgid "Korean (ko)"
 msgstr "Korejské (ko)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:635
+#: rdp/rdppreferences.ui:660
 #, kde-format
 msgid "Lithuanian (lt)"
 msgstr "Litevské"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:640
+#: rdp/rdppreferences.ui:665
 #, kde-format
 msgid "Latvian (lv)"
 msgstr "Lotyšské (lv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:645
+#: rdp/rdppreferences.ui:670
 #, kde-format
 msgid "Macedonian (mk)"
 msgstr "Makedonské (mk)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:650
+#: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Dutch (nl)"
 msgstr "Holandské (nl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:655
+#: rdp/rdppreferences.ui:680
 #, kde-format
 msgid "Belgian Dutch (nl-be)"
 msgstr "Belgická nizozemština (nl-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:660
+#: rdp/rdppreferences.ui:685
 #, kde-format
 msgid "Norwegian (no)"
 msgstr "Norské (no)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:665
+#: rdp/rdppreferences.ui:690
 #, kde-format
 msgid "Polish (pl)"
 msgstr "Polské (pl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:670
+#: rdp/rdppreferences.ui:695
 #, kde-format
 msgid "Portuguese (pt)"
 msgstr "Portugalské (pt)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:675
+#: rdp/rdppreferences.ui:700
 #, kde-format
 msgid "Brazilian (pt-br)"
 msgstr "Brazilské (pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:680
+#: rdp/rdppreferences.ui:705
 #, kde-format
 msgid "Russian (ru)"
 msgstr "Ruské (ru)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:685
+#: rdp/rdppreferences.ui:710
 #, kde-format
 msgid "Slovenian (sl)"
 msgstr "Slovinské (sl)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:690
+#: rdp/rdppreferences.ui:715
 #, kde-format
 msgid "Swedish (sv)"
 msgstr "Švédské (sv)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:695
+#: rdp/rdppreferences.ui:720
 #, kde-format
 msgid "Thai (th)"
 msgstr "Thajské (th)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:700
+#: rdp/rdppreferences.ui:725
 #, kde-format
 msgid "Turkish (tr)"
 msgstr "Turecké (tr)"
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:708
+#: rdp/rdppreferences.ui:733
 #, kde-format
 msgid "Shared folder:"
 msgstr "Sdílená složka:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
-#: rdp/rdppreferences.ui:724
+#: rdp/rdppreferences.ui:749
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
 msgstr ""
@@ -2730,32 +2781,33 @@ msgstr ""
 "zápis."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:731
+#: rdp/rdppreferences.ui:756
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr "Sdílet čipovou kartu:"
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:752 vnc/vncpreferences.ui:329
+#: rdp/rdppreferences.ui:777 spice/spicepreferences.ui:288
+#: vnc/vncpreferences.ui:184
 #, kde-format
 msgid "Connection"
 msgstr "Připojení"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
-#: rdp/rdppreferences.ui:758
+#: rdp/rdppreferences.ui:783
 #, kde-format
 msgid "Session:"
 msgstr "Sezení:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:765
+#: rdp/rdppreferences.ui:790
 #, kde-format
 msgid "Connect to the console (admin) session"
 msgstr "Připojit se k sezení konzole (správce)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:768
+#: rdp/rdppreferences.ui:793
 #, kde-format
 msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
@@ -2765,13 +2817,13 @@ msgstr ""
 "namísto k novému uživatelskému sezení."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:775
+#: rdp/rdppreferences.ui:800
 #, kde-format
 msgid "Keep the remote session from locking"
 msgstr "Zabránit uzamčení vzdáleného sezení"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:778
+#: rdp/rdppreferences.ui:803
 #, kde-format
 msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
@@ -2781,140 +2833,140 @@ msgstr ""
 "vzdálený počítač nezablokoval sezení z důvodu nečinnosti."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
-#: rdp/rdppreferences.ui:804
+#: rdp/rdppreferences.ui:829
 #, kde-format
 msgid "Connect through a Remote Desktop Gateway"
 msgstr "Připojit se prostřednictvím Remote Desktop Gateway"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#: rdp/rdppreferences.ui:811 rdp/rdppreferences.ui:897
+#: rdp/rdppreferences.ui:836 rdp/rdppreferences.ui:922
 #, kde-format
 msgid "Server:"
 msgstr "Server:"
 
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#: rdp/rdppreferences.ui:818 rdp/rdppreferences.ui:904
+#: rdp/rdppreferences.ui:843 rdp/rdppreferences.ui:929
 #, kde-format
 msgid "host:port"
 msgstr "hostitel:port"
 
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#: rdp/rdppreferences.ui:825 rdp/rdppreferences.ui:911
+#: rdp/rdppreferences.ui:850 rdp/rdppreferences.ui:936
 #, kde-format
 msgid "Username:"
 msgstr "Uživatelské jméno:"
 
 #. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
 #. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#: rdp/rdppreferences.ui:835 rdp/rdppreferences.ui:921
+#: rdp/rdppreferences.ui:860 rdp/rdppreferences.ui:946
 #, kde-format
 msgid "Password:"
 msgstr "Heslo:"
 
 #. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:845
+#: rdp/rdppreferences.ui:870
 #, kde-format
 msgid "Domain:"
 msgstr "Doména:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:855
+#: rdp/rdppreferences.ui:880
 #, kde-format
 msgid "Transport type:"
 msgstr "Způsob dopravy:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:874 rdp/rdppreferences.ui:945
+#: rdp/rdppreferences.ui:899 rdp/rdppreferences.ui:970
 #, kde-format
 msgid "HTTP"
 msgstr "HTTP"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:879
+#: rdp/rdppreferences.ui:904
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
-#: rdp/rdppreferences.ui:890
+#: rdp/rdppreferences.ui:915
 #, kde-format
 msgid "Connect through a proxy server"
 msgstr "Připojit se přes proxy server"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:931
+#: rdp/rdppreferences.ui:956
 #, kde-format
 msgid "Protocol:"
 msgstr "Protokol:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:950
+#: rdp/rdppreferences.ui:975
 #, kde-format
 msgid "SOCKS"
 msgstr "SOCKS"
 
 #. i18n: ectx: attribute (title), widget (QWidget, securityTab)
-#: rdp/rdppreferences.ui:977
+#: rdp/rdppreferences.ui:1002
 #, kde-format
 msgid "Security"
 msgstr "Bezpečnost"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
-#: rdp/rdppreferences.ui:983
+#: rdp/rdppreferences.ui:1008
 #, kde-format
 msgid "Protocols:"
 msgstr "Protokoly:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:992
+#: rdp/rdppreferences.ui:1017
 #, kde-format
 msgid "NLA"
 msgstr "NLA"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:995
+#: rdp/rdppreferences.ui:1020
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr "Ověřování na úrovni sítě: přihlášení před zahájením vzdáleného sezení."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:1002
+#: rdp/rdppreferences.ui:1027
 #, kde-format
 msgid "TLS"
 msgstr "TLS"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:1005
+#: rdp/rdppreferences.ui:1030
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr ""
 "Šifrování TLS, přihlášení na přihlašovací obrazovce vzdáleného počítače."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:1012
+#: rdp/rdppreferences.ui:1037
 #, kde-format
 msgid "RDP"
 msgstr "RDP"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:1015
+#: rdp/rdppreferences.ui:1040
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr ""
 "Standardní zabezpečení RDP, tedy starší šifrování zabudované do protokolu."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:1022
+#: rdp/rdppreferences.ui:1047
 #, kde-format
 msgid "Ext"
 msgstr "Ext"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:1025
+#: rdp/rdppreferences.ui:1050
 #, kde-format
 msgid ""
 "Extended Network Level Authentication, which also checks that the account "
@@ -2924,13 +2976,13 @@ msgstr ""
 "kontroluje, zda má daný účet oprávnění k přihlášení."
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:1047
+#: rdp/rdppreferences.ui:1072
 #, kde-format
 msgid "TLS security level:"
 msgstr "Úroveň zabezpečení TLS:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1057
+#: rdp/rdppreferences.ui:1082
 #, kde-format
 msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
@@ -2940,43 +2992,43 @@ msgstr ""
 "úrovně může dojít k odmítnutí připojení ke starším serverům."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1067
+#: rdp/rdppreferences.ui:1092
 #, kde-format
 msgid "Any"
 msgstr "Cokoliv"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1072
+#: rdp/rdppreferences.ui:1097
 #, kde-format
 msgid "80 bit"
 msgstr "80 bit"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1077
+#: rdp/rdppreferences.ui:1102
 #, kde-format
 msgid "112 bit"
 msgstr "112 bit"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1082
+#: rdp/rdppreferences.ui:1107
 #, kde-format
 msgid "128 bit"
 msgstr "128 bit"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1087
+#: rdp/rdppreferences.ui:1112
 #, kde-format
 msgid "192 bit"
 msgstr "192 bit"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1092
+#: rdp/rdppreferences.ui:1117
 #, kde-format
 msgid "256 bit"
 msgstr "256 bit"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:1100
+#: rdp/rdppreferences.ui:1125
 #, kde-format
 msgid "Authentication packages:"
 msgstr "Autentizační balíčky:"
@@ -2985,8 +3037,8 @@ msgstr "Autentizační balíčky:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:1103 rdp/rdppreferences.ui:1115
-#: rdp/rdppreferences.ui:1125 rdp/rdppreferences.ui:1135
+#: rdp/rdppreferences.ui:1128 rdp/rdppreferences.ui:1140
+#: rdp/rdppreferences.ui:1150 rdp/rdppreferences.ui:1160
 #, kde-format
 msgid ""
 "Checked packages may be used during CredSSP/NLA negotiation; unchecked "
@@ -2999,31 +3051,31 @@ msgstr ""
 "NTLM."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
-#: rdp/rdppreferences.ui:1112
+#: rdp/rdppreferences.ui:1137
 #, kde-format
 msgid "Kerberos"
 msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
-#: rdp/rdppreferences.ui:1122
+#: rdp/rdppreferences.ui:1147
 #, kde-format
 msgid "NTLM"
 msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:1132
+#: rdp/rdppreferences.ui:1157
 #, kde-format
 msgid "U2U"
 msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1157
+#: rdp/rdppreferences.ui:1182
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
 msgstr "Použít výchozí oblast Kerberos pro nemapované domény"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1160
+#: rdp/rdppreferences.ui:1185
 #, kde-format
 msgid ""
 "Enable this for an alternate sign-in suffix that uses the default realm in "
@@ -3053,7 +3105,7 @@ msgstr ""
 "Vydavatel: %5\n"
 "Otisk: %6\n"
 
-#: rdp/rdpview.cpp:340
+#: rdp/rdpview.cpp:341
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
@@ -3061,67 +3113,67 @@ msgstr ""
 "Pro přístup k bráně a k tomuto systému je nutné zadat uživatelské jméno a "
 "heslo."
 
-#: rdp/rdpview.cpp:341
+#: rdp/rdpview.cpp:342
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Přístup k tomuto systému vyžaduje přihlašovací jméno a heslo."
 
-#: rdp/rdpview.cpp:347
+#: rdp/rdpview.cpp:348
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "Uložené heslo nebylo přijato."
 
-#: rdp/rdpview.cpp:389
+#: rdp/rdpview.cpp:391
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Pro přístup k bráně %1 je nutné zadat uživatelské jméno a heslo."
 
-#: rdp/rdpview.cpp:410
+#: rdp/rdpview.cpp:412
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Certifikát této brány není znám. Chcete pokračovat?"
 
-#: rdp/rdpview.cpp:411
+#: rdp/rdpview.cpp:413
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Certifikát pro tento systém není znám. Chcete pokračovat?"
 
-#: rdp/rdpview.cpp:412
+#: rdp/rdpview.cpp:414
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Ověřit certifikát"
 
-#: rdp/rdpview.cpp:417 rdp/rdpview.cpp:449
+#: rdp/rdpview.cpp:419 rdp/rdpview.cpp:451
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Zapamatovat si tento certifikát"
 
-#: rdp/rdpview.cpp:442
+#: rdp/rdpview.cpp:444
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Certifikát této brány se změnil. Chcete pokračovat?"
 
-#: rdp/rdpview.cpp:443
+#: rdp/rdpview.cpp:445
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Certifikát pro tento systém se změnil. Chcete pokračovat?"
 
-#: rdp/rdpview.cpp:444
+#: rdp/rdpview.cpp:446
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Certifikát byl změněn"
 
-#: rdp/rdpview.cpp:447
+#: rdp/rdpview.cpp:449
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3135,43 +3187,43 @@ msgstr ""
 "Nový certifikát:\n"
 "%2"
 
-#: rdp/rdpview.cpp:497
+#: rdp/rdpview.cpp:499
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr "Přihlašovací údaje pro \"%1\" nebyly přijaty."
 
-#: rdp/rdpview.cpp:500
+#: rdp/rdpview.cpp:502
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr "Zkontrolujte přihlašovací údaje brány RD v nastavení hostitele."
 
-#: rdp/rdpview.cpp:521
+#: rdp/rdpview.cpp:523
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr "Tento účet se nesmí přihlašovat vzdáleně."
 
-#: rdp/rdpview.cpp:522
+#: rdp/rdpview.cpp:524
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr "\"%1\" se nemůže přihlásit vzdáleně."
 
-#: rdp/rdpview.cpp:524 rdp/rdpview.cpp:618 rdp/rdpview.cpp:626
+#: rdp/rdpview.cpp:526 rdp/rdpview.cpp:620 rdp/rdpview.cpp:628
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr "Přístup odmítnut"
 
-#: rdp/rdpview.cpp:527
+#: rdp/rdpview.cpp:529
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr "Brána nebo vzdálený počítač toto přihlášení odmítl."
 
-#: rdp/rdpview.cpp:533
+#: rdp/rdpview.cpp:535
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
@@ -3179,7 +3231,7 @@ msgstr ""
 "Zkontrolujte, zda je účet uzamčen, deaktivován nebo zda vypršela jeho "
 "platnost."
 
-#: rdp/rdpview.cpp:535
+#: rdp/rdpview.cpp:537
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3189,20 +3241,20 @@ msgstr ""
 "Požádejte správce vzdáleného počítače, aby tento účet přidal do skupiny "
 "Uživatelé vzdálené plochy, nebo se přihlaste pomocí jiného účtu."
 
-#: rdp/rdpview.cpp:543
+#: rdp/rdpview.cpp:545
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr ""
 "Heslo je nutné změnit, než jej bude možné použít k vzdálenému přihlášení."
 
-#: rdp/rdpview.cpp:544
+#: rdp/rdpview.cpp:546
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr "Platnost hesla vypršela"
 
-#: rdp/rdpview.cpp:546
+#: rdp/rdpview.cpp:548
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3212,37 +3264,37 @@ msgstr ""
 "Heslo změňte tak, že se přihlásíte lokálně na vzdáleném počítači, nebo "
 "požádejte jeho správce, aby ho resetoval."
 
-#: rdp/rdpview.cpp:551
+#: rdp/rdpview.cpp:553
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr "Nedařilo se navázat připojení s řadičem domény Kerberos."
 
-#: rdp/rdpview.cpp:553
+#: rdp/rdpview.cpp:555
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr "Zkontrolujte doménu, kterou jste zadali při přihlášení."
 
-#: rdp/rdpview.cpp:554
+#: rdp/rdpview.cpp:556
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Připojte se k síti nebo k VPN dané domény."
 
-#: rdp/rdpview.cpp:559 spice/spiceview.cpp:975 vnc/vncview.cpp:385
+#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1023 vnc/vncview.cpp:366
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr "Pro tento název nebyla nalezena žádná IP adresa."
 
-#: rdp/rdpview.cpp:570
+#: rdp/rdpview.cpp:572
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr "Server a KRDC se nedokázaly dohodnout na bezpečnostním protokolu."
 
-#: rdp/rdpview.cpp:573
+#: rdp/rdpview.cpp:575
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3252,7 +3304,7 @@ msgstr ""
 "Přihlášení k bráně se nezdařilo, případně se server a KRDC nedokázaly "
 "dohodnout na bezpečnostním protokolu."
 
-#: rdp/rdpview.cpp:577
+#: rdp/rdpview.cpp:579
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3262,7 +3314,7 @@ msgstr ""
 "Pro tohoto hostitele je protokol NTLM vypnutý. Zapněte jej v nastavení "
 "hostitele, pokud není k dispozici řadič domény."
 
-#: rdp/rdpview.cpp:580
+#: rdp/rdpview.cpp:582
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3272,19 +3324,19 @@ msgstr ""
 "V nastavení hostitele nastavte úroveň zabezpečení TLS na \"Cokoliv\". Server "
 "nemusí podporovat vybranou úroveň."
 
-#: rdp/rdpview.cpp:584
+#: rdp/rdpview.cpp:586
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr "Server vyžaduje ověřování na síťové úrovni (NLA)."
 
-#: rdp/rdpview.cpp:585
+#: rdp/rdpview.cpp:587
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr "V nastavení zabezpečení tohoto hostitele povolte funkci NLA."
 
-#: rdp/rdpview.cpp:603
+#: rdp/rdpview.cpp:605
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3294,13 +3346,13 @@ msgstr ""
 "Zkontrolujte nastavení brány RD pro tohoto hostitele. Brána \"%1\" může být "
 "nedostupná nebo může odmítat připojení."
 
-#: rdp/rdpview.cpp:610
+#: rdp/rdpview.cpp:612
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr "Vzdálený počítač nestihl včas dokončit spuštění sezení."
 
-#: rdp/rdpview.cpp:611
+#: rdp/rdpview.cpp:613
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3310,13 +3362,13 @@ msgstr ""
 "Vzdálený počítač se možná ještě spouští nebo je silně vytížený. Počkejte "
 "minutu a poté se připojte znovu."
 
-#: rdp/rdpview.cpp:617
+#: rdp/rdpview.cpp:619
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr "Brána tomuto účtu neumožňuje připojení k \"%1\"."
 
-#: rdp/rdpview.cpp:620
+#: rdp/rdpview.cpp:622
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3325,7 +3377,7 @@ msgstr ""
 "Zkuste zadat úplný název počítače. Brána jej možná zná pouze pod tímto "
 "názvem."
 
-#: rdp/rdpview.cpp:621
+#: rdp/rdpview.cpp:623
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3335,13 +3387,13 @@ msgstr ""
 "Požádejte správce brány, aby tento účet a tento počítač povolil v rámci své "
 "politiky oprávnění k přístupu ke zdrojům."
 
-#: rdp/rdpview.cpp:625
+#: rdp/rdpview.cpp:627
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr "Brána tomuto zařízení neumožňuje připojení."
 
-#: rdp/rdpview.cpp:627
+#: rdp/rdpview.cpp:629
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3350,13 +3402,13 @@ msgid ""
 msgstr ""
 "Požádejte správce brány, aby zkontroloval zásady pro autorizaci připojení."
 
-#: rdp/rdpview.cpp:630
+#: rdp/rdpview.cpp:632
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr "Brána se nemohla spojit s \"%1\"."
 
-#: rdp/rdpview.cpp:632
+#: rdp/rdpview.cpp:634
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3366,50 +3418,50 @@ msgstr ""
 "Ujistěte se, že vzdálený počítač je zapnutý a že brána k němu má přístup pod "
 "tímto názvem."
 
-#: rdp/rdpview.cpp:636
+#: rdp/rdpview.cpp:638
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr "Připojení bylo přijato, ale poté bylo odmítnuto zahájení sezení."
 
-#: rdp/rdpview.cpp:637
+#: rdp/rdpview.cpp:639
 #, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "Sezení zamítnuto"
 
-#: rdp/rdpview.cpp:641
+#: rdp/rdpview.cpp:643
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr "Server nepřijal volby vybrané pro tohoto hostitele."
 
-#: rdp/rdpview.cpp:644
+#: rdp/rdpview.cpp:646
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr "Toto sezení ukončil správce nebo jiný program."
 
-#: rdp/rdpview.cpp:648
+#: rdp/rdpview.cpp:650
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr "Správce ukončil toto sezení."
 
-#: rdp/rdpview.cpp:652
+#: rdp/rdpview.cpp:654
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr "Připojení k vzdálenému počítači bylo přerušeno."
 
-#: rdp/rdpview.cpp:660
+#: rdp/rdpview.cpp:662
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr ""
 "Připojení bylo přerušeno, protože se k tomuto sezení připojil někdo jiný."
 
-#: rdp/rdpview.cpp:661
+#: rdp/rdpview.cpp:663
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
@@ -3417,13 +3469,13 @@ msgstr ""
 "Znovu se připojte, abyste převzali sezení. Tím dojde k odpojení druhého "
 "uživatele."
 
-#: rdp/rdpview.cpp:666
+#: rdp/rdpview.cpp:668
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr "Sezení bylo ukončeno z důvodu příliš dlouhé nečinnosti."
 
-#: rdp/rdpview.cpp:667
+#: rdp/rdpview.cpp:669
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3433,13 +3485,13 @@ msgstr ""
 "Pro pokračování se znovu připojte. Časový limit nečinnosti nastavuje správce "
 "serveru."
 
-#: rdp/rdpview.cpp:682
+#: rdp/rdpview.cpp:684
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "Vzdálený počítač nahlásil problém při přihlašování."
 
-#: rdp/rdpview.cpp:683
+#: rdp/rdpview.cpp:685
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3449,7 +3501,7 @@ msgstr ""
 "Ověřte, zda se tento uživatel může přihlásit ke vzdálenému počítači a zda "
 "není sezení obsazeno."
 
-#: rdp/rdpview.cpp:1167
+#: rdp/rdpview.cpp:1170
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3653,66 +3705,144 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Zdroj"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
-#: spice/spicepreferences.ui:86
+#. i18n: ectx: property (toolTip), widget (QRadioButton, dynamicResolutionRadio)
+#: spice/spicepreferences.ui:67
 #, kde-format
 msgid ""
-"The resolution requested from the remote desktop. The guest must have spice-"
-"vdagent running for dynamic resize to work."
+"Keep the remote desktop the size of the window. The guest must run spice-"
+"vdagent."
+msgstr ""
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
+#: spice/spicepreferences.ui:107
+#, fuzzy, kde-format
+#| msgid ""
+#| "The resolution requested from the remote desktop. The guest must have "
+#| "spice-vdagent running for dynamic resize to work."
+msgid ""
+"The fixed resolution requested from the remote desktop. The guest must run "
+"spice-vdagent to change its resolution."
 msgstr ""
 "Rozlišení požadované ze vzdálené plochy. Aby fungovalo dynamické "
 "přizpůsobení velikosti okna, musí mít host spuštěný agent spice-vdagent."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
-#: spice/spicepreferences.ui:154
-#, kde-format
-msgid ""
-"Custom desktop width. Only editable when Custom Resolution is selected above."
-msgstr ""
-"Vlastní šířka pracovní plochy. Lze upravit pouze v případě, že je výše "
-"vybrána možnost Vlastní rozlišení."
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
+#: spice/spicepreferences.ui:254
+#, fuzzy, kde-format
+#| msgid "On This Computer"
+msgid "&Play on this computer"
+msgstr "Na tomto počítači"
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
-#: spice/spicepreferences.ui:180
-#, kde-format
-msgid ""
-"Custom desktop height. Only editable when Custom Resolution is selected "
-"above."
-msgstr ""
-"Vlastní výška pracovní plochy. Lze upravit pouze v případě, že je výše "
-"vybrána možnost Vlastní rozlišení."
-
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
-#: spice/spicepreferences.ui:237
-#, kde-format
-msgid "Enable &audio playback"
-msgstr "Povolit přehrávání &zvuku"
-
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
-#: spice/spicepreferences.ui:240
-#, kde-format
-msgid "Play audio from the remote host on this machine."
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
+#: spice/spicepreferences.ui:257
+#, fuzzy, kde-format
+#| msgid "Play audio from the remote host on this machine."
+msgid "Play audio from the remote desktop on this computer."
 msgstr "Přehrát zvuk ze vzdáleného hostitele na tomto počítači."
 
-#. i18n: ectx: property (text), widget (QLabel, networkHeading)
-#: spice/spicepreferences.ui:283
+#. i18n: ectx: property (text), widget (QLabel, microphoneLabel)
+#: spice/spicepreferences.ui:267
 #, kde-format
-msgid "Network"
-msgstr "Síť"
+msgid "Microphone:"
+msgstr ""
 
-#: spice/spiceview.cpp:92
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
+#: spice/spicepreferences.ui:277
+#, kde-format
+msgid "&Use this computer's microphone"
+msgstr ""
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
+#: spice/spicepreferences.ui:280
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is a shortcut"
+#| msgid ""
+#| "Keys go to the remote desktop. Press %1 to use them on this computer."
+msgid "Let the remote desktop record from this computer's microphone."
+msgstr ""
+"Klávesy vedou na vzdálenou plochu. Stisknutím klávesy %1 je můžete použít na "
+"tomto počítači."
+
+#. i18n: ectx: property (text), widget (QLabel, imageCompressionLabel)
+#: spice/spicepreferences.ui:294
+#, fuzzy, kde-format
+#| msgid "Com&pression:"
+msgid "Image &compression:"
+msgstr "Kompre&se:"
+
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:313
+#, kde-format
+msgid ""
+"The compression the server should prefer for images. The automatic modes use "
+"QUIC for photographic images, and GLZ or LZ for the rest. GLZ needs the "
+"least bandwidth; LZ4 and Off need the least processing time, for fast local "
+"networks. The server may not support every method."
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:317
+#, kde-format
+msgid "Server Default"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:322
+#, kde-format
+msgid "Off"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:327
+#, fuzzy, kde-format
+#| msgid "Automatic (Match Quality)"
+msgid "Automatic (GLZ)"
+msgstr "Automaticky (shodná kvalita)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:332
+#, fuzzy, kde-format
+#| msgid "Automatic (Match Quality)"
+msgid "Automatic (LZ)"
+msgstr "Automaticky (shodná kvalita)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:337
+#, kde-format
+msgid "QUIC"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:342
+#, kde-format
+msgid "GLZ"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:347
+#, kde-format
+msgid "LZ"
+msgstr ""
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
+#: spice/spicepreferences.ui:352
+#, kde-format
+msgid "LZ4"
+msgstr ""
+
+#: spice/spiceview.cpp:96
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr "Toto připojení vyžaduje svůj konfigurační soubor."
 
-#: spice/spiceview.cpp:93
+#: spice/spiceview.cpp:97
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Otevřít nový soubor .vv pro tento virtuální stroj."
 
-#: spice/spiceview.cpp:894
+#: spice/spiceview.cpp:942
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3722,18 +3852,18 @@ msgstr ""
 "Server odmítl heslo uvedené v souboru pro připojení; jeho platnost možná "
 "vypršela. Otevřete nový soubor nebo zadejte heslo."
 
-#: spice/spiceview.cpp:896
+#: spice/spiceview.cpp:944
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Pro připojení k <b>%1</b> je nutné ověření."
 
-#: spice/spiceview.cpp:966
+#: spice/spiceview.cpp:1014
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "Handshake TLS selhal."
 
-#: spice/spiceview.cpp:967
+#: spice/spiceview.cpp:1015
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3743,13 +3873,13 @@ msgstr ""
 "Zkontrolujte, zda server přijímá protokol TLS pouze na samostatném portu a "
 "zda je jeho certifikát důvěryhodný."
 
-#: spice/spiceview.cpp:970
+#: spice/spiceview.cpp:1018
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Server odmítl připojení SPICE."
 
-#: spice/spiceview.cpp:971
+#: spice/spiceview.cpp:1019
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3759,7 +3889,7 @@ msgstr ""
 "Zkontrolujte, zda tento port patří k serveru SPICE s kompatibilní verzí "
 "protokolu."
 
-#: spice/spiceview.cpp:981
+#: spice/spiceview.cpp:1029
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3805,125 +3935,74 @@ msgstr ""
 #. i18n: ectx: property (text), widget (QLabel, scalingLabel)
 #: vnc/vncpreferences.ui:39
 #, fuzzy, kde-format
-#| msgid "Scaling Factor"
-msgid "&Scaling:"
-msgstr "Měřítko"
+#| msgid "&Scaling:"
+msgid "Scaling:"
+msgstr "&Škálování:"
 
-#. i18n: ectx: property (toolTip), widget (KComboBox, scalingComboBox)
-#. i18n: ectx: property (whatsThis), widget (KComboBox, scalingComboBox)
-#: vnc/vncpreferences.ui:79 vnc/vncpreferences.ui:82
-#, kde-format
-msgid ""
-"Choose whether to display the remote desktop at its original size or scale "
-"it to a target window size."
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
-#: vnc/vncpreferences.ui:86
-#, kde-format
-msgid "Original Size (No Scaling)"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
-#: vnc/vncpreferences.ui:91
+#. i18n: ectx: property (text), widget (QRadioButton, originalSizeRadio)
+#: vnc/vncpreferences.ui:49
 #, fuzzy, kde-format
-#| msgid "Small (1280x720)"
-msgid "Small (1280×720)"
-msgstr "Malé (1280x720)"
+#| msgid "Original Size (No Scaling)"
+msgid "&Original size (no scaling)"
+msgstr "Původní velikost (žádné škálování)"
 
-#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
-#: vnc/vncpreferences.ui:96
+#. i18n: ectx: property (text), widget (QRadioButton, scaleToWindowRadio)
+#: vnc/vncpreferences.ui:59
 #, fuzzy, kde-format
-#| msgid "Medium (1600x900)"
-msgid "Medium (1600×900)"
-msgstr "Střední (1600x900)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
-#: vnc/vncpreferences.ui:101
-#, fuzzy, kde-format
-#| msgid "Large (1920x1080)"
-msgid "Large (1920×1080)"
-msgstr "Velké (1920x1080)"
-
-#. i18n: ectx: property (text), item, widget (KComboBox, scalingComboBox)
-#: vnc/vncpreferences.ui:111
-#, fuzzy, kde-format
-#| msgid "Custom Resolution (…)"
-msgid "Custom Size (…)"
-msgstr "Vlastní rozlišení (…)"
-
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingWidth)
-#: vnc/vncpreferences.ui:147
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop width. Only editable when Custom Resolution is selected "
-#| "above."
-msgid "Target scaled width in pixels when Custom Size is selected above."
-msgstr ""
-"Vlastní šířka pracovní plochy. Lze upravit pouze v případě, že je výše "
-"vybrána možnost Vlastní rozlišení."
-
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScalingHeight)
-#: vnc/vncpreferences.ui:176
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop height. Only editable when Custom Resolution is selected "
-#| "above."
-msgid "Target scaled height in pixels when Custom Size is selected above."
-msgstr ""
-"Vlastní výška pracovní plochy. Lze upravit pouze v případě, že je výše "
-"vybrána možnost Vlastní rozlišení."
+#| msgctxt "@info:tooltip"
+#| msgid "Scale the remote desktop to fit the window"
+msgid "&Scale to fit window"
+msgstr "Přizpůsobit velikost vzdálené plochy tak, aby se vešla do okna"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:236
+#: vnc/vncpreferences.ui:91
 #, kde-format
 msgid ""
 "Color depth requested from the VNC server. Automatic uses 24-bit color for "
 "High, Medium, and Custom quality, and 8-bit color for Low quality."
 msgstr ""
+"Požadovaná barevná hloubka od serveru VNC. Při volbě Automaticky se pro "
+"kvalitu Vysoká, Střední a Vlastní používá 24bitová barevná hloubka a pro "
+"kvalitu Nízká 8bitová barevná hloubka."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:240
+#: vnc/vncpreferences.ui:95
 #, kde-format
 msgid "Automatic (Match Quality)"
-msgstr ""
+msgstr "Automaticky (shodná kvalita)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:245
-#, fuzzy, kde-format
-#| msgid "True Color (24 Bit)"
+#: vnc/vncpreferences.ui:100
+#, kde-format
 msgid "True Color (24-bit)"
-msgstr "Pravé barvy (24 bitů)"
+msgstr "True Color (24-bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:250
-#, fuzzy, kde-format
-#| msgid "High Color (16 Bit)"
+#: vnc/vncpreferences.ui:105
+#, kde-format
 msgid "High Color (16-bit)"
-msgstr "Mnoho barev (16 bitů)"
+msgstr "High Color (16-bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:255
-#, fuzzy, kde-format
-#| msgid "Low Color (8 Bit)"
+#: vnc/vncpreferences.ui:110
+#, kde-format
 msgid "Low Color (8-bit, 256 colors)"
-msgstr "Málo barev (8 bitů)"
+msgstr "Low Color (8-bit, 256 colors)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, inputTab)
-#: vnc/vncpreferences.ui:264
+#: vnc/vncpreferences.ui:119
 #, kde-format
 msgid "Input"
-msgstr ""
+msgstr "Vstup"
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
-#: vnc/vncpreferences.ui:270
-#, fuzzy, kde-format
-#| msgid "Scroll &multiplier:"
+#: vnc/vncpreferences.ui:125
+#, kde-format
 msgid "Scroll m&ultiplier:"
 msgstr "Násobitel &posunu:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:283
+#: vnc/vncpreferences.ui:138
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
@@ -3932,7 +4011,7 @@ msgstr ""
 "kolečka myši."
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:286
+#: vnc/vncpreferences.ui:141
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel "
@@ -3943,141 +4022,134 @@ msgstr ""
 "kolečka myši. Tuto hodnotu zvyšte, pokud je posouvání příliš pomalé, "
 "například při sdílení obrazovky v systému macOS."
 
-#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:289
-#, kde-format
-msgid "×"
-msgstr ""
-
 #. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
-#: vnc/vncpreferences.ui:305
-#, fuzzy, kde-format
-#| msgid "Clipboard Sharing"
+#: vnc/vncpreferences.ui:160
+#, kde-format
 msgid "Clipboard:"
-msgstr "Sdílení schránky"
+msgstr "Schránka:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
-#: vnc/vncpreferences.ui:318
-#, fuzzy, kde-format
-#| msgid ""
-#| "Don't copy passwords from supported password managers to remote hosts"
+#: vnc/vncpreferences.ui:173
+#, kde-format
 msgid "&Block passwords from password managers"
-msgstr "Nekopírujte hesla z podporovaných správců hesel na vzdálené hostitele"
+msgstr "&Blokovat hesla ze správců hesel"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
-#: vnc/vncpreferences.ui:321
-#, fuzzy, kde-format
-#| msgid ""
-#| "Supported password managers (like KeePassXC) mark copied passwords with "
-#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-#| "filtering."
+#: vnc/vncpreferences.ui:176
+#, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with the "
 "MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
 "them to the remote clipboard."
 msgstr ""
-"Podporovaní správci hesel (jako KeePassXC) označují zkopírovaná hesla "
-"dodatečným typem MIME „x-kde-passwordManagerHint“, který se používá pro "
-"filtrování."
+"Podporované správce hesel (jako například KeePassXC) označují zkopírovaná "
+"hesla typem MIME \"x-kde-passwordManagerHint\", který KRDC využívá k tomu, "
+"aby se zabránilo jejich odeslání do vzdálené schránky."
 
 #. i18n: ectx: property (text), widget (QLabel, qualityLabel)
-#: vnc/vncpreferences.ui:335
+#: vnc/vncpreferences.ui:190
 #, kde-format
 msgid "&Quality:"
-msgstr ""
+msgstr "&Kvalita:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:360 vnc/vncpreferences.ui:363
+#: vnc/vncpreferences.ui:215 vnc/vncpreferences.ui:218
 #, kde-format
 msgid ""
 "Select a preset for compression and JPEG settings, or adjust the individual "
 "controls below for a custom configuration."
 msgstr ""
+"Vyberte předvolbu pro nastavení komprese a formátu JPEG, nebo si pomocí "
+"jednotlivých ovládacích prvků níže nastavte vlastní konfiguraci."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:370
+#: vnc/vncpreferences.ui:225
 #, kde-format
 msgid "High (Lossless)"
-msgstr ""
+msgstr "Vysoká kvalita (bezztrátové)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:375
+#: vnc/vncpreferences.ui:230
 #, kde-format
 msgid "Medium (Balanced)"
-msgstr ""
+msgstr "Střední kvalita (vyvážené)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:380
-#, fuzzy, kde-format
-#| msgid "New Connection"
+#: vnc/vncpreferences.ui:235
+#, kde-format
 msgid "Low (Slow Connection)"
-msgstr "Nové připojení"
+msgstr "Nízká kvalita (pomalé připojení)"
 
 #. i18n: ectx: property (text), widget (QLabel, compressionLabel)
-#: vnc/vncpreferences.ui:393
-#, fuzzy, kde-format
-#| msgid "Session:"
+#: vnc/vncpreferences.ui:248
+#, kde-format
 msgid "Com&pression:"
-msgstr "Sezení:"
+msgstr "Kompre&se:"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
-#: vnc/vncpreferences.ui:421
+#: vnc/vncpreferences.ui:276
 #, kde-format
 msgid ""
 "Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
 msgstr ""
+"Úroveň komprese při aktualizaci obrázků (0 = nejrychlejší, 9 = nejmenší "
+"šířka pásma)."
 
 #. i18n: ectx: property (text), widget (QLabel, jpegLabel)
-#: vnc/vncpreferences.ui:462
+#: vnc/vncpreferences.ui:317
 #, kde-format
 msgid "JPEG:"
-msgstr ""
+msgstr "JPEG:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
-#: vnc/vncpreferences.ui:475
+#: vnc/vncpreferences.ui:330
 #, kde-format
 msgid "&Allow JPEG compression"
-msgstr ""
+msgstr "Povol&it kompresi JPEG"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
-#: vnc/vncpreferences.ui:478
+#: vnc/vncpreferences.ui:333
 #, kde-format
 msgid ""
 "Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
 "connections."
 msgstr ""
+"Použijte ztrátové podkódování JPEG ke snížení nároků na šířku pásma u "
+"16bitových a 24bitových připojení."
 
 #. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
-#: vnc/vncpreferences.ui:488
+#: vnc/vncpreferences.ui:343
 #, kde-format
 msgid "&JPEG quality:"
-msgstr ""
+msgstr "Kvalita& JPEG:"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
-#: vnc/vncpreferences.ui:516
+#: vnc/vncpreferences.ui:371
 #, kde-format
 msgid ""
 "JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
 "highest quality)."
 msgstr ""
+"Kvalita obrázků ve formátu JPEG při zapnuté kompresi JPEG (0 = nejnižší "
+"kvalita, 9 = nejvyšší kvalita)."
 
-#: vnc/vncview.cpp:340
+#: vnc/vncview.cpp:321
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Přístup k systému vyžaduje heslo."
 
-#: vnc/vncview.cpp:340
+#: vnc/vncview.cpp:321
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Ověření selhalo. Prosím zkuste znovu."
 
-#: vnc/vncview.cpp:404
+#: vnc/vncview.cpp:385
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "Ověření VNC selhalo z důvodu příliš mnoha neplatných pokusů."
 
-#: vnc/vncview.cpp:407
+#: vnc/vncview.cpp:388
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -4087,30 +4159,24 @@ msgstr ""
 "Počkejte pár minut. Server po několika neúspěšných pokusech o přihlášení na "
 "chvíli přihlášení zablokuje."
 
-#: vnc/vncview.cpp:408
+#: vnc/vncview.cpp:389
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Poté se znovu připojte a pečlivě zadejte heslo."
 
-#: vnc/vncview.cpp:414
+#: vnc/vncview.cpp:395
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Server vyžaduje metodu ověřování, kterou KRDC nepodporuje."
 
-#: vnc/vncview.cpp:416
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Configure the VNC server to use standard VNC password authentication, or "
-#| "connect through an SSH tunnel."
+#: vnc/vncview.cpp:397
+#, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
-msgstr ""
-"Nastavte server VNC tak, aby používal standardní ověřování heslem VNC, nebo "
-"se připojte přes tunel SSH."
+msgstr "Nastavte server VNC tak, aby používal ověřování pomocí hesla VNC."
 
 #: vnc/vncviewfactory.cpp:47
 #, kde-format
@@ -4130,6 +4196,70 @@ msgid ""
 msgstr ""
 "<html>Zde zadejte adresu<br /><i>Např.: vncserver:1 (host:port / screen)</"
 "i></html>"
+
+#~ msgid "Resolution:"
+#~ msgstr "Rozlišení:"
+
+#~ msgid ""
+#~ "Here you can specify the resolution of the remote desktop. This "
+#~ "resolution determines the size of the desktop that will be presented to "
+#~ "you."
+#~ msgstr ""
+#~ "Zde můžete zadat rozlišení vzdálené plochy. Toto rozlišení určuje "
+#~ "velikost plochy, kterou uvidíte."
+
+#~ msgid "Small (1280x720)"
+#~ msgstr "Malé (1280x720)"
+
+#~ msgid "Medium (1600x900)"
+#~ msgstr "Střední (1600x900)"
+
+#~ msgid "Large (1920x1080)"
+#~ msgstr "Velké (1920x1080)"
+
+#~ msgid "Custom Resolution (…)"
+#~ msgstr "Vlastní rozlišení (…)"
+
+#~ msgid ""
+#~ "This is the width of the remote desktop. You can only change this value "
+#~ "manually if you select Custom as desktop resolution above."
+#~ msgstr ""
+#~ "Toto je šířka vzdálené plochy. Tuto hodnotu lze ručně změnit pouze v "
+#~ "případě, že jste výše vybrali 'Vlastní' velikost."
+
+#~ msgid ""
+#~ "This is the height of the remote desktop. You can only change this value "
+#~ "manually if you select Custom as desktop resolution above."
+#~ msgstr ""
+#~ "Toto je výška vzdálené plochy. Tuto hodnotu lze ručně změnit pouze v "
+#~ "případě, že jste výše vybrali 'Vlastní' velikost."
+
+#~ msgid "Scale window contents to match resolution"
+#~ msgstr "Upravit měřítko okna aby odpovídalo rozlišení"
+
+#~ msgid "Enable &audio playback"
+#~ msgstr "Povolit přehrávání &zvuku"
+
+#~ msgid "Network"
+#~ msgstr "Síť"
+
+#~ msgid ""
+#~ "Choose whether to display the remote desktop at its original size or "
+#~ "scale it to a target window size."
+#~ msgstr ""
+#~ "Zvolte, zda se má vzdálená plocha zobrazit v původní velikosti, nebo zda "
+#~ "se má přizpůsobit velikosti cílového okna."
+
+#~ msgid "Custom Size (…)"
+#~ msgstr "Vlastní velikost (…)"
+
+#~ msgid "Target scaled width in pixels when Custom Size is selected above."
+#~ msgstr ""
+#~ "Cílová šířka v pixelech, pokud je výše vybrána možnost Vlastní velikost."
+
+#~ msgid "Target scaled height in pixels when Custom Size is selected above."
+#~ msgstr ""
+#~ "Cílová výška v pixelech, pokud je výše vybrána možnost Vlastní velikost."
 
 #~ msgid "Scale to Size:"
 #~ msgstr "Zvětšit na velikost:"
@@ -4306,9 +4436,6 @@ msgstr ""
 
 #~ msgid "General"
 #~ msgstr "Obecné"
-
-#~ msgid "Resolution"
-#~ msgstr "Rozlišení"
 
 #~ msgid "Alternate Session Type:"
 #~ msgstr "Alternativní typ sezení:"

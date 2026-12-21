@@ -896,7 +896,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Activa o desactiva els connectors de protocol instal·lats. Reinicieu el &krdc; després de canviar la disponibilitat del connector. El botó de configuració d'un connector de protocol obre la seva configuració predeterminada.</para
+>Activa o desactiva els connectors de protocol instal·lats. Les sessions que ja estan obertes es mantenen en execució. El botó de configuració d'un connector de protocol obre la seva configuració predeterminada.</para
 ></listitem
 ></varlistentry>
 </variablelist>
@@ -927,20 +927,50 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
-><guilabel
->Tipus de connexió:</guilabel
-> ofereix <guilabel
->Qualitat alta (LAN, connexió directa)</guilabel
+>El diàleg de configuració del VNC es divideix en tres pestanyes: <guilabel
+>Visualització</guilabel
 >, <guilabel
->Qualitat mitjana (DSL, Cable, Internet ràpid)</guilabel
+>Entrada</guilabel
 > i <guilabel
->Qualitat baixa (Mòdem, XDSI, Internet lent)</guilabel
->. Trieu una qualitat adequada a tota la connexió, incloent-hi l'enllaç de xarxa de l'ordinador remot. Una qualitat més baixa pot ajudar en les connexions lentes.</para>
+>Connexió</guilabel
+>.</para>
 
 <para
-><guilabel
->Escala a mida:</guilabel
-> estableix la mida utilitzada per a mostrar l'escriptori remot, amb dimensions predefinides i personalitzades. L'opció de gestor de contrasenyes impedeix enviar contingut del porta-retalls marcat com a contrasenya pels gestors de contrasenyes admesos, com ara el KeePassXC. No pot identificar contrasenyes copiades per aplicacions que no proporcionen aquest marcador.</para>
+>On the <guilabel
+>Display</guilabel
+> tab, <guilabel
+>Scaling:</guilabel
+> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
+>Color depth:</guilabel
+> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+
+<para
+>A la pestanya <guilabel
+>Entrada</guilabel
+>, <guilabel
+>Multiplicador de desplaçament:</guilabel
+> ajusta quants esdeveniments de desplaçament s'envien per a cada pas de la roda del ratolí, i <guilabel
+>Bloqueja les contrasenyes dels gestors de contrasenyes</guilabel
+> impedeix enviar el contingut del porta-retalls marcat com a contrasenya pels gestors de contrasenyes admesos, com ara el KeePassXC. No pot identificar contrasenyes copiades per aplicacions que no proporcionen aquest marcador.</para>
+
+<para
+>A la pestanya <guilabel
+>Connexió</guilabel
+>, <guilabel
+>Qualitat:</guilabel
+> ofereix els predefinits <guilabel
+>Alta (Sense pèrdua)</guilabel
+>, <guilabel
+>Mitjana (equilibrada)</guilabel
+>, <guilabel
+>Baixa (Connexió lenta)</guilabel
+> i <guilabel
+>Personalitzada</guilabel
+>. Seleccionat un predefinit s'omplen els controls <guilabel
+>Compressió:</guilabel
+> i <guilabel
+>JPEG</guilabel
+> de sota, els quals es poden ajustar individualment per a canviar a una configuració personalitzada. La configuració per servidor també inclou una opció per connectar-se a través d'un túnel SSH.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -981,20 +1011,30 @@ as Authors, publish date, the abstract, and Keywords -->
 > el so, teclat i els recursos compartits amb la sessió remota.</para>
 
 <para
->La <guilabel
->Resolució</guilabel
-> selecciona la mida de l'escriptori sol·licitat des del servidor. Trieu-ne una de predefinida, la mida actual de la finestra actual o la pantalla o una amplada i altura personalitzades. <guilabel
->Usa la resolució de totes les pantalles</guilabel
-> sol·licita una sessió multimonitor; a pantalla completa, els monitors remots es mostren a les pantalles locals corresponents. La disponibilitat depèn del servidor i de la configuració de visualització local.</para>
+><guilabel
+>Display:</guilabel
+> controls how the remote desktop is sized. <guilabel
+>Resize remote desktop to fit window</guilabel
+> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
+>Fixed resolution</guilabel
+> requests a single fixed size (a preset, <guilabel
+>Current Window Size</guilabel
+>, <guilabel
+>Current Screen</guilabel
+>, or a <guilabel
+>Custom</guilabel
+> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
+>Scale to fit window</guilabel
+> scales that image locally to fit instead of showing scrollbars. <guilabel
+>Use all screens (multi-monitor)</guilabel
+> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
 
 <para
 ><guilabel
->Escala el contingut de la finestra amb la resolució coincident</guilabel
-> controla l'escalat local de la imatge. En lloc d'això, <guilabel
->Factor d'escala de l'escriptori:</guilabel
-> i <guilabel
->Factor d'escala del dispositiu:</guilabel
-> especifiquen la informació d'escala que s'envia al servidor. Utilitzeu-los per ajustar la mida dels elements de la interfície remota en pantalles d'alta resolució, si és compatible amb el servidor.</para>
+>Desktop scale factor:</guilabel
+> and <guilabel
+>Device scale factor:</guilabel
+> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
 
 <para
 >L'<guilabel
@@ -1215,9 +1255,52 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Trieu la resolució remota sol·licitada des dels predefinits, la finestra actual o la mida de la pantalla o les dimensions personalitzades. El redimensionament dinàmic requereix <application
+><guilabel
+>Display:</guilabel
+> on the <guilabel
+>Display</guilabel
+> tab controls how the remote desktop is sized. <guilabel
+>Resize remote desktop to fit window</guilabel
+> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
+>Fixed resolution</guilabel
+> requests a single fixed size (a preset, <guilabel
+>Current Window Size</guilabel
+>, <guilabel
+>Current Screen</guilabel
+>, or a <guilabel
+>Custom</guilabel
+> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
+>Scale to fit window</guilabel
+> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
 >spice-vdagent</application
-> en el convidat. També podeu habilitar l'escalat local i la reproducció d'àudio. L'intercanvi de porta-retalls depèn del suport al convidat.</para>
+> in the guest. These settings apply to an open connection without reconnecting.</para>
+
+<para
+>On the <guilabel
+>Local Resources</guilabel
+> tab, <guilabel
+>Sound:</guilabel
+> plays audio from the guest on this computer, and <guilabel
+>Microphone:</guilabel
+> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+
+<para
+>On the <guilabel
+>Connection</guilabel
+> tab, <guilabel
+>Image compression:</guilabel
+> selects the compression the server should prefer for images. <guilabel
+>Server Default</guilabel
+> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
+>Off</guilabel
+> need the least processing time and suit fast local networks.</para>
+
+<para
+>If SSH tunnel support is available, the host configuration dialog also offers <guilabel
+>Connect via SSH tunnel</guilabel
+> on the <guilabel
+>Connection</guilabel
+> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">
@@ -1345,7 +1428,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Comproveu que el connector corresponent estigui instal·lat i habilitat a <guilabel
 >Connectors</guilabel
->, després reinicieu el &krdc;. Comproveu el protocol i la sintaxi de l'adreça seleccionats a <xref linkend="compatible-versions"/>. La implementació de RDP utilitza directament les biblioteques FreeRDP; no requereix llançar un executable extern <command
+>. Reinicieu el &krdc; després d'instal·lar un connector nou. Comproveu el protocol i la sintaxi de l'adreça seleccionats a <xref linkend="compatible-versions"/>. La implementació de RDP utilitza directament les biblioteques FreeRDP; no requereix llançar un executable extern <command
 >xfreerdp</command
 >.</para
 ></answer>

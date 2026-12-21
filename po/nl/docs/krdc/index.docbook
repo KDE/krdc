@@ -892,7 +892,7 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Schakel geïnstalleerde protocol-plug-ins in of uit. Start &krdc; opnieuw op na het wijzigen van de beschikbaarheid van plug-ins. De configuratieknop van een protocol-plugin opent de standaardinstellingen ervan.</para
+>Schakel geïnstalleerde protocol-plug-ins in of uit. Sessies die al geopend zijn, blijven doorlopen. De configuratieknop van een protocol-plugin opent de bijbehorende standaardinstellingen.</para
 ></listitem
 ></varlistentry>
 </variablelist>
@@ -923,20 +923,50 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
-><guilabel
->Verbindingstype:</guilabel
-> biedt de opties <guilabel
->Hoge kwaliteit (LAN, directe verbinding)</guilabel
+>Het VNC-configuratievenster is onderverdeeld in drie tabbladen: <guilabel
+>Scherm</guilabel
 >, <guilabel
->Gemiddelde kwaliteit (DSL, kabel, snel internet)</guilabel
+>Invoer</guilabel
 > en <guilabel
->Lage kwaliteit (modem, ISDN, traag internet)</guilabel
->. Kies een kwaliteit die past bij de gehele verbinding, inclusief de netwerkverbinding van de externe computer. Een lagere kwaliteit kan helpen bij trage verbindingen.</para>
+>Verbinding</guilabel
+>.</para>
 
 <para
-><guilabel
->Schalen naar grootte:</guilabel
-> bepaalt de grootte voor de weergave van het externe bureaublad, met keuze uit vooraf gedefinieerde en aangepaste afmetingen. De optie voor wachtwoordbeheer voorkomt dat inhoud van het klembord wordt verzonden die door ondersteunde wachtwoordbeheerders (zoals KeePassXC) als wachtwoord is gemarkeerd. Wachtwoorden die zijn gekopieerd door toepassingen die deze markering niet meegeven, worden hierdoor niet herkend.</para>
+>On the <guilabel
+>Display</guilabel
+> tab, <guilabel
+>Scaling:</guilabel
+> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
+>Color depth:</guilabel
+> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+
+<para
+>Op het tabblad <guilabel
+>Invoer</guilabel
+> bepaalt <guilabel
+>Schuif-vermenigvuldiger:</guilabel
+> hoeveel schuif-gebeurtenissen er worden verstuurd per stap van het muiswiel, en voorkomt <guilabel
+>Wachtwoorden uit wachtwoordbeheerders blokkeren</guilabel
+> dat inhoud van het klembord wordt verstuurd wanneer deze door ondersteunde wachtwoordbeheerders (zoals KeePassXC) als wachtwoord is gemarkeerd. Wachtwoorden die worden gekopieerd door toepassingen die deze markering niet meegeven, kunnen hiermee niet worden herkend.</para>
+
+<para
+>Op het tabblad <guilabel
+>Verbinding</guilabel
+> biedt de optie <guilabel
+>Kwaliteit:</guilabel
+> de voorinstellingen <guilabel
+>Hoog (verliesvrij)</guilabel
+>, <guilabel
+>Gemiddeld (gebalanceerd)</guilabel
+>, <guilabel
+>Laag (trage verbinding)</guilabel
+> en <guilabel
+>Aangepast</guilabel
+>. Wanneer u een voorinstelling kiest, worden de daaronder gelegen instellingen voor <guilabel
+>Compressie:</guilabel
+> en <guilabel
+>JPEG</guilabel
+> automatisch ingevuld; deze kunnen vervolgens afzonderlijk worden aangepast voor een eigen configuratie. Per host zijn er bovendien instellingen beschikbaar om verbinding te maken via een SSH-tunnel. Wijzigingen in de schaling, invoer, compressie en JPEG-instellingen worden direct toegepast op een actieve VNC-sessie; wijzigingen in kleurdiepte en SSH-tunnelinstellingen worden pas van kracht nadat de verbinding opnieuw is opgebouwd.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -977,20 +1007,30 @@ as Authors, publish date, the abstract, and Keywords -->
 > regelt het geluid, het toetsenbord en de bronnen die met de externe sessie worden gedeeld.</para>
 
 <para
->Met <guilabel
->Resolutie</guilabel
-> selecteert u de bureaubladgrootte die bij de server wordt aangevraagd. Kies een vooraf ingestelde waarde, de huidige venster- of schermgrootte, of een aangepaste breedte en hoogte. <guilabel
->Resolutie voor alle schermen gebruiken</guilabel
-> vraagt ​​een sessie met meerdere monitors aan; in de modus voor volledig scherm worden de externe monitors op de bijbehorende lokale schermen weergegeven. De beschikbaarheid hangt af van de server en uw lokale schermconfiguratie.</para>
+><guilabel
+>Display:</guilabel
+> controls how the remote desktop is sized. <guilabel
+>Resize remote desktop to fit window</guilabel
+> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
+>Fixed resolution</guilabel
+> requests a single fixed size (a preset, <guilabel
+>Current Window Size</guilabel
+>, <guilabel
+>Current Screen</guilabel
+>, or a <guilabel
+>Custom</guilabel
+> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
+>Scale to fit window</guilabel
+> scales that image locally to fit instead of showing scrollbars. <guilabel
+>Use all screens (multi-monitor)</guilabel
+> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
 
 <para
 ><guilabel
->Vensterinhoud schalen aan de hand van resolutie</guilabel
-> regelt de lokale schaling van de afbeelding. <guilabel
->Schaalfactor voor bureaublad:</guilabel
-> en <guilabel
->Schaalfactor voor apparaat:</guilabel
-> bepalen daarentegen de schaalinformatie die naar de server wordt verzonden. Gebruik deze instellingen om de grootte van elementen van de externe interface aan te passen op schermen met een hoge resolutie, mits de server dit ondersteunt.</para>
+>Desktop scale factor:</guilabel
+> and <guilabel
+>Device scale factor:</guilabel
+> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
 
 <para
 ><guilabel
@@ -1211,9 +1251,52 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Kies de gewenste resolutie voor de externe sessie uit de voorinstellingen, de huidige venster- of schermgrootte, of geef aangepaste afmetingen op. Voor dynamische schaalaanpassing is <application
+><guilabel
+>Display:</guilabel
+> on the <guilabel
+>Display</guilabel
+> tab controls how the remote desktop is sized. <guilabel
+>Resize remote desktop to fit window</guilabel
+> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
+>Fixed resolution</guilabel
+> requests a single fixed size (a preset, <guilabel
+>Current Window Size</guilabel
+>, <guilabel
+>Current Screen</guilabel
+>, or a <guilabel
+>Custom</guilabel
+> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
+>Scale to fit window</guilabel
+> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
 >spice-vdagent</application
-> in het gastsysteem vereist. U kunt ook lokale schaalaanpassing en audioweergave inschakelen. Het uitwisselen van het klembord hangt af van ondersteuning in het gastsysteem.</para>
+> in the guest. These settings apply to an open connection without reconnecting.</para>
+
+<para
+>On the <guilabel
+>Local Resources</guilabel
+> tab, <guilabel
+>Sound:</guilabel
+> plays audio from the guest on this computer, and <guilabel
+>Microphone:</guilabel
+> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+
+<para
+>On the <guilabel
+>Connection</guilabel
+> tab, <guilabel
+>Image compression:</guilabel
+> selects the compression the server should prefer for images. <guilabel
+>Server Default</guilabel
+> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
+>Off</guilabel
+> need the least processing time and suit fast local networks.</para>
+
+<para
+>If SSH tunnel support is available, the host configuration dialog also offers <guilabel
+>Connect via SSH tunnel</guilabel
+> on the <guilabel
+>Connection</guilabel
+> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">
@@ -1341,9 +1424,9 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Controleer of de bijbehorende plug-in is geïnstalleerd en ingeschakeld onder <guilabel
 >Plug-ins</guilabel
-> en start vervolgens &krdc; opnieuw. Controleer het geselecteerde protocol en de syntaxis van het adres in <xref linkend="compatible-versions"/>. Ondersteuning voor RDP maakt rechtstreeks gebruik van de FreeRDP-bibliotheken; het is niet nodig om een ​​extern <command
+>. Herstart &krdc; na het installeren van een nieuwe plug-in. Controleer het geselecteerde protocol en de syntaxis van het adres in <xref linkend="compatible-versions"/>. Ondersteuning voor RDP maakt rechtstreeks gebruik van de FreeRDP-bibliotheken; het is niet nodig om een ​​extern uitvoerbaar bestand <command
 >xfreerdp</command
->-uitvoerbaar bestand te starten.</para
+> te starten.</para
 ></answer>
 </qandaentry>
 <qandaentry>
