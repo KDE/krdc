@@ -5,6 +5,7 @@
 */
 
 #include "rdppreferences.h"
+#include "rdpkeyboard.h"
 #include "remoteviewfactory.h"
 #include "settings.h"
 
@@ -28,6 +29,7 @@ RdpPreferences::RdpPreferences(QObject *parent)
     migrateRdpDefaults();
 
     m_ui.setupUi(widget());
+    RdpKeyboard::fillComboBox(m_ui.kcfg_KeyboardLayout);
     // An SSH tunnel is set up per host.
     m_ui.sshTunnelSection->hide();
     setupRdpSettingsForm(m_ui);
@@ -51,7 +53,7 @@ RdpPreferences::~RdpPreferences()
 void RdpPreferences::load()
 {
     KCModule::load();
-    m_ui.kcfg_KeyboardLayout->setCurrentIndex(RdpHostPreferences::keyboardLayoutRow(Settings::keyboardLayout()));
+    RdpKeyboard::setCurrentLayout(m_ui.kcfg_KeyboardLayout, Settings::keyboardLayout());
     applyResolutionToForm(m_ui, RdpHostPreferences::Resolution(Settings::resolution()));
     updateUnmanagedState();
 }
@@ -59,7 +61,7 @@ void RdpPreferences::load()
 void RdpPreferences::save()
 {
     KCModule::save();
-    Settings::setKeyboardLayout(RdpHostPreferences::keyboardLayoutFromRow(m_ui.kcfg_KeyboardLayout->currentIndex()));
+    Settings::setKeyboardLayout(RdpKeyboard::currentLayout(m_ui.kcfg_KeyboardLayout));
     Settings::setResolution(int(resolutionFromForm(m_ui)));
     Settings::self()->save();
     updateUnmanagedState();
@@ -68,14 +70,14 @@ void RdpPreferences::save()
 void RdpPreferences::defaults()
 {
     KCModule::defaults();
-    m_ui.kcfg_KeyboardLayout->setCurrentIndex(RdpHostPreferences::keyboardLayoutRow(defaultKeyboardLayout()));
+    RdpKeyboard::setCurrentLayout(m_ui.kcfg_KeyboardLayout, defaultKeyboardLayout());
     applyResolutionToForm(m_ui, RdpHostPreferences::Resolution(defaultResolution()));
     updateUnmanagedState();
 }
 
 void RdpPreferences::updateUnmanagedState()
 {
-    const int keyboardLayout = RdpHostPreferences::keyboardLayoutFromRow(m_ui.kcfg_KeyboardLayout->currentIndex());
+    const int keyboardLayout = RdpKeyboard::currentLayout(m_ui.kcfg_KeyboardLayout);
     const int resolution = int(resolutionFromForm(m_ui));
     unmanagedWidgetChangeState(keyboardLayout != Settings::keyboardLayout() || resolution != Settings::resolution());
     unmanagedWidgetDefaultState(keyboardLayout == defaultKeyboardLayout() && resolution == defaultResolution());

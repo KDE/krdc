@@ -6,6 +6,7 @@
 */
 
 #include "rdphostpreferences.h"
+#include "rdpkeyboard.h"
 #include "rdpsettingsform.h"
 
 #include "krdc_debug.h"
@@ -20,130 +21,6 @@
 #include <QDBusMessage>
 #include <QDBusPendingReply>
 #endif
-
-#include <freerdp/locale/keyboard.h>
-
-#include <iterator>
-#include <string_view>
-
-// Detects the layout of this computer when connecting.
-static constexpr std::string_view autoKeymap = "auto";
-// Sends characters instead of key positions, for layouts that RDP servers do not have.
-static constexpr std::string_view textKeymap = "text";
-
-static constexpr std::string_view keymaps[] = {
-    "ar",
-    "cs",
-    "da",
-    "de",
-    "de-ch",
-    "en-dv",
-    "en-gb",
-    "en-us",
-    "es",
-    "et",
-    "fi",
-    "fo",
-    "fr",
-    "fr-be",
-    "fr-ca",
-    "fr-ch",
-    "he",
-    "hr",
-    "hu",
-    "is",
-    "it",
-    "ja",
-    "ko",
-    "lt",
-    "lv",
-    "mk",
-    "nl",
-    "nl-be",
-    "no",
-    "pl",
-    "pt",
-    "pt-br",
-    "ru",
-    "sl",
-    "sv",
-    "th",
-    "tr",
-    autoKeymap,
-    // The index is stored, so add new layouts at the end.
-    "es-419",
-    textKeymap,
-};
-
-static_assert(std::size(keymaps) == RdpHostPreferences::keyboardLayoutRows.size());
-static_assert(keymaps[RdpHostPreferences::AutoKeyboardLayout] == autoKeymap);
-static_assert(keymaps[RdpHostPreferences::LatinAmericanKeyboardLayout] == "es-419");
-static_assert(keymaps[RdpHostPreferences::TextKeyboardLayout] == textKeymap);
-static_assert(keymaps[RdpHostPreferences::FallbackKeyboardLayout] == "en-us");
-
-static QLatin1String latin1(std::string_view keymap)
-{
-    return QLatin1String(keymap.data(), qsizetype(keymap.size()));
-}
-
-static const QHash<QString, int> rdpLayouts = {
-    {QStringLiteral("ar"), KBD_ARABIC_101},
-    {QStringLiteral("cs"), KBD_CZECH},
-    {QStringLiteral("da"), KBD_DANISH},
-    {QStringLiteral("de"), KBD_GERMAN},
-    {QStringLiteral("de-ch"), KBD_SWISS_GERMAN},
-    {QStringLiteral("en-dv"), KBD_UNITED_STATES_DVORAK},
-    {QStringLiteral("en-gb"), KBD_UNITED_KINGDOM},
-    {QStringLiteral("en-us"), KBD_US},
-    {QStringLiteral("es"), KBD_SPANISH},
-    {QStringLiteral("es-419"), KBD_LATIN_AMERICAN},
-    {QStringLiteral("et"), KBD_ESTONIAN},
-    {QStringLiteral("fi"), KBD_FINNISH},
-    {QStringLiteral("fo"), KBD_DANISH},
-    {QStringLiteral("fr"), KBD_FRENCH},
-    {QStringLiteral("fr-be"), KBD_BELGIAN_FRENCH},
-    {QStringLiteral("fr-ca"), KBD_CANADIAN_FRENCH},
-    {QStringLiteral("fr-ch"), KBD_SWISS_FRENCH},
-    {QStringLiteral("he"), KBD_HEBREW},
-    {QStringLiteral("hr"), KBD_CROATIAN},
-    {QStringLiteral("hu"), KBD_HUNGARIAN},
-    {QStringLiteral("is"), KBD_ICELANDIC},
-    {QStringLiteral("it"), KBD_ITALIAN},
-    {QStringLiteral("ja"), KBD_JAPANESE},
-    {QStringLiteral("ko"), KBD_KOREAN},
-    {QStringLiteral("lt"), KBD_LITHUANIAN_IBM},
-    {QStringLiteral("lv"), KBD_LATVIAN},
-    {QStringLiteral("mk"), KBD_FYRO_MACEDONIAN},
-    {QStringLiteral("nl"), KBD_DUTCH},
-    {QStringLiteral("nl-be"), KBD_BELGIAN_PERIOD},
-    {QStringLiteral("no"), KBD_NORWEGIAN},
-    {QStringLiteral("pl"), KBD_POLISH_PROGRAMMERS},
-    {QStringLiteral("pt"), KBD_PORTUGUESE},
-    {QStringLiteral("pt-br"), KBD_PORTUGUESE_BRAZILIAN_ABNT},
-    {QStringLiteral("ru"), KBD_RUSSIAN},
-    {QStringLiteral("sl"), KBD_SLOVENIAN},
-    {QStringLiteral("sv"), KBD_SWEDISH},
-    {QStringLiteral("th"), KBD_THAI_KEDMANEE},
-    {QStringLiteral("tr"), KBD_TURKISH_Q},
-};
-
-inline int keymap2int(const QString &keymap)
-{
-    for (int index = int(std::size(keymaps)) - 1; index >= 0; --index) {
-        if (keymap == latin1(keymaps[index])) {
-            return index;
-        }
-    }
-    return RdpHostPreferences::FallbackKeyboardLayout;
-}
-
-inline QString int2keymap(int layout)
-{
-    if (layout >= 0 && layout < int(std::size(keymaps)))
-        return latin1(keymaps[layout]);
-    else
-        return latin1(keymaps[RdpHostPreferences::FallbackKeyboardLayout]);
-}
 
 // One-shot migration of the old free-text "authPkgList" entry (e.g.
 // "!ntlm,kerberos") into the per-package boolean entries. Runs once per
@@ -195,84 +72,6 @@ static void migrateHostSettings(KConfigGroup &group)
     if (group.hasKey("shareMedia")) {
         group.writeEntry("shareMedia", migratedShareMedia(group.readEntry("shareMedia", QString())));
     }
-}
-
-// Returns an entry of keymaps, or an empty string if the XKB layout is unknown.
-static QString keymapForXkbLayout(const QString &layout, const QString &variant)
-{
-    // clang-format off
-    static const QHash<QString, QString> xkbLayouts = {
-        {QStringLiteral("ara"), QStringLiteral("ar")},
-        {QStringLiteral("au"), QStringLiteral("en-us")},
-        {QStringLiteral("be"), QStringLiteral("fr-be")},
-        {QStringLiteral("br"), QStringLiteral("pt-br")},
-        {QStringLiteral("ca"), QStringLiteral("fr-ca")},
-        {QStringLiteral("ch"), QStringLiteral("de-ch")},
-        {QStringLiteral("cm"), QStringLiteral("en-us")},
-        {QStringLiteral("cn"), QStringLiteral("en-us")},
-        {QStringLiteral("cz"), QStringLiteral("cs")},
-        {QStringLiteral("de"), QStringLiteral("de")},
-        {QStringLiteral("dk"), QStringLiteral("da")},
-        {QStringLiteral("ee"), QStringLiteral("et")},
-        {QStringLiteral("es"), QStringLiteral("es")},
-        {QStringLiteral("fi"), QStringLiteral("fi")},
-        {QStringLiteral("fo"), QStringLiteral("fo")},
-        {QStringLiteral("fr"), QStringLiteral("fr")},
-        {QStringLiteral("gb"), QStringLiteral("en-gb")},
-        {QStringLiteral("gh"), QStringLiteral("en-us")},
-        {QStringLiteral("hr"), QStringLiteral("hr")},
-        {QStringLiteral("hu"), QStringLiteral("hu")},
-        {QStringLiteral("id"), QStringLiteral("en-us")},
-        {QStringLiteral("il"), QStringLiteral("he")},
-        {QStringLiteral("is"), QStringLiteral("is")},
-        {QStringLiteral("it"), QStringLiteral("it")},
-        {QStringLiteral("jp"), QStringLiteral("ja")},
-        {QStringLiteral("kr"), QStringLiteral("ko")},
-        {QStringLiteral("latam"), QStringLiteral("es-419")},
-        {QStringLiteral("lt"), QStringLiteral("lt")},
-        {QStringLiteral("lv"), QStringLiteral("lv")},
-        {QStringLiteral("mk"), QStringLiteral("mk")},
-        {QStringLiteral("ng"), QStringLiteral("en-us")},
-        {QStringLiteral("nl"), QStringLiteral("nl")},
-        {QStringLiteral("no"), QStringLiteral("no")},
-        {QStringLiteral("nz"), QStringLiteral("en-us")},
-        {QStringLiteral("ph"), QStringLiteral("en-us")},
-        {QStringLiteral("pl"), QStringLiteral("pl")},
-        {QStringLiteral("pt"), QStringLiteral("pt")},
-        {QStringLiteral("ru"), QStringLiteral("ru")},
-        {QStringLiteral("se"), QStringLiteral("sv")},
-        {QStringLiteral("si"), QStringLiteral("sl")},
-        {QStringLiteral("th"), QStringLiteral("th")},
-        {QStringLiteral("tr"), QStringLiteral("tr")},
-        {QStringLiteral("tw"), QStringLiteral("en-us")},
-        {QStringLiteral("us"), QStringLiteral("en-us")},
-        {QStringLiteral("za"), QStringLiteral("en-us")},
-    };
-    // clang-format on
-
-    if (layout.isEmpty()) {
-        return {};
-    }
-
-    if (layout == QLatin1String("us") && (variant.contains(QLatin1String("dvorak")) || variant == QLatin1String("dvp"))) {
-        return QStringLiteral("en-dv");
-    }
-    if (layout == QLatin1String("ch") && variant.startsWith(QLatin1String("fr"))) {
-        return QStringLiteral("fr-ch");
-    }
-    if (layout == QLatin1String("ca") && variant == QLatin1String("eng")) {
-        return QStringLiteral("en-us");
-    }
-    if (layout == QLatin1String("tr") && variant == QLatin1String("f")) {
-        return latin1(textKeymap);
-    }
-    // Variants that move the letters to other keys
-    for (const auto rearranged : {"bepo", "colemak", "dvorak", "ergol", "neo", "norman", "workman"}) {
-        if (variant.contains(QLatin1String(rearranged))) {
-            return latin1(textKeymap);
-        }
-    }
-    return xkbLayouts.value(layout, latin1(textKeymap));
 }
 
 struct XkbLayouts {
@@ -345,8 +144,8 @@ static bool activePlasmaLayout(qsizetype &index, QString &layout)
 }
 #endif
 
-// Returns the entry of keymaps for the user's active keyboard layout, or an empty string if it is unknown.
-static QString systemKeymap()
+// Returns the RDP keyboard layout for the user's active layout.
+static int systemKeyboardLayout()
 {
     const XkbLayouts configured = configuredLayouts();
     qsizetype index = 0;
@@ -359,9 +158,9 @@ static QString systemKeymap()
     // Plasma reports only the layout, so take the variant from the configured layouts when they agree.
     const QString variant = configured.layouts.value(index).trimmed() == layout ? configured.variants.value(index).trimmed() : QString();
 
-    const QString keymap = keymapForXkbLayout(layout, variant);
-    qCDebug(KRDC) << "Active keyboard layout" << layout << variant << "maps to RDP keymap" << keymap;
-    return keymap;
+    const int rdpLayout = RdpKeyboard::layoutForXkb(layout, variant);
+    qCDebug(KRDC) << "Active keyboard layout" << layout << variant << "maps to RDP keyboard layout" << rdpLayout;
+    return rdpLayout;
 }
 
 RdpHostPreferences::RdpHostPreferences(KConfigGroup configGroup, QObject *parent)
@@ -400,7 +199,8 @@ QWidget *RdpHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
     rdpUi.kcfg_DesktopScaleFactor->setCurrentIndex(int(desktopScaleFactor()));
     rdpUi.kcfg_DesktopScaleFactorCustom->setValue(desktopScaleFactorCustom());
     rdpUi.kcfg_DeviceScaleFactor->setCurrentIndex(int(deviceScaleFactor()));
-    rdpUi.kcfg_KeyboardLayout->setCurrentIndex(keyboardLayoutRow(keymap2int(keyboardLayout())));
+    RdpKeyboard::fillComboBox(rdpUi.kcfg_KeyboardLayout);
+    RdpKeyboard::setCurrentLayout(rdpUi.kcfg_KeyboardLayout, keyboardLayout());
     rdpUi.kcfg_Sound->setCurrentIndex(int(sound()));
     rdpUi.kcfg_ShareMedia->setFolder(shareMedia());
     rdpUi.kcfg_TlsSecLevel->setCurrentIndex(int(tlsSecLevel()));
@@ -445,7 +245,7 @@ void RdpHostPreferences::acceptConfig()
     setDesktopScaleFactor(DesktopScaleFactor(rdpUi.kcfg_DesktopScaleFactor->currentIndex()));
     setDesktopScaleFactorCustom(rdpUi.kcfg_DesktopScaleFactorCustom->value());
     setDeviceScaleFactor(DeviceScaleFactor(rdpUi.kcfg_DeviceScaleFactor->currentIndex()));
-    setKeyboardLayout(int2keymap(keyboardLayoutFromRow(rdpUi.kcfg_KeyboardLayout->currentIndex())));
+    setKeyboardLayout(RdpKeyboard::currentLayout(rdpUi.kcfg_KeyboardLayout));
     setSound(Sound(rdpUi.kcfg_Sound->currentIndex()));
     setShareMedia(rdpUi.kcfg_ShareMedia->folder());
     setTlsSecLevel(TlsSecLevel(rdpUi.kcfg_TlsSecLevel->currentIndex()));
@@ -531,24 +331,23 @@ RdpHostPreferences::ColorDepth RdpHostPreferences::colorDepth() const
     return ColorDepth(m_configGroup.readEntry("colorDepth", Settings::colorDepth()));
 }
 
-void RdpHostPreferences::setKeyboardLayout(const QString &keyboardLayout)
+void RdpHostPreferences::setKeyboardLayout(int keyboardLayout)
 {
-    if (!keyboardLayout.isNull())
-        m_configGroup.writeEntry("keyboardLayout", keymap2int(keyboardLayout));
+    m_configGroup.writeEntry("keyboardLayout", keyboardLayout);
 }
 
-QString RdpHostPreferences::keyboardLayout() const
+int RdpHostPreferences::keyboardLayout() const
 {
-    return int2keymap(m_configGroup.readEntry("keyboardLayout", Settings::keyboardLayout()));
+    return m_configGroup.readEntry("keyboardLayout", Settings::keyboardLayout());
 }
 
 RdpHostPreferences::RdpKeyboardLayout RdpHostPreferences::rdpKeyboardLayout() const
 {
-    QString layout = keyboardLayout();
-    if (layout == latin1(autoKeymap)) {
-        layout = systemKeymap();
+    int layout = keyboardLayout();
+    if (layout == RdpKeyboard::AutoLayout) {
+        layout = systemKeyboardLayout();
     }
-    return {rdpLayouts.value(layout, KBD_US), layout == latin1(textKeymap)};
+    return {RdpKeyboard::windowsLayoutId(layout), layout == RdpKeyboard::TextLayout};
 }
 
 void RdpHostPreferences::setSound(Sound sound)

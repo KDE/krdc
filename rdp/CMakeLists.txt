@@ -7,6 +7,7 @@ target_sources(krdc_rdpplugin PRIVATE
     rdpgraphics.cpp
     rdpmonitorview.cpp
     rdphostpreferences.cpp
+    rdpkeyboard.cpp
     rdpviewfactory.cpp
     rdpview.cpp
     rdpsession.cpp
@@ -68,6 +69,7 @@ add_library(kcm_krdc_rdpplugin)
 target_compile_definitions(kcm_krdc_rdpplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(kcm_krdc_rdpplugin PRIVATE
+    rdpkeyboard.cpp
     rdppreferences.cpp
     sharedfolderfield.cpp
     smartcardreaderfield.cpp
@@ -84,7 +86,7 @@ target_link_libraries(kcm_krdc_rdpplugin
     krdccore
     winpr
 )
-target_include_directories(kcm_krdc_rdpplugin PRIVATE ${WinPR_INCLUDE_DIR})
+target_include_directories(kcm_krdc_rdpplugin PRIVATE ${FreeRDP_INCLUDE_DIR} ${WinPR_INCLUDE_DIR})
 
 if(HAIKU)
     target_link_libraries(kcm_krdc_rdpplugin network)
