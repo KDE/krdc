@@ -27,6 +27,12 @@ if(XVFB_RUN AND XAUTH)
     endif()
 endif()
 
+if(LIBSSH_FOUND)
+    krdc_add_test(sshtunneltest fakesshserver.cpp)
+    target_include_directories(sshtunneltest PRIVATE ${LIBSSH_INCLUDE_DIR})
+    target_link_libraries(sshtunneltest Qt::Network ${LIBSSH_LIBRARIES} ${CMAKE_DL_LIBS})
+endif()
+
 if(WITH_RDP)
     set(rdp_plugin_tests rdpfiletest)
     krdc_add_test(rdpfiletest)
