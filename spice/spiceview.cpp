@@ -215,6 +215,9 @@ void SpiceView::startQuittingConnection()
     }
 
     m_quitFlag = true;
+    if (m_passwordDialog) {
+        m_passwordDialog->close();
+    }
     m_firstFrame = true;
     m_firstMonitorConfig = true;
     m_lastSentPhysicalSize = QSize();
@@ -911,18 +914,6 @@ void SpiceView::cbCursorReset(SpiceCursorChannel * /*channel*/, gpointer data)
 // Queued handlers (GUI thread)
 // ---------------------------------------------------------------------------
 
-QString SpiceView::resolveSilentPassword()
-{
-    if (passwordStorageEnabled()) {
-        const QString walletPw = readWalletPassword();
-        if (!walletPw.isEmpty()) {
-            m_walletPasswordUsed = true;
-            return walletPw;
-        }
-    }
-    return m_url.password();
-}
-
 void SpiceView::applyPasswordAndConnect(const QString &password)
 {
     g_object_set(m_spiceSession, "password", password.toUtf8().constData(), nullptr);
@@ -931,6 +922,9 @@ void SpiceView::applyPasswordAndConnect(const QString &password)
 
 void SpiceView::requestPassword()
 {
+    if (m_quitFlag) {
+        return;
+    }
     m_passwordToSave.clear();
     setStatus(Authenticating);
 
@@ -946,7 +940,15 @@ void SpiceView::requestPassword()
     if (m_firstPasswordTry) {
         m_firstPasswordTry = false;
 
-        const QString silentPw = resolveSilentPassword();
+        const QPointer<SpiceView> self(this); // the wallet lookup runs an event loop
+        QString silentPw = readWalletPassword();
+        if (!self || m_quitFlag) {
+            return; // quit while reading the wallet
+        }
+        m_walletPasswordUsed = !silentPw.isEmpty();
+        if (silentPw.isEmpty()) {
+            silentPw = m_url.password();
+        }
         if (!silentPw.isEmpty()) {
             applyPasswordAndConnect(silentPw);
             return;
@@ -955,31 +957,39 @@ void SpiceView::requestPassword()
     }
 
     // Show the password dialog.
-    KPasswordDialog dialog(this, !m_fileConnection && passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
+    auto *dialog = new KPasswordDialog(this, !m_fileConnection && passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_passwordDialog = dialog;
     if (!m_fileConnection) {
-        initializePasswordDialog(dialog);
+        initializePasswordDialog(*dialog);
     }
     if (m_fileConnection && !m_fileConnection->password.isEmpty()) {
-        dialog.setPrompt(
+        dialog->setPrompt(
             i18nc("@info", "The server rejected the password in the connection file, which may have expired. Open a new file, or enter the password."));
     } else {
-        dialog.setPrompt(i18n("Authentication is required to connect to <b>%1</b>.", m_url.host()));
+        dialog->setPrompt(i18n("Authentication is required to connect to <b>%1</b>.", m_url.host()));
     }
 
-    if (dialog.exec() != KPasswordDialog::Accepted) {
-        qCDebug(KRDC) << "SpiceView: password dialog cancelled";
-        setCanceledByUser();
-        startQuitting();
-        return;
-    }
+    connect(dialog, &QDialog::finished, this, [this, dialog](int result) {
+        if (m_quitFlag) {
+            return;
+        }
+        if (result != QDialog::Accepted) {
+            qCDebug(KRDC) << "SpiceView: password dialog cancelled";
+            setCanceledByUser();
+            startQuitting();
+            return;
+        }
 
-    const QString password = dialog.password();
+        const QString password = dialog->password();
 
-    if (!m_fileConnection && acceptPasswordDialog(dialog)) {
-        m_passwordToSave = password;
-    }
+        if (!m_fileConnection && acceptPasswordDialog(*dialog)) {
+            m_passwordToSave = password;
+        }
 
-    applyPasswordAndConnect(password);
+        applyPasswordAndConnect(password);
+    });
+    dialog->open();
 }
 
 void SpiceView::onChannelConnected()
