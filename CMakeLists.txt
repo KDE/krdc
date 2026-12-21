@@ -116,13 +116,13 @@ if(WITH_RDP)
         list(APPEND CMAKE_PREFIX_PATH /usr/local/share/cmake/Modules/WinPR3)
     endif()
 
-    find_package(FreeRDP 3 REQUIRED)
-    find_package(WinPR 3 REQUIRED)
-    find_package(FreeRDP-Client 3 REQUIRED)
+    find_package(FreeRDP 3.27 REQUIRED)
+    find_package(WinPR 3.27 REQUIRED)
+    find_package(FreeRDP-Client 3.27 REQUIRED)
     find_package(KF6Screen "6.0.0")
     find_package(KF6Solid ${KF_MIN_VERSION})
     set_package_properties(KF6Solid PROPERTIES
-        PURPOSE "Sharing removable drives with RDP sessions, with FreeRDP 3.16 or later"
+        PURPOSE "Sharing removable drives with RDP sessions"
         TYPE OPTIONAL
     )
 
