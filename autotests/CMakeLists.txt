@@ -43,6 +43,21 @@ if(WITH_RDP)
             target_include_directories(${test} PRIVATE ${FreeRDP_INCLUDE_DIR} ${WinPR_INCLUDE_DIR})
             target_link_libraries(${test} Qt::Network freerdp winpr OpenSSL::Crypto)
         endforeach()
+
+        find_package(FreeRDP-Server 3.27)
+        set_package_properties(FreeRDP-Server PROPERTIES
+            PURPOSE "Tests of RDP clipboard and display resize channels"
+            TYPE OPTIONAL
+        )
+        if(FreeRDP-Server_FOUND)
+            foreach(test rdpclipboardtest rdpdisplaytest)
+                list(APPEND rdp_plugin_tests ${test})
+                krdc_add_test(${test} fakerdpserver.cpp)
+                target_compile_definitions(${test} PRIVATE HAVE_FREERDP_SERVER)
+                target_include_directories(${test} PRIVATE ${FreeRDP_INCLUDE_DIR} ${WinPR_INCLUDE_DIR})
+                target_link_libraries(${test} Qt::Network freerdp freerdp-server winpr OpenSSL::Crypto)
+            endforeach()
+        endif()
     endif()
 
     foreach(test ${rdp_plugin_tests})

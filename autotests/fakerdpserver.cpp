@@ -24,6 +24,16 @@
 #include <cstdio>
 #include <utility>
 
+#ifdef HAVE_FREERDP_SERVER
+#include <QMetaObject>
+#include <freerdp/channels/channels.h>
+#include <freerdp/channels/wtsvc.h>
+#include <mutex>
+#include <vector>
+#include <winpr/synch.h>
+#include <winpr/wtsapi.h>
+#endif
+
 struct PeerContext {
     rdpContext context;
     FakeRdpServer *server;
@@ -63,6 +73,111 @@ static BOOL activate(freerdp_peer *peer)
     reinterpret_cast<PeerContext *>(peer->context)->server->keyboardLayout = freerdp_settings_get_uint32(peer->context->settings, FreeRDP_KeyboardLayout);
     return TRUE;
 }
+
+#ifdef HAVE_FREERDP_SERVER
+static UINT onClientCapabilities(CliprdrServerContext *context, const CLIPRDR_CAPABILITIES *)
+{
+    reinterpret_cast<FakeRdpServer *>(context->custom)->clipboardReady = true;
+    return CHANNEL_RC_OK;
+}
+
+static UINT onClientFormatList(CliprdrServerContext *context, const CLIPRDR_FORMAT_LIST *formatList)
+{
+    auto *server = reinterpret_cast<FakeRdpServer *>(context->custom);
+    QList<FakeRdpServer::ClipboardFormat> formats;
+    formats.reserve(qsizetype(formatList->numFormats));
+    for (UINT32 i = 0; i < formatList->numFormats; ++i) {
+        const CLIPRDR_FORMAT &format = formatList->formats[i];
+        formats.append({format.formatId, format.formatName ? QString::fromUtf8(format.formatName) : QString()});
+    }
+    server->clientFormatLists.append(std::move(formats));
+
+    CLIPRDR_FORMAT_LIST_RESPONSE response = {};
+    response.common.msgType = CB_FORMAT_LIST_RESPONSE;
+    response.common.msgFlags = CB_RESPONSE_OK;
+    return context->ServerFormatListResponse(context, &response);
+}
+
+static UINT onClientFormatDataRequest(CliprdrServerContext *context, const CLIPRDR_FORMAT_DATA_REQUEST *request)
+{
+    auto *server = reinterpret_cast<FakeRdpServer *>(context->custom);
+    server->clientDataRequests.append(request->requestedFormatId);
+
+    std::optional<QByteArray> payload;
+    if (server->onClientFormatDataRequest) {
+        payload = server->onClientFormatDataRequest(request->requestedFormatId);
+    }
+
+    CLIPRDR_FORMAT_DATA_RESPONSE response = {};
+    response.common.msgType = CB_FORMAT_DATA_RESPONSE;
+    if (payload) {
+        response.common.msgFlags = CB_RESPONSE_OK;
+        response.common.dataLen = UINT32(payload->size());
+        response.requestedFormatData = reinterpret_cast<const BYTE *>(payload->constData());
+    } else {
+        response.common.msgFlags = CB_RESPONSE_FAIL;
+    }
+    return context->ServerFormatDataResponse(context, &response);
+}
+
+static UINT onClientFormatDataResponse(CliprdrServerContext *context, const CLIPRDR_FORMAT_DATA_RESPONSE *response)
+{
+    auto *server = reinterpret_cast<FakeRdpServer *>(context->custom);
+    const bool ok = (response->common.msgFlags & CB_RESPONSE_OK) != 0;
+    QByteArray data;
+    if (ok && response->requestedFormatData && response->common.dataLen > 0) {
+        data = QByteArray(reinterpret_cast<const char *>(response->requestedFormatData), qsizetype(response->common.dataLen));
+    }
+    server->clientDataResponses.append({ok, std::move(data)});
+    return CHANNEL_RC_OK;
+}
+
+BOOL FakeRdpServer::onActivate(freerdp_peer *peer)
+{
+    if (!activate(peer)) {
+        return FALSE;
+    }
+    reinterpret_cast<PeerContext *>(peer->context)->server->activateChannels();
+    return TRUE;
+}
+
+BOOL FakeRdpServer::onDvcCreation(void *userdata, UINT32 channelId, INT32 creationStatus)
+{
+    auto *server = reinterpret_cast<FakeRdpServer *>(userdata);
+    if (server->m_dispChannelId && *server->m_dispChannelId == channelId) {
+        server->dispCreationStatus = creationStatus;
+    }
+    return TRUE;
+}
+
+BOOL FakeRdpServer::onDispChannelIdAssigned(DispServerContext *context, UINT32 channelId)
+{
+    reinterpret_cast<FakeRdpServer *>(context->custom)->m_dispChannelId = channelId;
+    return TRUE;
+}
+
+UINT FakeRdpServer::onDispMonitorLayout(DispServerContext *context, const DISPLAY_CONTROL_MONITOR_LAYOUT_PDU *pdu)
+{
+    auto *server = reinterpret_cast<FakeRdpServer *>(context->custom);
+    const quint64 connectionId = server->m_connectionId;
+    QList<MonitorLayout> layouts;
+    layouts.reserve(qsizetype(pdu->NumMonitors));
+    for (UINT32 i = 0; i < pdu->NumMonitors; ++i) {
+        const DISPLAY_CONTROL_MONITOR_LAYOUT &m = pdu->Monitors[i];
+        layouts.append({m.Flags, m.Width, m.Height});
+    }
+    // Called on FreeRDP's DISP channel thread; publish on the server's thread.
+    QMetaObject::invokeMethod(
+        server,
+        [server, connectionId, layouts = std::move(layouts)]() mutable {
+            if (server->m_connectionId == connectionId) {
+                server->monitorLayouts.append(std::move(layouts));
+            }
+        },
+        Qt::QueuedConnection);
+    return CHANNEL_RC_OK;
+}
+#endif
 
 static BOOL accept(freerdp_peer *)
 {
@@ -105,6 +220,12 @@ static bool writeCertificate(const char *path)
 FakeRdpServer::FakeRdpServer()
     : m_certificate(QFile::encodeName(m_dir.filePath(QStringLiteral("server.pem"))))
 {
+#ifdef HAVE_FREERDP_SERVER
+    static std::once_flag wtsInit;
+    std::call_once(wtsInit, [] {
+        WTSRegisterWtsApiFunctionTable(FreeRDP_InitWtsApi());
+    });
+#endif
     if (!writeCertificate(m_certificate.constData())) {
         qFatal("Cannot create a certificate");
     }
@@ -136,6 +257,23 @@ FakeRdpServer::~FakeRdpServer()
 void FakeRdpServer::closeConnection()
 {
     delete std::exchange(m_notifier, nullptr);
+#ifdef HAVE_FREERDP_SERVER
+    delete std::exchange(m_cliprdrNotifier, nullptr);
+    delete std::exchange(m_vcmNotifier, nullptr);
+    if (DispServerContext *disp = std::exchange(m_disp, nullptr)) {
+        disp->Close(disp);
+        disp_server_context_free(disp);
+    }
+    if (CliprdrServerContext *cliprdr = std::exchange(m_cliprdr, nullptr)) {
+        cliprdr->Close(cliprdr);
+        cliprdr_server_context_free(cliprdr);
+    }
+    if (HANDLE vcm = std::exchange(m_vcm, nullptr)) {
+        WTSCloseServer(vcm);
+    }
+    m_channelsActivated = false;
+    m_dispChannelId.reset();
+#endif
     freerdp_peer_context_free(m_peer);
     freerdp_peer_free(std::exchange(m_peer, nullptr));
 }
@@ -145,12 +283,26 @@ void FakeRdpServer::incomingConnection(qintptr socket)
     closeConnection();
     keyboardEvents.clear();
     mouseEvents.clear();
+#ifdef HAVE_FREERDP_SERVER
+    ++m_connectionId;
+    m_channelsActivated = false;
+    clipboardReady = false;
+    clientFormatLists.clear();
+    clientDataResponses.clear();
+    clientDataRequests.clear();
+    dispCreationStatus.reset();
+    monitorLayouts.clear();
+#endif
 
     m_peer = freerdp_peer_new(int(socket));
     m_peer->ContextSize = sizeof(PeerContext);
     m_peer->Capabilities = logIn;
     m_peer->PostConnect = accept;
+#ifdef HAVE_FREERDP_SERVER
+    m_peer->Activate = onActivate;
+#else
     m_peer->Activate = activate;
+#endif
     if (!freerdp_peer_context_new(m_peer)) {
         qFatal("Cannot create an RDP connection");
     }
@@ -161,6 +313,21 @@ void FakeRdpServer::incomingConnection(qintptr socket)
     context->input->UnicodeKeyboardEvent = recordText;
     context->input->MouseEvent = recordMouse;
     context->input->ExtendedMouseEvent = recordExtendedMouse;
+
+#ifdef HAVE_FREERDP_SERVER
+    if (enableClipboard || enableDisplay) {
+        m_vcm = WTSOpenServerA(reinterpret_cast<LPSTR>(context));
+        if (!m_vcm || m_vcm == INVALID_HANDLE_VALUE) {
+            qFatal("Cannot open WTS virtual channel manager");
+        }
+        if (enableDisplay) {
+            if (!freerdp_settings_set_bool(context->settings, FreeRDP_SupportDynamicChannels, TRUE)) {
+                qFatal("Cannot enable dynamic channels");
+            }
+            WTSVirtualChannelManagerSetDVCCreationCallback(m_vcm, onDvcCreation, this);
+        }
+    }
+#endif
 
     if (!freerdp_settings_set_pointer_len(context->settings, FreeRDP_RdpServerCertificate, freerdp_certificate_new_from_file(m_certificate.constData()), 1)
         || !freerdp_settings_set_pointer_len(context->settings, FreeRDP_RdpServerRsaKey, freerdp_key_new_from_file(m_certificate.constData()), 1)
@@ -176,5 +343,184 @@ void FakeRdpServer::incomingConnection(qintptr socket)
                 return;
             }
         } while (m_peer->HasMoreToRead(m_peer)); // TLS may have taken more from the socket already
+#ifdef HAVE_FREERDP_SERVER
+        checkVcm();
+        checkClipboard();
+#endif
     });
 }
+
+#ifdef HAVE_FREERDP_SERVER
+void FakeRdpServer::activateChannels()
+{
+    if (!m_vcm) {
+        return;
+    }
+    m_channelsActivated = true;
+
+    if (!m_vcmNotifier) {
+        if (const int fd = GetEventFileDescriptor(WTSVirtualChannelManagerGetEventHandle(m_vcm)); fd >= 0) {
+            m_vcmNotifier = new QSocketNotifier(fd, QSocketNotifier::Read);
+            connect(m_vcmNotifier, &QSocketNotifier::activated, this, &FakeRdpServer::checkVcm);
+        }
+    }
+
+    if (enableClipboard && !m_cliprdr && WTSVirtualChannelManagerIsChannelJoined(m_vcm, CLIPRDR_SVC_CHANNEL_NAME)) {
+        m_cliprdr = cliprdr_server_context_new(m_vcm);
+        if (!m_cliprdr) {
+            qFatal("Cannot create CLIPRDR server context");
+        }
+        m_cliprdr->rdpcontext = m_peer->context;
+        m_cliprdr->custom = this;
+        m_cliprdr->useLongFormatNames = TRUE;
+        m_cliprdr->autoInitializationSequence = FALSE;
+        m_cliprdr->ClientCapabilities = ::onClientCapabilities;
+        m_cliprdr->ClientFormatList = ::onClientFormatList;
+        m_cliprdr->ClientFormatDataRequest = ::onClientFormatDataRequest;
+        m_cliprdr->ClientFormatDataResponse = ::onClientFormatDataResponse;
+
+        if (m_cliprdr->Open(m_cliprdr) != CHANNEL_RC_OK) {
+            qFatal("Cannot open CLIPRDR server channel");
+        }
+
+        CLIPRDR_GENERAL_CAPABILITY_SET generalCap = {};
+        generalCap.capabilitySetType = CB_CAPSTYPE_GENERAL;
+        generalCap.capabilitySetLength = CB_CAPSTYPE_GENERAL_LEN;
+        generalCap.version = CB_CAPS_VERSION_2;
+        generalCap.generalFlags = CB_USE_LONG_FORMAT_NAMES;
+
+        CLIPRDR_CAPABILITIES capabilities = {};
+        capabilities.common.msgType = CB_CLIP_CAPS;
+        capabilities.cCapabilitiesSets = 1;
+        capabilities.capabilitySets = reinterpret_cast<CLIPRDR_CAPABILITY_SET *>(&generalCap);
+        (void)m_cliprdr->ServerCapabilities(m_cliprdr, &capabilities);
+
+        CLIPRDR_MONITOR_READY ready = {};
+        ready.common.msgType = CB_MONITOR_READY;
+        (void)m_cliprdr->MonitorReady(m_cliprdr, &ready);
+
+        if (const int fd = GetEventFileDescriptor(m_cliprdr->GetEventHandle(m_cliprdr)); fd >= 0) {
+            m_cliprdrNotifier = new QSocketNotifier(fd, QSocketNotifier::Read);
+            connect(m_cliprdrNotifier, &QSocketNotifier::activated, this, &FakeRdpServer::checkClipboard);
+        }
+    }
+
+    if (enableDisplay) {
+        if (!WTSVirtualChannelManagerOpen(m_vcm)) {
+            qFatal("Cannot open virtual channel manager");
+        }
+    }
+
+    checkVcm();
+}
+
+void FakeRdpServer::checkVcm()
+{
+    if (!m_vcm || !m_channelsActivated) {
+        return;
+    }
+
+    auto stepVcm = [this] {
+        if (!WTSVirtualChannelManagerCheckFileDescriptor(m_vcm)) {
+            if (m_vcmNotifier) {
+                m_vcmNotifier->setEnabled(false);
+            }
+            return false;
+        }
+        return true;
+    };
+
+    if (!stepVcm()) {
+        return;
+    }
+
+    if (enableDisplay && !m_disp && WTSVirtualChannelManagerGetDrdynvcState(m_vcm) == DRDYNVC_STATE_READY) {
+        m_disp = disp_server_context_new(m_vcm);
+        if (!m_disp) {
+            qFatal("Cannot create DISP server context");
+        }
+        m_disp->rdpcontext = m_peer->context;
+        m_disp->custom = this;
+        m_disp->MaxNumMonitors = 1;
+        m_disp->MaxMonitorAreaFactorA = 8192;
+        m_disp->MaxMonitorAreaFactorB = 8192;
+        m_disp->ChannelIdAssigned = onDispChannelIdAssigned;
+        m_disp->DispMonitorLayout = onDispMonitorLayout;
+        if (m_disp->Open(m_disp) != CHANNEL_RC_OK) {
+            qFatal("Cannot open DISP server channel");
+        }
+        stepVcm();
+    }
+}
+
+void FakeRdpServer::checkClipboard()
+{
+    if (!m_cliprdr) {
+        return;
+    }
+
+    HANDLE event = m_cliprdr->GetEventHandle(m_cliprdr);
+    if (event && WaitForSingleObject(event, 0) == WAIT_OBJECT_0) {
+        if (m_cliprdr->CheckEventHandle(m_cliprdr) != CHANNEL_RC_OK) {
+            if (m_cliprdrNotifier) {
+                m_cliprdrNotifier->setEnabled(false);
+            }
+            return;
+        }
+    }
+    checkVcm();
+}
+
+bool FakeRdpServer::requestClientClipboardData(quint32 formatId)
+{
+    if (!m_cliprdr) {
+        return false;
+    }
+
+    CLIPRDR_FORMAT_DATA_REQUEST request = {};
+    request.common.msgType = CB_FORMAT_DATA_REQUEST;
+    request.requestedFormatId = formatId;
+    const bool ok = m_cliprdr->ServerFormatDataRequest(m_cliprdr, &request) == CHANNEL_RC_OK;
+    checkVcm();
+    return ok;
+}
+
+bool FakeRdpServer::sendServerFormatList(const QList<ClipboardFormat> &formats)
+{
+    if (!m_cliprdr) {
+        return false;
+    }
+
+    std::vector<QByteArray> names;
+    names.reserve(size_t(formats.size()));
+    std::vector<CLIPRDR_FORMAT> wireFormats(size_t(formats.size()));
+    for (qsizetype i = 0; i < formats.size(); ++i) {
+        wireFormats[size_t(i)].formatId = formats[i].id;
+        if (!formats[i].name.isEmpty()) {
+            names.push_back(formats[i].name.toUtf8());
+            wireFormats[size_t(i)].formatName = names.back().data();
+        } else {
+            wireFormats[size_t(i)].formatName = nullptr;
+        }
+    }
+
+    CLIPRDR_FORMAT_LIST list = {};
+    list.common.msgType = CB_FORMAT_LIST;
+    list.numFormats = UINT32(wireFormats.size());
+    list.formats = wireFormats.empty() ? nullptr : wireFormats.data();
+    const bool ok = m_cliprdr->ServerFormatList(m_cliprdr, &list) == CHANNEL_RC_OK;
+    checkVcm();
+    return ok;
+}
+
+bool FakeRdpServer::sendDisplayControlCaps()
+{
+    if (!m_disp) {
+        return false;
+    }
+
+    const bool ok = m_disp->DisplayControlCaps(m_disp) == CHANNEL_RC_OK;
+    checkVcm();
+    return ok;
+}
+#endif
