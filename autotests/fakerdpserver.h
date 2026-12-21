@@ -18,7 +18,7 @@
 class QSocketNotifier;
 
 /**
- * An RDP server on a free loopback port that records the keyboard events it receives. It runs in
+ * An RDP server on a free loopback port that records the input events it receives. It runs in
  * the event loop of the thread that creates it, and serves one connection at a time.
  *
  * It needs TLS: without it, FreeRDP 3 clients can lose the connection when they send input from
@@ -33,6 +33,8 @@ public:
 
     /** Those of the latest connection in the order received, such as "key 1e down" (hexadecimal scan code) or "text U+0061 up" (UTF-16 code unit). */
     QStringList keyboardEvents;
+    /** Pointer and wheel events of the latest connection in the order received, such as "ptr 9000 100,50" or "ext 8001 100,50". */
+    QStringList mouseEvents;
     /** The Windows keyboard layout ID the client announced. */
     quint32 keyboardLayout = 0;
     /** Called when a client has logged in, while it waits for the server to set up the session. */

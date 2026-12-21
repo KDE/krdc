@@ -46,6 +46,18 @@ static BOOL recordText(rdpInput *input, UINT16 flags, UINT16 code)
     return TRUE;
 }
 
+static BOOL recordMouse(rdpInput *input, UINT16 flags, UINT16 x, UINT16 y)
+{
+    reinterpret_cast<PeerContext *>(input->context)->server->mouseEvents << QString::asprintf("ptr %04x %u,%u", flags, x, y);
+    return TRUE;
+}
+
+static BOOL recordExtendedMouse(rdpInput *input, UINT16 flags, UINT16 x, UINT16 y)
+{
+    reinterpret_cast<PeerContext *>(input->context)->server->mouseEvents << QString::asprintf("ext %04x %u,%u", flags, x, y);
+    return TRUE;
+}
+
 static BOOL activate(freerdp_peer *peer)
 {
     reinterpret_cast<PeerContext *>(peer->context)->server->keyboardLayout = freerdp_settings_get_uint32(peer->context->settings, FreeRDP_KeyboardLayout);
@@ -132,6 +144,7 @@ void FakeRdpServer::incomingConnection(qintptr socket)
 {
     closeConnection();
     keyboardEvents.clear();
+    mouseEvents.clear();
 
     m_peer = freerdp_peer_new(int(socket));
     m_peer->ContextSize = sizeof(PeerContext);
@@ -146,6 +159,8 @@ void FakeRdpServer::incomingConnection(qintptr socket)
     reinterpret_cast<PeerContext *>(context)->server = this;
     context->input->KeyboardEvent = recordKey;
     context->input->UnicodeKeyboardEvent = recordText;
+    context->input->MouseEvent = recordMouse;
+    context->input->ExtendedMouseEvent = recordExtendedMouse;
 
     if (!freerdp_settings_set_pointer_len(context->settings, FreeRDP_RdpServerCertificate, freerdp_certificate_new_from_file(m_certificate.constData()), 1)
         || !freerdp_settings_set_pointer_len(context->settings, FreeRDP_RdpServerRsaKey, freerdp_key_new_from_file(m_certificate.constData()), 1)

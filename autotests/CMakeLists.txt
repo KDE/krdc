@@ -24,7 +24,7 @@ if(WITH_RDP)
         TYPE OPTIONAL
     )
     if(OpenSSL_FOUND)
-        foreach(test rdpconnectiontest rdpkeyboardtest)
+        foreach(test rdpconnectiontest rdpinputtest rdpkeyboardtest)
             list(APPEND rdp_plugin_tests ${test})
             krdc_add_test(${test} fakerdpserver.cpp)
             target_include_directories(${test} PRIVATE ${FreeRDP_INCLUDE_DIR} ${WinPR_INCLUDE_DIR})
