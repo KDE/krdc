@@ -191,6 +191,7 @@ private:
     bool m_fullscreenActive = false;
     bool m_updatingFullscreen = false;
     bool m_quitting = false;
+    QStringList m_unopenedSessions; // remembered sessions that have no tab
     KConfigGroup m_windowedAutoSaveGroup;
 
     OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations

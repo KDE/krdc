@@ -634,12 +634,16 @@ void MainWindow::updateProtocolInput()
 void MainWindow::restoreOpenSessions()
 {
     const QStringList list = Settings::openSessions();
-    QListIterator<QString> it(list);
-    while (it.hasNext()) {
-        const QUrl url(it.next());
-        // An empty entry, as in a hand-edited config, would open what the address field contains
-        if (!url.isEmpty()) {
+    for (const QString &entry : list) {
+        const QUrl url(entry);
+        if (url.isEmpty()) {
+            continue;
+        }
+        if (factoryFor(url)) {
             newConnection(url);
+        } else {
+            // Kept for when its plugin is enabled again
+            m_unopenedSessions.append(entry);
         }
     }
 }
@@ -2249,13 +2253,13 @@ void MainWindow::quit(bool systemEvent)
             == KMessageBox::Continue) {
         m_quitting = true;
 
-        if (Settings::rememberSessions()) { // remember open remote views for next startup
+        if (Settings::rememberSessions()) {
             QStringList list;
-            for (RemoteView *view : remoteViewList()) {
-                qCDebug(KRDC) << view->url();
-                list.append(view->url().toDisplayString(QUrl::StripTrailingSlash));
+            for (ConnectionTab *tab : connectionTabs()) {
+                const QUrl url = tab->view() ? tab->view()->url() : tab->url();
+                list.append(url.toDisplayString(QUrl::StripTrailingSlash));
             }
-            Settings::setOpenSessions(list);
+            Settings::setOpenSessions(list + m_unopenedSessions);
         }
 
         if (isFullScreen()) {
