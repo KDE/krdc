@@ -26,6 +26,7 @@
 
 // Stored values of the "keyboardLayout" host setting
 static constexpr int German = 3;
+static constexpr int AutoLayout = 37;
 static constexpr int SendAsText = 39;
 
 // Only reached when something is broken, so long enough for a busy machine
@@ -83,8 +84,11 @@ private Q_SLOTS:
     void initTestCase();
     void announcedLayout_data();
     void announcedLayout();
+    void autoLayout_data();
+    void autoLayout();
     void sentEvents_data();
     void sentEvents();
+    void typeText();
     void viewOnlyInputMethod();
     void cleanup();
 
@@ -113,6 +117,8 @@ void RdpKeyboardTest::cleanup()
     QThreadPool::globalInstance()->waitForDone();
     m_view.reset();
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
+    qunsetenv("XKB_DEFAULT_LAYOUT");
+    qunsetenv("XKB_DEFAULT_VARIANT");
 }
 
 bool RdpKeyboardTest::connectView(int keyboardLayout)
@@ -165,6 +171,47 @@ void RdpKeyboardTest::announcedLayout()
 
     QVERIFY(connectView(layout));
     QCOMPARE(m_server->keyboardLayout, expected);
+}
+
+void RdpKeyboardTest::autoLayout_data()
+{
+    QTest::addColumn<QByteArray>("xkbLayout");
+    QTest::addColumn<QByteArray>("xkbVariant");
+    QTest::addColumn<quint32>("expectedLayout");
+    QTest::addColumn<bool>("expectedSendAsText");
+
+    QTest::newRow("German") << QByteArrayLiteral("de") << QByteArray() << 0x407u << false;
+    QTest::newRow("German variant") << QByteArrayLiteral("de") << QByteArrayLiteral("nodeadkeys") << 0x407u << false;
+    QTest::newRow("US Dvorak") << QByteArrayLiteral("us") << QByteArrayLiteral("dvorak") << 0x10409u << false;
+    QTest::newRow("Swiss French") << QByteArrayLiteral("ch") << QByteArrayLiteral("fr") << 0x100cu << false;
+    QTest::newRow("US Colemak") << QByteArrayLiteral("us") << QByteArrayLiteral("colemak") << 0x409u << true;
+    QTest::newRow("Turkish F") << QByteArrayLiteral("tr") << QByteArrayLiteral("f") << 0x409u << true;
+    QTest::newRow("unknown layout") << QByteArrayLiteral("xx") << QByteArray() << 0x409u << true;
+    QTest::newRow("empty layout") << QByteArray() << QByteArray() << 0x409u << false;
+}
+
+void RdpKeyboardTest::autoLayout()
+{
+    QFETCH(QByteArray, xkbLayout);
+    QFETCH(QByteArray, xkbVariant);
+    QFETCH(quint32, expectedLayout);
+    QFETCH(bool, expectedSendAsText);
+
+    if (!xkbLayout.isEmpty()) {
+        qputenv("XKB_DEFAULT_LAYOUT", xkbLayout);
+    }
+    if (!xkbVariant.isEmpty()) {
+        qputenv("XKB_DEFAULT_VARIANT", xkbVariant);
+    }
+
+    QVERIFY(connectView(AutoLayout));
+    QCOMPARE(m_server->keyboardLayout, expectedLayout);
+
+    const Key letterA{Qt::Key_A, 38, 0x61, QStringLiteral("a")};
+    send(m_view.get(), press(letterA));
+    send(m_view.get(), release(letterA));
+    const QString expectedEvent = expectedSendAsText ? QStringLiteral("text U+0061 down, text U+0061 up") : QStringLiteral("key 1e down, key 1e up");
+    QCOMPARE(receivedEvents(), expectedEvent);
 }
 
 void RdpKeyboardTest::sentEvents_data()
@@ -239,6 +286,29 @@ void RdpKeyboardTest::sentEvents()
     QCOMPARE(receivedEvents(), expected);
 }
 
+void RdpKeyboardTest::typeText()
+{
+    // A scan-code layout still types text as Unicode, except Enter and Tab
+    QVERIFY(connectView(German));
+
+    QSignalSpy finished(m_view.get(), &RemoteView::typingFinished);
+    m_view->typeText(QStringLiteral("z\té\n😀\x01"));
+    QVERIFY(QTest::qWaitFor(
+        [&finished] {
+            return !finished.isEmpty();
+        },
+        Timeout));
+
+    QCOMPARE(finished.count(), 1);
+    QCOMPARE(finished.first().first().toInt(), 1);
+    QCOMPARE(receivedEvents(),
+             QStringLiteral("text U+007A down, text U+007A up, "
+                            "key 0f down, key 0f up, "
+                            "text U+00E9 down, text U+00E9 up, "
+                            "key 1c down, key 1c up, "
+                            "text U+D83D down, text U+D83D up, text U+DE00 down, text U+DE00 up"));
+}
+
 void RdpKeyboardTest::viewOnlyInputMethod()
 {
     QVERIFY(connectView(SendAsText));
@@ -255,6 +325,10 @@ int main(int argc, char *argv[])
     for (const char *variable : {"HOME", "XDG_CONFIG_HOME", "XDG_CONFIG_DIRS", "XDG_DATA_HOME", "XDG_CACHE_HOME", "XDG_RUNTIME_DIR"}) {
         qputenv(variable, QFile::encodeName(home.path()));
     }
+    // Take the system layout from the XKB variables only
+    qunsetenv("XDG_CURRENT_DESKTOP");
+    qunsetenv("XKB_DEFAULT_LAYOUT");
+    qunsetenv("XKB_DEFAULT_VARIANT");
     qputenv("DBUS_SESSION_BUS_ADDRESS", "disabled:");
     qputenv("no_proxy", "*");
     qputenv("QT_QPA_PLATFORM", "offscreen");
