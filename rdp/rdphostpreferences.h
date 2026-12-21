@@ -13,6 +13,9 @@ SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <QFileDialog>
 
+#include <algorithm>
+#include <array>
+
 class RdpHostPreferences : public HostPreferences
 {
     Q_OBJECT
@@ -86,26 +89,42 @@ public:
     explicit RdpHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
     ~RdpHostPreferences() override;
 
-    // Stored value of "Same as This Computer". The keyboard layout list shows it first, the stored values have it last.
+    // Stored value of "Same as This Computer".
     static constexpr int AutoKeyboardLayout = 37;
+    static constexpr int LatinAmericanKeyboardLayout = 38;
+    // Stored value of the entry that sends characters instead of key positions.
+    static constexpr int TextKeyboardLayout = 39;
     // Stored value of US English, used in place of unknown stored values.
     static constexpr int FallbackKeyboardLayout = 7;
 
+    // Stored values in the order of the keyboard layout list. New layouts get a new value, so that saved ones stay valid.
+    // clang-format off
+    static constexpr std::array<int, 40> keyboardLayoutRows = {
+        AutoKeyboardLayout,
+        0, 1, 2, 3, 4, 5, 6, 7, 8, LatinAmericanKeyboardLayout,
+        9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36,
+        TextKeyboardLayout,
+    };
+    // clang-format on
+
     static int keyboardLayoutRow(int keyboardLayout)
     {
-        if (keyboardLayout == AutoKeyboardLayout) {
-            return 0;
+        auto it = std::ranges::find(keyboardLayoutRows, keyboardLayout);
+        if (it == keyboardLayoutRows.end()) {
+            it = std::ranges::find(keyboardLayoutRows, FallbackKeyboardLayout);
         }
-        if (keyboardLayout < 0 || keyboardLayout > AutoKeyboardLayout) {
-            keyboardLayout = FallbackKeyboardLayout;
-        }
-        return keyboardLayout + 1;
+        return int(it - keyboardLayoutRows.begin());
     }
 
     static int keyboardLayoutFromRow(int row)
     {
-        return row > 0 ? row - 1 : AutoKeyboardLayout;
+        return keyboardLayoutRows.at(std::max(row, 0));
     }
+
+    struct RdpKeyboardLayout {
+        int id;
+        bool sendText; // Send characters, as the server has no such layout
+    };
 
     bool scaleToSize() const;
     void setScaleToSize(bool scale);
@@ -123,7 +142,7 @@ public:
     void setColorDepth(ColorDepth colorDepth);
 
     QString keyboardLayout() const;
-    int rdpKeyboardLayout() const;
+    RdpKeyboardLayout rdpKeyboardLayout() const;
     void setKeyboardLayout(const QString &keyboardLayout);
 
     Sound sound() const;

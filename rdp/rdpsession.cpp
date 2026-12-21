@@ -766,7 +766,9 @@ int RdpSession::clientContextStart(rdpContext *context)
         }
     }
 
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_KeyboardLayout, preferences->rdpKeyboardLayout())) {
+    const auto keyboardLayout = preferences->rdpKeyboardLayout();
+    session->m_sendsText = keyboardLayout.sendText;
+    if (!freerdp_settings_set_uint32(settings, FreeRDP_KeyboardLayout, keyboardLayout.id)) {
         return -1;
     }
 

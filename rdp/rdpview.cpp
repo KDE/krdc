@@ -307,6 +307,10 @@ bool RdpView::startConnection()
         return false;
     }
 
+    // Lets Qt compose dead keys, see inputMethodEvent()
+    setAttribute(Qt::WA_InputMethodEnabled, m_session->sendsText());
+    setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
+
     return true;
 }
 
@@ -979,9 +983,92 @@ void RdpView::paintEvent(QPaintEvent *event)
 
 void RdpView::handleKeyEvent(QKeyEvent *event)
 {
-    if (m_session) {
+    if (!m_session) {
+        return;
+    }
+    if (m_session->sendsText()) {
+        sendKeyAsText(event);
+    } else {
         m_session->sendEvent(event, this);
     }
+}
+
+void RdpView::sendKeyAsText(QKeyEvent *event)
+{
+    const quint32 pressed = event->nativeScanCode();
+    quint32 scanCode;
+    if (event->type() == QEvent::KeyPress) {
+        scanCode = sendTextOf(event) ? 0 : usScanCode(event);
+        m_sentScanCodes.insert(pressed, scanCode);
+    } else {
+        scanCode = m_sentScanCodes.contains(pressed) ? m_sentScanCodes.take(pressed) : usScanCode(event);
+    }
+    if (scanCode) {
+        QKeyEvent usEvent(event->type(), event->key(), event->modifiers(), scanCode, event->nativeVirtualKey(), 0, QString(), event->isAutoRepeat());
+        m_session->sendEvent(&usEvent, this);
+    }
+}
+
+bool RdpView::sendTextOf(const QKeyEvent *event)
+{
+    const QList<uint> characters = event->text().toUcs4();
+    // Space also presses buttons, which takes a key
+    if (characters.isEmpty() || characters.first() == U' ' || event->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) {
+        return false;
+    }
+    return std::ranges::all_of(characters, [this](uint character) {
+        return QChar::isPrint(character) && m_session->sendUnicodeCharacter(character);
+    });
+}
+
+// The server uses the US layout for the keys that are not sent as text, such as in shortcuts.
+quint32 RdpView::usScanCode(const QKeyEvent *event)
+{
+    constexpr quint32 capsLock = 66;
+    const int key = event->key();
+    const quint32 keysym = event->nativeVirtualKey();
+
+    // AltGr and other keys that only choose the character: ISO_Lock to ISO_Last_Group_Lock, Mode_switch
+    const bool levelKey = (keysym >= 0xfe01 && keysym <= 0xfe0f) || (keysym >= 0xfe11 && keysym <= 0xfe13) || keysym == 0xff7e;
+    if (levelKey || key == Qt::Key_Multi_key || (key >= Qt::Key_Dead_Grave && key <= Qt::Key_Dead_Longsolidusoverlay)) {
+        return 0;
+    }
+
+    // Often moved to Caps Lock, by Colemak for example
+    if (event->nativeScanCode() == capsLock) {
+        switch (key) {
+        case Qt::Key_Backspace:
+            return 22;
+        case Qt::Key_Escape:
+            return 9;
+        case Qt::Key_Control:
+            return 37;
+        default:
+            break;
+        }
+    }
+
+    if (key > Qt::Key_Space && key <= Qt::Key_AsciiTilde && !event->modifiers().testFlag(Qt::KeypadModifier)) {
+        const bool shiftHeld = event->modifiers().testFlag(Qt::ShiftModifier);
+        NativeKey usKey;
+        bool shift = false;
+        if (usKeyboardKey(shiftHeld ? key : QChar::toLower(uint(key)), &usKey, &shift) && shift == shiftHeld) {
+            return usKey.scanCode;
+        }
+    }
+    return event->nativeScanCode();
+}
+
+// Characters composed with dead keys, the Compose key or an input method
+void RdpView::inputMethodEvent(QInputMethodEvent *event)
+{
+    if (m_session && !viewOnly()) {
+        const QList<uint> characters = event->commitString().toUcs4();
+        for (const uint character : characters) {
+            typeCharacter(character);
+        }
+    }
+    event->accept();
 }
 
 void RdpView::localPointerUsed()
@@ -1186,6 +1273,7 @@ void RdpView::createMonitorWindows()
         connect(view, &RdpMonitorView::keyEventReceived, this, [this](QKeyEvent *event) {
             RemoteView::event(event);
         });
+        connect(view, &RdpMonitorView::inputMethodEventReceived, this, &RdpView::inputMethodEvent);
         connect(view, &RdpMonitorView::focusLost, this, [this]() {
             unpressKeys();
             unpressModifiers();

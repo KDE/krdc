@@ -25,6 +25,8 @@ RdpMonitorView::RdpMonitorView(RdpSession *session, const QRect &remoteRect, QWi
     setMouseTracking(true);
 
     if (m_session) {
+        setAttribute(Qt::WA_InputMethodEnabled, m_session->sendsText());
+        setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
         connect(m_session, &RdpSession::rectangleUpdated, this, &RdpMonitorView::onRectangleUpdated);
         connect(m_session, &RdpSession::cursorChanged, this, &RdpMonitorView::setRemoteCursor);
     }
@@ -79,6 +81,11 @@ void RdpMonitorView::keyReleaseEvent(QKeyEvent *event)
 {
     Q_EMIT keyEventReceived(event);
     event->accept();
+}
+
+void RdpMonitorView::inputMethodEvent(QInputMethodEvent *event)
+{
+    Q_EMIT inputMethodEventReceived(event);
 }
 
 void RdpMonitorView::mousePressEvent(QMouseEvent *event)

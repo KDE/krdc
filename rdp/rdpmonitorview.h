@@ -13,6 +13,7 @@
 
 class RdpSession;
 class QFocusEvent;
+class QInputMethodEvent;
 class QKeyEvent;
 class QResizeEvent;
 
@@ -38,12 +39,14 @@ Q_SIGNALS:
     /// The pointer was moved or used in this view
     void pointerUsed();
     void keyEventReceived(QKeyEvent *event);
+    void inputMethodEventReceived(QInputMethodEvent *event);
     void focusLost();
 
 protected:
     void paintEvent(QPaintEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
+    void inputMethodEvent(QInputMethodEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
     void mouseReleaseEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;

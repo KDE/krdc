@@ -530,7 +530,7 @@
           </size>
          </property>
          <property name="whatsThis">
-          <string>Use this to specify your keyboard layout. This layout setting is used to send the correct keyboard codes to the server.</string>
+          <string>Use this to specify your keyboard layout. This layout setting is used to send the correct keyboard codes to the server. If your layout is not listed, choose Other (Send as Text) to send the characters you type instead.</string>
          </property>
          <property name="currentIndex">
           <number>0</number>
@@ -583,6 +583,11 @@
          <item>
           <property name="text">
            <string>Spanish (es)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Latin American Spanish (es-419)</string>
           </property>
          </item>
          <item>
@@ -723,6 +728,11 @@
          <item>
           <property name="text">
            <string>Turkish (tr)</string>
+          </property>
+         </item>
+         <item>
+          <property name="text">
+           <string>Other (Send as Text)</string>
           </property>
          </item>
         </widget>

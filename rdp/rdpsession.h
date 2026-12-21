@@ -154,6 +154,11 @@ public:
      * Returns false if the server does not accept Unicode input.
      */
     bool sendUnicodeCharacter(char32_t character);
+    /** Whether to send typed characters instead of key positions. Set by start(). */
+    bool sendsText() const
+    {
+        return m_sendsText;
+    }
     bool syncKeyState();
 
     void initializeClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr);
@@ -291,6 +296,7 @@ private:
     bool m_ignoreSavedGatewayPassword = false;
     QString m_savedGatewayPassword;
     bool m_needKeyStateSync = true;
+    bool m_sendsText = false;
 
     std::thread m_thread;
 

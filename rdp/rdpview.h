@@ -86,6 +86,7 @@ protected:
     void resizeEvent(QResizeEvent *event) override;
     void changeEvent(QEvent *event) override;
     void handleKeyEvent(QKeyEvent *event) override;
+    void inputMethodEvent(QInputMethodEvent *event) override;
     bool typeCharacter(char32_t character) override;
     void handleWheelEvent(QWheelEvent *event) override;
     void handleMouseEvent(QMouseEvent *event) override;
@@ -99,6 +100,9 @@ private:
     void handleError(unsigned int error);
     void updateRemoteCursor();
     void localPointerUsed();
+    void sendKeyAsText(QKeyEvent *event);
+    bool sendTextOf(const QKeyEvent *event);
+    static quint32 usScanCode(const QKeyEvent *event);
     QRectF remoteCursorRect() const;
 
     QString m_name;
@@ -122,6 +126,9 @@ private:
 
     std::unique_ptr<RdpHostPreferences> m_hostPreferences;
     std::shared_ptr<RdpSession> m_session;
+
+    // The scan code sent for each key held down by its own scan code, 0 if none was sent
+    QHash<quint32, quint32> m_sentScanCodes;
 
     QCursor m_remoteCursor;
     std::optional<QPoint> m_remoteCursorPosition;

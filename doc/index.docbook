@@ -666,7 +666,11 @@ including H.264, RemoteFX, or disabling acceleration.
 <guilabel>Color depth:</guilabel> controls the number of colors used for the
 remote desktop; some acceleration modes require 32-bit color.
 <guilabel>Keyboard layout:</guilabel> should match the keyboard you use so that
-key presses are interpreted correctly.</para>
+key presses are interpreted correctly. If your layout is not in the list, such as
+Colemak or a custom layout, choose <guilabel>Other (Send as Text)</guilabel> to send
+the characters you type. Shortcuts then use the US layout.
+<guilabel>Same as This Computer</guilabel> does this for layouts it knows have no
+equivalent.</para>
 
 <para><guilabel>Sound:</guilabel> selects playback on this computer, playback
 on the remote computer, or no sound. <guilabel>Shared folder:</guilabel> makes
