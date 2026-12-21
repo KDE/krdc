@@ -65,6 +65,7 @@ private:
     // Sizes the view for the zoom while not scaling
     void applyZoom();
     bool updateFramebufferSize();
+    void askForPassword(bool includingUsername);
 
     VncClientThread *m_vncThread;
     bool m_initDone;

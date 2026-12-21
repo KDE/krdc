@@ -940,23 +940,22 @@ void SpiceView::requestPassword()
     if (m_firstPasswordTry) {
         m_firstPasswordTry = false;
 
-        const QPointer<SpiceView> self(this); // the wallet lookup runs an event loop
-        QString silentPw = readWalletPassword();
-        if (!self || m_quitFlag) {
-            return; // quit while reading the wallet
-        }
-        m_walletPasswordUsed = !silentPw.isEmpty();
-        if (silentPw.isEmpty()) {
-            silentPw = m_url.password();
-        }
-        if (!silentPw.isEmpty()) {
-            applyPasswordAndConnect(silentPw);
-            return;
-        }
-        // Neither wallet nor URL had a password — fall through to show the dialog.
+        readWalletPassword([this](const QString &walletPassword) {
+            m_walletPasswordUsed = !walletPassword.isEmpty();
+            const QString silentPw = m_walletPasswordUsed ? walletPassword : m_url.password();
+            if (silentPw.isEmpty()) {
+                askForPassword();
+            } else {
+                applyPasswordAndConnect(silentPw);
+            }
+        });
+        return;
     }
+    askForPassword();
+}
 
-    // Show the password dialog.
+void SpiceView::askForPassword()
+{
     auto *dialog = new KPasswordDialog(this, !m_fileConnection && passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
     m_passwordDialog = dialog;

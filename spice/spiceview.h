@@ -152,6 +152,7 @@ private:
     void disconnectSession();
 
     void applyPasswordAndConnect(const QString &password);
+    void askForPassword();
 
     void applyFileConnection();
     // Reads the resolution from the host preferences into m_resolution and m_fixedSize

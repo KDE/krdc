@@ -113,6 +113,9 @@ private:
     bool m_passwordFromWallet = false;
     bool m_retryLogin = false;
     ConnectionError m_retryLoginError;
+    void readLoginPassword();
+    void readGatewayPassword();
+    void startSession();
     void askForLogin(bool savedPasswordRejected = false);
     void confirmCertificate(const QString &title, const QString &question, const QString &details);
     void cancelConnection();

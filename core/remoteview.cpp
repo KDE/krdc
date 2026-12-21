@@ -644,9 +644,9 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
     return dialog.keepPassword();
 }
 
-QString RemoteView::readWalletPassword(bool fromUserNameOnly)
+void RemoteView::readWalletPassword(std::function<void(const QString &)> onRead, bool fromUserNameOnly)
 {
-    return readWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash));
+    readWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash), std::move(onRead));
 }
 
 void RemoteView::saveWalletPassword(const QString &password, bool fromUserNameOnly)
@@ -659,40 +659,37 @@ void RemoteView::deleteWalletPassword(bool fromUserNameOnly)
     deleteWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash));
 }
 
-QString RemoteView::readWalletPasswordForKey(const QString &key)
+void RemoteView::readWalletPasswordForKey(const QString &key, std::function<void(const QString &)> onRead)
 {
     if (!passwordStorageEnabled()) {
-        return {};
+        onRead(QString());
+        return;
     }
 
-    QKeychain::ReadPasswordJob job(KEYCHAIN_SERVICE_NAME);
-    job.setAutoDelete(false);
-    job.setKey(key);
-    QEventLoop loop;
-    job.connect(&job, &QKeychain::Job::finished, &loop, &QEventLoop::quit);
+    // Not a child of the view: QtKeychain backends may not support deleting a running job.
+    auto *job = new QKeychain::ReadPasswordJob(KEYCHAIN_SERVICE_NAME, qApp);
+    job->setKey(key);
+    connect(job, &QKeychain::Job::finished, this, [this, job, onRead = std::move(onRead)]() {
+        if (isQuitting()) {
+            return;
+        }
 
-    const QPointer<QWidget> parentWindow = window(); // the view may be deleted while the loop runs
-    parentWindow->setDisabled(true); // WORKAROUND: disable inputs so users cannot close the current tab (see #181230)
-    job.start();
-    loop.exec();
-    if (parentWindow) {
-        parentWindow->setDisabled(false);
-    }
-
-    switch (job.error()) {
-    case QKeychain::NoError:
-        qCDebug(KRDC) << "Password read OK";
-        return job.textData();
-        break;
-    case QKeychain::EntryNotFound:
-        qCDebug(KRDC) << "Password not found";
-        break;
-    default:
-        qCDebug(KRDC) << "QtKeychain read error:" << job.errorString();
-        break;
-    }
-
-    return QString();
+        QString password;
+        switch (job->error()) {
+        case QKeychain::NoError:
+            qCDebug(KRDC) << "Password read OK";
+            password = job->textData();
+            break;
+        case QKeychain::EntryNotFound:
+            qCDebug(KRDC) << "Password not found";
+            break;
+        default:
+            qCDebug(KRDC) << "QtKeychain read error:" << job->errorString();
+            break;
+        }
+        onRead(password);
+    });
+    job->start();
 }
 
 void RemoteView::saveWalletPasswordForKey(const QString &key, const QString &password, std::function<void()> onSaved)
@@ -1051,9 +1048,9 @@ void RemoteView::setKeyboardGrabbed(bool grab)
 }
 
 #ifdef USE_SSH_TUNNEL
-QString RemoteView::readWalletSshPassword()
+void RemoteView::readWalletSshPassword(std::function<void(const QString &)> onRead)
 {
-    return readWalletPasswordForKey(QStringLiteral("SSHTUNNEL") + m_url.toDisplayString(QUrl::StripTrailingSlash));
+    readWalletPasswordForKey(QStringLiteral("SSHTUNNEL") + m_url.toDisplayString(QUrl::StripTrailingSlash), std::move(onRead));
 }
 
 void RemoteView::saveWalletSshPassword()
@@ -1104,19 +1101,22 @@ void RemoteView::sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags)
     qCDebug(KRDC) << "request ssh password";
     m_saveSshPassword = false;
 
-    const QPointer<SshTunnelThread> tunnel(m_sshTunnelThread);
-    if ((flags & SshTunnelThread::IgnoreWallet) != SshTunnelThread::IgnoreWallet) {
-        const QString walletPassword = readWalletSshPassword();
-        if (!tunnel) {
-            return; // quit while reading the wallet
-        }
-
-        if (!walletPassword.isNull()) {
-            tunnel->setPassword(walletPassword, SshTunnelThread::PasswordFromWallet);
-            return;
-        }
+    if ((flags & SshTunnelThread::IgnoreWallet) == SshTunnelThread::IgnoreWallet) {
+        askForSshPassword();
+        return;
     }
+    readWalletSshPassword([this](const QString &walletPassword) {
+        if (walletPassword.isNull()) {
+            askForSshPassword();
+        } else {
+            m_sshTunnelThread->setPassword(walletPassword, SshTunnelThread::PasswordFromWallet);
+        }
+    });
+}
 
+void RemoteView::askForSshPassword()
+{
+    const QPointer<SshTunnelThread> tunnel(m_sshTunnelThread);
     auto *dialog = new KPasswordDialog(this, passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
     dialog->setAttribute(Qt::WA_DeleteOnClose);
     initializePasswordDialog(*dialog);

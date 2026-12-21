@@ -559,10 +559,12 @@ protected:
     void initializePasswordDialog(KPasswordDialog &dialog);
     bool acceptPasswordDialog(const KPasswordDialog &dialog);
 
-    QString readWalletPassword(bool fromUserNameOnly = false);
+    void readWalletPassword(std::function<void(const QString &)> onRead, bool fromUserNameOnly = false);
     void saveWalletPassword(const QString &password, bool fromUserNameOnly = false);
     void deleteWalletPassword(bool fromUserNameOnly = false);
-    QString readWalletPasswordForKey(const QString &key);
+    // Reads asynchronously. onRead gets a null string if there is no saved password, and does not run
+    // once the view is quitting. Without password storage it runs before this returns.
+    void readWalletPasswordForKey(const QString &key, std::function<void(const QString &)> onRead);
     // Writes asynchronously. onSaved runs only on success while this view still exists.
     void saveWalletPasswordForKey(const QString &key, const QString &password, std::function<void()> onSaved = {});
     void deleteWalletPasswordForKey(const QString &key);
@@ -599,8 +601,9 @@ private:
     SshTunnelThread *m_sshTunnelThread;
     bool m_saveSshPassword = false;
 
-    QString readWalletSshPassword();
+    void readWalletSshPassword(std::function<void(const QString &)> onRead);
     void saveWalletSshPassword();
+    void askForSshPassword();
 
 private Q_SLOTS:
     void sshConfirmHostKey(const QString &host, int port, const QString &fingerprint);

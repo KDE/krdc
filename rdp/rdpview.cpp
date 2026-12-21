@@ -186,29 +186,12 @@ bool RdpView::startConnection()
         session->deleteLater();
     });
     m_session->setHostPreferences(m_hostPreferences.get());
-    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(gatewayPasswordKey()));
-    if (m_hostPreferences->useGateway() && passwordStorageEnabled()) {
-        QString password = m_hostPreferences->gatewayPassword();
-        if (password.isEmpty()) {
-            password = readWalletPasswordForKey(gatewayPasswordKey());
-        }
-        m_session->setSavedGatewayPassword(password);
-    }
     m_session->setHost(m_host);
     m_session->setPort(m_port);
     m_session->setUser(m_user);
     m_session->setDomain(m_domain);
 
     m_session->setSize(initialSize());
-
-    m_passwordFromWallet = false;
-    if (m_password.isEmpty()) {
-        const QString password = readWalletPasswordForKey(passwordKey());
-        m_passwordFromWallet = !password.isEmpty();
-        m_session->setPassword(password);
-    } else {
-        m_session->setPassword(m_password);
-    }
 
     connect(m_session.get(), &RdpSession::sizeChanged, this, [this]() {
         resize(sizeHint());
@@ -302,16 +285,59 @@ bool RdpView::startConnection()
     connect(m_session.get(), &RdpSession::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
 
     setStatus(RdpView::Connecting);
+    readLoginPassword();
+    return true;
+}
+
+void RdpView::readLoginPassword()
+{
+    m_passwordFromWallet = false;
+    if (!m_password.isEmpty()) {
+        m_session->setPassword(m_password);
+        readGatewayPassword();
+        return;
+    }
+    readWalletPasswordForKey(passwordKey(), [this](const QString &password) {
+        m_passwordFromWallet = !password.isEmpty();
+        m_session->setPassword(password);
+        readGatewayPassword();
+    });
+}
+
+// Read last, as the gateway can change in the host settings during a read.
+void RdpView::readGatewayPassword()
+{
+    if (!m_hostPreferences->useGateway() || !passwordStorageEnabled()) {
+        startSession();
+        return;
+    }
+    if (const QString password = m_hostPreferences->gatewayPassword(); !password.isEmpty()) {
+        m_session->setSavedGatewayPassword(password);
+        startSession();
+        return;
+    }
+    const QString key = gatewayPasswordKey();
+    readWalletPasswordForKey(key, [this, key](const QString &password) {
+        // Don't send it to another gateway.
+        if (gatewayPasswordKey() == key) {
+            m_session->setSavedGatewayPassword(password);
+        }
+        startSession();
+    });
+}
+
+void RdpView::startSession()
+{
+    // Another tab's login may have been refused during a read.
+    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(gatewayPasswordKey()));
     if (!m_session->start()) {
         Q_EMIT disconnected();
-        return false;
+        return;
     }
 
     // Lets Qt compose dead keys, see inputMethodEvent()
     setAttribute(Qt::WA_InputMethodEnabled, m_session->sendsText());
     setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
-
-    return true;
 }
 
 void RdpView::cancelConnection()

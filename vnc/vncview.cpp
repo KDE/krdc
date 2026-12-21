@@ -18,7 +18,6 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPixmap>
-#include <QPointer>
 #include <QTimer>
 
 #include "settings.h"
@@ -285,33 +284,27 @@ void VncView::requestPassword(bool includingUsername)
 
     setStatus(Authenticating);
 
-    const QString urlUsername = (m_firstPasswordTry && !m_url.userName().isNull()) ? m_url.userName() : QString();
-    const QPointer<VncView> self(this); // the wallet lookup runs an event loop
-
     // just try to get the password from the wallet the first time, otherwise it will loop (see issue #226283)
-    if (m_firstPasswordTry) {
-        QString walletPassword = readWalletPassword();
-        if (!self || m_quitFlag || !m_vncThread) {
-            return; // quit while reading the wallet
-        }
-
-        if (!walletPassword.isNull()) {
-            m_firstPasswordTry = false;
-            m_username = urlUsername;
-            m_password = walletPassword;
-            m_vncThread->provideCredentials(m_password, m_username);
-            return;
-        }
-    }
-
-    if (m_firstPasswordTry && !m_url.password().isNull()) {
-        m_firstPasswordTry = false;
-        m_username = urlUsername;
-        m_password = m_url.password();
-        m_vncThread->provideCredentials(m_password, m_username);
+    if (!m_firstPasswordTry) {
+        askForPassword(includingUsername);
         return;
     }
+    readWalletPassword([this, includingUsername](const QString &walletPassword) {
+        const QString password = walletPassword.isNull() ? m_url.password() : walletPassword;
+        if (password.isNull()) {
+            askForPassword(includingUsername);
+            return;
+        }
+        m_firstPasswordTry = false;
+        m_username = m_url.userName();
+        m_password = password;
+        m_vncThread->provideCredentials(m_password, m_username);
+    });
+}
 
+void VncView::askForPassword(bool includingUsername)
+{
+    const QString urlUsername = m_firstPasswordTry ? m_url.userName() : QString();
     auto *dialog = new KPasswordDialog(this,
                                        (includingUsername ? KPasswordDialog::ShowUsernameLine : KPasswordDialog::NoFlags)
                                            | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
