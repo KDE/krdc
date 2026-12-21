@@ -21,8 +21,6 @@ class TestView : public RemoteView
 public:
     explicit TestView(QWidget *parent = nullptr, const QUrl &url = QUrl(), KConfigGroup configGroup = KConfigGroup());
 
-    ~TestView() override;
-
     QSize framebufferSize() override;
     QSize sizeHint() const override;
 

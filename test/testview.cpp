@@ -17,12 +17,6 @@ TestView::TestView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     Q_UNUSED(url);
 }
 
-TestView::~TestView()
-{
-    Q_EMIT disconnected();
-    setStatus(Disconnected);
-}
-
 void TestView::handleKeyEvent(QKeyEvent *event)
 {
     Q_UNUSED(event);
