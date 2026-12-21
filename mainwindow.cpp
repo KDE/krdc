@@ -11,6 +11,7 @@
 #include "config/preferencesdialog.h"
 #include "connectiondelegate.h"
 #include "connectionstatuswidget.h"
+#include "connectiontab.h"
 #include "floatingtoolbar.h"
 #include "hostpreferences.h"
 #include "krdc_debug.h"
@@ -827,7 +828,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         }
     });
 
-    auto *scrollArea = static_cast<RemoteViewScrollArea *>(createScrollArea(m_tabWidget, view));
+    auto *scrollArea = static_cast<ConnectionTab *>(createScrollArea(m_tabWidget, view));
 
     bool sshTunnel = false;
 #ifdef USE_SSH_TUNNEL
@@ -1171,7 +1172,7 @@ void MainWindow::focusCurrentPage(Qt::FocusReason reason)
     QWidget *page = m_tabWidget->currentWidget();
     if (page == m_newConnectionWidget && m_addressInput) {
         m_addressInput->setFocus(reason);
-    } else if (auto *session = qobject_cast<RemoteViewScrollArea *>(page)) {
+    } else if (auto *session = qobject_cast<ConnectionTab *>(page)) {
         if (ConnectionStatusWidget *status = session->statusWidget(); status && status->isVisible()) {
             status->setFocus(reason);
         } else if (RemoteView *view = currentRemoteView()) {
@@ -1307,10 +1308,10 @@ void MainWindow::minimizeFullScreen()
 
 QScrollArea *MainWindow::createScrollArea(QWidget *parent, RemoteView *remoteView)
 {
-    RemoteViewScrollArea *scrollArea = new RemoteViewScrollArea(parent);
+    ConnectionTab *scrollArea = new ConnectionTab(parent);
     scrollArea->setAlignment(Qt::AlignHCenter | Qt::AlignVCenter);
 
-    connect(scrollArea, &RemoteViewScrollArea::resized, remoteView, &RemoteView::scaleResize);
+    connect(scrollArea, &ConnectionTab::resized, remoteView, &RemoteView::scaleResize);
 
     scrollArea->setFrameStyle(QFrame::NoFrame);
     scrollArea->setBackgroundColor(Settings::backgroundColor());
@@ -1371,7 +1372,7 @@ void MainWindow::disconnectHost()
 void MainWindow::detachRemoteView(RemoteView *view)
 {
     QWidget *tab = m_remoteViewMap.key(view);
-    auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(tab);
+    auto *scrollArea = qobject_cast<ConnectionTab *>(tab);
     if (!view || !scrollArea) {
         return;
     }
@@ -1382,7 +1383,7 @@ void MainWindow::detachRemoteView(RemoteView *view)
         view->startQuitting();
     }
     // Fullscreen teardown can resize the scroll area before the detached view is deleted.
-    disconnect(scrollArea, &RemoteViewScrollArea::resized, view, &RemoteView::scaleResize);
+    disconnect(scrollArea, &ConnectionTab::resized, view, &RemoteView::scaleResize);
     scrollArea->takeWidget();
     view->deleteLater();
 
@@ -1422,7 +1423,7 @@ void MainWindow::closeTab(int index)
         RemoteView *view = m_remoteViewMap.take(widget);
         if (view) {
             view->startQuitting();
-        } else if (!qobject_cast<RemoteViewScrollArea *>(widget)) {
+        } else if (!qobject_cast<ConnectionTab *>(widget)) {
             return;
         }
         // else: an error tab whose view is gone
@@ -1470,7 +1471,7 @@ void MainWindow::openTabSettings(int index)
         return;
     }
     QWidget *widget = m_tabWidget->widget(index);
-    RemoteViewScrollArea *scrollArea = qobject_cast<RemoteViewScrollArea *>(widget);
+    ConnectionTab *scrollArea = qobject_cast<ConnectionTab *>(widget);
     if (!scrollArea)
         return;
     RemoteView *view = qobject_cast<RemoteView *>(scrollArea->widget());
@@ -2226,7 +2227,7 @@ void MainWindow::updateConfiguration()
     }
 
     for (int i = 0; i < m_tabWidget->count(); ++i) {
-        if (auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(m_tabWidget->widget(i))) {
+        if (auto *scrollArea = qobject_cast<ConnectionTab *>(m_tabWidget->widget(i))) {
             scrollArea->setBackgroundColor(Settings::backgroundColor());
         }
     }
@@ -2586,7 +2587,7 @@ void MainWindow::setAddressInput(const QUrl &url)
 
 ConnectionStatusWidget *MainWindow::statusWidgetFor(RemoteView *view) const
 {
-    auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(m_remoteViewMap.key(view));
+    auto *scrollArea = qobject_cast<ConnectionTab *>(m_remoteViewMap.key(view));
     return scrollArea ? scrollArea->statusWidget() : nullptr;
 }
 
@@ -2698,7 +2699,7 @@ KConfigGroup MainWindow::hostConfigGroup(const QUrl &url) const
 void MainWindow::updateAutoReconnect()
 {
     for (int i = 0; i < m_tabWidget->count(); ++i) {
-        auto *scrollArea = qobject_cast<RemoteViewScrollArea *>(m_tabWidget->widget(i));
+        auto *scrollArea = qobject_cast<ConnectionTab *>(m_tabWidget->widget(i));
         if (ConnectionStatusWidget *statusWidget = scrollArea ? scrollArea->statusWidget() : nullptr) {
             statusWidget->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(statusWidget->url())));
         }

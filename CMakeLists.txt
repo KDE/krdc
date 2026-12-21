@@ -181,6 +181,7 @@ target_sources(krdc PRIVATE
     bookmarkmanager.cpp
     connectiondelegate.cpp
     connectionstatuswidget.cpp
+    connectiontab.cpp
     remotedesktopsmodel.cpp
     systemtrayicon.cpp
     tabbedviewwidget.cpp

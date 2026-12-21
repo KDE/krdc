@@ -9,7 +9,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "connectionstatuswidget.h"
 #include "remoteview.h"
 #include "remoteviewfactory.h"
 
@@ -198,61 +197,6 @@ private:
     bool m_keyboardAnnouncedCaptured = false; // whether the last keyboard message said keys go to the remote desktop
     bool m_keyboardParked = false; // focus left the remote desktop because the window was deactivated
     QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
-};
-
-#include <QScrollArea>
-
-class RemoteViewScrollArea : public QScrollArea
-{
-    Q_OBJECT
-public:
-    explicit RemoteViewScrollArea(QWidget *parent)
-        : QScrollArea(parent)
-    {
-        viewport()->setBackgroundRole(QPalette::Base);
-    }
-
-    void setBackgroundColor(const QColor &color)
-    {
-        QPalette palette;
-        palette.setColor(QPalette::Base, color);
-        viewport()->setPalette(palette);
-    }
-
-    /** Connection progress and errors, shown over the remote view. */
-    void setStatusWidget(ConnectionStatusWidget *statusWidget)
-    {
-        m_statusWidget = statusWidget;
-        m_statusWidget->setGeometry(rect());
-        m_statusWidget->raise();
-    }
-
-    ConnectionStatusWidget *statusWidget() const
-    {
-        return m_statusWidget;
-    }
-
-Q_SIGNALS:
-    void resized(int w, int h);
-
-protected:
-    void resizeEvent(QResizeEvent *event) override
-    {
-        QScrollArea::resizeEvent(event);
-        if (m_statusWidget) {
-            m_statusWidget->setGeometry(rect());
-        }
-        Q_EMIT resized(width() - 2 * frameWidth(), height() - 2 * frameWidth());
-    }
-
-    // QScrollArea would scroll to the view, which centers it when the tab is hidden while it has focus.
-    bool focusNextPrevChild(bool next) override
-    {
-        return QWidget::focusNextPrevChild(next);
-    }
-
-private:
-    ConnectionStatusWidget *m_statusWidget = nullptr;
 };
 
 #endif
