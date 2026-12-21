@@ -276,7 +276,7 @@ private:
     std::unique_ptr<RdpRemovableDrives> m_removableDrives;
 #endif
 
-    State m_state = State::Initial;
+    std::atomic<State> m_state = State::Initial;
 
     std::mutex m_promptMutex;
     std::condition_variable m_promptCondition;
