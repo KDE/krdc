@@ -7,7 +7,7 @@
 #include "rdpcliprdr.h"
 #include "rdpdisp.h"
 #include "rdpgraphics.h"
-#include "rdphostpreferences.h"
+#include "rdphostsettings.h"
 #include "sharedfolderfield.h"
 #include "smartcardreaderfield.h"
 #ifdef HAVE_RDPDR_HOTPLUG
@@ -18,6 +18,8 @@
 #include <cmath>
 #include <limits>
 #include <utility>
+
+#include <KLocalizedString>
 
 #include <QApplication>
 #include <QDir>
@@ -550,7 +552,7 @@ int RdpSession::clientContextStart(rdpContext *context)
         return -1;
     }
 
-    if (preferences->resolution() == RdpHostPreferences::Resolution::AllScreens) {
+    if (preferences->resolution() == RdpHostSettings::Resolution::AllScreens) {
         if (initializeMultiMonitor(settings, session)) {
             return -1;
         }
@@ -561,30 +563,30 @@ int RdpSession::clientContextStart(rdpContext *context)
     }
 
     switch (preferences->colorDepth()) {
-    case RdpHostPreferences::ColorDepth::Auto:
-    case RdpHostPreferences::ColorDepth::Depth32:
+    case RdpHostSettings::ColorDepth::Auto:
+    case RdpHostSettings::ColorDepth::Depth32:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::ColorDepth::Depth24:
+    case RdpHostSettings::ColorDepth::Depth24:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 24)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::ColorDepth::Depth16:
+    case RdpHostSettings::ColorDepth::Depth16:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 16)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::ColorDepth::Depth8:
+    case RdpHostSettings::ColorDepth::Depth8:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 8)) {
             return -1;
         }
     }
 
     switch (preferences->acceleration()) {
-    case RdpHostPreferences::Acceleration::ForceGraphicsPipeline:
+    case RdpHostSettings::Acceleration::ForceGraphicsPipeline:
         if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, true)) {
             return -1;
         }
@@ -604,7 +606,7 @@ int RdpSession::clientContextStart(rdpContext *context)
             return -1;
         }
         break;
-    case RdpHostPreferences::Acceleration::ForceRemoteFx:
+    case RdpHostSettings::Acceleration::ForceRemoteFx:
         if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, false)) {
             return -1;
         }
@@ -624,7 +626,7 @@ int RdpSession::clientContextStart(rdpContext *context)
             return -1;
         }
         break;
-    case RdpHostPreferences::Acceleration::Disabled:
+    case RdpHostSettings::Acceleration::Disabled:
         if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, false)) {
             return -1;
         }
@@ -641,7 +643,7 @@ int RdpSession::clientContextStart(rdpContext *context)
             return -1;
         }
         break;
-    case RdpHostPreferences::Acceleration::Auto:
+    case RdpHostSettings::Acceleration::Auto:
         if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, true)) {
             return -1;
         }
@@ -681,7 +683,7 @@ int RdpSession::clientContextStart(rdpContext *context)
     }
 
     switch (preferences->sound()) {
-    case RdpHostPreferences::Sound::Local:
+    case RdpHostSettings::Sound::Local:
         if (!freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, true)) {
             return -1;
         }
@@ -689,12 +691,12 @@ int RdpSession::clientContextStart(rdpContext *context)
             return -1;
         }
         break;
-    case RdpHostPreferences::Sound::Remote:
+    case RdpHostSettings::Sound::Remote:
         if (!freerdp_settings_set_bool(settings, FreeRDP_RemoteConsoleAudio, true)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::Sound::Disabled:
+    case RdpHostSettings::Sound::Disabled:
         if (!freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, false)) {
             return -1;
         }
@@ -752,32 +754,32 @@ int RdpSession::clientContextStart(rdpContext *context)
     }
 
     switch (preferences->tlsSecLevel()) {
-    case RdpHostPreferences::TlsSecLevel::Bit80:
+    case RdpHostSettings::TlsSecLevel::Bit80:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 1)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::TlsSecLevel::Bit112:
+    case RdpHostSettings::TlsSecLevel::Bit112:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 2)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::TlsSecLevel::Bit128:
+    case RdpHostSettings::TlsSecLevel::Bit128:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 3)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::TlsSecLevel::Bit192:
+    case RdpHostSettings::TlsSecLevel::Bit192:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 4)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::TlsSecLevel::Bit256:
+    case RdpHostSettings::TlsSecLevel::Bit256:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 5)) {
             return -1;
         }
         break;
-    case RdpHostPreferences::TlsSecLevel::Any:
+    case RdpHostSettings::TlsSecLevel::Any:
     default:
         if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 0)) {
             return -1;
@@ -813,12 +815,12 @@ int RdpSession::clientContextStart(rdpContext *context)
     if (preferences->useProxy() && !proxyHostAddress.isEmpty()) {
         int defaultPort = 8080;
         switch (preferences->proxyProtocol()) {
-        case RdpHostPreferences::ProxyProtocol::HTTP:
+        case RdpHostSettings::ProxyProtocol::HTTP:
             if (!freerdp_settings_set_uint32(settings, FreeRDP_ProxyType, PROXY_TYPE_HTTP)) {
                 return -1;
             }
             break;
-        case RdpHostPreferences::ProxyProtocol::SOCKS:
+        case RdpHostSettings::ProxyProtocol::SOCKS:
             if (!freerdp_settings_set_uint32(settings, FreeRDP_ProxyType, PROXY_TYPE_SOCKS)) {
                 return -1;
             }
@@ -872,7 +874,7 @@ int RdpSession::clientContextStart(rdpContext *context)
         }
 
         switch (preferences->gatewayTransportType()) {
-        case RdpHostPreferences::GatewayTransportType::RPC:
+        case RdpHostSettings::GatewayTransportType::RPC:
             if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, false)) {
                 return -1;
             }
@@ -880,7 +882,7 @@ int RdpSession::clientContextStart(rdpContext *context)
                 return -1;
             }
             break;
-        case RdpHostPreferences::GatewayTransportType::HTTP:
+        case RdpHostSettings::GatewayTransportType::HTTP:
             if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, true)) {
                 return -1;
             }
@@ -888,7 +890,7 @@ int RdpSession::clientContextStart(rdpContext *context)
                 return -1;
             }
             break;
-        case RdpHostPreferences::GatewayTransportType::Auto:
+        case RdpHostSettings::GatewayTransportType::Auto:
         default:
             if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, true)) {
                 return -1;
@@ -931,20 +933,20 @@ int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *sessi
 
     UINT32 desktopScaleFactor;
     switch (preferences->desktopScaleFactor()) {
-    case RdpHostPreferences::DesktopScaleFactor::Auto: {
+    case RdpHostSettings::DesktopScaleFactor::Auto: {
         desktopScaleFactor = std::clamp(qRound(outputScale * 100), 100, 500);
     } break;
-    case RdpHostPreferences::DesktopScaleFactor::DoNotScale:
+    case RdpHostSettings::DesktopScaleFactor::DoNotScale:
         desktopScaleFactor = 100;
         break;
-    case RdpHostPreferences::DesktopScaleFactor::Custom:
+    case RdpHostSettings::DesktopScaleFactor::Custom:
         desktopScaleFactor = preferences->desktopScaleFactorCustom();
         break;
     }
 
     UINT32 deviceScaleFactor;
     switch (preferences->deviceScaleFactor()) {
-    case RdpHostPreferences::DeviceScaleFactor::Auto:
+    case RdpHostSettings::DeviceScaleFactor::Auto:
         /* Pick the nearest valid RDP device scale factor (100/140/180) for the output scale. */
         if (outputScale >= 1.6) {
             deviceScaleFactor = 180;
@@ -954,13 +956,13 @@ int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *sessi
             deviceScaleFactor = 100;
         }
         break;
-    case RdpHostPreferences::DeviceScaleFactor::Factor100:
+    case RdpHostSettings::DeviceScaleFactor::Factor100:
         deviceScaleFactor = 100;
         break;
-    case RdpHostPreferences::DeviceScaleFactor::Factor140:
+    case RdpHostSettings::DeviceScaleFactor::Factor140:
         deviceScaleFactor = 140;
         break;
-    case RdpHostPreferences::DeviceScaleFactor::Factor180:
+    case RdpHostSettings::DeviceScaleFactor::Factor180:
         deviceScaleFactor = 180;
         break;
     }
@@ -1022,7 +1024,7 @@ int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *sessi
         return -1;
     }
 
-    if (preferences->resolution() == RdpHostPreferences::Resolution::MatchWindow) {
+    if (preferences->resolution() == RdpHostSettings::Resolution::MatchWindow) {
         if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDisplayControl, true)) {
             return -1;
         }
@@ -1064,21 +1066,21 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
 
         UINT32 desktopScaleFactor;
         switch (preferences->desktopScaleFactor()) {
-        case RdpHostPreferences::DesktopScaleFactor::Auto:
+        case RdpHostSettings::DesktopScaleFactor::Auto:
             /* windows uses 96 dpi as 'default' and the scale factors are in percent. */
             desktopScaleFactor = std::clamp(qRound(localScreen.scale * 100), 100, 500);
             break;
-        case RdpHostPreferences::DesktopScaleFactor::DoNotScale:
+        case RdpHostSettings::DesktopScaleFactor::DoNotScale:
             desktopScaleFactor = 100;
             break;
-        case RdpHostPreferences::DesktopScaleFactor::Custom:
+        case RdpHostSettings::DesktopScaleFactor::Custom:
             desktopScaleFactor = preferences->desktopScaleFactorCustom();
             break;
         }
 
         UINT32 deviceScaleFactor;
         switch (preferences->deviceScaleFactor()) {
-        case RdpHostPreferences::DeviceScaleFactor::Auto:
+        case RdpHostSettings::DeviceScaleFactor::Auto:
             /* Pick the nearest valid RDP device scale factor (100/140/180) for the output scale. */
             if (localScreen.scale >= 1.6) {
                 deviceScaleFactor = 180;
@@ -1088,13 +1090,13 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
                 deviceScaleFactor = 100;
             }
             break;
-        case RdpHostPreferences::DeviceScaleFactor::Factor100:
+        case RdpHostSettings::DeviceScaleFactor::Factor100:
             deviceScaleFactor = 100;
             break;
-        case RdpHostPreferences::DeviceScaleFactor::Factor140:
+        case RdpHostSettings::DeviceScaleFactor::Factor140:
             deviceScaleFactor = 140;
             break;
-        case RdpHostPreferences::DeviceScaleFactor::Factor180:
+        case RdpHostSettings::DeviceScaleFactor::Factor180:
             deviceScaleFactor = 180;
             break;
         }
@@ -1511,7 +1513,7 @@ DWORD RdpSession::waitForCertificateResult()
     return 0;
 }
 
-void RdpSession::setHostPreferences(RdpHostPreferences *preferences)
+void RdpSession::setHostSettings(RdpHostSettings *preferences)
 {
     m_preferences = preferences;
 }
@@ -1542,15 +1544,15 @@ bool RdpSession::start()
 
     const qreal scale = outputScale();
     switch (m_preferences->resolution()) {
-    case RdpHostPreferences::Resolution::MatchScreen: {
+    case RdpHostSettings::Resolution::MatchScreen: {
         if (QScreen *screen = m_view->screen()) {
             const QSize logicalSize = screen->geometry().size();
             m_size = QSize{qRound(logicalSize.width() * scale), qRound(logicalSize.height() * scale)};
         }
         break;
     }
-    case RdpHostPreferences::Resolution::MatchWindow:
-    case RdpHostPreferences::Resolution::FixedWindow: {
+    case RdpHostSettings::Resolution::MatchWindow:
+    case RdpHostSettings::Resolution::FixedWindow: {
         if (QWidget *parent = m_view->parentWidget()) {
             const QSize logicalSize = parent->size();
             m_size = QSize{qRound(logicalSize.width() * scale), qRound(logicalSize.height() * scale)};
@@ -1956,7 +1958,7 @@ bool RdpSession::sendResizeEvent(const QSize newSize)
     // Sending it for a fixed-size or multi-monitor session replaces the
     // negotiated monitor layout with NumMonitors=1. Dynamic resize is only
     // enabled and meaningful for MatchWindow sessions.
-    if (!newSize.isValid() || !m_preferences || m_preferences->resolution() != RdpHostPreferences::Resolution::MatchWindow) {
+    if (!newSize.isValid() || !m_preferences || m_preferences->resolution() != RdpHostSettings::Resolution::MatchWindow) {
         return false;
     }
 

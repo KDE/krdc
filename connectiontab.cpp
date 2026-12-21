@@ -7,7 +7,7 @@
 
 #include "connectiontab.h"
 #include "connectionstatuswidget.h"
-#include "hostpreferences.h"
+#include "hostsettings.h"
 #include "settings.h"
 
 #include <utility>
@@ -26,7 +26,7 @@ ConnectionTab::ConnectionTab(RemoteView *view, const QUrl &url, const RemoteView
 
     bool sshTunnel = false;
 #ifdef USE_SSH_TUNNEL
-    sshTunnel = view->hostPreferences()->useSshTunnel();
+    sshTunnel = view->hostSettings()->useSshTunnel();
 #endif
     m_statusWidget = new ConnectionStatusWidget(url, sshTunnel, this);
     m_statusWidget->setGeometry(rect());

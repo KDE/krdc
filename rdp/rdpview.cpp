@@ -14,6 +14,7 @@
 
 #include <algorithm>
 
+#include <KLocalizedString>
 #include <KMessageDialog>
 #include <KPasswordDialog>
 #include <KShell>
@@ -100,7 +101,7 @@ RdpView::RdpView(QWidget *parent, const QUrl &url, KConfigGroup configGroup, con
         m_port = TCP_PORT_RDP;
     }
 
-    m_hostPreferences = std::make_unique<RdpHostPreferences>(configGroup);
+    m_hostSettings = std::make_unique<RdpHostSettings>(configGroup);
 }
 
 RdpView::~RdpView()
@@ -139,7 +140,7 @@ QSize RdpView::sizeHint() const
     const QSize remoteSize = m_fullscreenMonitorRect.isEmpty() ? m_session->size() : m_fullscreenMonitorRect.size();
 
     // when parent is resized and scaling is enabled, resize the view, preserving aspect ratio
-    if (m_hostPreferences->scaleToSize() && parentWidget()) {
+    if (m_hostSettings->scaleToSize() && parentWidget()) {
         return remoteSize.scaled(parentWidget()->size(), Qt::KeepAspectRatio);
     }
 
@@ -191,7 +192,7 @@ bool RdpView::startConnection()
     m_session = std::shared_ptr<RdpSession>(new RdpSession(this), [](RdpSession *session) {
         session->deleteLater();
     });
-    m_session->setHostPreferences(m_hostPreferences.get());
+    m_session->setHostSettings(m_hostSettings.get());
     m_session->setHost(m_host);
     m_session->setPort(m_port);
     m_session->setUser(m_user);
@@ -202,8 +203,8 @@ bool RdpView::startConnection()
     connect(m_session.get(), &RdpSession::sizeChanged, this, [this]() {
         resize(sizeHint());
         qCDebug(KRDC) << "freerdp resized rdp view" << sizeHint();
-        if (m_hostPreferences->resolution() != RdpHostPreferences::Resolution::MatchWindow
-            && m_hostPreferences->resolution() != RdpHostPreferences::Resolution::FixedWindow) {
+        if (m_hostSettings->resolution() != RdpHostSettings::Resolution::MatchWindow
+            && m_hostSettings->resolution() != RdpHostSettings::Resolution::FixedWindow) {
             Q_EMIT framebufferSizeChanged(width(), height());
         }
     });
@@ -225,7 +226,7 @@ bool RdpView::startConnection()
                 m_savePassword = false;
                 saveWalletPasswordForKey(passwordKey(), m_password);
             }
-            if (m_hostPreferences->resolution() == RdpHostPreferences::Resolution::AllScreens) {
+            if (m_hostSettings->resolution() == RdpHostSettings::Resolution::AllScreens) {
                 QScreen *primaryScreen = nullptr;
                 const auto screens = QGuiApplication::screens();
                 for (const auto &monitor : m_session->monitors()) {
@@ -247,17 +248,17 @@ bool RdpView::startConnection()
             s_refusedGatewayLogins.remove(gatewayPasswordKey());
             if (m_saveGatewayPassword) {
                 m_saveGatewayPassword = false;
-                m_hostPreferences->setGatewayUsername(m_enteredGatewayLogin.user);
-                m_hostPreferences->setGatewayDomain(m_enteredGatewayLogin.domain);
+                m_hostSettings->setGatewayUsername(m_enteredGatewayLogin.user);
+                m_hostSettings->setGatewayDomain(m_enteredGatewayLogin.domain);
                 const QString key = gatewayPasswordKey();
-                const QString previousPassword = m_hostPreferences->gatewayPassword();
+                const QString previousPassword = m_hostSettings->gatewayPassword();
                 saveWalletPasswordForKey(key, m_enteredGatewayLogin.password, [this, key, previousPassword]() {
                     if (m_quitting || m_session->state() != RdpSession::State::Running) {
                         return;
                     }
                     // Preserve any settings edited while the write was pending.
-                    if (gatewayPasswordKey() == key && m_hostPreferences->gatewayPassword() == previousPassword) {
-                        m_hostPreferences->setGatewayPassword(QString());
+                    if (gatewayPasswordKey() == key && m_hostSettings->gatewayPassword() == previousPassword) {
+                        m_hostSettings->setGatewayPassword(QString());
                     }
                 });
             }
@@ -341,11 +342,11 @@ void RdpView::readOutputScaleFactors()
 // Read last, as the gateway can change in the host settings during a read.
 void RdpView::readGatewayPassword()
 {
-    if (!m_hostPreferences->useGateway() || !passwordStorageEnabled()) {
+    if (!m_hostSettings->useGateway() || !passwordStorageEnabled()) {
         startSession();
         return;
     }
-    if (const QString password = m_hostPreferences->gatewayPassword(); !password.isEmpty()) {
+    if (const QString password = m_hostSettings->gatewayPassword(); !password.isEmpty()) {
         m_session->setSavedGatewayPassword(password);
         startSession();
         return;
@@ -401,7 +402,7 @@ void RdpView::askForLogin(bool savedPasswordRejected)
     m_prompt = dialog;
     initializePasswordDialog(*dialog);
     // Without its own user name, the gateway uses this login too.
-    const bool sharedWithGateway = m_hostPreferences->useGateway() && m_hostPreferences->gatewayUsername().isEmpty();
+    const bool sharedWithGateway = m_hostSettings->useGateway() && m_hostSettings->gatewayUsername().isEmpty();
     dialog->setPrompt(sharedWithGateway ? i18nc("@label", "Access to the gateway and this system requires a username and password.")
                                         : i18nc("@label", "Access to this system requires a username and password."));
     dialog->setUsername(m_user);
@@ -454,7 +455,7 @@ QString RdpView::passwordKey() const
 
 QString RdpView::gatewayPasswordKey() const
 {
-    return QStringLiteral("GATEWAY") + passwordKey() + QLatin1Char('/') + m_hostPreferences->gatewayServer();
+    return QStringLiteral("GATEWAY") + passwordKey() + QLatin1Char('/') + m_hostSettings->gatewayServer();
 }
 
 void RdpView::onGatewayAuthRequested(const QString &user, const QString &domain)
@@ -473,7 +474,7 @@ void RdpView::onGatewayAuthRequested(const QString &user, const QString &domain)
     dialog->setAttribute(Qt::WA_DeleteOnClose);
     m_prompt = dialog;
     initializePasswordDialog(*dialog);
-    dialog->setPrompt(i18nc("@label %1 is a server address", "Access to the gateway %1 requires a username and password.", m_hostPreferences->gatewayServer()));
+    dialog->setPrompt(i18nc("@label %1 is a server address", "Access to the gateway %1 requires a username and password.", m_hostSettings->gatewayServer()));
     dialog->setUsername(user);
     dialog->setDomain(domain);
 
@@ -570,7 +571,7 @@ void RdpView::handleError(const unsigned int error)
         report = ConnectionError::create(Stage::Authentication,
                                          m_user.isEmpty() ? QString() : i18nc("@label", "The credentials for “%1” were not accepted.", m_user),
                                          details);
-        if (!m_hostPreferences->gatewayServer().isEmpty()) {
+        if (!m_hostSettings->gatewayServer().isEmpty()) {
             report.steps << i18nc("@info", "Check the RD Gateway credentials in the host settings.");
         }
         if (m_passwordFromWallet) {
@@ -597,10 +598,10 @@ void RdpView::handleError(const unsigned int error)
                                          details);
         report.title = i18nc("@title connection error", "Access denied");
         // The gateway reports a refused login the same way, and its account can be a different one.
-        if (m_hostPreferences->useGateway()) {
+        if (m_hostSettings->useGateway()) {
             report.message = i18nc("@label", "The gateway or the remote computer refused this login.");
         }
-        if (m_hostPreferences->useGateway() && !m_hostPreferences->gatewayUsername().isEmpty()) {
+        if (m_hostSettings->useGateway() && !m_hostSettings->gatewayUsername().isEmpty()) {
             s_refusedGatewayLogins.insert(gatewayPasswordKey());
         }
         report.steps = {
@@ -643,14 +644,14 @@ void RdpView::handleError(const unsigned int error)
         }
         report = ConnectionError::create(Stage::Security, i18nc("@label", "The server and KRDC could not agree on a security protocol."), details);
         // Logging in to a gateway fails with the same error, for example without a domain controller.
-        if (m_hostPreferences->useGateway()) {
+        if (m_hostSettings->useGateway()) {
             report.message = i18nc("@label", "Logging in to the gateway failed, or the server and KRDC could not agree on a security protocol.");
         }
-        if (!m_hostPreferences->authPkgNtlm()) {
+        if (!m_hostSettings->authPkgNtlm()) {
             report.steps.prepend(
                 i18nc("@info", "NTLM is turned off for this host. Turn it on in the host settings unless the domain controller can be reached."));
         }
-        if (m_hostPreferences->tlsSecLevel() != RdpHostPreferences::TlsSecLevel::Any) {
+        if (m_hostSettings->tlsSecLevel() != RdpHostSettings::TlsSecLevel::Any) {
             report.steps.prepend(i18nc("@info", "Set the TLS security level in the host settings to “Any”. The server may not support the level selected."));
         }
 #ifdef FREERDP_ERROR_CONNECT_HYBRID_REQUIRED_BY_SERVER
@@ -672,10 +673,10 @@ void RdpView::handleError(const unsigned int error)
             // opened, then dropped by the server during the handshake
             report = ConnectionError::serverClosedDuringSetup(details);
         }
-        if (!m_hostPreferences->gatewayServer().isEmpty()) {
+        if (!m_hostSettings->gatewayServer().isEmpty()) {
             report.steps << i18nc("@info",
                                   "Check the RD Gateway settings for this host. The gateway “%1” may be unreachable or reject the connection.",
-                                  m_hostPreferences->gatewayServer());
+                                  m_hostSettings->gatewayServer());
         }
         break;
     case FREERDP_ERROR_CONNECT_ACTIVATION_TIMEOUT:
@@ -759,9 +760,9 @@ void RdpView::onLogonError(const QString &error)
     reportError(report);
 }
 
-HostPreferences *RdpView::hostPreferences()
+HostSettings *RdpView::hostSettings()
 {
-    return m_hostPreferences.get();
+    return m_hostSettings.get();
 }
 
 QPixmap RdpView::takeScreenshot()
@@ -890,12 +891,12 @@ QRectF RdpView::remoteCursorRect() const
 
 bool RdpView::scaling() const
 {
-    return m_hostPreferences->scaleToSize();
+    return m_hostSettings->scaleToSize();
 }
 
 void RdpView::enableScaling(bool scale)
 {
-    m_hostPreferences->setScaleToSize(scale);
+    m_hostSettings->setScaleToSize(scale);
     qCDebug(KRDC) << "Scaling changed" << scale;
     resize(sizeHint());
     update();
@@ -922,7 +923,7 @@ qreal RdpView::currentZoom() const
 
 void RdpView::switchFullscreen(bool on)
 {
-    if (m_hostPreferences->resolution() != RdpHostPreferences::Resolution::AllScreens) {
+    if (m_hostSettings->resolution() != RdpHostSettings::Resolution::AllScreens) {
         RemoteView::switchFullscreen(on);
         return;
     }
@@ -955,7 +956,7 @@ void RdpView::setFullscreenMinimized(bool minimized)
     // WindowStateChange for every monitor and those events must not trigger
     // another group restore.
     m_monitorWindowsMinimized = minimized;
-    if (!minimized && m_hostPreferences->resolution() == RdpHostPreferences::Resolution::AllScreens) {
+    if (!minimized && m_hostSettings->resolution() == RdpHostSettings::Resolution::AllScreens) {
         Q_EMIT fullScreenRequested(m_primaryScreen);
     }
     for (QWidget *window : std::as_const(m_monitorWindows)) {
@@ -969,20 +970,20 @@ void RdpView::setFullscreenMinimized(bool minimized)
 
 QSize RdpView::initialSize()
 {
-    switch (m_hostPreferences->resolution()) {
-    case RdpHostPreferences::Resolution::Small:
+    switch (m_hostSettings->resolution()) {
+    case RdpHostSettings::Resolution::Small:
         return QSize{1280, 720};
-    case RdpHostPreferences::Resolution::Medium:
+    case RdpHostSettings::Resolution::Medium:
         return QSize{1600, 900};
-    case RdpHostPreferences::Resolution::Large:
+    case RdpHostSettings::Resolution::Large:
         return QSize{1920, 1080};
-    case RdpHostPreferences::Resolution::MatchScreen:
-    case RdpHostPreferences::Resolution::AllScreens:
+    case RdpHostSettings::Resolution::MatchScreen:
+    case RdpHostSettings::Resolution::AllScreens:
         return window()->windowHandle()->screen()->size();
-    case RdpHostPreferences::Resolution::Custom:
-        return QSize{m_hostPreferences->width(), m_hostPreferences->height()};
-    case RdpHostPreferences::Resolution::MatchWindow:
-    case RdpHostPreferences::Resolution::FixedWindow:
+    case RdpHostSettings::Resolution::Custom:
+        return QSize{m_hostSettings->width(), m_hostSettings->height()};
+    case RdpHostSettings::Resolution::MatchWindow:
+    case RdpHostSettings::Resolution::FixedWindow:
     default:
         return parentWidget()->size() * devicePixelRatio();
     }
@@ -1022,7 +1023,7 @@ void RdpView::paintEvent(QPaintEvent *event)
         if (!sourceRect.isEmpty()) {
             painter.drawImage(rect(), image, sourceRect);
         }
-    } else if (m_hostPreferences->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
+    } else if (m_hostSettings->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
         // Scale while drawing, so only the repainted area is processed
         painter.setRenderHint(QPainter::SmoothPixmapTransform);
         painter.drawImage(QRectF(rect()), image, QRectF(image.rect()));

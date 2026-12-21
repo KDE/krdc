@@ -15,6 +15,8 @@
 
 #include <QHash>
 
+class HostPreferences;
+
 /**
  * Factory to be implemented by any plugin.
  */

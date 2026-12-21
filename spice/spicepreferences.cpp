@@ -42,7 +42,7 @@ SpicePreferences::~SpicePreferences()
 void SpicePreferences::load()
 {
     KCModule::load();
-    applySpiceResolutionToForm(m_ui, SpiceHostPreferences::Resolution(Settings::spiceResolution()));
+    applySpiceResolutionToForm(m_ui, SpiceHostSettings::Resolution(Settings::spiceResolution()));
     updateResolutionState();
 }
 
@@ -57,7 +57,7 @@ void SpicePreferences::save()
 void SpicePreferences::defaults()
 {
     KCModule::defaults();
-    applySpiceResolutionToForm(m_ui, SpiceHostPreferences::Resolution(defaultResolution()));
+    applySpiceResolutionToForm(m_ui, SpiceHostSettings::Resolution(defaultResolution()));
     updateResolutionState();
 }
 

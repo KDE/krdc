@@ -7,38 +7,10 @@
 #ifndef VNCSETTINGSFORM_H
 #define VNCSETTINGSFORM_H
 
-#include "settings.h"
 #include "ui_vncpreferences.h"
 #include "vncquality.h"
 
-#include <KConfigGroup>
-
 #include <QScopedValueRollback>
-
-/**
- * Older versions only saved VNC/Quality without the compression and JPEG keys.
- * Keep the default group's values aligned with a saved preset once.
- */
-inline void migrateVncDefaults()
-{
-    KConfigSkeleton *settings = Settings::self();
-    KConfigGroup group = settings->config()->group(QStringLiteral("VNC"));
-    if (group.readEntry("defaultsMigrated", false)) {
-        return;
-    }
-    group.writeEntry("defaultsMigrated", true);
-    const auto preset = static_cast<VncQualityPreset>(qBound(0, Settings::quality(), int(VncQualityPreset::Custom)));
-    if (group.hasKey("Quality") && preset != VncQualityPreset::Custom && preset != VncQualityPreset::Medium) {
-        const VncQualitySettings values = vncPresetSettings(preset);
-        Settings::setVncCompressLevel(values.compressLevel);
-        Settings::setVncEnableJpeg(values.enableJpeg);
-        Settings::setVncJpegQuality(values.jpegQuality);
-        for (const QString &name : {QStringLiteral("VncCompressLevel"), QStringLiteral("VncEnableJpeg"), QStringLiteral("VncJpegQuality")}) {
-            settings->findItem(name)->writeConfig(settings->config());
-        }
-    }
-    settings->config()->sync();
-}
 
 /**
  * Wires the fields of the VNC settings form so host settings and plugin defaults

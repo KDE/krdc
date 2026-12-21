@@ -11,9 +11,8 @@
 
 TestView::TestView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     : RemoteView(parent)
+    , m_hostSettings(std::make_unique<HostSettings>(configGroup))
 {
-    m_hostPreferences = new TestHostPreferences(configGroup, this);
-
     Q_UNUSED(url);
 }
 
@@ -70,9 +69,9 @@ bool TestView::startConnection()
     return true;
 }
 
-HostPreferences *TestView::hostPreferences()
+HostSettings *TestView::hostSettings()
 {
-    return m_hostPreferences;
+    return m_hostSettings.get();
 }
 
 void TestView::startQuittingConnection()

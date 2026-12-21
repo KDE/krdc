@@ -40,7 +40,7 @@ struct ModifierKey {
     bool synthesized = false;
 };
 
-class HostPreferences;
+class HostSettings;
 class KModifierKeyInfo;
 class KPasswordDialog;
 class QAction;
@@ -314,9 +314,9 @@ public:
     bool isScrollLockEnabled();
 
     /**
-     * Returns the current host preferences of this view.
+     * Returns the settings of this view's host.
      */
-    virtual HostPreferences *hostPreferences() = 0;
+    virtual HostSettings *hostSettings() = 0;
 
     /**
      * Returns the current status of the connection.

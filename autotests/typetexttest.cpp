@@ -26,7 +26,7 @@ public:
         setStatus(Connected);
     }
 
-    HostPreferences *hostPreferences() override
+    HostSettings *hostSettings() override
     {
         return nullptr;
     }

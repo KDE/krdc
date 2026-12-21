@@ -3,6 +3,7 @@ target_compile_definitions(krdc_vncplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_vncplugin PRIVATE
     vnchostpreferences.cpp
+    vnchostsettings.cpp
     vncclientthread.cpp
     vncviewfactory.cpp
     vncview.cpp

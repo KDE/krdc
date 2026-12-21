@@ -93,7 +93,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
         setCursor(QCursor(QPixmap::fromImage(image), hotspot.x(), hotspot.y()));
     });
 
-    m_hostPreferences = new VncHostPreferences(configGroup, this);
+    m_hostSettings = std::make_unique<VncHostSettings>(configGroup);
 }
 
 VncView::~VncView()
@@ -149,14 +149,14 @@ void VncView::updateConfiguration()
 {
     RemoteView::updateConfiguration();
 
-    m_scrollMultiplier = m_hostPreferences->scrollMultiplier();
+    m_scrollMultiplier = m_hostSettings->scrollMultiplier();
 
     if (m_vncThread) {
-        m_vncThread->updateQualitySettings(m_hostPreferences->effectiveQualitySettings());
+        m_vncThread->updateQualitySettings(m_hostSettings->effectiveQualitySettings());
     }
 
     if (m_initDone && parentWidget() && (!window() || !window()->isFullScreen())) {
-        const bool wantScale = m_hostPreferences->windowedScale();
+        const bool wantScale = m_hostSettings->windowedScale();
         if (wantScale != m_scale) {
             enableScaling(wantScale);
             return;
@@ -228,9 +228,9 @@ bool VncView::startConnection()
     }
 
     m_vncThread->setHost(m_host);
-    const VncQualityPreset preset = m_hostPreferences->qualityPreset();
-    m_vncThread->setQualitySettings(m_hostPreferences->resolvedColorDepth(), m_hostPreferences->effectiveQualitySettings());
-    m_scrollMultiplier = m_hostPreferences->scrollMultiplier();
+    const VncQualityPreset preset = m_hostSettings->qualityPreset();
+    m_vncThread->setQualitySettings(m_hostSettings->resolvedColorDepth(), m_hostSettings->effectiveQualitySettings());
+    m_scrollMultiplier = m_hostSettings->scrollMultiplier();
 
     // set local cursor on by default because low quality mostly means slow internet connection
     if (preset == VncQualityPreset::Low) {
@@ -409,9 +409,9 @@ void VncView::outputErrorMessage(VncClientThread::FailureReason reason, const QS
     startQuitting();
 }
 
-HostPreferences *VncView::hostPreferences()
+HostSettings *VncView::hostSettings()
 {
-    return m_hostPreferences;
+    return m_hostSettings.get();
 }
 
 bool VncView::updateFramebufferSize()
@@ -723,7 +723,7 @@ bool VncView::typeCharacter(char32_t character)
 
 void VncView::handleLocalClipboardChanged(const QMimeData *data)
 {
-    if (m_hostPreferences->dontCopyPasswords()) {
+    if (m_hostSettings->dontCopyPasswords()) {
         if (data->hasFormat(QLatin1String("x-kde-passwordManagerHint"))) {
             qCDebug(KRDC) << "VncView::clipboardDataChanged data hasFormat x-kde-passwordManagerHint -- ignoring";
             return;

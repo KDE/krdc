@@ -30,10 +30,7 @@ RemoteView *TestViewFactory::createView(QWidget *parent, const QUrl &url, KConfi
 
 HostPreferences *TestViewFactory::createHostPreferences(KConfigGroup configGroup, QWidget *parent)
 {
-    Q_UNUSED(configGroup);
-    Q_UNUSED(parent);
-
-    return nullptr;
+    return new TestHostPreferences(configGroup, parent);
 }
 
 QString TestViewFactory::scheme() const

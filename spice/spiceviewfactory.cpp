@@ -5,6 +5,7 @@
 */
 
 #include "spiceviewfactory.h"
+#include "spicehostpreferences.h"
 
 #include <KMessageBox>
 #include <KPluginFactory>

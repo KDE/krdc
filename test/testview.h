@@ -8,11 +8,12 @@
 #define TESTVIEW_H
 
 #include "hostpreferences.h"
+#include "hostsettings.h"
 #include "remoteview.h"
 
 #include <KConfigGroup>
 
-class TestHostPreferences;
+#include <memory>
 
 class TestView : public RemoteView
 {
@@ -25,7 +26,7 @@ public:
     QSize sizeHint() const override;
 
     bool isQuitting() const override;
-    HostPreferences *hostPreferences() override;
+    HostSettings *hostSettings() override;
 
 protected:
     bool startConnection() override;
@@ -37,7 +38,7 @@ protected:
     void handleLocalClipboardChanged(const QMimeData *data) override;
 
 private:
-    TestHostPreferences *m_hostPreferences;
+    std::unique_ptr<HostSettings> m_hostSettings;
 
 private Q_SLOTS:
     void asyncConnect();
@@ -48,15 +49,23 @@ class TestHostPreferences : public HostPreferences
     Q_OBJECT
 public:
     explicit TestHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr)
-        : HostPreferences(configGroup, parent)
+        : HostPreferences(parent)
+        , m_settings(configGroup)
     {
     }
 
 protected:
+    HostSettings &settings() override
+    {
+        return m_settings;
+    }
     QWidget *createProtocolSpecificConfigPage(QWidget *) override
     {
         return nullptr;
     };
+
+private:
+    HostSettings m_settings;
 };
 
 #endif // TESTVIEW_H

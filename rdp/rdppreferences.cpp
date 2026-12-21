@@ -54,7 +54,7 @@ void RdpPreferences::load()
 {
     KCModule::load();
     RdpKeyboard::setCurrentLayout(m_ui.kcfg_KeyboardLayout, Settings::keyboardLayout());
-    applyResolutionToForm(m_ui, RdpHostPreferences::Resolution(Settings::resolution()));
+    applyResolutionToForm(m_ui, RdpHostSettings::Resolution(Settings::resolution()));
     updateUnmanagedState();
 }
 
@@ -71,7 +71,7 @@ void RdpPreferences::defaults()
 {
     KCModule::defaults();
     RdpKeyboard::setCurrentLayout(m_ui.kcfg_KeyboardLayout, defaultKeyboardLayout());
-    applyResolutionToForm(m_ui, RdpHostPreferences::Resolution(defaultResolution()));
+    applyResolutionToForm(m_ui, RdpHostSettings::Resolution(defaultResolution()));
     updateUnmanagedState();
 }
 

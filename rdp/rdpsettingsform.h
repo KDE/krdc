@@ -7,37 +7,33 @@
 #ifndef RDPSETTINGSFORM_H
 #define RDPSETTINGSFORM_H
 
-#include "rdphostpreferences.h"
-#include "settings.h"
+#include "rdphostsettings.h"
 #include "settingsform.h"
 #include "ui_rdppreferences.h"
 
-#include <KConfigGroup>
-
 #include <QStyle>
-#include <QUrl>
 
 #include <algorithm>
 #include <array>
 
-inline constexpr std::array<RdpHostPreferences::Resolution, 6> fixedResolutionItems = {
-    RdpHostPreferences::Resolution::Small,
-    RdpHostPreferences::Resolution::Medium,
-    RdpHostPreferences::Resolution::Large,
-    RdpHostPreferences::Resolution::FixedWindow,
-    RdpHostPreferences::Resolution::MatchScreen,
-    RdpHostPreferences::Resolution::Custom,
+inline constexpr std::array<RdpHostSettings::Resolution, 6> fixedResolutionItems = {
+    RdpHostSettings::Resolution::Small,
+    RdpHostSettings::Resolution::Medium,
+    RdpHostSettings::Resolution::Large,
+    RdpHostSettings::Resolution::FixedWindow,
+    RdpHostSettings::Resolution::MatchScreen,
+    RdpHostSettings::Resolution::Custom,
 };
 inline constexpr int defaultFixedResolutionIndex = 3;
-static_assert(fixedResolutionItems[defaultFixedResolutionIndex] == RdpHostPreferences::Resolution::FixedWindow);
+static_assert(fixedResolutionItems[defaultFixedResolutionIndex] == RdpHostSettings::Resolution::FixedWindow);
 
-inline void applyResolutionToForm(const Ui::RdpPreferences &ui, RdpHostPreferences::Resolution resolution)
+inline void applyResolutionToForm(const Ui::RdpPreferences &ui, RdpHostSettings::Resolution resolution)
 {
     switch (resolution) {
-    case RdpHostPreferences::Resolution::MatchWindow:
+    case RdpHostSettings::Resolution::MatchWindow:
         ui.dynamicResolutionRadio->setChecked(true);
         break;
-    case RdpHostPreferences::Resolution::AllScreens:
+    case RdpHostSettings::Resolution::AllScreens:
         ui.allScreensRadio->setChecked(true);
         break;
     default: {
@@ -50,49 +46,16 @@ inline void applyResolutionToForm(const Ui::RdpPreferences &ui, RdpHostPreferenc
     }
 }
 
-inline RdpHostPreferences::Resolution resolutionFromForm(const Ui::RdpPreferences &ui)
+inline RdpHostSettings::Resolution resolutionFromForm(const Ui::RdpPreferences &ui)
 {
     if (ui.dynamicResolutionRadio->isChecked()) {
-        return RdpHostPreferences::Resolution::MatchWindow;
+        return RdpHostSettings::Resolution::MatchWindow;
     }
     if (ui.allScreensRadio->isChecked()) {
-        return RdpHostPreferences::Resolution::AllScreens;
+        return RdpHostSettings::Resolution::AllScreens;
     }
     const int index = qBound(0, ui.fixedResolutionCombo->currentIndex(), int(fixedResolutionItems.size()) - 1);
     return fixedResolutionItems.at(index);
-}
-
-/**
- * The settings page of older versions saved the shared folder as a URL, which FreeRDP does not
- * accept. Returns the folder that @p stored stands for.
- */
-inline QString migratedShareMedia(const QString &stored)
-{
-    const QUrl url(stored);
-    return url.isLocalFile() ? url.toLocalFile() : stored;
-}
-
-/**
- * Before UseGateway and UseProxy, a route was used whenever its server was set, and the shared
- * folder needs migratedShareMedia(). The default settings drop a value left at its default, so
- * the group is marked once it is migrated. Only the migrated settings are written, so that other
- * settings that are changed but not saved yet stay unsaved.
- */
-inline void migrateRdpDefaults()
-{
-    KConfigSkeleton *settings = Settings::self();
-    KConfigGroup group = settings->config()->group(QStringLiteral("RDP"));
-    if (group.readEntry("defaultsMigrated", false)) {
-        return;
-    }
-    group.writeEntry("defaultsMigrated", true);
-    Settings::setUseGateway(!Settings::gatewayServer().isEmpty());
-    Settings::setUseProxy(!Settings::proxyHost().isEmpty());
-    Settings::setShareMedia(migratedShareMedia(Settings::shareMedia()));
-    for (const QString &name : {QStringLiteral("UseGateway"), QStringLiteral("UseProxy"), QStringLiteral("ShareMedia")}) {
-        settings->findItem(name)->writeConfig(settings->config());
-    }
-    settings->config()->sync();
 }
 
 /**
@@ -110,7 +73,7 @@ inline void setupRdpSettingsForm(const Ui::RdpPreferences &ui)
     const auto updateDisplayMode = [ui]() {
         const bool isFixed = ui.fixedResolutionRadio->isChecked();
         ui.fixedResolutionOptions->setVisible(isFixed);
-        ui.customResolution->setVisible(resolutionFromForm(ui) == RdpHostPreferences::Resolution::Custom);
+        ui.customResolution->setVisible(resolutionFromForm(ui) == RdpHostSettings::Resolution::Custom);
         if (isFixed) {
             if (QWidget *dialog = ui.fixedResolutionOptions->window(); dialog && dialog->isVisible()) {
                 if (QLayout *layout = dialog->layout()) {
@@ -129,7 +92,7 @@ inline void setupRdpSettingsForm(const Ui::RdpPreferences &ui)
 
     QWidget *customScaleFactor = ui.kcfg_DesktopScaleFactorCustom;
     const auto updateScaleFactor = [customScaleFactor](int index) {
-        customScaleFactor->setVisible(index == int(RdpHostPreferences::DesktopScaleFactor::Custom));
+        customScaleFactor->setVisible(index == int(RdpHostSettings::DesktopScaleFactor::Custom));
     };
     updateScaleFactor(ui.kcfg_DesktopScaleFactor->currentIndex());
     QObject::connect(ui.kcfg_DesktopScaleFactor, &QComboBox::currentIndexChanged, customScaleFactor, updateScaleFactor);
@@ -137,7 +100,7 @@ inline void setupRdpSettingsForm(const Ui::RdpPreferences &ui)
     // The accelerated graphics modes only work with 32-bit color.
     QComboBox *colorDepth = ui.kcfg_ColorDepth;
     const auto updateColorDepth = [colorDepth](int index) {
-        const bool selectable = index == int(RdpHostPreferences::Acceleration::Disabled);
+        const bool selectable = index == int(RdpHostSettings::Acceleration::Disabled);
         colorDepth->setEnabled(selectable);
         if (!selectable) {
             colorDepth->setCurrentIndex(0);

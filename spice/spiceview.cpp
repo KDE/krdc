@@ -42,7 +42,7 @@ SpiceView::SpiceView(QWidget *parent, const QUrl &url, KConfigGroup configGroup,
     , m_inputsChannel(nullptr)
     , m_playbackChannel(nullptr)
     , m_resizeTimer(new QTimer(this))
-    , m_resolution(SpiceHostPreferences::Resolution::MatchWindow)
+    , m_resolution(SpiceHostSettings::Resolution::MatchWindow)
     , m_enableAudio(false)
     , m_enableMicrophone(false)
     , m_firstMonitorConfig(true)
@@ -56,7 +56,6 @@ SpiceView::SpiceView(QWidget *parent, const QUrl &url, KConfigGroup configGroup,
     , m_verticalFactor(1.0)
     , m_buttonMask(0)
     , m_serverMouseMode(false)
-    , m_hostPreferences(nullptr)
 {
     m_url = url;
     m_host = url.host();
@@ -66,7 +65,7 @@ SpiceView::SpiceView(QWidget *parent, const QUrl &url, KConfigGroup configGroup,
         m_port = m_fileConnection->tlsPort > 0 ? m_fileConnection->tlsPort : m_fileConnection->port;
     }
 
-    m_hostPreferences = new SpiceHostPreferences(configGroup, this);
+    m_hostSettings = std::make_unique<SpiceHostSettings>(configGroup);
 
     setAttribute(Qt::WA_OpaquePaintEvent);
     setMouseTracking(true);
@@ -114,15 +113,15 @@ bool SpiceView::startConnection()
     // Wire audio to the system backend (GStreamer/PulseAudio via spice-client-glib).
     // spice_audio_get() is a session-scoped singleton; it registers itself on the
     // session and is freed automatically when the session is unreffed.
-    m_enableAudio = m_hostPreferences->enableAudio();
-    m_enableMicrophone = m_hostPreferences->enableMicrophone();
+    m_enableAudio = m_hostSettings->enableAudio();
+    m_enableMicrophone = m_hostSettings->enableMicrophone();
     g_object_set(m_spiceSession, "enable-audio", gboolean(m_enableAudio || m_enableMicrophone), nullptr);
     if (m_enableAudio || m_enableMicrophone) {
         if (!spice_audio_get(m_spiceSession, nullptr))
             qCWarning(KRDC) << "SpiceView: could not initialize the audio backend";
     }
 
-    if (const int compression = m_hostPreferences->imageCompression()) {
+    if (const int compression = m_hostSettings->imageCompression()) {
         g_object_set(m_spiceSession, "preferred-compression", compression, nullptr);
     }
 
@@ -175,33 +174,33 @@ void SpiceView::applyFileConnection()
 
 void SpiceView::applyResolutionSetting()
 {
-    const SpiceHostPreferences::Resolution resolution = m_hostPreferences->resolution();
+    const SpiceHostSettings::Resolution resolution = m_hostSettings->resolution();
     switch (resolution) {
-    case SpiceHostPreferences::Resolution::Small:
+    case SpiceHostSettings::Resolution::Small:
         m_fixedSize = QSize(1280, 720);
         break;
-    case SpiceHostPreferences::Resolution::Medium:
+    case SpiceHostSettings::Resolution::Medium:
         m_fixedSize = QSize(1600, 900);
         break;
-    case SpiceHostPreferences::Resolution::Large:
+    case SpiceHostSettings::Resolution::Large:
         m_fixedSize = QSize(1920, 1080);
         break;
-    case SpiceHostPreferences::Resolution::MatchScreen: {
+    case SpiceHostSettings::Resolution::MatchScreen: {
         const QWindow *windowHandle = window()->windowHandle();
         const QScreen *screen = windowHandle ? windowHandle->screen() : qGuiApp->primaryScreen();
         m_fixedSize = screen->size() * screen->devicePixelRatio();
         break;
     }
-    case SpiceHostPreferences::Resolution::Custom:
-        m_fixedSize = QSize(m_hostPreferences->width(), m_hostPreferences->height());
+    case SpiceHostSettings::Resolution::Custom:
+        m_fixedSize = QSize(m_hostSettings->width(), m_hostSettings->height());
         break;
-    case SpiceHostPreferences::Resolution::FixedWindow:
+    case SpiceHostSettings::Resolution::FixedWindow:
         // The window size is taken when this resolution is chosen, not on later resizes.
         if (m_resolution != resolution || !m_fixedSize.isValid()) {
             m_fixedSize = parentWidget() ? parentWidget()->size() * devicePixelRatioF() : QSize();
         }
         break;
-    case SpiceHostPreferences::Resolution::MatchWindow:
+    case SpiceHostSettings::Resolution::MatchWindow:
         m_fixedSize = QSize();
         break;
     }
@@ -287,9 +286,9 @@ bool SpiceView::supportsClipboardSharing() const
     return true;
 }
 
-HostPreferences *SpiceView::hostPreferences()
+HostSettings *SpiceView::hostSettings()
 {
-    return m_hostPreferences;
+    return m_hostSettings.get();
 }
 
 void SpiceView::enableScaling(bool scale)
@@ -390,8 +389,8 @@ void SpiceView::updateConfiguration()
         return;
     }
 
-    if (!window()->isFullScreen() && m_hostPreferences->windowedScale() != m_scale) {
-        enableScaling(m_hostPreferences->windowedScale());
+    if (!window()->isFullScreen() && m_hostSettings->windowedScale() != m_scale) {
+        enableScaling(m_hostSettings->windowedScale());
     }
 
     applyResolutionSetting();

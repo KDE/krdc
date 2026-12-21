@@ -6,6 +6,7 @@
 */
 
 #include "hostpreferences.h"
+#include "hostsettings.h"
 #include "krdc_debug.h"
 #include "settings.h"
 #include "settingsform.h"
@@ -124,9 +125,8 @@ bool isHiddenOnPage(const QWidget *widget, const QWidget *root)
 }
 }
 
-HostPreferences::HostPreferences(KConfigGroup configGroup, QObject *parent)
+HostPreferences::HostPreferences(QObject *parent)
     : QObject(parent)
-    , HostSettings(configGroup)
 #ifdef USE_SSH_TUNNEL
     , sshTunnelWidget(nullptr)
 #endif
@@ -148,24 +148,24 @@ void HostPreferences::acceptConfig()
 {
 #ifdef USE_SSH_TUNNEL
     if (sshTunnelWidget) {
-        setUseSshTunnel(sshTunnelWidget->useSshTunnel());
-        setUseSshTunnelLoopback(sshTunnelWidget->useSshTunnelLoopback());
-        setSshTunnelPort(sshTunnelWidget->sshTunnelPort());
-        setSshTunnelUserName(sshTunnelWidget->sshTunnelUserName());
+        settings().setUseSshTunnel(sshTunnelWidget->useSshTunnel());
+        settings().setUseSshTunnelLoopback(sshTunnelWidget->useSshTunnelLoopback());
+        settings().setSshTunnelPort(sshTunnelWidget->sshTunnelPort());
+        settings().setSshTunnelUserName(sshTunnelWidget->sshTunnelUserName());
     }
 #endif
 
-    setShowConfigAgain(showAgainCheckBox->isChecked());
+    settings().setShowConfigAgain(showAgainCheckBox->isChecked());
     // Unchanged, the host keeps following the global setting.
-    if (autoReconnectCheckBox && autoReconnectCheckBox->isChecked() != autoReconnect(m_configGroup)) {
-        setAutoReconnect(m_configGroup, autoReconnectCheckBox->isChecked());
+    if (autoReconnectCheckBox && autoReconnectCheckBox->isChecked() != HostSettings::autoReconnect(settings().configGroup())) {
+        HostSettings::setAutoReconnect(settings().configGroup(), autoReconnectCheckBox->isChecked());
     }
 }
 
 bool HostPreferences::showDialogIfNeeded(QWidget *parent)
 {
-    if (hostConfigured()) {
-        if (showConfigAgain()) {
+    if (settings().hostConfigured()) {
+        if (settings().showConfigAgain()) {
             qCDebug(KRDC) << "Show config dialog again";
             return execDialog(parent, true);
         } else
@@ -288,7 +288,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     const QPointer<QWidget> previousFocus = QApplication::focusWidget();
     auto *dialog = new QDialog(parent);
     if (beforeConnecting) {
-        dialog->setWindowTitle(i18nc("@title:window %1 is a host name", "Connect to %1", hostDisplayName(m_configGroup.name())));
+        dialog->setWindowTitle(i18nc("@title:window %1 is a host name", "Connect to %1", hostDisplayName(settings().configGroup().name())));
     } else {
         dialog->setWindowTitle(i18n("Host Configuration"));
     }
@@ -355,7 +355,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
             updateAcceptButton();
         } else {
             // Without a name, the connection is listed by its address.
-            connectionNameLineEdit->setPlaceholderText(m_configGroup.name());
+            connectionNameLineEdit->setPlaceholderText(settings().configGroup().name());
         }
     }
 
@@ -367,10 +367,10 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
 
 #ifdef USE_SSH_TUNNEL
     sshTunnelWidget = new SshTunnelWidget;
-    sshTunnelWidget->setUseSshTunnel(useSshTunnel());
-    sshTunnelWidget->setUseSshTunnelLoopback(useSshTunnelLoopback());
-    sshTunnelWidget->setSshTunnelPort(sshTunnelPort());
-    sshTunnelWidget->setSshTunnelUserName(sshTunnelUserName());
+    sshTunnelWidget->setUseSshTunnel(settings().useSshTunnel());
+    sshTunnelWidget->setUseSshTunnelLoopback(settings().useSshTunnelLoopback());
+    sshTunnelWidget->setSshTunnelPort(settings().sshTunnelPort());
+    sshTunnelWidget->setSshTunnelUserName(settings().sshTunnelUserName());
     QWidget *widget = createProtocolSpecificConfigPage(sshTunnelWidget);
     if (!widget) {
         delete sshTunnelWidget;
@@ -392,7 +392,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     autoReconnectCheckBox->setToolTip(i18nc("@info:tooltip",
                                             "When the connection to this host is lost or the remote computer restarts, keep trying to connect again "
                                             "until it is back. Without a change here, this follows the global setting."));
-    autoReconnectCheckBox->setChecked(autoReconnect(m_configGroup));
+    autoReconnectCheckBox->setChecked(HostSettings::autoReconnect(settings().configGroup()));
     addLiveSetting(autoReconnectCheckBox);
     auto *autoReconnectLayout = new QFormLayout;
     autoReconnectLayout->addRow(new QWidget(allSettings), autoReconnectCheckBox);
@@ -405,7 +405,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
 
     showAgainCheckBox = new QCheckBox(body);
     showAgainCheckBox->setText(i18n("Sho&w this dialog again for this host"));
-    showAgainCheckBox->setChecked(showConfigAgain());
+    showAgainCheckBox->setChecked(settings().showConfigAgain());
 
     // The empty label keeps the options in the field column.
     auto *optionsLayout = new QFormLayout;

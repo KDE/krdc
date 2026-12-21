@@ -9,10 +9,12 @@
 
 #include "remoteview.h"
 #include "vncclientthread.h"
-#include "vnchostpreferences.h"
+#include "vnchostsettings.h"
 
 #include <QHash>
 #include <QPointer>
+
+#include <memory>
 
 class KPasswordDialog;
 
@@ -38,7 +40,7 @@ public:
     bool supportsClipboardSharing() const override;
     qreal currentZoom() const override;
 
-    HostPreferences *hostPreferences() override;
+    HostSettings *hostSettings() override;
 
     void showLocalCursor(LocalCursorState state) override;
     void enableScaling(bool scale) override;
@@ -83,7 +85,7 @@ private:
     int m_wheelRemainderV;
     int m_wheelRemainderH;
     int m_scrollMultiplier;
-    VncHostPreferences *m_hostPreferences;
+    std::unique_ptr<VncHostSettings> m_hostSettings;
     bool m_forceLocalCursor;
     bool m_hasRemoteCursor = false;
     struct PressedKey {

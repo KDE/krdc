@@ -45,7 +45,7 @@
 #include <KLazyLocalizedString>
 #include <KLocalizedString>
 
-#include "hostpreferences.h"
+#include "hostsettings.h"
 
 struct HostKey {
     // X11 keysym from nativeVirtualKey(). Qt::Key can't tell left from right.
@@ -478,7 +478,7 @@ int RemoteView::port() const
 bool RemoteView::start()
 {
 #ifdef USE_SSH_TUNNEL
-    HostPreferences *prefs = hostPreferences();
+    const HostSettings *prefs = hostSettings();
     if (prefs->useSshTunnel()) {
         Q_ASSERT(!m_sshTunnelThread);
 
@@ -634,7 +634,7 @@ bool RemoteView::passwordStorageEnabled() const
 
 void RemoteView::initializePasswordDialog(KPasswordDialog &dialog)
 {
-    dialog.setKeepPassword(passwordStorageEnabled() && hostPreferences()->walletSupport());
+    dialog.setKeepPassword(passwordStorageEnabled() && hostSettings()->walletSupport());
 }
 
 bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
@@ -643,7 +643,7 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
     if (!passwordStorageEnabled()) {
         return false;
     }
-    hostPreferences()->setWalletSupport(dialog.keepPassword());
+    hostSettings()->setWalletSupport(dialog.keepPassword());
     return dialog.keepPassword();
 }
 
@@ -932,7 +932,7 @@ void RemoteView::localClipboardChanged()
         return;
     }
 
-    if (!hostPreferences()->clipboardSharing()) {
+    if (!hostSettings()->clipboardSharing()) {
         return;
     }
 
@@ -988,7 +988,7 @@ void RemoteView::remoteClipboardChanged(QMimeData *data)
         return;
     }
 
-    if (!hostPreferences()->clipboardSharing() || m_viewOnly) {
+    if (!hostSettings()->clipboardSharing() || m_viewOnly) {
         delete data;
         return;
     }
@@ -1146,7 +1146,7 @@ void RemoteView::sshErrorMessage(const QString &message, SshTunnelThread::Failur
 {
     qCritical(KRDC) << failure << message;
 
-    HostPreferences *prefs = hostPreferences();
+    const HostSettings *prefs = hostSettings();
     const QString sshPort = QString::number(prefs->sshTunnelPort());
     ConnectionError error =
         ConnectionError::create(ConnectionError::Stage::SshTunnel, i18nc("@label", "The SSH tunnel on port %1 could not be set up.", sshPort), message);

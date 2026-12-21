@@ -31,7 +31,7 @@ class RdpGraphics;
 class RdpRemovableDrives;
 class RdpSession;
 class RdpView;
-class RdpHostPreferences;
+class RdpHostSettings;
 class QMimeData;
 
 struct RdpContext {
@@ -132,7 +132,7 @@ public:
     /** Answers onVerifyCertificate() or onVerifyChangedCertificate(). */
     void provideCertificateResult(CertificateResult result);
 
-    void setHostPreferences(RdpHostPreferences *preferences);
+    void setHostSettings(RdpHostSettings *preferences);
 
     QSize size() const;
     void setSize(QSize size);
@@ -308,7 +308,7 @@ private:
     std::atomic_bool m_errorEmitted = false;
 
     // Owned by the view, so only for the GUI thread too.
-    RdpHostPreferences *m_preferences = nullptr;
+    RdpHostSettings *m_preferences = nullptr;
     QVector<MonitorGeometry> m_monitors;
     QHash<QString, qreal> m_outputScaleFactors;
 };

@@ -25,7 +25,7 @@
 #include <chrono>
 #include <memory>
 
-// Stored value of RdpHostPreferences::Resolution::Custom
+// Stored value of RdpHostSettings::Resolution::Custom
 static constexpr int CustomResolution = 5;
 static constexpr QSize RemoteSize{1000, 500};
 static constexpr QSize ScaledViewSize{700, 350};

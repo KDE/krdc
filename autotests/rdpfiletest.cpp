@@ -154,7 +154,7 @@ void RdpFileTest::importFileSettings_data()
     QTest::addColumn<QByteArray>("content");
     QTest::addColumn<ConfigEntries>("expected");
 
-    // Stored ints for RdpHostPreferences::Resolution (MatchScreen=4, Custom=5, AllScreens=6) and Sound (Local=0, Remote=1, Disabled=2).
+    // Stored ints for RdpHostSettings::Resolution (MatchScreen=4, Custom=5, AllScreens=6) and Sound (Local=0, Remote=1, Disabled=2).
     QTest::newRow("full screen across all monitors") << QByteArray("screen mode id:i:2\nuse multimon:i:1\ndesktopwidth:i:1440\ndesktopheight:i:900\n")
                                                      << ConfigEntries{{QStringLiteral("resolution"), QStringLiteral("6")}};
     QTest::newRow("windowed overrides multimon") << QByteArray("screen mode id:i:1\nuse multimon:i:1\ndesktopwidth:i:9999\ndesktopheight:i:900\n")

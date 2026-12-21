@@ -12,7 +12,7 @@
 #include "rdpsession.h"
 #include "remoteview.h"
 
-#include "rdphostpreferences.h"
+#include "rdphostsettings.h"
 
 #include <QCursor>
 #include <QDialog>
@@ -50,7 +50,7 @@ public:
 
     bool isQuitting() const override; // are we currently closing the connection?
 
-    HostPreferences *hostPreferences() override;
+    HostSettings *hostSettings() override;
 
     bool supportsScaling() const override;
     bool supportsLocalCursor() const override;
@@ -128,7 +128,7 @@ private:
     //
     bool m_quitting = false;
 
-    std::unique_ptr<RdpHostPreferences> m_hostPreferences;
+    std::unique_ptr<RdpHostSettings> m_hostSettings;
     std::shared_ptr<RdpSession> m_session;
 
     // The scan code sent for each key held down by its own scan code, 0 if none was sent

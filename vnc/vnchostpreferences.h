@@ -8,7 +8,7 @@
 #define VNCHOSTPREFERENCES_H
 
 #include "hostpreferences.h"
-#include "vncquality.h"
+#include "vnchostsettings.h"
 #include "vncsettingsform.h"
 
 class VncHostPreferences : public HostPreferences
@@ -19,38 +19,13 @@ public:
     explicit VncHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
     ~VncHostPreferences() override;
 
-    bool windowedScale() const override;
-
-    void setQualityPreset(VncQualityPreset preset);
-    VncQualityPreset qualityPreset() const;
-
-    void setColorDepth(VncColorDepth colorDepth);
-    VncColorDepth colorDepth() const;
-    VncColorDepth resolvedColorDepth() const;
-
-    void setCompressLevel(int level);
-    int compressLevel() const;
-
-    void setEnableJpeg(bool enable);
-    bool enableJpeg() const;
-
-    void setJpegQuality(int quality);
-    int jpegQuality() const;
-
-    VncQualitySettings effectiveQualitySettings() const;
-
-    bool dontCopyPasswords() const;
-    void setDontCopyPasswords(bool dontCopyPasswords);
-
-    int scrollMultiplier() const;
-    void setScrollMultiplier(int multiplier);
-
 protected:
+    HostSettings &settings() override;
+    QWidget *createProtocolSpecificConfigPage(QWidget *sshTunnelWidget) override;
     void acceptConfig() override;
 
-    QWidget *createProtocolSpecificConfigPage(QWidget *sshTunnelWidget) override;
-
 private:
+    VncHostSettings m_settings;
     VncSettingsForm m_form;
 };
 

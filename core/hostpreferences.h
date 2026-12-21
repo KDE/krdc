@@ -8,7 +8,6 @@
 #ifndef HOSTPREFERENCES_H
 #define HOSTPREFERENCES_H
 
-#include "hostsettings.h"
 #include "krdccore_export.h"
 #include "remoteview.h"
 
@@ -16,6 +15,7 @@
 
 #include <functional>
 
+class HostSettings;
 class KMessageWidget;
 class QCheckBox;
 class QLineEdit;
@@ -25,7 +25,7 @@ class QWidget;
 class SshTunnelWidget;
 #endif
 
-class KRDCCORE_EXPORT HostPreferences : public QObject, public HostSettings
+class KRDCCORE_EXPORT HostPreferences : public QObject
 {
     Q_OBJECT
 
@@ -53,7 +53,10 @@ public:
     QUrl connectionUrl() const;
 
 protected:
-    HostPreferences(KConfigGroup configGroup, QObject *parent);
+    explicit HostPreferences(QObject *parent);
+
+    /** The settings that the dialog shows and saves. */
+    virtual HostSettings &settings() = 0;
 
     virtual QWidget *createProtocolSpecificConfigPage(QWidget *sshTunnelWidget) = 0;
 

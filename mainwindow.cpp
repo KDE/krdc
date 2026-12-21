@@ -14,6 +14,7 @@
 #include "connectiontab.h"
 #include "floatingtoolbar.h"
 #include "hostpreferences.h"
+#include "hostsettings.h"
 #include "krdc_debug.h"
 #include "overlaymessage.h"
 #include "remotedesktopsmodel.h"
@@ -748,7 +749,8 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     const bool fromFile = connectionFile.url.isValid();
     const bool newHostFromFile = fromFile && !configGroup.exists();
 
-    if (RemoteViewFactory *factory = factoryFor(url)) {
+    RemoteViewFactory *factory = factoryFor(url);
+    if (factory) {
         if (fromFile && !factory->importFileSettings(connectionFile.settings, configGroup, this, replacementTarget != nullptr)) {
             return false;
         }
@@ -758,8 +760,8 @@ bool MainWindow::openConnection(const QUrl &newUrl,
 
     if (!view) {
         QStringList schemes;
-        for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-            schemes << factory->scheme();
+        for (RemoteViewFactory *installedFactory : std::as_const(m_remoteViewFactories)) {
+            schemes << installedFactory->scheme();
         }
         KMessageBox::error(this,
                            i18n("No installed plugin can handle the “%1” protocol.\nSupported protocols: %2", url.scheme(), schemes.join(QStringLiteral(", "))),
@@ -768,14 +770,20 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     }
 
     // Configure the view
-    HostPreferences *prefs = view->hostPreferences();
-    prefs->setConnectionName(tabName);
-    if (promptForSettings && !prefs->showDialogIfNeeded(this)) {
-        if (newHostFromFile) {
-            configGroup.deleteGroup();
+    QString name = tabName;
+    if (promptForSettings) {
+        const std::unique_ptr<HostPreferences> prefs(factory->createHostPreferences(configGroup, this));
+        if (prefs) {
+            prefs->setConnectionName(tabName);
+            if (!prefs->showDialogIfNeeded(this)) {
+                if (newHostFromFile) {
+                    configGroup.deleteGroup();
+                }
+                view->deleteLater();
+                return false;
+            }
+            name = prefs->connectionName();
         }
-        view->deleteLater();
-        return false;
     }
 
     if (replacedTab && m_tabWidget->indexOf(replacementTarget) < 0) {
@@ -785,20 +793,20 @@ bool MainWindow::openConnection(const QUrl &newUrl,
 
     // The settings dialog may have named the connection; only its history entry follows, the
     // user's own bookmarks keep their names.
-    const QString name = prefs->connectionName();
     if (name != tabName) {
         m_bookmarkManager->renameHistoryBookmark(url, name);
     }
 
-    view->showLocalCursor(prefs->showLocalCursor() ? RemoteView::CursorOn : RemoteView::CursorOff);
-    view->setViewOnly(prefs->viewOnly());
+    const HostSettings *settings = view->hostSettings();
+    view->showLocalCursor(settings->showLocalCursor() ? RemoteView::CursorOn : RemoteView::CursorOff);
+    view->setViewOnly(settings->viewOnly());
     bool scale_state = false;
     if (switchFullscreenWhenConnected)
-        scale_state = prefs->fullscreenScale();
+        scale_state = settings->fullscreenScale();
     else
-        scale_state = prefs->windowedScale();
+        scale_state = settings->windowedScale();
 
-    view->setZoomFactor(std::clamp(prefs->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
+    view->setZoomFactor(std::clamp(settings->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
     view->enableScaling(scale_state);
 
     auto *tab = new ConnectionTab(view, url, connectionFile, m_tabWidget);
@@ -1116,7 +1124,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
 
         for (RemoteView *view : remoteViewList()) {
             view->switchFullscreen(false);
-            view->enableScaling(view->hostPreferences()->windowedScale());
+            view->enableScaling(view->hostSettings()->windowedScale());
         }
 
         if (m_toolBar) {
@@ -1151,7 +1159,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         m_tabWidget->setDocumentMode(true);
 
         for (RemoteView *currentView : remoteViewList()) {
-            currentView->enableScaling(currentView->hostPreferences()->fullscreenScale());
+            currentView->enableScaling(currentView->hostSettings()->fullscreenScale());
             currentView->switchFullscreen(true);
         }
 
@@ -1541,7 +1549,7 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
                 const QString newUrlString = newUrl.toDisplayString(QUrl::StripTrailingSlash);
                 if (newUrlString != originalUrlString) {
                     urlChanged = true;
-                    KConfigGroup oldGroup = prefs->configGroup();
+                    KConfigGroup oldGroup = hostConfigGroup(originalUrl);
                     KConfigGroup newGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(newUrlString);
                     oldGroup.copyTo(&newGroup);
                     oldGroup.deleteGroup();
@@ -1814,7 +1822,7 @@ void MainWindow::showLocalCursor(bool showLocalCursor)
 
     RemoteView *view = currentRemoteView();
     view->showLocalCursor(showLocalCursor ? RemoteView::CursorOn : RemoteView::CursorOff);
-    view->hostPreferences()->setShowLocalCursor(showLocalCursor);
+    view->hostSettings()->setShowLocalCursor(showLocalCursor);
     saveHostPrefs();
 }
 
@@ -1824,7 +1832,7 @@ void MainWindow::viewOnly(bool viewOnly)
 
     RemoteView *view = currentRemoteView();
     view->setViewOnly(viewOnly);
-    view->hostPreferences()->setViewOnly(viewOnly);
+    view->hostSettings()->setViewOnly(viewOnly);
     saveHostPrefs();
     updateKeyboardActions();
 }
@@ -1834,7 +1842,7 @@ void MainWindow::clipboardSharing(bool clipboardSharing)
     qCDebug(KRDC) << clipboardSharing;
 
     RemoteView *view = currentRemoteView();
-    view->hostPreferences()->setClipboardSharing(clipboardSharing);
+    view->hostSettings()->setClipboardSharing(clipboardSharing);
     saveHostPrefs();
 }
 
@@ -1887,9 +1895,9 @@ void MainWindow::scale(bool scale)
 
     view->enableScaling(scale);
     if (isFullScreen())
-        view->hostPreferences()->setFullscreenScale(scale);
+        view->hostSettings()->setFullscreenScale(scale);
     else
-        view->hostPreferences()->setWindowedScale(scale);
+        view->hostSettings()->setWindowedScale(scale);
 
     saveHostPrefs();
     updateZoomStatus();
@@ -1903,7 +1911,7 @@ void MainWindow::setZoom(qreal zoom)
     }
 
     view->setZoomFactor(zoom);
-    view->hostPreferences()->setZoomFactor(qRound(zoom * 100));
+    view->hostSettings()->setZoomFactor(qRound(zoom * 100));
     if (view->scaling()) {
         scale(false); // saves and updates the actions
         return;
@@ -2045,7 +2053,7 @@ void MainWindow::updateActionStatus()
     setActionStatus(actionCollection()->action(QStringLiteral("clipboard_sharing")),
                     enabled,
                     view ? view->supportsClipboardSharing() : true,
-                    view ? view->hostPreferences()->clipboardSharing() : false);
+                    view ? view->hostSettings()->clipboardSharing() : false);
 
     setActionStatus(actionCollection()->action(QStringLiteral("show_local_cursor")),
                     enabled,
@@ -2634,7 +2642,7 @@ void MainWindow::handleConnectionError(ConnectionTab *tab, const ConnectionError
     }
 
     if (error.fatal) {
-        statusWidget->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(view->url())));
+        statusWidget->setAutoReconnect(HostSettings::autoReconnect(hostConfigGroup(view->url())));
         // Not inside the backend's signal emission.
         QTimer::singleShot(0, tab, [this, tab]() {
             detachRemoteView(tab);
@@ -2713,7 +2721,7 @@ KConfigGroup MainWindow::hostConfigGroup(const QUrl &url) const
 void MainWindow::updateAutoReconnect()
 {
     for (ConnectionTab *tab : connectionTabs()) {
-        tab->statusWidget()->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(tab->url())));
+        tab->statusWidget()->setAutoReconnect(HostSettings::autoReconnect(hostConfigGroup(tab->url())));
     }
     updateActionStatus();
 }
@@ -2723,7 +2731,7 @@ void MainWindow::setHostAutoReconnect(const QUrl &url, bool reconnect)
     if (!url.isValid()) {
         return;
     }
-    HostPreferences::setAutoReconnect(hostConfigGroup(url), reconnect);
+    HostSettings::setAutoReconnect(hostConfigGroup(url), reconnect);
     Settings::self()->config()->sync();
     updateAutoReconnect();
 }

@@ -8,7 +8,7 @@
 #define SPICEVIEW_H
 
 #include "remoteview.h"
-#include "spicehostpreferences.h"
+#include "spicehostsettings.h"
 
 #include <QBuffer>
 #include <QClipboard>
@@ -16,6 +16,7 @@
 #include <QPoint>
 #include <QPointer>
 
+#include <memory>
 #include <optional>
 
 extern "C" {
@@ -61,7 +62,7 @@ public:
     bool supportsViewOnly() const override;
     bool supportsClipboardSharing() const override;
 
-    HostPreferences *hostPreferences() override;
+    HostSettings *hostSettings() override;
 
     void enableScaling(bool scale) override;
     qreal currentZoom() const override;
@@ -97,7 +98,7 @@ private:
     QTimer *m_resizeTimer;
     // Physical size of the next monitor config to send
     QSize m_pendingResize;
-    SpiceHostPreferences::Resolution m_resolution;
+    SpiceHostSettings::Resolution m_resolution;
     // Physical size of a fixed resolution; invalid while the remote desktop follows the window
     QSize m_fixedSize;
     // The audio channels the user wants; SpiceAudio handles them
@@ -141,7 +142,7 @@ private:
     // Last logical position sent (for computing relative deltas in server mode)
     QPoint m_lastMousePos;
 
-    SpiceHostPreferences *m_hostPreferences;
+    std::unique_ptr<SpiceHostSettings> m_hostSettings;
 
     // difference of 8 between x11 wayland.
     // see: https://wayland-devel.freedesktop.narkive.com/6dOtsFGc/gtk-hardware-scancodes-for-wayland-detecting-xwayland

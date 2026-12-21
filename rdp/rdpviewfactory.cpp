@@ -5,6 +5,7 @@
 */
 
 #include "rdpviewfactory.h"
+#include "rdphostpreferences.h"
 
 #include <QFile>
 #include <QFileInfo>
@@ -206,7 +207,7 @@ bool RdpViewFactory::importFileSettings(const QHash<QString, QString> &entries, 
         return false;
     }
 
-    RdpHostPreferences preferences(configGroup);
+    RdpHostSettings preferences(configGroup);
 
     // Sharing local folders, smart cards or other devices, and the security settings, are left out on
     // purpose: a file sent by an attacker could use them to expose this computer to the server it names.
@@ -223,11 +224,11 @@ bool RdpViewFactory::importFileSettings(const QHash<QString, QString> &entries, 
     const int width = readInt(entries, QStringLiteral("desktopwidth"), 0);
     const int height = readInt(entries, QStringLiteral("desktopheight"), 0);
     if (screenMode != ScreenModeWindowed && readInt(entries, QStringLiteral("use multimon"), 0) != 0) {
-        preferences.setResolution(RdpHostPreferences::Resolution::AllScreens);
+        preferences.setResolution(RdpHostSettings::Resolution::AllScreens);
     } else if (screenMode == ScreenModeFullScreen) {
-        preferences.setResolution(RdpHostPreferences::Resolution::MatchScreen);
+        preferences.setResolution(RdpHostSettings::Resolution::MatchScreen);
     } else if (width > 0 && width <= MaxDesktopSize && height > 0 && height <= MaxDesktopSize) {
-        preferences.setResolution(RdpHostPreferences::Resolution::Custom);
+        preferences.setResolution(RdpHostSettings::Resolution::Custom);
         preferences.setWidth(width);
         preferences.setHeight(height);
     }
@@ -239,13 +240,13 @@ bool RdpViewFactory::importFileSettings(const QHash<QString, QString> &entries, 
 
     switch (readInt(entries, QStringLiteral("audiomode"), -1)) {
     case 0:
-        preferences.setSound(RdpHostPreferences::Sound::Local);
+        preferences.setSound(RdpHostSettings::Sound::Local);
         break;
     case 1:
-        preferences.setSound(RdpHostPreferences::Sound::Remote);
+        preferences.setSound(RdpHostSettings::Sound::Remote);
         break;
     case 2:
-        preferences.setSound(RdpHostPreferences::Sound::Disabled);
+        preferences.setSound(RdpHostSettings::Sound::Disabled);
         break;
     default:
         break;

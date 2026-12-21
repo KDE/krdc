@@ -1,29 +1,12 @@
 // Starting point for logic tests: a RemoteView with no protocol behind it.
 // Replace the test slots with the behaviour under test.
-#include "hostpreferences.h"
+#include "hostsettings.h"
 #include "remoteview.h"
 
 #include <KSharedConfig>
 #include <QKeyEvent>
 #include <QSignalSpy>
 #include <QTest>
-
-class FakePreferences : public HostPreferences
-{
-    Q_OBJECT
-public:
-    explicit FakePreferences(QObject *parent)
-        // In-memory config: nothing is read from or written to disk.
-        : HostPreferences(KSharedConfig::openConfig(QString(), KConfig::SimpleConfig)->group(QStringLiteral("fake://host")), parent)
-    {
-    }
-
-protected:
-    QWidget *createProtocolSpecificConfigPage(QWidget *) override
-    {
-        return nullptr;
-    }
-};
 
 class FakeView : public RemoteView
 {
@@ -33,13 +16,14 @@ public:
 
     using RemoteView::setStatus;
 
-    HostPreferences *hostPreferences() override
+    HostSettings *hostSettings() override
     {
-        return &m_preferences;
+        return &m_settings;
     }
 
 private:
-    FakePreferences m_preferences{this};
+    // In-memory config: nothing is read from or written to disk.
+    HostSettings m_settings{KSharedConfig::openConfig(QString(), KConfig::SimpleConfig)->group(QStringLiteral("fake://host"))};
 
 protected:
     bool startConnection() override

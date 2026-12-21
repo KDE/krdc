@@ -5,6 +5,7 @@
 */
 
 #include "vncviewfactory.h"
+#include "vnchostpreferences.h"
 
 #include <KPluginFactory>
 

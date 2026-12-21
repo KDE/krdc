@@ -4,7 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "hostpreferences.h"
+#include "hostsettings.h"
 #include "remoteview.h"
 
 #include <KConfig>
@@ -92,36 +92,21 @@ static QImage solidImage(const QColor &color)
     return image;
 }
 
-class MemoryHostPreferences : public HostPreferences
-{
-public:
-    explicit MemoryHostPreferences(KConfigGroup group, QObject *parent = nullptr)
-        : HostPreferences(group, parent)
-    {
-    }
-
-protected:
-    QWidget *createProtocolSpecificConfigPage(QWidget *) override
-    {
-        return nullptr;
-    }
-};
-
 class ClipboardView : public RemoteView
 {
 public:
     explicit ClipboardView(RemoteStatus initialStatus = Connected)
         : m_config(QString(), KConfig::SimpleConfig)
-        , m_prefs(m_config.group(QStringLiteral("host")), this)
+        , m_settings(m_config.group(QStringLiteral("host")))
     {
         if (initialStatus != Disconnected) {
             setStatus(initialStatus);
         }
     }
 
-    HostPreferences *hostPreferences() override
+    HostSettings *hostSettings() override
     {
-        return &m_prefs;
+        return &m_settings;
     }
 
     QList<ClipboardPayload> received;
@@ -167,7 +152,7 @@ protected:
 
 private:
     KConfig m_config;
-    MemoryHostPreferences m_prefs;
+    HostSettings m_settings;
 };
 
 class ClipboardTest : public QObject
@@ -303,7 +288,7 @@ void ClipboardTest::guardsBlockLocalToRemote()
     ClipboardView viewA;
     ClipboardView viewB(connected ? RemoteView::Connected : RemoteView::Disconnected);
     viewB.setViewOnly(viewOnly);
-    viewB.hostPreferences()->setClipboardSharing(clipboardSharing);
+    viewB.hostSettings()->setClipboardSharing(clipboardSharing);
 
     viewA.remoteClipboardChanged(textMimeData(QStringLiteral("from-a")));
 
@@ -331,7 +316,7 @@ void ClipboardTest::guardsBlockRemoteToLocal()
     viewB.received.clear();
 
     viewA.setViewOnly(viewOnly);
-    viewA.hostPreferences()->setClipboardSharing(clipboardSharing);
+    viewA.hostSettings()->setClipboardSharing(clipboardSharing);
 
     QMimeData *blocked = textMimeData(QStringLiteral("blocked"));
     const QPointer<QMimeData> guard(blocked);

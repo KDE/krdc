@@ -267,7 +267,7 @@ cmake -S $U -B $U/build -DKRDC_ROOT=$PWD && cmake --build $U/build && QT_QPA_PLA
 ```
 
 It links `build/bin/libkrdccore.so` and has a `FakeView`: a `RemoteView` with in-memory
-`HostPreferences` that records the keys it forwards. To compile app or plugin sources in, pass
+`HostSettings` that records the keys it forwards. To compile app or plugin sources in, pass
 `-DKRDC_EXTRA_SOURCES="mainwindow.cpp;..."`. Plugin classes also need that plugin's libraries
 linked (FreeRDP 3, libvncclient, spice-client-glib). Don't add these scratch tests to the repo;
 a check worth keeping goes in `autotests/` under its rules.

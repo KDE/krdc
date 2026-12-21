@@ -7,6 +7,7 @@
 #include "vncpreferences.h"
 #include "settings.h"
 #include "settingsform.h"
+#include "vnchostsettings.h"
 
 #include <KPluginFactory>
 
