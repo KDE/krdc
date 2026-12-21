@@ -22,6 +22,7 @@
 #include <QApplication>
 #include <QDir>
 #include <QKeyEvent>
+#include <QMimeData>
 #include <QMouseEvent>
 #include <QScreen>
 #include <QThreadPool>
@@ -345,8 +346,7 @@ BOOL RdpSession::authenticateEx(freerdp *instance, char **username, char **passw
 
     QString user = QString::fromUtf8(*username);
     QString userDomain = QString::fromUtf8(*domain);
-    const auto preferences = session->preferences();
-    if (useSignInName(user, userDomain, preferences && preferences->useDefaultKerberosRealm())) {
+    if (useSignInName(user, userDomain, session->m_useDefaultKerberosRealm)) {
         free(*username);
         *username = _strdup(user.toUtf8().constData());
         free(*domain);
@@ -1479,11 +1479,6 @@ void RdpSession::setPort(int port)
     m_port = port;
 }
 
-RdpHostPreferences *RdpSession::preferences() const
-{
-    return m_preferences;
-}
-
 void RdpSession::provideLogin(const Login &login)
 {
     std::scoped_lock lock(m_promptMutex);
@@ -1562,6 +1557,7 @@ bool RdpSession::start()
     // queried from Qt's GUI thread, before FreeRDP starts its worker thread.
     m_outputScaleFactors = outputScaleFactors();
     m_errorEmitted = false;
+    m_useDefaultKerberosRealm = m_preferences->useDefaultKerberosRealm();
 
     const qreal scale = outputScale();
     switch (m_preferences->resolution()) {
@@ -1957,6 +1953,19 @@ void RdpSession::destroyDisplay()
     if (m_display) {
         m_display.reset(nullptr);
     }
+}
+
+void RdpSession::remoteClipboardChanged(QMimeData *data)
+{
+    // Called on a FreeRDP thread, where the view may be deleted at any time.
+    QMetaObject::invokeMethod(
+        this,
+        [this, owned = std::unique_ptr<QMimeData>(data)]() mutable {
+            if (m_view) {
+                m_view->remoteClipboardChanged(owned.release());
+            }
+        },
+        Qt::QueuedConnection);
 }
 
 bool RdpSession::sendResizeEvent(const QSize newSize)

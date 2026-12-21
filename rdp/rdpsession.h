@@ -15,6 +15,7 @@
 #include <QHash>
 #include <QImage>
 #include <QObject>
+#include <QPointer>
 #include <QRect>
 #include <QSize>
 #include <QVector>
@@ -125,7 +126,6 @@ public:
     /** Answers onVerifyCertificate() or onVerifyChangedCertificate(). */
     void provideCertificateResult(CertificateResult result);
 
-    RdpHostPreferences *preferences() const;
     void setHostPreferences(RdpHostPreferences *preferences);
 
     QSize size() const;
@@ -166,6 +166,7 @@ public:
     void destroyClipboard();
     void destroyDisplay();
     bool sendClipboard(const QMimeData *data);
+    void remoteClipboardChanged(QMimeData *data);
     bool sendResizeEvent(const QSize newSize);
     void setRemoteCursor(const QCursor &cursor);
     void setRemoteCursorPosition(QPoint position);
@@ -184,11 +185,6 @@ public:
 
     Q_SIGNAL void cursorChanged(const QCursor cursor);
     Q_SIGNAL void cursorPositionChanged(QPoint position);
-
-    RdpView *rdpView()
-    {
-        return m_view;
-    };
 
     const QVector<MonitorGeometry> &monitors() const
     {
@@ -255,7 +251,8 @@ private:
 
     void emitErrorMessage();
 
-    RdpView *m_view;
+    // Only for the GUI thread: a session that is still stopping outlives its view.
+    QPointer<RdpView> m_view;
 
     union {
         // krdc's context
@@ -297,12 +294,14 @@ private:
     QString m_savedGatewayPassword;
     bool m_needKeyStateSync = true;
     bool m_sendsText = false;
+    bool m_useDefaultKerberosRealm = false;
 
     std::thread m_thread;
 
     QImage m_videoBuffer;
     std::atomic_bool m_errorEmitted = false;
 
+    // Owned by the view, so only for the GUI thread too.
     RdpHostPreferences *m_preferences = nullptr;
     QVector<MonitorGeometry> m_monitors;
     QHash<QString, qreal> m_outputScaleFactors;

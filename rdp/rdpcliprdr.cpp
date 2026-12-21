@@ -14,7 +14,6 @@
 
 #include "rdpcliprdr.h"
 #include "rdpsession.h"
-#include "rdpview.h"
 #include <freerdp/utils/cliprdr_utils.h>
 #include <freerdp/version.h>
 #include <winpr/image.h>
@@ -701,27 +700,27 @@ UINT RdpClipboard::onServerFormatDataResponse(CliprdrClientContext *cliprdr, con
 
         QMimeData *mimeData = new QMimeData;
         mimeData->setText(text);
-        kclip->m_krdp->session->rdpView()->remoteClipboardChanged(mimeData);
+        kclip->m_krdp->session->remoteClipboardChanged(mimeData);
     } else if ((formatId == CF_DIB) || (formatId == CF_DIBV5)) {
         QImage image = dibToQImage(rawData, size);
         if (!image.isNull()) {
             QMimeData *mimeData = new QMimeData;
             mimeData->setImageData(image);
-            kclip->m_krdp->session->rdpView()->remoteClipboardChanged(mimeData);
+            kclip->m_krdp->session->remoteClipboardChanged(mimeData);
         }
     } else if (format->formatName && qstrcmp(format->formatName, "PNG") == 0) {
         QImage image = QImage::fromData(rawData, int(size), "PNG");
         if (!image.isNull()) {
             QMimeData *mimeData = new QMimeData;
             mimeData->setImageData(image);
-            kclip->m_krdp->session->rdpView()->remoteClipboardChanged(mimeData);
+            kclip->m_krdp->session->remoteClipboardChanged(mimeData);
         }
     } else if (format->formatName && qstrcmp(format->formatName, "HTML Format") == 0) {
         QString html = decodeHtmlClipboardFormat(rawData, size);
         if (!html.isEmpty()) {
             QMimeData *mimeData = new QMimeData;
             mimeData->setHtml(html);
-            kclip->m_krdp->session->rdpView()->remoteClipboardChanged(mimeData);
+            kclip->m_krdp->session->remoteClipboardChanged(mimeData);
         }
     }
 
@@ -850,7 +849,7 @@ void RdpClipboard::publishReceivedFiles()
         }
     }
 
-    m_krdp->session->rdpView()->remoteClipboardChanged(mimeData);
+    m_krdp->session->remoteClipboardChanged(mimeData);
 }
 
 RdpClipboard::RdpClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr)
