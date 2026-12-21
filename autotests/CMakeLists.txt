@@ -38,3 +38,10 @@ if(WITH_RDP)
         add_dependencies(${test} krdc_rdpplugin)
     endforeach()
 endif()
+
+if(WITH_SPICE)
+    krdc_add_test(spicefiletest)
+    # Loaded by path, so the test uses this build's plugin and not an installed one.
+    target_compile_definitions(spicefiletest PRIVATE SPICE_PLUGIN_FILE="$<TARGET_FILE:krdc_spiceplugin>")
+    add_dependencies(spicefiletest krdc_spiceplugin)
+endif()
