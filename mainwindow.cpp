@@ -870,7 +870,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         if (editHostSettings(tab->url())) {
             // The tab may have been closed meanwhile.
             if (tab) {
-                reconnectInTab(tab);
+                reconnectInTab(tab, false);
             }
         } else {
             updateAutoReconnect();
