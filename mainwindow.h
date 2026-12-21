@@ -190,6 +190,7 @@ private:
     GuiItemsState m_guiItemsState{};
     bool m_fullscreenActive = false;
     bool m_updatingFullscreen = false;
+    bool m_quitting = false;
     KConfigGroup m_windowedAutoSaveGroup;
 
     OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations

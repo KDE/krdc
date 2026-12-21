@@ -22,6 +22,7 @@
 #include <QFileInfo>
 #include <QPluginLoader>
 #include <QStandardPaths>
+#include <QTimer>
 
 int main(int argc, char **argv)
 {
@@ -72,7 +73,9 @@ int main(int argc, char **argv)
     MainWindow *mainwindow = new MainWindow;
     mainwindow->show();
     const QStringList args = parser.positionalArguments();
-    if (args.length() > 0) {
+    const bool fullscreen = parser.isSet(QStringLiteral("fullscreen"));
+    // In the event loop, where a quit from a dialog they open can take effect
+    QTimer::singleShot(0, mainwindow, [mainwindow, args, fullscreen]() {
         for (int i = 0; i < args.length(); ++i) {
             QUrl url;
             QFileInfo fi(args.at(i));
@@ -92,9 +95,9 @@ int main(int argc, char **argv)
                 continue;
             }
 
-            mainwindow->newConnection(url, parser.isSet(QStringLiteral("fullscreen")));
+            mainwindow->newConnection(url, fullscreen);
         }
-    }
+    });
     qCDebug(KRDC) << "########## KRDC ready:" << startupTimer.elapsed() << "ms ##########";
 
     return app.exec();

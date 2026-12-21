@@ -334,10 +334,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     updateActionStatus(); // disable remote view actions
 
-    if (Settings::openSessions().count() == 0) { // just create a new connection tab if there are no open sessions
-        m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
-        updateNewConnectionTabCloseButton();
-    }
+    // Replaced by the first session that opens
+    m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
+    updateNewConnectionTabCloseButton();
 
     if (Settings::rememberSessions()) // give some time to create and show the window first
         QTimer::singleShot(100, this, &MainWindow::restoreOpenSessions);
@@ -345,6 +344,11 @@ MainWindow::MainWindow(QWidget *parent)
     if (Settings::systemTrayIcon()) {
         m_systemTrayIcon = new SystemTrayIcon(this);
     }
+
+    // Quitting from the system tray doesn't close a hidden window
+    connect(qApp, &QCoreApplication::aboutToQuit, this, [this]() {
+        quit(true);
+    });
 }
 
 MainWindow::~MainWindow()
@@ -632,7 +636,11 @@ void MainWindow::restoreOpenSessions()
     const QStringList list = Settings::openSessions();
     QListIterator<QString> it(list);
     while (it.hasNext()) {
-        newConnection(QUrl(it.next()));
+        const QUrl url(it.next());
+        // An empty entry, as in a hand-edited config, would open what the address field contains
+        if (!url.isEmpty()) {
+            newConnection(url);
+        }
     }
 }
 
@@ -2225,6 +2233,11 @@ void MainWindow::updateConfiguration()
 
 void MainWindow::quit(bool systemEvent)
 {
+    // qApp->quit() below closes the window, which gets here again
+    if (m_quitting) {
+        return;
+    }
+
     const bool haveRemoteConnections = !remoteViewList().isEmpty();
     if (systemEvent || !haveRemoteConnections
         || KMessageBox::warningContinueCancel(this,
@@ -2234,6 +2247,8 @@ void MainWindow::quit(bool systemEvent)
                                               KStandardGuiItem::cancel(),
                                               QStringLiteral("DoNotAskBeforeExit"))
             == KMessageBox::Continue) {
+        m_quitting = true;
+
         if (Settings::rememberSessions()) { // remember open remote views for next startup
             QStringList list;
             for (RemoteView *view : remoteViewList()) {
