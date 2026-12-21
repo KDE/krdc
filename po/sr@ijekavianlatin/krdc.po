@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
 "PO-Revision-Date: 2026-12-13 15:12+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -1669,30 +1669,35 @@ msgstr ""
 "površi koja će vam biti predstavljena."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "mala (1280×720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "srednja (1600×900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "velika (1920×1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "trenutna veličina prozora"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1701,6 +1706,7 @@ msgid "Current Screen Resolution"
 msgstr "tekuća rezolucija ekrana"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1751,7 +1757,7 @@ msgstr ""
 "gore odaberete posebnu rezoluciju."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -3083,7 +3089,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "izvor"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3093,7 +3099,7 @@ msgstr ""
 "Rezolucija koja se traži od udaljene površi. Da bi dinamička promjena "
 "veličine radila, gost mora da ima pokrenut spice-vdagent."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
@@ -3102,7 +3108,7 @@ msgstr ""
 "Posebna širina površi. Može da se mijenja samo kada je gore izabrana posebna "
 "rezolucija."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3112,13 +3118,13 @@ msgstr ""
 "Posebna visina površi. Može da se mijenja samo kada je gore izabrana posebna "
 "rezolucija."
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "Uključi puštanje &zvuka"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

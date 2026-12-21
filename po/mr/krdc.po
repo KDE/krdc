@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
 "PO-Revision-Date: 2013-04-01 11:09+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: American English <kde-i18n-doc@kde.org>\n"
@@ -1585,6 +1585,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, fuzzy, kde-format
 #| msgid "Small (800x600)"
@@ -1592,12 +1593,14 @@ msgid "Small (1280x720)"
 msgstr "लहान (800x600)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, fuzzy, kde-format
 #| msgid "Large (1280x1024)"
@@ -1605,12 +1608,14 @@ msgid "Large (1920x1080)"
 msgstr "मोठे (1280x1024)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1619,6 +1624,7 @@ msgid "Current Screen Resolution"
 msgstr "वर्तमान स्क्रीन घनता"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1667,7 +1673,7 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -2928,7 +2934,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "स्रोत"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -2936,14 +2942,14 @@ msgid ""
 "vdagent running for dynamic resize to work."
 msgstr ""
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
 "Custom desktop width. Only editable when Custom Resolution is selected above."
 msgstr ""
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -2951,13 +2957,13 @@ msgid ""
 "above."
 msgstr ""
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr ""
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

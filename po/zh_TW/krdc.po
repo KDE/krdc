@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
 "PO-Revision-Date: 2026-10-01 02:02+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -1622,30 +1622,35 @@ msgid ""
 msgstr "您可以指定遠端桌面的解析度。這個解析度決定您這裡顯示的大小。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "小 (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "中 (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "大 (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "目前視窗大小"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1654,6 +1659,7 @@ msgid "Current Screen Resolution"
 msgstr "目前螢幕解析度"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1702,7 +1708,7 @@ msgstr ""
 "這是遠端桌面的高度。只有在上方桌面解析度選擇使用「自訂」時才能改變這個值。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -2990,7 +2996,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "來源"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3000,14 +3006,14 @@ msgstr ""
 "遠端桌面所請求的解析度。用戶端必須有在執行 spice-vdagent，動態調整大小功能才"
 "能運作。"
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
 "Custom desktop width. Only editable when Custom Resolution is selected above."
 msgstr "自訂桌面寬度。只有在上方選取「自訂解析度」時才能編輯。"
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3015,13 +3021,13 @@ msgid ""
 "above."
 msgstr "自訂桌面高度。只有在上方選取「自訂解析度」時才能編輯。"
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "啟用音訊播放(&A)"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

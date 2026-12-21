@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
-"PO-Revision-Date: 2026-12-17 20:26+0200\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"PO-Revision-Date: 2026-12-20 19:12+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -996,7 +996,7 @@ msgstr "Сеанси"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Перевірити ключ SSH вузла"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -1006,6 +1006,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"Сервером SSH %1 на порту %2 представлено невідомий ключ вузла.\n"
+"\n"
+"Відбиток: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -1015,16 +1018,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Порівняйте відбиток із тим, який ви отримали від адміністратора сервера "
+"через надійний канал. Якщо вони збігаються, збережіть ключ і продовжуйте "
+"встановлення з'єднання."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Останнє з’єднання"
+msgstr "Довіра і з'єднання"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1132,25 +1134,20 @@ msgstr ""
 "потім спробуйте встановити з'єднання знову."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Невдала спроба перевірки ключа вузла"
+msgstr "Не вдалося пройти перевірку ключа вузла SSH"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Якщо сертифікат сервера несподівано змінено, підтвердьте зміну, зв'язавшись "
-"із адміністратором, перш ніж приймати його."
+"Перед повторним підключенням узгодьте відбиток ключа вузла SSH із "
+"адміністратором сервера."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1160,45 +1157,35 @@ msgstr "Помилка під час спроби з'єднатися з %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Не вдалося прочитати відбиток ключа вузла сервера SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Якщо сертифікат сервера несподівано змінено, підтвердьте зміну, зв'язавшись "
-"із адміністратором, перш ніж приймати його."
+"Після підтвердження сервер SSH надав інший ключ вузла. Узгодьте цю зміну з "
+"адміністратором сервера."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "Не вдалося зберегти ключ вузла SSH до відомого файла вузлів: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Якщо сертифікат сервера несподівано змінено, підтвердьте зміну, зв'язавшись "
-"із адміністратором, перш ніж приймати його."
+"Сервер SSH надав ключ вузла, який відрізняється від зареєстрованого. "
+"Уточніть цю зміну в адміністратора сервера."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Не вдалося встановити з'єднання з %1"
+msgstr "Не вдалося перевірити ключ вузла SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1676,30 +1663,35 @@ msgstr ""
 "здатністю визначається розмір стільниці, яка буде вам представлена."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Малий (1280⨯720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Середній (1600⨯900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Великий (1920⨯1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Поточний розмір вікна"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1708,6 +1700,7 @@ msgid "Current Screen Resolution"
 msgstr "Поточна роздільна здатність"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1758,7 +1751,7 @@ msgstr ""
 "якщо вище ви вибрали роздільну здатність стільниці як Нетипову."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -3084,7 +3077,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Джерело"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3095,7 +3088,7 @@ msgstr ""
 "динамічна зміна розмірів, на гостьовій системі має бути запущено spice-"
 "vdagent."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
@@ -3104,7 +3097,7 @@ msgstr ""
 "Нетипова ширина стільниці. Можна змінювати, лише якщо вище вибрано нетипову "
 "роздільну здатність."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3114,13 +3107,13 @@ msgstr ""
 "Нетипова висота стільниці. Можна змінювати, лише якщо вище вибрано нетипову "
 "роздільну здатність."
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "Увімкнути відтворення зв&уку"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

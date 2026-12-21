@@ -19,8 +19,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
-"PO-Revision-Date: 2026-12-17 07:52-0300\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"PO-Revision-Date: 2026-12-20 09:46-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -989,7 +989,7 @@ msgstr "Sessões"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Verificar chave de host SSH"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -999,6 +999,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"O servidor SSH %1 na porta %2 apresentou uma chave de host desconhecida.\n"
+"\n"
+"Impressão digital: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -1008,16 +1011,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Compare a impressão digital com aquela obtida junto ao administrador do seu "
+"servidor por meio de um canal confiável. Se forem idênticas, salve a chave e "
+"prossiga com a conexão."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Última conexão"
+msgstr "Confiar e conectar"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1128,25 +1130,20 @@ msgstr ""
 "conecte-se novamente."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Falha na verificação da chave da máquina hospedeira"
+msgstr "Falha na verificação da chave de host SSH"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Se o certificado do servidor tiver sido alterado inesperadamente, confirme a "
-"alteração com o administrador do servidor antes de aceitá-la."
+"Confirme a impressão digital da chave de host SSH com o administrador do "
+"servidor antes de se conectar novamente."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1157,44 +1154,37 @@ msgstr "Erro ao conectar-se a %1: %2"
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
 msgstr ""
+"Não foi possível ler a impressão digital da chave de host do servidor SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Se o certificado do servidor tiver sido alterado inesperadamente, confirme a "
-"alteração com o administrador do servidor antes de aceitá-la."
+"O servidor SSH apresentou uma chave de host diferente após a confirmação. "
+"Verifique a alteração com o administrador do servidor."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"Não foi possível salvar a chave de host SSH no arquivo de hosts conhecidos: "
+"%1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Se o certificado do servidor tiver sido alterado inesperadamente, confirme a "
-"alteração com o administrador do servidor antes de aceitá-la."
+"O servidor SSH apresentou uma chave de host diferente daquela registrada. "
+"Verifique a alteração com o administrador do servidor."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Não foi possível se conectar com %1"
+msgstr "Não foi possível verificar a chave de host SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1671,30 +1661,35 @@ msgstr ""
 "você."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Pequena (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Médio (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Grande (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Tamanho atual da janela"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1703,6 +1698,7 @@ msgid "Current Screen Resolution"
 msgstr "Resolução de tela atual"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1755,7 +1751,7 @@ msgstr ""
 "resolução de desktop."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -3078,7 +3074,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Origem"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3089,7 +3085,7 @@ msgstr ""
 "estar executando o spice-vdagent para que o redimensionamento dinâmico "
 "funcione."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
@@ -3098,7 +3094,7 @@ msgstr ""
 "Largura personalizada da área de trabalho. Editável apenas quando "
 "\"Resolução personalizada\" estiver selecionada acima."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3108,13 +3104,13 @@ msgstr ""
 "Altura personalizada da área de trabalho. Editável apenas quando \"Resolução "
 "personalizada\" estiver selecionada acima."
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "H&abilitar reprodução de áudio"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

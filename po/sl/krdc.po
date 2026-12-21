@@ -1,6 +1,6 @@
 # Slovenian translation of krdc
 # Copyright (C) 2002, 2003, 2004, 2005, 2006, 2007 Free Software Foundation, Inc.
-# $Id: krdc.po 1755979 2026-12-20 03:47:37Z scripty $
+# $Id: krdc.po 1756033 2026-12-21 03:57:47Z scripty $
 # $Source$
 #
 # Andrej Vernekar <andrej.vernekar@moj.net>, 2002, 2007, 2008.
@@ -13,8 +13,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
-"PO-Revision-Date: 2026-12-17 08:40+0100\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"PO-Revision-Date: 2026-12-20 12:03+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -988,7 +988,7 @@ msgstr "Seje"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Preveri ključ SSH gostitelja"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -998,6 +998,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"Strežnik SSH %1 na vratih %2 je predstavil neznan ključ gostitelja.\n"
+"\n"
+"Prstni odtis: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -1007,16 +1010,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Primerjajte prstni odtis s tistim, ki ste ga prek zaupanja vrednega kanala "
+"pridobili od skrbnika strežnika. Če se ujemata, shranite ključ in nadaljujte "
+"z vzpostavljanjem povezave."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Zadnja povezava"
+msgstr "Zaupaj in vzpostavi stik"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1124,25 +1126,20 @@ msgstr ""
 "znova povežite."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Overjanje ključa gostitelja ni uspelo"
+msgstr "Verifikacija ključa SSH gostitelja ni uspelo"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Če se je potrdilo strežnika nepričakovano spremenilo, spremembo prej "
-"preverite pri skrbniku strežnika preden jo sprejmete."
+"Pred ponovno vzpostavitvijo povezave preverite prstni odtis ključa SSH "
+"gostitelja pri skrbniku strežnika."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1153,44 +1150,37 @@ msgstr "Napaka pri povezovanju na %1: %2"
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
 msgstr ""
+"Ni bilo mogoče prebrati prstnega odtisa ključa SSH strežnika gostitelja."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Če se je potrdilo strežnika nepričakovano spremenilo, spremembo prej "
-"preverite pri skrbniku strežnika preden jo sprejmete."
+"Strežnik SSH je po potrditvi predstavil drugačen ključ gostitelja. Preverite "
+"to spremembo pri skrbniku strežnika."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"Ključa SSH gostitelja ni bilo mogoče shraniti v datoteko znanih gostiteljev: "
+"%1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Če se je potrdilo strežnika nepričakovano spremenilo, spremembo prej "
-"preverite pri skrbniku strežnika preden jo sprejmete."
+"Strežnik SSH je predstavil drugačen ključ gostitelja, kot je zabeležen. "
+"Preverite to spremembo pri skrbniku strežnika."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Povezava z %1 ni uspela"
+msgstr "Ni bilo mogoče preveriti ključa SSH gostitelja: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1667,30 +1657,35 @@ msgstr ""
 "velikost namizja, ki vam bo predstavljeno."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Majhna (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Srednja (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Velika (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Trenutna velikost okna"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1699,6 +1694,7 @@ msgid "Current Screen Resolution"
 msgstr "Trenutna ločljivost zaslona"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1749,7 +1745,7 @@ msgstr ""
 "nastavite ločljivost namizja v Po meri."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -3067,7 +3063,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Vir"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3077,7 +3073,7 @@ msgstr ""
 "Zahtevana ločljivost od oddaljenega namizja. Za dinamično spreminjanje "
 "velikosti mora biti v gostujočem sistemu zagnan spice-vdagent."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
@@ -3086,7 +3082,7 @@ msgstr ""
 "Širina namizja po meri. Spreminjanje je mogoče le, če je zgoraj izbrana "
 "možnost »Ločljivost po meri«."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3096,13 +3092,13 @@ msgstr ""
 "Višina namizja po meri. Spreminjanje je mogoče le, če je zgoraj izbrana "
 "možnost »Ločljivost po meri«."
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "Omogoči predvajanje zvoka"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

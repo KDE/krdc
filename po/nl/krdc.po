@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
-"PO-Revision-Date: 2026-12-17 18:51+0100\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"PO-Revision-Date: 2026-12-20 15:27+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -987,7 +987,7 @@ msgstr "Sessies"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "SSH-hostsleutel verifiëren"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -997,6 +997,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"De SSH-server %1 op poort %2 presenteerde een onbekende hostsleutel.\n"
+"\n"
+"Vingerafdruk: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -1006,16 +1009,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Vergelijk de vingerafdruk met een exemplaar dat u via een vertrouwd kanaal "
+"van uw serverbeheerder hebt verkregen. Als ze overeenkomen, sla de sleutel "
+"dan op en ga door met het tot stand brengen van de verbinding."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Laatst verbonden"
+msgstr "Vertrouwen en verbinden"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1125,25 +1127,20 @@ msgstr ""
 "vervolgens opnieuw verbinding."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Verificatie van de hostsleutel is mislukt"
+msgstr "Verificatie van de SSH-hostsleutel is mislukt"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Als het servercertificaat onverwacht is gewijzigd, verifieer de wijziging "
-"dan bij de serverbeheerder voordat u deze accepteert."
+"Bevestig de SSH-hostsleutel-vingerafdruk bij de serverbeheerder voordat u "
+"opnieuw verbinding maakt."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1153,45 +1150,37 @@ msgstr "Fout bij verbinden met %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "De host-sleutelvingerafdruk van de SSH-server kon niet worden gelezen."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Als het servercertificaat onverwacht is gewijzigd, verifieer de wijziging "
-"dan bij de serverbeheerder voordat u deze accepteert."
+"De SSH-server presenteerde na bevestiging een andere hostsleutel. Controleer "
+"deze wijziging bij de serverbeheerder."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"De SSH-hostsleutel kon niet worden opgeslagen in het bestand met bekende "
+"hosts: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Als het servercertificaat onverwacht is gewijzigd, verifieer de wijziging "
-"dan bij de serverbeheerder voordat u deze accepteert."
+"De SSH-server presenteerde een andere hostsleutel dan de sleutel die in het "
+"bestand staat. Controleer deze wijziging bij de beheerder van de server."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Kon niet verbinden met %1"
+msgstr "Kon de SSH-hostsleutel niet controleren: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1668,30 +1657,35 @@ msgstr ""
 "de grootte van het bureaublad dat wordt weergegeven."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Klein (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Middel (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Groot (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Huidige venstergrootte"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1700,6 +1694,7 @@ msgid "Current Screen Resolution"
 msgstr "Huidige schermresolutie"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1750,7 +1745,7 @@ msgstr ""
 "veranderen als u hierboven \"Aangepast\" selecteert."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -3084,7 +3079,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Bron"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3094,7 +3089,7 @@ msgstr ""
 "De resolutie die van het externe bureaublad wordt gevraagd. Op de guest moet "
 "spice-vdagent draaien om dynamische schaalwijziging mogelijk te maken."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
@@ -3103,7 +3098,7 @@ msgstr ""
 "Aangepaste bureaubladbreedte. Alleen te wijzigen als hierboven Aangepaste "
 "resolutie is geselecteerd."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3113,13 +3108,13 @@ msgstr ""
 "Aangepaste bureaubladhoogte. Alleen te wijzigen als hierboven Aangepaste "
 "resolutie is geselecteerd."
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "Afspelen van geluid inschakelen"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."

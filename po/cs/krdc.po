@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-20 03:12+0000\n"
-"PO-Revision-Date: 2026-12-18 00:43+0100\n"
+"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"PO-Revision-Date: 2026-12-20 23:18+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -980,7 +980,7 @@ msgstr "Sezení"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Ověřit klíč hostitele SSH"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -990,6 +990,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"SSH server %1 na portu %2 předložil neznámý klíč hostitele.\n"
+"\n"
+"Otisk: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -999,16 +1002,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Porovnejte otisk s otiskem, který jste získali od správce serveru "
+"prostřednictvím důvěryhodného kanálu. Pokud se shodují, uložte klíč a "
+"pokračujte v připojování."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Naposledy připojeno"
+msgstr "Důvěřovat a připojit se"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1115,26 +1117,19 @@ msgstr ""
 "se připojte znovu."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Ověření selhalo"
+msgstr "Ověření hostitelského klíče SSH se nezdařilo"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Pokud došlo k neočekávané změně certifikátu serveru, před jeho přijetím si "
-"tuto změnu ověřte u správce serveru."
+"Než se znovu připojíte, ověřte otisk klíče hostitele SSH u správce serveru."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1144,45 +1139,36 @@ msgstr "Chyba při připojení k %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Nepodařilo se načíst otisk hostitelského klíče serveru SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Pokud došlo k neočekávané změně certifikátu serveru, před jeho přijetím si "
-"tuto změnu ověřte u správce serveru."
+"Server SSH po potvrzení předložil jiný hostitelský klíč. Ověřte tuto změnu u "
+"správce serveru."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"Nepodařilo se uložit klíč hostitele SSH do souboru známých hostitelů: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Pokud došlo k neočekávané změně certifikátu serveru, před jeho přijetím si "
-"tuto změnu ověřte u správce serveru."
+"Server SSH předložil jiný hostitelský klíč, než jaký je uveden v záznamech. "
+"Ověřte tuto změnu u správce serveru."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Nelze se připojit k %1"
+msgstr "Nelze ověřit hostitelský klíč SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1657,30 +1643,35 @@ msgstr ""
 "plochy, kterou uvidíte."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:83 spice/spicepreferences.ui:93
 #, kde-format
 msgid "Small (1280x720)"
 msgstr "Malé (1280x720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:88 spice/spicepreferences.ui:98
 #, kde-format
 msgid "Medium (1600x900)"
 msgstr "Střední (1600x900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:93 spice/spicepreferences.ui:103
 #, kde-format
 msgid "Large (1920x1080)"
 msgstr "Velké (1920x1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #: rdp/rdppreferences.ui:98 spice/spicepreferences.ui:108
 #, kde-format
 msgid "Current Window Size"
 msgstr "Současná velikost okna"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:103 spice/spicepreferences.ui:113
 #: vnc/vncpreferences.ui:118
@@ -1689,6 +1680,7 @@ msgid "Current Screen Resolution"
 msgstr "Aktuální rozlišení obrazovky"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceResolution)
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: rdp/rdppreferences.ui:108 spice/spicepreferences.ui:118
 #: vnc/vncpreferences.ui:123
@@ -1739,7 +1731,7 @@ msgstr ""
 "případě, že jste výše vybrali 'Vlastní' velikost."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToWindow)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:200 spice/spicepreferences.ui:199
 #, kde-format
 msgid "Scale window contents to match resolution"
@@ -1844,25 +1836,25 @@ msgstr "Použijte nejlepší dostupné"
 #: rdp/rdppreferences.ui:409
 #, kde-format
 msgid "True Color with Alpha (32 Bit)"
-msgstr "Pravé barvy s alfa kanálem (24 bitů)"
+msgstr "True Color s alfa kanálem (32 Bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
 #: rdp/rdppreferences.ui:414
 #, kde-format
 msgid "True Color (24 Bit)"
-msgstr "Pravé barvy (24 bitů)"
+msgstr "True Color (24 Bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
 #: rdp/rdppreferences.ui:419
 #, kde-format
 msgid "High Color (16 Bit)"
-msgstr "Mnoho barev (16 bitů)"
+msgstr "High Color (16 Bit)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
 #: rdp/rdppreferences.ui:424
 #, kde-format
 msgid "Low Color (8 Bit)"
-msgstr "Málo barev (8 bitů)"
+msgstr "Low Color (8 Bit)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #. i18n: ectx: property (text), widget (QLabel, localResourcesHeading)
@@ -3061,7 +3053,7 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "Zdroj"
 
-#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Resolution)
+#. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceResolution)
 #: spice/spicepreferences.ui:86
 #, kde-format
 msgid ""
@@ -3071,7 +3063,7 @@ msgstr ""
 "Rozlišení požadované ze vzdálené plochy. Aby fungovalo dynamické "
 "přizpůsobení velikosti okna, musí mít host spuštěný agent spice-vdagent."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: spice/spicepreferences.ui:154
 #, kde-format
 msgid ""
@@ -3080,7 +3072,7 @@ msgstr ""
 "Vlastní šířka pracovní plochy. Lze upravit pouze v případě, že je výše "
 "vybrána možnost Vlastní rozlišení."
 
-#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
+#. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: spice/spicepreferences.ui:180
 #, kde-format
 msgid ""
@@ -3090,13 +3082,13 @@ msgstr ""
 "Vlastní výška pracovní plochy. Lze upravit pouze v případě, že je výše "
 "vybrána možnost Vlastní rozlišení."
 
-#. i18n: ectx: property (text), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:237
 #, kde-format
 msgid "Enable &audio playback"
 msgstr "Povolit přehrávání &zvuku"
 
-#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_EnableAudio)
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:240
 #, kde-format
 msgid "Play audio from the remote host on this machine."
@@ -3245,13 +3237,13 @@ msgstr "Zvětšit na velikost:"
 #: vnc/vncpreferences.ui:93
 #, kde-format
 msgid "Minimal (640x480)"
-msgstr "Malé (640x480)"
+msgstr "Minimální (640×480)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: vnc/vncpreferences.ui:98
 #, kde-format
 msgid "Small (800x600)"
-msgstr "Malé (800x600)"
+msgstr "Malá (800x600)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: vnc/vncpreferences.ui:103
@@ -3263,13 +3255,13 @@ msgstr "Normální (1024x768)"
 #: vnc/vncpreferences.ui:108
 #, kde-format
 msgid "Large (1280x1024)"
-msgstr "Velké (1280x1024)"
+msgstr "Velká (1280x1024)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, resolutionComboBox)
 #: vnc/vncpreferences.ui:113
 #, kde-format
 msgid "Very Large (1600x1200)"
-msgstr "Velmi velké (1600x1200)"
+msgstr "Velmi velká (1600x1200)"
 
 #. i18n: ectx: property (text), widget (QCheckBox, dont_copy_passwords)
 #: vnc/vncpreferences.ui:232
