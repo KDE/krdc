@@ -184,7 +184,7 @@ private:
     static void cbClipboardData(SpiceMainChannel *channel, guint selection, guint32 type, guchar *clipdata, guint size, gpointer data);
     static void cbClipboardRelease(SpiceMainChannel *channel, guint selection, gpointer data);
 
-private Q_SLOTS:
+    // Handlers queued by the callbacks above
     void onChannelConnected();
     void onChannelDisconnected();
     void onChannelError(int event, int ioErrorCode, bool nameNotFound, const QString &details);

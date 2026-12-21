@@ -357,7 +357,7 @@ void SpiceView::scaleResize(int w, int h)
                 if (m_firstMonitorConfig) {
                     // Send immediately on the first config — no debounce — so the
                     // server resizes before the user sees the old framebuffer size.
-                    QMetaObject::invokeMethod(this, "sendMonitorConfig", Qt::QueuedConnection);
+                    QMetaObject::invokeMethod(this, &SpiceView::sendMonitorConfig, Qt::QueuedConnection);
                 } else {
                     m_resizeTimer->start();
                 }
@@ -582,7 +582,7 @@ void SpiceView::disconnectSession()
 }
 
 // ---------------------------------------------------------------------------
-// Static GLib callbacks – dispatch to Qt slots via QMetaObject::invokeMethod
+// Static GLib callbacks – dispatch to SpiceView methods via QMetaObject::invokeMethod
 // ---------------------------------------------------------------------------
 
 void SpiceView::cbChannelNew(SpiceSession * /*session*/, SpiceChannel *channel, gpointer data)
@@ -686,10 +686,10 @@ void SpiceView::cbChannelEvent(SpiceChannel *channel, SpiceChannelEvent event, g
 
     switch (event) {
     case SPICE_CHANNEL_OPENED:
-        QMetaObject::invokeMethod(self, "onChannelConnected", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(self, &SpiceView::onChannelConnected, Qt::QueuedConnection);
         break;
     case SPICE_CHANNEL_CLOSED:
-        QMetaObject::invokeMethod(self, "onChannelDisconnected", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(self, &SpiceView::onChannelDisconnected, Qt::QueuedConnection);
         break;
     case SPICE_CHANNEL_ERROR_CONNECT:
     case SPICE_CHANNEL_ERROR_TLS:
@@ -699,20 +699,19 @@ void SpiceView::cbChannelEvent(SpiceChannel *channel, SpiceChannelEvent event, g
         const QString details = error ? QString::fromUtf8(error->message) : QString();
         const int ioErrorCode = error && error->domain == G_IO_ERROR ? error->code : -1;
         const bool nameNotFound = error && error->domain == G_RESOLVER_ERROR;
-        QMetaObject::invokeMethod(self,
-                                  "onChannelError",
-                                  Qt::QueuedConnection,
-                                  Q_ARG(int, static_cast<int>(event)),
-                                  Q_ARG(int, ioErrorCode),
-                                  Q_ARG(bool, nameNotFound),
-                                  Q_ARG(QString, details));
+        QMetaObject::invokeMethod(
+            self,
+            [self, event, ioErrorCode, nameNotFound, details]() {
+                self->onChannelError(event, ioErrorCode, nameNotFound, details);
+            },
+            Qt::QueuedConnection);
         break;
     }
     case SPICE_CHANNEL_ERROR_AUTH:
         // channel-event fires on the GUI thread (Qt uses QEventDispatcherGlib,
         // so the GLib default context IS the Qt event loop). We must not block
         // here — use QueuedConnection to defer the dialog to the next iteration.
-        QMetaObject::invokeMethod(self, "requestPassword", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(self, &SpiceView::requestPassword, Qt::QueuedConnection);
         break;
     default:
         break;
@@ -765,7 +764,12 @@ void SpiceView::cbDisplayPrimary(SpiceChannel * /*channel*/, gint format, gint w
     }
 
     QImage frame(static_cast<const uchar *>(pixels), width, height, stride, qFormat);
-    QMetaObject::invokeMethod(self, "onDisplayPrimary", Qt::QueuedConnection, Q_ARG(QImage, frame.copy()));
+    QMetaObject::invokeMethod(
+        self,
+        [self, frame = frame.copy()]() {
+            self->onDisplayPrimary(frame);
+        },
+        Qt::QueuedConnection);
 }
 
 void SpiceView::cbDisplayPrimaryDestroy(SpiceChannel * /*channel*/, gpointer data)
@@ -803,7 +807,12 @@ void SpiceView::cbDisplayInvalidate(SpiceChannel *channel, gint x, gint y, gint 
     const QImage src(primary.data, primary.width, primary.height, primary.stride, qFormat);
     QImage patch = src.copy(x, y, w, h);
 
-    QMetaObject::invokeMethod(self, "onDisplayInvalidate", Qt::QueuedConnection, Q_ARG(int, x), Q_ARG(int, y), Q_ARG(QImage, std::move(patch)));
+    QMetaObject::invokeMethod(
+        self,
+        [self, x, y, patch = std::move(patch)]() {
+            self->onDisplayInvalidate(x, y, patch);
+        },
+        Qt::QueuedConnection);
 }
 
 void SpiceView::cbDisplayMark(SpiceChannel * /*channel*/, gboolean mark, gpointer data)
@@ -812,7 +821,12 @@ void SpiceView::cbDisplayMark(SpiceChannel * /*channel*/, gboolean mark, gpointe
     if (self->m_quitFlag)
         return;
 
-    QMetaObject::invokeMethod(self, "onDisplayMark", Qt::QueuedConnection, Q_ARG(bool, static_cast<bool>(mark)));
+    QMetaObject::invokeMethod(
+        self,
+        [self, mark]() {
+            self->onDisplayMark(mark);
+        },
+        Qt::QueuedConnection);
 }
 
 void SpiceView::cbMainAgentUpdate(SpiceChannel *channel, gpointer data)
@@ -824,7 +838,7 @@ void SpiceView::cbMainAgentUpdate(SpiceChannel *channel, gpointer data)
     // If the agent just became available and we have a pending resize, send it now.
     if (spice_main_channel_agent_test_capability(SPICE_MAIN_CHANNEL(channel), VD_AGENT_CAP_MONITORS_CONFIG)) {
         if (self->m_pendingResize.isValid())
-            QMetaObject::invokeMethod(self, "sendMonitorConfig", Qt::QueuedConnection);
+            QMetaObject::invokeMethod(self, &SpiceView::sendMonitorConfig, Qt::QueuedConnection);
     }
 }
 
@@ -837,7 +851,12 @@ void SpiceView::cbMainMouseUpdate(SpiceChannel *channel, gpointer data)
     gint mode = 0;
     g_object_get(channel, "mouse-mode", &mode, nullptr);
     const bool serverMode = (mode == SPICE_MOUSE_MODE_SERVER);
-    QMetaObject::invokeMethod(self, "onMouseModeUpdate", Qt::QueuedConnection, Q_ARG(bool, serverMode));
+    QMetaObject::invokeMethod(
+        self,
+        [self, serverMode]() {
+            self->onMouseModeUpdate(serverMode);
+        },
+        Qt::QueuedConnection);
 }
 
 // ---------------------------------------------------------------------------
@@ -855,7 +874,7 @@ void SpiceView::cbCursorSet(SpiceCursorChannel * /*channel*/, gint width, gint h
     // We build a QCursor from the ARGB data; for unsupported types fall back
     // to the default arrow cursor.
     if (!rgba || width <= 0 || height <= 0) {
-        QMetaObject::invokeMethod(self, "onCursorHide", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(self, &SpiceView::onCursorHide, Qt::QueuedConnection);
         return;
     }
 
@@ -863,7 +882,12 @@ void SpiceView::cbCursorSet(SpiceCursorChannel * /*channel*/, gint width, gint h
     const QImage img(static_cast<const uchar *>(rgba), width, height, width * 4, QImage::Format_ARGB32_Premultiplied);
 
     QCursor cursor(QPixmap::fromImage(img.copy()), hot_x, hot_y);
-    QMetaObject::invokeMethod(self, "onCursorSet", Qt::QueuedConnection, Q_ARG(QCursor, cursor));
+    QMetaObject::invokeMethod(
+        self,
+        [self, cursor]() {
+            self->onCursorSet(cursor);
+        },
+        Qt::QueuedConnection);
 }
 
 void SpiceView::cbCursorHide(SpiceCursorChannel * /*channel*/, gpointer data)
@@ -871,7 +895,7 @@ void SpiceView::cbCursorHide(SpiceCursorChannel * /*channel*/, gpointer data)
     auto *self = static_cast<SpiceView *>(data);
     if (self->m_quitFlag)
         return;
-    QMetaObject::invokeMethod(self, "onCursorHide", Qt::QueuedConnection);
+    QMetaObject::invokeMethod(self, &SpiceView::onCursorHide, Qt::QueuedConnection);
 }
 
 void SpiceView::cbCursorReset(SpiceCursorChannel * /*channel*/, gpointer data)
@@ -880,11 +904,11 @@ void SpiceView::cbCursorReset(SpiceCursorChannel * /*channel*/, gpointer data)
     auto *self = static_cast<SpiceView *>(data);
     if (self->m_quitFlag)
         return;
-    QMetaObject::invokeMethod(self, "onCursorHide", Qt::QueuedConnection);
+    QMetaObject::invokeMethod(self, &SpiceView::onCursorHide, Qt::QueuedConnection);
 }
 
 // ---------------------------------------------------------------------------
-// Qt slots (GUI thread)
+// Queued handlers (GUI thread)
 // ---------------------------------------------------------------------------
 
 QString SpiceView::resolveSilentPassword()
@@ -1165,7 +1189,12 @@ gboolean SpiceView::cbClipboardGrab(SpiceMainChannel * /*channel*/, guint select
     for (guint i = 0; i < ntypes; ++i)
         typeList.append(types[i]);
 
-    QMetaObject::invokeMethod(self, "onClipboardGrab", Qt::QueuedConnection, Q_ARG(guint, selection), Q_ARG(QList<guint32>, typeList));
+    QMetaObject::invokeMethod(
+        self,
+        [self, selection, typeList]() {
+            self->onClipboardGrab(selection, typeList);
+        },
+        Qt::QueuedConnection);
     return TRUE;
 }
 
@@ -1226,7 +1255,12 @@ void SpiceView::cbClipboardData(SpiceMainChannel * /*channel*/, guint selection,
         return;
 
     const QByteArray bytes(reinterpret_cast<const char *>(clipdata), static_cast<int>(size));
-    QMetaObject::invokeMethod(self, "onClipboardData", Qt::QueuedConnection, Q_ARG(guint, selection), Q_ARG(guint32, type), Q_ARG(QByteArray, bytes));
+    QMetaObject::invokeMethod(
+        self,
+        [self, selection, type, bytes]() {
+            self->onClipboardData(selection, type, bytes);
+        },
+        Qt::QueuedConnection);
 }
 
 // Guest has released clipboard ownership.
@@ -1235,11 +1269,16 @@ void SpiceView::cbClipboardRelease(SpiceMainChannel * /*channel*/, guint selecti
     auto *self = static_cast<SpiceView *>(data);
     if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD)
         return;
-    QMetaObject::invokeMethod(self, "onClipboardRelease", Qt::QueuedConnection, Q_ARG(guint, selection));
+    QMetaObject::invokeMethod(
+        self,
+        [self, selection]() {
+            self->onClipboardRelease(selection);
+        },
+        Qt::QueuedConnection);
 }
 
 // ---------------------------------------------------------------------------
-// Clipboard Qt slots (GUI thread)
+// Queued clipboard handlers (GUI thread)
 // ---------------------------------------------------------------------------
 
 // Guest has grabbed clipboard with these types — request the best available type.
