@@ -13,6 +13,8 @@
 
 #include <freerdp/peer.h>
 
+#include <functional>
+
 class QSocketNotifier;
 
 /**
@@ -33,6 +35,8 @@ public:
     QStringList keyboardEvents;
     /** The Windows keyboard layout ID the client announced. */
     quint32 keyboardLayout = 0;
+    /** Called when a client has logged in, while it waits for the server to set up the session. */
+    std::function<void()> onLogin;
 
 protected:
     void incomingConnection(qintptr socket) override;

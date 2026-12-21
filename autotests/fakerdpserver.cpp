@@ -57,6 +57,14 @@ static BOOL accept(freerdp_peer *)
     return TRUE;
 }
 
+static BOOL logIn(freerdp_peer *peer)
+{
+    if (const auto &onLogin = reinterpret_cast<PeerContext *>(peer->context)->server->onLogin) {
+        onLogin();
+    }
+    return TRUE;
+}
+
 // A certificate for localhost and its key, in one PEM file
 static bool writeCertificate(const char *path)
 {
@@ -127,6 +135,7 @@ void FakeRdpServer::incomingConnection(qintptr socket)
 
     m_peer = freerdp_peer_new(int(socket));
     m_peer->ContextSize = sizeof(PeerContext);
+    m_peer->Capabilities = logIn;
     m_peer->PostConnect = accept;
     m_peer->Activate = activate;
     if (!freerdp_peer_context_new(m_peer)) {

@@ -179,6 +179,12 @@ BOOL RdpSession::preConnect(freerdp *rdp)
     auto ctx = rdp->context;
     WINPR_ASSERT(ctx);
 
+    // freerdp_connect() has just cleared an earlier abort.
+    auto session = reinterpret_cast<RdpContext *>(ctx)->session;
+    if (std::scoped_lock lock(session->m_promptMutex); session->m_stopping) {
+        return false;
+    }
+
     auto settings = ctx->settings;
     WINPR_ASSERT(settings);
 
@@ -1201,16 +1207,21 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
     return 0;
 }
 
+// FreeRDP reconnects by itself after some errors, unless the last error says that the user canceled.
+static void abortConnection(rdpContext *context)
+{
+    if (freerdp_get_last_error(context) != FREERDP_ERROR_CONNECT_CANCELLED) {
+        freerdp_set_last_error(context, FREERDP_ERROR_CONNECT_CANCELLED);
+    }
+    freerdp_abort_connect_context(context);
+}
+
 int RdpSession::clientContextStop(rdpContext *context)
 {
     auto kcontext = reinterpret_cast<RdpContext *>(context);
     WINPR_ASSERT(kcontext);
 
-    /* We do not want to use freerdp_abort_connect_context here.
-     * It would change the exit code and we do not want that. */
-    HANDLE event = freerdp_abort_event(context);
-    if (!SetEvent(event))
-        return -1;
+    abortConnection(context);
 
     WINPR_ASSERT(kcontext->session);
     if (kcontext->session->m_thread.joinable()) {
@@ -1567,8 +1578,9 @@ void RdpSession::stop()
 void RdpSession::stopInBackground(std::shared_ptr<RdpSession> session)
 {
     session->disconnect();
-    SetEvent(freerdp_abort_event(session->m_context.rdp));
     session->cancelPrompt();
+    // After cancelPrompt(), so that preConnect() refuses to start if freerdp_connect() clears this abort
+    abortConnection(session->m_context.rdp);
     QThreadPool::globalInstance()->start([session = std::move(session)]() {
         session->stop();
     });
