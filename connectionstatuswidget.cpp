@@ -329,11 +329,6 @@ bool ConnectionStatusWidget::wasConnected() const
     return m_reached >= RemoteView::Connected;
 }
 
-QUrl ConnectionStatusWidget::url() const
-{
-    return m_url;
-}
-
 bool ConnectionStatusWidget::canReconnectAutomatically() const
 {
     return hasFatalError() && m_error.transient && (m_error.actions & ConnectionError::Retry);

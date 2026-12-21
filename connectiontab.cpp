@@ -7,20 +7,30 @@
 
 #include "connectiontab.h"
 #include "connectionstatuswidget.h"
-#include "remoteview.h"
+#include "hostpreferences.h"
 #include "settings.h"
 
 #include <utility>
 
-ConnectionTab::ConnectionTab(RemoteView *view, QWidget *parent)
+ConnectionTab::ConnectionTab(RemoteView *view, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, QWidget *parent)
     : QScrollArea(parent)
     , m_view(view)
+    , m_url(url)
+    , m_connectionFile(connectionFile)
 {
     viewport()->setBackgroundRole(QPalette::Base);
     setAlignment(Qt::AlignHCenter | Qt::AlignVCenter);
     setFrameStyle(QFrame::NoFrame);
     setBackgroundColor(Settings::backgroundColor());
     setWidget(view);
+
+    bool sshTunnel = false;
+#ifdef USE_SSH_TUNNEL
+    sshTunnel = view->hostPreferences()->useSshTunnel();
+#endif
+    m_statusWidget = new ConnectionStatusWidget(url, sshTunnel, this);
+    m_statusWidget->setGeometry(rect());
+    m_statusWidget->raise();
 }
 
 ConnectionTab::~ConnectionTab()
@@ -39,23 +49,26 @@ RemoteView *ConnectionTab::releaseView()
     return std::exchange(m_view, nullptr);
 }
 
-void ConnectionTab::setBackgroundColor(const QColor &color)
+QUrl ConnectionTab::url() const
 {
-    QPalette palette;
-    palette.setColor(QPalette::Base, color);
-    viewport()->setPalette(palette);
+    return m_url;
 }
 
-void ConnectionTab::setStatusWidget(ConnectionStatusWidget *statusWidget)
+RemoteViewFactory::ConnectionFile ConnectionTab::connectionFile() const
 {
-    m_statusWidget = statusWidget;
-    m_statusWidget->setGeometry(rect());
-    m_statusWidget->raise();
+    return m_connectionFile;
 }
 
 ConnectionStatusWidget *ConnectionTab::statusWidget() const
 {
     return m_statusWidget;
+}
+
+void ConnectionTab::setBackgroundColor(const QColor &color)
+{
+    QPalette palette;
+    palette.setColor(QPalette::Base, color);
+    viewport()->setPalette(palette);
 }
 
 void ConnectionTab::resizeEvent(QResizeEvent *event)

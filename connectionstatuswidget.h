@@ -44,8 +44,6 @@ public:
     bool sessionDisconnected() const;
     /// Whether the connection reached Connected at some point.
     bool wasConnected() const;
-    /// The address the connection was opened with; it names the host's settings group.
-    QUrl url() const;
 
     /// Applies the host's setting after an error that reconnecting may get past: counts down, then emits autoReconnectRequested().
     void setAutoReconnect(bool enabled);

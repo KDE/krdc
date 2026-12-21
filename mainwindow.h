@@ -138,19 +138,15 @@ private:
     void detachRemoteView(ConnectionTab *tab);
     void closeRemoteView(ConnectionTab *tab);
     void setAddressInput(const QUrl &url);
+    /** @p replacedTab is the tab to reconnect: the new tab takes its place and uses its connection file. */
     bool openConnection(const QUrl &newUrl,
                         bool switchFullscreenWhenConnected,
                         const QString &tabName,
-                        RemoteViewFactory::ConnectionFile connectionFile,
+                        ConnectionTab *replacedTab = nullptr,
                         bool promptForSettings = true,
-                        QWidget *replacedTab = nullptr,
                         int autoReconnectAttempt = 0);
     /** @p autoReconnectAttempt counts automatic attempts; 0 when the user reconnects. */
-    void reconnectInTab(ConnectionTab *tab,
-                        const QUrl &url,
-                        const RemoteViewFactory::ConnectionFile &connectionFile,
-                        bool promptForSettings = true,
-                        int autoReconnectAttempt = 0);
+    void reconnectInTab(ConnectionTab *tab, bool promptForSettings = true, int autoReconnectAttempt = 0);
     /** The name shown in the tab of a connection, or empty when the tab shows its address. */
     QString connectionName(QWidget *tab, const QUrl &url) const;
     ConnectionError unexplainedDisconnect(const ConnectionStatusWidget *statusWidget) const;

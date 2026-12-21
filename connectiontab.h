@@ -8,10 +8,12 @@
 #ifndef CONNECTIONTAB_H
 #define CONNECTIONTAB_H
 
+#include "remoteviewfactory.h"
+
 #include <QScrollArea>
+#include <QUrl>
 
 class ConnectionStatusWidget;
-class RemoteView;
 
 /**
  * The page of a connection in the tab widget. It shows one remote view, and stays after the
@@ -21,7 +23,8 @@ class ConnectionTab : public QScrollArea
 {
     Q_OBJECT
 public:
-    ConnectionTab(RemoteView *view, QWidget *parent);
+    /** @p connectionFile is the file the connection was opened from, if any. */
+    ConnectionTab(RemoteView *view, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, QWidget *parent);
     ~ConnectionTab() override;
 
     /** The view while its connection is open or opening, or null once it was released. */
@@ -29,11 +32,15 @@ public:
     /** Forgets the view, so that its later signals are ignored. Call before quitting it. */
     RemoteView *releaseView();
 
-    void setBackgroundColor(const QColor &color);
+    /** The address the connection was opened with, which names the host's settings group. The view's can change on login. */
+    QUrl url() const;
+    /** Only kept here, so that only reconnecting in this tab can use the file's details again. */
+    RemoteViewFactory::ConnectionFile connectionFile() const;
 
     /** Connection progress and errors, shown over the remote view. */
-    void setStatusWidget(ConnectionStatusWidget *statusWidget);
     ConnectionStatusWidget *statusWidget() const;
+
+    void setBackgroundColor(const QColor &color);
 
 protected:
     void resizeEvent(QResizeEvent *event) override;
@@ -41,6 +48,8 @@ protected:
 
 private:
     RemoteView *m_view;
+    const QUrl m_url;
+    const RemoteViewFactory::ConnectionFile m_connectionFile;
     ConnectionStatusWidget *m_statusWidget = nullptr;
 };
 

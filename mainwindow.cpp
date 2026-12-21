@@ -666,19 +666,19 @@ QUrl MainWindow::getInputUrl()
 
 void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConnected, const QString &tabName)
 {
-    openConnection(newUrl, switchFullscreenWhenConnected, tabName, {});
+    openConnection(newUrl, switchFullscreenWhenConnected, tabName);
 }
 
 bool MainWindow::openConnection(const QUrl &newUrl,
                                 bool switchFullscreenWhenConnected,
                                 const QString &tabName,
-                                RemoteViewFactory::ConnectionFile connectionFile,
+                                ConnectionTab *replacedTab,
                                 bool promptForSettings,
-                                QWidget *replacedTab,
                                 int autoReconnectAttempt)
 {
     m_switchFullscreenWhenConnected = switchFullscreenWhenConnected;
-    const QPointer<QWidget> replacementTarget(replacedTab);
+    const QPointer<ConnectionTab> replacementTarget(replacedTab);
+    RemoteViewFactory::ConnectionFile connectionFile = replacedTab ? replacedTab->connectionFile() : RemoteViewFactory::ConnectionFile();
 
     // Bring the main window to the front when a connection is initiated from
     // outside it (e.g. the system tray bookmark menu) so the user can see the
@@ -787,7 +787,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     view->setZoomFactor(std::clamp(prefs->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
     view->enableScaling(scale_state);
 
-    auto *tab = new ConnectionTab(view, m_tabWidget);
+    auto *tab = new ConnectionTab(view, url, connectionFile, m_tabWidget);
     // Typing here goes to the session, see eventFilter()
     tab->installEventFilter(this);
 
@@ -836,13 +836,8 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         }
     });
 
-    bool sshTunnel = false;
-#ifdef USE_SSH_TUNNEL
-    sshTunnel = prefs->useSshTunnel();
-#endif
-    auto *statusWidget = new ConnectionStatusWidget(url, sshTunnel, tab);
+    ConnectionStatusWidget *statusWidget = tab->statusWidget();
     statusWidget->setReconnectAttempt(autoReconnectAttempt);
-    tab->setStatusWidget(statusWidget);
     connect(statusWidget, &ConnectionStatusWidget::cancelRequested, this, [this, tab]() {
         if (tab->view()) {
             closeRemoteView(tab);
@@ -851,21 +846,24 @@ bool MainWindow::openConnection(const QUrl &newUrl,
             closeTab(m_tabWidget->indexOf(tab));
         }
     });
-    // The file's details stay with the tab, so that only reconnecting in it can use them again.
-    connect(statusWidget, &ConnectionStatusWidget::retryRequested, this, [this, tab, statusWidget, url, connectionFile]() {
-        const bool promptForSettings = !statusWidget->sessionDisconnected();
-        reconnectInTab(tab, url, connectionFile, promptForSettings);
+    connect(statusWidget, &ConnectionStatusWidget::retryRequested, this, [this, tab]() {
+        const bool promptForSettings = !tab->statusWidget()->sessionDisconnected();
+        reconnectInTab(tab, promptForSettings);
     });
-    connect(statusWidget, &ConnectionStatusWidget::editAddressRequested, this, [this, tab, url]() {
+    connect(statusWidget, &ConnectionStatusWidget::editAddressRequested, this, [this, tab]() {
+        const QUrl url = tab->url();
         closeTab(m_tabWidget->indexOf(tab));
         setAddressInput(url);
         newConnectionPage(false);
     });
-    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, tab, statusWidget, url, connectionFile]() {
+    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, tab = QPointer<ConnectionTab>(tab)]() {
         // Not while the dialog is open; it may change the setting.
-        statusWidget->stopReconnectCountdown();
-        if (editHostSettings(url)) {
-            reconnectInTab(tab, url, connectionFile);
+        tab->statusWidget()->stopReconnectCountdown();
+        if (editHostSettings(tab->url())) {
+            // The tab may have been closed meanwhile.
+            if (tab) {
+                reconnectInTab(tab);
+            }
         } else {
             updateAutoReconnect();
         }
@@ -873,11 +871,11 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     connect(statusWidget, &ConnectionStatusWidget::closeRequested, this, [this, tab]() {
         closeTab(m_tabWidget->indexOf(tab));
     });
-    connect(statusWidget, &ConnectionStatusWidget::autoReconnectToggled, this, [this, url](bool reconnect) {
-        setHostAutoReconnect(url, reconnect);
+    connect(statusWidget, &ConnectionStatusWidget::autoReconnectToggled, this, [this, tab](bool reconnect) {
+        setHostAutoReconnect(tab->url(), reconnect);
     });
-    connect(statusWidget, &ConnectionStatusWidget::autoReconnectRequested, this, [this, tab, statusWidget, url, connectionFile]() {
-        reconnectInTab(tab, url, connectionFile, false, statusWidget->reconnectAttempt() + 1);
+    connect(statusWidget, &ConnectionStatusWidget::autoReconnectRequested, this, [this, tab]() {
+        reconnectInTab(tab, false, tab->statusWidget()->reconnectAttempt() + 1);
     });
 
     // An automatic attempt in a background tab must not take the user away from the current one.
@@ -2628,25 +2626,21 @@ ConnectionError MainWindow::unexplainedDisconnect(const ConnectionStatusWidget *
     return error;
 }
 
-void MainWindow::reconnectInTab(ConnectionTab *tab,
-                                const QUrl &url,
-                                const RemoteViewFactory::ConnectionFile &connectionFile,
-                                bool promptForSettings,
-                                int autoReconnectAttempt)
+void MainWindow::reconnectInTab(ConnectionTab *tab, bool promptForSettings, int autoReconnectAttempt)
 {
-    const int index = m_tabWidget->indexOf(tab);
-    if (index < 0 || !url.isValid()) {
+    if (m_tabWidget->indexOf(tab) < 0) {
         return;
     }
 
+    const QUrl url = tab->url();
     const QString tabName = connectionName(tab, url);
 
     if (RemoteView *view = tab->releaseView()) {
         view->startQuitting();
     }
 
-    const QPointer<QWidget> oldTab(tab);
-    if (openConnection(url, false, tabName, connectionFile, promptForSettings, tab, autoReconnectAttempt) && oldTab) {
+    const QPointer<ConnectionTab> oldTab(tab);
+    if (openConnection(url, false, tabName, tab, promptForSettings, autoReconnectAttempt) && oldTab) {
         m_tabWidget->removePage(tab);
         tab->deleteLater();
         // Both tabs were briefly open.
@@ -2692,8 +2686,7 @@ KConfigGroup MainWindow::hostConfigGroup(const QUrl &url) const
 void MainWindow::updateAutoReconnect()
 {
     for (ConnectionTab *tab : connectionTabs()) {
-        ConnectionStatusWidget *statusWidget = tab->statusWidget();
-        statusWidget->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(statusWidget->url())));
+        tab->statusWidget()->setAutoReconnect(HostPreferences::autoReconnect(hostConfigGroup(tab->url())));
     }
     updateActionStatus();
 }
