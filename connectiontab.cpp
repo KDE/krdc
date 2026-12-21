@@ -7,11 +7,36 @@
 
 #include "connectiontab.h"
 #include "connectionstatuswidget.h"
+#include "remoteview.h"
+#include "settings.h"
 
-ConnectionTab::ConnectionTab(QWidget *parent)
+#include <utility>
+
+ConnectionTab::ConnectionTab(RemoteView *view, QWidget *parent)
     : QScrollArea(parent)
+    , m_view(view)
 {
     viewport()->setBackgroundRole(QPalette::Base);
+    setAlignment(Qt::AlignHCenter | Qt::AlignVCenter);
+    setFrameStyle(QFrame::NoFrame);
+    setBackgroundColor(Settings::backgroundColor());
+    setWidget(view);
+}
+
+ConnectionTab::~ConnectionTab()
+{
+    // Views can emit signals while they are deleted, and the receivers use this tab.
+    delete widget();
+}
+
+RemoteView *ConnectionTab::view() const
+{
+    return m_view;
+}
+
+RemoteView *ConnectionTab::releaseView()
+{
+    return std::exchange(m_view, nullptr);
 }
 
 void ConnectionTab::setBackgroundColor(const QColor &color)
@@ -39,7 +64,9 @@ void ConnectionTab::resizeEvent(QResizeEvent *event)
     if (m_statusWidget) {
         m_statusWidget->setGeometry(rect());
     }
-    Q_EMIT resized(width() - 2 * frameWidth(), height() - 2 * frameWidth());
+    if (auto *view = qobject_cast<RemoteView *>(widget())) {
+        view->scaleResize(width() - 2 * frameWidth(), height() - 2 * frameWidth());
+    }
 }
 
 // QScrollArea would scroll to the view, which centers it when the tab is hidden while it has focus.

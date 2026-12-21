@@ -220,11 +220,9 @@ QList<KBookmarkOwner::FutureBookmark> BookmarkManager::currentBookmarkList() con
 {
     QList<KBookmarkOwner::FutureBookmark> list;
 
-    QMapIterator<QWidget *, RemoteView *> iter(m_mainWindow->remoteViewList());
-
-    while (iter.hasNext()) {
-        RemoteView *next = iter.next().value();
-        const QUrl url = next->url();
+    const QList<RemoteView *> views = m_mainWindow->remoteViewList();
+    for (RemoteView *view : views) {
+        const QUrl url = view->url();
         const QString title = titleForUrl(url);
         KBookmarkOwner::FutureBookmark bookmark = KBookmarkOwner::FutureBookmark(title, url, QString());
         list.append(bookmark);

@@ -23,6 +23,7 @@ class KTabWidget;
 
 class BookmarkManager;
 class ConnectionStatusWidget;
+class ConnectionTab;
 class FloatingToolBar;
 class OverlayMessage;
 class RemoteDesktopsModel;
@@ -33,7 +34,6 @@ class TabbedViewWidget;
 class QContextMenuEvent;
 class QDockWidget;
 class QMenu;
-class QScrollArea;
 class QModelIndex;
 class QActionGroup;
 class QTableView;
@@ -46,7 +46,8 @@ public:
     explicit MainWindow(QWidget *parent = nullptr);
     ~MainWindow() override;
 
-    QMap<QWidget *, RemoteView *> remoteViewList() const;
+    /** The views of all connections that are open or opening, in tab order. */
+    QList<RemoteView *> remoteViewList() const;
     QList<RemoteViewFactory *> remoteViewFactoriesList() const;
     RemoteView *currentRemoteView() const;
     bool isHostConnected(const QString &urlString) const;
@@ -70,7 +71,6 @@ private Q_SLOTS:
     void configureNotifications();
     void showMenubar();
     void resizeTabWidget(int w, int h);
-    void statusChanged(RemoteView::RemoteStatus status);
     void showRemoteViewToolbar();
     void takeScreenshot();
     void switchFullscreen();
@@ -95,7 +95,6 @@ private Q_SLOTS:
     void createDockWidget();
     void showConnectionColumnsMenu(const QPoint &pos);
     void saveConnectionListSort(const int logicalindex, const Qt::SortOrder order);
-    void handleConnectionError(RemoteView *view, const ConnectionError &error);
 
 private:
     void applyFullscreenState(bool fullscreen);
@@ -128,12 +127,17 @@ private:
     void loadAllPlugins();
     void updateProtocolInput();
     void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString(), const QString &bookmarkName = QString());
-    QScrollArea *createScrollArea(QWidget *parent, RemoteView *remoteView);
     QUrl getInputUrl();
-    void closeRemoteView(RemoteView *view);
-    void detachRemoteView(RemoteView *view);
+    /** All connection tabs, including those whose connection ended, in tab order. */
+    QList<ConnectionTab *> connectionTabs() const;
+    void statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus status);
+    void handleConnectionError(ConnectionTab *tab, const ConnectionError &error);
+    /** The view disconnected, whether or not the user asked for it. */
+    void handleDisconnected(ConnectionTab *tab);
+    /** Removes the view and leaves the tab open to show the error. */
+    void detachRemoteView(ConnectionTab *tab);
+    void closeRemoteView(ConnectionTab *tab);
     void setAddressInput(const QUrl &url);
-    ConnectionStatusWidget *statusWidgetFor(RemoteView *view) const;
     bool openConnection(const QUrl &newUrl,
                         bool switchFullscreenWhenConnected,
                         const QString &tabName,
@@ -142,7 +146,7 @@ private:
                         QWidget *replacedTab = nullptr,
                         int autoReconnectAttempt = 0);
     /** @p autoReconnectAttempt counts automatic attempts; 0 when the user reconnects. */
-    void reconnectInTab(QWidget *tab,
+    void reconnectInTab(ConnectionTab *tab,
                         const QUrl &url,
                         const RemoteViewFactory::ConnectionFile &connectionFile,
                         bool promptForSettings = true,
@@ -168,7 +172,6 @@ private:
 
     BookmarkManager *m_bookmarkManager;
 
-    QMap<QWidget *, RemoteView *> m_remoteViewMap;
     QMap<int, RemoteViewFactory *> m_remoteViewFactories;
     // Instantiated factories by plugin id, kept when disabled so open views stay valid
     QHash<QString, RemoteViewFactory *> m_loadedFactories;
