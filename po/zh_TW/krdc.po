@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-21 06:50+0000\n"
 "PO-Revision-Date: 2026-10-01 02:02+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -271,13 +271,13 @@ msgstr "設定…"
 msgid "&Remove"
 msgstr "移除"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1564
-#: mainwindow.cpp:1588
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1544
+#: mainwindow.cpp:1568
 #, kde-format
 msgid "Unusable URL"
 msgstr "無法使用的網址"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1588
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1568
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "無法處理選取的主機。"
@@ -600,59 +600,26 @@ msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "已連線。"
 
-#: connectionstatuswidget.cpp:663
-#, kde-format
-msgctxt "@info diagnostic timeline"
-msgid "Connection dropped, reconnecting: %1"
-msgstr ""
-
-#: connectionstatuswidget.cpp:663
-#, fuzzy, kde-format
-#| msgid "Reconnected."
-msgctxt "@info diagnostic timeline"
-msgid "Reconnected"
-msgstr "已重新連線。"
-
-#: connectionstatuswidget.cpp:676
-#, kde-format
-msgctxt "@info"
-msgid "KRDC keeps trying until the connection is back."
-msgstr ""
-
-#: connectionstatuswidget.cpp:680
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
-msgctxt "@title"
-msgid "Connection to %1 interrupted"
-msgstr "連線到 %1 中"
-
-#: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgid "Disconnect"
-msgctxt "@action:button"
-msgid "&Disconnect"
-msgstr "斷線"
-
-#: connectionstatuswidget.cpp:692
+#: connectionstatuswidget.cpp:667
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr ""
 
-#: connectionstatuswidget.cpp:774
+#: connectionstatuswidget.cpp:749
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr ""
 
-#: connectionstatuswidget.cpp:776
+#: connectionstatuswidget.cpp:751
 #, fuzzy, kde-format
 #| msgid "Connecting to %1"
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "連線到 %1 中"
 
-#: connectionstatuswidget.cpp:778
+#: connectionstatuswidget.cpp:753
 #, fuzzy, kde-format
 #| msgctxt "@title:dialog"
 #| msgid "Could not Connect"
@@ -660,21 +627,21 @@ msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "無法連線"
 
-#: connectionstatuswidget.cpp:793
+#: connectionstatuswidget.cpp:768
 #, fuzzy, kde-format
 #| msgid "Reconnected."
 msgctxt "@action:button"
 msgid "Reconnect &Now"
 msgstr "已重新連線。"
 
-#: connectionstatuswidget.cpp:795
+#: connectionstatuswidget.cpp:770
 #, fuzzy, kde-format
 #| msgid "Reconnecting."
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
 msgstr "重新連線中。"
 
-#: connectionstatuswidget.cpp:796
+#: connectionstatuswidget.cpp:771
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -682,48 +649,48 @@ msgid ""
 "automatically next time."
 msgstr ""
 
-#: connectionstatuswidget.cpp:798
+#: connectionstatuswidget.cpp:773
 #, fuzzy, kde-format
 #| msgid "Reconnected."
 msgctxt "@action:button"
 msgid "&Reconnect"
 msgstr "已重新連線。"
 
-#: connectionstatuswidget.cpp:798
+#: connectionstatuswidget.cpp:773
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@action:button"
 msgid "&Connect Again"
 msgstr "連線"
 
-#: connectionstatuswidget.cpp:804
+#: connectionstatuswidget.cpp:779
 #, fuzzy, kde-format
 #| msgid "Goto Address"
 msgctxt "@action:button"
 msgid "Edit &Address"
 msgstr "到位址"
 
-#: connectionstatuswidget.cpp:807
+#: connectionstatuswidget.cpp:782
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
 msgstr "設定"
 
-#: connectionstatuswidget.cpp:809
+#: connectionstatuswidget.cpp:784
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:button"
 msgid "Close &Tab"
 msgstr "關閉分頁"
 
-#: connectionstatuswidget.cpp:820
+#: connectionstatuswidget.cpp:795
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
 msgstr ""
 
-#: connectionstatuswidget.cpp:856
+#: connectionstatuswidget.cpp:831
 #, fuzzy, kde-format
 #| msgctxt "EMAIL OF TRANSLATORS"
 #| msgid "Your emails"
@@ -731,7 +698,7 @@ msgctxt "@action:button"
 msgid "&Show details"
 msgstr "franklin@goodhorse.idv.tw, s8321414@gmail.com, mail@kisaragi-hiu.com"
 
-#: connectionstatuswidget.cpp:856
+#: connectionstatuswidget.cpp:831
 #, fuzzy, kde-format
 #| msgctxt "EMAIL OF TRANSLATORS"
 #| msgid "Your emails"
@@ -1094,7 +1061,7 @@ msgctxt "@info"
 msgid "Some changes will only take effect after you reconnect to this host."
 msgstr "注意，新設定值只會在下次連到此主機時生效。"
 
-#: core/hostpreferences.cpp:460 mainwindow.cpp:2460
+#: core/hostpreferences.cpp:460 mainwindow.cpp:2440
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:button"
@@ -1576,8 +1543,8 @@ msgstr "連線"
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE 遠端桌面連線已啟動"
 
-#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2418
-#: mainwindow.cpp:2520
+#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2398
+#: mainwindow.cpp:2500
 #, kde-format
 msgid "New Connection"
 msgstr "新增連線"
@@ -1663,7 +1630,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "您可以在此指定遠端桌面的環境。"
 
-#: mainwindow.cpp:450 mainwindow.cpp:2061
+#: mainwindow.cpp:450 mainwindow.cpp:2041
 #, kde-format
 msgid "Disconnect"
 msgstr "斷線"
@@ -1742,7 +1709,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr ""
 
-#: mainwindow.cpp:548 mainwindow.cpp:2098
+#: mainwindow.cpp:548 mainwindow.cpp:2078
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
@@ -1806,66 +1773,66 @@ msgid_plural ""
 "them."
 msgstr[0] ""
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1005
 #, kde-format
 msgid "Connecting to %1"
 msgstr "連線到 %1 中"
 
-#: mainwindow.cpp:1029
+#: mainwindow.cpp:1009
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "於 %1 認證中"
 
-#: mainwindow.cpp:1033
+#: mainwindow.cpp:1013
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "準備連線到 %1 中"
 
-#: mainwindow.cpp:1037
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Connected to %1"
 msgstr "已連線到 %1"
 
-#: mainwindow.cpp:1073
+#: mainwindow.cpp:1053
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "將畫面快照存到剪貼簿中"
 
-#: mainwindow.cpp:1180
+#: mainwindow.cpp:1160
 #, fuzzy, kde-format
 #| msgid "Switch to Full Screen Mode"
 msgid "Exit Full Screen Mode"
 msgstr "切換到全螢幕模式"
 
-#: mainwindow.cpp:1181
+#: mainwindow.cpp:1161
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "全螢幕"
 
-#: mainwindow.cpp:1184
+#: mainwindow.cpp:1164
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Full Screen Mode"
 msgstr "全螢幕"
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1165
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "全螢幕"
 
-#: mainwindow.cpp:1296
+#: mainwindow.cpp:1276
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1278
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1873,198 +1840,198 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1286
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1314
+#: mainwindow.cpp:1294
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1317
+#: mainwindow.cpp:1297
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1564
+#: mainwindow.cpp:1544
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "輸入的位址無法被此連線類型所處理。"
 
-#: mainwindow.cpp:1624
+#: mainwindow.cpp:1604
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "連線"
 
-#: mainwindow.cpp:1625
+#: mainwindow.cpp:1605
 #, fuzzy, kde-format
 #| msgid "Rename"
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "重新命名"
 
-#: mainwindow.cpp:1627 mainwindow.cpp:1811
+#: mainwindow.cpp:1607 mainwindow.cpp:1791
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "設定"
 
-#: mainwindow.cpp:1630
+#: mainwindow.cpp:1610
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1634
+#: mainwindow.cpp:1614
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "刪除"
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1630
 #, kde-format
 msgid "Rename %1"
 msgstr "重新命名 %1"
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1630
 #, kde-format
 msgid "Rename %1 to"
 msgstr "將 %1 重新命名為 "
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1639
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "您確定要刪除 %1 嗎？"
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1639
 #, kde-format
 msgid "Delete %1"
 msgstr "刪除 %1"
 
-#: mainwindow.cpp:1668
+#: mainwindow.cpp:1648
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr ""
 
-#: mainwindow.cpp:1686
+#: mainwindow.cpp:1666
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1692
+#: mainwindow.cpp:1672
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1808
+#: mainwindow.cpp:1788
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "新增書籤"
 
-#: mainwindow.cpp:1828
+#: mainwindow.cpp:1808
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr ""
 
-#: mainwindow.cpp:1829
+#: mainwindow.cpp:1809
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr ""
 
-#: mainwindow.cpp:1831
+#: mainwindow.cpp:1811
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "關閉分頁"
 
-#: mainwindow.cpp:1888
+#: mainwindow.cpp:1868
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "連線到 VNC 遠端桌面"
 
-#: mainwindow.cpp:1889
+#: mainwindow.cpp:1869
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "連線到 VNC 遠端桌面"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1942
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "過濾器"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1942
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr ""
 
-#: mainwindow.cpp:1964
+#: mainwindow.cpp:1944
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr ""
 
-#: mainwindow.cpp:1979
+#: mainwindow.cpp:1959
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1986
+#: mainwindow.cpp:1966
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1992
+#: mainwindow.cpp:1972
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "連線"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2044
 #, kde-format
 msgid "Close Tab"
 msgstr "關閉分頁"
 
-#: mainwindow.cpp:2094
+#: mainwindow.cpp:2074
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2096
+#: mainwindow.cpp:2076
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "將畫面快照存到剪貼簿中"
 
-#: mainwindow.cpp:2101
+#: mainwindow.cpp:2081
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2072,7 +2039,7 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2094
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2080,13 +2047,13 @@ msgid ""
 "while it has focus"
 msgstr ""
 
-#: mainwindow.cpp:2137
+#: mainwindow.cpp:2117
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:2145
+#: mainwindow.cpp:2125
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2097,63 +2064,63 @@ msgid_plural ""
 "run commands."
 msgstr[0] ""
 
-#: mainwindow.cpp:2153
+#: mainwindow.cpp:2133
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
 msgid_plural "Typing %1 characters takes %2."
 msgstr[0] ""
 
-#: mainwindow.cpp:2161
+#: mainwindow.cpp:2141
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:2162
+#: mainwindow.cpp:2142
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "型態"
 
-#: mainwindow.cpp:2273
+#: mainwindow.cpp:2253
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "您確定要關閉 KRDC 嗎？"
 
-#: mainwindow.cpp:2274
+#: mainwindow.cpp:2254
 #, kde-format
 msgid "Confirm Quit"
 msgstr "確認離開"
 
-#: mainwindow.cpp:2442
+#: mainwindow.cpp:2422
 #, fuzzy, kde-format
 #| msgid "Connect to:"
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "連線到："
 
-#: mainwindow.cpp:2444
+#: mainwindow.cpp:2424
 #, fuzzy, kde-format
 #| msgid "Protocol:"
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "協定："
 
-#: mainwindow.cpp:2449
+#: mainwindow.cpp:2429
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "在此輸入連線位址並過濾清單。"
 
-#: mainwindow.cpp:2457
+#: mainwindow.cpp:2437
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
 "methods."
 msgstr "在此輸入 IP 或 DNS 名稱。清除此行可取得連線方法的清單。"
 
-#: mainwindow.cpp:2461
+#: mainwindow.cpp:2441
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Lost connection to the server."
@@ -2161,30 +2128,30 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "已喪失對伺服器的連線。"
 
-#: mainwindow.cpp:2553
+#: mainwindow.cpp:2533
 #, kde-format
 msgid "Remote Desktops"
 msgstr "遠端桌面"
 
-#: mainwindow.cpp:2581
+#: mainwindow.cpp:2561
 #, kde-format
 msgid "Filter"
 msgstr "過濾器"
 
-#: mainwindow.cpp:2582
+#: mainwindow.cpp:2562
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "遠端桌面"
 
-#: mainwindow.cpp:2649
+#: mainwindow.cpp:2629
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 
-#: mainwindow.cpp:2653
+#: mainwindow.cpp:2633
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -3248,7 +3215,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr ""
 
-#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1023 vnc/vncview.cpp:366
+#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1020 vnc/vncview.cpp:366
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3450,25 +3417,20 @@ msgctxt "@title:window"
 msgid "KRDC – Screen %1"
 msgstr "KRDC – 螢幕 %1"
 
-#: rdp/rdpviewfactory.cpp:112
-#, kde-format
-msgid "Connect to a Windows Remote Desktop (RDP)"
-msgstr "連線到 Windows 遠端桌面 (RDP)"
-
-#: rdp/rdpviewfactory.cpp:195
+#: rdp/rdpviewfactory.cpp:191
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid "This file requires a gateway, but its address “%1” is not valid."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:196
+#: rdp/rdpviewfactory.cpp:192
 #, fuzzy, kde-format
 #| msgid "Gateway"
 msgctxt "@title:window"
 msgid "Invalid Gateway"
 msgstr "閘道"
 
-#: rdp/rdpviewfactory.cpp:205
+#: rdp/rdpviewfactory.cpp:201
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3476,25 +3438,11 @@ msgid ""
 "details. Continue only if you trust this file."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:208
+#: rdp/rdpviewfactory.cpp:204
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Gateway from File?"
 msgstr ""
-
-#: rdp/rdpviewfactory.cpp:282
-#, kde-format
-msgid "New RDP Connection…"
-msgstr "新的 RDP 連線…"
-
-#: rdp/rdpviewfactory.cpp:293
-#, kde-format
-msgid ""
-"<html>Enter the address here. Port is optional.<br /><i>Example: "
-"rdpserver:3389 (host:port)</i></html>"
-msgstr ""
-"<html>在此輸入位址。連接埠可以不必輸入。<br /><i>例如：rdpserver:3389 (host:"
-"port)</i></html>"
 
 #: rdp/sharedfolderfield.cpp:18
 #, kde-format
@@ -3775,7 +3723,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr ""
 
-#: spice/spiceview.cpp:942
+#: spice/spiceview.cpp:940
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3783,18 +3731,18 @@ msgid ""
 "expired. Open a new file, or enter the password."
 msgstr ""
 
-#: spice/spiceview.cpp:944
+#: spice/spiceview.cpp:942
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "需要身份認證才能連線到 <b>%1</b>。"
 
-#: spice/spiceview.cpp:1014
+#: spice/spiceview.cpp:1011
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr ""
 
-#: spice/spiceview.cpp:1015
+#: spice/spiceview.cpp:1012
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3802,7 +3750,7 @@ msgid ""
 "certificate is trusted."
 msgstr ""
 
-#: spice/spiceview.cpp:1018
+#: spice/spiceview.cpp:1015
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The server refused the connection request."
@@ -3810,7 +3758,7 @@ msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "伺服器回絕了連線請求。"
 
-#: spice/spiceview.cpp:1019
+#: spice/spiceview.cpp:1016
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3818,7 +3766,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: spice/spiceview.cpp:1029
+#: spice/spiceview.cpp:1026
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3826,7 +3774,7 @@ msgid ""
 "this address."
 msgstr ""
 
-#: spice/spiceviewfactory.cpp:174
+#: spice/spiceviewfactory.cpp:172
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3834,27 +3782,11 @@ msgid ""
 "session. Continue only if you trust this file."
 msgstr ""
 
-#: spice/spiceviewfactory.cpp:176
+#: spice/spiceviewfactory.cpp:174
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr ""
-
-#: spice/spiceviewfactory.cpp:203
-#, kde-format
-msgid "New SPICE Connection…"
-msgstr "新的 SPICE 連線…"
-
-#: spice/spiceviewfactory.cpp:208
-#, kde-format
-msgid "Connect to a SPICE Remote Desktop"
-msgstr "連線到 SPICE 遠端桌面"
-
-#: spice/spiceviewfactory.cpp:214
-#, kde-format
-msgid ""
-"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
-msgstr "<html>在此輸入位址。<br /><i>例如：spice://myhost:5900</i></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, scalingLabel)
 #: vnc/vncpreferences.ui:39
@@ -4093,24 +4025,60 @@ msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
 msgstr ""
 
-#: vnc/vncviewfactory.cpp:47
-#, kde-format
-msgid "New VNC Connection…"
-msgstr "新的 VNC 連線…"
+#, fuzzy
+#~| msgid "Reconnected."
+#~ msgctxt "@info diagnostic timeline"
+#~ msgid "Reconnected"
+#~ msgstr "已重新連線。"
 
-#: vnc/vncviewfactory.cpp:52
-#, kde-format
-msgid "Connect to a VNC Remote Desktop"
-msgstr "連線到 VNC 遠端桌面"
+#, fuzzy
+#~| msgid "Connecting to %1"
+#~ msgctxt "@title"
+#~ msgid "Connection to %1 interrupted"
+#~ msgstr "連線到 %1 中"
 
-#: vnc/vncviewfactory.cpp:58
-#, kde-format
-msgid ""
-"<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
-"screen)</i></html>"
-msgstr ""
-"<html>在此輸入位址。<br /><i>例如：vncserver 1 (host:port / screen)</i></"
-"html>"
+#, fuzzy
+#~| msgid "Disconnect"
+#~ msgctxt "@action:button"
+#~ msgid "&Disconnect"
+#~ msgstr "斷線"
+
+#~ msgid "Connect to a Windows Remote Desktop (RDP)"
+#~ msgstr "連線到 Windows 遠端桌面 (RDP)"
+
+#~ msgid "New RDP Connection…"
+#~ msgstr "新的 RDP 連線…"
+
+#~ msgid ""
+#~ "<html>Enter the address here. Port is optional.<br /><i>Example: "
+#~ "rdpserver:3389 (host:port)</i></html>"
+#~ msgstr ""
+#~ "<html>在此輸入位址。連接埠可以不必輸入。<br /><i>例如：rdpserver:3389 "
+#~ "(host:port)</i></html>"
+
+#~ msgid "New SPICE Connection…"
+#~ msgstr "新的 SPICE 連線…"
+
+#~ msgid "Connect to a SPICE Remote Desktop"
+#~ msgstr "連線到 SPICE 遠端桌面"
+
+#~ msgid ""
+#~ "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></"
+#~ "html>"
+#~ msgstr "<html>在此輸入位址。<br /><i>例如：spice://myhost:5900</i></html>"
+
+#~ msgid "New VNC Connection…"
+#~ msgstr "新的 VNC 連線…"
+
+#~ msgid "Connect to a VNC Remote Desktop"
+#~ msgstr "連線到 VNC 遠端桌面"
+
+#~ msgid ""
+#~ "<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
+#~ "screen)</i></html>"
+#~ msgstr ""
+#~ "<html>在此輸入位址。<br /><i>例如：vncserver 1 (host:port / screen)</i></"
+#~ "html>"
 
 #~ msgid "Resolution:"
 #~ msgstr "解析度："

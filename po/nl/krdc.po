@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-21 06:50+0000\n"
 "PO-Revision-Date: 2026-12-20 16:30+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -278,13 +278,13 @@ msgstr "&Configureren…"
 msgid "&Remove"
 msgstr "Ve&rwijderen"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1564
-#: mainwindow.cpp:1588
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1544
+#: mainwindow.cpp:1568
 #, kde-format
 msgid "Unusable URL"
 msgstr "Onbruikbaar URL-adres"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1588
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1568
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "De geselecteerde host kan niet worden afgehandeld."
@@ -597,73 +597,43 @@ msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "Verbonden"
 
-#: connectionstatuswidget.cpp:663
-#, kde-format
-msgctxt "@info diagnostic timeline"
-msgid "Connection dropped, reconnecting: %1"
-msgstr "Verbinding vervallen, opnieuw verbinden: %1"
-
-#: connectionstatuswidget.cpp:663
-#, kde-format
-msgctxt "@info diagnostic timeline"
-msgid "Reconnected"
-msgstr "Opnieuw verbonden"
-
-#: connectionstatuswidget.cpp:676
-#, kde-format
-msgctxt "@info"
-msgid "KRDC keeps trying until the connection is back."
-msgstr "KRDC blijft het proberen totdat de verbinding is hersteld."
-
-#: connectionstatuswidget.cpp:680
-#, kde-format
-msgctxt "@title"
-msgid "Connection to %1 interrupted"
-msgstr "Verbinding met %1 onderbroken"
-
-#: connectionstatuswidget.cpp:682
-#, kde-format
-msgctxt "@action:button"
-msgid "&Disconnect"
-msgstr "Verbinding &verbreken"
-
-#: connectionstatuswidget.cpp:692
+#: connectionstatuswidget.cpp:667
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr "Mislukt tijdens: %1"
 
-#: connectionstatuswidget.cpp:774
+#: connectionstatuswidget.cpp:749
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr "Sessie met %1 beëindigd"
 
-#: connectionstatuswidget.cpp:776
+#: connectionstatuswidget.cpp:751
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "Verbinding met %1 verloren"
 
-#: connectionstatuswidget.cpp:778
+#: connectionstatuswidget.cpp:753
 #, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "Kon niet verbinden met %1"
 
-#: connectionstatuswidget.cpp:793
+#: connectionstatuswidget.cpp:768
 #, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
 msgstr "&Nu opnieuw verbinden"
 
-#: connectionstatuswidget.cpp:795
+#: connectionstatuswidget.cpp:770
 #, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
 msgstr "Opnieuw verbinden st&oppen"
 
-#: connectionstatuswidget.cpp:796
+#: connectionstatuswidget.cpp:771
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -673,49 +643,49 @@ msgstr ""
 "Stop met het proberen opnieuw te verbinden na deze fout. De host zal de "
 "volgende keer automatisch opnieuw verbinding maken."
 
-#: connectionstatuswidget.cpp:798
+#: connectionstatuswidget.cpp:773
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
 msgstr "&Opnieuw verbinden"
 
-#: connectionstatuswidget.cpp:798
+#: connectionstatuswidget.cpp:773
 #, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
 msgstr "Opnieuw &verbinden"
 
-#: connectionstatuswidget.cpp:804
+#: connectionstatuswidget.cpp:779
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
 msgstr "&Adres bewerken"
 
-#: connectionstatuswidget.cpp:807
+#: connectionstatuswidget.cpp:782
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit &Host Settings…"
 msgstr "&Host-instellingen bewerken…"
 
-#: connectionstatuswidget.cpp:809
+#: connectionstatuswidget.cpp:784
 #, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
 msgstr "&Tabblad sluiten"
 
-#: connectionstatuswidget.cpp:820
+#: connectionstatuswidget.cpp:795
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
 msgstr "Automatisch opnieuw verbinden is gestopt"
 
-#: connectionstatuswidget.cpp:856
+#: connectionstatuswidget.cpp:831
 #, kde-format
 msgctxt "@action:button"
 msgid "&Show details"
 msgstr "Details &tonen"
 
-#: connectionstatuswidget.cpp:856
+#: connectionstatuswidget.cpp:831
 #, kde-format
 msgctxt "@action:button"
 msgid "&Hide details"
@@ -1092,7 +1062,7 @@ msgstr ""
 "Sommige wijzigingen worden pas van kracht nadat u opnieuw verbinding hebt "
 "gemaakt met deze host."
 
-#: core/hostpreferences.cpp:460 mainwindow.cpp:2460
+#: core/hostpreferences.cpp:460 mainwindow.cpp:2440
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
@@ -1588,8 +1558,8 @@ msgstr "Verbindingstabbladen"
 msgid "KDE Remote Desktop Client started"
 msgstr "Verbinding met bureaublad op afstand gestart"
 
-#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2418
-#: mainwindow.cpp:2520
+#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2398
+#: mainwindow.cpp:2500
 #, kde-format
 msgid "New Connection"
 msgstr "Nieuwe verbinding"
@@ -1675,7 +1645,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "Deel het klembord tussen deze computer en het bureaublad op afstand"
 
-#: mainwindow.cpp:450 mainwindow.cpp:2061
+#: mainwindow.cpp:450 mainwindow.cpp:2041
 #, kde-format
 msgid "Disconnect"
 msgstr "Verbinding verbreken"
@@ -1749,7 +1719,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "%1 verzenden"
 
-#: mainwindow.cpp:548 mainwindow.cpp:2098
+#: mainwindow.cpp:548 mainwindow.cpp:2078
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "Tekst in klembord typen"
@@ -1826,55 +1796,55 @@ msgstr[1] ""
 "%1 tekens konden niet worden getypt, omdat het bureaublad op afstand "
 "hiervoor geen toeten heeft."
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1005
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Verbindt met %1"
 
-#: mainwindow.cpp:1029
+#: mainwindow.cpp:1009
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Authenticeert op %1"
 
-#: mainwindow.cpp:1033
+#: mainwindow.cpp:1013
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Bereidt verbinding naar %1 voor"
 
-#: mainwindow.cpp:1037
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Connected to %1"
 msgstr "Verbonden met %1"
 
-#: mainwindow.cpp:1073
+#: mainwindow.cpp:1053
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Schermafdruk gekopieerd naar het klembord."
 
-#: mainwindow.cpp:1180
+#: mainwindow.cpp:1160
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Volledig scherm verlaten"
 
-#: mainwindow.cpp:1181
+#: mainwindow.cpp:1161
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Volledig scherm verlaten"
 
-#: mainwindow.cpp:1184
+#: mainwindow.cpp:1164
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Modus Volledig scherm"
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1165
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Volledig scherm"
 
-#: mainwindow.cpp:1296
+#: mainwindow.cpp:1276
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1882,7 +1852,7 @@ msgstr ""
 "Toetsen gaan naar deze computer. Klik op het extern bureaublad toetsen "
 "daarnaar te versturen."
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1278
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1892,7 +1862,7 @@ msgstr ""
 "Toetsen gaan naar deze computer. Tik op %1 of klik op het extern bureaublad "
 "om toetsen er naartoe te verzenden."
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1286
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1900,7 +1870,7 @@ msgstr ""
 "Toetsen gaan naar het externe bureaublad. Tik op %1 om ze op deze computer "
 "te gebruiken."
 
-#: mainwindow.cpp:1314
+#: mainwindow.cpp:1294
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1908,7 +1878,7 @@ msgstr ""
 "Toetsen gaan naar het externe bureaublad. Druk op %1 om ze op deze computer "
 "te gebruiken."
 
-#: mainwindow.cpp:1317
+#: mainwindow.cpp:1297
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1917,170 +1887,170 @@ msgstr ""
 "Toetsen gaan naar het externe bureaublad. Klik erbuiten om ze op deze "
 "computer te gebruiken."
 
-#: mainwindow.cpp:1564
+#: mainwindow.cpp:1544
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr ""
 "Het invoerde adres kon niet worden afgehandeld door dit type verbinding."
 
-#: mainwindow.cpp:1624
+#: mainwindow.cpp:1604
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Verbi&nden"
 
-#: mainwindow.cpp:1625
+#: mainwindow.cpp:1605
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "He&rnoemen…"
 
-#: mainwindow.cpp:1627 mainwindow.cpp:1811
+#: mainwindow.cpp:1607 mainwindow.cpp:1791
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "&Host-instellingen…"
 
-#: mainwindow.cpp:1630
+#: mainwindow.cpp:1610
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr "&Favoriet"
 
-#: mainwindow.cpp:1634
+#: mainwindow.cpp:1614
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "Verwij&deren"
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1630
 #, kde-format
 msgid "Rename %1"
 msgstr "%1 hernoemen"
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1630
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1 hernoemen naar"
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1639
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Wilt u %1 verwijderen?"
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1639
 #, kde-format
 msgid "Delete %1"
 msgstr "%1 verwijderen"
 
-#: mainwindow.cpp:1668
+#: mainwindow.cpp:1648
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "Sorteren &op"
 
-#: mainwindow.cpp:1686
+#: mainwindow.cpp:1666
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr "Aflopen&d"
 
-#: mainwindow.cpp:1692
+#: mainwindow.cpp:1672
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr "&Kolommen"
 
-#: mainwindow.cpp:1808
+#: mainwindow.cpp:1788
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "&Bladwijzer toevoegen"
 
-#: mainwindow.cpp:1828
+#: mainwindow.cpp:1808
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Tabblad naar &achter"
 
-#: mainwindow.cpp:1829
+#: mainwindow.cpp:1809
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Tabblad naar &voren"
 
-#: mainwindow.cpp:1831
+#: mainwindow.cpp:1811
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Tabblad &sluiten"
 
-#: mainwindow.cpp:1888
+#: mainwindow.cpp:1868
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Typ of klik om toetsen naar het externe bureaublad te verzenden."
 
-#: mainwindow.cpp:1889
+#: mainwindow.cpp:1869
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr ""
 "Tik op %1, typ of klik om toetsen naar het externe bureaublad te verzenden."
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1942
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Passend"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1942
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: mainwindow.cpp:1964
+#: mainwindow.cpp:1944
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Zoomen: %1"
 
-#: mainwindow.cpp:1979
+#: mainwindow.cpp:1959
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Besturing van sessie in volledig scherm"
 
-#: mainwindow.cpp:1986
+#: mainwindow.cpp:1966
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Werkbalk zichtbaar houden"
 
-#: mainwindow.cpp:1992
+#: mainwindow.cpp:1972
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Verbindingstabbladen"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2044
 #, kde-format
 msgid "Close Tab"
 msgstr "Tabblad sluiten"
 
-#: mainwindow.cpp:2094
+#: mainwindow.cpp:2074
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr "Stoppen met typen"
 
-#: mainwindow.cpp:2096
+#: mainwindow.cpp:2076
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Stoppen met typen van de klembordtekst"
 
-#: mainwindow.cpp:2101
+#: mainwindow.cpp:2081
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2090,7 +2060,7 @@ msgstr ""
 "Typ de tekst die op het klembord staat, voor inlogschermen en andere "
 "situaties waarin plakken niet werkt"
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2094
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2100,13 +2070,13 @@ msgstr ""
 "Verstuurt elke toets, inclusief sneltoetsen zoals Alt+Tab, naar het externe "
 "bureaublad wanneer deze de focus heeft"
 
-#: mainwindow.cpp:2137
+#: mainwindow.cpp:2117
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "Het klembord bevat geen tekst."
 
-#: mainwindow.cpp:2145
+#: mainwindow.cpp:2125
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2122,7 +2092,7 @@ msgstr[1] ""
 "De tekst bevat %1 regels. Bij het typen ervan wordt na elke regel op Enter "
 "gedrukt, waardoor opdrachten kunnen worden uitgevoerd."
 
-#: mainwindow.cpp:2153
+#: mainwindow.cpp:2133
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2130,46 +2100,46 @@ msgid_plural "Typing %1 characters takes %2."
 msgstr[0] "Typen van %1 teken neemt %2."
 msgstr[1] "Typen van %1 tekens neemt %2."
 
-#: mainwindow.cpp:2161
+#: mainwindow.cpp:2141
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "Tekst in klembord typen"
 
-#: mainwindow.cpp:2162
+#: mainwindow.cpp:2142
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Text typen"
 
-#: mainwindow.cpp:2273
+#: mainwindow.cpp:2253
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Wilt u KDE Remote Desktop Client afsluiten?"
 
-#: mainwindow.cpp:2274
+#: mainwindow.cpp:2254
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Afsluiten bevestigen"
 
-#: mainwindow.cpp:2442
+#: mainwindow.cpp:2422
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Verbinden me&t:"
 
-#: mainwindow.cpp:2444
+#: mainwindow.cpp:2424
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protocol"
 
-#: mainwindow.cpp:2449
+#: mainwindow.cpp:2429
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Typ hier om te verbinden naar een adres en de lijst te filteren."
 
-#: mainwindow.cpp:2457
+#: mainwindow.cpp:2437
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2178,35 +2148,35 @@ msgstr ""
 "Type hier een IP-adres of DNS-naam. Wis de regel om een lijst met "
 "verbindingensmethoden te krijgen."
 
-#: mainwindow.cpp:2461
+#: mainwindow.cpp:2441
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Met het adres verbinden"
 
-#: mainwindow.cpp:2553
+#: mainwindow.cpp:2533
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Bureaubladen op afstand"
 
-#: mainwindow.cpp:2581
+#: mainwindow.cpp:2561
 #, kde-format
 msgid "Filter"
 msgstr "Filter"
 
-#: mainwindow.cpp:2582
+#: mainwindow.cpp:2562
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Externe bureaubladen filteren"
 
-#: mainwindow.cpp:2649
+#: mainwindow.cpp:2629
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "De externe computer is mogelijk afgesloten of opnieuw opgestart."
 
-#: mainwindow.cpp:2653
+#: mainwindow.cpp:2633
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -3286,7 +3256,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Maak verbinding met het netwerk of de VPN van het domein."
 
-#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1023 vnc/vncview.cpp:366
+#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1020 vnc/vncview.cpp:366
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3518,25 +3488,20 @@ msgctxt "@title:window"
 msgid "KRDC – Screen %1"
 msgstr "KRDC – scherm %1"
 
-#: rdp/rdpviewfactory.cpp:112
-#, kde-format
-msgid "Connect to a Windows Remote Desktop (RDP)"
-msgstr "Verbinding met een Windows-bureaublad op afstand (RDP)"
-
-#: rdp/rdpviewfactory.cpp:195
+#: rdp/rdpviewfactory.cpp:191
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid "This file requires a gateway, but its address “%1” is not valid."
 msgstr ""
 "Dit bestand vereist een gateway, maar het adres ervan, “%1”, is niet geldig."
 
-#: rdp/rdpviewfactory.cpp:196
+#: rdp/rdpviewfactory.cpp:192
 #, kde-format
 msgctxt "@title:window"
 msgid "Invalid Gateway"
 msgstr "Ongeldige gateway"
 
-#: rdp/rdpviewfactory.cpp:205
+#: rdp/rdpviewfactory.cpp:201
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3546,25 +3511,11 @@ msgstr ""
 "Dit bestand maakt verbinding via de gateway “%1”, die uw aanmeldgegevens zou "
 "kunnen vastleggen. Ga alleen door als u dit bestand vertrouwt."
 
-#: rdp/rdpviewfactory.cpp:208
+#: rdp/rdpviewfactory.cpp:204
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Gateway from File?"
 msgstr "Gateway uit bestand gebruiken?"
-
-#: rdp/rdpviewfactory.cpp:282
-#, kde-format
-msgid "New RDP Connection…"
-msgstr "Nieuwe RDP-verbinding…"
-
-#: rdp/rdpviewfactory.cpp:293
-#, kde-format
-msgid ""
-"<html>Enter the address here. Port is optional.<br /><i>Example: "
-"rdpserver:3389 (host:port)</i></html>"
-msgstr ""
-"<html>Voer hier het adres in. De poort is optioneel <br /><i>Voorbeeld: "
-"rdpserver:3389 (hostnaam:poort)</i></html>"
 
 #: rdp/sharedfolderfield.cpp:18
 #, kde-format
@@ -3854,7 +3805,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Open een nieuw .vv-bestand voor deze virtuele machine."
 
-#: spice/spiceview.cpp:942
+#: spice/spiceview.cpp:940
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3864,18 +3815,18 @@ msgstr ""
 "De server heeft het wachtwoord in het verbindingsbestand geweigerd; mogelijk "
 "is dit wachtwoord verlopen. Open een nieuw bestand of voer het wachtwoord in."
 
-#: spice/spiceview.cpp:944
+#: spice/spiceview.cpp:942
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Authenticatie is vereist om met <b>%1</b> te verbinden."
 
-#: spice/spiceview.cpp:1014
+#: spice/spiceview.cpp:1011
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "De TLS-handdruk is mislukt."
 
-#: spice/spiceview.cpp:1015
+#: spice/spiceview.cpp:1012
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3885,13 +3836,13 @@ msgstr ""
 "Controleer of de server TLS uitsluitend op een aparte poort accepteert en of "
 "het certificaat ervan wordt vertrouwd."
 
-#: spice/spiceview.cpp:1018
+#: spice/spiceview.cpp:1015
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "De server weigerde de SPICE-verbinding."
 
-#: spice/spiceview.cpp:1019
+#: spice/spiceview.cpp:1016
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3901,7 +3852,7 @@ msgstr ""
 "Controleer of deze poort toebehoort aan een SPICE-server met een compatibele "
 "protocolversie."
 
-#: spice/spiceview.cpp:1029
+#: spice/spiceview.cpp:1026
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3911,7 +3862,7 @@ msgstr ""
 "Zorg ervoor dat de virtuele machine draait en dat het SPICE-display ervan op "
 "dit adres luistert."
 
-#: spice/spiceviewfactory.cpp:174
+#: spice/spiceviewfactory.cpp:172
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3921,29 +3872,11 @@ msgstr ""
 "Dit bestand maakt verbinding via de proxy “%1”, die de sessie zou kunnen "
 "onderscheppen. Ga alleen door als u dit bestand vertrouwt."
 
-#: spice/spiceviewfactory.cpp:176
+#: spice/spiceviewfactory.cpp:174
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "Proxy uit bestand gebruiken?"
-
-#: spice/spiceviewfactory.cpp:203
-#, kde-format
-msgid "New SPICE Connection…"
-msgstr "Nieuwe SPICE-verbinding…"
-
-#: spice/spiceviewfactory.cpp:208
-#, kde-format
-msgid "Connect to a SPICE Remote Desktop"
-msgstr "Verbinding maken met een extern SPICE-bureaublad"
-
-#: spice/spiceviewfactory.cpp:214
-#, kde-format
-msgid ""
-"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
-msgstr ""
-"<html>Voer hier het adres in.<br /><i>Voorbeeld: spice://myhost:5900</i></"
-"html>"
 
 #. i18n: ectx: property (text), widget (QLabel, scalingLabel)
 #: vnc/vncpreferences.ui:39
@@ -4196,24 +4129,64 @@ msgstr ""
 "Configureer de VNC-server zodat deze gebruikmaakt van authenticatie met VNC-"
 "wachtwoord."
 
-#: vnc/vncviewfactory.cpp:47
-#, kde-format
-msgid "New VNC Connection…"
-msgstr "Nieuwe VNC-verbinding…"
+#~ msgctxt "@info diagnostic timeline"
+#~ msgid "Connection dropped, reconnecting: %1"
+#~ msgstr "Verbinding vervallen, opnieuw verbinden: %1"
 
-#: vnc/vncviewfactory.cpp:52
-#, kde-format
-msgid "Connect to a VNC Remote Desktop"
-msgstr "Verbinding maken met een VNC-bureaublad op afstand"
+#~ msgctxt "@info diagnostic timeline"
+#~ msgid "Reconnected"
+#~ msgstr "Opnieuw verbonden"
 
-#: vnc/vncviewfactory.cpp:58
-#, kde-format
-msgid ""
-"<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
-"screen)</i></html>"
-msgstr ""
-"<html>Voer hier het adres in.<br /><i>Voorbeeld: vncserver:1 (hostnaam:"
-"poort / scherm)</i></html>"
+#~ msgctxt "@info"
+#~ msgid "KRDC keeps trying until the connection is back."
+#~ msgstr "KRDC blijft het proberen totdat de verbinding is hersteld."
+
+#~ msgctxt "@title"
+#~ msgid "Connection to %1 interrupted"
+#~ msgstr "Verbinding met %1 onderbroken"
+
+#~ msgctxt "@action:button"
+#~ msgid "&Disconnect"
+#~ msgstr "Verbinding &verbreken"
+
+#~ msgid "Connect to a Windows Remote Desktop (RDP)"
+#~ msgstr "Verbinding met een Windows-bureaublad op afstand (RDP)"
+
+#~ msgid "New RDP Connection…"
+#~ msgstr "Nieuwe RDP-verbinding…"
+
+#~ msgid ""
+#~ "<html>Enter the address here. Port is optional.<br /><i>Example: "
+#~ "rdpserver:3389 (host:port)</i></html>"
+#~ msgstr ""
+#~ "<html>Voer hier het adres in. De poort is optioneel <br /><i>Voorbeeld: "
+#~ "rdpserver:3389 (hostnaam:poort)</i></html>"
+
+#~ msgid "New SPICE Connection…"
+#~ msgstr "Nieuwe SPICE-verbinding…"
+
+#~ msgid "Connect to a SPICE Remote Desktop"
+#~ msgstr "Verbinding maken met een extern SPICE-bureaublad"
+
+#~ msgid ""
+#~ "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html>Voer hier het adres in.<br /><i>Voorbeeld: spice://myhost:5900</i></"
+#~ "html>"
+
+#~ msgid "New VNC Connection…"
+#~ msgstr "Nieuwe VNC-verbinding…"
+
+#~ msgid "Connect to a VNC Remote Desktop"
+#~ msgstr "Verbinding maken met een VNC-bureaublad op afstand"
+
+#~ msgid ""
+#~ "<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
+#~ "screen)</i></html>"
+#~ msgstr ""
+#~ "<html>Voer hier het adres in.<br /><i>Voorbeeld: vncserver:1 (hostnaam:"
+#~ "poort / scherm)</i></html>"
 
 #~ msgid "Resolution:"
 #~ msgstr "Resolutie"

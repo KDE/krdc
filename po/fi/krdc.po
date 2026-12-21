@@ -14,7 +14,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 01:01+0000\n"
+"POT-Creation-Date: 2026-12-21 06:50+0000\n"
 "PO-Revision-Date: 2026-11-19 18:10+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -276,13 +276,13 @@ msgstr "Asetukset…"
 msgid "&Remove"
 msgstr "Poista"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1564
-#: mainwindow.cpp:1588
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:751 mainwindow.cpp:1544
+#: mainwindow.cpp:1568
 #, kde-format
 msgid "Unusable URL"
 msgstr "Kelvoton verkko-osoite"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1588
+#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1568
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr "Valittua konetta ei voida käsitellä."
@@ -606,63 +606,31 @@ msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "Yhdistetty"
 
-#: connectionstatuswidget.cpp:663
-#, kde-format
-msgctxt "@info diagnostic timeline"
-msgid "Connection dropped, reconnecting: %1"
-msgstr "Yhteys katkaistiin, yhdistetään uudelleen: %1"
-
-#: connectionstatuswidget.cpp:663
-#, kde-format
-msgctxt "@info diagnostic timeline"
-msgid "Reconnected"
-msgstr "Yhdistetty uudelleen"
-
-#: connectionstatuswidget.cpp:676
-#, kde-format
-msgctxt "@info"
-msgid "KRDC keeps trying until the connection is back."
-msgstr "KRDC yrittää uudelleen, kunnes yhteys palaa."
-
-#: connectionstatuswidget.cpp:680
-#, kde-format
-msgctxt "@title"
-msgid "Connection to %1 interrupted"
-msgstr "Yhteys palvelimeen %1 keskeytyi"
-
-#: connectionstatuswidget.cpp:682
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Disconnect"
-msgctxt "@action:button"
-msgid "&Disconnect"
-msgstr "Katkaise yhteys"
-
-#: connectionstatuswidget.cpp:692
+#: connectionstatuswidget.cpp:667
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr "Epäonnistui, kun: %1"
 
-#: connectionstatuswidget.cpp:774
+#: connectionstatuswidget.cpp:749
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr "Istunto (%1) päättyi"
 
-#: connectionstatuswidget.cpp:776
+#: connectionstatuswidget.cpp:751
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "Yhteys palvelimeen %1 menetetty"
 
-#: connectionstatuswidget.cpp:778
+#: connectionstatuswidget.cpp:753
 #, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "Ei voitu yhdistää palvelimeen %1"
 
-#: connectionstatuswidget.cpp:793
+#: connectionstatuswidget.cpp:768
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Reconnect"
@@ -670,7 +638,7 @@ msgctxt "@action:button"
 msgid "Reconnect &Now"
 msgstr "Yhdistä uudelleen"
 
-#: connectionstatuswidget.cpp:795
+#: connectionstatuswidget.cpp:770
 #, fuzzy, kde-format
 #| msgctxt "@info connection step"
 #| msgid "Reconnecting"
@@ -678,7 +646,7 @@ msgctxt "@action:button"
 msgid "St&op Reconnecting"
 msgstr "Yhdistetään uudelleen"
 
-#: connectionstatuswidget.cpp:796
+#: connectionstatuswidget.cpp:771
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -686,7 +654,7 @@ msgid ""
 "automatically next time."
 msgstr ""
 
-#: connectionstatuswidget.cpp:798
+#: connectionstatuswidget.cpp:773
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Reconnect"
@@ -694,7 +662,7 @@ msgctxt "@action:button"
 msgid "&Reconnect"
 msgstr "Yhdistä uudelleen"
 
-#: connectionstatuswidget.cpp:798
+#: connectionstatuswidget.cpp:773
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Connect Again"
@@ -702,7 +670,7 @@ msgctxt "@action:button"
 msgid "&Connect Again"
 msgstr "Yhdistä uudelleen"
 
-#: connectionstatuswidget.cpp:804
+#: connectionstatuswidget.cpp:779
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Address"
@@ -710,7 +678,7 @@ msgctxt "@action:button"
 msgid "Edit &Address"
 msgstr "Muokkaa osoitetta"
 
-#: connectionstatuswidget.cpp:807
+#: connectionstatuswidget.cpp:782
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
@@ -718,7 +686,7 @@ msgctxt "@action:button"
 msgid "Edit &Host Settings…"
 msgstr "Muuta koneen asetuksia…"
 
-#: connectionstatuswidget.cpp:809
+#: connectionstatuswidget.cpp:784
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Close Tab"
@@ -726,13 +694,13 @@ msgctxt "@action:button"
 msgid "Close &Tab"
 msgstr "Sulje välilehti"
 
-#: connectionstatuswidget.cpp:820
+#: connectionstatuswidget.cpp:795
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
 msgstr ""
 
-#: connectionstatuswidget.cpp:856
+#: connectionstatuswidget.cpp:831
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Show details"
@@ -740,7 +708,7 @@ msgctxt "@action:button"
 msgid "&Show details"
 msgstr "Näytä yksityiskohdat"
 
-#: connectionstatuswidget.cpp:856
+#: connectionstatuswidget.cpp:831
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Hide details"
@@ -1104,7 +1072,7 @@ msgstr ""
 "Huomaa, että asetukset tulevat käyttöön vasta ottaessasi koneeseen uudelleen "
 "yhteyttä."
 
-#: core/hostpreferences.cpp:460 mainwindow.cpp:2460
+#: core/hostpreferences.cpp:460 mainwindow.cpp:2440
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Connect"
@@ -1610,8 +1578,8 @@ msgstr "Yhteys"
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE-etätyöpöytäasiakas käynnistettiin"
 
-#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2418
-#: mainwindow.cpp:2520
+#: mainwindow.cpp:337 mainwindow.cpp:357 mainwindow.cpp:2398
+#: mainwindow.cpp:2500
 #, kde-format
 msgid "New Connection"
 msgstr "Uusi yhteys"
@@ -1697,7 +1665,7 @@ msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr "Määritä käytettävä etätyöpöytäympäristö."
 
-#: mainwindow.cpp:450 mainwindow.cpp:2061
+#: mainwindow.cpp:450 mainwindow.cpp:2041
 #, kde-format
 msgid "Disconnect"
 msgstr "Katkaise yhteys"
@@ -1776,7 +1744,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr ""
 
-#: mainwindow.cpp:548 mainwindow.cpp:2098
+#: mainwindow.cpp:548 mainwindow.cpp:2078
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
@@ -1848,60 +1816,60 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1005
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Yhdistetään palvelimeen %1"
 
-#: mainwindow.cpp:1029
+#: mainwindow.cpp:1009
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Tunnistaudutaan palvelimeen %1"
 
-#: mainwindow.cpp:1033
+#: mainwindow.cpp:1013
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Valmistellaan yhdistämistä palvelimeen %1"
 
-#: mainwindow.cpp:1037
+#: mainwindow.cpp:1017
 #, kde-format
 msgid "Connected to %1"
 msgstr "Yhdistetty palvelimeen %1"
 
-#: mainwindow.cpp:1073
+#: mainwindow.cpp:1053
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Kopioi kuvankaappaus leikepöydälle"
 
-#: mainwindow.cpp:1180
+#: mainwindow.cpp:1160
 #, fuzzy, kde-format
 #| msgid "Switch to Full Screen Mode"
 msgid "Exit Full Screen Mode"
 msgstr "Vaihda koko näytön tilaan"
 
-#: mainwindow.cpp:1181
+#: mainwindow.cpp:1161
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Koko näyttö"
 
-#: mainwindow.cpp:1184
+#: mainwindow.cpp:1164
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Full Screen Mode"
 msgstr "Koko näyttö"
 
-#: mainwindow.cpp:1185
+#: mainwindow.cpp:1165
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Koko näyttö"
 
-#: mainwindow.cpp:1296
+#: mainwindow.cpp:1276
 #, fuzzy, kde-format
 #| msgid ""
 #| "A folder on this computer that the remote computer can read and write."
@@ -1909,7 +1877,7 @@ msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr "Tämän tietokoneen kansio, jota etäkone voi lukea ja johon kirjoittaa."
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1278
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1917,7 +1885,7 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1306
+#: mainwindow.cpp:1286
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1925,7 +1893,7 @@ msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr "Tarkista, että etätyöpöytäjako on otettu etäkoneessa käyttöön."
 
-#: mainwindow.cpp:1314
+#: mainwindow.cpp:1294
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1933,186 +1901,186 @@ msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr "Tarkista, että etätyöpöytäjako on otettu etäkoneessa käyttöön."
 
-#: mainwindow.cpp:1317
+#: mainwindow.cpp:1297
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1564
+#: mainwindow.cpp:1544
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr "Tämä yhteystyyppi ei voi käsitellä annettua osoitetta."
 
-#: mainwindow.cpp:1624
+#: mainwindow.cpp:1604
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Yhdistä"
 
-#: mainwindow.cpp:1625
+#: mainwindow.cpp:1605
 #, fuzzy, kde-format
 #| msgid "Rename"
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Muuta nimeä"
 
-#: mainwindow.cpp:1627 mainwindow.cpp:1811
+#: mainwindow.cpp:1607 mainwindow.cpp:1791
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Asetukset"
 
-#: mainwindow.cpp:1630
+#: mainwindow.cpp:1610
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1634
+#: mainwindow.cpp:1614
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "Poista"
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1630
 #, kde-format
 msgid "Rename %1"
 msgstr "Muuta kohteen %1 nimeä"
 
-#: mainwindow.cpp:1650
+#: mainwindow.cpp:1630
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Muuta kohteen %1 nimeksi"
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1639
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Haluatko varmasti poistaa kohteen %1?"
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1639
 #, kde-format
 msgid "Delete %1"
 msgstr "Poista %1"
 
-#: mainwindow.cpp:1668
+#: mainwindow.cpp:1648
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr ""
 
-#: mainwindow.cpp:1686
+#: mainwindow.cpp:1666
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1692
+#: mainwindow.cpp:1672
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1808
+#: mainwindow.cpp:1788
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Lisää kirjanmerkki"
 
-#: mainwindow.cpp:1828
+#: mainwindow.cpp:1808
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr ""
 
-#: mainwindow.cpp:1829
+#: mainwindow.cpp:1809
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr ""
 
-#: mainwindow.cpp:1831
+#: mainwindow.cpp:1811
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Sulje välilehti"
 
-#: mainwindow.cpp:1888
+#: mainwindow.cpp:1868
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Yhdistä VNC-etätyöpöydälle"
 
-#: mainwindow.cpp:1889
+#: mainwindow.cpp:1869
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "Yhdistä VNC-etätyöpöydälle"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1942
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Suodatin"
 
-#: mainwindow.cpp:1962
+#: mainwindow.cpp:1942
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr ""
 
-#: mainwindow.cpp:1964
+#: mainwindow.cpp:1944
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr ""
 
-#: mainwindow.cpp:1979
+#: mainwindow.cpp:1959
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1986
+#: mainwindow.cpp:1966
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1992
+#: mainwindow.cpp:1972
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Yhteys"
 
-#: mainwindow.cpp:2064
+#: mainwindow.cpp:2044
 #, kde-format
 msgid "Close Tab"
 msgstr "Sulje välilehti"
 
-#: mainwindow.cpp:2094
+#: mainwindow.cpp:2074
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2096
+#: mainwindow.cpp:2076
 #, fuzzy, kde-format
 #| msgid "Copy Screenshot to Clipboard"
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Kopioi kuvankaappaus leikepöydälle"
 
-#: mainwindow.cpp:2101
+#: mainwindow.cpp:2081
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2120,7 +2088,7 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:2114
+#: mainwindow.cpp:2094
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2128,13 +2096,13 @@ msgid ""
 "while it has focus"
 msgstr ""
 
-#: mainwindow.cpp:2137
+#: mainwindow.cpp:2117
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:2145
+#: mainwindow.cpp:2125
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2146,7 +2114,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:2153
+#: mainwindow.cpp:2133
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2154,49 +2122,49 @@ msgid_plural "Typing %1 characters takes %2."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:2161
+#: mainwindow.cpp:2141
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:2162
+#: mainwindow.cpp:2142
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Tyyppi"
 
-#: mainwindow.cpp:2273
+#: mainwindow.cpp:2253
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Haluatko varmasti lopettaa KDE-etätyöpöytäasiakkaan?"
 
-#: mainwindow.cpp:2274
+#: mainwindow.cpp:2254
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Vahvista lopettaminen"
 
-#: mainwindow.cpp:2442
+#: mainwindow.cpp:2422
 #, fuzzy, kde-format
 #| msgid "Connect to:"
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "Yhdistä kohteeseen:"
 
-#: mainwindow.cpp:2444
+#: mainwindow.cpp:2424
 #, fuzzy, kde-format
 #| msgid "Protocol:"
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Yhteyskäytäntö:"
 
-#: mainwindow.cpp:2449
+#: mainwindow.cpp:2429
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Suodata luetteloa alkamalla kirjoittaa tähän osoitetta."
 
-#: mainwindow.cpp:2457
+#: mainwindow.cpp:2437
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2205,7 +2173,7 @@ msgstr ""
 "Kirjoita tähän IP- tai DNS-nimi. Luettelon yhteystavoista saa tyhjentämällä "
 "rivin."
 
-#: mainwindow.cpp:2461
+#: mainwindow.cpp:2441
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "Lost connection to the server."
@@ -2213,30 +2181,30 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Palvelinyhteys katkesi."
 
-#: mainwindow.cpp:2553
+#: mainwindow.cpp:2533
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Etätyöpöydät"
 
-#: mainwindow.cpp:2581
+#: mainwindow.cpp:2561
 #, kde-format
 msgid "Filter"
 msgstr "Suodatin"
 
-#: mainwindow.cpp:2582
+#: mainwindow.cpp:2562
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "Etätyöpöydät"
 
-#: mainwindow.cpp:2649
+#: mainwindow.cpp:2629
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr "Etäkone on voitu sammuttaa tai käynnistää uudelleen."
 
-#: mainwindow.cpp:2653
+#: mainwindow.cpp:2633
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -3312,7 +3280,7 @@ msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr "Yhdistä verkkoon tai verkkoalueen VPN:ään."
 
-#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1023 vnc/vncview.cpp:366
+#: rdp/rdpview.cpp:561 spice/spiceview.cpp:1020 vnc/vncview.cpp:366
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3536,25 +3504,20 @@ msgctxt "@title:window"
 msgid "KRDC – Screen %1"
 msgstr "KRDC – näyttö %1"
 
-#: rdp/rdpviewfactory.cpp:112
-#, kde-format
-msgid "Connect to a Windows Remote Desktop (RDP)"
-msgstr "Yhdistä Windows-etätyöpöydälle (RDP)"
-
-#: rdp/rdpviewfactory.cpp:195
+#: rdp/rdpviewfactory.cpp:191
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid "This file requires a gateway, but its address “%1” is not valid."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:196
+#: rdp/rdpviewfactory.cpp:192
 #, fuzzy, kde-format
 #| msgid "Gateway"
 msgctxt "@title:window"
 msgid "Invalid Gateway"
 msgstr "Yhdyskäytävä"
 
-#: rdp/rdpviewfactory.cpp:205
+#: rdp/rdpviewfactory.cpp:201
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3562,25 +3525,11 @@ msgid ""
 "details. Continue only if you trust this file."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:208
+#: rdp/rdpviewfactory.cpp:204
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Gateway from File?"
 msgstr ""
-
-#: rdp/rdpviewfactory.cpp:282
-#, kde-format
-msgid "New RDP Connection…"
-msgstr "Uusi RDP-yhteys…"
-
-#: rdp/rdpviewfactory.cpp:293
-#, kde-format
-msgid ""
-"<html>Enter the address here. Port is optional.<br /><i>Example: "
-"rdpserver:3389 (host:port)</i></html>"
-msgstr ""
-"<html>Syötä osoite tähän. Portti on valinnainen.<br /><i>Esimerkki: "
-"rdpserver:3389 (konenimi:portti)</i></html>"
 
 #: rdp/sharedfolderfield.cpp:18
 #, kde-format
@@ -3865,7 +3814,7 @@ msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr ""
 
-#: spice/spiceview.cpp:942
+#: spice/spiceview.cpp:940
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3873,18 +3822,18 @@ msgid ""
 "expired. Open a new file, or enter the password."
 msgstr ""
 
-#: spice/spiceview.cpp:944
+#: spice/spiceview.cpp:942
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "<b>%1</b> – yhdistäminen vaatii todennuksen."
 
-#: spice/spiceview.cpp:1014
+#: spice/spiceview.cpp:1011
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS-kättely epäonnistui."
 
-#: spice/spiceview.cpp:1015
+#: spice/spiceview.cpp:1012
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3894,13 +3843,13 @@ msgstr ""
 "Tarkista, hyväksyykö palvelin TLS:n vain eri portista ja luotetaanko sen "
 "varmenteeseen."
 
-#: spice/spiceview.cpp:1018
+#: spice/spiceview.cpp:1015
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Palvelin torjui SPICE-yhteyden."
 
-#: spice/spiceview.cpp:1019
+#: spice/spiceview.cpp:1016
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3910,7 +3859,7 @@ msgstr ""
 "Tarkista, että portti kuuluu SPICE-palvelimelle, jonka yhteyskäytäntöversio "
 "on yhteensopiva."
 
-#: spice/spiceview.cpp:1029
+#: spice/spiceview.cpp:1026
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3920,7 +3869,7 @@ msgstr ""
 "Varmista, että virtuaalikone on käynnissä ja että sen SPICE-näkymä kuuntelee "
 "tätä osoitetta."
 
-#: spice/spiceviewfactory.cpp:174
+#: spice/spiceviewfactory.cpp:172
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3928,28 +3877,11 @@ msgid ""
 "session. Continue only if you trust this file."
 msgstr ""
 
-#: spice/spiceviewfactory.cpp:176
+#: spice/spiceviewfactory.cpp:174
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr ""
-
-#: spice/spiceviewfactory.cpp:203
-#, kde-format
-msgid "New SPICE Connection…"
-msgstr "Uusi SPICE-yhteys…"
-
-#: spice/spiceviewfactory.cpp:208
-#, kde-format
-msgid "Connect to a SPICE Remote Desktop"
-msgstr "Yhdistä SPICE-etätyöpöydälle"
-
-#: spice/spiceviewfactory.cpp:214
-#, kde-format
-msgid ""
-"<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></html>"
-msgstr ""
-"<html>Syötä osoite tähän.<br /><i>Esim:: spice://konenimi:5900</i></html>"
 
 #. i18n: ectx: property (text), widget (QLabel, scalingLabel)
 #: vnc/vncpreferences.ui:39
@@ -4198,24 +4130,66 @@ msgstr ""
 "Aseta VNC-palvelin käyttämään tavallista VNC-salasanatodennusta tai yhdistä "
 "siihen SSH-tunnelin kautta."
 
-#: vnc/vncviewfactory.cpp:47
-#, kde-format
-msgid "New VNC Connection…"
-msgstr "Uusi VNC-yhteys…"
+#~ msgctxt "@info diagnostic timeline"
+#~ msgid "Connection dropped, reconnecting: %1"
+#~ msgstr "Yhteys katkaistiin, yhdistetään uudelleen: %1"
 
-#: vnc/vncviewfactory.cpp:52
-#, kde-format
-msgid "Connect to a VNC Remote Desktop"
-msgstr "Yhdistä VNC-etätyöpöydälle"
+#~ msgctxt "@info diagnostic timeline"
+#~ msgid "Reconnected"
+#~ msgstr "Yhdistetty uudelleen"
 
-#: vnc/vncviewfactory.cpp:58
-#, kde-format
-msgid ""
-"<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
-"screen)</i></html>"
-msgstr ""
-"<html>Syötä osoite tähän.<br /><i>Esim:: vncserver:1 (konenimi:portti / "
-"ruutu)</i></html>"
+#~ msgctxt "@info"
+#~ msgid "KRDC keeps trying until the connection is back."
+#~ msgstr "KRDC yrittää uudelleen, kunnes yhteys palaa."
+
+#~ msgctxt "@title"
+#~ msgid "Connection to %1 interrupted"
+#~ msgstr "Yhteys palvelimeen %1 keskeytyi"
+
+#, fuzzy
+#~| msgctxt "@action:button"
+#~| msgid "Disconnect"
+#~ msgctxt "@action:button"
+#~ msgid "&Disconnect"
+#~ msgstr "Katkaise yhteys"
+
+#~ msgid "Connect to a Windows Remote Desktop (RDP)"
+#~ msgstr "Yhdistä Windows-etätyöpöydälle (RDP)"
+
+#~ msgid "New RDP Connection…"
+#~ msgstr "Uusi RDP-yhteys…"
+
+#~ msgid ""
+#~ "<html>Enter the address here. Port is optional.<br /><i>Example: "
+#~ "rdpserver:3389 (host:port)</i></html>"
+#~ msgstr ""
+#~ "<html>Syötä osoite tähän. Portti on valinnainen.<br /><i>Esimerkki: "
+#~ "rdpserver:3389 (konenimi:portti)</i></html>"
+
+#~ msgid "New SPICE Connection…"
+#~ msgstr "Uusi SPICE-yhteys…"
+
+#~ msgid "Connect to a SPICE Remote Desktop"
+#~ msgstr "Yhdistä SPICE-etätyöpöydälle"
+
+#~ msgid ""
+#~ "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></"
+#~ "html>"
+#~ msgstr ""
+#~ "<html>Syötä osoite tähän.<br /><i>Esim:: spice://konenimi:5900</i></html>"
+
+#~ msgid "New VNC Connection…"
+#~ msgstr "Uusi VNC-yhteys…"
+
+#~ msgid "Connect to a VNC Remote Desktop"
+#~ msgstr "Yhdistä VNC-etätyöpöydälle"
+
+#~ msgid ""
+#~ "<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
+#~ "screen)</i></html>"
+#~ msgstr ""
+#~ "<html>Syötä osoite tähän.<br /><i>Esim:: vncserver:1 (konenimi:portti / "
+#~ "ruutu)</i></html>"
 
 #~ msgid "Resolution:"
 #~ msgstr "Tarkkuus:"
