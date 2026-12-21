@@ -58,7 +58,7 @@ SshTunnelThread::~SshTunnelThread()
 {
     m_stop_thread = true;
     // Closing the connection must also wake a thread waiting for the dialog.
-    m_hostKeyConfirmation.release();
+    m_promptAnswered.release();
     wait();
 }
 
@@ -72,24 +72,17 @@ QString SshTunnelThread::password() const
     return m_password;
 }
 
-// This is called by the main thread, but from a slot connected to our signal via BlockingQueuedConnection
-// so this is safe even without a mutex, the semaphore in BlockingQueuedConnection takes care of the synchronization.
+// The thread only reads these after acquiring the semaphore, so they need no mutex.
 void SshTunnelThread::setPassword(const QString &password, PasswordOrigin origin)
 {
     m_password = password;
     m_passwordOrigin = origin;
-}
-
-// This is called by the main thread, but from a slot connected to our signal via BlockingQueuedConnection
-// so this is safe even without a mutex, the semaphore in BlockingQueuedConnection takes care of the synchronization.
-void SshTunnelThread::userCanceledPasswordRequest()
-{
-    m_passwordRequestCanceledByUser = true;
+    m_promptAnswered.release();
 }
 
 void SshTunnelThread::acceptHostKey()
 {
-    m_hostKeyConfirmation.release();
+    m_promptAnswered.release();
 }
 
 bool SshTunnelThread::connectToServer(ssh_session session)
@@ -121,7 +114,7 @@ bool SshTunnelThread::verifyHostKey(ssh_session session)
         // The server can close an unauthenticated session while the user checks the fingerprint.
         ssh_disconnect(session);
         Q_EMIT hostKeyConfirmationRequested(QString::fromUtf8(m_host), m_sshPort, fingerprint);
-        m_hostKeyConfirmation.acquire();
+        m_promptAnswered.acquire();
         if (!connectToServer(session)) {
             return false;
         }
@@ -207,19 +200,20 @@ void SshTunnelThread::run()
     // First try authenticating via ssh agent
     int res = ssh_userauth_agent(session, nullptr);
 
-    m_passwordRequestCanceledByUser = false;
     if (res != SSH_AUTH_SUCCESS) {
         // If ssh agent didn't work, try with password
-        Q_EMIT passwordRequest(NoFlags); // This calls blockingly to the main thread which will call setPassword
-        if (m_passwordRequestCanceledByUser) {
+        Q_EMIT passwordRequest(NoFlags);
+        m_promptAnswered.acquire();
+        if (m_stop_thread) {
             return;
         }
         res = ssh_userauth_password(session, nullptr, m_password.toUtf8().constData());
 
         // If password didn't work but came from the wallet, ask the user for the password
         if (res != SSH_AUTH_SUCCESS && m_passwordOrigin == PasswordFromWallet) {
-            Q_EMIT passwordRequest(IgnoreWallet); // This calls blockingly to the main thread which will call setPassword
-            if (m_passwordRequestCanceledByUser) {
+            Q_EMIT passwordRequest(IgnoreWallet);
+            m_promptAnswered.acquire();
+            if (m_stop_thread) {
                 return;
             }
             res = ssh_userauth_password(session, nullptr, m_password.toUtf8().constData());

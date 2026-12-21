@@ -49,12 +49,12 @@ public:
 
     QString password() const;
     void setPassword(const QString &password, PasswordOrigin origin);
-    void userCanceledPasswordRequest();
     void acceptHostKey();
 
     void run() override;
 
 Q_SIGNALS:
+    // The thread waits for setPassword() or acceptHostKey(); deleting it refuses the request.
     void hostKeyConfirmationRequested(const QString &host, int port, const QString &fingerprint);
     void passwordRequest(PasswordRequestFlags flags);
     void listenReady();
@@ -72,9 +72,8 @@ private:
     bool m_loopback;
     QString m_password;
     PasswordOrigin m_passwordOrigin;
-    bool m_passwordRequestCanceledByUser;
 
-    QSemaphore m_hostKeyConfirmation;
+    QSemaphore m_promptAnswered;
     std::atomic_bool m_stop_thread;
 };
 

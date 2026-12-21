@@ -489,7 +489,7 @@ bool RemoteView::start()
                                                 prefs->sshTunnelUserName().toUtf8(),
                                                 prefs->useSshTunnelLoopback());
         connect(m_sshTunnelThread, &SshTunnelThread::hostKeyConfirmationRequested, this, &RemoteView::sshConfirmHostKey, Qt::QueuedConnection);
-        connect(m_sshTunnelThread, &SshTunnelThread::passwordRequest, this, &RemoteView::sshRequestPassword, Qt::BlockingQueuedConnection);
+        connect(m_sshTunnelThread, &SshTunnelThread::passwordRequest, this, &RemoteView::sshRequestPassword, Qt::QueuedConnection);
         connect(m_sshTunnelThread, &SshTunnelThread::errorMessage, this, &RemoteView::sshErrorMessage);
 
         m_host = QStringLiteral("127.0.0.1");
@@ -1098,32 +1098,45 @@ void RemoteView::sshConfirmHostKey(const QString &host, int port, const QString 
 
 void RemoteView::sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags)
 {
+    if (!m_sshTunnelThread || sender() != m_sshTunnelThread) {
+        return;
+    }
     qCDebug(KRDC) << "request ssh password";
     m_saveSshPassword = false;
 
+    const QPointer<SshTunnelThread> tunnel(m_sshTunnelThread);
     if ((flags & SshTunnelThread::IgnoreWallet) != SshTunnelThread::IgnoreWallet) {
         const QString walletPassword = readWalletSshPassword();
+        if (!tunnel) {
+            return; // quit while reading the wallet
+        }
 
         if (!walletPassword.isNull()) {
-            m_sshTunnelThread->setPassword(walletPassword, SshTunnelThread::PasswordFromWallet);
+            tunnel->setPassword(walletPassword, SshTunnelThread::PasswordFromWallet);
             return;
         }
     }
 
-    KPasswordDialog dialog(this, passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
-    initializePasswordDialog(dialog);
-    dialog.setPrompt(i18n("Please enter the SSH password."));
-    if (dialog.exec() == KPasswordDialog::Accepted) {
-        m_saveSshPassword = acceptPasswordDialog(dialog);
-        m_sshTunnelThread->setPassword(dialog.password(), SshTunnelThread::PasswordFromDialog);
-    } else {
-        qCDebug(KRDC) << "ssh password dialog not accepted";
-        m_sshTunnelThread->userCanceledPasswordRequest();
-        setCanceledByUser();
-        // We need to use a single shot because otherwise startQuitting deletes the thread
-        // but we're here from a blocked queued connection and thus we deadlock
-        QTimer::singleShot(0, this, &RemoteView::startQuitting);
-    }
+    auto *dialog = new KPasswordDialog(this, passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    initializePasswordDialog(*dialog);
+    dialog->setPrompt(i18n("Please enter the SSH password."));
+
+    connect(tunnel, &QObject::destroyed, dialog, &QObject::deleteLater);
+    connect(dialog, &QDialog::finished, this, [this, dialog, tunnel](int result) {
+        if (!tunnel) {
+            return;
+        }
+        if (result == QDialog::Accepted) {
+            m_saveSshPassword = acceptPasswordDialog(*dialog);
+            tunnel->setPassword(dialog->password(), SshTunnelThread::PasswordFromDialog);
+        } else {
+            qCDebug(KRDC) << "ssh password dialog not accepted";
+            setCanceledByUser();
+            startQuitting();
+        }
+    });
+    dialog->open();
 }
 
 void RemoteView::sshErrorMessage(const QString &message, SshTunnelThread::Failure failure)
