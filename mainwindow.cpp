@@ -334,7 +334,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     updateActionStatus(); // disable remote view actions
 
-    // Replaced by the first session that opens
     m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
     updateNewConnectionTabCloseButton();
 
