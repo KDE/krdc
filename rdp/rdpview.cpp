@@ -149,6 +149,10 @@ void RdpView::startQuittingConnection()
     qCDebug(KRDC) << "Stopping RDP session";
     m_quitting = true;
 
+    if (m_prompt) {
+        m_prompt->close();
+    }
+
     unpressModifiers();
 
     destroyMonitorWindows();
@@ -254,11 +258,11 @@ bool RdpView::startConnection()
             s_refusedGatewayLogins.remove(gatewayPasswordKey());
             if (m_saveGatewayPassword) {
                 m_saveGatewayPassword = false;
-                m_hostPreferences->setGatewayUsername(m_session->gatewayUser());
-                m_hostPreferences->setGatewayDomain(m_session->gatewayDomain());
+                m_hostPreferences->setGatewayUsername(m_enteredGatewayLogin.user);
+                m_hostPreferences->setGatewayDomain(m_enteredGatewayLogin.domain);
                 const QString key = gatewayPasswordKey();
                 const QString previousPassword = m_hostPreferences->gatewayPassword();
-                saveWalletPasswordForKey(key, m_enteredGatewayPassword, [this, key, previousPassword]() {
+                saveWalletPasswordForKey(key, m_enteredGatewayLogin.password, [this, key, previousPassword]() {
                     if (m_quitting || m_session->state() != RdpSession::State::Running) {
                         return;
                     }
@@ -268,21 +272,17 @@ bool RdpView::startConnection()
                     }
                 });
             }
-            m_enteredGatewayPassword.clear();
+            m_enteredGatewayLogin = {};
             setStatus(Connected);
             break;
         case RdpSession::State::Closed:
             m_savePassword = false;
             m_saveGatewayPassword = false;
-            m_enteredGatewayPassword.clear();
+            m_enteredGatewayLogin = {};
             if (m_retryLogin) {
                 m_retryLogin = false;
-                if (askForLogin(true)) {
-                    RdpSession::stopInBackground(m_session);
-                    startConnection();
-                    break;
-                }
-                reportError(m_retryLoginError);
+                askForLogin(true);
+                break;
             }
             Q_EMIT disconnected();
             setStatus(Disconnected);
@@ -293,10 +293,10 @@ bool RdpView::startConnection()
     });
     connect(m_session.get(), &RdpSession::errorMessage, this, &RdpView::handleError);
     connect(m_session.get(), &RdpSession::onLogonError, this, &RdpView::onLogonError);
-    connect(m_session.get(), &RdpSession::onAuthRequested, this, &RdpView::onAuthRequested, Qt::BlockingQueuedConnection);
-    connect(m_session.get(), &RdpSession::onGatewayAuthRequested, this, &RdpView::onGatewayAuthRequested, Qt::BlockingQueuedConnection);
-    connect(m_session.get(), &RdpSession::onVerifyCertificate, this, &RdpView::onVerifyCertificate, Qt::BlockingQueuedConnection);
-    connect(m_session.get(), &RdpSession::onVerifyChangedCertificate, this, &RdpView::onVerifyChangedCertificate, Qt::BlockingQueuedConnection);
+    connect(m_session.get(), &RdpSession::onAuthRequested, this, &RdpView::onAuthRequested);
+    connect(m_session.get(), &RdpSession::onGatewayAuthRequested, this, &RdpView::onGatewayAuthRequested);
+    connect(m_session.get(), &RdpSession::onVerifyCertificate, this, &RdpView::onVerifyCertificate);
+    connect(m_session.get(), &RdpSession::onVerifyChangedCertificate, this, &RdpView::onVerifyChangedCertificate);
 
     connect(m_session.get(), &RdpSession::cursorChanged, this, &RdpView::setRemoteCursor);
     connect(m_session.get(), &RdpSession::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
@@ -310,31 +310,31 @@ bool RdpView::startConnection()
     return true;
 }
 
+void RdpView::cancelConnection()
+{
+    setCanceledByUser();
+    startQuitting();
+}
+
 void RdpView::onAuthRequested()
 {
     if (m_quitting) {
         return;
     }
 
-    if (!askForLogin()) {
-        setCanceledByUser();
-        return;
-    }
-
-    m_session->setUser(m_user);
-    m_session->setDomain(m_domain);
-    m_session->setPassword(m_password);
+    askForLogin();
 }
 
-bool RdpView::askForLogin(bool savedPasswordRejected)
+void RdpView::askForLogin(bool savedPasswordRejected)
 {
     m_savePassword = false;
     setStatus(Authenticating);
 
-    std::unique_ptr<KPasswordDialog> dialog;
-    dialog = std::make_unique<KPasswordDialog>(nullptr,
-                                               KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
-                                                   | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    auto *dialog = new KPasswordDialog(this,
+                                       KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
+                                           | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_prompt = dialog;
     initializePasswordDialog(*dialog);
     // Without its own user name, the gateway uses this login too.
     const bool sharedWithGateway = m_hostPreferences->useGateway() && m_hostPreferences->gatewayUsername().isEmpty();
@@ -348,19 +348,38 @@ bool RdpView::askForLogin(bool savedPasswordRejected)
         dialog->showErrorMessage(i18nc("@info", "The saved password was not accepted."), KPasswordDialog::PasswordError);
     }
 
-    if (!dialog->exec()) {
-        return false;
-    }
+    connect(dialog, &QDialog::finished, this, [this, dialog, savedPasswordRejected](int result) {
+        if (m_quitting) {
+            return;
+        }
+        if (result != QDialog::Accepted) {
+            if (savedPasswordRejected) {
+                reportError(m_retryLoginError);
+                Q_EMIT disconnected();
+                setStatus(Disconnected);
+            } else {
+                cancelConnection();
+            }
+            return;
+        }
 
-    m_user = dialog->username();
-    m_domain = dialog->domain();
-    m_password = dialog->password();
+        m_user = dialog->username();
+        m_domain = dialog->domain();
+        m_password = dialog->password();
 
-    // update m_url so it gets saved correctly
-    m_url = urlWithLogin(m_url, m_user, m_domain);
+        // update m_url so it gets saved correctly
+        m_url = urlWithLogin(m_url, m_user, m_domain);
 
-    m_savePassword = acceptPasswordDialog(*dialog);
-    return true;
+        m_savePassword = acceptPasswordDialog(*dialog);
+
+        if (savedPasswordRejected) {
+            RdpSession::stopInBackground(m_session);
+            startConnection();
+        } else {
+            m_session->provideLogin({m_user, m_domain, m_password});
+        }
+    });
+    dialog->open();
 }
 
 // rdp://DOMAIN\user@host and rdp://user@host?domain=DOMAIN share one saved password.
@@ -374,96 +393,85 @@ QString RdpView::gatewayPasswordKey() const
     return QStringLiteral("GATEWAY") + passwordKey() + QLatin1Char('/') + m_hostPreferences->gatewayServer();
 }
 
-void RdpView::onGatewayAuthRequested()
+void RdpView::onGatewayAuthRequested(const QString &user, const QString &domain)
 {
     if (m_quitting) {
         return;
     }
 
     m_saveGatewayPassword = false;
-    m_enteredGatewayPassword.clear();
+    m_enteredGatewayLogin = {};
     setStatus(Authenticating);
 
-    KPasswordDialog dialog(nullptr,
-                           KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
-                               | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
-    initializePasswordDialog(dialog);
-    dialog.setPrompt(i18nc("@label %1 is a server address", "Access to the gateway %1 requires a username and password.", m_hostPreferences->gatewayServer()));
-    dialog.setUsername(m_session->gatewayUser());
-    dialog.setDomain(m_session->gatewayDomain());
+    auto *dialog = new KPasswordDialog(this,
+                                       KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
+                                           | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_prompt = dialog;
+    initializePasswordDialog(*dialog);
+    dialog->setPrompt(i18nc("@label %1 is a server address", "Access to the gateway %1 requires a username and password.", m_hostPreferences->gatewayServer()));
+    dialog->setUsername(user);
+    dialog->setDomain(domain);
 
-    if (!dialog.exec()) {
-        setCanceledByUser();
-        return;
-    }
+    connect(dialog, &QDialog::finished, this, [this, dialog](int result) {
+        if (m_quitting) {
+            return;
+        }
+        if (result != QDialog::Accepted) {
+            cancelConnection();
+            return;
+        }
 
-    m_saveGatewayPassword = acceptPasswordDialog(dialog);
-    m_enteredGatewayPassword = dialog.password();
-    m_session->setGatewayLogin(dialog.username(), dialog.domain(), m_enteredGatewayPassword);
+        m_saveGatewayPassword = acceptPasswordDialog(*dialog);
+        m_enteredGatewayLogin = {dialog->username(), dialog->domain(), dialog->password()};
+        m_session->provideLogin(m_enteredGatewayLogin);
+    });
+    dialog->open();
 }
 
-void RdpView::onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate, bool gateway)
+void RdpView::onVerifyCertificate(const QString &certificate, bool gateway)
+{
+    confirmCertificate(i18nc("@title:dialog", "Verify Certificate"),
+                       gateway ? i18nc("@label", "The certificate for this gateway is unknown. Do you wish to continue?")
+                               : i18nc("@label", "The certificate for this system is unknown. Do you wish to continue?"),
+                       certificate);
+}
+
+void RdpView::onVerifyChangedCertificate(const QString &oldCertificate, const QString &newCertificate, bool gateway)
+{
+    confirmCertificate(i18nc("@title:dialog", "Certificate has Changed"),
+                       gateway ? i18nc("@label", "The certificate for this gateway has changed. Do you wish to continue?")
+                               : i18nc("@label", "The certificate for this system has changed. Do you wish to continue?"),
+                       i18nc("@label", "Previous certificate:\n%1\nNew Certificate:\n%2", oldCertificate, newCertificate));
+}
+
+void RdpView::confirmCertificate(const QString &title, const QString &question, const QString &details)
 {
     if (m_quitting) {
         return;
     }
 
-    KMessageDialog dialog{KMessageDialog::WarningContinueCancel,
-                          gateway ? i18nc("@label", "The certificate for this gateway is unknown. Do you wish to continue?")
-                                  : i18nc("@label", "The certificate for this system is unknown. Do you wish to continue?")};
-    dialog.setCaption(i18nc("@title:dialog", "Verify Certificate"));
-    dialog.setIcon(QIcon::fromTheme(QStringLiteral("view-certficate")));
+    auto *dialog = new KMessageDialog(KMessageDialog::WarningContinueCancel, question, this);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_prompt = dialog;
+    dialog->setCaption(title);
+    dialog->setIcon(QIcon::fromTheme(QStringLiteral("view-certficate")));
+    dialog->setDetails(details);
+    dialog->setDontAskAgainText(i18nc("@label", "Remember this certificate"));
+    dialog->setButtons(KStandardGuiItem::cont(), KGuiItem(), KStandardGuiItem::cancel());
 
-    dialog.setDetails(certificate);
-
-    dialog.setDontAskAgainText(i18nc("@label", "Remember this certificate"));
-
-    dialog.setButtons(KStandardGuiItem::cont(), KGuiItem(), KStandardGuiItem::cancel());
-
-    const auto result = static_cast<KMessageDialog::ButtonType>(dialog.exec());
-    if (result == KMessageDialog::Cancel) {
-        setCanceledByUser();
-        *ret = RdpSession::CertificateResult::DoNotAccept;
-        return;
-    }
-
-    if (dialog.isDontAskAgainChecked()) {
-        *ret = RdpSession::CertificateResult::AcceptPermanently;
-    } else {
-        *ret = RdpSession::CertificateResult::AcceptTemporarily;
-    }
-}
-
-void RdpView::onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate, bool gateway)
-{
-    if (m_quitting) {
-        return;
-    }
-
-    KMessageDialog dialog{KMessageDialog::WarningContinueCancel,
-                          gateway ? i18nc("@label", "The certificate for this gateway has changed. Do you wish to continue?")
-                                  : i18nc("@label", "The certificate for this system has changed. Do you wish to continue?")};
-    dialog.setCaption(i18nc("@title:dialog", "Certificate has Changed"));
-    dialog.setIcon(QIcon::fromTheme(QStringLiteral("view-certficate")));
-
-    dialog.setDetails(i18nc("@label", "Previous certificate:\n%1\nNew Certificate:\n%2", oldCertificate, newCertificate));
-
-    dialog.setDontAskAgainText(i18nc("@label", "Remember this certificate"));
-
-    dialog.setButtons(KStandardGuiItem::cont(), KGuiItem(), KStandardGuiItem::cancel());
-
-    const auto result = static_cast<KMessageDialog::ButtonType>(dialog.exec());
-    if (result == KMessageDialog::Cancel) {
-        setCanceledByUser();
-        *ret = RdpSession::CertificateResult::DoNotAccept;
-        return;
-    }
-
-    if (dialog.isDontAskAgainChecked()) {
-        *ret = RdpSession::CertificateResult::AcceptPermanently;
-    } else {
-        *ret = RdpSession::CertificateResult::AcceptTemporarily;
-    }
+    connect(dialog, &QDialog::finished, this, [this, dialog](int result) {
+        if (m_quitting) {
+            return;
+        }
+        if (result != KMessageDialog::PrimaryAction) {
+            cancelConnection();
+            return;
+        }
+        m_session->provideCertificateResult(dialog->isDontAskAgainChecked() ? RdpSession::CertificateResult::AcceptPermanently
+                                                                            : RdpSession::CertificateResult::AcceptTemporarily);
+    });
+    dialog->open();
 }
 
 // Errors of RD Gateway servers, which FreeRDP passes on but has no public names for.

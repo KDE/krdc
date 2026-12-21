@@ -6,8 +6,10 @@
 #pragma once
 
 #include <atomic>
+#include <condition_variable>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <thread>
 
 #include <QHash>
@@ -79,6 +81,12 @@ public:
         AcceptPermanently,
     };
 
+    struct Login {
+        QString user;
+        QString domain;
+        QString password;
+    };
+
     RdpSession(RdpView *view);
     ~RdpSession() override;
 
@@ -100,14 +108,6 @@ public:
     QString password() const;
     void setPassword(const QString &newPassword);
 
-    QString gatewayUser() const
-    {
-        return m_gatewayUser;
-    }
-    QString gatewayDomain() const
-    {
-        return m_gatewayDomain;
-    }
     /** Credential resolved on the GUI thread, before starting the session. */
     void setSavedGatewayPassword(const QString &password)
     {
@@ -119,8 +119,11 @@ public:
     {
         m_ignoreSavedGatewayPassword = ignore;
     }
-    /** Answers onGatewayAuthRequested(). Without a call, the gateway login is canceled. */
-    void setGatewayLogin(const QString &user, const QString &domain, const QString &password);
+
+    /** Answers onAuthRequested() or onGatewayAuthRequested(). */
+    void provideLogin(const Login &login);
+    /** Answers onVerifyCertificate() or onVerifyChangedCertificate(). */
+    void provideCertificateResult(CertificateResult result);
 
     RdpHostPreferences *preferences() const;
     void setHostPreferences(RdpHostPreferences *preferences);
@@ -167,10 +170,11 @@ public:
     Q_SIGNAL void rectangleUpdated(const QRect &rectangle, const QSize &size);
 
     Q_SIGNAL void errorMessage(unsigned int error);
+    // The FreeRDP thread waits for the answer to these until the session is stopped, which refuses the request.
     Q_SIGNAL void onAuthRequested();
-    Q_SIGNAL void onGatewayAuthRequested();
-    Q_SIGNAL void onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate, bool gateway);
-    Q_SIGNAL void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate, bool gateway);
+    Q_SIGNAL void onGatewayAuthRequested(const QString &user, const QString &domain);
+    Q_SIGNAL void onVerifyCertificate(const QString &certificate, bool gateway);
+    Q_SIGNAL void onVerifyChangedCertificate(const QString &oldCertificate, const QString &newCertificate, bool gateway);
     Q_SIGNAL void onLogonError(const QString &error);
 
     Q_SIGNAL void cursorChanged(const QCursor cursor);
@@ -237,6 +241,11 @@ private:
     bool onAuthenticate(char **username, char **password, char **domain);
     bool onAuthenticateGateway(char **username, char **password, char **domain);
 
+    template<typename Answer>
+    std::optional<Answer> waitForAnswer(std::optional<Answer> &answer);
+    DWORD waitForCertificateResult();
+    void cancelPrompt();
+
     void run();
 
     void emitErrorMessage();
@@ -264,6 +273,13 @@ private:
 
     State m_state = State::Initial;
 
+    std::mutex m_promptMutex;
+    std::condition_variable m_promptCondition;
+    std::optional<Login> m_loginAnswer;
+    std::optional<CertificateResult> m_certificateAnswer;
+    bool m_stopping = false;
+
+    // Only the FreeRDP thread uses the login once the session has started.
     QString m_user;
     QString m_domain;
     QString m_password;
@@ -272,10 +288,6 @@ private:
     QSize m_size;
     bool m_firstPasswordTry;
 
-    QString m_gatewayUser;
-    QString m_gatewayDomain;
-    QString m_gatewayPassword;
-    bool m_gatewayLoginEntered = false;
     bool m_ignoreSavedGatewayPassword = false;
     QString m_savedGatewayPassword;
     bool m_needKeyStateSync = true;

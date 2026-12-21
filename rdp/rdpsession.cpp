@@ -17,6 +17,7 @@
 #include <algorithm>
 #include <cmath>
 #include <limits>
+#include <utility>
 
 #include <QApplication>
 #include <QDir>
@@ -390,18 +391,8 @@ DWORD RdpSession::verifyChangedCertificateEx(freerdp *rdp,
     newCertificate.fingerprint = QString::fromUtf8(new_fingerprint);
     newCertificate.flags = flags;
 
-    RdpSession::CertificateResult ret = RdpSession::CertificateResult::DoNotAccept;
-    Q_EMIT session->onVerifyChangedCertificate(&ret, oldCertificate.toString(), newCertificate.toString(), flags & VERIFY_CERT_FLAG_GATEWAY);
-    switch (ret) {
-    case RdpSession::CertificateResult::DoNotAccept:
-        return 0;
-    case RdpSession::CertificateResult::AcceptTemporarily:
-        return 2;
-    case RdpSession::CertificateResult::AcceptPermanently:
-        return 1;
-    }
-
-    return 0;
+    Q_EMIT session->onVerifyChangedCertificate(oldCertificate.toString(), newCertificate.toString(), flags & VERIFY_CERT_FLAG_GATEWAY);
+    return session->waitForCertificateResult();
 }
 
 DWORD RdpSession::verifyCertificateEx(freerdp *rdp,
@@ -428,18 +419,8 @@ DWORD RdpSession::verifyCertificateEx(freerdp *rdp,
     certificate.fingerprint = QString::fromUtf8(fingerprint);
     certificate.flags = flags;
 
-    RdpSession::CertificateResult ret = RdpSession::CertificateResult::DoNotAccept;
-    Q_EMIT session->onVerifyCertificate(&ret, certificate.toString(), flags & VERIFY_CERT_FLAG_GATEWAY);
-    switch (ret) {
-    case RdpSession::CertificateResult::DoNotAccept:
-        return 0;
-    case RdpSession::CertificateResult::AcceptTemporarily:
-        return 2;
-    case RdpSession::CertificateResult::AcceptPermanently:
-        return 1;
-    }
-
-    return 0;
+    Q_EMIT session->onVerifyCertificate(certificate.toString(), flags & VERIFY_CERT_FLAG_GATEWAY);
+    return session->waitForCertificateResult();
 }
 
 int RdpSession::logonErrorInfo(freerdp *rdp, UINT32 data, UINT32 type)
@@ -1501,12 +1482,52 @@ RdpHostPreferences *RdpSession::preferences() const
     return m_preferences;
 }
 
-void RdpSession::setGatewayLogin(const QString &user, const QString &domain, const QString &password)
+void RdpSession::provideLogin(const Login &login)
 {
-    m_gatewayUser = user;
-    m_gatewayDomain = domain;
-    m_gatewayPassword = password;
-    m_gatewayLoginEntered = true;
+    std::scoped_lock lock(m_promptMutex);
+    m_loginAnswer = login;
+    m_promptCondition.notify_all();
+}
+
+void RdpSession::provideCertificateResult(CertificateResult result)
+{
+    std::scoped_lock lock(m_promptMutex);
+    m_certificateAnswer = result;
+    m_promptCondition.notify_all();
+}
+
+void RdpSession::cancelPrompt()
+{
+    std::scoped_lock lock(m_promptMutex);
+    m_stopping = true;
+    m_promptCondition.notify_all();
+}
+
+template<typename Answer>
+std::optional<Answer> RdpSession::waitForAnswer(std::optional<Answer> &answer)
+{
+    std::unique_lock lock(m_promptMutex);
+    m_promptCondition.wait(lock, [this, &answer] {
+        return m_stopping || answer;
+    });
+    if (m_stopping) {
+        return std::nullopt;
+    }
+    return std::exchange(answer, std::nullopt);
+}
+
+DWORD RdpSession::waitForCertificateResult()
+{
+    switch (waitForAnswer(m_certificateAnswer).value_or(CertificateResult::DoNotAccept)) {
+    case CertificateResult::DoNotAccept:
+        return 0;
+    case CertificateResult::AcceptTemporarily:
+        return 2;
+    case CertificateResult::AcceptPermanently:
+        return 1;
+    }
+
+    return 0;
 }
 
 void RdpSession::setHostPreferences(RdpHostPreferences *preferences)
@@ -1571,6 +1592,7 @@ bool RdpSession::start()
 
 void RdpSession::stop()
 {
+    cancelPrompt();
     freerdp_client_stop(m_context.rdp);
 }
 
@@ -1578,6 +1600,7 @@ void RdpSession::stopInBackground(std::shared_ptr<RdpSession> session)
 {
     session->disconnect();
     SetEvent(freerdp_abort_event(session->m_context.rdp));
+    session->cancelPrompt();
     QThreadPool::globalInstance()->start([session = std::move(session)]() {
         session->stop();
     });
@@ -1762,24 +1785,19 @@ void RdpSession::setState(RdpSession::State newState)
 
 bool RdpSession::onAuthenticateGateway(char **username, char **password, char **domain)
 {
-    m_gatewayUser = QString::fromUtf8(*username);
-    m_gatewayDomain = *domain ? QString::fromUtf8(*domain) : QString();
-    m_gatewayPassword.clear();
-    m_gatewayLoginEntered = false;
+    Q_EMIT onGatewayAuthRequested(QString::fromUtf8(*username), QString::fromUtf8(*domain));
 
-    Q_EMIT onGatewayAuthRequested();
-
-    if (!m_gatewayLoginEntered) {
+    const auto login = waitForAnswer(m_loginAnswer);
+    if (!login) {
         return false;
     }
 
     free(*username);
-    *username = _strdup(m_gatewayUser.toUtf8().data());
+    *username = _strdup(login->user.toUtf8().data());
     free(*domain);
-    *domain = _strdup(m_gatewayDomain.toUtf8().data());
+    *domain = _strdup(login->domain.toUtf8().data());
     free(*password);
-    *password = _strdup(m_gatewayPassword.toUtf8().data());
-    m_gatewayPassword.clear();
+    *password = _strdup(login->password.toUtf8().data());
 
     return true;
 }
@@ -1808,6 +1826,14 @@ bool RdpSession::onAuthenticate(char **username, char **password, char **domain)
     }
 
     Q_EMIT onAuthRequested();
+
+    const auto login = waitForAnswer(m_loginAnswer);
+    if (!login) {
+        return false;
+    }
+    m_user = login->user;
+    m_domain = login->domain;
+    m_password = login->password;
 
     free(*username);
     *username = _strdup(m_user.toUtf8().data());

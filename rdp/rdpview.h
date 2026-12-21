@@ -15,6 +15,7 @@
 #include "rdphostpreferences.h"
 
 #include <QCursor>
+#include <QDialog>
 #include <QHash>
 #include <QPoint>
 #include <QPointer>
@@ -68,9 +69,9 @@ public:
 public Q_SLOTS:
     void scaleResize(int w, int h) override;
     void onAuthRequested();
-    void onGatewayAuthRequested();
-    void onVerifyCertificate(RdpSession::CertificateResult *ret, const QString &certificate, bool gateway);
-    void onVerifyChangedCertificate(RdpSession::CertificateResult *ret, const QString &oldCertificate, const QString &newCertificate, bool gateway);
+    void onGatewayAuthRequested(const QString &user, const QString &domain);
+    void onVerifyCertificate(const QString &certificate, bool gateway);
+    void onVerifyChangedCertificate(const QString &oldCertificate, const QString &newCertificate, bool gateway);
     void onLogonError(const QString &error);
     void setRemoteCursor(const QCursor cursor);
     void setRemoteCursorPosition(QPoint position);
@@ -108,8 +109,11 @@ private:
     bool m_passwordFromWallet = false;
     bool m_retryLogin = false;
     ConnectionError m_retryLoginError;
-    bool askForLogin(bool savedPasswordRejected = false);
-    QString m_enteredGatewayPassword;
+    void askForLogin(bool savedPasswordRejected = false);
+    void confirmCertificate(const QString &title, const QString &question, const QString &details);
+    void cancelConnection();
+    QPointer<QDialog> m_prompt;
+    RdpSession::Login m_enteredGatewayLogin;
     bool m_saveGatewayPassword = false;
     QString passwordKey() const;
     QString gatewayPasswordKey() const;
