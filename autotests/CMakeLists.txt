@@ -11,6 +11,7 @@ function(krdc_add_test name)
     )
 endfunction()
 
+krdc_add_test(keyboardcapturetest)
 krdc_add_test(typetexttest)
 
 # Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteView's echo/loop checks rely on.
