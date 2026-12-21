@@ -5,7 +5,7 @@
 */
 
 #include "spiceviewfactory.h"
-#include "spicehostpreferences.h"
+#include "spicehostsettingsdialog.h"
 
 #include <KMessageBox>
 #include <KPluginFactory>
@@ -187,9 +187,9 @@ RemoteView *SpiceViewFactory::createView(QWidget *parent, const QUrl &url, KConf
     return new SpiceView(parent, url, configGroup, std::exchange(m_acceptedConnection, std::nullopt));
 }
 
-HostPreferences *SpiceViewFactory::createHostPreferences(KConfigGroup configGroup, QWidget *parent)
+HostSettingsDialog *SpiceViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)
 {
-    return new SpiceHostPreferences(configGroup, parent);
+    return new SpiceHostSettingsDialog(configGroup, parent);
 }
 
 QString SpiceViewFactory::scheme() const

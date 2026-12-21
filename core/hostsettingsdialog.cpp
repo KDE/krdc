@@ -5,7 +5,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "hostpreferences.h"
+#include "hostsettingsdialog.h"
 #include "hostsettings.h"
 #include "krdc_debug.h"
 #include "settings.h"
@@ -125,7 +125,7 @@ bool isHiddenOnPage(const QWidget *widget, const QWidget *root)
 }
 }
 
-HostPreferences::HostPreferences(QObject *parent)
+HostSettingsDialog::HostSettingsDialog(QObject *parent)
     : QObject(parent)
 #ifdef USE_SSH_TUNNEL
     , sshTunnelWidget(nullptr)
@@ -140,11 +140,9 @@ HostPreferences::HostPreferences(QObject *parent)
 {
 }
 
-HostPreferences::~HostPreferences()
-{
-}
+HostSettingsDialog::~HostSettingsDialog() = default;
 
-void HostPreferences::acceptConfig()
+void HostSettingsDialog::acceptConfig()
 {
 #ifdef USE_SSH_TUNNEL
     if (sshTunnelWidget) {
@@ -162,7 +160,7 @@ void HostPreferences::acceptConfig()
     }
 }
 
-bool HostPreferences::showDialogIfNeeded(QWidget *parent)
+bool HostSettingsDialog::showDialogIfNeeded(QWidget *parent)
 {
     if (settings().hostConfigured()) {
         if (settings().showConfigAgain()) {
@@ -179,24 +177,24 @@ bool HostPreferences::showDialogIfNeeded(QWidget *parent)
     }
 }
 
-bool HostPreferences::showDialog(QWidget *parent)
+bool HostSettingsDialog::showDialog(QWidget *parent)
 {
     return execDialog(parent, false);
 }
 
-void HostPreferences::addQuickSetting(QWidget *field)
+void HostSettingsDialog::addQuickSetting(QWidget *field)
 {
     m_quickSettings.append(field);
 }
 
-void HostPreferences::addLiveSetting(QWidget *field, std::function<bool()> isLive)
+void HostSettingsDialog::addLiveSetting(QWidget *field, std::function<bool()> isLive)
 {
     if (field) {
         m_liveSettings.append({field, std::move(isLive)});
     }
 }
 
-void HostPreferences::setupReconnectTracking(QWidget *root)
+void HostSettingsDialog::setupReconnectTracking(QWidget *root)
 {
     struct TrackedSetting {
         QWidget *widget = nullptr;
@@ -259,7 +257,7 @@ void HostPreferences::setupReconnectTracking(QWidget *root)
     };
 }
 
-void HostPreferences::updateReconnectNotice()
+void HostSettingsDialog::updateReconnectNotice()
 {
     if (!reconnectNotice || !m_reconnectCheck) {
         return;
@@ -283,7 +281,7 @@ void HostPreferences::updateReconnectNotice()
     }
 }
 
-bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
+bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
 {
     const QPointer<QWidget> previousFocus = QApplication::focusWidget();
     auto *dialog = new QDialog(parent);
@@ -453,7 +451,7 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     const QPointer<QDialog> guard(dialog);
     const bool accepted = dialog->exec() == QDialog::Accepted && guard;
     if (accepted) {
-        qCDebug(KRDC) << "HostPreferences config dialog accepted";
+        qCDebug(KRDC) << "Host settings dialog accepted";
         if (connectionNameLineEdit) {
             m_connectionName = connectionNameLineEdit->text().trimmed();
         }
@@ -480,29 +478,29 @@ bool HostPreferences::execDialog(QWidget *parent, bool beforeConnecting)
     return accepted;
 }
 
-void HostPreferences::setShownWhileConnected(bool connected)
+void HostSettingsDialog::setShownWhileConnected(bool connected)
 {
     m_connected = connected;
 }
 
-void HostPreferences::setConnectionDetails(const QString &name, const QUrl &url)
+void HostSettingsDialog::setConnectionDetails(const QString &name, const QUrl &url)
 {
     m_editConnectionDetails = true;
     m_connectionName = name;
     m_connectionUrl = url;
 }
 
-void HostPreferences::setConnectionName(const QString &name)
+void HostSettingsDialog::setConnectionName(const QString &name)
 {
     m_connectionName = name;
 }
 
-QString HostPreferences::connectionName() const
+QString HostSettingsDialog::connectionName() const
 {
     return m_connectionName;
 }
 
-QUrl HostPreferences::connectionUrl() const
+QUrl HostSettingsDialog::connectionUrl() const
 {
     return m_connectionUrl;
 }

@@ -5,20 +5,19 @@ SPDX-FileCopyrightText: 2012 AceLan Kao <acelan@acelan.idv.tw>
 SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#ifndef RDPHOSTPREFERENCES_H
-#define RDPHOSTPREFERENCES_H
+#ifndef RDPHOSTSETTINGSDIALOG_H
+#define RDPHOSTSETTINGSDIALOG_H
 
-#include "hostpreferences.h"
+#include "hostsettingsdialog.h"
 #include "rdphostsettings.h"
 #include "ui_rdppreferences.h"
 
-class RdpHostPreferences : public HostPreferences
+class RdpHostSettingsDialog : public HostSettingsDialog
 {
     Q_OBJECT
 
 public:
-    explicit RdpHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
-    ~RdpHostPreferences() override;
+    explicit RdpHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent = nullptr);
 
 protected:
     HostSettings &settings() override;

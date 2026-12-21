@@ -5,26 +5,22 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "rdphostpreferences.h"
+#include "rdphostsettingsdialog.h"
 #include "rdpkeyboard.h"
 #include "rdpsettingsform.h"
 
-RdpHostPreferences::RdpHostPreferences(KConfigGroup configGroup, QObject *parent)
-    : HostPreferences(parent)
+RdpHostSettingsDialog::RdpHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent)
+    : HostSettingsDialog(parent)
     , m_settings(configGroup)
 {
 }
 
-RdpHostPreferences::~RdpHostPreferences()
-{
-}
-
-HostSettings &RdpHostPreferences::settings()
+HostSettings &RdpHostSettingsDialog::settings()
 {
     return m_settings;
 }
 
-QWidget *RdpHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
+QWidget *RdpHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
 {
     QWidget *rdpPage = new QWidget();
     rdpUi.setupUi(rdpPage);
@@ -79,9 +75,9 @@ QWidget *RdpHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
     return rdpPage;
 }
 
-void RdpHostPreferences::acceptConfig()
+void RdpHostSettingsDialog::acceptConfig()
 {
-    HostPreferences::acceptConfig();
+    HostSettingsDialog::acceptConfig();
 
     m_settings.setScaleToSize(rdpUi.kcfg_ScaleToSize->isChecked());
     m_settings.setConsoleMode(rdpUi.kcfg_ConsoleMode->isChecked());

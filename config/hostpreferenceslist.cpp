@@ -5,7 +5,7 @@
 */
 
 #include "hostpreferenceslist.h"
-#include "hostpreferences.h"
+#include "hostsettingsdialog.h"
 #include "krdc_debug.h"
 
 #include <KLocalizedString>
@@ -78,26 +78,26 @@ void HostPreferencesList::configureHost()
 
         qCDebug(KRDC) << "Configure host: " << urlString;
 
-        HostPreferences *prefs = nullptr;
+        HostSettingsDialog *dialog = nullptr;
 
         const QList<RemoteViewFactory *> remoteViewFactories(m_mainWindow->remoteViewFactoriesList());
         for (RemoteViewFactory *factory : remoteViewFactories) {
             if (factory->supportsUrl(url)) {
-                prefs = factory->createHostPreferences(m_hostPrefsConfig.group(urlString), this);
-                if (prefs) {
-                    qCDebug(KRDC) << "Found plugin to handle url (" << urlString << "): " << prefs->metaObject()->className();
+                dialog = factory->createHostSettingsDialog(m_hostPrefsConfig.group(urlString), this);
+                if (dialog) {
+                    qCDebug(KRDC) << "Found plugin to handle url (" << urlString << "): " << dialog->metaObject()->className();
                 } else {
-                    qCDebug(KRDC) << "Found plugin to handle url (" << urlString << "), but plugin does not provide preferences";
+                    qCDebug(KRDC) << "Found plugin to handle url (" << urlString << "), but plugin does not provide a settings dialog";
                 }
             }
         }
 
-        if (prefs) {
-            prefs->setShownWhileConnected(m_mainWindow->isHostConnected(urlString));
-            if (prefs->showDialog(this)) {
+        if (dialog) {
+            dialog->setShownWhileConnected(m_mainWindow->isHostConnected(urlString));
+            if (dialog->showDialog(this)) {
                 m_mainWindow->applyHostConfiguration(urlString);
             }
-            delete prefs;
+            delete dialog;
         } else {
             KMessageBox::error(this, i18n("The selected host cannot be handled."), i18n("Unusable URL"));
         }

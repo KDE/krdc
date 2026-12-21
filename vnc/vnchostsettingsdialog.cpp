@@ -4,24 +4,20 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "vnchostpreferences.h"
+#include "vnchostsettingsdialog.h"
 
-VncHostPreferences::VncHostPreferences(KConfigGroup configGroup, QObject *parent)
-    : HostPreferences(parent)
+VncHostSettingsDialog::VncHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent)
+    : HostSettingsDialog(parent)
     , m_settings(configGroup)
 {
 }
 
-VncHostPreferences::~VncHostPreferences()
-{
-}
-
-HostSettings &VncHostPreferences::settings()
+HostSettings &VncHostSettingsDialog::settings()
 {
     return m_settings;
 }
 
-QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
+QWidget *VncHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
 {
     auto *vncPage = new QWidget();
     m_form.setup(vncPage);
@@ -63,9 +59,9 @@ QWidget *VncHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnel
     return vncPage;
 }
 
-void VncHostPreferences::acceptConfig()
+void VncHostSettingsDialog::acceptConfig()
 {
-    HostPreferences::acceptConfig();
+    HostSettingsDialog::acceptConfig();
 
     m_settings.setWindowedScale(m_form.scalingEnabled());
     m_settings.setColorDepth(static_cast<VncColorDepth>(m_form.ui.kcfg_VncColorDepth->currentIndex()));

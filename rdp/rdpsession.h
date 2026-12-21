@@ -132,7 +132,7 @@ public:
     /** Answers onVerifyCertificate() or onVerifyChangedCertificate(). */
     void provideCertificateResult(CertificateResult result);
 
-    void setHostSettings(RdpHostSettings *preferences);
+    void setHostSettings(RdpHostSettings *hostSettings);
 
     QSize size() const;
     void setSize(QSize size);
@@ -308,7 +308,7 @@ private:
     std::atomic_bool m_errorEmitted = false;
 
     // Owned by the view, so only for the GUI thread too.
-    RdpHostSettings *m_preferences = nullptr;
+    RdpHostSettings *m_hostSettings = nullptr;
     QVector<MonitorGeometry> m_monitors;
     QHash<QString, qreal> m_outputScaleFactors;
 };

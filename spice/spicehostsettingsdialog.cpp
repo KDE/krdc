@@ -4,25 +4,21 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "spicehostpreferences.h"
+#include "spicehostsettingsdialog.h"
 #include "spicesettingsform.h"
 
-SpiceHostPreferences::SpiceHostPreferences(KConfigGroup configGroup, QObject *parent)
-    : HostPreferences(parent)
+SpiceHostSettingsDialog::SpiceHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent)
+    : HostSettingsDialog(parent)
     , m_settings(configGroup)
 {
 }
 
-SpiceHostPreferences::~SpiceHostPreferences()
-{
-}
-
-HostSettings &SpiceHostPreferences::settings()
+HostSettings &SpiceHostSettingsDialog::settings()
 {
     return m_settings;
 }
 
-QWidget *SpiceHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
+QWidget *SpiceHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTunnelWidget)
 {
     QWidget *spicePage = new QWidget();
     spiceUi.setupUi(spicePage);
@@ -46,9 +42,9 @@ QWidget *SpiceHostPreferences::createProtocolSpecificConfigPage(QWidget *sshTunn
     return spicePage;
 }
 
-void SpiceHostPreferences::acceptConfig()
+void SpiceHostSettingsDialog::acceptConfig()
 {
-    HostPreferences::acceptConfig();
+    HostSettingsDialog::acceptConfig();
     m_settings.setResolution(spiceResolutionFromForm(spiceUi));
     m_settings.setWidth(spiceUi.kcfg_SpiceWidth->value());
     m_settings.setHeight(spiceUi.kcfg_SpiceHeight->value());

@@ -5,7 +5,7 @@
 */
 
 #include "vncviewfactory.h"
-#include "vnchostpreferences.h"
+#include "vnchostsettingsdialog.h"
 
 #include <KPluginFactory>
 
@@ -31,9 +31,9 @@ RemoteView *VncViewFactory::createView(QWidget *parent, const QUrl &url, KConfig
     return new VncView(parent, url, configGroup);
 }
 
-HostPreferences *VncViewFactory::createHostPreferences(KConfigGroup configGroup, QWidget *parent)
+HostSettingsDialog *VncViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)
 {
-    return new VncHostPreferences(configGroup, parent);
+    return new VncHostSettingsDialog(configGroup, parent);
 }
 
 QString VncViewFactory::scheme() const

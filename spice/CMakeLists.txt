@@ -2,7 +2,7 @@ add_library(krdc_spiceplugin MODULE)
 target_compile_definitions(krdc_spiceplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_spiceplugin PRIVATE
-    spicehostpreferences.cpp
+    spicehostsettingsdialog.cpp
     spicehostsettings.cpp
     spiceviewfactory.cpp
     spiceview.cpp

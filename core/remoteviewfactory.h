@@ -15,7 +15,7 @@
 
 #include <QHash>
 
-class HostPreferences;
+class HostSettingsDialog;
 
 /**
  * Factory to be implemented by any plugin.
@@ -57,9 +57,9 @@ public:
     virtual RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) = 0;
 
     /**
-     * Returns a new HostPreferences implementing object or 0 if no settings are available.
+     * Returns a new settings dialog for the host of @p configGroup, or nullptr if the plugin has none.
      */
-    virtual HostPreferences *createHostPreferences(KConfigGroup configGroup, QWidget *parent) = 0;
+    virtual HostSettingsDialog *createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent) = 0;
 
     /**
      * Returns the supported scheme.

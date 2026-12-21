@@ -13,8 +13,8 @@
 #include "connectionstatuswidget.h"
 #include "connectiontab.h"
 #include "floatingtoolbar.h"
-#include "hostpreferences.h"
 #include "hostsettings.h"
+#include "hostsettingsdialog.h"
 #include "krdc_debug.h"
 #include "overlaymessage.h"
 #include "remotedesktopsmodel.h"
@@ -772,17 +772,17 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     // Configure the view
     QString name = tabName;
     if (promptForSettings) {
-        const std::unique_ptr<HostPreferences> prefs(factory->createHostPreferences(configGroup, this));
-        if (prefs) {
-            prefs->setConnectionName(tabName);
-            if (!prefs->showDialogIfNeeded(this)) {
+        const std::unique_ptr<HostSettingsDialog> dialog(factory->createHostSettingsDialog(configGroup, this));
+        if (dialog) {
+            dialog->setConnectionName(tabName);
+            if (!dialog->showDialogIfNeeded(this)) {
                 if (newHostFromFile) {
                     configGroup.deleteGroup();
                 }
                 view->deleteLater();
                 return false;
             }
-            name = prefs->connectionName();
+            name = dialog->connectionName();
         }
     }
 
@@ -1486,7 +1486,7 @@ void MainWindow::openTabSettings(int index)
 
 void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress, const QString &bookmarkName)
 {
-    std::unique_ptr<HostPreferences> prefs;
+    std::unique_ptr<HostSettingsDialog> dialog;
     RemoteViewFactory *preferencesFactory = nullptr;
     const QUrl originalUrl = QUrl::fromUserInput(url);
     const QString originalUrlString = originalUrl.toDisplayString(QUrl::StripTrailingSlash);
@@ -1520,26 +1520,26 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
     for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
         if (factory->supportsUrl(originalUrl)) {
             preferencesFactory = factory;
-            prefs.reset(factory->createHostPreferences(Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(originalUrlString), this));
-            if (prefs) {
-                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "): " << prefs->metaObject()->className();
+            dialog.reset(factory->createHostSettingsDialog(hostConfigGroup(originalUrl), this));
+            if (dialog) {
+                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "): " << dialog->metaObject()->className();
             } else {
-                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "), but plugin does not provide preferences";
+                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "), but plugin does not provide a settings dialog";
             }
         }
     }
 
-    if (prefs) {
-        prefs->setShownWhileConnected(isHostConnected(originalUrlString));
+    if (dialog) {
+        dialog->setShownWhileConnected(isHostConnected(originalUrlString));
         if (!selectedBookmarkAddress.isEmpty()) {
-            prefs->setConnectionDetails(selectedBookmarkName, originalUrl);
+            dialog->setConnectionDetails(selectedBookmarkName, originalUrl);
         }
 
-        const bool accepted = prefs->showDialog(this);
+        const bool accepted = dialog->showDialog(this);
         if (accepted) {
             bool urlChanged = false;
             if (!selectedBookmarkAddress.isEmpty()) {
-                const QUrl newUrl = prefs->connectionUrl();
+                const QUrl newUrl = dialog->connectionUrl();
                 if (!preferencesFactory->supportsUrl(newUrl)) {
                     applyHostConfiguration(originalUrlString);
                     KMessageBox::error(this, i18n("The entered address cannot be handled by this connection type."), i18n("Unusable URL"));
@@ -1556,7 +1556,7 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
                     Settings::self()->config()->sync();
                 }
 
-                m_bookmarkManager->updateBookmark(selectedBookmarkAddress, prefs->connectionName(), newUrl);
+                m_bookmarkManager->updateBookmark(selectedBookmarkAddress, dialog->connectionName(), newUrl);
             }
 
             if (urlChanged) {
@@ -2705,8 +2705,8 @@ bool MainWindow::editHostSettings(const QUrl &url)
     if (!factory) {
         return false;
     }
-    std::unique_ptr<HostPreferences> prefs(factory->createHostPreferences(hostConfigGroup(url), this));
-    if (!prefs || !prefs->showDialog(this)) {
+    std::unique_ptr<HostSettingsDialog> dialog(factory->createHostSettingsDialog(hostConfigGroup(url), this));
+    if (!dialog || !dialog->showDialog(this)) {
         return false;
     }
     Settings::self()->config()->sync();

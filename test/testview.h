@@ -7,7 +7,6 @@
 #ifndef TESTVIEW_H
 #define TESTVIEW_H
 
-#include "hostpreferences.h"
 #include "hostsettings.h"
 #include "remoteview.h"
 
@@ -42,30 +41,6 @@ private:
 
 private Q_SLOTS:
     void asyncConnect();
-};
-
-class TestHostPreferences : public HostPreferences
-{
-    Q_OBJECT
-public:
-    explicit TestHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr)
-        : HostPreferences(parent)
-        , m_settings(configGroup)
-    {
-    }
-
-protected:
-    HostSettings &settings() override
-    {
-        return m_settings;
-    }
-    QWidget *createProtocolSpecificConfigPage(QWidget *) override
-    {
-        return nullptr;
-    };
-
-private:
-    HostSettings m_settings;
 };
 
 #endif // TESTVIEW_H

@@ -4,20 +4,19 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#ifndef VNCHOSTPREFERENCES_H
-#define VNCHOSTPREFERENCES_H
+#ifndef VNCHOSTSETTINGSDIALOG_H
+#define VNCHOSTSETTINGSDIALOG_H
 
-#include "hostpreferences.h"
+#include "hostsettingsdialog.h"
 #include "vnchostsettings.h"
 #include "vncsettingsform.h"
 
-class VncHostPreferences : public HostPreferences
+class VncHostSettingsDialog : public HostSettingsDialog
 {
     Q_OBJECT
 
 public:
-    explicit VncHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
-    ~VncHostPreferences() override;
+    explicit VncHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent = nullptr);
 
 protected:
     HostSettings &settings() override;

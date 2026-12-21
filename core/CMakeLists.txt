@@ -10,7 +10,7 @@ target_compile_definitions(krdccore PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 target_sources(krdccore PRIVATE
     remoteviewfactory.cpp
     remoteview.cpp
-    hostpreferences.cpp
+    hostsettingsdialog.cpp
     hostsettings.cpp
     connectionerror.cpp
 )
@@ -70,7 +70,7 @@ install(TARGETS krdccore ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 set(krdccore_HDRS
     remoteviewfactory.h
     remoteview.h
-    hostpreferences.h
+    hostsettingsdialog.h
     hostsettings.h
     connectionerror.h
 )

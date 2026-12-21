@@ -4,20 +4,19 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#ifndef SPICEHOSTPREFERENCES_H
-#define SPICEHOSTPREFERENCES_H
+#ifndef SPICEHOSTSETTINGSDIALOG_H
+#define SPICEHOSTSETTINGSDIALOG_H
 
-#include "hostpreferences.h"
+#include "hostsettingsdialog.h"
 #include "spicehostsettings.h"
 #include "ui_spicepreferences.h"
 
-class SpiceHostPreferences : public HostPreferences
+class SpiceHostSettingsDialog : public HostSettingsDialog
 {
     Q_OBJECT
 
 public:
-    explicit SpiceHostPreferences(KConfigGroup configGroup, QObject *parent = nullptr);
-    ~SpiceHostPreferences() override;
+    explicit SpiceHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent = nullptr);
 
 protected:
     HostSettings &settings() override;
@@ -29,4 +28,4 @@ private:
     Ui::SpicePreferences spiceUi;
 };
 
-#endif // SPICEHOSTPREFERENCES_H
+#endif // SPICEHOSTSETTINGSDIALOG_H

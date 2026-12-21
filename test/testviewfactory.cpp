@@ -5,6 +5,31 @@
 */
 
 #include "testviewfactory.h"
+#include "hostsettingsdialog.h"
+
+class TestHostSettingsDialog : public HostSettingsDialog
+{
+    Q_OBJECT
+public:
+    explicit TestHostSettingsDialog(const KConfigGroup &configGroup, QObject *parent = nullptr)
+        : HostSettingsDialog(parent)
+        , m_settings(configGroup)
+    {
+    }
+
+protected:
+    HostSettings &settings() override
+    {
+        return m_settings;
+    }
+    QWidget *createProtocolSpecificConfigPage(QWidget *) override
+    {
+        return nullptr;
+    }
+
+private:
+    HostSettings m_settings;
+};
 
 K_PLUGIN_CLASS_WITH_JSON(TestViewFactory, "krdc_test.json")
 
@@ -28,9 +53,9 @@ RemoteView *TestViewFactory::createView(QWidget *parent, const QUrl &url, KConfi
     return new TestView(parent, url, configGroup);
 }
 
-HostPreferences *TestViewFactory::createHostPreferences(KConfigGroup configGroup, QWidget *parent)
+HostSettingsDialog *TestViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)
 {
-    return new TestHostPreferences(configGroup, parent);
+    return new TestHostSettingsDialog(configGroup, parent);
 }
 
 QString TestViewFactory::scheme() const

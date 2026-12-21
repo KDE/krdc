@@ -5,8 +5,8 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#ifndef HOSTPREFERENCES_H
-#define HOSTPREFERENCES_H
+#ifndef HOSTSETTINGSDIALOG_H
+#define HOSTSETTINGSDIALOG_H
 
 #include "krdccore_export.h"
 #include "remoteview.h"
@@ -25,12 +25,13 @@ class QWidget;
 class SshTunnelWidget;
 #endif
 
-class KRDCCORE_EXPORT HostPreferences : public QObject
+/** Shows the settings of one host in a dialog, and saves them when it is accepted. */
+class KRDCCORE_EXPORT HostSettingsDialog : public QObject
 {
     Q_OBJECT
 
 public:
-    ~HostPreferences() override;
+    ~HostSettingsDialog() override;
 
     /**
      * Show the configuration dialog if needed, ie. if the user did
@@ -53,7 +54,7 @@ public:
     QUrl connectionUrl() const;
 
 protected:
-    explicit HostPreferences(QObject *parent);
+    explicit HostSettingsDialog(QObject *parent);
 
     /** The settings that the dialog shows and saves. */
     virtual HostSettings &settings() = 0;

@@ -541,7 +541,7 @@ int RdpSession::clientContextStart(rdpContext *context)
 
     qCDebug(KRDC) << "Starting RDP session";
 
-    auto preferences = session->m_preferences;
+    auto preferences = session->m_hostSettings;
 
     session->m_monitors.clear();
 
@@ -917,7 +917,7 @@ int RdpSession::clientContextStart(rdpContext *context)
 
 int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *session)
 {
-    auto preferences = session->m_preferences;
+    auto preferences = session->m_hostSettings;
     const qreal outputScale = session->outputScale();
 
     if (session->m_size.width() < 1 || session->m_size.height() < 1) {
@@ -1038,7 +1038,7 @@ int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *sessi
 
 int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *session)
 {
-    auto preferences = session->m_preferences;
+    auto preferences = session->m_hostSettings;
 
     if (session->m_size.width() < 1 || session->m_size.height() < 1) {
         return -1;
@@ -1513,9 +1513,9 @@ DWORD RdpSession::waitForCertificateResult()
     return 0;
 }
 
-void RdpSession::setHostSettings(RdpHostSettings *preferences)
+void RdpSession::setHostSettings(RdpHostSettings *hostSettings)
 {
-    m_preferences = preferences;
+    m_hostSettings = hostSettings;
 }
 
 QSize RdpSession::size() const
@@ -1540,10 +1540,10 @@ qreal RdpSession::outputScale() const
 bool RdpSession::start()
 {
     m_errorEmitted = false;
-    m_useDefaultKerberosRealm = m_preferences->useDefaultKerberosRealm();
+    m_useDefaultKerberosRealm = m_hostSettings->useDefaultKerberosRealm();
 
     const qreal scale = outputScale();
-    switch (m_preferences->resolution()) {
+    switch (m_hostSettings->resolution()) {
     case RdpHostSettings::Resolution::MatchScreen: {
         if (QScreen *screen = m_view->screen()) {
             const QSize logicalSize = screen->geometry().size();
@@ -1958,7 +1958,7 @@ bool RdpSession::sendResizeEvent(const QSize newSize)
     // Sending it for a fixed-size or multi-monitor session replaces the
     // negotiated monitor layout with NumMonitors=1. Dynamic resize is only
     // enabled and meaningful for MatchWindow sessions.
-    if (!newSize.isValid() || !m_preferences || m_preferences->resolution() != RdpHostSettings::Resolution::MatchWindow) {
+    if (!newSize.isValid() || !m_hostSettings || m_hostSettings->resolution() != RdpHostSettings::Resolution::MatchWindow) {
         return false;
     }
 

@@ -24,7 +24,7 @@ public:
 
     RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;
 
-    HostPreferences *createHostPreferences(KConfigGroup configGroup, QWidget *parent) override;
+    HostSettingsDialog *createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent) override;
 
     QString scheme() const override;
 };

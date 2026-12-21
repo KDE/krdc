@@ -5,7 +5,7 @@
 */
 
 #include "rdpviewfactory.h"
-#include "rdphostpreferences.h"
+#include "rdphostsettingsdialog.h"
 
 #include <QFile>
 #include <QFileInfo>
@@ -264,9 +264,9 @@ RemoteView *RdpViewFactory::createView(QWidget *parent, const QUrl &url, KConfig
     return new RdpView(parent, url, configGroup);
 }
 
-HostPreferences *RdpViewFactory::createHostPreferences(KConfigGroup configGroup, QWidget *parent)
+HostSettingsDialog *RdpViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)
 {
-    return new RdpHostPreferences(configGroup, parent);
+    return new RdpHostSettingsDialog(configGroup, parent);
 }
 
 QString RdpViewFactory::scheme() const
