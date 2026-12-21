@@ -13,6 +13,19 @@ endfunction()
 
 krdc_add_test(typetexttest)
 
+# Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteView's echo/loop checks rely on.
+find_program(XVFB_RUN xvfb-run)
+find_program(XAUTH xauth)
+if(XVFB_RUN AND XAUTH)
+    execute_process(COMMAND ${XVFB_RUN} --help OUTPUT_VARIABLE _xvfb_run_help ERROR_QUIET)
+    if(_xvfb_run_help MATCHES "--auto-display")
+        add_executable(clipboardtest clipboardtest.cpp)
+        ecm_mark_as_test(clipboardtest)
+        target_link_libraries(clipboardtest PRIVATE Qt::Test krdccore)
+        add_test(NAME clipboardtest COMMAND ${XVFB_RUN} -d -w 0 $<TARGET_FILE:clipboardtest>)
+    endif()
+endif()
+
 if(WITH_RDP)
     set(rdp_plugin_tests rdpfiletest)
     krdc_add_test(rdpfiletest)
