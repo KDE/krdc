@@ -526,185 +526,65 @@ void RdpSession::clientContextFree(freerdp *instance, rdpContext *context)
 // RD Gateway listens on HTTPS unless its address says otherwise.
 static constexpr int DefaultGatewayPort = 443;
 
-int RdpSession::clientContextStart(rdpContext *context)
+static bool setGraphicsCodecs(rdpSettings *settings, bool graphicsPipeline, bool remoteFx)
 {
-    auto kcontext = reinterpret_cast<RdpContext *>(context);
-    WINPR_ASSERT(kcontext);
+    return freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, graphicsPipeline)
+        && freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, graphicsPipeline)
+        && freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, graphicsPipeline) && freerdp_settings_set_bool(settings, FreeRDP_GfxH264, graphicsPipeline)
+        && freerdp_settings_set_bool(settings, FreeRDP_RemoteFxCodec, remoteFx);
+}
 
-    auto session = kcontext->session;
-    WINPR_ASSERT(session);
-
-    auto settings = context->settings;
-    WINPR_ASSERT(settings);
-
-    session->setState(State::Starting);
-
-    qCDebug(KRDC) << "Starting RDP session";
-
-    const auto *preferences = session->m_hostSettings;
-
-    session->m_monitors.clear();
-
-    if (!freerdp_settings_set_string(settings, FreeRDP_ServerHostname, session->m_host.toUtf8().data())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_ServerPort, session->m_port)) {
-        return -1;
-    }
-
-    if (preferences->resolution() == RdpHostSettings::Resolution::AllScreens) {
-        if (initializeMultiMonitor(settings, session)) {
-            return -1;
-        }
-    } else {
-        if (initializeSingleMonitor(settings, session)) {
-            return -1;
-        }
-    }
-
-    switch (preferences->colorDepth()) {
+static bool setGraphicsSettings(rdpSettings *settings, const RdpHostSettings &preferences)
+{
+    bool ok = true;
+    switch (preferences.colorDepth()) {
     case RdpHostSettings::ColorDepth::Auto:
     case RdpHostSettings::ColorDepth::Depth32:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32)) {
-            return -1;
-        }
+        ok = freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32);
         break;
     case RdpHostSettings::ColorDepth::Depth24:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 24)) {
-            return -1;
-        }
+        ok = freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 24);
         break;
     case RdpHostSettings::ColorDepth::Depth16:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 16)) {
-            return -1;
-        }
+        ok = freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 16);
         break;
     case RdpHostSettings::ColorDepth::Depth8:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 8)) {
-            return -1;
-        }
+        ok = freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 8);
+        break;
+    }
+    if (!ok) {
+        return false;
     }
 
-    switch (preferences->acceleration()) {
+    switch (preferences.acceleration()) {
     case RdpHostSettings::Acceleration::ForceGraphicsPipeline:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxH264, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_RemoteFxCodec, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32)) {
-            return -1;
-        }
-        break;
+        return setGraphicsCodecs(settings, true, false) && freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32);
     case RdpHostSettings::Acceleration::ForceRemoteFx:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxH264, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_RemoteFxCodec, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32)) {
-            return -1;
-        }
-        break;
+        return setGraphicsCodecs(settings, false, true) && freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32);
     case RdpHostSettings::Acceleration::Disabled:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxH264, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_RemoteFxCodec, false)) {
-            return -1;
-        }
-        break;
+        return setGraphicsCodecs(settings, false, false);
     case RdpHostSettings::Acceleration::Auto:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_SupportGraphicsPipeline, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxAVC444v2, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GfxH264, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_RemoteFxCodec, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32)) {
-            return -1;
-        }
-        break;
+        return setGraphicsCodecs(settings, true, true) && freerdp_settings_set_uint32(settings, FreeRDP_ColorDepth, 32);
     }
+    return true;
+}
 
-    if (!freerdp_settings_set_bool(settings, FreeRDP_FastPathOutput, true)) {
-        return -1;
-    }
-    if (!freerdp_settings_set_bool(settings, FreeRDP_FastPathInput, true)) {
-        return -1;
-    }
-    if (!freerdp_settings_set_bool(settings, FreeRDP_FrameMarkerCommandEnabled, true)) {
-        return -1;
-    }
-    if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDynamicChannels, true)) {
-        return -1;
-    }
-    // Some servers send device requests for unknown IDs, which would otherwise end the session
-    if (!freerdp_settings_set_bool(settings, FreeRDP_IgnoreInvalidDevices, true)) {
-        return -1;
-    }
-
-    switch (preferences->sound()) {
+static bool setSoundSettings(rdpSettings *settings, RdpHostSettings::Sound sound)
+{
+    switch (sound) {
     case RdpHostSettings::Sound::Local:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_AudioCapture, true)) {
-            return -1;
-        }
-        break;
+        return freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, true) && freerdp_settings_set_bool(settings, FreeRDP_AudioCapture, true);
     case RdpHostSettings::Sound::Remote:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_RemoteConsoleAudio, true)) {
-            return -1;
-        }
-        break;
+        return freerdp_settings_set_bool(settings, FreeRDP_RemoteConsoleAudio, true);
     case RdpHostSettings::Sound::Disabled:
-        if (!freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, false)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_AudioCapture, false)) {
-            return -1;
-        }
-        break;
+        return freerdp_settings_set_bool(settings, FreeRDP_AudioPlayback, false) && freerdp_settings_set_bool(settings, FreeRDP_AudioCapture, false);
     }
+    return true;
+}
+
+bool RdpSession::addDeviceChannels(rdpSettings *settings, RdpSession *session)
+{
+    const auto *preferences = session->m_hostSettings;
 
     const QString sharedFolder = preferences->shareMedia();
 #ifdef HAVE_RDPDR_HOTPLUG
@@ -743,8 +623,167 @@ int RdpSession::clientContextStart(rdpContext *context)
         QByteArray value = smartcard.toLocal8Bit();
         const char *params[2] = {name.data(), value.data()};
         if (!freerdp_client_add_device_channel(settings, smartcard == SmartcardReaderField::AllReaders ? 1 : 2, params)) {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+static bool setSecuritySettings(rdpSettings *settings, const RdpHostSettings &preferences)
+{
+    UINT32 tlsSecLevel = 0;
+    switch (preferences.tlsSecLevel()) {
+    case RdpHostSettings::TlsSecLevel::Bit80:
+        tlsSecLevel = 1;
+        break;
+    case RdpHostSettings::TlsSecLevel::Bit112:
+        tlsSecLevel = 2;
+        break;
+    case RdpHostSettings::TlsSecLevel::Bit128:
+        tlsSecLevel = 3;
+        break;
+    case RdpHostSettings::TlsSecLevel::Bit192:
+        tlsSecLevel = 4;
+        break;
+    case RdpHostSettings::TlsSecLevel::Bit256:
+        tlsSecLevel = 5;
+        break;
+    case RdpHostSettings::TlsSecLevel::Any:
+        break;
+    }
+
+    return freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, tlsSecLevel)
+        && freerdp_settings_set_bool(settings, FreeRDP_NlaSecurity, preferences.securityNLA())
+        && freerdp_settings_set_bool(settings, FreeRDP_TlsSecurity, preferences.securityTLS())
+        && freerdp_settings_set_bool(settings, FreeRDP_RdpSecurity, preferences.securityRDP())
+        && freerdp_settings_set_bool(settings, FreeRDP_ExtSecurity, preferences.securityEXT())
+        && (preferences.authPkgList().isEmpty()
+            || freerdp_settings_set_string(settings, FreeRDP_AuthenticationPackageList, preferences.authPkgList().toUtf8().data()));
+}
+
+static bool setProxySettings(rdpSettings *settings, const RdpHostSettings &preferences)
+{
+    const auto proxyHostAddress = QUrl::fromUserInput(preferences.proxyHost());
+    if (!preferences.useProxy() || proxyHostAddress.isEmpty()) {
+        return true;
+    }
+
+    UINT32 proxyType = PROXY_TYPE_NONE;
+    int defaultPort = 8080;
+    switch (preferences.proxyProtocol()) {
+    case RdpHostSettings::ProxyProtocol::HTTP:
+        proxyType = PROXY_TYPE_HTTP;
+        break;
+    case RdpHostSettings::ProxyProtocol::SOCKS:
+        proxyType = PROXY_TYPE_SOCKS;
+        defaultPort = 1080;
+        break;
+    }
+
+    return freerdp_settings_set_uint32(settings, FreeRDP_ProxyType, proxyType)
+        && freerdp_settings_set_string(settings, FreeRDP_ProxyHostname, proxyHostAddress.host().toUtf8().data())
+        && freerdp_settings_set_string(settings, FreeRDP_ProxyUsername, preferences.proxyUsername().toUtf8().data())
+        && freerdp_settings_set_string(settings, FreeRDP_ProxyPassword, preferences.proxyPassword().toUtf8().data())
+        && freerdp_settings_set_uint16(settings, FreeRDP_ProxyPort, proxyHostAddress.port(defaultPort));
+}
+
+static bool setGatewaySettings(rdpSettings *settings, const RdpHostSettings &preferences, const QString &password)
+{
+    const auto gatewayServerAddress = QUrl::fromUserInput(preferences.gatewayServer());
+    if (!preferences.useGateway() || gatewayServerAddress.isEmpty()) {
+        return true;
+    }
+
+    QString gatewayUser = preferences.gatewayUsername();
+    QString gatewayDomain = preferences.gatewayDomain();
+    useSignInName(gatewayUser, gatewayDomain, preferences.useDefaultKerberosRealm());
+
+    bool httpTransport = true;
+    bool rpcTransport = true;
+    switch (preferences.gatewayTransportType()) {
+    case RdpHostSettings::GatewayTransportType::RPC:
+        httpTransport = false;
+        break;
+    case RdpHostSettings::GatewayTransportType::HTTP:
+        rpcTransport = false;
+        break;
+    case RdpHostSettings::GatewayTransportType::Auto:
+        break;
+    }
+
+    return freerdp_settings_set_string(settings, FreeRDP_GatewayHostname, gatewayServerAddress.host().toUtf8().data())
+        && freerdp_settings_set_uint32(settings, FreeRDP_GatewayPort, gatewayServerAddress.port(DefaultGatewayPort))
+        && freerdp_settings_set_string(settings, FreeRDP_GatewayUsername, gatewayUser.toUtf8().data())
+        && freerdp_settings_set_string(settings, FreeRDP_GatewayPassword, password.toUtf8().data())
+        && freerdp_settings_set_string(settings, FreeRDP_GatewayDomain, gatewayDomain.toUtf8().data())
+        && freerdp_settings_set_bool(settings, FreeRDP_GatewayUseSameCredentials, preferences.gatewayUsername().isEmpty())
+        && freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, httpTransport)
+        && freerdp_settings_set_bool(settings, FreeRDP_GatewayRpcTransport, rpcTransport) && freerdp_settings_set_bool(settings, FreeRDP_GatewayEnabled, true);
+}
+
+int RdpSession::clientContextStart(rdpContext *context)
+{
+    auto kcontext = reinterpret_cast<RdpContext *>(context);
+    WINPR_ASSERT(kcontext);
+
+    auto session = kcontext->session;
+    WINPR_ASSERT(session);
+
+    auto settings = context->settings;
+    WINPR_ASSERT(settings);
+
+    session->setState(State::Starting);
+
+    qCDebug(KRDC) << "Starting RDP session";
+
+    const auto *preferences = session->m_hostSettings;
+
+    session->m_monitors.clear();
+
+    if (!freerdp_settings_set_string(settings, FreeRDP_ServerHostname, session->m_host.toUtf8().data())) {
+        return -1;
+    }
+    if (!freerdp_settings_set_uint32(settings, FreeRDP_ServerPort, session->m_port)) {
+        return -1;
+    }
+
+    if (preferences->resolution() == RdpHostSettings::Resolution::AllScreens) {
+        if (initializeMultiMonitor(settings, session)) {
             return -1;
         }
+    } else {
+        if (initializeSingleMonitor(settings, session)) {
+            return -1;
+        }
+    }
+
+    if (!setGraphicsSettings(settings, *preferences)) {
+        return -1;
+    }
+
+    if (!freerdp_settings_set_bool(settings, FreeRDP_FastPathOutput, true)) {
+        return -1;
+    }
+    if (!freerdp_settings_set_bool(settings, FreeRDP_FastPathInput, true)) {
+        return -1;
+    }
+    if (!freerdp_settings_set_bool(settings, FreeRDP_FrameMarkerCommandEnabled, true)) {
+        return -1;
+    }
+    if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDynamicChannels, true)) {
+        return -1;
+    }
+    // Some servers send device requests for unknown IDs, which would otherwise end the session
+    if (!freerdp_settings_set_bool(settings, FreeRDP_IgnoreInvalidDevices, true)) {
+        return -1;
+    }
+
+    if (!setSoundSettings(settings, preferences->sound())) {
+        return -1;
+    }
+    if (!addDeviceChannels(settings, session)) {
+        return -1;
     }
 
     const auto keyboardLayout = preferences->rdpKeyboardLayout();
@@ -753,50 +792,7 @@ int RdpSession::clientContextStart(rdpContext *context)
         return -1;
     }
 
-    switch (preferences->tlsSecLevel()) {
-    case RdpHostSettings::TlsSecLevel::Bit80:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 1)) {
-            return -1;
-        }
-        break;
-    case RdpHostSettings::TlsSecLevel::Bit112:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 2)) {
-            return -1;
-        }
-        break;
-    case RdpHostSettings::TlsSecLevel::Bit128:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 3)) {
-            return -1;
-        }
-        break;
-    case RdpHostSettings::TlsSecLevel::Bit192:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 4)) {
-            return -1;
-        }
-        break;
-    case RdpHostSettings::TlsSecLevel::Bit256:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 5)) {
-            return -1;
-        }
-        break;
-    case RdpHostSettings::TlsSecLevel::Any:
-    default:
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_TlsSecLevel, 0)) {
-            return -1;
-        }
-        break;
-    }
-
-    if (!freerdp_settings_set_bool(settings, FreeRDP_NlaSecurity, preferences->securityNLA())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_bool(settings, FreeRDP_TlsSecurity, preferences->securityTLS())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_bool(settings, FreeRDP_RdpSecurity, preferences->securityRDP())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_bool(settings, FreeRDP_ExtSecurity, preferences->securityEXT())) {
+    if (!setSecuritySettings(settings, *preferences)) {
         return -1;
     }
     if (!freerdp_settings_set_bool(settings, FreeRDP_ConsoleSession, preferences->consoleMode())) {
@@ -806,103 +802,12 @@ int RdpSession::clientContextStart(rdpContext *context)
         return -1;
     }
 
-    if (!preferences->authPkgList().isEmpty()
-        && !freerdp_settings_set_string(settings, FreeRDP_AuthenticationPackageList, preferences->authPkgList().toUtf8().data())) {
+    if (!setProxySettings(settings, *preferences)) {
         return -1;
     }
-
-    const auto proxyHostAddress = QUrl::fromUserInput(preferences->proxyHost());
-    if (preferences->useProxy() && !proxyHostAddress.isEmpty()) {
-        int defaultPort = 8080;
-        switch (preferences->proxyProtocol()) {
-        case RdpHostSettings::ProxyProtocol::HTTP:
-            if (!freerdp_settings_set_uint32(settings, FreeRDP_ProxyType, PROXY_TYPE_HTTP)) {
-                return -1;
-            }
-            break;
-        case RdpHostSettings::ProxyProtocol::SOCKS:
-            if (!freerdp_settings_set_uint32(settings, FreeRDP_ProxyType, PROXY_TYPE_SOCKS)) {
-                return -1;
-            }
-            defaultPort = 1080;
-            break;
-        default:
-            if (!freerdp_settings_set_uint32(settings, FreeRDP_ProxyType, PROXY_TYPE_NONE)) {
-                return -1;
-            }
-            break;
-        }
-
-        if (!freerdp_settings_set_string(settings, FreeRDP_ProxyHostname, proxyHostAddress.host().toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_string(settings, FreeRDP_ProxyUsername, preferences->proxyUsername().toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_string(settings, FreeRDP_ProxyPassword, preferences->proxyPassword().toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_uint16(settings, FreeRDP_ProxyPort, proxyHostAddress.port(defaultPort))) {
-            return -1;
-        }
-    }
-
-    const auto gatewayServerAddress = QUrl::fromUserInput(preferences->gatewayServer());
-    if (preferences->useGateway() && !gatewayServerAddress.isEmpty()) {
-        if (!freerdp_settings_set_string(settings, FreeRDP_GatewayHostname, gatewayServerAddress.host().toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_uint32(settings, FreeRDP_GatewayPort, gatewayServerAddress.port(DefaultGatewayPort))) {
-            return -1;
-        }
-        QString gatewayUser = preferences->gatewayUsername();
-        QString gatewayDomain = preferences->gatewayDomain();
-        useSignInName(gatewayUser, gatewayDomain, preferences->useDefaultKerberosRealm());
-        if (!freerdp_settings_set_string(settings, FreeRDP_GatewayUsername, gatewayUser.toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_string(settings,
-                                         FreeRDP_GatewayPassword,
-                                         session->m_ignoreSavedGatewayPassword ? "" : session->m_savedGatewayPassword.toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_string(settings, FreeRDP_GatewayDomain, gatewayDomain.toUtf8().data())) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayUseSameCredentials, preferences->gatewayUsername().isEmpty())) {
-            return -1;
-        }
-
-        switch (preferences->gatewayTransportType()) {
-        case RdpHostSettings::GatewayTransportType::RPC:
-            if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, false)) {
-                return -1;
-            }
-            if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayRpcTransport, true)) {
-                return -1;
-            }
-            break;
-        case RdpHostSettings::GatewayTransportType::HTTP:
-            if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, true)) {
-                return -1;
-            }
-            if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayRpcTransport, false)) {
-                return -1;
-            }
-            break;
-        case RdpHostSettings::GatewayTransportType::Auto:
-        default:
-            if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayHttpTransport, true)) {
-                return -1;
-            }
-            if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayRpcTransport, true)) {
-                return -1;
-            }
-            break;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_GatewayEnabled, true)) {
-            return -1;
-        }
+    const QString gatewayPassword = session->m_ignoreSavedGatewayPassword ? QString() : session->m_savedGatewayPassword;
+    if (!setGatewaySettings(settings, *preferences, gatewayPassword)) {
+        return -1;
     }
 
     // Needed to receive pointer position events.
