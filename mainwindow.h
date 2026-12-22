@@ -16,8 +16,6 @@
 #include <KConfigGroup>
 #include <KXmlGuiWindow>
 
-class KComboBox;
-class KLineEdit;
 class KPushButton;
 class KToggleAction;
 class KTabWidget;
@@ -26,6 +24,7 @@ class BookmarkManager;
 class ConnectionStatusWidget;
 class ConnectionTab;
 class FloatingToolBar;
+class NewConnectionPage;
 class OverlayMessage;
 class RemoteDesktopsModel;
 class RemoteView;
@@ -33,12 +32,8 @@ class SystemTrayIcon;
 class TabbedViewWidget;
 class ZoomSliderAction;
 
-class QContextMenuEvent;
 class QDockWidget;
-class QMenu;
-class QModelIndex;
 class QActionGroup;
-class QTableView;
 class QToolBar;
 
 class MainWindow : public KXmlGuiWindow
@@ -90,13 +85,9 @@ private Q_SLOTS:
     void updateKeyboardState();
     void updateConfiguration();
     void tabChanged(int index);
-    QWidget *newConnectionWidget();
     void newConnectionPage(bool clearInput = true);
-    void openFromRemoteDesktopsModel(const QModelIndex &index);
-    void fillAddressFromConnection(const QModelIndex &index);
+    void openFromConnectionList(const QString &urlString, const QString &name);
     void createDockWidget();
-    void showConnectionColumnsMenu(const QPoint &pos);
-    void saveConnectionListSort(const int logicalindex, const Qt::SortOrder order);
 
 private:
     void applyFullscreenState(bool fullscreen);
@@ -112,9 +103,6 @@ private:
     // What to say when keys go to this computer, with how to send them to the remote desktop
     QString keyboardLocalMessage() const;
     void focusCurrentPage(Qt::FocusReason reason);
-    void showConnectionContextMenu(QTableView *table, const QContextMenuEvent &event);
-    void addConnectionListOptions(QMenu &menu);
-    void fillConnectionColumnsMenu(QMenu &menu);
     void updateNewConnectionTabCloseButton();
     void updateTabBarVisibility();
     void updateFullscreenAction(bool fullscreen);
@@ -131,9 +119,8 @@ private:
     void zoomStep(bool zoomIn);
     void setupActions();
     void loadAllPlugins();
-    void updateProtocolInput();
+    void updateProtocols();
     void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString(), const QString &bookmarkName = QString());
-    QUrl getInputUrl();
     /** All connection tabs, including those whose connection ended, in tab order. */
     QList<ConnectionTab *> connectionTabs() const;
     void statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus status);
@@ -143,7 +130,6 @@ private:
     /** Removes the view and leaves the tab open to show the error. */
     void detachRemoteView(ConnectionTab *tab);
     void closeRemoteView(ConnectionTab *tab);
-    void setAddressInput(const QUrl &url);
     /** @p replacedTab is the tab to reconnect: the new tab takes its place and uses its connection file. */
     bool openConnection(const QUrl &newUrl,
                         bool switchFullscreenWhenConnected,
@@ -167,8 +153,7 @@ private:
 
     KToggleAction *m_menubarAction;
     TabbedViewWidget *m_tabWidget;
-    KComboBox *m_protocolInput;
-    KLineEdit *m_addressInput;
+    NewConnectionPage *m_newConnectionPage = nullptr;
 
     FloatingToolBar *m_toolBar;
 
@@ -181,10 +166,7 @@ private:
     bool m_switchFullscreenWhenConnected;
 
     SystemTrayIcon *m_systemTrayIcon;
-    QTableView *m_dockWidgetTableView;
-    QTableView *m_newConnectionTableView;
     RemoteDesktopsModel *m_remoteDesktopsModel;
-    QWidget *m_newConnectionWidget;
     QDockWidget *m_remoteDesktopsDockWidget;
 
     struct GuiItemsState {

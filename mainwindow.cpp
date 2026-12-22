@@ -10,13 +10,14 @@
 #include "bookmarkmanager.h"
 #include "bookmarkstore.h"
 #include "config/preferencesdialog.h"
-#include "connectiondelegate.h"
+#include "connectionlistview.h"
 #include "connectionstatuswidget.h"
 #include "connectiontab.h"
 #include "floatingtoolbar.h"
 #include "hostsettings.h"
 #include "hostsettingsdialog.h"
 #include "krdc_debug.h"
+#include "newconnectionpage.h"
 #include "overlaymessage.h"
 #include "remotedesktopsmodel.h"
 #include "settings.h"
@@ -47,27 +48,19 @@
 #include <QFontMetrics>
 #include <QGroupBox>
 #include <QGuiApplication>
-#include <QHBoxLayout>
-#include <QHeaderView>
 #include <QIcon>
-#include <QInputDialog>
 #include <QKeyEvent>
 #include <QKeySequence>
-#include <QLabel>
 #include <QLayout>
 #include <QMenu>
 #include <QMenuBar>
 #include <QPointer>
-#include <QPushButton>
-#include <QRegularExpression>
 #include <QScopedValueRollback>
 #include <QScrollBar>
-#include <QSortFilterProxyModel>
 #include <QStatusBar>
 #include <QStyle>
 #include <QTabBar>
 #include <QTabWidget>
-#include <QTableView>
 #include <QTextDocument>
 #include <QTimer>
 #include <QToolBar>
@@ -110,32 +103,6 @@ std::optional<qreal> nextZoomLevel(qreal current, bool zoomIn)
     return std::nullopt;
 }
 
-void setUpRemoteDesktopsTable(QTableView *table)
-{
-    table->setAccessibleName(i18nc("@label", "Remote desktops"));
-    table->setShowGrid(false);
-    table->setSelectionMode(QAbstractItemView::SingleSelection);
-    table->setSelectionBehavior(QAbstractItemView::SelectRows);
-    table->setTabKeyNavigation(false);
-    table->verticalHeader()->hide();
-    table->horizontalHeader()->setStretchLastSection(true);
-
-    // Bookmark changes reset the model and invalidate its indexes.
-    auto currentUrl = std::make_shared<QString>();
-    auto *model = table->model();
-    QObject::connect(model, &QAbstractItemModel::modelAboutToBeReset, table, [table, currentUrl]() {
-        *currentUrl = table->currentIndex().data(RemoteDesktopsModel::UrlRole).toString();
-    });
-    QObject::connect(model, &QAbstractItemModel::modelReset, table, [table, model, currentUrl]() {
-        if (!currentUrl->isEmpty()) {
-            const auto matches = model->match(model->index(0, RemoteDesktopsModel::Title), RemoteDesktopsModel::UrlRole, *currentUrl, 1, Qt::MatchExactly);
-            if (!matches.isEmpty()) {
-                table->setCurrentIndex(matches.first());
-            }
-        }
-    });
-}
-
 QWidget *firstTabStop(QWidget *area)
 {
     for (QWidget *widget = area->nextInFocusChain(); widget != area; widget = widget->nextInFocusChain()) {
@@ -144,12 +111,6 @@ QWidget *firstTabStop(QWidget *area)
         }
     }
     return nullptr;
-}
-
-QString connectionColumnName(const QAbstractItemModel *model, int column)
-{
-    const QString name = model->headerData(column, Qt::Horizontal, Qt::DisplayRole).toString();
-    return name.isEmpty() ? model->headerData(column, Qt::Horizontal, Qt::ToolTipRole).toString() : name;
 }
 
 void enableToolbarKeyboardFocus(QToolBar *toolbar)
@@ -267,13 +228,8 @@ private:
 
 MainWindow::MainWindow(QWidget *parent)
     : KXmlGuiWindow(parent)
-    , m_protocolInput(nullptr)
-    , m_addressInput(nullptr)
     , m_toolBar(nullptr)
     , m_systemTrayIcon(nullptr)
-    , m_dockWidgetTableView(nullptr)
-    , m_newConnectionTableView(nullptr)
-    , m_newConnectionWidget(nullptr)
     , m_remoteDesktopsDockWidget(nullptr)
 {
     loadAllPlugins();
@@ -339,7 +295,16 @@ MainWindow::MainWindow(QWidget *parent)
 
     updateActionStatus(); // disable remote view actions
 
-    m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
+    m_newConnectionPage = new NewConnectionPage(m_remoteDesktopsModel, m_bookmarkManager->store(), this);
+    updateProtocols();
+    connect(m_newConnectionPage, &NewConnectionPage::addressEntered, this, [this]() {
+        newConnection();
+    });
+    connect(m_newConnectionPage, &NewConnectionPage::connectRequested, this, &MainWindow::openFromConnectionList);
+    connect(m_newConnectionPage, &NewConnectionPage::settingsRequested, this, [this](const QString &url) {
+        showSettingsDialog(url);
+    });
+    m_tabWidget->addTab(m_newConnectionPage, i18n("New Connection"));
     updateNewConnectionTabCloseButton();
 
     if (Settings::rememberSessions()) {
@@ -654,21 +619,15 @@ void MainWindow::loadAllPlugins()
         const int sorting = plugin.value(QStringLiteral("X-KDE-KRDC-Sorting"), 0);
         m_remoteViewFactories.insert(sorting, component);
     }
-    updateProtocolInput();
 }
 
-void MainWindow::updateProtocolInput()
+void MainWindow::updateProtocols()
 {
-    if (!m_protocolInput) {
-        return;
-    }
-
-    const QString current = m_protocolInput->currentText();
-    m_protocolInput->clear();
+    QStringList schemes;
     for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-        m_protocolInput->addItem(factory->scheme());
+        schemes << factory->scheme();
     }
-    m_protocolInput->setCurrentText(m_protocolInput->findText(current) >= 0 ? current : Settings::defaultProtocol());
+    m_newConnectionPage->setProtocols(schemes);
 }
 
 void MainWindow::restoreOpenSessions()
@@ -684,34 +643,6 @@ void MainWindow::restoreOpenSessions()
             ++i; // Kept for when its plugin is enabled again
         }
     }
-}
-
-QUrl MainWindow::getInputUrl()
-{
-    QString userInput = m_addressInput->text().trimmed();
-    qCDebug(KRDC) << "input url " << userInput;
-
-    // An address with a scheme, such as a pasted one, picks its protocol
-    QString scheme = m_protocolInput->currentText();
-    static const QRegularExpression schemeExpression(QStringLiteral("^([a-zA-Z][a-zA-Z0-9+.-]*)://"));
-    if (const QRegularExpressionMatch match = schemeExpression.match(userInput); match.hasMatch()) {
-        const int index = m_protocolInput->findText(match.captured(1).toLower());
-        if (index >= 0) {
-            scheme = m_protocolInput->itemText(index);
-            userInput = userInput.mid(match.capturedLength());
-        }
-    }
-    // percent encode usernames so QUrl can parse it, decode existing %XX escapes first
-    static QRegularExpression reg(QStringLiteral("@[^@]+$"));
-    int lastAtIndex = userInput.indexOf(reg);
-    if (lastAtIndex > 0) {
-        QUrl userUrl;
-        userUrl.setUserName(userInput.left(lastAtIndex), QUrl::TolerantMode);
-        userInput = QString::fromLatin1(QUrl::toPercentEncoding(userUrl.userName(QUrl::FullyDecoded))) + userInput.mid(lastAtIndex);
-        qCDebug(KRDC) << "input url " << userInput;
-    }
-
-    return QUrl(scheme + QStringLiteral("://") + userInput);
 }
 
 void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConnected, const QString &tabName)
@@ -740,7 +671,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         activateWindow();
     }
 
-    QUrl url = newUrl.isEmpty() ? getInputUrl() : newUrl;
+    QUrl url = newUrl.isEmpty() ? m_newConnectionPage->address() : newUrl;
 
     if (url.isLocalFile()) {
         for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
@@ -765,17 +696,14 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     if (!url.isValid() || (url.host().isEmpty() && url.port() < 0) || (!url.path().isEmpty() && url.path() != QStringLiteral("/"))) {
         KMessageBox::error(this,
                            i18n("“%1” is not a valid address.\n\nUse the form [username@]host[:port], for example: user@192.168.1.10:5900",
-                                newUrl.isEmpty() ? m_addressInput->text() : url.toDisplayString()),
+                                newUrl.isEmpty() ? m_newConnectionPage->addressText() : url.toDisplayString()),
                            i18n("Malformed URL"));
-        if (m_addressInput) {
-            m_addressInput->setFocus();
-            m_addressInput->selectAll();
-        }
+        m_newConnectionPage->selectAddress();
         return false;
     }
 
     if (autoReconnectAttempt == 0) {
-        setAddressInput(url);
+        m_newConnectionPage->setAddress(url);
     }
 
     RemoteView *view = nullptr;
@@ -907,7 +835,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     connect(statusWidget, &ConnectionStatusWidget::editAddressRequested, this, [this, tab]() {
         const QUrl url = tab->url();
         closeTab(m_tabWidget->indexOf(tab));
-        setAddressInput(url);
+        m_newConnectionPage->setAddress(url);
         newConnectionPage(false);
     });
     connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, tab = QPointer<ConnectionTab>(tab)]() {
@@ -934,9 +862,9 @@ bool MainWindow::openConnection(const QUrl &newUrl,
 
     // An automatic attempt in a background tab must not take the user away from the current one.
     const bool background = autoReconnectAttempt > 0 && replacementTarget && replacementTarget != m_tabWidget->currentWidget();
-    const int indexOfNewConnectionWidget = m_tabWidget->indexOf(m_newConnectionWidget);
-    if (indexOfNewConnectionWidget >= 0 && !background) {
-        m_tabWidget->removeTab(indexOfNewConnectionWidget);
+    const int indexOfNewConnectionPage = m_tabWidget->indexOf(m_newConnectionPage);
+    if (indexOfNewConnectionPage >= 0 && !background) {
+        m_tabWidget->removeTab(indexOfNewConnectionPage);
     }
 
     const QString tabTitle = name.isEmpty() ? url.toDisplayString(QUrl::StripTrailingSlash) : name;
@@ -955,35 +883,18 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     return true;
 }
 
-void MainWindow::openFromRemoteDesktopsModel(const QModelIndex &index)
+void MainWindow::openFromConnectionList(const QString &urlString, const QString &name)
 {
-    const QString urlString = index.data(RemoteDesktopsModel::UrlRole).toString();
-    const QString nameString = index.data(RemoteDesktopsModel::TitleRole).toString();
-    if (!urlString.isEmpty()) {
-        const QUrl url(urlString);
-        // first check if url has already been opened; in case show the tab
-        for (ConnectionTab *tab : connectionTabs()) {
-            if (tab->view() && tab->view()->url() == url) {
-                m_tabWidget->setCurrentWidget(tab);
-                return;
-            }
+    const QUrl url(urlString);
+    // first check if url has already been opened; in case show the tab
+    for (ConnectionTab *tab : connectionTabs()) {
+        if (tab->view() && tab->view()->url() == url) {
+            m_tabWidget->setCurrentWidget(tab);
+            return;
         }
-
-        newConnection(url, false, nameString);
     }
-}
 
-void MainWindow::fillAddressFromConnection(const QModelIndex &index)
-{
-    const QString urlString = index.data(RemoteDesktopsModel::UrlRole).toString();
-
-    if (!urlString.isEmpty() && m_protocolInput && m_addressInput) {
-        const QUrl url(urlString);
-        m_addressInput->blockSignals(true); // block signals so we don't filter the address list on click
-        m_addressInput->setText(url.toString(QUrl::RemoveScheme).remove(QRegularExpression(QStringLiteral("^/+"))));
-        m_addressInput->blockSignals(false);
-        m_protocolInput->setCurrentText(url.scheme());
-    }
+    newConnection(url, false, name);
 }
 
 void MainWindow::resizeTabWidget(int w, int h)
@@ -1242,8 +1153,8 @@ void MainWindow::updateFullscreenAction(bool fullscreen)
 void MainWindow::focusCurrentPage(Qt::FocusReason reason)
 {
     QWidget *page = m_tabWidget->currentWidget();
-    if (page == m_newConnectionWidget && m_addressInput) {
-        m_addressInput->setFocus(reason);
+    if (m_newConnectionPage && page == m_newConnectionPage) {
+        m_newConnectionPage->focusAddress(reason);
     } else if (auto *tab = qobject_cast<ConnectionTab *>(page)) {
         if (tab->statusWidget()->isVisible()) {
             tab->statusWidget()->setFocus(reason);
@@ -1463,7 +1374,7 @@ void MainWindow::closeTab(int index)
     }
     QWidget *focus = focusWidget();
     const bool focusWasInTab = widget == focus || widget->isAncestorOf(focus);
-    const bool isNewConnectionPage = widget == m_newConnectionWidget;
+    const bool isNewConnectionPage = widget == m_newConnectionPage;
 
     if (isNewConnectionPage && m_tabWidget->count() == 1) {
         return;
@@ -1489,7 +1400,7 @@ void MainWindow::closeTab(int index)
     }
 
     // if the newConnectionWidget is the only tab and we are fullscreen, switch to window mode
-    if (isFullScreen() && m_tabWidget->count() == 1 && m_tabWidget->currentWidget() == m_newConnectionWidget) {
+    if (isFullScreen() && m_tabWidget->count() == 1 && m_tabWidget->currentWidget() == m_newConnectionPage) {
         switchFullscreen();
     }
 
@@ -1502,7 +1413,7 @@ void MainWindow::closeTab(int index)
 
 void MainWindow::updateNewConnectionTabCloseButton()
 {
-    const int index = m_tabWidget->indexOf(m_newConnectionWidget);
+    const int index = m_tabWidget->indexOf(m_newConnectionPage);
     if (index < 0) {
         return;
     }
@@ -1607,144 +1518,6 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
     }
 }
 
-void MainWindow::showConnectionContextMenu(QTableView *table, const QContextMenuEvent &event)
-{
-    QWidget *viewport = table->viewport();
-    const bool keyboard = event.reason() == QContextMenuEvent::Keyboard;
-    QPoint menuPosition = event.globalPos();
-    const QPersistentModelIndex index = keyboard ? table->currentIndex() : table->indexAt(viewport->mapFromGlobal(menuPosition));
-    if (keyboard) {
-        QPoint anchor = viewport->rect().topLeft();
-        if (index.isValid()) {
-            table->scrollTo(index);
-            anchor = table->visualRect(index).intersected(viewport->rect()).center();
-        }
-        menuPosition = viewport->mapToGlobal(anchor);
-    }
-
-    const bool showListOptions = table == m_newConnectionTableView;
-    QMenu menu(table);
-    if (!index.isValid()) {
-        if (showListOptions) {
-            addConnectionListOptions(menu);
-            menu.exec(menuPosition);
-        }
-        return;
-    }
-
-    table->setCurrentIndex(index);
-
-    const QString url = index.data(RemoteDesktopsModel::UrlRole).toString();
-    const QString title = index.data(RemoteDesktopsModel::TitleRole).toString();
-    const int source = index.data(RemoteDesktopsModel::SourceRole).toInt();
-    const bool canEdit = source == RemoteDesktop::Bookmarks || source == RemoteDesktop::History;
-
-    QAction *connectAction = menu.addAction(QIcon::fromTheme(QStringLiteral("network-connect")), i18nc("@action:inmenu", "Co&nnect"));
-    QAction *renameAction = menu.addAction(QIcon::fromTheme(QStringLiteral("edit-rename")), i18nc("@action:inmenu", "&Rename…"));
-    renameAction->setEnabled(canEdit);
-    QAction *settingsAction = menu.addAction(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:inmenu", "&Host Settings…"));
-
-    const QPersistentModelIndex favoriteIndex = index.sibling(index.row(), RemoteDesktopsModel::Favorite);
-    QAction *favoriteAction = menu.addAction(QIcon::fromTheme(QStringLiteral("bookmarks")), i18nc("@action:inmenu", "&Favorite"));
-    favoriteAction->setCheckable(true);
-    favoriteAction->setChecked(favoriteIndex.data(Qt::CheckStateRole).toInt() == Qt::Checked);
-    menu.addSeparator();
-    QAction *deleteAction = menu.addAction(QIcon::fromTheme(QStringLiteral("edit-delete")), i18nc("@action:inmenu", "&Delete"));
-    deleteAction->setEnabled(canEdit);
-    if (showListOptions) {
-        menu.addSeparator();
-        addConnectionListOptions(menu);
-    }
-
-    QAction *selectedAction = menu.exec(menuPosition);
-    if (!index.isValid()) {
-        return;
-    }
-
-    if (selectedAction == connectAction) {
-        openFromRemoteDesktopsModel(index);
-    } else if (selectedAction == renameAction) {
-        bool ok = false;
-        const QString newTitle = QInputDialog::getText(this, i18n("Rename %1", title), i18n("Rename %1 to", title), QLineEdit::EchoMode::Normal, title, &ok);
-        if (ok && !newTitle.isEmpty()) {
-            m_bookmarkManager->store()->rename(url, newTitle);
-        }
-    } else if (selectedAction == settingsAction) {
-        showSettingsDialog(url);
-    } else if (selectedAction == favoriteAction) {
-        table->model()->setData(favoriteIndex, favoriteAction->isChecked() ? Qt::Checked : Qt::Unchecked, Qt::CheckStateRole);
-    } else if (selectedAction == deleteAction) {
-        if (KMessageBox::warningContinueCancel(this, i18n("Are you sure you want to delete %1?", url), i18n("Delete %1", title), KStandardGuiItem::del())
-            == KMessageBox::Continue) {
-            m_bookmarkManager->store()->remove(url);
-        }
-    }
-}
-
-void MainWindow::addConnectionListOptions(QMenu &menu)
-{
-    auto *sortMenu = menu.addMenu(i18nc("@title:menu", "Sort &By"));
-    QTableView *table = m_newConnectionTableView;
-    QHeaderView *header = table->horizontalHeader();
-    const QAbstractItemModel *model = table->model();
-    auto *sortColumns = new QActionGroup(sortMenu);
-    for (int column = 0; column < model->columnCount(); ++column) {
-        if (table->isColumnHidden(column)) {
-            continue;
-        }
-        QAction *action = sortMenu->addAction(connectionColumnName(model, column));
-        sortColumns->addAction(action);
-        action->setCheckable(true);
-        action->setChecked(column == header->sortIndicatorSection());
-        connect(action, &QAction::triggered, sortMenu, [table, header, column]() {
-            table->sortByColumn(column, header->sortIndicatorOrder());
-        });
-    }
-    sortMenu->addSeparator();
-    QAction *descending = sortMenu->addAction(i18nc("@action:inmenu", "&Descending"));
-    descending->setCheckable(true);
-    descending->setChecked(header->sortIndicatorOrder() == Qt::DescendingOrder);
-    connect(descending, &QAction::toggled, sortMenu, [table, header](bool checked) {
-        table->sortByColumn(header->sortIndicatorSection(), checked ? Qt::DescendingOrder : Qt::AscendingOrder);
-    });
-    fillConnectionColumnsMenu(*menu.addMenu(i18nc("@title:menu", "&Columns")));
-}
-
-void MainWindow::showConnectionColumnsMenu(const QPoint &pos)
-{
-    QHeaderView *header = m_newConnectionTableView->horizontalHeader();
-    QMenu menu(header);
-    fillConnectionColumnsMenu(menu);
-    menu.exec(header->mapToGlobal(pos));
-}
-
-void MainWindow::fillConnectionColumnsMenu(QMenu &menu)
-{
-    QTableView *table = m_newConnectionTableView;
-    const QAbstractItemModel *model = table->model();
-    for (int column = 0; column < model->columnCount(); ++column) {
-        QAction *action = menu.addAction(connectionColumnName(model, column));
-        action->setCheckable(true);
-        action->setChecked(!table->isColumnHidden(column));
-        action->setEnabled(column != RemoteDesktopsModel::Title);
-        connect(action, &QAction::toggled, table, [table, column](bool visible) {
-            table->setColumnHidden(column, !visible);
-            if (visible) {
-                table->resizeColumnToContents(column);
-            }
-
-            QList<int> hidden;
-            for (int i = 0; i < table->model()->columnCount(); ++i) {
-                if (table->isColumnHidden(i)) {
-                    hidden << i;
-                }
-            }
-            Settings::setConnectionListHiddenColumns(hidden);
-            Settings::self()->save();
-        });
-    }
-}
-
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)
 {
     if (event->type() == QEvent::ContextMenu) {
@@ -1755,13 +1528,6 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
             const int index = keyboard ? tabBar->currentIndex() : tabBar->tabAt(contextEvent->pos());
             tabContextMenu(index, keyboard ? tabBar->mapToGlobal(tabBar->tabRect(index).center()) : contextEvent->globalPos());
             return true;
-        }
-        // Mouse events arrive on the viewport. Keyboard events use the focused table.
-        for (QTableView *table : {m_newConnectionTableView, m_dockWidgetTableView}) {
-            if (table && (watched == table || watched == table->viewport())) {
-                showConnectionContextMenu(table, *contextEvent);
-                return true;
-            }
         }
     }
     // Typing on a session's tab, or its page while tabs are hidden, sends the keys to it.
@@ -1792,21 +1558,6 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
             if (next >= 0 && next < m_tabWidget->count()) {
                 m_tabWidget->setCurrentIndex(next);
             }
-            return true;
-        }
-    }
-    if (event->type() == QEvent::KeyPress && m_newConnectionTableView) {
-        const auto *keyEvent = static_cast<QKeyEvent *>(event);
-        QAbstractItemModel *model = m_newConnectionTableView->model();
-        if (watched == m_addressInput && keyEvent->key() == Qt::Key_Down && keyEvent->modifiers() == Qt::NoModifier && model->rowCount() > 0) {
-            m_newConnectionTableView->setFocus(Qt::TabFocusReason);
-            const QModelIndex current = m_newConnectionTableView->currentIndex();
-            m_newConnectionTableView->setCurrentIndex(current.isValid() ? current : model->index(0, RemoteDesktopsModel::Title));
-            return true;
-        }
-        if (watched == m_newConnectionTableView && keyEvent->key() == Qt::Key_Up && keyEvent->modifiers() == Qt::NoModifier
-            && m_newConnectionTableView->currentIndex().row() <= 0) {
-            m_addressInput->setFocus(Qt::BacktabFocusReason);
             return true;
         }
     }
@@ -1849,7 +1600,7 @@ void MainWindow::tabContextMenu(int index, const QPoint &globalPos)
     QAction *closeAction = menu.addAction(QIcon::fromTheme(QStringLiteral("tab-close")), i18nc("@action:inmenu", "&Close Tab"), this, [this, tab]() {
         closeTab(m_tabWidget->indexOf(tab));
     });
-    closeAction->setEnabled(tab != m_newConnectionWidget || m_tabWidget->count() > 1);
+    closeAction->setEnabled(tab != m_newConnectionPage || m_tabWidget->count() > 1);
     menu.exec(globalPos);
 }
 
@@ -2141,7 +1892,7 @@ void MainWindow::updateActionStatus()
     qCDebug(KRDC) << m_tabWidget->currentIndex();
 
     // Disabled without a session, so the toolbar keeps its layout; hidden if the protocol lacks support
-    const bool onNewConnectionPage = m_newConnectionWidget && m_tabWidget->currentWidget() == m_newConnectionWidget;
+    const bool onNewConnectionPage = m_newConnectionPage && m_tabWidget->currentWidget() == m_newConnectionPage;
     RemoteView *view = currentRemoteView();
     const bool enabled = view;
 
@@ -2287,7 +2038,10 @@ void MainWindow::preferences()
     // User edited the configuration - update your local copies of the
     // configuration data
     connect(dialog, &KConfigDialog::settingsChanged, this, &MainWindow::updateConfiguration);
-    connect(dialog, &PreferencesDialog::pluginsChanged, this, &MainWindow::loadAllPlugins);
+    connect(dialog, &PreferencesDialog::pluginsChanged, this, [this]() {
+        loadAllPlugins();
+        updateProtocols();
+    });
     // The Hosts page saves host settings without changing the dialog's own.
     connect(dialog, &QDialog::finished, this, &MainWindow::updateAutoReconnect);
 
@@ -2350,9 +2104,7 @@ void MainWindow::updateConfiguration()
         tab->setBackgroundColor(Settings::backgroundColor());
     }
 
-    if (m_protocolInput) {
-        m_protocolInput->setCurrentText(Settings::defaultProtocol());
-    }
+    m_newConnectionPage->setProtocol(Settings::defaultProtocol());
 
     updateAutoReconnect();
 
@@ -2537,113 +2289,20 @@ void MainWindow::tabChanged(int index)
     updateKeyboardState();
 }
 
-QWidget *MainWindow::newConnectionWidget()
-{
-    if (m_newConnectionWidget) {
-        return m_newConnectionWidget;
-    }
-
-    m_newConnectionWidget = new QWidget(this);
-
-    QVBoxLayout *startLayout = new QVBoxLayout(m_newConnectionWidget);
-    startLayout->setContentsMargins(QMargins(8, 4, 8, 4));
-
-    QSortFilterProxyModel *remoteDesktopsModelProxy = new QSortFilterProxyModel(this);
-    remoteDesktopsModelProxy->setSourceModel(m_remoteDesktopsModel);
-    remoteDesktopsModelProxy->setFilterCaseSensitivity(Qt::CaseInsensitive);
-    remoteDesktopsModelProxy->setFilterRole(RemoteDesktopsModel::FilterTextRole);
-
-    {
-        QHBoxLayout *connectLayout = new QHBoxLayout;
-
-        QLabel *addressLabel = new QLabel(i18nc("@label:textbox", "Connect &to:"), m_newConnectionWidget);
-        m_protocolInput = new KComboBox(m_newConnectionWidget);
-        m_protocolInput->setAccessibleName(i18nc("@label:listbox", "Protocol"));
-        m_addressInput = new KLineEdit(m_newConnectionWidget);
-        addressLabel->setBuddy(m_addressInput);
-        m_addressInput->installEventFilter(this);
-        m_addressInput->setClearButtonEnabled(true);
-        m_addressInput->setPlaceholderText(i18n("Type here to connect to an address and filter the list."));
-        connect(m_addressInput, &QLineEdit::textChanged, remoteDesktopsModelProxy, &QSortFilterProxyModel::setFilterFixedString);
-
-        updateProtocolInput();
-
-        connect(m_addressInput, &QLineEdit::returnPressed, this, [this]() {
-            newConnection();
-        });
-        m_addressInput->setToolTip(i18n("Type an IP or DNS Name here. Clear the line to get a list of connection methods."));
-
-        QPushButton *connectButton =
-            new QPushButton(QIcon::fromTheme(QStringLiteral("network-connect")), i18nc("@action:button", "Co&nnect"), m_newConnectionWidget);
-        connectButton->setToolTip(i18nc("@info:tooltip", "Connect to the address"));
-        connect(connectButton, &QPushButton::clicked, this, [this]() {
-            newConnection();
-        });
-
-        connectLayout->addWidget(addressLabel);
-        connectLayout->addWidget(m_protocolInput);
-        connectLayout->addWidget(m_addressInput, 1);
-        connectLayout->addWidget(connectButton);
-        connectLayout->setContentsMargins(QMargins(0, 6, 0, 10));
-        startLayout->addLayout(connectLayout);
-    }
-
-    {
-        m_newConnectionTableView = new QTableView(m_newConnectionWidget);
-        m_newConnectionTableView->setModel(remoteDesktopsModelProxy);
-
-        // set up the view so it looks nice
-        m_newConnectionTableView->setItemDelegate(new ConnectionDelegate(m_newConnectionTableView));
-        setUpRemoteDesktopsTable(m_newConnectionTableView);
-        m_newConnectionTableView->installEventFilter(this);
-        m_newConnectionTableView->viewport()->installEventFilter(this);
-        m_newConnectionTableView->verticalHeader()->setDefaultSectionSize(m_newConnectionTableView->fontMetrics().height() + 3);
-        m_newConnectionTableView->setAlternatingRowColors(true);
-        m_newConnectionTableView->setSortingEnabled(true);
-        m_newConnectionTableView->sortByColumn(Settings::connectionListSortColumn(), Qt::SortOrder(Settings::connectionListSortOrder()));
-        const QList<int> hiddenColumns = Settings::connectionListHiddenColumns();
-        for (int column : hiddenColumns) {
-            if (column != RemoteDesktopsModel::Title) {
-                m_newConnectionTableView->hideColumn(column);
-            }
-        }
-        m_newConnectionTableView->resizeColumnsToContents();
-        connect(m_newConnectionTableView->horizontalHeader(), &QHeaderView::sortIndicatorChanged, this, &MainWindow::saveConnectionListSort);
-        m_newConnectionTableView->horizontalHeader()->setContextMenuPolicy(Qt::CustomContextMenu);
-        connect(m_newConnectionTableView->horizontalHeader(), &QWidget::customContextMenuRequested, this, &MainWindow::showConnectionColumnsMenu);
-        // Double or single click, per the desktop setting, and Enter
-        connect(m_newConnectionTableView, &QAbstractItemView::activated, this, &MainWindow::openFromRemoteDesktopsModel);
-        connect(m_newConnectionTableView, &QAbstractItemView::clicked, this, &MainWindow::fillAddressFromConnection);
-
-        startLayout->addWidget(m_newConnectionTableView);
-    }
-
-    return m_newConnectionWidget;
-}
-
-void MainWindow::saveConnectionListSort(const int logicalindex, const Qt::SortOrder order)
-{
-    Settings::setConnectionListSortColumn(logicalindex);
-    Settings::setConnectionListSortOrder(order);
-    Settings::self()->save();
-}
-
 void MainWindow::newConnectionPage(bool clearInput)
 {
-    const int indexOfNewConnectionWidget = m_tabWidget->indexOf(m_newConnectionWidget);
-    if (indexOfNewConnectionWidget >= 0) {
-        m_tabWidget->setCurrentIndex(indexOfNewConnectionWidget);
+    const int indexOfNewConnectionPage = m_tabWidget->indexOf(m_newConnectionPage);
+    if (indexOfNewConnectionPage >= 0) {
+        m_tabWidget->setCurrentIndex(indexOfNewConnectionPage);
     } else {
-        const int index = m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
+        const int index = m_tabWidget->addTab(m_newConnectionPage, i18n("New Connection"));
         m_tabWidget->setCurrentIndex(index);
         updateNewConnectionTabCloseButton();
     }
     if (clearInput) {
-        m_addressInput->clear();
-    } else {
-        m_addressInput->selectAll();
+        m_newConnectionPage->clearAddress();
     }
-    m_addressInput->setFocus();
+    m_newConnectionPage->selectAddress();
 }
 
 QList<ConnectionTab *> MainWindow::connectionTabs() const
@@ -2692,36 +2351,24 @@ void MainWindow::createDockWidget()
     dockAction->setIcon(QIcon::fromTheme(QStringLiteral("view-sidetree")));
     actionCollection()->setDefaultShortcut(dockAction, Qt::CTRL | Qt::SHIFT | Qt::Key_D);
 
-    m_dockWidgetTableView = new QTableView(remoteDesktopsDockLayoutWidget);
     m_remoteDesktopsModel = new RemoteDesktopsModel(this, m_bookmarkManager->store());
-    QSortFilterProxyModel *remoteDesktopsModelProxy = new QSortFilterProxyModel(this);
-    remoteDesktopsModelProxy->setSourceModel(m_remoteDesktopsModel);
-    remoteDesktopsModelProxy->setFilterCaseSensitivity(Qt::CaseInsensitive);
-    remoteDesktopsModelProxy->setFilterRole(RemoteDesktopsModel::FilterTextRole);
-    m_dockWidgetTableView->setModel(remoteDesktopsModelProxy);
-
-    setUpRemoteDesktopsTable(m_dockWidgetTableView);
-    m_dockWidgetTableView->installEventFilter(this);
-    m_dockWidgetTableView->viewport()->installEventFilter(this);
-    m_dockWidgetTableView->verticalHeader()->setDefaultSectionSize(m_dockWidgetTableView->fontMetrics().height() + 2);
-    m_dockWidgetTableView->horizontalHeader()->hide();
-    for (int i = 0; i < remoteDesktopsModelProxy->columnCount(); i++) {
-        m_dockWidgetTableView->setColumnHidden(i, i != RemoteDesktopsModel::Title);
-    }
-    m_dockWidgetTableView->sortByColumn(RemoteDesktopsModel::Title, Qt::AscendingOrder);
-
-    connect(m_dockWidgetTableView, &QAbstractItemView::activated, this, &MainWindow::openFromRemoteDesktopsModel);
+    auto *connectionList =
+        new ConnectionListView(m_remoteDesktopsModel, m_bookmarkManager->store(), ConnectionListView::Style::NamesOnly, remoteDesktopsDockLayoutWidget);
+    connect(connectionList, &ConnectionListView::connectRequested, this, &MainWindow::openFromConnectionList);
+    connect(connectionList, &ConnectionListView::settingsRequested, this, [this](const QString &url) {
+        showSettingsDialog(url);
+    });
 
     KLineEdit *filterLineEdit = new KLineEdit(remoteDesktopsDockLayoutWidget);
     filterLineEdit->setPlaceholderText(i18n("Filter"));
     filterLineEdit->setAccessibleName(i18nc("@label:textbox", "Filter remote desktops"));
     filterLineEdit->setClearButtonEnabled(true);
-    connect(filterLineEdit, &QLineEdit::textChanged, remoteDesktopsModelProxy, &QSortFilterProxyModel::setFilterFixedString);
+    connect(filterLineEdit, &QLineEdit::textChanged, connectionList, &ConnectionListView::setFilter);
     remoteDesktopsDockLayout->addWidget(filterLineEdit);
-    remoteDesktopsDockLayout->addWidget(m_dockWidgetTableView);
+    remoteDesktopsDockLayout->addWidget(connectionList);
     m_remoteDesktopsDockWidget->setWidget(remoteDesktopsDockLayoutWidget);
     m_remoteDesktopsDockWidget->setFocusProxy(filterLineEdit);
-    QWidget::setTabOrder(filterLineEdit, m_dockWidgetTableView);
+    QWidget::setTabOrder(filterLineEdit, connectionList);
     connect(dockAction, &QAction::triggered, filterLineEdit, [filterLineEdit](bool show) {
         if (show) {
             filterLineEdit->setFocus(Qt::ShortcutFocusReason);
@@ -2729,14 +2376,6 @@ void MainWindow::createDockWidget()
     });
     addDockWidget(Qt::LeftDockWidgetArea, m_remoteDesktopsDockWidget);
     m_remoteDesktopsDockWidget->hide();
-}
-
-void MainWindow::setAddressInput(const QUrl &url)
-{
-    if (m_protocolInput && m_addressInput) {
-        m_protocolInput->setCurrentText(url.scheme());
-        m_addressInput->setText(url.toString(QUrl::RemoveScheme | QUrl::RemovePassword).remove(QRegularExpression(QStringLiteral("^/+"))));
-    }
 }
 
 void MainWindow::handleConnectionError(ConnectionTab *tab, const ConnectionError &error)
@@ -2759,7 +2398,7 @@ void MainWindow::handleConnectionError(ConnectionTab *tab, const ConnectionError
     m_tabWidget->setTabIcon(m_tabWidget->indexOf(tab), QIcon::fromTheme(QStringLiteral("dialog-error")));
 
     if (view == currentRemoteView()) {
-        setAddressInput(view->url());
+        m_newConnectionPage->setAddress(view->url());
     }
 
     if (error.fatal) {
