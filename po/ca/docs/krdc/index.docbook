@@ -936,13 +936,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >.</para>
 
 <para
->On the <guilabel
->Display</guilabel
-> tab, <guilabel
->Scaling:</guilabel
-> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
->Color depth:</guilabel
-> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+>A la pestanya <guilabel
+>Visualització</guilabel
+>, <guilabel
+>Escalat:</guilabel
+> tria si es mostra l'escriptori remot a la seva mida original o l'escala per ajustar-se a la pantalla. <guilabel
+>Profunditat del color:</guilabel
+> segueix el predefinit de qualitat seleccionat predeterminat, o es pot establir a color de 24 bits, 16 bits o 8 bits.</para>
 
 <para
 >A la pestanya <guilabel
@@ -1012,38 +1012,42 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Visualització:</guilabel
+> controla la mida de l'escriptori remot. <guilabel
+>Canvia de mida l'escriptori remot per ajustar-lo a la finestra</guilabel
+> manté l'escriptori remot que coincideixi amb la finestra del &krdc; en canviar-la de mida. <guilabel
+>Resolució fixa</guilabel
+> sol·licita una mida fixa única (predefinida, <guilabel
+>Mida actual de la finestra</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. <guilabel
->Use all screens (multi-monitor)</guilabel
-> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
+>Pantalla actual</guilabel
+> o una amplada i altura <guilabel
+>Personalitzada</guilabel
+>) sense canviar la mida de l'escriptori remot quan canvia la finestra del &krdc;; <guilabel
+>Escala per ajustar-lo a la finestra</guilabel
+> escala aquesta imatge localment per ajustar-se en lloc de mostrar barres de desplaçament. <guilabel
+>Usa totes les pantalles (multi-monitor)</guilabel
+> sol·licita una sessió multi-monitor; a pantalla completa, els monitors remots es mostren a les pantalles locals corresponents. La disponibilitat depèn del servidor i de la configuració de visualització local.</para>
 
 <para
 ><guilabel
->Desktop scale factor:</guilabel
-> and <guilabel
->Device scale factor:</guilabel
-> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
+>Factor d'escala de l'escriptori</guilabel
+> i <guilabel
+>Factor d'escala del dispositiu:</guilabel
+> especifiquen la informació d'escala que s'envia al servidor. Utilitzeu-los per ajustar la mida dels elements de la interfície remota en pantalles d'alta resolució, si és compatible amb el servidor.</para>
 
 <para
->L'<guilabel
->Acceleració:</guilabel
-> selecciona el mode de codificació gràfica, incloent-hi H.264, RemoteFX o inhabilitant l'acceleració. La <guilabel
->Profunditat de color:</guilabel
-> controla el nombre de colors utilitzats a l'escriptori remot; alguns modes d'acceleració requereixen un color de 32 bits. La <guilabel
->Disposició del teclat:</guilabel
-> hauria de coincidir amb el teclat que utilitzeu perquè les tecles s'interpretin correctament.</para>
+><guilabel
+>Acceleration:</guilabel
+> selects the graphics encoding mode, including H.264, RemoteFX, or disabling acceleration. <guilabel
+>Color depth:</guilabel
+> controls the number of colors used for the remote desktop; some acceleration modes require 32-bit color. <guilabel
+>Keyboard layout:</guilabel
+> should match the keyboard you use so that key presses are interpreted correctly. If your layout is not in the list, such as Colemak or a custom layout, choose <guilabel
+>Other (Send as Text)</guilabel
+> to send the characters you type. Shortcuts then use the US layout. <guilabel
+>Same as This Computer</guilabel
+> does this for layouts it knows have no equivalent.</para>
 
 <para
 ><guilabel
@@ -1256,51 +1260,51 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> on the <guilabel
->Display</guilabel
-> tab controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Visualització:</guilabel
+> a la pestanya <guilabel
+>Visualització</guilabel
+> controla la mida de l'escriptori remot. <guilabel
+>Canvia la mida de l'escriptori remot per ajustar-lo a la finestra</guilabel
+> manté l'escriptori remot que coincideixi amb la finestra del &krdc; mentre el canvieu de mida. <guilabel
+>Resolució fixa</guilabel
+> sol·licita una mida fixa única (un predefinit, <guilabel
+>Mida actual de la finestra</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
+>Pantalla actual</guilabel
+>, o una amplada i altura <guilabel
+>Personalitzada</guilabel
+>) sense canviar la mida de l'escriptori remot quan canvia la finestra del &krdc;; <guilabel
+>Escala per ajustar a la finestra</guilabel
+> escala aquesta imatge localment per ajustar-se en lloc de mostrar barres de desplaçament. Canviar la resolució requereix <application
 >spice-vdagent</application
-> in the guest. These settings apply to an open connection without reconnecting.</para>
+> al convidat. Aquests paràmetres s'apliquen a una connexió oberta sense tornar a connectar.</para>
 
 <para
->On the <guilabel
->Local Resources</guilabel
-> tab, <guilabel
->Sound:</guilabel
-> plays audio from the guest on this computer, and <guilabel
->Microphone:</guilabel
-> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+>A la pestanya <guilabel
+>Recursos locals</guilabel
+>, <guilabel
+>So:</guilabel
+> reprodueix àudio del convidat en aquest ordinador, i <guilabel
+>Micròfon:</guilabel
+> permet que el convidat registri des del micròfon d'aquest ordinador. L'intercanvi del porta-retalls depèn del suport al convidat.</para>
 
 <para
->On the <guilabel
->Connection</guilabel
-> tab, <guilabel
->Image compression:</guilabel
-> selects the compression the server should prefer for images. <guilabel
->Server Default</guilabel
-> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
->Off</guilabel
-> need the least processing time and suit fast local networks.</para>
+>A la pestanya <guilabel
+>Connexió</guilabel
+>, <guilabel
+>Compressió de les imatges:</guilabel
+> selecciona la compressió que el servidor hauria de preferir per a les imatges. <guilabel
+>Predeterminada del servidor</guilabel
+> deixa l'elecció al servidor. Els mètodes automàtics utilitzen QUIC per a les imatges fotogràfiques i GLZ o LZ per a la resta. GLZ necessita la menor amplada de banda; LZ4 i <guilabel
+>Desactivada</guilabel
+> necessiten el menor temps de processament i són adequats per les xarxes locals ràpides.</para>
 
 <para
->If SSH tunnel support is available, the host configuration dialog also offers <guilabel
->Connect via SSH tunnel</guilabel
-> on the <guilabel
->Connection</guilabel
-> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
+>Si està disponible el suport de túnel SSH, el diàleg de configuració del servidor també ofereix <guilabel
+>Connecta a través d'un túnel SSH</guilabel
+> a la pestanya <guilabel
+>Connexió</guilabel
+>. Vegeu les seves opcions a <xref linkend="ssh-tunnels"/>.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">

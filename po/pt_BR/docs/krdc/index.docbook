@@ -946,13 +946,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >.</para>
 
 <para
->On the <guilabel
->Display</guilabel
-> tab, <guilabel
->Scaling:</guilabel
-> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
->Color depth:</guilabel
-> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+>Na aba <guilabel
+>Exibição</guilabel
+>, a opção <guilabel
+>Escalonamento:</guilabel
+> define se a área de trabalho remota será exibida em seu tamanho original ou escalonada para se ajustar à janela. A <guilabel
+>Profundidade de cor:</guilabel
+> segue, por padrão, a predefinição de qualidade selecionada, mas também pode ser configurada para 24 bits, 16 bits ou 8 bits.</para>
 
 <para
 >Na aba <guilabel
@@ -1022,38 +1022,42 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Exibição:</guilabel
+> controla como o tamanho da área de trabalho remota é definido. A opção <guilabel
+>Redimensionar área de trabalho remota para ajustar à janela</guilabel
+> mantém a área de trabalho remota ajustada à janela do &krdc; conforme você a redimensiona. A opção <guilabel
+>Resolução fixa</guilabel
+> define um tamanho fixo específico (uma configuração predefinida, <guilabel
+>Tamanho atual da janela</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. <guilabel
->Use all screens (multi-monitor)</guilabel
-> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
+>Tela atual</guilabel
+> ou uma largura e altura <guilabel
+>Personalizadas</guilabel
+>), sem redimensionar a área de trabalho remota quando a janela do &krdc; for alterada; a opção <guilabel
+>Escalonar para ajustar à janela</guilabel
+> redimensiona a imagem localmente para que ela caiba na janela, evitando a exibição de barras de rolagem. A opção <guilabel
+>Usar todas as telas (vários monitores)</guilabel
+> solicita uma sessão com múltiplos monitores; no modo de tela cheia, os monitores remotos são exibidos nas telas locais correspondentes. A disponibilidade depende do servidor e da configuração de exibição local do seu sistema.</para>
 
 <para
 ><guilabel
->Desktop scale factor:</guilabel
-> and <guilabel
->Device scale factor:</guilabel
-> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
+>Fator de escala da área de trabalho:</guilabel
+> e <guilabel
+>Fator de escala do dispositivo:</guilabel
+> especificam informações de escala enviadas ao servidor. Utilize-os para ajustar o tamanho dos elementos da interface remota em telas de alta resolução, caso o servidor ofereça suporte a isso.</para>
 
 <para
 ><guilabel
->Aceleração:</guilabel
-> seleciona o modo de codificação gráfica, incluindo H.264, RemoteFX ou a desativação da aceleração. <guilabel
->Profundidade de cor:</guilabel
-> controla o número de cores usadas para a área de trabalho remota; alguns modos de aceleração exigem cores de 32 bits. <guilabel
->Layout do teclado:</guilabel
-> deve corresponder ao teclado que você utiliza, para que as teclas pressionadas sejam interpretadas corretamente.</para>
+>Acceleration:</guilabel
+> selects the graphics encoding mode, including H.264, RemoteFX, or disabling acceleration. <guilabel
+>Color depth:</guilabel
+> controls the number of colors used for the remote desktop; some acceleration modes require 32-bit color. <guilabel
+>Keyboard layout:</guilabel
+> should match the keyboard you use so that key presses are interpreted correctly. If your layout is not in the list, such as Colemak or a custom layout, choose <guilabel
+>Other (Send as Text)</guilabel
+> to send the characters you type. Shortcuts then use the US layout. <guilabel
+>Same as This Computer</guilabel
+> does this for layouts it knows have no equivalent.</para>
 
 <para
 ><guilabel
@@ -1266,51 +1270,51 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> on the <guilabel
->Display</guilabel
-> tab controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Exibição:</guilabel
+> na aba <guilabel
+>Exibição</guilabel
+> controla como a área de trabalho remota é dimensionada. A opção <guilabel
+>Redimensionar área de trabalho remota para ajustar à janela</guilabel
+> mantém a área de trabalho remota ajustada à janela do &krdc; conforme você a redimensiona. A opção <guilabel
+>Resolução fixa</guilabel
+> define um tamanho fixo específico (uma predefinição, <guilabel
+>Tamanho atual da janela</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
+>Tela atual</guilabel
+> ou uma largura e altura <guilabel
+>Personalizadas</guilabel
+>) sem redimensionar a área de trabalho remota quando a janela do &krdc; é alterada; a opção <guilabel
+>Escalonar para ajustar à janela</guilabel
+> redimensiona a imagem localmente para que ela caiba na janela, evitando a exibição de barras de rolagem. A alteração da resolução requer a presença do <application
 >spice-vdagent</application
-> in the guest. These settings apply to an open connection without reconnecting.</para>
+> no sistema convidado. Essas configurações aplicam-se a uma conexão aberta, sem a necessidade de reconectar.</para>
 
 <para
->On the <guilabel
->Local Resources</guilabel
-> tab, <guilabel
->Sound:</guilabel
-> plays audio from the guest on this computer, and <guilabel
->Microphone:</guilabel
-> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+>Na aba <guilabel
+>Recursos locais</guilabel
+>, a opção <guilabel
+>Som:</guilabel
+> reproduz o áudio do sistema convidado neste computador, e a opção <guilabel
+>Microfone:</guilabel
+> permite que o sistema convidado grave áudio a partir do microfone deste computador. A troca de conteúdo da área de transferência depende de suporte por parte do sistema convidado.</para>
 
 <para
->On the <guilabel
->Connection</guilabel
-> tab, <guilabel
->Image compression:</guilabel
-> selects the compression the server should prefer for images. <guilabel
->Server Default</guilabel
-> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
->Off</guilabel
-> need the least processing time and suit fast local networks.</para>
+>Na aba <guilabel
+>Conexão</guilabel
+>, a opção <guilabel
+>Compressão de imagem:</guilabel
+> define a compressão que o servidor deve priorizar para imagens. A opção <guilabel
+>Padrão do servidor</guilabel
+> deixa a escolha a cargo do servidor. Os métodos automáticos utilizam QUIC para imagens fotográficas e GLZ ou LZ para os demais tipos. O GLZ é o que exige menos largura de banda; já o LZ4 e a opção <guilabel
+>Desligada</guilabel
+> exigem menos tempo de processamento, sendo adequados para redes locais de alta velocidade.</para>
 
 <para
->If SSH tunnel support is available, the host configuration dialog also offers <guilabel
->Connect via SSH tunnel</guilabel
-> on the <guilabel
->Connection</guilabel
-> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
+>Se o suporte a túnel SSH estiver disponível, a janela de configuração do host também oferece a opção <guilabel
+>Conectar via túnel SSH</guilabel
+> na aba <guilabel
+>Conexão</guilabel
+>. Consulte <xref linkend="ssh-tunnels"/> para ver as opções relacionadas.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">

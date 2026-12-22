@@ -946,13 +946,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >.</para>
 
 <para
->On the <guilabel
->Display</guilabel
-> tab, <guilabel
->Scaling:</guilabel
-> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
->Color depth:</guilabel
-> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+>На вкладці <guilabel
+>Показ</guilabel
+> параметр <guilabel
+>Масштабування:</guilabel
+> визначає, чи буде показано віддалену стільницю у своєму початковому розмірі, чи масштабуватиметься до заданого вікном розміру. Параметр <guilabel
+>Глибина кольорів:</guilabel
+> типово відповідає вибраному налаштуванню якості, проте його також можна встановити на 24-бітовий, 16-бітовий або 8-бітовий колір.</para>
 
 <para
 >На вкладці <guilabel
@@ -964,23 +964,23 @@ as Authors, publish date, the abstract, and Keywords -->
 > запобігає надсиланню вмісту буфера обміну, позначеного як пароль підтримуваними програмам для керування паролями (наприклад, KeePassXC). Система не може розпізнати паролі, скопійовані програмами, які не додають відповідну позначку.</para>
 
 <para
->On the <guilabel
->Connection</guilabel
-> tab, <guilabel
->Quality:</guilabel
-> offers <guilabel
->High (Lossless)</guilabel
+>На вкладці <guilabel
+>З'єднання</guilabel
+> параметр <guilabel
+>Якість:</guilabel
+> пропонує такі попередньо налаштовані варіанти: <guilabel
+>Висока (без втрат)</guilabel
 >, <guilabel
->Medium (Balanced)</guilabel
+>Середня (збалансована)</guilabel
 >, <guilabel
->Low (Slow Connection)</guilabel
->, and <guilabel
->Custom</guilabel
-> presets. Selecting a preset populates the <guilabel
->Compression:</guilabel
-> and <guilabel
+>Низька (повільне з'єднання)</guilabel
+> та <guilabel
+>Нетипова</guilabel
+>. Вибір одного з цих варіантів автоматично встановлює значення для розташованих нижче елементів керування <guilabel
+>Стиснення:</guilabel
+> та <guilabel
 >JPEG</guilabel
-> controls below, which can be adjusted individually to switch to a custom configuration. Per-host settings also include an option to connect through an SSH tunnel. Changes to scaling, input, compression, and JPEG settings apply immediately to an open VNC session; color depth and SSH tunnel changes take effect after reconnecting.</para>
+>; їх можна змінювати окремо, щоб створити власні налаштування. Налаштування для окремих вузлів також передбачають можливість з'єднання за допомогою SSH-тунелю.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -1022,38 +1022,42 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Показ:</guilabel
+> — визначає, як змінюється розмір віддаленої стільниці. Параметр <guilabel
+>Змінювати розмір віддаленої стільниці за розміром вікна</guilabel
+> забезпечує відповідність розміру віддаленої стільниці розміру вікна &krdc; під час його зміни. Параметр <guilabel
+>Фіксована роздільна здатність</guilabel
+> встановлює певний фіксований розмір (один із попередньо визначених варіантів, <guilabel
+>Поточний розмір вікна</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. <guilabel
->Use all screens (multi-monitor)</guilabel
-> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
+>Поточний екран</guilabel
+> або <guilabel
+>Нетиповий</guilabel
+> розмір із зазначеними шириною та висотою), при цьому розмір віддаленої стільниці не змінюється, якщо змінюється розмір вікна &krdc;. Параметр <guilabel
+>Масштабувати відповідно до вікна</guilabel
+> виконує локальне масштабування зображення, щоб воно вміщувалося у вікні (замість показу смуг гортання). Параметр <guilabel
+>Використовувати всі екрани (кілька моніторів)</guilabel
+> ініціює сеанс із підтримкою кількох моніторів; у повноекранному режимі віддалені екрани буде показано на відповідних локальних екранах. Доступність цієї функції залежить від сервера та налаштувань ваших локальних дисплеїв.</para>
+
+<para
+>Параметр <guilabel
+>Рівень масштабування стільниці:</guilabel
+> і <guilabel
+>Рівень масштабування пристрою:</guilabel
+> визначають параметри масштабування, що передаються на сервер. Використовуйте їх для коригування розміру елементів віддаленого інтерфейсу на дисплеях із високою роздільною здатністю (за умови підтримки цієї функції сервером).</para>
 
 <para
 ><guilabel
->Desktop scale factor:</guilabel
-> and <guilabel
->Device scale factor:</guilabel
-> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
-
-<para
-><guilabel
->Прискорення:</guilabel
-> вибір режиму кодування графіки, зокрема H.264, RemoteFX або вимкнення прискорення. <guilabel
->Глибина кольорів:</guilabel
-> визначає кількість кольорів для віддаленої стільниці; деякі режими прискорення потребують 32-бітового кольору. <guilabel
->Розкладка клавіатури:</guilabel
-> має відповідати використовуваній вами клавіатурі, щоб натискання клавіш розпізнавалися правильно.</para>
+>Acceleration:</guilabel
+> selects the graphics encoding mode, including H.264, RemoteFX, or disabling acceleration. <guilabel
+>Color depth:</guilabel
+> controls the number of colors used for the remote desktop; some acceleration modes require 32-bit color. <guilabel
+>Keyboard layout:</guilabel
+> should match the keyboard you use so that key presses are interpreted correctly. If your layout is not in the list, such as Colemak or a custom layout, choose <guilabel
+>Other (Send as Text)</guilabel
+> to send the characters you type. Shortcuts then use the US layout. <guilabel
+>Same as This Computer</guilabel
+> does this for layouts it knows have no equivalent.</para>
 
 <para
 ><guilabel
@@ -1263,52 +1267,50 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
-><guilabel
->Display:</guilabel
-> on the <guilabel
->Display</guilabel
-> tab controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>На вкладці <guilabel
+>Показ</guilabel
+> розташовані елементи керування розміром віддаленої стільниці. Параметр <guilabel
+>Змінювати розмір віддаленої стільниці відповідно до вікна</guilabel
+> забезпечує відповідність розміру віддаленої стільниці розміру вікна &krdc; під час його зміни. Параметр <guilabel
+>Фіксована роздільна здатність</guilabel
+> встановлює конкретний фіксований розмір (один із попередньо визначених варіантів, <guilabel
+>Поточний розмір вікна</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
+>Поточний екран</guilabel
+> або <guilabel
+>Нетиповий</guilabel
+> розмір із зазначенням ширини та висоти); у цьому режимі розмір віддаленої стільниці не змінюється при зміні розміру вікна &krdc;. Параметр <guilabel
+>Масштабувати відповідно до вікна</guilabel
+> виконує локальне масштабування зображення, щоб воно вміщувалося у вікні, замість показу смуг гортання. Для зміни роздільної здатності у гостьовій системі має бути встановлено <application
 >spice-vdagent</application
-> in the guest. These settings apply to an open connection without reconnecting.</para>
+>. Ці параметри застосовуються до активного з’єднання без необхідності його відновлення.</para>
 
 <para
->On the <guilabel
->Local Resources</guilabel
-> tab, <guilabel
->Sound:</guilabel
-> plays audio from the guest on this computer, and <guilabel
->Microphone:</guilabel
-> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+>На вкладці <guilabel
+>Локальні ресурси</guilabel
+> пункт <guilabel
+>Звук:</guilabel
+> забезпечує відтворення звуку з гостьової системи на цьому комп'ютері, а <guilabel
+>Мікрофон:</guilabel
+> дозволяє гостьовій системі здійснювати запис за допомогою мікрофона цього комп’ютера. Обмін даними через буфер обміну залежить від того, чи передбачено підтримку цієї можливості у гостьовій системі.</para>
 
 <para
->On the <guilabel
->Connection</guilabel
-> tab, <guilabel
->Image compression:</guilabel
-> selects the compression the server should prefer for images. <guilabel
->Server Default</guilabel
-> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
->Off</guilabel
-> need the least processing time and suit fast local networks.</para>
+>На вкладці <guilabel
+>З'єднання</guilabel
+> пункт <guilabel
+>Стиснення зображень:</guilabel
+> надає змогу вибрати тип стиснення, якому сервер має надавати перевагу для зображень. Варіант <guilabel
+>Типове для сервера</guilabel
+> залишає вибір за сервером. Автоматичні методи використовують протокол QUIC для фотографічних зображень, а для решти — алгоритми GLZ або LZ. Алгоритм GLZ потребує найменшої пропускної здатності мережі, тоді як LZ4 та варіант <guilabel
+>Вимкнено</guilabel
+> потребують найменше часу на обробку і пасують швидким локальним мережам.</para>
 
 <para
->If SSH tunnel support is available, the host configuration dialog also offers <guilabel
->Connect via SSH tunnel</guilabel
-> on the <guilabel
->Connection</guilabel
-> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
+>Якщо доступна підтримка SSH-тунелів, у діалоговому вікні налаштування вузла на вкладці <guilabel
+>З'єднання</guilabel
+> буде запропоновано пункт <guilabel
+>З'єднатися за допомогою тунелю SSH</guilabel
+>. Опис її параметрів див. у розділі <xref linkend="ssh-tunnels"/>.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">

@@ -932,13 +932,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >.</para>
 
 <para
->On the <guilabel
->Display</guilabel
-> tab, <guilabel
->Scaling:</guilabel
-> chooses whether to display the remote desktop at its original size or scale it to fit the window. <guilabel
->Color depth:</guilabel
-> follows the selected quality preset by default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
+>Op het tabblad <guilabel
+>Scherm</guilabel
+> bepaalt <guilabel
+>Schaling:</guilabel
+> of het externe bureaublad op de oorspronkelijke grootte wordt weergegeven, dan wel wordt geschaald om te passen in het venster. <guilabel
+>Kleurdiepte:</guilabel
+> volgt standaard de gekozen kwaliteitsinstelling, maar kan ook handmatig worden ingesteld op 24-bits, 16-bits of 8-bits kleur.</para>
 
 <para
 >Op het tabblad <guilabel
@@ -1008,38 +1008,42 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Scherm:</guilabel
+> bepaalt hoe het formaat van het externe bureaublad wordt ingesteld. <guilabel
+>Extern bureaublad aanpassen aan venstergrootte</guilabel
+> zorgt ervoor dat het externe bureaublad altijd overeenkomt met het formaat van het &krdc;-venster, zelfs wanneer u dit venster wijzigt. <guilabel
+>Vaste resolutie</guilabel
+> hanteert een vast formaat (een vooraf ingestelde waarde, <guilabel
+>Huidige venstergrootte</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. <guilabel
->Use all screens (multi-monitor)</guilabel
-> requests a multi-monitor session; in full screen, the remote monitors are displayed on the corresponding local screens. Availability depends on the server and your local display configuration.</para>
+>Huidig ​​scherm</guilabel
+> of een <guilabel
+>Aangepaste</guilabel
+> breedte en hoogte), waarbij het externe bureaublad niet wordt aangepast als het &krdc;-venster van grootte verandert; <guilabel
+>Schalen naar venstergrootte</guilabel
+> schaalt het beeld lokaal zodat het in het venster past, in plaats van schuifbalken te tonen. <guilabel
+>Alle schermen gebruiken (meerdere monitoren)</guilabel
+> activeert een sessie met meerdere monitoren; in de modus 'volledig scherm' worden de externe schermen weergegeven op de bijbehorende lokale schermen. De beschikbaarheid hiervan hangt af van de server en uw lokale beeldschermconfiguratie.</para>
 
 <para
 ><guilabel
->Desktop scale factor:</guilabel
-> and <guilabel
->Device scale factor:</guilabel
-> specify scaling information sent to the server. Use these to adjust the size of remote interface elements on high-resolution displays, where supported by the server.</para>
+>Schaalfactor voor bureaublad:</guilabel
+> en <guilabel
+>Schaalfactor voor apparaat:</guilabel
+> bepalen daarentegen de schaalinformatie die naar de server wordt verzonden. Gebruik deze instellingen om de grootte van elementen van het externe interface aan te passen op schermen met een hoge resolutie, waar de server dit ondersteunt.</para>
 
 <para
 ><guilabel
->Versnelling:</guilabel
-> selecteert de modus voor grafische codering, waaronder H.264, RemoteFX of het uitschakelen van versnelling. <guilabel
->Kleurdiepte:</guilabel
-> bepaalt het aantal kleuren dat voor het externe bureaublad wordt gebruikt; sommige versnellingsmodi vereisen 32-bits kleur. <guilabel
->Toetsenbordindeling:</guilabel
-> moet overeenkomen met het toetsenbord dat u gebruikt, zodat toetsaanslagen correct worden geïnterpreteerd.</para>
+>Acceleration:</guilabel
+> selects the graphics encoding mode, including H.264, RemoteFX, or disabling acceleration. <guilabel
+>Color depth:</guilabel
+> controls the number of colors used for the remote desktop; some acceleration modes require 32-bit color. <guilabel
+>Keyboard layout:</guilabel
+> should match the keyboard you use so that key presses are interpreted correctly. If your layout is not in the list, such as Colemak or a custom layout, choose <guilabel
+>Other (Send as Text)</guilabel
+> to send the characters you type. Shortcuts then use the US layout. <guilabel
+>Same as This Computer</guilabel
+> does this for layouts it knows have no equivalent.</para>
 
 <para
 ><guilabel
@@ -1252,51 +1256,51 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Display:</guilabel
-> on the <guilabel
->Display</guilabel
-> tab controls how the remote desktop is sized. <guilabel
->Resize remote desktop to fit window</guilabel
-> keeps the remote desktop matched to the &krdc; window as you resize it. <guilabel
->Fixed resolution</guilabel
-> requests a single fixed size (a preset, <guilabel
->Current Window Size</guilabel
+>Scherm:</guilabel
+> het tabblad <guilabel
+>Scherm</guilabel
+> bepaalt hoe het formaat van het externe bureaublad wordt ingesteld. <guilabel
+>Extern bureaublad aanpassen aan venstergrootte</guilabel
+> zorgt ervoor dat het externe bureaublad altijd overeenkomt met het formaat van het &krdc;-venster, zelfs wanneer u dit venster vergroot of verkleint. <guilabel
+>Vaste resolutie</guilabel
+> stelt een vast formaat in (een vooraf gedefinieerde instelling, <guilabel
+>Huidige venstergrootte</guilabel
 >, <guilabel
->Current Screen</guilabel
->, or a <guilabel
->Custom</guilabel
-> width and height) without resizing the remote desktop when the &krdc; window changes; <guilabel
->Scale to fit window</guilabel
-> scales that image locally to fit instead of showing scrollbars. Changing the resolution requires <application
+>Huidig ​​scherm</guilabel
+> of een <guilabel
+>Aangepaste</guilabel
+> breedte en hoogte), waarbij het externe bureaublad niet wordt aangepast als het &krdc;-venster van formaat verandert; <guilabel
+>Schalen naar venstergrootte</guilabel
+> schaalt het beeld lokaal zodat het in het venster past, waardoor schuifbalken niet nodig zijn. Voor het wijzigen van de resolutie is <application
 >spice-vdagent</application
-> in the guest. These settings apply to an open connection without reconnecting.</para>
+> in het gastbesturingssysteem vereist. Deze instellingen kunnen worden toegepast op een actieve verbinding zonder dat deze opnieuw hoeft te worden opgezet.</para>
 
 <para
->On the <guilabel
->Local Resources</guilabel
-> tab, <guilabel
->Sound:</guilabel
-> plays audio from the guest on this computer, and <guilabel
->Microphone:</guilabel
-> lets the guest record from this computer's microphone. Clipboard exchange depends on support in the guest.</para>
+>Op het tabblad <guilabel
+>Lokale bronnen</guilabel
+> zorgt <guilabel
+>Geluid:</guilabel
+> ervoor dat audio van het gastbesturingssysteem op deze computer wordt afgespeeld en met <guilabel
+>Microfoon:</guilabel
+> kan het gastbesturingssysteem opnames maken via de microfoon van deze computer. Het uitwisselen van gegevens via het klembord is afhankelijk van ondersteuning door het gastbesturingssysteem.</para>
 
 <para
->On the <guilabel
->Connection</guilabel
-> tab, <guilabel
->Image compression:</guilabel
-> selects the compression the server should prefer for images. <guilabel
->Server Default</guilabel
-> leaves the choice to the server. The automatic methods use QUIC for photographic images and GLZ or LZ for the rest. GLZ needs the least bandwidth; LZ4 and <guilabel
->Off</guilabel
-> need the least processing time and suit fast local networks.</para>
+>Op het tabblad <guilabel
+>Verbinding</guilabel
+> bepaalt <guilabel
+>Afbeeldingscompressie:</guilabel
+> welke compressiemethode de server bij voorkeur moet gebruiken voor afbeeldingen. <guilabel
+>Standaardinstelling van server</guilabel
+> laat de keuze over aan de server. De automatische methoden gebruiken QUIC voor fotografische afbeeldingen en GLZ of LZ voor de overige afbeeldingen. GLZ vereist de minste bandbreedte; LZ4 en <guilabel
+>Uit</guilabel
+> vergen de minste verwerkingstijd en zijn geschikt voor snelle lokale netwerken.</para>
 
 <para
->If SSH tunnel support is available, the host configuration dialog also offers <guilabel
->Connect via SSH tunnel</guilabel
-> on the <guilabel
->Connection</guilabel
-> tab. See <xref linkend="ssh-tunnels"/> for its options.</para>
+>Als ondersteuning voor SSH-tunnels beschikbaar is, biedt het dialoogvenster voor hostconfiguratie op dit tabblad ook de optie <guilabel
+>Verbinden via SSH-tunnel</guilabel
+> op het tabblad <guilabel
+>Verbinding</guilabel
+>. Zie <xref linkend="ssh-tunnels"/> voor de bijbehorende opties.</para>
 </sect1>
 
 <sect1 id="ssh-tunnels">
