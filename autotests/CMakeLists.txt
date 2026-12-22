@@ -14,6 +14,11 @@ endfunction()
 krdc_add_test(keyboardcapturetest)
 krdc_add_test(typetexttest)
 
+krdc_add_test(bookmarkstoretest ../bookmarkstore.cpp)
+target_compile_definitions(bookmarkstoretest PRIVATE TRANSLATION_DOMAIN="krdc")
+target_link_libraries(bookmarkstoretest KF6::Bookmarks)
+ecm_qt_declare_logging_category(bookmarkstoretest HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
+
 # Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteView's echo/loop checks rely on.
 find_program(XVFB_RUN xvfb-run)
 find_program(XAUTH xauth)

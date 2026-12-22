@@ -6,8 +6,10 @@
 */
 
 #include "remotedesktopsmodel.h"
+#include "bookmarkstore.h"
 #include "krdc_debug.h"
 
+#include <KBookmarkManager>
 #include <KFormat>
 #include <KLocalizedString>
 #ifdef BUILD_ZEROCONF
@@ -19,12 +21,12 @@
 #include <QObject>
 #include <QStandardPaths>
 
-RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, KBookmarkManager *manager)
+RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
     : QAbstractTableModel(parent)
+    , m_store(store)
 {
-    m_manager = manager;
-    connect(m_manager, &KBookmarkManager::changed, this, &RemoteDesktopsModel::bookmarksChanged);
-    buildModelFromBookmarkGroup(m_manager->root());
+    connect(m_store->manager(), &KBookmarkManager::changed, this, &RemoteDesktopsModel::bookmarksChanged);
+    buildModelFromBookmarkGroup(m_store->manager()->root());
 
 #ifdef BUILD_ZEROCONF
     // Add RDP and NX if they start announcing via Zeroconf:
@@ -70,11 +72,9 @@ bool RemoteDesktopsModel::setData(const QModelIndex &index, const QVariant &valu
 
         RemoteDesktop rd = remoteDesktops.at(index.row());
         if (checked) {
-            KBookmarkGroup root = m_manager->root();
-            root.addBookmark(rd.title, QUrl(rd.url), QString());
-            m_manager->emitChanged(root);
+            m_store->add(QUrl(rd.url), rd.title);
         } else {
-            BookmarkManager::removeByUrl(m_manager, rd.url, true, rd.title);
+            m_store->removeFromBookmarks(rd.url, rd.title);
         }
         return true;
     }
@@ -205,7 +205,7 @@ void RemoteDesktopsModel::bookmarksChanged()
     // Begin first, so views can still read the old rows
     beginResetModel();
     removeAllItemsFromSources(RemoteDesktop::Bookmarks | RemoteDesktop::History);
-    buildModelFromBookmarkGroup(m_manager->root());
+    buildModelFromBookmarkGroup(m_store->manager()->root());
     endResetModel();
 }
 
@@ -226,7 +226,7 @@ void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &grou
             bool newItem = index < 0; // do we need to create a new item?
 
             // we want to merge all copies of a url into one link, so if the item exists, update it
-            if (group.metaDataItem(QLatin1String("krdc-history")) == QLatin1String("historyfolder")) {
+            if (BookmarkStore::isHistoryFolder(group)) {
                 // set source and favorite (will override later if needed)
                 item.source = RemoteDesktop::History;
                 item.favorite = false;

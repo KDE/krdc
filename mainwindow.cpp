@@ -8,6 +8,7 @@
 
 #include "mainwindow.h"
 #include "bookmarkmanager.h"
+#include "bookmarkstore.h"
 #include "config/preferencesdialog.h"
 #include "connectiondelegate.h"
 #include "connectionstatuswidget.h"
@@ -794,7 +795,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     // The settings dialog may have named the connection; only its history entry follows, the
     // user's own bookmarks keep their names.
     if (name != tabName) {
-        m_bookmarkManager->renameHistoryBookmark(url, name);
+        m_bookmarkManager->store()->renameInHistory(url, name);
     }
 
     const HostSettings *settings = view->hostSettings();
@@ -1047,7 +1048,7 @@ void MainWindow::statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus stat
         }
 
         if (Settings::rememberHistory()) {
-            m_bookmarkManager->addHistoryBookmark(view, connectionName(tab, view->url()));
+            m_bookmarkManager->store()->addToHistory(view->url(), connectionName(tab, view->url()));
         }
 
         break;
@@ -1494,26 +1495,10 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
     QString selectedBookmarkName = bookmarkName;
 
     if (selectedBookmarkAddress.isEmpty()) {
-        KBookmark fallbackBookmark;
-        const QStringList addresses = BookmarkManager::findBookmarkAddresses(m_bookmarkManager->getManager()->root(), originalUrlString);
-        for (const QString &address : addresses) {
-            const KBookmark bookmark = m_bookmarkManager->getManager()->findByAddress(address);
-            if (bookmark.isNull() || bookmark.isGroup()) {
-                continue;
-            }
-
-            if (fallbackBookmark.isNull()) {
-                fallbackBookmark = bookmark;
-            }
-            if (bookmark.parentGroup().metaDataItem(QStringLiteral("krdc-history")) != QLatin1String("historyfolder")) {
-                fallbackBookmark = bookmark;
-                break;
-            }
-        }
-
-        if (!fallbackBookmark.isNull()) {
-            selectedBookmarkAddress = fallbackBookmark.address();
-            selectedBookmarkName = fallbackBookmark.fullText();
+        const KBookmark bookmark = m_bookmarkManager->store()->find(originalUrlString);
+        if (!bookmark.isNull()) {
+            selectedBookmarkAddress = bookmark.address();
+            selectedBookmarkName = bookmark.fullText();
         }
     }
 
@@ -1556,7 +1541,7 @@ void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkA
                     Settings::self()->config()->sync();
                 }
 
-                m_bookmarkManager->updateBookmark(selectedBookmarkAddress, dialog->connectionName(), newUrl);
+                m_bookmarkManager->store()->update(selectedBookmarkAddress, dialog->connectionName(), newUrl);
             }
 
             if (urlChanged) {
@@ -1630,7 +1615,7 @@ void MainWindow::showConnectionContextMenu(QTableView *table, const QContextMenu
         bool ok = false;
         const QString newTitle = QInputDialog::getText(this, i18n("Rename %1", title), i18n("Rename %1 to", title), QLineEdit::EchoMode::Normal, title, &ok);
         if (ok && !newTitle.isEmpty()) {
-            BookmarkManager::updateTitle(m_bookmarkManager->getManager(), url, newTitle);
+            m_bookmarkManager->store()->rename(url, newTitle);
         }
     } else if (selectedAction == settingsAction) {
         showSettingsDialog(url);
@@ -1639,7 +1624,7 @@ void MainWindow::showConnectionContextMenu(QTableView *table, const QContextMenu
     } else if (selectedAction == deleteAction) {
         if (KMessageBox::warningContinueCancel(this, i18n("Are you sure you want to delete %1?", url), i18n("Delete %1", title), KStandardGuiItem::del())
             == KMessageBox::Continue) {
-            BookmarkManager::removeByUrl(m_bookmarkManager->getManager(), url);
+            m_bookmarkManager->store()->remove(url);
         }
     }
 }
@@ -1787,7 +1772,7 @@ void MainWindow::tabContextMenu(int index, const QPoint &globalPos)
     if (auto *connectionTab = qobject_cast<ConnectionTab *>(tab); connectionTab && connectionTab->view()) {
         const QUrl url = connectionTab->view()->url();
         menu.addAction(QIcon::fromTheme(QStringLiteral("bookmark-new")), i18nc("@action:inmenu", "Add &Bookmark"), this, [this, url]() {
-            m_bookmarkManager->addManualBookmark(url, url.toDisplayString(QUrl::StripTrailingSlash));
+            m_bookmarkManager->store()->add(url, url.toDisplayString(QUrl::StripTrailingSlash));
         });
         menu.addAction(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:inmenu", "&Host Settings…"), this, [this, tab]() {
             if (tab) {
@@ -2572,7 +2557,7 @@ void MainWindow::createDockWidget()
     actionCollection()->setDefaultShortcut(dockAction, Qt::CTRL | Qt::SHIFT | Qt::Key_D);
 
     m_dockWidgetTableView = new QTableView(remoteDesktopsDockLayoutWidget);
-    m_remoteDesktopsModel = new RemoteDesktopsModel(this, m_bookmarkManager->getManager());
+    m_remoteDesktopsModel = new RemoteDesktopsModel(this, m_bookmarkManager->store());
     QSortFilterProxyModel *remoteDesktopsModelProxy = new QSortFilterProxyModel(this);
     remoteDesktopsModelProxy->setSourceModel(m_remoteDesktopsModel);
     remoteDesktopsModelProxy->setFilterCaseSensitivity(Qt::CaseInsensitive);

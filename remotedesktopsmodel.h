@@ -8,10 +8,11 @@
 #ifndef REMOTEDESKTOPSMODEL_H
 #define REMOTEDESKTOPSMODEL_H
 
-#include "bookmarkmanager.h"
-
 #include <QAbstractTableModel>
 #include <QDateTime>
+
+class BookmarkStore;
+class KBookmarkGroup;
 
 #ifdef BUILD_ZEROCONF
 namespace KDNSSD
@@ -53,7 +54,7 @@ class RemoteDesktopsModel : public QAbstractTableModel
     Q_OBJECT
 
 public:
-    explicit RemoteDesktopsModel(QObject *parent, KBookmarkManager *manager);
+    explicit RemoteDesktopsModel(QObject *parent, BookmarkStore *store);
     ~RemoteDesktopsModel() override;
 
     enum DisplayItems {
@@ -84,7 +85,7 @@ private:
     QString getLastConnectedString(QDateTime lastConnected, bool fuzzy = false) const;
     void removeAllItemsFromSources(RemoteDesktop::Sources sources);
     void buildModelFromBookmarkGroup(const KBookmarkGroup &group);
-    KBookmarkManager *m_manager;
+    BookmarkStore *m_store;
 
 #ifdef BUILD_ZEROCONF
     KDNSSD::ServiceBrowser *zeroconfBrowser;

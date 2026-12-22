@@ -179,6 +179,7 @@ target_sources(krdc PRIVATE
     config/preferencesdialog.cpp
     floatingtoolbar.cpp
     bookmarkmanager.cpp
+    bookmarkstore.cpp
     connectiondelegate.cpp
     connectionstatuswidget.cpp
     connectiontab.cpp

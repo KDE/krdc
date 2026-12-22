@@ -5,16 +5,13 @@
 */
 
 #include "bookmarkmanager.h"
-#include "krdc_debug.h"
+#include "bookmarkstore.h"
 #include "mainwindow.h"
 
 #include <KBookmarkAction>
 #include <KBookmarkActionMenu>
-#include <KLocalizedString>
 
 #include <QStandardPaths>
-
-#include <ranges>
 
 BookmarkContextMenu::BookmarkContextMenu(const KBookmark &bookmark, KBookmarkManager *manager, KBookmarkOwner *owner, QWidget *parent)
     : KBookmarkContextMenu(bookmark, manager, owner, parent)
@@ -110,69 +107,14 @@ BookmarkManager::BookmarkManager(KActionCollection *collection, QMenu *menu, Mai
     const QString dir = QStandardPaths::locate(QStandardPaths::GenericDataLocation, QString(), QStandardPaths::LocateOption::LocateDirectory);
     const QString file = dir + QLatin1String("krdc/bookmarks.xml");
 
-    m_manager = new KBookmarkManager(file, this);
-    m_bookmarkMenu = new BookmarkMenu(m_manager, this, menu, this);
+    m_store = new BookmarkStore(file, this);
+    m_bookmarkMenu = new BookmarkMenu(m_store->manager(), this, menu, this);
     collection->addActions(menu->actions());
-
-    KBookmarkGroup root = m_manager->root();
-    KBookmark bm = root.first();
-    while (!bm.isNull()) {
-        if (bm.metaDataItem(QLatin1String("krdc-history")) == QLatin1String("historyfolder")) // get it also when user renamed it
-            break;
-        bm = root.next(bm);
-    }
-
-    if (bm.isNull()) {
-        qCDebug(KRDC) << "History folder not found. Create it.";
-        bm = m_manager->root().createNewFolder(i18n("History"));
-        bm.setMetaDataItem(QStringLiteral("krdc-history"), QStringLiteral("historyfolder"));
-        m_manager->emitChanged();
-    }
-
-    m_historyGroup = bm.toGroup();
 }
 
 BookmarkManager::~BookmarkManager()
 {
     delete m_bookmarkMenu;
-}
-
-void BookmarkManager::addHistoryBookmark(RemoteView *view, const QString &title)
-{
-    KBookmark bm = m_historyGroup.first();
-    const QString urlString = urlForView(view);
-    const QUrl url = QUrl::fromUserInput(urlString);
-    while (!bm.isNull()) {
-        if (bm.url() == url) {
-            qCDebug(KRDC) << "Found URL. Move it at the history start.";
-            m_historyGroup.moveBookmark(bm, KBookmark());
-            bm.updateAccessMetadata();
-            m_manager->emitChanged(m_historyGroup);
-            return;
-        }
-        bm = m_historyGroup.next(bm);
-    }
-
-    if (bm.isNull()) {
-        qCDebug(KRDC) << "Add new history bookmark.";
-        bm = m_historyGroup.addBookmark(title.isEmpty() ? titleForUrl(url) : title, url, QString());
-        bm.updateAccessMetadata();
-        m_historyGroup.moveBookmark(bm, KBookmark());
-        m_manager->emitChanged(m_historyGroup);
-    }
-}
-
-void BookmarkManager::renameHistoryBookmark(const QUrl &url, const QString &title)
-{
-    // History entries hold the address as addHistoryBookmark() stores it.
-    const QUrl historyUrl = QUrl::fromUserInput(titleForUrl(url));
-    for (KBookmark bm = m_historyGroup.first(); !bm.isNull(); bm = m_historyGroup.next(bm)) {
-        if (bm.url() == historyUrl) {
-            bm.setFullText(title.isEmpty() ? titleForUrl(url) : title);
-            m_manager->emitChanged(m_historyGroup);
-            return;
-        }
-    }
 }
 
 void BookmarkManager::openBookmark(const KBookmark &bm, Qt::MouseButtons, Qt::KeyboardModifiers)
@@ -233,75 +175,7 @@ QList<KBookmarkOwner::FutureBookmark> BookmarkManager::currentBookmarkList() con
     return list;
 }
 
-void BookmarkManager::addManualBookmark(const QUrl &url, const QString &text)
+BookmarkStore *BookmarkManager::store() const
 {
-    m_manager->root().addBookmark(text, url, QString());
-    m_manager->emitChanged();
-}
-
-void BookmarkManager::updateBookmark(const QString &address, const QString &name, const QUrl &url)
-{
-    KBookmark bookmark = m_manager->findByAddress(address);
-    if (bookmark.isNull() || bookmark.isGroup()) {
-        return;
-    }
-
-    bookmark.setFullText(name);
-    bookmark.setUrl(url);
-    m_manager->emitChanged(bookmark.parentGroup());
-}
-
-KBookmarkManager *BookmarkManager::getManager()
-{
-    return m_manager;
-}
-
-const QStringList BookmarkManager::findBookmarkAddresses(const KBookmarkGroup &group, const QString &url)
-{
-    QStringList bookmarkAddresses = QStringList();
-    KBookmark bm = group.first();
-    while (!bm.isNull()) {
-        if (bm.isGroup()) {
-            bookmarkAddresses.append(findBookmarkAddresses(bm.toGroup(), url));
-        }
-
-        if (bm.url() == QUrl::fromUserInput(url)) {
-            bookmarkAddresses.append(bm.address());
-        }
-        bm = group.next(bm);
-    }
-    return bookmarkAddresses;
-}
-
-void BookmarkManager::removeByUrl(KBookmarkManager *manager, const QString &url, bool ignoreHistory, const QString &updateTitle)
-{
-    // Last first: an address is a position, so a deletion changes the addresses that follow it.
-    const QStringList addresses = findBookmarkAddresses(manager->root(), url);
-    for (const QString &address : addresses | std::views::reverse) {
-        KBookmark bm = manager->findByAddress(address);
-        if (ignoreHistory && bm.parentGroup().metaDataItem(QStringLiteral("krdc-history")) == QLatin1String("historyfolder")) {
-            if (!updateTitle.isEmpty()) {
-                qCDebug(KRDC) << "Update" << bm.fullText();
-                bm.setFullText(updateTitle);
-            }
-        } else {
-            if (!bm.isGroup()) { // please don't delete groups... happened in testing
-                qCDebug(KRDC) << "Delete" << bm.fullText();
-                bm.parentGroup().deleteBookmark(bm);
-            }
-        }
-    }
-
-    manager->emitChanged();
-}
-
-void BookmarkManager::updateTitle(KBookmarkManager *manager, const QString &url, const QString &title)
-{
-    const QStringList addresses = findBookmarkAddresses(manager->root(), url);
-    for (const QString &address : addresses) {
-        KBookmark bm = manager->findByAddress(address);
-        bm.setFullText(title);
-        qCDebug(KRDC) << "Update" << bm.fullText();
-    }
-    manager->emitChanged();
+    return m_store;
 }
