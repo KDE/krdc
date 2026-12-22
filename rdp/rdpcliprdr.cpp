@@ -22,8 +22,9 @@
 
 static void cliprdr_format_free(CLIPRDR_FORMAT *formats, size_t count)
 {
-    if (!formats)
+    if (!formats) {
         return;
+    }
 
     for (size_t x = 0; x < count; x++) {
         free(formats[x].formatName);
@@ -63,8 +64,9 @@ private:
 QImage toOpaqueRgb32(const QImage &image)
 {
     QImage converted = image.convertToFormat(QImage::Format_RGB32);
-    if (converted.isNull())
+    if (converted.isNull()) {
         return converted;
+    }
     for (int y = 0; y < converted.height(); ++y) {
         uchar *line = converted.scanLine(y);
         for (int x = 0; x < converted.width(); ++x)
@@ -77,15 +79,17 @@ QImage toOpaqueRgb32(const QImage &image)
 // BI_JPEG / BI_PNG compressed) into a QImage.
 QImage dibToQImage(const BYTE *data, UINT32 size)
 {
-    if (size < sizeof(WINPR_BITMAP_INFO_HEADER))
+    if (size < sizeof(WINPR_BITMAP_INFO_HEADER)) {
         return QImage();
+    }
 
     const auto *bmi = reinterpret_cast<const WINPR_BITMAP_INFO_HEADER *>(data);
 
     if (bmi->biCompression == BI_JPEG || bmi->biCompression == BI_PNG) {
         UINT32 headerSize = bmi->biSize;
-        if (headerSize > size)
+        if (headerSize > size) {
             return QImage();
+        }
         return QImage::fromData(data + headerSize, size - headerSize);
     }
 
@@ -100,12 +104,13 @@ QImage dibToQImage(const BYTE *data, UINT32 size)
     }
 
     UINT32 colorTableSize = 0;
-    if (bmi->biBitCount == 1)
+    if (bmi->biBitCount == 1) {
         colorTableSize = 2 * sizeof(UINT32);
-    else if (bmi->biBitCount == 4)
+    } else if (bmi->biBitCount == 4) {
         colorTableSize = 16 * sizeof(UINT32);
-    else if (bmi->biBitCount == 8)
+    } else if (bmi->biBitCount == 8) {
         colorTableSize = 256 * sizeof(UINT32);
+    }
 
     bmpHeader.bfOffBits = sizeof(WINPR_BITMAP_FILE_HEADER) + bmi->biSize + colorTableSize;
     bmpHeader.bfSize = bmpHeader.bfOffBits + pixelDataSize;
@@ -124,8 +129,9 @@ QImage dibToQImage(const BYTE *data, UINT32 size)
 QByteArray qImageToDib(const QImage &image)
 {
     QImage converted = toOpaqueRgb32(image);
-    if (converted.isNull())
+    if (converted.isNull()) {
         return QByteArray();
+    }
 
     WINPR_BITMAP_INFO_HEADER bi;
     memset(&bi, 0, sizeof(bi));
@@ -157,8 +163,9 @@ QByteArray qImageToDib(const QImage &image)
 QByteArray qImageToDibV5(const QImage &image)
 {
     QImage converted = toOpaqueRgb32(image);
-    if (converted.isNull())
+    if (converted.isNull()) {
         return QByteArray();
+    }
 
     const UINT32 headerSize = 124;
     const UINT32 pixelDataSize = converted.width() * converted.height() * 4;
@@ -251,10 +258,12 @@ QString decodeHtmlClipboardFormat(const BYTE *data, UINT32 size)
     }
 
     int bodyStart = buf.indexOf("<body");
-    if (bodyStart < 0)
+    if (bodyStart < 0) {
         bodyStart = buf.indexOf("<html");
-    if (bodyStart >= 0)
+    }
+    if (bodyStart >= 0) {
         return QString::fromUtf8(buf.mid(bodyStart));
+    }
 
     return QString::fromUtf8(buf);
 }
@@ -265,8 +274,9 @@ QString decodeHtmlClipboardFormat(const BYTE *data, UINT32 size)
 // existing entry, which keeps this deterministic for any libwinpr build.
 void *synthesizeDibFromDibV5(wClipboard * /*clipboard*/, UINT32 /*formatId*/, const void *data, UINT32 *pSize)
 {
-    if (!data || !pSize)
+    if (!data || !pSize) {
         return nullptr;
+    }
 
     QByteArray dib = qImageToDib(dibToQImage(static_cast<const BYTE *>(data), *pSize));
     if (dib.isEmpty()) {
@@ -286,8 +296,9 @@ void *synthesizeDibFromDibV5(wClipboard * /*clipboard*/, UINT32 /*formatId*/, co
 
 void *synthesizePngFromDibV5(wClipboard * /*clipboard*/, UINT32 /*formatId*/, const void *data, UINT32 *pSize)
 {
-    if (!data || !pSize)
+    if (!data || !pSize) {
         return nullptr;
+    }
 
     QImage image = dibToQImage(static_cast<const BYTE *>(data), *pSize);
     if (image.isNull()) {
@@ -545,22 +556,25 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
     // depending on the source, so walk the candidates.
     for (auto format : kclip->m_serverFormats) {
         if (format->formatId == CF_DIBV5 || format->formatId == CF_DIB) {
-            if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK)
+            if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK) {
                 return rc;
+            }
             return CHANNEL_RC_OK;
         }
     }
     for (auto format : kclip->m_serverFormats) {
         if (format->formatName && qstrcmp(format->formatName, "PNG") == 0) {
-            if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK)
+            if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK) {
                 return rc;
+            }
             return CHANNEL_RC_OK;
         }
     }
     for (auto format : kclip->m_serverFormats) {
         if (format->formatName && qstrcmp(format->formatName, "HTML Format") == 0) {
-            if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK)
+            if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK) {
                 return rc;
+            }
             return CHANNEL_RC_OK;
         }
     }

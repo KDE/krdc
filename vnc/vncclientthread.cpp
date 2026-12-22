@@ -44,7 +44,7 @@ struct VncClientThread::DnsLookup {
 // Dispatch from this static callback context to the member context.
 rfbBool VncClientThread::newclientStatic(rfbClient *cl)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     return t->newclient();
@@ -53,7 +53,7 @@ rfbBool VncClientThread::newclientStatic(rfbClient *cl)
 // Dispatch from this static callback context to the member context.
 void VncClientThread::updatefbStaticPartial(rfbClient *cl, int x, int y, int w, int h)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     return t->updatefbPartial(x, y, w, h);
@@ -62,7 +62,7 @@ void VncClientThread::updatefbStaticPartial(rfbClient *cl, int x, int y, int w, 
 // Dispatch from this static callback context to the member context.
 void VncClientThread::updateFbStaticFinished(rfbClient *cl)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     return t->updatefbFinished();
@@ -71,7 +71,7 @@ void VncClientThread::updateFbStaticFinished(rfbClient *cl)
 // Dispatch from this static callback context to the member context.
 void VncClientThread::cuttextStatic(rfbClient *cl, const char *text, int textlen)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     t->cuttext(text, textlen, false);
@@ -80,7 +80,7 @@ void VncClientThread::cuttextStatic(rfbClient *cl, const char *text, int textlen
 // Dispatch from this static callback context to the member context.
 void VncClientThread::cuttextUtf8Static(rfbClient *cl, const char *text, int textlen)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     t->cuttext(text, textlen, true);
@@ -89,7 +89,7 @@ void VncClientThread::cuttextUtf8Static(rfbClient *cl, const char *text, int tex
 // Dispatch from this static callback context to the member context.
 char *VncClientThread::passwdHandlerStatic(rfbClient *cl)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     return t->passwdHandler();
@@ -98,7 +98,7 @@ char *VncClientThread::passwdHandlerStatic(rfbClient *cl)
 // Dispatch from this static callback context to the member context.
 rfbCredential *VncClientThread::credentialHandlerStatic(rfbClient *cl, int credentialType)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     return t->credentialHandler(credentialType);
@@ -120,7 +120,7 @@ void VncClientThread::outputHandlerStatic(const char *format, ...)
 
 void VncClientThread::cursorShapeHandlerStatic(rfbClient *cl, int xhot, int yhot, int width, int height, int bpp)
 {
-    VncClientThread *t = (VncClientThread *)rfbClientGetClientData(cl, nullptr);
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
     if (width <= 0 || height <= 0 || !cl->rcSource || !cl->rcMask) {

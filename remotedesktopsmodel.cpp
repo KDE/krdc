@@ -51,8 +51,9 @@ int RemoteDesktopsModel::rowCount(const QModelIndex &) const
 
 Qt::ItemFlags RemoteDesktopsModel::flags(const QModelIndex &index) const
 {
-    if (!index.isValid())
+    if (!index.isValid()) {
         return Qt::NoItemFlags;
+    }
     // Selectable, so the keyboard can move through the list
     if (index.column() == RemoteDesktopsModel::Favorite) {
         return Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable;
@@ -79,8 +80,9 @@ bool RemoteDesktopsModel::setData(const QModelIndex &index, const QVariant &valu
 
 QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
 {
-    if (!index.isValid())
+    if (!index.isValid()) {
         return QVariant();
+    }
 
     RemoteDesktop item = remoteDesktops.at(index.row());
 
@@ -96,8 +98,9 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
         case RemoteDesktopsModel::VisitCount:
             return item.visits;
         case RemoteDesktopsModel::Created:
-            if (item.created.isNull())
+            if (item.created.isNull()) {
                 return QVariant();
+            }
             return QLocale().toString(item.created.toLocalTime(), QLocale::FormatType::ShortFormat);
         case RemoteDesktopsModel::Source:
             switch (item.source) {
@@ -116,8 +119,9 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
         }
 
     case Qt::CheckStateRole:
-        if (index.column() == RemoteDesktopsModel::Favorite)
+        if (index.column() == RemoteDesktopsModel::Favorite) {
             return item.favorite ? Qt::Checked : Qt::Unchecked;
+        }
         return QVariant();
 
     case Qt::ToolTipRole:
@@ -191,8 +195,9 @@ void RemoteDesktopsModel::removeAllItemsFromSources(RemoteDesktop::Sources sourc
     while (iter.hasNext()) {
         iter.next();
         // if it matches any of the specified sources, remove it
-        if ((iter.value().source & sources) > 0)
+        if ((iter.value().source & sources) > 0) {
             iter.remove();
+        }
     }
 }
 
@@ -233,18 +238,21 @@ void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &grou
                 bool ok = false;
                 // first the created datetime
                 created = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QLatin1String("time_added")).toLongLong(&ok));
-                if (ok)
+                if (ok) {
                     (newItem ? item : remoteDesktops[index]).created = created;
+                }
                 // then the last visited datetime
                 ok = false;
                 connected = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QLatin1String("time_visited")).toLongLong(&ok));
-                if (ok)
+                if (ok) {
                     (newItem ? item : remoteDesktops[index]).lastConnected = connected;
+                }
                 // finally the visited count
                 ok = false;
                 int visits = bm.metaDataItem(QLatin1String("visit_count")).toInt(&ok);
-                if (ok)
+                if (ok) {
                     (newItem ? item : remoteDesktops[index]).visits = visits;
+                }
             } else {
                 if (newItem) {
                     // if this is a new item, just add the rest of the required data
@@ -261,8 +269,9 @@ void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &grou
                 }
             }
             // if we have a new item, add it
-            if (newItem)
+            if (newItem) {
                 remoteDesktops.append(item);
+            }
         }
         bm = group.next(bm); // next item in the group
     }

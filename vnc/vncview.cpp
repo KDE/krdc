@@ -65,11 +65,13 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     m_host = url.host();
     m_port = url.port();
 
-    if (m_port <= 0) // port is invalid or empty...
+    if (m_port <= 0) { // port is invalid or empty...
         m_port = DEFAULT_VNC_PORT; // fallback: try an often used VNC port
+    }
 
-    if (m_port < 100) // the user most likely used the short form (e.g. :1)
+    if (m_port < 100) { // the user most likely used the short form (e.g. :1)
         m_port += DEFAULT_VNC_PORT;
+    }
 
     // Queued calls posted before disconnect() still arrive after quitting; slots guard on m_quitFlag.
     connect(m_vncThread, &VncClientThread::imageUpdated, this, &VncView::updateImage);
@@ -98,8 +100,9 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
 
 VncView::~VncView()
 {
-    if (!m_quitFlag)
+    if (!m_quitFlag) {
         startQuitting();
+    }
 }
 
 QSize VncView::framebufferSize()
@@ -173,8 +176,9 @@ void VncView::startQuittingConnection()
 {
     // Already quit. No need to clean up again and also avoid triggering
     // `disconnected` signal below.
-    if (m_quitFlag)
+    if (m_quitFlag) {
         return;
+    }
 
     qCDebug(KRDC) << "about to quit";
 
@@ -237,8 +241,9 @@ bool VncView::startConnection()
         showLocalCursor(RemoteView::CursorOn);
         // KRDC does always just have one main window, so at(0) is safe
         KXMLGUIClient *mainWindow = dynamic_cast<KXMLGUIClient *>(KMainWindow::memberList().at(0));
-        if (mainWindow)
+        if (mainWindow) {
             mainWindow->actionCollection()->action(QLatin1String("show_local_cursor"))->setChecked(true);
+        }
     }
 
     setStatus(Connecting);
@@ -516,8 +521,9 @@ void VncView::enableScaling(bool scale)
     if (scale) {
         setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
         setMinimumSize(1, 1);
-        if (parentWidget())
+        if (parentWidget()) {
             scaleResize(parentWidget()->width(), parentWidget()->height());
+        }
     } else {
         applyZoom();
     }
@@ -597,23 +603,31 @@ void VncView::handleMouseEvent(QMouseEvent *e)
     }
     if (e->type() != QEvent::MouseMove) {
         if ((e->type() == QEvent::MouseButtonPress) || (e->type() == QEvent::MouseButtonDblClick)) {
-            if (e->button() & Qt::LeftButton)
+            if (e->button() & Qt::LeftButton) {
                 m_buttonMask |= 0x01;
-            if (e->button() & Qt::MiddleButton)
+            }
+            if (e->button() & Qt::MiddleButton) {
                 m_buttonMask |= 0x02;
-            if (e->button() & Qt::RightButton)
+            }
+            if (e->button() & Qt::RightButton) {
                 m_buttonMask |= 0x04;
-            if (e->button() & Qt::ExtraButton1)
+            }
+            if (e->button() & Qt::ExtraButton1) {
                 m_buttonMask |= 0x80;
+            }
         } else if (e->type() == QEvent::MouseButtonRelease) {
-            if (e->button() & Qt::LeftButton)
+            if (e->button() & Qt::LeftButton) {
                 m_buttonMask &= 0xfe;
-            if (e->button() & Qt::MiddleButton)
+            }
+            if (e->button() & Qt::MiddleButton) {
                 m_buttonMask &= 0xfd;
-            if (e->button() & Qt::RightButton)
+            }
+            if (e->button() & Qt::RightButton) {
                 m_buttonMask &= 0xfb;
-            if (e->button() & Qt::ExtraButton1)
+            }
+            if (e->button() & Qt::ExtraButton1) {
                 m_buttonMask &= ~0x80;
+            }
         }
     }
 
@@ -671,8 +685,9 @@ void VncView::handleWheelEvent(QWheelEvent *event)
 void VncView::handleKeyEvent(QKeyEvent *e)
 {
     // strip away autorepeating KeyRelease; see bug #206598
-    if (e->isAutoRepeat() && (e->type() == QEvent::KeyRelease))
+    if (e->isAutoRepeat() && (e->type() == QEvent::KeyRelease)) {
         return;
+    }
 
     // parts of this code are based on https://github.com/veyon/veyon/blob/master/core/src/VncView.cpp
     rfbKeySym k = e->nativeVirtualKey();

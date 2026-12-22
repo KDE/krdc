@@ -298,8 +298,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(m_tabWidget, &QTabWidget::tabCloseRequested, this, &MainWindow::closeTab);
 
-    if (Settings::tabMiddleClick())
+    if (Settings::tabMiddleClick()) {
         connect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab);
+    }
 
     connect(m_tabWidget, &QTabWidget::tabBarDoubleClicked, this, &MainWindow::openTabSettings);
 
@@ -331,8 +332,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(m_tabWidget, &QTabWidget::currentChanged, this, &MainWindow::tabChanged);
 
-    if (Settings::showStatusBar())
+    if (Settings::showStatusBar()) {
         statusBar()->showMessage(i18n("KDE Remote Desktop Client started"));
+    }
 
     updateActionStatus(); // disable remote view actions
 
@@ -802,10 +804,11 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     view->showLocalCursor(settings->showLocalCursor() ? RemoteView::CursorOn : RemoteView::CursorOff);
     view->setViewOnly(settings->viewOnly());
     bool scale_state = false;
-    if (switchFullscreenWhenConnected)
+    if (switchFullscreenWhenConnected) {
         scale_state = settings->fullscreenScale();
-    else
+    } else {
         scale_state = settings->windowedScale();
+    }
 
     view->setZoomFactor(std::clamp(settings->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
     view->enableScaling(scale_state);
@@ -904,8 +907,9 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     // An automatic attempt in a background tab must not take the user away from the current one.
     const bool background = autoReconnectAttempt > 0 && replacementTarget && replacementTarget != m_tabWidget->currentWidget();
     const int indexOfNewConnectionWidget = m_tabWidget->indexOf(m_newConnectionWidget);
-    if (indexOfNewConnectionWidget >= 0 && !background)
+    if (indexOfNewConnectionWidget >= 0 && !background) {
         m_tabWidget->removeTab(indexOfNewConnectionWidget);
+    }
 
     const QString tabTitle = name.isEmpty() ? url.toDisplayString(QUrl::StripTrailingSlash) : name;
     const QIcon tabIcon = QIcon::fromTheme(QStringLiteral("krdc"));
@@ -1005,8 +1009,9 @@ void MainWindow::statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus stat
 
     // handleDisconnected() deals with the end of the connection
     RemoteView *view = tab->view();
-    if (!view || status == RemoteView::Disconnecting || status == RemoteView::Disconnected)
+    if (!view || status == RemoteView::Disconnecting || status == RemoteView::Disconnected) {
         return;
+    }
 
     const QString host = view->url().host();
     ConnectionStatusWidget *statusWidget = tab->statusWidget();
@@ -1061,8 +1066,9 @@ void MainWindow::statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus stat
         // The keyboard is only captured while connected
         updateKeyboardState();
     }
-    if (Settings::showStatusBar())
+    if (Settings::showStatusBar()) {
         statusBar()->showMessage(message);
+    }
 }
 
 void MainWindow::takeScreenshot()
@@ -1472,12 +1478,14 @@ void MainWindow::openTabSettings(int index)
         return;
     }
     auto *tab = qobject_cast<ConnectionTab *>(m_tabWidget->widget(index));
-    if (!tab)
+    if (!tab) {
         return;
+    }
     // Not view(), which is already null if reconnecting was canceled
     RemoteView *view = qobject_cast<RemoteView *>(tab->widget());
-    if (!view)
+    if (!view) {
         return;
+    }
 
     const QString url = view->url().url();
     qCDebug(KRDC) << url;
@@ -1879,10 +1887,11 @@ void MainWindow::scale(bool scale)
     }
 
     view->enableScaling(scale);
-    if (isFullScreen())
+    if (isFullScreen()) {
         view->hostSettings()->setFullscreenScale(scale);
-    else
+    } else {
         view->hostSettings()->setWindowedScale(scale);
+    }
 
     saveHostPrefs();
     updateZoomStatus();
@@ -2145,8 +2154,9 @@ void MainWindow::preferences()
     // An instance of your dialog could be already created and could be
     // cached, in which case you want to display the cached dialog
     // instead of creating another one
-    if (PreferencesDialog::showDialog(QStringLiteral("preferences")))
+    if (PreferencesDialog::showDialog(QStringLiteral("preferences"))) {
         return;
+    }
 
     // KConfigDialog didn't find an instance of this dialog, so lets
     // create it:
@@ -2191,10 +2201,11 @@ void MainWindow::applyHostConfiguration(const QString &urlString)
 
 void MainWindow::updateConfiguration()
 {
-    if (!Settings::showStatusBar())
+    if (!Settings::showStatusBar()) {
         statusBar()->hide();
-    else
+    } else {
         statusBar()->showMessage({}); // force creation of statusbar
+    }
 
     updateTabBarVisibility();
     m_tabWidget->setTabPosition((QTabWidget::TabPosition)Settings::tabPosition());
@@ -2202,8 +2213,9 @@ void MainWindow::updateConfiguration()
     updateNewConnectionTabCloseButton();
 
     disconnect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab); // just be sure it is not connected twice
-    if (Settings::tabMiddleClick())
+    if (Settings::tabMiddleClick()) {
         connect(m_tabWidget, &TabbedViewWidget::mouseMiddleClick, this, &MainWindow::closeTab);
+    }
 
     if (Settings::systemTrayIcon() && !m_systemTrayIcon) {
         m_systemTrayIcon = new SystemTrayIcon(this);
@@ -2295,10 +2307,11 @@ void MainWindow::configureNotifications()
 
 void MainWindow::showMenubar()
 {
-    if (m_menubarAction->isChecked())
+    if (m_menubarAction->isChecked()) {
         menuBar()->show();
-    else
+    } else {
         menuBar()->hide();
+    }
 }
 
 void MainWindow::changeEvent(QEvent *event)
@@ -2404,8 +2417,9 @@ void MainWindow::tabChanged(int index)
 
 QWidget *MainWindow::newConnectionWidget()
 {
-    if (m_newConnectionWidget)
+    if (m_newConnectionWidget) {
         return m_newConnectionWidget;
+    }
 
     m_newConnectionWidget = new QWidget(this);
 
@@ -2495,9 +2509,9 @@ void MainWindow::saveConnectionListSort(const int logicalindex, const Qt::SortOr
 void MainWindow::newConnectionPage(bool clearInput)
 {
     const int indexOfNewConnectionWidget = m_tabWidget->indexOf(m_newConnectionWidget);
-    if (indexOfNewConnectionWidget >= 0)
+    if (indexOfNewConnectionWidget >= 0) {
         m_tabWidget->setCurrentIndex(indexOfNewConnectionWidget);
-    else {
+    } else {
         const int index = m_tabWidget->addTab(newConnectionWidget(), i18n("New Connection"));
         m_tabWidget->setCurrentIndex(index);
         updateNewConnectionTabCloseButton();

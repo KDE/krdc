@@ -32,17 +32,20 @@ QString ConnectionDelegate::displayText(const QVariant &value, const QLocale &lo
             int minutesAgo = lastConnected.secsTo(currentTime) / 60;
             int hoursAgo = minutesAgo / 60;
             if (hoursAgo < 1) {
-                if (minutesAgo < 1)
+                if (minutesAgo < 1) {
                     return i18n("Less than a minute ago");
+                }
                 return i18np("A minute ago", "%1 minutes ago", minutesAgo);
             } else {
                 return i18np("An hour ago", "%1 hours ago", hoursAgo);
             }
         } else { // 1 day or more
-            if (daysAgo < 30)
+            if (daysAgo < 30) {
                 return i18np("Yesterday", "%1 days ago", daysAgo);
-            if (daysAgo < 365)
+            }
+            if (daysAgo < 365) {
                 return i18np("Over a month ago", "%1 months ago", daysAgo / 30);
+            }
             return i18np("A year ago", "%1 years ago", daysAgo / 365);
         }
     }
@@ -70,7 +73,8 @@ void ConnectionDelegate::paint(QPainter *painter, const QStyleOptionViewItem &op
 
 QSize ConnectionDelegate::sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const
 {
-    if (index.column() == RemoteDesktopsModel::Favorite)
+    if (index.column() == RemoteDesktopsModel::Favorite) {
         return QSize(KIconLoader::SizeSmall, KIconLoader::SizeSmall);
+    }
     return QStyledItemDelegate::sizeHint(option, index);
 }

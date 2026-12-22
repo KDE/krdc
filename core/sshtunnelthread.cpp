@@ -184,8 +184,9 @@ void SshTunnelThread::run()
     CleanupHelper cleanup;
 
     ssh_session session = ssh_new();
-    if (session == nullptr)
+    if (session == nullptr) {
         return;
+    }
 
     cleanup.session = session;
 
@@ -290,8 +291,9 @@ void SshTunnelThread::run()
         ~ForwardedConnection()
         {
             ssh_channel_free(channel);
-            if (socket != -1)
+            if (socket != -1) {
                 close(socket);
+            }
         }
     };
     // Destroy channels before the session in CleanupHelper.
@@ -307,10 +309,12 @@ void SshTunnelThread::run()
         sockets.push_back({ssh_get_fd(session), sshEvents, 0});
         for (const auto &connection : connections) {
             short events = 0;
-            if (connection->opened && !connection->localEof && connection->toRemote.isEmpty())
+            if (connection->opened && !connection->localEof && connection->toRemote.isEmpty()) {
                 events |= POLLIN;
-            if (!connection->toLocal.isEmpty())
+            }
+            if (!connection->toLocal.isEmpty()) {
                 events |= POLLOUT;
+            }
             // Ignore sockets with no work until SSH makes progress (including
             // sockets with a persistent POLLHUP while buffered data is drained).
             sockets.push_back({events ? connection->socket : -1, events, 0});
@@ -319,15 +323,18 @@ void SshTunnelThread::run()
         res = poll(sockets.data(), sockets.size(), madeProgress ? 0 : 200);
         madeProgress = false;
         if (res < 0) {
-            if (errno == EINTR)
+            if (errno == EINTR) {
                 continue;
+            }
             qCDebug(KRDC) << "Error polling tunnel sockets";
             break;
         }
-        if (m_stop_thread)
+        if (m_stop_thread) {
             break;
-        if (ssh_event_dopoll(cleanup.event, 0) == SSH_ERROR)
+        }
+        if (ssh_event_dopoll(cleanup.event, 0) == SSH_ERROR) {
             break;
+        }
 
         // Accept one connection per iteration so incoming clients cannot starve
         // existing channels. SPICE opens separate TCP connections on this port.
@@ -339,8 +346,9 @@ void SshTunnelThread::run()
                 const int flags = fcntl(client, F_GETFL, 0);
                 if (flags != -1 && fcntl(client, F_SETFL, flags | O_NONBLOCK) != -1) {
                     connection->channel = ssh_channel_new(session);
-                    if (connection->channel)
+                    if (connection->channel) {
                         connections.push_back(std::move(connection));
+                    }
                 }
                 madeProgress = true;
             } else if (errno != EAGAIN && errno != EINTR) {
@@ -422,8 +430,9 @@ void SshTunnelThread::run()
                 }
             }
             if (error || (connection.remoteEof && connection.toLocal.isEmpty() && (connection.eofSent || ssh_channel_is_closed(connection.channel)))) {
-                if (error)
+                if (error) {
                     qCDebug(KRDC) << "Error forwarding tunnel connection" << ssh_get_error(session);
+                }
                 it = connections.erase(it);
             } else {
                 ++it;

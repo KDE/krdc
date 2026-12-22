@@ -117,8 +117,9 @@ bool SpiceView::startConnection()
     m_enableMicrophone = m_hostSettings->enableMicrophone();
     g_object_set(m_spiceSession, "enable-audio", gboolean(m_enableAudio || m_enableMicrophone), nullptr);
     if (m_enableAudio || m_enableMicrophone) {
-        if (!spice_audio_get(m_spiceSession, nullptr))
+        if (!spice_audio_get(m_spiceSession, nullptr)) {
             qCWarning(KRDC) << "SpiceView: could not initialize the audio backend";
+        }
     }
 
     if (const int compression = m_hostSettings->imageCompression()) {
@@ -230,12 +231,15 @@ void SpiceView::startQuittingConnection()
         // Disconnect per-channel signals first so that spice_session_disconnect()
         // cannot fire cbChannelEvent (SPICE_CHANNEL_CLOSED) and queue a stale
         // invokeMethod call against this object during teardown.
-        if (m_mainChannel)
+        if (m_mainChannel) {
             g_signal_handlers_disconnect_by_data(SPICE_CHANNEL(m_mainChannel), this);
-        if (m_displayChannel)
+        }
+        if (m_displayChannel) {
             g_signal_handlers_disconnect_by_data(SPICE_CHANNEL(m_displayChannel), this);
-        if (m_cursorChannel)
+        }
+        if (m_cursorChannel) {
             g_signal_handlers_disconnect_by_data(SPICE_CHANNEL(m_cursorChannel), this);
+        }
 
         disconnectSession();
         spice_session_disconnect(m_spiceSession);
@@ -297,8 +301,9 @@ void SpiceView::enableScaling(bool scale)
     setMinimumSize(0, 0);
     setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
     if (m_scale) {
-        if (!m_frame.isNull() && parentWidget())
+        if (!m_frame.isNull() && parentWidget()) {
             scaleResize(parentWidget()->width(), parentWidget()->height());
+        }
     } else {
         if (!m_frame.isNull()) {
             applyZoomFactors();
@@ -328,10 +333,11 @@ void SpiceView::showLocalCursor(LocalCursorState state)
     RemoteView::showLocalCursor(state);
     // Apply immediately: if local cursor is on, show the system arrow and suppress
     // any remote cursor shape; if off, the next cursor-set/hide callback will apply.
-    if (state == CursorOn)
+    if (state == CursorOn) {
         setCursor(localDefaultCursor());
-    else
+    } else {
         unsetCursor(); // will be overridden by the next cbCursorSet if one is pending
+    }
 }
 
 void SpiceView::scaleResize(int w, int h)
@@ -371,8 +377,9 @@ void SpiceView::scaleResize(int w, int h)
 void SpiceView::handleDevicePixelRatioChange()
 {
     if (!m_frame.isNull() && !m_quitFlag) {
-        if (m_scale && parentWidget())
+        if (m_scale && parentWidget()) {
             scaleResize(parentWidget()->width(), parentWidget()->height());
+        }
         // Re-request at the new physical resolution.
         if (m_mainChannel && !m_fixedSize.isValid()) {
             m_pendingResize = size() * devicePixelRatioF();
@@ -411,8 +418,9 @@ void SpiceView::updateConfiguration()
 
 void SpiceView::paintEvent(QPaintEvent *event)
 {
-    if (m_frame.isNull() || !m_displayMarked)
+    if (m_frame.isNull() || !m_displayMarked) {
         return;
+    }
 
     event->accept();
 
@@ -459,19 +467,23 @@ static gint toSpiceButton(Qt::MouseButton button)
 gint SpiceView::qtButtonsToSpiceMask(Qt::MouseButtons buttons)
 {
     gint mask = 0;
-    if (buttons & Qt::LeftButton)
+    if (buttons & Qt::LeftButton) {
         mask |= SPICE_MOUSE_BUTTON_MASK_LEFT;
-    if (buttons & Qt::MiddleButton)
+    }
+    if (buttons & Qt::MiddleButton) {
         mask |= SPICE_MOUSE_BUTTON_MASK_MIDDLE;
-    if (buttons & Qt::RightButton)
+    }
+    if (buttons & Qt::RightButton) {
         mask |= SPICE_MOUSE_BUTTON_MASK_RIGHT;
+    }
     return mask;
 }
 
 void SpiceView::handleKeyEvent(QKeyEvent *event)
 {
-    if (m_viewOnly || !m_inputsChannel)
+    if (m_viewOnly || !m_inputsChannel) {
         return;
+    }
 
     const quint32 evdevScancode = event->nativeScanCode() - x11WaylandEvdevOffset;
 
@@ -486,16 +498,18 @@ void SpiceView::handleKeyEvent(QKeyEvent *event)
         return;
     }
 
-    if (event->type() == QEvent::KeyPress)
+    if (event->type() == QEvent::KeyPress) {
         spice_inputs_channel_key_press(m_inputsChannel, xtScancode);
-    else
+    } else {
         spice_inputs_channel_key_release(m_inputsChannel, xtScancode);
+    }
 }
 
 void SpiceView::handleWheelEvent(QWheelEvent *event)
 {
-    if (m_viewOnly || !m_inputsChannel)
+    if (m_viewOnly || !m_inputsChannel) {
         return;
+    }
 
     const QPoint delta = event->angleDelta();
 
@@ -510,8 +524,9 @@ void SpiceView::handleWheelEvent(QWheelEvent *event)
 
 void SpiceView::handleMouseEvent(QMouseEvent *event)
 {
-    if (m_viewOnly || !m_inputsChannel)
+    if (m_viewOnly || !m_inputsChannel) {
         return;
+    }
 
     // event->position() is in logical pixels.
     // factor = logicalW / physicalFrameW, so position in frame = pos / factor.
@@ -527,8 +542,9 @@ void SpiceView::handleMouseEvent(QMouseEvent *event)
         if (!m_lastMousePos.isNull()) {
             const int dx = cur.x() - m_lastMousePos.x();
             const int dy = cur.y() - m_lastMousePos.y();
-            if (dx != 0 || dy != 0)
+            if (dx != 0 || dy != 0) {
                 spice_inputs_channel_motion(m_inputsChannel, dx, dy, m_buttonMask);
+            }
         }
         m_lastMousePos = cur;
     } else {
@@ -667,24 +683,26 @@ void SpiceView::cbChannelDestroy(SpiceSession * /*session*/, SpiceChannel *chann
     // Disconnect any per-channel signals we connected in cbChannelNew
     g_signal_handlers_disconnect_by_data(channel, self);
 
-    if (SPICE_IS_MAIN_CHANNEL(channel) && SPICE_MAIN_CHANNEL(channel) == self->m_mainChannel)
+    if (SPICE_IS_MAIN_CHANNEL(channel) && SPICE_MAIN_CHANNEL(channel) == self->m_mainChannel) {
         self->m_mainChannel = nullptr;
-    else if (SPICE_IS_DISPLAY_CHANNEL(channel) && SPICE_DISPLAY_CHANNEL(channel) == self->m_displayChannel)
+    } else if (SPICE_IS_DISPLAY_CHANNEL(channel) && SPICE_DISPLAY_CHANNEL(channel) == self->m_displayChannel) {
         self->m_displayChannel = nullptr;
-    else if (SPICE_IS_CURSOR_CHANNEL(channel) && SPICE_CURSOR_CHANNEL(channel) == self->m_cursorChannel)
+    } else if (SPICE_IS_CURSOR_CHANNEL(channel) && SPICE_CURSOR_CHANNEL(channel) == self->m_cursorChannel) {
         self->m_cursorChannel = nullptr;
-    else if (SPICE_IS_INPUTS_CHANNEL(channel) && SPICE_INPUTS_CHANNEL(channel) == self->m_inputsChannel)
+    } else if (SPICE_IS_INPUTS_CHANNEL(channel) && SPICE_INPUTS_CHANNEL(channel) == self->m_inputsChannel) {
         self->m_inputsChannel = nullptr;
-    else if (SPICE_IS_PLAYBACK_CHANNEL(channel) && SPICE_PLAYBACK_CHANNEL(channel) == self->m_playbackChannel)
+    } else if (SPICE_IS_PLAYBACK_CHANNEL(channel) && SPICE_PLAYBACK_CHANNEL(channel) == self->m_playbackChannel) {
         self->m_playbackChannel = nullptr;
+    }
 }
 
 void SpiceView::cbChannelEvent(SpiceChannel *channel, SpiceChannelEvent event, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
 
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     switch (event) {
     case SPICE_CHANNEL_OPENED:
@@ -723,11 +741,13 @@ void SpiceView::cbChannelEvent(SpiceChannel *channel, SpiceChannelEvent event, g
 void SpiceView::cbDisplayChannelEvent(SpiceChannel *channel, SpiceChannelEvent event, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
-    if (event != SPICE_CHANNEL_OPENED)
+    if (event != SPICE_CHANNEL_OPENED) {
         return;
+    }
 
     // The display channel just finished its handshake. If the server already
     // pushed a primary surface (possible on fast connections) we may have missed
@@ -735,8 +755,9 @@ void SpiceView::cbDisplayChannelEvent(SpiceChannel *channel, SpiceChannelEvent e
     SpiceDisplayPrimary primary;
     if (spice_display_channel_get_primary(channel, 0, &primary)) {
         cbDisplayPrimary(channel, static_cast<gint>(primary.format), primary.width, primary.height, primary.stride, primary.shmid, primary.data, self);
-        if (primary.marked)
+        if (primary.marked) {
             cbDisplayMark(channel, TRUE, self);
+        }
     }
 }
 
@@ -756,8 +777,9 @@ static QImage::Format spiceFmtToQt(gint format)
 void SpiceView::cbDisplayPrimary(SpiceChannel * /*channel*/, gint format, gint width, gint height, gint stride, gint /*shmid*/, gpointer pixels, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     const QImage::Format qFormat = spiceFmtToQt(format);
     if (qFormat == QImage::Format_Invalid) {
@@ -777,8 +799,9 @@ void SpiceView::cbDisplayPrimary(SpiceChannel * /*channel*/, gint format, gint w
 void SpiceView::cbDisplayPrimaryDestroy(SpiceChannel * /*channel*/, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     QMetaObject::invokeMethod(
         self,
@@ -793,16 +816,19 @@ void SpiceView::cbDisplayPrimaryDestroy(SpiceChannel * /*channel*/, gpointer dat
 void SpiceView::cbDisplayInvalidate(SpiceChannel *channel, gint x, gint y, gint w, gint h, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     SpiceDisplayPrimary primary;
-    if (!spice_display_channel_get_primary(channel, 0, &primary))
+    if (!spice_display_channel_get_primary(channel, 0, &primary)) {
         return;
+    }
 
     const QImage::Format qFormat = spiceFmtToQt(static_cast<gint>(primary.format));
-    if (qFormat == QImage::Format_Invalid)
+    if (qFormat == QImage::Format_Invalid) {
         return;
+    }
 
     // Wrap the live SPICE buffer in a QImage view and deep-copy only the dirty
     // rect. The callback is on the GUI thread so the buffer is valid right now.
@@ -820,8 +846,9 @@ void SpiceView::cbDisplayInvalidate(SpiceChannel *channel, gint x, gint y, gint 
 void SpiceView::cbDisplayMark(SpiceChannel * /*channel*/, gboolean mark, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     QMetaObject::invokeMethod(
         self,
@@ -834,21 +861,24 @@ void SpiceView::cbDisplayMark(SpiceChannel * /*channel*/, gboolean mark, gpointe
 void SpiceView::cbMainAgentUpdate(SpiceChannel *channel, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     // If the agent just became available and we have a pending resize, send it now.
     if (spice_main_channel_agent_test_capability(SPICE_MAIN_CHANNEL(channel), VD_AGENT_CAP_MONITORS_CONFIG)) {
-        if (self->m_pendingResize.isValid())
+        if (self->m_pendingResize.isValid()) {
             QMetaObject::invokeMethod(self, &SpiceView::sendMonitorConfig, Qt::QueuedConnection);
+        }
     }
 }
 
 void SpiceView::cbMainMouseUpdate(SpiceChannel *channel, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     gint mode = 0;
     g_object_get(channel, "mouse-mode", &mode, nullptr);
@@ -868,8 +898,9 @@ void SpiceView::cbMainMouseUpdate(SpiceChannel *channel, gpointer data)
 void SpiceView::cbCursorSet(SpiceCursorChannel * /*channel*/, gint width, gint height, gint hot_x, gint hot_y, gpointer rgba, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
 
     // Only ALPHA cursors carry 32-bit ARGB pre-multiplied data.
     // Other types (MONO, COLOR*) are uncommon on modern SPICE servers.
@@ -895,8 +926,9 @@ void SpiceView::cbCursorSet(SpiceCursorChannel * /*channel*/, gint width, gint h
 void SpiceView::cbCursorHide(SpiceCursorChannel * /*channel*/, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
     QMetaObject::invokeMethod(self, &SpiceView::onCursorHide, Qt::QueuedConnection);
 }
 
@@ -904,8 +936,9 @@ void SpiceView::cbCursorReset(SpiceCursorChannel * /*channel*/, gpointer data)
 {
     // reset = hide the custom cursor and restore the default
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag)
+    if (self->m_quitFlag) {
         return;
+    }
     QMetaObject::invokeMethod(self, &SpiceView::onCursorHide, Qt::QueuedConnection);
 }
 
@@ -1098,8 +1131,9 @@ void SpiceView::onDisplayPrimary(QImage frame)
     } else {
         // Non-scaling: widget is the logical size times the zoom
         applyZoomFactors();
-        if (sizeChanged)
+        if (sizeChanged) {
             resize(qRound(m_frame.width() * m_horizontalFactor), qRound(m_frame.height() * m_verticalFactor));
+        }
     }
 
     update();
@@ -1107,8 +1141,9 @@ void SpiceView::onDisplayPrimary(QImage frame)
 
 void SpiceView::onDisplayInvalidate(int x, int y, QImage patch)
 {
-    if (m_frame.isNull())
+    if (m_frame.isNull()) {
         return;
+    }
     QPainter painter(&m_frame);
     painter.drawImage(QPoint(x, y), patch);
     // Convert physical frame coords to logical widget coords for the repaint.
@@ -1120,30 +1155,34 @@ void SpiceView::onDisplayInvalidate(int x, int y, QImage patch)
 void SpiceView::onDisplayMark(bool mark)
 {
     m_displayMarked = mark;
-    if (mark)
+    if (mark) {
         update();
+    }
 }
 
 void SpiceView::onCursorSet(QCursor cursor)
 {
-    if (m_localCursorState == CursorOn)
+    if (m_localCursorState == CursorOn) {
         setCursor(localDefaultCursor());
-    else
+    } else {
         setCursor(cursor);
+    }
 }
 
 void SpiceView::onCursorHide()
 {
-    if (m_localCursorState == CursorOn)
+    if (m_localCursorState == CursorOn) {
         setCursor(localDefaultCursor());
-    else
+    } else {
         unsetCursor();
+    }
 }
 
 void SpiceView::sendMonitorConfig()
 {
-    if (!m_mainChannel || !m_pendingResize.isValid() || m_quitFlag)
+    if (!m_mainChannel || !m_pendingResize.isValid() || m_quitFlag) {
         return;
+    }
 
     if (!spice_main_channel_agent_test_capability(m_mainChannel, VD_AGENT_CAP_MONITORS_CONFIG)) {
         qCWarning(KRDC) << "SpiceView: guest agent does not support monitor config"
@@ -1167,8 +1206,9 @@ void SpiceView::sendMonitorConfig()
 
 void SpiceView::onMouseModeUpdate(bool serverMode)
 {
-    if (m_serverMouseMode == serverMode)
+    if (m_serverMouseMode == serverMode) {
         return;
+    }
     m_serverMouseMode = serverMode;
     m_lastMousePos = QPoint(); // reset so next event doesn't send a huge delta
     qCDebug(KRDC) << "SpiceView: mouse mode changed to" << (serverMode ? "server (relative)" : "client (absolute)");
@@ -1189,8 +1229,9 @@ void SpiceView::onMouseModeUpdate(bool serverMode)
 gboolean SpiceView::cbClipboardGrab(SpiceMainChannel * /*channel*/, guint selection, guint32 *types, guint ntypes, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD)
+    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
         return FALSE;
+    }
 
     QList<guint32> typeList;
     typeList.reserve(static_cast<int>(ntypes));
@@ -1211,17 +1252,20 @@ gboolean SpiceView::cbClipboardGrab(SpiceMainChannel * /*channel*/, guint select
 gboolean SpiceView::cbClipboardRequest(SpiceMainChannel *channel, guint selection, guint32 type, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD)
+    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
         return FALSE;
+    }
 
     const QClipboard *cb = QApplication::clipboard();
-    if (!cb)
+    if (!cb) {
         return FALSE;
+    }
 
     if (type == VD_AGENT_CLIPBOARD_UTF8_TEXT) {
         const QByteArray text = cb->text().toUtf8();
-        if (text.isEmpty())
+        if (text.isEmpty()) {
             return FALSE;
+        }
         spice_main_channel_clipboard_selection_notify(channel,
                                                       selection,
                                                       type,
@@ -1232,14 +1276,16 @@ gboolean SpiceView::cbClipboardRequest(SpiceMainChannel *channel, guint selectio
 
     if (type == VD_AGENT_CLIPBOARD_IMAGE_PNG || type == VD_AGENT_CLIPBOARD_IMAGE_BMP) {
         const QImage img = cb->image();
-        if (img.isNull())
+        if (img.isNull()) {
             return FALSE;
+        }
         QByteArray buf;
         QBuffer buffer(&buf);
         buffer.open(QIODevice::WriteOnly);
         const char *fmt = (type == VD_AGENT_CLIPBOARD_IMAGE_PNG) ? "PNG" : "BMP";
-        if (!img.save(&buffer, fmt))
+        if (!img.save(&buffer, fmt)) {
             return FALSE;
+        }
         spice_main_channel_clipboard_selection_notify(channel,
                                                       selection,
                                                       type,
@@ -1255,12 +1301,15 @@ gboolean SpiceView::cbClipboardRequest(SpiceMainChannel *channel, guint selectio
 void SpiceView::cbClipboardData(SpiceMainChannel * /*channel*/, guint selection, guint32 type, guchar *clipdata, guint size, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD)
+    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
         return;
-    if (!clipdata || size == 0)
+    }
+    if (!clipdata || size == 0) {
         return;
-    if (type != VD_AGENT_CLIPBOARD_UTF8_TEXT && type != VD_AGENT_CLIPBOARD_IMAGE_PNG && type != VD_AGENT_CLIPBOARD_IMAGE_BMP)
+    }
+    if (type != VD_AGENT_CLIPBOARD_UTF8_TEXT && type != VD_AGENT_CLIPBOARD_IMAGE_PNG && type != VD_AGENT_CLIPBOARD_IMAGE_BMP) {
         return;
+    }
 
     const QByteArray bytes(reinterpret_cast<const char *>(clipdata), static_cast<int>(size));
     QMetaObject::invokeMethod(
@@ -1275,8 +1324,9 @@ void SpiceView::cbClipboardData(SpiceMainChannel * /*channel*/, guint selection,
 void SpiceView::cbClipboardRelease(SpiceMainChannel * /*channel*/, guint selection, gpointer data)
 {
     auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD)
+    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
         return;
+    }
     QMetaObject::invokeMethod(
         self,
         [self, selection]() {
@@ -1292,8 +1342,9 @@ void SpiceView::cbClipboardRelease(SpiceMainChannel * /*channel*/, guint selecti
 // Guest has grabbed clipboard with these types — request the best available type.
 void SpiceView::onClipboardGrab(guint /*selection*/, QList<guint32> types)
 {
-    if (!m_mainChannel || m_quitFlag)
+    if (!m_mainChannel || m_quitFlag) {
         return;
+    }
 
     // Prefer PNG image, then text. BMP is a fallback if PNG isn't offered.
     if (types.contains(VD_AGENT_CLIPBOARD_IMAGE_PNG)) {
@@ -1309,15 +1360,17 @@ void SpiceView::onClipboardGrab(guint /*selection*/, QList<guint32> types)
 void SpiceView::onClipboardData(guint /*selection*/, guint32 type, QByteArray data)
 {
     QClipboard *cb = QApplication::clipboard();
-    if (!cb)
+    if (!cb) {
         return;
+    }
 
     if (type == VD_AGENT_CLIPBOARD_UTF8_TEXT) {
         cb->setText(QString::fromUtf8(data));
     } else if (type == VD_AGENT_CLIPBOARD_IMAGE_PNG || type == VD_AGENT_CLIPBOARD_IMAGE_BMP) {
         QImage img;
-        if (img.loadFromData(data))
+        if (img.loadFromData(data)) {
             cb->setImage(img);
+        }
     }
 }
 
@@ -1330,21 +1383,26 @@ void SpiceView::onClipboardRelease(guint /*selection*/)
 
 void SpiceView::handleLocalClipboardChanged(const QMimeData *data)
 {
-    if (!m_mainChannel || m_quitFlag || !data)
+    if (!m_mainChannel || m_quitFlag || !data) {
         return;
+    }
 
-    if (!spice_main_channel_agent_test_capability(m_mainChannel, VD_AGENT_CAP_CLIPBOARD_BY_DEMAND))
+    if (!spice_main_channel_agent_test_capability(m_mainChannel, VD_AGENT_CAP_CLIPBOARD_BY_DEMAND)) {
         return;
+    }
 
     // Announce all types we can provide.
     QList<guint32> types;
-    if (data->hasImage())
+    if (data->hasImage()) {
         types.append(VD_AGENT_CLIPBOARD_IMAGE_PNG);
-    if (data->hasText())
+    }
+    if (data->hasText()) {
         types.append(VD_AGENT_CLIPBOARD_UTF8_TEXT);
+    }
 
-    if (types.isEmpty())
+    if (types.isEmpty()) {
         return;
+    }
 
     spice_main_channel_clipboard_selection_grab(m_mainChannel, VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD, types.data(), static_cast<int>(types.size()));
 }

@@ -39,8 +39,9 @@ public:
     bool favorite;
     bool operator<(const RemoteDesktop &rd) const
     {
-        if (lastConnected == rd.lastConnected)
+        if (lastConnected == rd.lastConnected) {
             return url < rd.url;
+        }
         return rd.lastConnected < lastConnected; // seems backward but gets the desired result
     }
     bool operator==(const RemoteDesktop &rd) const

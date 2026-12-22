@@ -410,8 +410,9 @@ int RdpSession::logonErrorInfo(freerdp *rdp, UINT32 data, UINT32 type)
     auto dataString = QString::fromUtf8(freerdp_get_logon_error_info_data(data));
     auto typeString = QString::fromUtf8(freerdp_get_logon_error_info_type(type));
 
-    if (!rdp || !rdp->context)
+    if (!rdp || !rdp->context) {
         return -1;
+    }
 
     qCDebug(KRDC) << "Logon Error" << typeString << dataString;
     switch (type) {
@@ -484,8 +485,9 @@ void RdpSession::clientGlobalUninit()
 
 BOOL RdpSession::clientContextNew(freerdp *instance, rdpContext *context)
 {
-    if (!instance || !context)
+    if (!instance || !context) {
         return false;
+    }
 
     instance->PreConnect = preConnect;
     instance->PostConnect = postConnect;
@@ -507,8 +509,9 @@ BOOL RdpSession::clientContextNew(freerdp *instance, rdpContext *context)
 void RdpSession::clientContextFree(freerdp * /*instance*/, rdpContext *context)
 {
     auto ctx = reinterpret_cast<RdpContext *>(context);
-    if (!ctx)
+    if (!ctx) {
         return;
+    }
     ctx->session = nullptr;
 }
 
@@ -1534,12 +1537,15 @@ bool RdpSession::syncKeyState()
 
     UINT16 flags = 0;
 
-    if (m_view->isCapsLockEnabled())
+    if (m_view->isCapsLockEnabled()) {
         flags |= KBD_SYNC_CAPS_LOCK;
-    if (m_view->isNumLockEnabled())
+    }
+    if (m_view->isNumLockEnabled()) {
         flags |= KBD_SYNC_NUM_LOCK;
-    if (m_view->isScrollLockEnabled())
+    }
+    if (m_view->isScrollLockEnabled()) {
         flags |= KBD_SYNC_SCROLL_LOCK;
+    }
 
     qCDebug(KRDC) << "Sync key state: " << flags;
     return freerdp_input_send_synchronize_event(input, flags);

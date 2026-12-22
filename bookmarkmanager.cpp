@@ -134,10 +134,11 @@ void BookmarkManager::openFolderinTabs(const KBookmarkGroup &bookmarkGroup)
 QUrl BookmarkManager::currentUrl() const
 {
     RemoteView *view = m_mainWindow->currentRemoteView();
-    if (view)
+    if (view) {
         return QUrl(urlForView(view));
-    else
+    } else {
         return QUrl();
+    }
 }
 
 QString BookmarkManager::urlForView(RemoteView *view) const
