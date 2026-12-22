@@ -1268,7 +1268,7 @@ void MainWindow::updateConfiguration()
 
     if (Settings::systemTrayIcon() && !m_systemTrayIcon) {
         m_systemTrayIcon = new SystemTrayIcon(this);
-    } else if (m_systemTrayIcon) {
+    } else if (!Settings::systemTrayIcon()) {
         delete m_systemTrayIcon;
         m_systemTrayIcon = nullptr;
     }
