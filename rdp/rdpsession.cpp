@@ -541,7 +541,7 @@ int RdpSession::clientContextStart(rdpContext *context)
 
     qCDebug(KRDC) << "Starting RDP session";
 
-    auto preferences = session->m_hostSettings;
+    const auto *preferences = session->m_hostSettings;
 
     session->m_monitors.clear();
 
@@ -917,7 +917,7 @@ int RdpSession::clientContextStart(rdpContext *context)
 
 int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *session)
 {
-    auto preferences = session->m_hostSettings;
+    const auto *preferences = session->m_hostSettings;
     const qreal outputScale = session->outputScale();
 
     if (session->m_size.width() < 1 || session->m_size.height() < 1) {
