@@ -267,6 +267,43 @@ void VncClientThread::updatefbPartial(int x, int y, int w, int h)
     }
 }
 
+static QImage::Format imageFormat(VncClientThread::ColorDepth colorDepth)
+{
+    switch (colorDepth) {
+    case VncClientThread::bpp8:
+        return QImage::Format_Indexed8;
+    case VncClientThread::bpp16:
+        return QImage::Format_RGB16;
+    case VncClientThread::bpp32:
+    default:
+        return QImage::Format_RGB32;
+    }
+}
+
+// Copy a region of a frame buffer with the image's size and format, and rows without padding.
+static void copyRegion(const uint8_t *frameBuffer, QImage &image, const QRegion &region)
+{
+    const int width = image.width();
+    const int bpp = image.depth() / 8;
+    const int srcStride = width * bpp;
+    const int dstStride = image.bytesPerLine();
+    uchar *dstBase = image.bits();
+    for (const QRect &r : region) {
+        if (r.width() == width && srcStride == dstStride) {
+            std::memcpy(dstBase + static_cast<qsizetype>(r.y()) * dstStride,
+                        frameBuffer + static_cast<qsizetype>(r.y()) * srcStride,
+                        static_cast<std::size_t>(r.height()) * srcStride);
+        } else {
+            const std::size_t rowBytes = static_cast<std::size_t>(r.width()) * bpp;
+            for (int y = r.y(); y <= r.bottom(); ++y) {
+                std::memcpy(dstBase + static_cast<qsizetype>(y) * dstStride + static_cast<qsizetype>(r.x()) * bpp,
+                            frameBuffer + static_cast<qsizetype>(y) * srcStride + static_cast<qsizetype>(r.x()) * bpp,
+                            rowBytes);
+            }
+        }
+    }
+}
+
 void VncClientThread::updatefbFinished()
 {
     QRegion dirty = std::exchange(m_frameDirtyRegion, QRegion());
@@ -282,24 +319,7 @@ void VncClientThread::updatefbFinished()
         return;
     }
 
-    QImage::Format format;
-    int bpp;
-    switch (colorDepth()) {
-    case bpp8:
-        format = QImage::Format_Indexed8;
-        bpp = 1;
-        break;
-    case bpp16:
-        format = QImage::Format_RGB16;
-        bpp = 2;
-        break;
-    case bpp32:
-    default:
-        format = QImage::Format_RGB32;
-        bpp = 4;
-        break;
-    }
-
+    const QImage::Format format = imageFormat(colorDepth());
     const QRect bounds(0, 0, width, height);
     dirty &= bounds;
 
@@ -322,24 +342,7 @@ void VncClientThread::updatefbFinished()
             return;
         }
 
-        const int srcStride = width * bpp;
-        const int dstStride = m_image.bytesPerLine();
-        uchar *dstBase = m_image.bits();
-        const uint8_t *srcBase = cl->frameBuffer;
-        for (const QRect &r : dirty) {
-            if (r.width() == width && srcStride == dstStride) {
-                std::memcpy(dstBase + static_cast<qsizetype>(r.y()) * dstStride,
-                            srcBase + static_cast<qsizetype>(r.y()) * srcStride,
-                            static_cast<std::size_t>(r.height()) * srcStride);
-            } else {
-                const std::size_t rowBytes = static_cast<std::size_t>(r.width()) * bpp;
-                for (int y = r.y(); y <= r.bottom(); ++y) {
-                    std::memcpy(dstBase + static_cast<qsizetype>(y) * dstStride + static_cast<qsizetype>(r.x()) * bpp,
-                                srcBase + static_cast<qsizetype>(y) * srcStride + static_cast<qsizetype>(r.x()) * bpp,
-                                rowBytes);
-                }
-            }
-        }
+        copyRegion(cl->frameBuffer, m_image, dirty);
 
         if (!resized) {
             m_dirtyRegion += dirty;
