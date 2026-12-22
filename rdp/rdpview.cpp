@@ -1245,7 +1245,7 @@ bool RdpView::hasInputFocus() const
     if (RemoteView::hasInputFocus()) {
         return true;
     }
-    QWidget *activeWindow = QApplication::activeWindow();
+    const QWidget *activeWindow = QApplication::activeWindow();
     return activeWindow && m_monitorWindows.contains(activeWindow);
 }
 

@@ -19,7 +19,7 @@ RemoteViewFactory::ConnectionFile RemoteViewFactory::loadConnectionFile(const QU
 }
 
 bool RemoteViewFactory::importFileSettings(const QHash<QString, QString> & /*settings*/,
-                                           KConfigGroup /*configGroup*/,
+                                           KConfigGroup /*configGroup*/, // NOLINT(performance-unnecessary-value-param): overrides write to their copy
                                            QWidget * /*parent*/,
                                            bool /*previouslyAccepted*/) const
 {

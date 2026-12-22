@@ -329,6 +329,7 @@ void SshTunnelThread::run()
             qCDebug(KRDC) << "Error polling tunnel sockets";
             break;
         }
+        // cppcheck-suppress knownConditionTrueFalse ; the destructor sets it from the GUI thread
         if (m_stop_thread) {
             break;
         }
