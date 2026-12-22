@@ -29,6 +29,7 @@ FakeVncServer::FakeVncServer()
 FakeVncServer::FakeVncServer(const Options &options)
     : m_desktopName(options.desktopName)
     , m_qemuExtendedKeys(options.qemuExtendedKeys)
+    , m_password(options.password)
     , m_framebuffer(static_cast<std::size_t>(FramebufferWidth) * static_cast<std::size_t>(FramebufferHeight) * 4, 0)
 {
     static std::once_flag once;
@@ -62,6 +63,10 @@ FakeVncServer::FakeVncServer(const Options &options)
 #ifdef LIBVNCSERVER_HAVE_LIBZ
     m_screen->setXCutTextUTF8 = onCutTextUtf8;
 #endif
+    if (!m_password.isEmpty()) {
+        m_screen->authPasswdData = static_cast<void *>(m_passwordList);
+        m_screen->passwordCheck = rfbCheckPasswordByList;
+    }
     rfbInitServer(m_screen);
 
     if (!listen(QHostAddress::LocalHost)) {

@@ -7,10 +7,12 @@
 #include "fakevncserver.h"
 #include "hostsettings.h"
 #include "remoteviewfactory.h"
+#include "settings.h"
 
 #include <KConfig>
 #include <KConfigGroup>
 #include <KMainWindow>
+#include <KPasswordDialog>
 #include <KPluginFactory>
 #include <KPluginMetaData>
 
@@ -27,6 +29,7 @@
 #include <QWheelEvent>
 #include <qpa/qwindowsysteminterface.h>
 
+#include <algorithm>
 #include <chrono>
 #include <functional>
 #include <memory>
@@ -93,6 +96,8 @@ private Q_SLOTS:
     void initTestCase();
     void cleanup();
 
+    void rejectedPasswordAsksAgain();
+    void cancelPassword();
     void shortPortExpansion_data();
     void shortPortExpansion();
     void keyboardEvents_data();
@@ -109,6 +114,8 @@ private Q_SLOTS:
     void liveQualityUpdate();
 
 private:
+    bool startWithWrongPassword();
+    KPasswordDialog *waitForPasswordDialog();
     bool connectView(const FakeVncServer::Options &options = {}, const std::function<void(KConfigGroup &)> &configure = {});
     QString receivedKeyEvents();
     bool flushPointerEvents();
@@ -124,6 +131,7 @@ void VncTest::initTestCase()
     const auto result = KPluginFactory::instantiatePlugin<RemoteViewFactory>(KPluginMetaData(QStringLiteral(VNC_PLUGIN_FILE)), this);
     QVERIFY2(result, qPrintable(result.errorText));
     m_factory = result.plugin;
+    Settings::setWalletSupport(false); // Never use the keychain
 }
 
 void VncTest::cleanup()
@@ -167,6 +175,64 @@ bool VncTest::connectView(const FakeVncServer::Options &options, const std::func
     QFocusEvent focusIn(QEvent::FocusIn);
     QCoreApplication::sendEvent(m_view.get(), &focusIn);
     return true;
+}
+
+bool VncTest::startWithWrongPassword()
+{
+    m_server = std::make_unique<FakeVncServer>(FakeVncServer::Options{.password = QByteArrayLiteral("secret")});
+    const QUrl url(QStringLiteral("vnc://:wrong@127.0.0.1:%1").arg(m_server->serverPort()));
+    m_view.reset(m_factory->createView(nullptr, url, m_config.group(QStringLiteral("host"))));
+    return m_view->start();
+}
+
+KPasswordDialog *VncTest::waitForPasswordDialog()
+{
+    KPasswordDialog *visible = nullptr;
+    const auto finished = [this, &visible] {
+        const auto dialogs = m_view->findChildren<KPasswordDialog *>();
+        const auto it = std::ranges::find_if(dialogs, &QWidget::isVisible);
+        visible = it == dialogs.end() ? nullptr : *it;
+        return visible || m_view->isQuitting();
+    };
+    return QTest::qWaitFor(finished, Timeout) ? visible : nullptr;
+}
+
+void VncTest::rejectedPasswordAsksAgain()
+{
+    QVERIFY(startWithWrongPassword());
+    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+
+    for (const QString &password : {QStringLiteral("typo"), QStringLiteral("secret")}) {
+        KPasswordDialog *dialog = waitForPasswordDialog();
+        QVERIFY(dialog);
+        dialog->setPassword(password);
+        dialog->accept();
+    }
+
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->status() == RemoteView::Connected || m_view->isQuitting(), Timeout);
+    QCOMPARE(m_view->status(), RemoteView::Connected);
+    QCOMPARE(errors.size(), 0);
+}
+
+void VncTest::cancelPassword()
+{
+    QVERIFY(startWithWrongPassword());
+    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+
+    KPasswordDialog *dialog = waitForPasswordDialog();
+    QVERIFY(dialog);
+    const int connections = m_server->connectionCount();
+    dialog->reject();
+
+    QVERIFY(m_view->isQuitting());
+    QVERIFY(m_view->canceledByUser()); // or the tab offers to connect again
+    QVERIFY(QTest::qWaitFor(
+        [this] {
+            return !m_server->hasClient();
+        },
+        Timeout));
+    QCOMPARE(m_server->connectionCount(), connections);
+    QCOMPARE(errors.size(), 0);
 }
 
 // Ends the input with a synthetic F12 so we know when the server has received every prior key

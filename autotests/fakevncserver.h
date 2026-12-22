@@ -28,6 +28,8 @@ public:
     struct Options {
         QByteArray desktopName = QByteArrayLiteral("FakeVNC");
         bool qemuExtendedKeys = false;
+        /** Asks for a password (at most 8 characters) unless empty. */
+        QByteArray password;
     };
 
     struct PointerEvent {
@@ -80,6 +82,8 @@ private:
 
     const QByteArray m_desktopName;
     const bool m_qemuExtendedKeys;
+    QByteArray m_password;
+    char *m_passwordList[2] = {m_password.data(), nullptr};
     std::vector<char> m_framebuffer;
     rfbScreenInfoPtr m_screen = nullptr;
     rfbClientPtr m_client = nullptr;
