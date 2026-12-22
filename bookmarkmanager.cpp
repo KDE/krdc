@@ -14,6 +14,8 @@
 
 #include <QStandardPaths>
 
+#include <ranges>
+
 BookmarkContextMenu::BookmarkContextMenu(const KBookmark &bookmark, KBookmarkManager *manager, KBookmarkOwner *owner, QWidget *parent)
     : KBookmarkContextMenu(bookmark, manager, owner, parent)
 {
@@ -273,8 +275,9 @@ const QStringList BookmarkManager::findBookmarkAddresses(const KBookmarkGroup &g
 
 void BookmarkManager::removeByUrl(KBookmarkManager *manager, const QString &url, bool ignoreHistory, const QString &updateTitle)
 {
+    // Last first: an address is a position, so a deletion changes the addresses that follow it.
     const QStringList addresses = findBookmarkAddresses(manager->root(), url);
-    for (const QString &address : addresses) {
+    for (const QString &address : addresses | std::views::reverse) {
         KBookmark bm = manager->findByAddress(address);
         if (ignoreHistory && bm.parentGroup().metaDataItem(QStringLiteral("krdc-history")) == QLatin1String("historyfolder")) {
             if (!updateTitle.isEmpty()) {
