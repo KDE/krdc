@@ -653,16 +653,8 @@ void VncClientThread::shutdownWrite()
     }
 }
 
-void VncClientThread::run()
+bool VncClientThread::clientCreateWithRetries()
 {
-#ifdef SIGPIPE
-    // Block SIGPIPE on this thread so libvncclient's write() returns EPIPE instead of killing KRDC.
-    sigset_t sigpipe;
-    sigemptyset(&sigpipe);
-    sigaddset(&sigpipe, SIGPIPE);
-    pthread_sigmask(SIG_BLOCK, &sigpipe, nullptr);
-#endif
-
     while (!isInterruptionRequested()) { // try to connect as long as the server allows
         m_credentialsCanceled = false;
         {
@@ -671,7 +663,6 @@ void VncClientThread::run()
         }
 
         if (clientCreate()) {
-            // The initial connection attempt worked!
             break;
         }
 
@@ -684,13 +675,64 @@ void VncClientThread::run()
                 continue;
             }
         }
-
-        // The initial connection attempt failed, and not because of a
-        // password problem. Bail out.
-        return;
+        return false;
     }
     if (isInterruptionRequested()) {
         clientDestroy();
+        return false;
+    }
+    return true;
+}
+
+bool VncClientThread::sendQueuedEvents()
+{
+    std::unique_lock locker(m_mutex);
+    while (!m_eventQueue.empty() && !isInterruptionRequested()) {
+        std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
+        m_eventQueue.pop_front();
+        locker.unlock();
+        const bool ok = clientEvent->fire(cl);
+        locker.lock();
+        if (!ok) {
+            qCritical(KRDC) << "Failed to send VNC client event";
+            return false;
+        }
+    }
+    return true;
+}
+
+void VncClientThread::flushKeyReleases()
+{
+    pollfd writable = {cl->sock, POLLOUT, 0};
+    std::unique_lock locker(m_mutex);
+    while (!m_eventQueue.empty()) {
+        std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
+        m_eventQueue.pop_front();
+        if (!clientEvent->flushOnStop()) {
+            continue;
+        }
+        locker.unlock();
+        if (poll(&writable, 1, 0) <= 0 || !(writable.revents & POLLOUT) || (writable.revents & (POLLERR | POLLHUP))) {
+            break;
+        }
+        if (!clientEvent->fire(cl)) {
+            break;
+        }
+        locker.lock();
+    }
+}
+
+void VncClientThread::run()
+{
+#ifdef SIGPIPE
+    // Block SIGPIPE on this thread so libvncclient's write() returns EPIPE instead of killing KRDC.
+    sigset_t sigpipe;
+    sigemptyset(&sigpipe);
+    sigaddset(&sigpipe, SIGPIPE);
+    pthread_sigmask(SIG_BLOCK, &sigpipe, nullptr);
+#endif
+
+    if (!clientCreateWithRetries()) {
         return;
     }
 
@@ -711,44 +753,14 @@ void VncClientThread::run()
             writeFailed = true;
             break;
         }
-
-        std::unique_lock locker(m_mutex);
-        while (!m_eventQueue.empty() && !isInterruptionRequested()) {
-            std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
-            m_eventQueue.pop_front();
-            locker.unlock();
-            const bool ok = clientEvent->fire(cl);
-            locker.lock();
-            if (!ok) {
-                qCritical(KRDC) << "Failed to send VNC client event";
-                writeFailed = true;
-                break;
-            }
-        }
-        if (writeFailed) {
+        if (!sendQueuedEvents()) {
+            writeFailed = true;
             break;
         }
     }
 
-    // Flush queued key releases before closing a healthy connection, without blocking if the socket cannot write.
     if (isInterruptionRequested() && !writeFailed && cl && cl->sock >= 0) {
-        pollfd writable = {cl->sock, POLLOUT, 0};
-        std::unique_lock locker(m_mutex);
-        while (!m_eventQueue.empty()) {
-            std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
-            m_eventQueue.pop_front();
-            if (!clientEvent->flushOnStop()) {
-                continue;
-            }
-            locker.unlock();
-            if (poll(&writable, 1, 0) <= 0 || !(writable.revents & POLLOUT) || (writable.revents & (POLLERR | POLLHUP))) {
-                break;
-            }
-            if (!clientEvent->fire(cl)) {
-                break;
-            }
-            locker.lock();
-        }
+        flushKeyReleases();
     }
 
     clientDestroy();

@@ -264,6 +264,12 @@ private:
 
     // Initialise the VNC client library object.
     bool clientCreate();
+    // Run clientCreate(), again after each wrong password; returns false if it failed or was stopped.
+    bool clientCreateWithRetries();
+    // Send the events queued by the GUI thread; returns false if one could not be sent.
+    bool sendQueuedEvents();
+    // Flush queued key releases before closing a healthy connection, without blocking if the socket cannot write.
+    void flushKeyReleases();
 
     // Open the TCP connection to the server; returns the socket, or -1 after reporting why it failed.
     int connectToServer(int timeoutSeconds);
