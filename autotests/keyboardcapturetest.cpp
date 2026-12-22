@@ -4,7 +4,7 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "hostpreferences.h"
+#include "hostsettings.h"
 #include "remoteview.h"
 #include "settings.h"
 
@@ -80,23 +80,6 @@ static bool sendShortcutOverride(RemoteView &view, Qt::Key key, Qt::KeyboardModi
     return event.isAccepted();
 }
 
-class StubHostPreferences : public HostPreferences
-{
-    Q_OBJECT
-
-public:
-    explicit StubHostPreferences(const KConfigGroup &group)
-        : HostPreferences(group, nullptr)
-    {
-    }
-
-protected:
-    QWidget *createProtocolSpecificConfigPage(QWidget *) override
-    {
-        return nullptr;
-    }
-};
-
 class RecordingView : public RemoteView
 {
     Q_OBJECT
@@ -107,9 +90,9 @@ public:
         setStatus(Connected);
     }
 
-    HostPreferences *hostPreferences() override
+    HostSettings *hostSettings() override
     {
-        return &m_prefs;
+        return &m_settings;
     }
 
     QStringList events;
@@ -144,7 +127,7 @@ protected:
 
 private:
     KConfig m_config{QString(), KConfig::SimpleConfig};
-    StubHostPreferences m_prefs{m_config.group(QStringLiteral("host"))};
+    HostSettings m_settings{m_config.group(QStringLiteral("host"))};
 };
 
 class KeyboardCaptureTest : public QObject

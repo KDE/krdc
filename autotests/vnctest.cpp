@@ -5,7 +5,7 @@
 */
 
 #include "fakevncserver.h"
-#include "hostpreferences.h"
+#include "hostsettings.h"
 #include "remoteviewfactory.h"
 
 #include <KConfig>
@@ -331,7 +331,7 @@ void VncTest::wheelScrolling()
     sendWheel(m_view.get(), pos, QPoint(-120, 0));
 
     // Host scroll_multiplier repeats each tick after live configuration update
-    m_view->hostPreferences()->configGroup().writeEntry("scroll_multiplier", 3);
+    m_view->hostSettings()->configGroup().writeEntry("scroll_multiplier", 3);
     m_view->updateConfiguration();
     sendWheel(m_view.get(), pos, QPoint(0, 120));
 
@@ -456,7 +456,7 @@ void VncTest::liveQualityUpdate()
     }));
 
     const int encodingsBefore = m_server->setEncodingsCount();
-    KConfigGroup group = m_view->hostPreferences()->configGroup();
+    KConfigGroup group = m_view->hostSettings()->configGroup();
     group.writeEntry("quality", QualityCustom);
     group.writeEntry("compressLevel", 2);
     group.writeEntry("enableJpeg", false);
