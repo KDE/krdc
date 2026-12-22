@@ -9,7 +9,12 @@
 #ifndef FLOATINGTOOLBAR_H
 #define FLOATINGTOOLBAR_H
 
+#include <QPixmap>
+#include <QPointer>
 #include <QToolBar>
+
+class EdgeGlow;
+class QTimer;
 
 /**
  * @short A toolbar widget that slides in from a side.
@@ -59,9 +64,40 @@ protected:
     void wheelEvent(QWheelEvent *e) override;
 
 private:
-    bool windowEvent(QEvent *e);
+    enum AnimState {
+        Hiding,
+        Showing,
+        Still,
+    };
 
-    class FloatingToolBarPrivate *d;
+    bool windowEvent(QEvent *e);
+    // rebuild contents and reposition then widget
+    void buildToolBar();
+    void reposition();
+    // compute the visible and hidden positions along current side
+    QPoint getInnerPoint() const;
+    QPoint getOuterPoint() const;
+    // how far @p pos, in the anchor widget, is from the edge along the toolbar
+    int distanceFromEdge(const QPoint &pos) const;
+    void updateGlow(int distance);
+
+    QWidget *m_anchorWidget = nullptr;
+    Side m_anchorSide = Left;
+    QWidget *m_offsetPlaceHolder;
+    QPointer<EdgeGlow> m_glow;
+
+    QTimer *m_animTimer = nullptr;
+    QTimer *m_autoHideTimer = nullptr;
+    QTimer *m_revealTimer = nullptr;
+    QPoint m_currentPosition;
+    QPoint m_endPosition;
+    AnimState m_animState = Still;
+    bool m_toDelete = false;
+    bool m_visible = false;
+    bool m_sticky = false;
+    qreal m_opacity;
+
+    QPixmap m_backgroundPixmap;
 
 private Q_SLOTS:
     void animate();
