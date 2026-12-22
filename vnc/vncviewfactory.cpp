@@ -11,13 +11,8 @@
 
 K_PLUGIN_CLASS_WITH_JSON(VncViewFactory, "krdc_vnc.json")
 
-VncViewFactory::VncViewFactory(QObject *parent, const QVariantList &args)
+VncViewFactory::VncViewFactory(QObject *parent, const QVariantList & /*args*/)
     : RemoteViewFactory(parent)
-{
-    Q_UNUSED(args);
-}
-
-VncViewFactory::~VncViewFactory()
 {
 }
 

@@ -599,7 +599,7 @@ void MainWindow::setupActions()
 
 void MainWindow::loadAllPlugins()
 {
-    const QVector<KPluginMetaData> offers = KPluginMetaData::findPlugins(QStringLiteral("krdc"));
+    const QList<KPluginMetaData> offers = KPluginMetaData::findPlugins(QStringLiteral("krdc"));
     const KConfigGroup conf = KSharedConfig::openConfig()->group(QStringLiteral("Plugins"));
 
     m_remoteViewFactories.clear();

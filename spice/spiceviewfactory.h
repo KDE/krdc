@@ -22,8 +22,6 @@ class SpiceViewFactory : public RemoteViewFactory
 public:
     explicit SpiceViewFactory(QObject *parent, const QVariantList &args);
 
-    ~SpiceViewFactory() override;
-
     bool supportsUrl(const QUrl &url) const override;
 
     ConnectionFile loadConnectionFile(const QUrl &url) const override;

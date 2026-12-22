@@ -19,8 +19,6 @@ class RdpViewFactory : public RemoteViewFactory
 public:
     explicit RdpViewFactory(QObject *parent, const QVariantList &args);
 
-    ~RdpViewFactory() override;
-
     bool supportsUrl(const QUrl &url) const override;
 
     ConnectionFile loadConnectionFile(const QUrl &url) const override;

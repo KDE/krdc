@@ -33,13 +33,8 @@ private:
 
 K_PLUGIN_CLASS_WITH_JSON(TestViewFactory, "krdc_test.json")
 
-TestViewFactory::TestViewFactory(QObject *parent, const QVariantList &args)
+TestViewFactory::TestViewFactory(QObject *parent, const QVariantList & /*args*/)
     : RemoteViewFactory(parent)
-{
-    Q_UNUSED(args);
-}
-
-TestViewFactory::~TestViewFactory()
 {
 }
 

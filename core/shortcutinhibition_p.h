@@ -11,9 +11,7 @@ class QWindow;
 class ShortcutInhibition
 {
 public:
-    virtual ~ShortcutInhibition()
-    {
-    }
+    virtual ~ShortcutInhibition() = default;
     virtual void enableInhibition() = 0;
     virtual void disableInhibition() = 0;
     virtual bool shortcutsAreInhibited() const = 0;

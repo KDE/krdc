@@ -35,10 +35,6 @@ SpicePreferences::SpicePreferences(QObject *parent)
     addConfig(Settings::self(), widget());
 }
 
-SpicePreferences::~SpicePreferences()
-{
-}
-
 void SpicePreferences::load()
 {
     KCModule::load();

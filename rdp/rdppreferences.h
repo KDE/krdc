@@ -17,7 +17,6 @@ class RdpPreferences : public KCModule
 
 public:
     explicit RdpPreferences(QObject *parent);
-    ~RdpPreferences() override;
 
     void save() override;
     void load() override;

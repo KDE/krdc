@@ -23,7 +23,6 @@ class RdpMonitorView : public QWidget
 
 public:
     RdpMonitorView(RdpSession *session, const QRect &remoteRect, QWidget *parent = nullptr);
-    ~RdpMonitorView() override = default;
 
     void showLocalCursor(bool show);
     void setRemoteCursor(const QCursor &cursor);

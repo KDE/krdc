@@ -17,7 +17,6 @@ class SpicePreferences : public KCModule
 
 public:
     explicit SpicePreferences(QObject *parent);
-    ~SpicePreferences() override;
 
     void save() override;
     void load() override;

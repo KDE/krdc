@@ -42,10 +42,8 @@ BOOL RdpGraphics::onPointerNew(rdpContext *context, rdpPointer *pointer)
     return true;
 }
 
-void RdpGraphics::onPointerFree(rdpContext *context, rdpPointer *pointer)
+void RdpGraphics::onPointerFree(rdpContext * /*context*/, rdpPointer *pointer)
 {
-    Q_UNUSED(context);
-
     auto ptx = reinterpret_cast<krdcPointer *>(pointer);
     WINPR_ASSERT(ptx);
 
@@ -121,8 +119,4 @@ RdpGraphics::RdpGraphics(rdpGraphics *graphics)
     pointer.SetDefault = onPointerSetDefault;
     pointer.SetPosition = onPointerSetPosition;
     graphics_register_pointer(graphics, &pointer);
-}
-
-RdpGraphics::~RdpGraphics()
-{
 }

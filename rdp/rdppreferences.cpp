@@ -46,10 +46,6 @@ RdpPreferences::RdpPreferences(QObject *parent)
     addConfig(Settings::self(), widget());
 }
 
-RdpPreferences::~RdpPreferences()
-{
-}
-
 void RdpPreferences::load()
 {
     KCModule::load();

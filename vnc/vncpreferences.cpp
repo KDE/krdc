@@ -33,10 +33,6 @@ VncPreferences::VncPreferences(QObject *parent)
     addConfig(Settings::self(), widget());
 }
 
-VncPreferences::~VncPreferences()
-{
-}
-
 void VncPreferences::load()
 {
     m_form.runWhileSyncing([this]() {

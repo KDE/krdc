@@ -11,21 +11,17 @@ RemoteViewFactory::RemoteViewFactory(QObject *parent)
 {
 }
 
-RemoteViewFactory::~RemoteViewFactory()
-{
-}
+RemoteViewFactory::~RemoteViewFactory() = default;
 
-RemoteViewFactory::ConnectionFile RemoteViewFactory::loadConnectionFile(const QUrl &url) const
+RemoteViewFactory::ConnectionFile RemoteViewFactory::loadConnectionFile(const QUrl & /*url*/) const
 {
-    Q_UNUSED(url);
     return {};
 }
 
-bool RemoteViewFactory::importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const
+bool RemoteViewFactory::importFileSettings(const QHash<QString, QString> & /*settings*/,
+                                           KConfigGroup /*configGroup*/,
+                                           QWidget * /*parent*/,
+                                           bool /*previouslyAccepted*/) const
 {
-    Q_UNUSED(settings);
-    Q_UNUSED(configGroup);
-    Q_UNUSED(parent);
-    Q_UNUSED(previouslyAccepted);
     return true;
 }

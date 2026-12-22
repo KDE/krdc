@@ -18,8 +18,6 @@ class TestViewFactory : public RemoteViewFactory
 public:
     explicit TestViewFactory(QObject *parent, const QVariantList &args);
 
-    ~TestViewFactory() override;
-
     bool supportsUrl(const QUrl &url) const override;
 
     RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;

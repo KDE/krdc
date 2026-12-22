@@ -14,11 +14,11 @@
 
 #include <QHash>
 #include <QImage>
+#include <QList>
 #include <QObject>
 #include <QPointer>
 #include <QRect>
 #include <QSize>
-#include <QVector>
 
 #include <freerdp/client/cliprdr.h>
 #include <freerdp/client/disp.h>
@@ -192,7 +192,7 @@ public:
     Q_SIGNAL void cursorChanged(const QCursor cursor);
     Q_SIGNAL void cursorPositionChanged(QPoint position);
 
-    const QVector<MonitorGeometry> &monitors() const
+    const QList<MonitorGeometry> &monitors() const
     {
         return m_monitors;
     }
@@ -310,6 +310,6 @@ private:
 
     // Owned by the view, so only for the GUI thread too.
     RdpHostSettings *m_hostSettings = nullptr;
-    QVector<MonitorGeometry> m_monitors;
+    QList<MonitorGeometry> m_monitors;
     QHash<QString, qreal> m_outputScaleFactors;
 };

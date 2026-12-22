@@ -51,10 +51,6 @@ HostPreferencesList::HostPreferencesList(QWidget *parent, MainWindow *mainWindow
     readConfig();
 }
 
-HostPreferencesList::~HostPreferencesList()
-{
-}
-
 void HostPreferencesList::readConfig()
 {
     QStringList urls = m_hostPrefsConfig.groupList();

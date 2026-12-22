@@ -263,10 +263,8 @@ QString decodeHtmlClipboardFormat(const BYTE *data, UINT32 size)
 // synthesizers are only compiled in when WINPR_UTILS_IMAGE_DIBv5 is defined,
 // so register Qt-backed ones; ClipboardRegisterSynthesizer overwrites an
 // existing entry, which keeps this deterministic for any libwinpr build.
-void *synthesizeDibFromDibV5(wClipboard *clipboard, UINT32 formatId, const void *data, UINT32 *pSize)
+void *synthesizeDibFromDibV5(wClipboard * /*clipboard*/, UINT32 /*formatId*/, const void *data, UINT32 *pSize)
 {
-    Q_UNUSED(clipboard);
-    Q_UNUSED(formatId);
     if (!data || !pSize)
         return nullptr;
 
@@ -286,10 +284,8 @@ void *synthesizeDibFromDibV5(wClipboard *clipboard, UINT32 formatId, const void 
     return result;
 }
 
-void *synthesizePngFromDibV5(wClipboard *clipboard, UINT32 formatId, const void *data, UINT32 *pSize)
+void *synthesizePngFromDibV5(wClipboard * /*clipboard*/, UINT32 /*formatId*/, const void *data, UINT32 *pSize)
 {
-    Q_UNUSED(clipboard);
-    Q_UNUSED(formatId);
     if (!data || !pSize)
         return nullptr;
 

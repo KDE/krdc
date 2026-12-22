@@ -17,7 +17,6 @@ class VncPreferences : public KCModule
 
 public:
     explicit VncPreferences(QObject *parent);
-    ~VncPreferences() override;
 
     void save() override;
     void load() override;

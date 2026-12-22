@@ -143,7 +143,7 @@ private:
     void restoreMonitorWindowsIfNeeded();
     void showMonitorWindowFullScreen(QWidget *window);
     QRect primaryMonitorRect() const;
-    QVector<QWidget *> m_monitorWindows;
+    QList<QWidget *> m_monitorWindows;
     QHash<QWidget *, QPointer<QScreen>> m_monitorScreens;
     QPointer<QScreen> m_primaryScreen;
     QRect m_fullscreenMonitorRect;

@@ -103,13 +103,8 @@ static bool parseAddress(const QString &text, QString *host, int *port)
     return ok && *port > 0 && *port <= MaxPort;
 }
 
-RdpViewFactory::RdpViewFactory(QObject *parent, const QVariantList &args)
+RdpViewFactory::RdpViewFactory(QObject *parent, const QVariantList & /*args*/)
     : RemoteViewFactory(parent)
-{
-    Q_UNUSED(args);
-}
-
-RdpViewFactory::~RdpViewFactory()
 {
 }
 
@@ -164,10 +159,8 @@ RemoteViewFactory::ConnectionFile RdpViewFactory::loadConnectionFile(const QUrl 
     return {loadedUrl, std::move(entries)};
 }
 
-bool RdpViewFactory::importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const
+bool RdpViewFactory::importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool /*previouslyAccepted*/) const
 {
-    Q_UNUSED(previouslyAccepted);
-
     // Any file can name any host, so a file must not change a host the user already has settings for.
     if (configGroup.exists()) {
         return true;

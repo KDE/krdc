@@ -605,17 +605,15 @@ void RemoteView::setZoomFactor(qreal factor)
     }
 }
 
-void RemoteView::switchFullscreen(bool on)
+void RemoteView::switchFullscreen(bool /*on*/)
 {
-    Q_UNUSED(on);
     // The view may move to another window, so grab again
     setKeyboardGrabbed(false);
     updateKeyboardGrab();
 }
 
-void RemoteView::setFullscreenMinimized(bool minimized)
+void RemoteView::setFullscreenMinimized(bool /*minimized*/)
 {
-    Q_UNUSED(minimized);
 }
 
 void RemoteView::scaleResize(int, int)

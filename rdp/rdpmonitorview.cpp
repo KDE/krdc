@@ -141,10 +141,8 @@ void RdpMonitorView::focusOutEvent(QFocusEvent *event)
     QWidget::focusOutEvent(event);
 }
 
-void RdpMonitorView::onRectangleUpdated(const QRect &remoteUpdate, const QSize &remoteSize)
+void RdpMonitorView::onRectangleUpdated(const QRect &remoteUpdate, const QSize & /*remoteSize*/)
 {
-    Q_UNUSED(remoteSize);
-
     const QRect intersect = remoteUpdate.intersected(m_remoteRect);
     if (intersect.isEmpty()) {
         return;

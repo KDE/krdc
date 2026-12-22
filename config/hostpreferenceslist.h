@@ -23,7 +23,6 @@ class HostPreferencesList : public QWidget
 
 public:
     HostPreferencesList(QWidget *parent, MainWindow *mainWindow, KConfigGroup hostPrefsConfig);
-    ~HostPreferencesList() override;
 
 private Q_SLOTS:
     void readConfig();

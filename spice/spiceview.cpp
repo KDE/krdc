@@ -1337,7 +1337,7 @@ void SpiceView::handleLocalClipboardChanged(const QMimeData *data)
         return;
 
     // Announce all types we can provide.
-    QVector<guint32> types;
+    QList<guint32> types;
     if (data->hasImage())
         types.append(VD_AGENT_CLIPBOARD_IMAGE_PNG);
     if (data->hasText())

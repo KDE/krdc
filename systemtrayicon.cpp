@@ -37,7 +37,3 @@ void SystemTrayIcon::checkActivatedWindow(bool active)
         associatedWindow()->setWindowState(Qt::WindowFullScreen);
     }
 }
-
-SystemTrayIcon::~SystemTrayIcon()
-{
-}

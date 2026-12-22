@@ -55,7 +55,6 @@ class RemoteDesktopsModel : public QAbstractTableModel
 
 public:
     explicit RemoteDesktopsModel(QObject *parent, BookmarkStore *store);
-    ~RemoteDesktopsModel() override;
 
     enum DisplayItems {
         Favorite,

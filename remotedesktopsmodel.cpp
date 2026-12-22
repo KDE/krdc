@@ -39,10 +39,6 @@ RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
 #endif
 }
 
-RemoteDesktopsModel::~RemoteDesktopsModel()
-{
-}
-
 int RemoteDesktopsModel::columnCount(const QModelIndex &) const
 {
     return 6; // same as count of RemoteDesktopsModel::DisplayItems enum

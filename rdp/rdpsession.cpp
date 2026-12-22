@@ -431,39 +431,29 @@ int RdpSession::logonErrorInfo(freerdp *rdp, UINT32 data, UINT32 type)
     }
 }
 
-BOOL RdpSession::presentGatewayMessage(freerdp *instance, UINT32 type, BOOL isDisplayMandatory, BOOL isConsentMandatory, size_t length, const WCHAR *message)
+BOOL RdpSession::presentGatewayMessage(freerdp * /*instance*/,
+                                       UINT32 /*type*/,
+                                       BOOL /*isDisplayMandatory*/,
+                                       BOOL /*isConsentMandatory*/,
+                                       size_t /*length*/,
+                                       const WCHAR * /*message*/)
 {
-    Q_UNUSED(instance);
-    Q_UNUSED(type);
-    Q_UNUSED(isDisplayMandatory);
-    Q_UNUSED(isConsentMandatory);
-    Q_UNUSED(length);
-    Q_UNUSED(message);
     // TODO: Implement
     // TODO: run on UI thread
     // TODO: Block, wait for result
     return false;
 }
 
-BOOL RdpSession::chooseSmartcard(freerdp *instance, SmartcardCertInfo **cert_list, DWORD count, DWORD *choice, BOOL gateway)
+BOOL RdpSession::chooseSmartcard(freerdp * /*instance*/, SmartcardCertInfo ** /*cert_list*/, DWORD /*count*/, DWORD * /*choice*/, BOOL /*gateway*/)
 {
-    Q_UNUSED(instance);
-    Q_UNUSED(cert_list);
-    Q_UNUSED(count);
-    Q_UNUSED(choice);
-    Q_UNUSED(gateway);
     // TODO: Implement
     // TODO: Move this to UI thread
     // TODO: Block for result as this might be just a informative message
     return false;
 }
 
-SSIZE_T RdpSession::retryDialog(freerdp *instance, const char *what, size_t current, void *userarg)
+SSIZE_T RdpSession::retryDialog(freerdp * /*instance*/, const char * /*what*/, size_t /*current*/, void * /*userarg*/)
 {
-    Q_UNUSED(instance);
-    Q_UNUSED(what);
-    Q_UNUSED(current);
-    Q_UNUSED(userarg);
     // TODO: Implement
     // TODO: Move this to UI thread
     // TODO: Block for result as this might be just a informative message
@@ -514,9 +504,8 @@ BOOL RdpSession::clientContextNew(freerdp *instance, rdpContext *context)
     return true;
 }
 
-void RdpSession::clientContextFree(freerdp *instance, rdpContext *context)
+void RdpSession::clientContextFree(freerdp * /*instance*/, rdpContext *context)
 {
-    Q_UNUSED(instance);
     auto ctx = reinterpret_cast<RdpContext *>(context);
     if (!ctx)
         return;
@@ -1118,10 +1107,8 @@ BOOL RdpSession::resizeDisplay(rdpContext *context)
     return true;
 }
 
-BOOL RdpSession::playSound(rdpContext *context, const PLAY_SOUND_UPDATE *play_sound)
+BOOL RdpSession::playSound(rdpContext * /*context*/, const PLAY_SOUND_UPDATE * /*play_sound*/)
 {
-    Q_UNUSED(context);
-    Q_UNUSED(play_sound);
     QApplication::beep();
     return true;
 }
@@ -1589,8 +1576,6 @@ bool RdpSession::onAuthenticateGateway(char **username, char **password, char **
 
 bool RdpSession::onAuthenticate(char **username, char **password, char **domain)
 {
-    Q_UNUSED(domain);
-
     if (m_firstPasswordTry && m_user.size()) {
         free(*username);
         *username = _strdup(m_user.toUtf8().data());

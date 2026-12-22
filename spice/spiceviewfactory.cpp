@@ -106,13 +106,8 @@ static std::optional<SpiceFileConnection> parseConnection(const QHash<QString, Q
     return connection;
 }
 
-SpiceViewFactory::SpiceViewFactory(QObject *parent, const QVariantList &args)
+SpiceViewFactory::SpiceViewFactory(QObject *parent, const QVariantList & /*args*/)
     : RemoteViewFactory(parent)
-{
-    Q_UNUSED(args);
-}
-
-SpiceViewFactory::~SpiceViewFactory()
 {
 }
 
@@ -153,10 +148,8 @@ RemoteViewFactory::ConnectionFile SpiceViewFactory::loadConnectionFile(const QUr
     return {loadedUrl, entries};
 }
 
-bool SpiceViewFactory::importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const
+bool SpiceViewFactory::importFileSettings(const QHash<QString, QString> &entries, KConfigGroup /*configGroup*/, QWidget *parent, bool previouslyAccepted) const
 {
-    Q_UNUSED(configGroup);
-
     const std::optional<SpiceFileConnection> parsed = parseConnection(entries);
     if (!parsed) {
         return false;

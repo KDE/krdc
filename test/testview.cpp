@@ -9,26 +9,22 @@
 #include <QEvent>
 #include <QTimer>
 
-TestView::TestView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
+TestView::TestView(QWidget *parent, const QUrl & /*url*/, KConfigGroup configGroup)
     : RemoteView(parent)
     , m_hostSettings(std::make_unique<HostSettings>(configGroup))
 {
-    Q_UNUSED(url);
 }
 
-void TestView::handleKeyEvent(QKeyEvent *event)
+void TestView::handleKeyEvent(QKeyEvent * /*event*/)
 {
-    Q_UNUSED(event);
 }
 
-void TestView::handleMouseEvent(QMouseEvent *event)
+void TestView::handleMouseEvent(QMouseEvent * /*event*/)
 {
-    Q_UNUSED(event);
 }
 
-void TestView::handleWheelEvent(QWheelEvent *event)
+void TestView::handleWheelEvent(QWheelEvent * /*event*/)
 {
-    Q_UNUSED(event);
 }
 
 void TestView::asyncConnect()
@@ -78,7 +74,6 @@ void TestView::startQuittingConnection()
 {
 }
 
-void TestView::handleLocalClipboardChanged(const QMimeData *data)
+void TestView::handleLocalClipboardChanged(const QMimeData * /*data*/)
 {
-    Q_UNUSED(data);
 }

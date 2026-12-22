@@ -18,8 +18,6 @@ class VncViewFactory : public RemoteViewFactory
 public:
     explicit VncViewFactory(QObject *parent, const QVariantList &args);
 
-    ~VncViewFactory() override;
-
     bool supportsUrl(const QUrl &url) const override;
 
     RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;

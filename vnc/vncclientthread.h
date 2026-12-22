@@ -253,7 +253,7 @@ private:
     ColorDepth m_colorDepth = bpp32;
     std::deque<std::unique_ptr<ClientEvent>> m_eventQueue;
     // color table for 8bit indexed colors
-    QVector<QRgb> m_colorTable;
+    QList<QRgb> m_colorTable;
     // Set on this thread, delivered from the GUI thread by checkOutputErrorMessage()
     std::mutex m_failureMutex;
     std::optional<FailureReason> m_pendingFailure;

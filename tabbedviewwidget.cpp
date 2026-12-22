@@ -171,9 +171,7 @@ TabbedViewWidget::TabbedViewWidget(QWidget *parent)
     updateTabBarStyle();
 }
 
-TabbedViewWidget::~TabbedViewWidget()
-{
-}
+TabbedViewWidget::~TabbedViewWidget() = default;
 
 void TabbedViewWidget::setTabPosition(TabPosition position)
 {
