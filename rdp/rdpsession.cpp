@@ -749,11 +749,11 @@ int RdpSession::clientContextStart(rdpContext *context)
     }
 
     if (preferences->resolution() == RdpHostSettings::Resolution::AllScreens) {
-        if (initializeMultiMonitor(settings, session)) {
+        if (!initializeMultiMonitor(settings, session)) {
             return -1;
         }
     } else {
-        if (initializeSingleMonitor(settings, session)) {
+        if (!initializeSingleMonitor(settings, session)) {
             return -1;
         }
     }
@@ -820,218 +820,161 @@ int RdpSession::clientContextStart(rdpContext *context)
     return 0;
 }
 
-int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *session)
+// Windows uses 96 dpi as 100 %.
+static UINT32 rdpDesktopScaleFactor(const RdpHostSettings &preferences, qreal outputScale)
+{
+    switch (preferences.desktopScaleFactor()) {
+    case RdpHostSettings::DesktopScaleFactor::Auto:
+        return std::clamp(qRound(outputScale * 100), 100, 500);
+    case RdpHostSettings::DesktopScaleFactor::Custom:
+        return preferences.desktopScaleFactorCustom();
+    case RdpHostSettings::DesktopScaleFactor::DoNotScale:
+        break;
+    }
+    return 100;
+}
+
+static UINT32 rdpDeviceScaleFactor(const RdpHostSettings &preferences, qreal outputScale)
+{
+    switch (preferences.deviceScaleFactor()) {
+    case RdpHostSettings::DeviceScaleFactor::Auto:
+        // The nearest valid RDP device scale factor (100/140/180) for the output scale.
+        if (outputScale >= 1.6) {
+            return 180;
+        }
+        if (outputScale >= 1.2) {
+            return 140;
+        }
+        break;
+    case RdpHostSettings::DeviceScaleFactor::Factor140:
+        return 140;
+    case RdpHostSettings::DeviceScaleFactor::Factor180:
+        return 180;
+    case RdpHostSettings::DeviceScaleFactor::Factor100:
+        break;
+    }
+    return 100;
+}
+
+static UINT32 rdpOrientation(Qt::ScreenOrientation orientation)
+{
+    switch (orientation) {
+    case Qt::PortraitOrientation:
+        return ORIENTATION_PORTRAIT;
+    case Qt::InvertedPortraitOrientation:
+        return ORIENTATION_PORTRAIT_FLIPPED;
+    case Qt::InvertedLandscapeOrientation:
+        return ORIENTATION_LANDSCAPE_FLIPPED;
+    case Qt::LandscapeOrientation:
+    default:
+        return ORIENTATION_LANDSCAPE;
+    }
+}
+
+static bool setMonitors(rdpSettings *settings, const std::vector<rdpMonitor> &monitors)
+{
+    // rdpdisp and other parts of FreeRDP read the primary monitor's scale factors from these settings.
+    for (const auto &monitor : monitors) {
+        if (monitor.is_primary) {
+            if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopScaleFactor, monitor.attributes.desktopScaleFactor)
+                || !freerdp_settings_set_uint32(settings, FreeRDP_DeviceScaleFactor, monitor.attributes.deviceScaleFactor)) {
+                return false;
+            }
+            break;
+        }
+    }
+
+    if (!freerdp_settings_set_monitor_def_array_sorted(settings, monitors.data(), monitors.size())) {
+        return false;
+    }
+
+    if (!freerdp_settings_set_pointer_len(settings, FreeRDP_MonitorIds, nullptr, monitors.size())) {
+        return false;
+    }
+    for (const auto &monitor : monitors) {
+        if (!freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, monitor.orig_screen, &monitor.orig_screen)) {
+            return false;
+        }
+    }
+    return freerdp_settings_set_uint32(settings, FreeRDP_NumMonitorIds, monitors.size())
+        && freerdp_settings_set_uint32(settings, FreeRDP_MonitorCount, monitors.size());
+}
+
+bool RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *session)
 {
     const auto *preferences = session->m_hostSettings;
     const qreal outputScale = session->outputScale();
 
     if (session->m_size.width() < 1 || session->m_size.height() < 1) {
-        return -1;
+        return false;
     }
 
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopWidth, session->m_size.width())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopHeight, session->m_size.height())) {
-        return -1;
+    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopWidth, session->m_size.width())
+        || !freerdp_settings_set_uint32(settings, FreeRDP_DesktopHeight, session->m_size.height())) {
+        return false;
     }
 
-    UINT32 desktopScaleFactor;
-    switch (preferences->desktopScaleFactor()) {
-    case RdpHostSettings::DesktopScaleFactor::Auto: {
-        desktopScaleFactor = std::clamp(qRound(outputScale * 100), 100, 500);
-    } break;
-    case RdpHostSettings::DesktopScaleFactor::DoNotScale:
-        desktopScaleFactor = 100;
-        break;
-    case RdpHostSettings::DesktopScaleFactor::Custom:
-        desktopScaleFactor = preferences->desktopScaleFactorCustom();
-        break;
-    }
-
-    UINT32 deviceScaleFactor;
-    switch (preferences->deviceScaleFactor()) {
-    case RdpHostSettings::DeviceScaleFactor::Auto:
-        /* Pick the nearest valid RDP device scale factor (100/140/180) for the output scale. */
-        if (outputScale >= 1.6) {
-            deviceScaleFactor = 180;
-        } else if (outputScale >= 1.2) {
-            deviceScaleFactor = 140;
-        } else {
-            deviceScaleFactor = 100;
-        }
-        break;
-    case RdpHostSettings::DeviceScaleFactor::Factor100:
-        deviceScaleFactor = 100;
-        break;
-    case RdpHostSettings::DeviceScaleFactor::Factor140:
-        deviceScaleFactor = 140;
-        break;
-    case RdpHostSettings::DeviceScaleFactor::Factor180:
-        deviceScaleFactor = 180;
-        break;
-    }
-
-    UINT32 rdp_orientation;
-    if (session->m_size.width() > session->m_size.height()) {
-        rdp_orientation = ORIENTATION_LANDSCAPE;
-    } else {
-        rdp_orientation = ORIENTATION_PORTRAIT;
-    }
-
-    std::vector<rdpMonitor> monitors;
     rdpMonitor monitor = {};
-    monitor.orig_screen = 0;
-    monitor.x = 0;
-    monitor.y = 0;
     monitor.width = session->m_size.width();
     monitor.height = session->m_size.height();
     monitor.is_primary = 1;
-    monitor.attributes.desktopScaleFactor = desktopScaleFactor;
-    monitor.attributes.deviceScaleFactor = deviceScaleFactor;
-    monitor.attributes.orientation = rdp_orientation;
+    monitor.attributes.desktopScaleFactor = rdpDesktopScaleFactor(*preferences, outputScale);
+    monitor.attributes.deviceScaleFactor = rdpDeviceScaleFactor(*preferences, outputScale);
+    monitor.attributes.orientation = monitor.width > monitor.height ? ORIENTATION_LANDSCAPE : ORIENTATION_PORTRAIT;
     monitor.attributes.physicalWidth = monitor.width;
     monitor.attributes.physicalHeight = monitor.height;
-    monitors.emplace_back(monitor);
 
     qCWarning(KRDC) << "Add single screen size:" << session->m_size << "output scale:" << outputScale << "dpr:" << session->m_view->devicePixelRatio()
                     << "phy:" << monitor.attributes.physicalWidth << "x" << monitor.attributes.physicalHeight
                     << "desktopScale:" << monitor.attributes.desktopScaleFactor << "deviceScale" << monitor.attributes.deviceScaleFactor;
 
-    // Also set the scale factors as standalone settings so that rdpdisp and
-    // other FreeRDP subsystems that read FreeRDP_DesktopScaleFactor /
-    // FreeRDP_DeviceScaleFactor directly (e.g. dynamic resize via DISP channel)
-    // pick up the correct values.
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopScaleFactor, desktopScaleFactor)) {
-        return -1;
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_DeviceScaleFactor, deviceScaleFactor)) {
-        return -1;
-    }
-
-    if (!freerdp_settings_set_monitor_def_array_sorted(settings, monitors.data(), monitors.size())) {
-        return -1;
-    }
-
-    // Allocate MonitorIds
-    if (!freerdp_settings_set_pointer_len(settings, FreeRDP_MonitorIds, nullptr, monitors.size())) {
-        return -1;
-    }
-    for (auto monitor : monitors) {
-        if (!freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, monitor.orig_screen, &monitor.orig_screen)) {
-            return -1;
-        }
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_NumMonitorIds, monitors.size())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_MonitorCount, monitors.size())) {
-        return -1;
+    if (!setMonitors(settings, {monitor})) {
+        return false;
     }
 
     if (preferences->resolution() == RdpHostSettings::Resolution::MatchWindow) {
-        if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDisplayControl, true)) {
-            return -1;
-        }
-        if (!freerdp_settings_set_bool(settings, FreeRDP_DynamicResolutionUpdate, true)) {
-            return -1;
-        }
+        return freerdp_settings_set_bool(settings, FreeRDP_SupportDisplayControl, true)
+            && freerdp_settings_set_bool(settings, FreeRDP_DynamicResolutionUpdate, true);
     }
-
-    return 0;
+    return true;
 }
 
-int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *session)
+bool RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *session)
 {
     const auto *preferences = session->m_hostSettings;
 
     if (session->m_size.width() < 1 || session->m_size.height() < 1) {
-        return -1;
+        return false;
     }
 
     if (!freerdp_settings_set_bool(settings, FreeRDP_UseMultimon, TRUE)) {
-        return -1;
+        return false;
     }
 
     const auto screens = QGuiApplication::screens();
     if (screens.isEmpty()) {
-        return -1;
+        return false;
     }
     const auto screenLayout = rdpScreenLayout(screens, session->m_outputScaleFactors);
     if (screenLayout.empty()) {
-        return -1;
+        return false;
     }
 
-    // Allocate monitors definitions
     std::vector<rdpMonitor> monitors;
     for (const auto &localScreen : screenLayout) {
-        rdpMonitor monitor = {};
         QScreen *screen = localScreen.screen;
         const QRect rect = localScreen.rdpRect;
 
-        UINT32 desktopScaleFactor;
-        switch (preferences->desktopScaleFactor()) {
-        case RdpHostSettings::DesktopScaleFactor::Auto:
-            /* windows uses 96 dpi as 'default' and the scale factors are in percent. */
-            desktopScaleFactor = std::clamp(qRound(localScreen.scale * 100), 100, 500);
-            break;
-        case RdpHostSettings::DesktopScaleFactor::DoNotScale:
-            desktopScaleFactor = 100;
-            break;
-        case RdpHostSettings::DesktopScaleFactor::Custom:
-            desktopScaleFactor = preferences->desktopScaleFactorCustom();
-            break;
-        }
-
-        UINT32 deviceScaleFactor;
-        switch (preferences->deviceScaleFactor()) {
-        case RdpHostSettings::DeviceScaleFactor::Auto:
-            /* Pick the nearest valid RDP device scale factor (100/140/180) for the output scale. */
-            if (localScreen.scale >= 1.6) {
-                deviceScaleFactor = 180;
-            } else if (localScreen.scale >= 1.2) {
-                deviceScaleFactor = 140;
-            } else {
-                deviceScaleFactor = 100;
-            }
-            break;
-        case RdpHostSettings::DeviceScaleFactor::Factor100:
-            deviceScaleFactor = 100;
-            break;
-        case RdpHostSettings::DeviceScaleFactor::Factor140:
-            deviceScaleFactor = 140;
-            break;
-        case RdpHostSettings::DeviceScaleFactor::Factor180:
-            deviceScaleFactor = 180;
-            break;
-        }
-
-        UINT32 rdp_orientation;
-        switch (screen->orientation()) {
-        case Qt::PortraitOrientation:
-            rdp_orientation = ORIENTATION_PORTRAIT;
-            break;
-        case Qt::InvertedPortraitOrientation:
-            rdp_orientation = ORIENTATION_PORTRAIT_FLIPPED;
-            break;
-        case Qt::InvertedLandscapeOrientation:
-            rdp_orientation = ORIENTATION_LANDSCAPE_FLIPPED;
-            break;
-        case Qt::LandscapeOrientation:
-        default:
-            rdp_orientation = ORIENTATION_LANDSCAPE;
-            break;
-        }
-
+        rdpMonitor monitor = {};
         monitor.orig_screen = localScreen.id;
         monitor.x = rect.x();
         monitor.y = rect.y();
         monitor.width = rect.width();
         monitor.height = rect.height();
         monitor.is_primary = (screen == QGuiApplication::primaryScreen());
-        monitor.attributes.desktopScaleFactor = desktopScaleFactor;
-        monitor.attributes.deviceScaleFactor = deviceScaleFactor;
-        monitor.attributes.orientation = rdp_orientation;
+        monitor.attributes.desktopScaleFactor = rdpDesktopScaleFactor(*preferences, localScreen.scale);
+        monitor.attributes.deviceScaleFactor = rdpDeviceScaleFactor(*preferences, localScreen.scale);
+        monitor.attributes.orientation = rdpOrientation(screen->orientation());
         monitor.attributes.physicalWidth = static_cast<UINT32>(screen->physicalSize().width());
         monitor.attributes.physicalHeight = static_cast<UINT32>(screen->physicalSize().height());
         monitors.emplace_back(monitor);
@@ -1042,24 +985,8 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
                         << "scale:" << monitor.attributes.desktopScaleFactor << "deviceScale" << monitor.attributes.deviceScaleFactor;
     }
 
-    // Set the primary monitor's scale factors as standalone settings so that
-    // rdpdisp and other FreeRDP subsystems that read FreeRDP_DesktopScaleFactor /
-    // FreeRDP_DeviceScaleFactor directly (e.g. dynamic resize via DISP channel)
-    // pick up the correct values.
-    for (const auto &m : monitors) {
-        if (m.is_primary) {
-            if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopScaleFactor, m.attributes.desktopScaleFactor)) {
-                return -1;
-            }
-            if (!freerdp_settings_set_uint32(settings, FreeRDP_DeviceScaleFactor, m.attributes.deviceScaleFactor)) {
-                return -1;
-            }
-            break;
-        }
-    }
-
-    if (!freerdp_settings_set_monitor_def_array_sorted(settings, monitors.data(), monitors.size())) {
-        return -1;
+    if (!setMonitors(settings, monitors)) {
+        return false;
     }
 
     // FreeRDP moves the primary monitor to (0, 0). Build the framebuffer
@@ -1069,16 +996,14 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
     for (size_t index = 0; index < monitors.size(); ++index) {
         const auto *monitor = static_cast<const rdpMonitor *>(freerdp_settings_get_pointer_array(settings, FreeRDP_MonitorDefArray, index));
         if (!monitor) {
-            return -1;
+            return false;
         }
         framebufferGeometry = framebufferGeometry.united(QRect{monitor->x, monitor->y, monitor->width, monitor->height});
     }
 
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopWidth, framebufferGeometry.width())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopHeight, framebufferGeometry.height())) {
-        return -1;
+    if (!freerdp_settings_set_uint32(settings, FreeRDP_DesktopWidth, framebufferGeometry.width())
+        || !freerdp_settings_set_uint32(settings, FreeRDP_DesktopHeight, framebufferGeometry.height())) {
+        return false;
     }
 
     // GDI exposes the framebuffer with its origin at the top-left. Keep
@@ -1086,7 +1011,7 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
     for (size_t index = 0; index < monitors.size(); ++index) {
         const auto *monitor = static_cast<const rdpMonitor *>(freerdp_settings_get_pointer_array(settings, FreeRDP_MonitorDefArray, index));
         if (!monitor) {
-            return -1;
+            return false;
         }
         RdpSession::MonitorGeometry geometry;
         geometry.id = static_cast<int>(monitor->orig_screen);
@@ -1095,23 +1020,7 @@ int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *sessio
         session->m_monitors.push_back(geometry);
     }
 
-    // Allocate MonitorIds
-    if (!freerdp_settings_set_pointer_len(settings, FreeRDP_MonitorIds, nullptr, monitors.size())) {
-        return -1;
-    }
-    for (auto monitor : monitors) {
-        if (!freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, monitor.orig_screen, &monitor.orig_screen)) {
-            return -1;
-        }
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_NumMonitorIds, monitors.size())) {
-        return -1;
-    }
-    if (!freerdp_settings_set_uint32(settings, FreeRDP_MonitorCount, monitors.size())) {
-        return -1;
-    }
-
-    return 0;
+    return true;
 }
 
 // FreeRDP reconnects by itself after some errors, unless the last error says that the user canceled.
