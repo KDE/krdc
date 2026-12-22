@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 03:11+0000\n"
-"PO-Revision-Date: 2026-12-17 20:53+0100\n"
+"PO-Revision-Date: 2026-12-21 12:17+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -978,7 +978,7 @@ msgstr "Sessions"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Verificació de la clau SSH del servidor"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -988,6 +988,10 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"El servidor SSH %1 al port %2 ha presentat una clau de servidor "
+"desconeguda.\n"
+"\n"
+"Empremta digital: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -997,16 +1001,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Compareu l'empremta digital amb una obtinguda de l'administrador del "
+"servidor a través d'un canal de confiança. Si coincideix, deseu la clau i "
+"continueu connectant."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Darrera connexió"
+msgstr "Confia i connecta"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1117,26 +1120,20 @@ msgstr ""
 "connecteu de nou."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Ha fallat en l'autenticació"
+msgstr "Ha fallat la verificació de la clau del servidor SSH"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Si el certificat del servidor ha canviat inesperadament, confirmeu el canvi "
-"amb l'administrador del servidor abans d'acceptar-lo."
+"Confirmeu l'empremta digital de la clau del servidor SSH amb l'administrador "
+"del servidor abans de tornar a connectar."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1146,45 +1143,36 @@ msgstr "Error en connectar amb %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "No s'ha pogut llegir l'empremta digital de la clau del servidor SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Si el certificat del servidor ha canviat inesperadament, confirmeu el canvi "
-"amb l'administrador del servidor abans d'acceptar-lo."
+"El servidor SSH ha presentat una clau de servidor diferent després de la "
+"confirmació. Verifiqueu el canvi amb l'administrador del servidor."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"No s'ha pogut desar la clau del servidor SSH al fitxer «known hosts»: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Si el certificat del servidor ha canviat inesperadament, confirmeu el canvi "
-"amb l'administrador del servidor abans d'acceptar-lo."
+"El servidor SSH ha presentat una clau de servidor diferent de la que hi ha "
+"registrada. Verifiqueu el canvi amb l'administrador del servidor."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "No s'ha pogut connectar amb %1"
+msgstr "No s'ha pogut comprovar la clau del servidor SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
