@@ -874,16 +874,9 @@ static int failureRank(int error)
     }
 }
 
-int VncClientThread::connectToServer(int timeoutSeconds)
+addrinfo *VncClientThread::lookUpHost(const QString &hostName, int portNumber)
 {
-    QString hostName;
-    int portNumber = 0;
-    {
-        std::scoped_lock locker(m_mutex);
-        hostName = m_host;
-        portNumber = m_port;
-    }
-
+    addrinfo *addresses = nullptr;
     const QByteArray host = hostName.toUtf8();
     const QByteArray port = QByteArray::number(portNumber);
 
@@ -891,7 +884,7 @@ int VncClientThread::connectToServer(int timeoutSeconds)
     {
         std::scoped_lock locker(m_mutex);
         if (isInterruptionRequested()) {
-            return -1;
+            return nullptr;
         }
         m_dnsLookup = lookup;
     }
@@ -920,7 +913,6 @@ int VncClientThread::connectToServer(int timeoutSeconds)
     });
 
     int result = 0;
-    addrinfo *addresses = nullptr;
     bool canceled = false;
     {
         std::unique_lock locker(lookup->mutex);
@@ -944,7 +936,7 @@ int VncClientThread::connectToServer(int timeoutSeconds)
 
     if (canceled) {
         resolver.detach();
-        return -1;
+        return nullptr;
     }
     resolver.join();
 
@@ -952,6 +944,23 @@ int VncClientThread::connectToServer(int timeoutSeconds)
         if (!isInterruptionRequested()) {
             setPendingFailure(FailureReason::ServerNotFound, QStringLiteral("getaddrinfo(%1): %2").arg(hostName, QString::fromLocal8Bit(gai_strerror(result))));
         }
+        return nullptr;
+    }
+    return addresses;
+}
+
+int VncClientThread::connectToServer(int timeoutSeconds)
+{
+    QString hostName;
+    int portNumber = 0;
+    {
+        std::scoped_lock locker(m_mutex);
+        hostName = m_host;
+        portNumber = m_port;
+    }
+
+    addrinfo *addresses = lookUpHost(hostName, portNumber);
+    if (!addresses) {
         return -1;
     }
 

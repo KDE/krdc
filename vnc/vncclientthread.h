@@ -26,6 +26,8 @@ extern "C" {
 #include <rfb/rfbclient.h>
 }
 
+struct addrinfo;
+
 class ClientEvent
 {
 public:
@@ -265,6 +267,8 @@ private:
 
     // Open the TCP connection to the server; returns the socket, or -1 after reporting why it failed.
     int connectToServer(int timeoutSeconds);
+    // Resolve the server's addresses; returns nullptr if stopped, or after reporting why it failed.
+    addrinfo *lookUpHost(const QString &hostName, int portNumber);
     // Wait for a non-blocking connect(); returns 0 or the errno it failed with.
     int waitForConnected(int sock, int timeoutSeconds);
     void setPendingFailure(FailureReason reason, const QString &details);
