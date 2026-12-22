@@ -5,12 +5,21 @@
 */
 
 #include "fakesshserver.h"
+#include "hostsettings.h"
+#include "remoteview.h"
+#include "settings.h"
 #include "sshtunnelthread.h"
 
-#include <QCoreApplication>
+#include <KConfig>
+#include <KConfigGroup>
+#include <KPasswordDialog>
+
+#include <QAbstractButton>
+#include <QApplication>
 #include <QDir>
 #include <QFile>
 #include <QHostAddress>
+#include <QMessageBox>
 #include <QSignalSpy>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -61,6 +70,65 @@ struct PasswordReply {
 Q_DECLARE_METATYPE(SshTunnelThread::PasswordRequestFlags)
 Q_DECLARE_METATYPE(PasswordReply)
 
+// A view of a remote desktop behind an SSH server, which stops where a plugin would connect.
+class TunneledView : public RemoteView
+{
+    Q_OBJECT
+public:
+    explicit TunneledView(const FakeSshServer &server)
+        : m_config(QString(), KConfig::SimpleConfig)
+        , m_settings(m_config.group(QStringLiteral("host")))
+    {
+        m_host = QStringLiteral("127.0.0.1");
+        m_port = RemotePort;
+        m_settings.setUseSshTunnel(true);
+        m_settings.setUseSshTunnelLoopback(true);
+        m_settings.setSshTunnelPort(server.port());
+        m_settings.setSshTunnelUserName(QStringLiteral("testuser"));
+    }
+
+    ~TunneledView() override
+    {
+        startQuitting();
+    }
+
+    HostSettings *hostSettings() override
+    {
+        return &m_settings;
+    }
+
+    static constexpr int RemotePort = 1;
+    bool connecting = false;
+    bool quitting = false;
+
+protected:
+    bool startConnection() override
+    {
+        connecting = true;
+        return true;
+    }
+    void startQuittingConnection() override
+    {
+        quitting = true;
+    }
+    void handleKeyEvent(QKeyEvent *) override
+    {
+    }
+    void handleWheelEvent(QWheelEvent *) override
+    {
+    }
+    void handleMouseEvent(QMouseEvent *) override
+    {
+    }
+    void handleLocalClipboardChanged(const QMimeData *) override
+    {
+    }
+
+private:
+    KConfig m_config; // In memory
+    HostSettings m_settings;
+};
+
 class SshTunnelTest : public QObject
 {
     Q_OBJECT
@@ -84,6 +152,9 @@ private Q_SLOTS:
     void forwardTargetHost_data();
     void forwardTargetHost();
     void destroyWhileWaitingForPrompt();
+    void viewConnectsThroughTunnel();
+    void cancelViewPrompt_data();
+    void cancelViewPrompt();
 
 private:
     QString knownHostsPath() const;
@@ -95,6 +166,7 @@ private:
 void SshTunnelTest::initTestCase()
 {
     qRegisterMetaType<SshTunnelThread::PasswordRequestFlags>("PasswordRequestFlags");
+    Settings::setWalletSupport(false); // Never use the keychain
 }
 
 void SshTunnelTest::cleanup()
@@ -500,6 +572,69 @@ void SshTunnelTest::destroyWhileWaitingForPrompt()
     QCOMPARE(errorSpy.size(), 0);
 }
 
+void SshTunnelTest::viewConnectsThroughTunnel()
+{
+    FakeSshServer server;
+    TunneledView view(server);
+    const QSignalSpy errors(&view, &RemoteView::connectionError);
+    QVERIFY(view.start());
+
+    QTRY_VERIFY_WITH_TIMEOUT(view.findChild<QMessageBox *>(), Timeout);
+    const auto *hostKeyDialog = view.findChild<QMessageBox *>();
+    const auto buttons = hostKeyDialog->buttons();
+    for (QAbstractButton *button : buttons) {
+        if (hostKeyDialog->buttonRole(button) == QMessageBox::AcceptRole) {
+            button->click();
+            break;
+        }
+    }
+
+    QTRY_VERIFY_WITH_TIMEOUT(view.findChild<KPasswordDialog *>(), Timeout);
+    QVERIFY(!view.connecting);
+    auto *dialog = view.findChild<KPasswordDialog *>();
+    dialog->setPassword(QStringLiteral("secret"));
+    dialog->accept();
+
+    QTRY_VERIFY_WITH_TIMEOUT(view.connecting, Timeout);
+    QCOMPARE(errors.size(), 0);
+    QTcpSocket socket;
+    socket.connectToHost(view.host(), quint16(view.port()));
+    QVERIFY(socket.waitForConnected(std::chrono::milliseconds(Timeout).count()));
+    const QList<FakeSshServer::ForwardTarget> expected{{QStringLiteral("127.0.0.1"), TunneledView::RemotePort}};
+    QTRY_COMPARE_WITH_TIMEOUT(server.forwardedTargets(), expected, Timeout);
+}
+
+void SshTunnelTest::cancelViewPrompt_data()
+{
+    QTest::addColumn<bool>("trusted");
+
+    QTest::newRow("host key") << false;
+    QTest::newRow("password") << true;
+}
+
+void SshTunnelTest::cancelViewPrompt()
+{
+    QFETCH(bool, trusted);
+
+    FakeSshServer server;
+    if (trusted) {
+        QVERIFY(trustHostKey(server));
+    }
+    TunneledView view(server);
+    const QSignalSpy errors(&view, &RemoteView::connectionError);
+    QVERIFY(view.start());
+    QTRY_VERIFY_WITH_TIMEOUT(view.findChild<QDialog *>(), Timeout);
+    QCOMPARE(qobject_cast<KPasswordDialog *>(view.findChild<QDialog *>()) != nullptr, trusted);
+
+    view.findChild<QDialog *>()->reject();
+
+    QVERIFY(view.quitting);
+    QVERIFY(view.canceledByUser()); // or the tab offers to connect again
+    QVERIFY(!view.connecting);
+    QCOMPARE(errors.size(), 0);
+    QCOMPARE(QFile::exists(knownHostsPath()), trusted);
+}
+
 int main(int argc, char *argv[])
 {
     // libssh reads ~/.ssh/known_hosts from HOME and contacts ssh-agent via SSH_AUTH_SOCK
@@ -512,6 +647,7 @@ int main(int argc, char *argv[])
     }
     qputenv("DBUS_SESSION_BUS_ADDRESS", "disabled:");
     qputenv("no_proxy", "*");
+    qputenv("QT_QPA_PLATFORM", "offscreen");
     qunsetenv("SSH_AUTH_SOCK");
 
     // Fail closed before any test runs if libssh would still resolve known_hosts outside the temporary HOME.
@@ -531,7 +667,7 @@ int main(int argc, char *argv[])
         qFatal("libssh known_hosts path '%s' is not inside temporary HOME '%s'", qPrintable(resolvedKnownHosts), qPrintable(home.path()));
     }
 
-    QCoreApplication app(argc, argv);
+    QApplication app(argc, argv);
     SshTunnelTest test(home.path());
     return QTest::qExec(&test, argc, argv);
 }
