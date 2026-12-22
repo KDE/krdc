@@ -582,20 +582,18 @@ static bool setSoundSettings(rdpSettings *settings, RdpHostSettings::Sound sound
     return true;
 }
 
-bool RdpSession::addDeviceChannels(rdpSettings *settings, RdpSession *session)
+bool RdpSession::addDeviceChannels(rdpSettings *settings)
 {
-    const auto *preferences = session->m_hostSettings;
-
-    const QString sharedFolder = preferences->shareMedia();
+    const QString sharedFolder = m_hostSettings->shareMedia();
 #ifdef HAVE_RDPDR_HOTPLUG
-    session->m_removableDrives.reset();
+    m_removableDrives.reset();
 #endif
     if (sharedFolder == SharedFolderField::RemovableDrives) {
 #ifdef HAVE_RDPDR_HOTPLUG
         // "*" makes FreeRDP check for drives when connecting and then every second, but on its own
         // it takes every mount below /media, /mnt and the like, network shares included.
         // channelInitialized() lets m_removableDrives do the check instead.
-        session->m_removableDrives = std::make_unique<RdpRemovableDrives>();
+        m_removableDrives = std::make_unique<RdpRemovableDrives>();
         const char *params[2] = {"drive", "*"};
         freerdp_client_add_device_channel(settings, 2, params);
 #else
@@ -617,7 +615,7 @@ bool RdpSession::addDeviceChannels(rdpSettings *settings, RdpSession *session)
         qCWarning(KRDC) << "Not sharing" << sharedFolder << "as it is not the path of a folder";
     }
 
-    const QString smartcard = preferences->smartcardName();
+    const QString smartcard = m_hostSettings->smartcardName();
     if (!smartcard.isEmpty()) {
         QByteArray name = "smartcard";
         QByteArray value = smartcard.toLocal8Bit();
@@ -782,7 +780,7 @@ int RdpSession::clientContextStart(rdpContext *context)
     if (!setSoundSettings(settings, preferences->sound())) {
         return -1;
     }
-    if (!addDeviceChannels(settings, session)) {
+    if (!session->addDeviceChannels(settings)) {
         return -1;
     }
 
@@ -888,15 +886,11 @@ static bool setMonitors(rdpSettings *settings, const std::vector<rdpMonitor> &mo
         return false;
     }
 
-    if (!freerdp_settings_set_pointer_len(settings, FreeRDP_MonitorIds, nullptr, monitors.size())) {
-        return false;
-    }
-    for (const auto &monitor : monitors) {
-        if (!freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, monitor.orig_screen, &monitor.orig_screen)) {
-            return false;
-        }
-    }
-    return freerdp_settings_set_uint32(settings, FreeRDP_NumMonitorIds, monitors.size())
+    const auto setMonitorId = [settings](const auto &monitor) {
+        return freerdp_settings_set_pointer_array(settings, FreeRDP_MonitorIds, monitor.orig_screen, &monitor.orig_screen);
+    };
+    return freerdp_settings_set_pointer_len(settings, FreeRDP_MonitorIds, nullptr, monitors.size())
+        && std::all_of(monitors.cbegin(), monitors.cend(), setMonitorId) && freerdp_settings_set_uint32(settings, FreeRDP_NumMonitorIds, monitors.size())
         && freerdp_settings_set_uint32(settings, FreeRDP_MonitorCount, monitors.size());
 }
 
@@ -1447,12 +1441,12 @@ static UINT16 wheelFlags(UINT16 wheel, int delta)
     return wheel | value;
 }
 
-bool RdpSession::sendEvent(QEvent *event, QWidget *source)
+bool RdpSession::sendEvent(QEvent *event, const QWidget *source)
 {
     return sendEvent(event, source, QRect{0, 0, m_size.width(), m_size.height()});
 }
 
-bool RdpSession::sendEvent(QEvent *event, QWidget *source, const QRect &remoteRect)
+bool RdpSession::sendEvent(QEvent *event, const QWidget *source, const QRect &remoteRect)
 {
     auto input = m_context.rdp->input;
 

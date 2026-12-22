@@ -153,8 +153,8 @@ public:
      */
     static void stopInBackground(std::shared_ptr<RdpSession> session);
 
-    bool sendEvent(QEvent *event, QWidget *source);
-    bool sendEvent(QEvent *event, QWidget *source, const QRect &remoteRect);
+    bool sendEvent(QEvent *event, const QWidget *source);
+    bool sendEvent(QEvent *event, const QWidget *source, const QRect &remoteRect);
     /**
      * Types @p character with a Unicode keyboard event, independent of the keyboard layout.
      * Returns false if the server does not accept Unicode input.
@@ -239,7 +239,7 @@ public:
 
     static bool initializeSingleMonitor(rdpSettings *settings, RdpSession *session);
     static bool initializeMultiMonitor(rdpSettings *settings, RdpSession *session);
-    static bool addDeviceChannels(rdpSettings *settings, RdpSession *session);
+    bool addDeviceChannels(rdpSettings *settings);
 
     static RDP_CLIENT_ENTRY_POINTS RdpClientEntry();
 
