@@ -56,9 +56,9 @@ struct HostKey {
 // nullptr if the host key is disabled
 static const HostKey *configuredHostKey()
 {
-    static const HostKey rightCtrl{0xffe4, kli18n("Right Ctrl")};
-    static const HostKey rightAlt{0xffea, kli18n("Right Alt")};
-    static const HostKey rightMeta{0xffec, kli18n("Right Meta")};
+    static constexpr HostKey rightCtrl{0xffe4, kli18n("Right Ctrl")};
+    static constexpr HostKey rightAlt{0xffea, kli18n("Right Alt")};
+    static constexpr HostKey rightMeta{0xffec, kli18n("Right Meta")};
 
     switch (Settings::hostKey()) {
     case Settings::EnumHostKey::RightCtrl:
@@ -98,7 +98,7 @@ static bool isModifierKey(int key)
 
 const RemoteView::NativeKey *RemoteView::nativeKey(Qt::Key key)
 {
-    static const NativeKey keys[] = {
+    static constexpr NativeKey keys[] = {
         {Qt::Key_Control, 37, 0xffe3, Qt::ControlModifier}, // Control_L
         {Qt::Key_Alt, 64, 0xffe9, Qt::AltModifier}, // Alt_L
         {Qt::Key_Shift, 50, 0xffe1, Qt::ShiftModifier}, // Shift_L
@@ -129,7 +129,7 @@ const RemoteView::NativeKey *RemoteView::nativeKey(Qt::Key key)
 bool RemoteView::usKeyboardKey(char32_t character, NativeKey *key, bool *shift)
 {
     // Characters of each key row, without and with Shift, and the evdev code of its first key
-    static const struct {
+    static constexpr struct {
         const char *unshifted;
         const char *shifted;
         quint32 firstCode;
@@ -198,7 +198,7 @@ void RemoteView::sendKeys(const QList<NativeKey> &keys)
 // Tags clipboard data krdc sets with the RemoteView that received it
 static constexpr const char s_clipboardSourceMime[] = "application/x-krdc-source-view";
 
-static const QString KEYCHAIN_SERVICE_NAME = QLatin1String("KRDC");
+static constexpr QLatin1StringView KEYCHAIN_SERVICE_NAME{"KRDC"};
 
 // Digest of the shareable content of clipboard data, ignoring krdc's tags
 static QByteArray clipboardFingerprint(const QMimeData *data)

@@ -27,7 +27,7 @@
 #include <KPasswordDialog>
 
 // Default SPICE port
-static const int DEFAULT_SPICE_PORT = 5900;
+static constexpr int DEFAULT_SPICE_PORT = 5900;
 
 // ---------------------------------------------------------------------------
 // Construction / destruction

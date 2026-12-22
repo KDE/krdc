@@ -34,10 +34,10 @@
 #include <QVBoxLayout>
 
 // Breeze positive, negative and neutral colors
-static const QColor s_doneColor(39, 174, 96);
-static const QColor s_failedColor(218, 68, 83);
-static const QColor s_noticeColor(61, 174, 233);
-static const int s_iconSize = 22;
+static constexpr QColor s_doneColor(39, 174, 96);
+static constexpr QColor s_failedColor(218, 68, 83);
+static constexpr QColor s_noticeColor(61, 174, 233);
+static constexpr int s_iconSize = 22;
 
 class StageIcon : public QWidget
 {
@@ -352,7 +352,7 @@ void ConnectionStatusWidget::setAutoReconnect(bool enabled)
 void ConnectionStatusWidget::startReconnectCountdown()
 {
     // Soon at first for a short drop, then less often while the host is down.
-    static const int delays[] = {3, 5, 10, 20, 30, 60};
+    static constexpr int delays[] = {3, 5, 10, 20, 30, 60};
     m_countdownRemaining = delays[std::min<qsizetype>(m_reconnectAttempt, std::size(delays) - 1)];
     log(i18nc("@info diagnostic timeline", "Reconnecting automatically in %1 s", m_countdownRemaining));
     m_countdownTimer->start();

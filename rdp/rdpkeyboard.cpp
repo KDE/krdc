@@ -28,7 +28,7 @@ struct Layout {
 };
 
 // clang-format off
-static const Layout layouts[] = {
+static constexpr Layout layouts[] = {
     {0, kli18n("Arabic (ar)"), KBD_ARABIC_101, "ara"},
     {1, kli18n("Czech (cs)"), KBD_CZECH, "cz"},
     {2, kli18n("Danish (da)"), KBD_DANISH, "dk"},

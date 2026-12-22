@@ -28,7 +28,7 @@
 #include <unistd.h>
 
 // for detecting intel AMT KVM vnc server
-static const QString INTEL_AMT_KVM_STRING = QLatin1String("Intel(r) AMT KVM");
+static constexpr QLatin1StringView INTEL_AMT_KVM_STRING{"Intel(r) AMT KVM"};
 // Collapse complex dirty regions to their bounding rect to bound region and copy overhead.
 static constexpr int MAX_DIRTY_RECTS = 64;
 

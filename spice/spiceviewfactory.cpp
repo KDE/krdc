@@ -22,7 +22,7 @@
 
 K_PLUGIN_CLASS_WITH_JSON(SpiceViewFactory, "krdc_spice.json")
 
-static const char VvGroup[] = "virt-viewer";
+static constexpr char VvGroup[] = "virt-viewer";
 static constexpr int MaxPort = 65535;
 // Far larger than any real .vv file, which is a few kilobytes including its certificate.
 static constexpr qint64 MaxVvFileSize = 1024 * 1024;

@@ -24,18 +24,18 @@
 #include <QTimer>
 #include <QWindow>
 
-static const int actionIconSize = 22;
-static const int toolBarRBMargin = 2;
-static const double toolBarOpacity = 0.8;
+static constexpr int actionIconSize = 22;
+static constexpr int toolBarRBMargin = 2;
+static constexpr double toolBarOpacity = 0.8;
 // Resting the pointer this close to the edge shows the hidden toolbar; the delay leaves the top of
 // the remote desktop usable.
-static const int revealEdgeWidth = 6;
-static const int revealDelay = 300;
+static constexpr int revealEdgeWidth = 6;
+static constexpr int revealDelay = 300;
 // How close the pointer has to be for the glow, and how far the glow reaches from the edge
-static const int glowDistance = 120;
-static const int glowDepth = 24;
-static const int autoHideTimeout = 500;
-static const int initialAutoHideTimeout = 2000;
+static constexpr int glowDistance = 120;
+static constexpr int glowDepth = 24;
+static constexpr int autoHideTimeout = 500;
+static constexpr int initialAutoHideTimeout = 2000;
 
 /**
  * Denotes the various states of the animation.

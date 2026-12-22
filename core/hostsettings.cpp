@@ -9,13 +9,13 @@
 #include "settings.h"
 
 #ifdef LIBSSH_FOUND
-static const char use_ssh_tunnel_config_key[] = "use_ssh_tunnel";
-static const char use_ssh_tunnel_loopback_config_key[] = "use_ssh_tunnel_loopback";
-static const char ssh_tunnel_port_config_key[] = "ssh_tunnel_port";
-static const char ssh_tunnel_user_name_config_key[] = "ssh_tunnel_user_name";
+static constexpr char use_ssh_tunnel_config_key[] = "use_ssh_tunnel";
+static constexpr char use_ssh_tunnel_loopback_config_key[] = "use_ssh_tunnel_loopback";
+static constexpr char ssh_tunnel_port_config_key[] = "ssh_tunnel_port";
+static constexpr char ssh_tunnel_user_name_config_key[] = "ssh_tunnel_user_name";
 #endif
 
-static const char auto_reconnect_config_key[] = "autoReconnect";
+static constexpr char auto_reconnect_config_key[] = "autoReconnect";
 
 HostSettings::HostSettings(const KConfigGroup &configGroup)
     : m_configGroup(configGroup)

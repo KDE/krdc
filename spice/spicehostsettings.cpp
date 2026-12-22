@@ -9,10 +9,10 @@
 
 #include <spice/enums.h>
 
-static const char enable_audio_config_key[] = "enableAudio";
-static const char enable_microphone_config_key[] = "enableMicrophone";
-static const char resolution_config_key[] = "resolution";
-static const char image_compression_config_key[] = "imageCompression";
+static constexpr char enable_audio_config_key[] = "enableAudio";
+static constexpr char enable_microphone_config_key[] = "enableMicrophone";
+static constexpr char resolution_config_key[] = "resolution";
+static constexpr char image_compression_config_key[] = "imageCompression";
 
 SpiceHostSettings::SpiceHostSettings(const KConfigGroup &configGroup)
     : HostSettings(configGroup)
