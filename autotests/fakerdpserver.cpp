@@ -254,6 +254,15 @@ FakeRdpServer::~FakeRdpServer()
     closeConnection();
 }
 
+void FakeRdpServer::disconnectClient(quint32 errorInfo)
+{
+    freerdp_set_error_info(m_peer->context->rdp, errorInfo);
+    if (errorInfo && !freerdp_send_error_info(m_peer->context->rdp)) {
+        qFatal("Cannot send the reason for disconnecting");
+    }
+    closeConnection();
+}
+
 void FakeRdpServer::closeConnection()
 {
     delete std::exchange(m_notifier, nullptr);

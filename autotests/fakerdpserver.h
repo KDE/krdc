@@ -48,6 +48,9 @@ public:
     /** Called when a client has logged in, while it waits for the server to set up the session. */
     std::function<void()> onLogin;
 
+    /** Closes the connection, after telling the client why if @p errorInfo is one of the ERRINFO_ codes. */
+    void disconnectClient(quint32 errorInfo = 0);
+
 #ifdef HAVE_FREERDP_SERVER
     struct ClipboardFormat {
         quint32 id = 0;
