@@ -48,9 +48,9 @@ bool HostSettings::showConfigAgain() const
     return m_configGroup.readEntry("showConfigAgain", true);
 }
 
-void HostSettings::setWalletSupport(bool walletSupport)
+void HostSettings::setWalletSupport(bool value)
 {
-    m_configGroup.writeEntry("walletSupport", walletSupport);
+    m_configGroup.writeEntry("walletSupport", value);
 }
 
 bool HostSettings::walletSupport() const
@@ -58,10 +58,10 @@ bool HostSettings::walletSupport() const
     return m_configGroup.readEntry("walletSupport", true);
 }
 
-void HostSettings::setHeight(int height)
+void HostSettings::setHeight(int value)
 {
-    if (height >= 0) {
-        m_configGroup.writeEntry("height", height);
+    if (value >= 0) {
+        m_configGroup.writeEntry("height", value);
     }
 }
 
@@ -70,10 +70,10 @@ int HostSettings::height() const
     return m_configGroup.readEntry("height", Settings::height());
 }
 
-void HostSettings::setWidth(int width)
+void HostSettings::setWidth(int value)
 {
-    if (width >= 0) {
-        m_configGroup.writeEntry("width", width);
+    if (value >= 0) {
+        m_configGroup.writeEntry("width", value);
     }
 }
 
@@ -158,9 +158,9 @@ bool HostSettings::useSshTunnel() const
     return m_configGroup.readEntry(use_ssh_tunnel_config_key, false);
 }
 
-void HostSettings::setUseSshTunnel(bool useSshTunnel)
+void HostSettings::setUseSshTunnel(bool value)
 {
-    m_configGroup.writeEntry(use_ssh_tunnel_config_key, useSshTunnel);
+    m_configGroup.writeEntry(use_ssh_tunnel_config_key, value);
 }
 
 bool HostSettings::useSshTunnelLoopback() const
@@ -168,9 +168,9 @@ bool HostSettings::useSshTunnelLoopback() const
     return m_configGroup.readEntry(use_ssh_tunnel_loopback_config_key, false);
 }
 
-void HostSettings::setUseSshTunnelLoopback(bool useSshTunnelLoopback)
+void HostSettings::setUseSshTunnelLoopback(bool value)
 {
-    m_configGroup.writeEntry(use_ssh_tunnel_loopback_config_key, useSshTunnelLoopback);
+    m_configGroup.writeEntry(use_ssh_tunnel_loopback_config_key, value);
 }
 
 int HostSettings::sshTunnelPort() const

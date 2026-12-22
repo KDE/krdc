@@ -98,64 +98,64 @@ public:
     void setPreventSessionLock(bool enabled);
 
     Resolution resolution() const;
-    void setResolution(Resolution resolution);
+    void setResolution(Resolution value);
 
     ColorDepth colorDepth() const;
-    void setColorDepth(ColorDepth colorDepth);
+    void setColorDepth(ColorDepth value);
 
     int keyboardLayout() const;
     RdpKeyboardLayout rdpKeyboardLayout() const;
-    void setKeyboardLayout(int keyboardLayout);
+    void setKeyboardLayout(int value);
 
     Sound sound() const;
-    void setSound(Sound sound);
+    void setSound(Sound value);
 
     Acceleration acceleration() const;
-    void setAcceleration(Acceleration acceleration);
+    void setAcceleration(Acceleration value);
 
-    void setShareMedia(const QString &shareMedia);
+    void setShareMedia(const QString &value);
     QString shareMedia() const;
 
     TlsSecLevel tlsSecLevel() const;
-    void setTlsSecLevel(TlsSecLevel tlsSecLevel);
+    void setTlsSecLevel(TlsSecLevel value);
 
     // Proxy settings
     bool useProxy() const;
-    void setUseProxy(bool useProxy);
+    void setUseProxy(bool value);
 
     ProxyProtocol proxyProtocol() const;
-    void setProxyProtocol(ProxyProtocol proxyProtocol);
+    void setProxyProtocol(ProxyProtocol value);
 
     QString proxyUsername() const;
-    void setProxyUsername(const QString &proxyUsername);
+    void setProxyUsername(const QString &value);
 
     QString proxyPassword() const;
-    void setProxyPassword(const QString &proxyPassword);
+    void setProxyPassword(const QString &value);
 
     QString proxyHost() const;
-    void setProxyHost(const QString &proxyHost);
+    void setProxyHost(const QString &value);
 
     // Gateway settings
     bool useGateway() const;
-    void setUseGateway(bool useGateway);
+    void setUseGateway(bool value);
 
     GatewayTransportType gatewayTransportType() const;
-    void setGatewayTransportType(GatewayTransportType gatewayTransportType);
+    void setGatewayTransportType(GatewayTransportType value);
 
     QString gatewayUsername() const;
-    void setGatewayUsername(const QString &gatewayUsername);
+    void setGatewayUsername(const QString &value);
 
     QString gatewayPassword() const;
-    void setGatewayPassword(const QString &gatewayPassword);
+    void setGatewayPassword(const QString &value);
 
     QString gatewayServer() const;
-    void setGatewayServer(const QString &gatewayServer);
+    void setGatewayServer(const QString &value);
 
     QString gatewayDomain() const;
-    void setGatewayDomain(const QString &gatewayDomain);
+    void setGatewayDomain(const QString &value);
 
     QString smartcardName() const;
-    void setSmartcardName(const QString &smartcardName);
+    void setSmartcardName(const QString &value);
 
     bool securityNLA() const;
     void setSecurityNLA(bool enabled);
@@ -182,13 +182,13 @@ public:
     void setAuthPkgU2u(bool enabled);
 
     DesktopScaleFactor desktopScaleFactor() const;
-    void setDesktopScaleFactor(DesktopScaleFactor desktopScaleFactor);
+    void setDesktopScaleFactor(DesktopScaleFactor value);
 
     int desktopScaleFactorCustom() const;
-    void setDesktopScaleFactorCustom(int desktopScaleFactorCustom);
+    void setDesktopScaleFactorCustom(int value);
 
     DeviceScaleFactor deviceScaleFactor() const;
-    void setDeviceScaleFactor(DeviceScaleFactor deviceScaleFactor);
+    void setDeviceScaleFactor(DeviceScaleFactor value);
 };
 
 /**

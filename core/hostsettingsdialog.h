@@ -50,8 +50,8 @@ public:
     void setConnectionDetails(const QString &name, const QUrl &url);
     /** The name of the connection, which all settings before connecting let the user change. */
     void setConnectionName(const QString &name);
-    QString connectionName() const;
-    QUrl connectionUrl() const;
+    const QString &connectionName() const;
+    const QUrl &connectionUrl() const;
 
 protected:
     explicit HostSettingsDialog(QObject *parent);

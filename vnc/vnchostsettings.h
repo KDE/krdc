@@ -21,7 +21,7 @@ public:
     void setQualityPreset(VncQualityPreset preset);
     VncQualityPreset qualityPreset() const;
 
-    void setColorDepth(VncColorDepth colorDepth);
+    void setColorDepth(VncColorDepth value);
     VncColorDepth colorDepth() const;
     VncColorDepth resolvedColorDepth() const;
 
@@ -37,7 +37,7 @@ public:
     VncQualitySettings effectiveQualitySettings() const;
 
     bool dontCopyPasswords() const;
-    void setDontCopyPasswords(bool dontCopyPasswords);
+    void setDontCopyPasswords(bool value);
 
     int scrollMultiplier() const;
     void setScrollMultiplier(int multiplier);

@@ -44,9 +44,9 @@ VncQualityPreset VncHostSettings::qualityPreset() const
     return static_cast<VncQualityPreset>(stored - 1);
 }
 
-void VncHostSettings::setColorDepth(VncColorDepth colorDepth)
+void VncHostSettings::setColorDepth(VncColorDepth value)
 {
-    m_configGroup.writeEntry(color_depth_config_key, qBound(0, int(colorDepth), int(VncColorDepth::LowColor8)));
+    m_configGroup.writeEntry(color_depth_config_key, qBound(0, int(value), int(VncColorDepth::LowColor8)));
 }
 
 VncColorDepth VncHostSettings::colorDepth() const
@@ -104,9 +104,9 @@ bool VncHostSettings::dontCopyPasswords() const
     return m_configGroup.readEntry(dont_copy_passwords_config_key, Settings::dontCopyPasswords());
 }
 
-void VncHostSettings::setDontCopyPasswords(bool dontCopyPasswords)
+void VncHostSettings::setDontCopyPasswords(bool value)
 {
-    m_configGroup.writeEntry(dont_copy_passwords_config_key, dontCopyPasswords);
+    m_configGroup.writeEntry(dont_copy_passwords_config_key, value);
 }
 
 int VncHostSettings::scrollMultiplier() const

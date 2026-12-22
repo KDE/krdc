@@ -1038,7 +1038,7 @@ int RdpSession::initializeSingleMonitor(rdpSettings *settings, RdpSession *sessi
 
 int RdpSession::initializeMultiMonitor(rdpSettings *settings, RdpSession *session)
 {
-    auto preferences = session->m_hostSettings;
+    const auto *preferences = session->m_hostSettings;
 
     if (session->m_size.width() < 1 || session->m_size.height() < 1) {
         return -1;

@@ -162,19 +162,8 @@ void HostSettingsDialog::acceptConfig()
 
 bool HostSettingsDialog::showDialogIfNeeded(QWidget *parent)
 {
-    if (settings().hostConfigured()) {
-        if (settings().showConfigAgain()) {
-            qCDebug(KRDC) << "Show config dialog again";
-            return execDialog(parent, true);
-        } else
-            return true; // no changes, no need to save
-    } else {
-        qCDebug(KRDC) << "No config found, create new";
-        if (Settings::showPreferencesForNewConnections())
-            return execDialog(parent, true);
-        else
-            return true;
-    }
+    const bool show = settings().hostConfigured() ? settings().showConfigAgain() : Settings::showPreferencesForNewConnections();
+    return !show || execDialog(parent, true);
 }
 
 bool HostSettingsDialog::showDialog(QWidget *parent)
@@ -379,8 +368,9 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
 #endif
 
     if (widget) {
-        if (widget->layout())
+        if (widget->layout()) {
             widget->layout()->setContentsMargins(0, 0, 0, 0);
+        }
 
         allSettingsLayout->addWidget(widget);
     }
@@ -495,12 +485,12 @@ void HostSettingsDialog::setConnectionName(const QString &name)
     m_connectionName = name;
 }
 
-QString HostSettingsDialog::connectionName() const
+const QString &HostSettingsDialog::connectionName() const
 {
     return m_connectionName;
 }
 
-QUrl HostSettingsDialog::connectionUrl() const
+const QUrl &HostSettingsDialog::connectionUrl() const
 {
     return m_connectionUrl;
 }

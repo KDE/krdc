@@ -31,7 +31,7 @@ public:
 
     // Default for the remember checkbox; saved credentials can still be used.
     bool walletSupport() const;
-    void setWalletSupport(bool walletSupport);
+    void setWalletSupport(bool value);
 
     /** Whether scaling is enabled when session is full screen */
     bool fullscreenScale() const;
@@ -60,16 +60,16 @@ public:
 
     /** Saved height. Generally used for the viewsize. */
     virtual int height() const;
-    void setHeight(int height);
+    void setHeight(int value);
     /** Saved width. Generally used for the viewsize. */
     virtual int width() const;
-    void setWidth(int width);
+    void setWidth(int value);
 
 #ifdef LIBSSH_FOUND
     bool useSshTunnel() const;
-    void setUseSshTunnel(bool useSshTunnel);
+    void setUseSshTunnel(bool value);
     bool useSshTunnelLoopback() const;
-    void setUseSshTunnelLoopback(bool useSshTunnelLoopback);
+    void setUseSshTunnelLoopback(bool value);
     int sshTunnelPort() const;
     void setSshTunnelPort(int port);
     QString sshTunnelUserName() const;

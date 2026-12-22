@@ -36,7 +36,7 @@ static void migrateAuthPkgList(KConfigGroup &group)
         return;
     }
     const auto tokens = legacy.split(QLatin1Char(','), Qt::SkipEmptyParts);
-    for (QString token : tokens) {
+    for (const QString &token : tokens) {
         const bool denied = token.trimmed().startsWith(QLatin1Char('!'));
         const QString name = token.trimmed().remove(QLatin1Char('!')).toLower();
         if (name == QLatin1String("kerberos")) {
@@ -203,9 +203,9 @@ RdpHostSettings::Resolution RdpHostSettings::resolution() const
     return Resolution(m_configGroup.readEntry("resolution", Settings::resolution()));
 }
 
-void RdpHostSettings::setResolution(Resolution resolution)
+void RdpHostSettings::setResolution(Resolution value)
 {
-    m_configGroup.writeEntry("resolution", int(resolution));
+    m_configGroup.writeEntry("resolution", int(value));
 }
 
 RdpHostSettings::Acceleration RdpHostSettings::acceleration() const
@@ -213,14 +213,14 @@ RdpHostSettings::Acceleration RdpHostSettings::acceleration() const
     return Acceleration(m_configGroup.readEntry("acceleration", Settings::acceleration()));
 }
 
-void RdpHostSettings::setAcceleration(Acceleration acceleration)
+void RdpHostSettings::setAcceleration(Acceleration value)
 {
-    m_configGroup.writeEntry("acceleration", int(acceleration));
+    m_configGroup.writeEntry("acceleration", int(value));
 }
 
-void RdpHostSettings::setColorDepth(ColorDepth colorDepth)
+void RdpHostSettings::setColorDepth(ColorDepth value)
 {
-    m_configGroup.writeEntry("colorDepth", int(colorDepth));
+    m_configGroup.writeEntry("colorDepth", int(value));
 }
 
 RdpHostSettings::ColorDepth RdpHostSettings::colorDepth() const
@@ -228,9 +228,9 @@ RdpHostSettings::ColorDepth RdpHostSettings::colorDepth() const
     return ColorDepth(m_configGroup.readEntry("colorDepth", Settings::colorDepth()));
 }
 
-void RdpHostSettings::setKeyboardLayout(int keyboardLayout)
+void RdpHostSettings::setKeyboardLayout(int value)
 {
-    m_configGroup.writeEntry("keyboardLayout", keyboardLayout);
+    m_configGroup.writeEntry("keyboardLayout", value);
 }
 
 int RdpHostSettings::keyboardLayout() const
@@ -247,9 +247,9 @@ RdpHostSettings::RdpKeyboardLayout RdpHostSettings::rdpKeyboardLayout() const
     return {RdpKeyboard::windowsLayoutId(layout), layout == RdpKeyboard::TextLayout};
 }
 
-void RdpHostSettings::setSound(Sound sound)
+void RdpHostSettings::setSound(Sound value)
 {
-    m_configGroup.writeEntry("sound", int(sound));
+    m_configGroup.writeEntry("sound", int(value));
 }
 
 RdpHostSettings::Sound RdpHostSettings::sound() const
@@ -257,9 +257,9 @@ RdpHostSettings::Sound RdpHostSettings::sound() const
     return Sound(m_configGroup.readEntry("sound", Settings::sound()));
 }
 
-void RdpHostSettings::setShareMedia(const QString &shareMedia)
+void RdpHostSettings::setShareMedia(const QString &value)
 {
-    m_configGroup.writeEntry("shareMedia", shareMedia);
+    m_configGroup.writeEntry("shareMedia", value);
 }
 
 QString RdpHostSettings::shareMedia() const
@@ -267,9 +267,9 @@ QString RdpHostSettings::shareMedia() const
     return m_configGroup.readEntry("shareMedia", Settings::shareMedia());
 }
 
-void RdpHostSettings::setTlsSecLevel(TlsSecLevel tlsSecLevel)
+void RdpHostSettings::setTlsSecLevel(TlsSecLevel value)
 {
-    m_configGroup.writeEntry("tlsSecLevel", int(tlsSecLevel));
+    m_configGroup.writeEntry("tlsSecLevel", int(value));
 }
 
 RdpHostSettings::TlsSecLevel RdpHostSettings::tlsSecLevel() const
@@ -282,9 +282,9 @@ bool RdpHostSettings::useProxy() const
 {
     return m_configGroup.readEntry("useProxy", Settings::useProxy());
 }
-void RdpHostSettings::setUseProxy(bool useProxy)
+void RdpHostSettings::setUseProxy(bool value)
 {
-    m_configGroup.writeEntry("useProxy", useProxy);
+    m_configGroup.writeEntry("useProxy", value);
 }
 
 RdpHostSettings::ProxyProtocol RdpHostSettings::proxyProtocol() const
@@ -292,36 +292,36 @@ RdpHostSettings::ProxyProtocol RdpHostSettings::proxyProtocol() const
     return ProxyProtocol(m_configGroup.readEntry("proxyProtocol", Settings::proxyProtocol()));
 }
 
-void RdpHostSettings::setProxyProtocol(RdpHostSettings::ProxyProtocol proxyProtocol)
+void RdpHostSettings::setProxyProtocol(RdpHostSettings::ProxyProtocol value)
 {
-    m_configGroup.writeEntry("proxyProtocol", int(proxyProtocol));
+    m_configGroup.writeEntry("proxyProtocol", int(value));
 }
 
 QString RdpHostSettings::proxyUsername() const
 {
     return QString(m_configGroup.readEntry("proxyUsername", Settings::proxyUsername()));
 }
-void RdpHostSettings::setProxyUsername(const QString &proxyUsername)
+void RdpHostSettings::setProxyUsername(const QString &value)
 {
-    m_configGroup.writeEntry("proxyUsername", proxyUsername);
+    m_configGroup.writeEntry("proxyUsername", value);
 }
 
 QString RdpHostSettings::proxyPassword() const
 {
     return QString(m_configGroup.readEntry("proxyPassword", Settings::proxyPassword()));
 }
-void RdpHostSettings::setProxyPassword(const QString &proxyPassword)
+void RdpHostSettings::setProxyPassword(const QString &value)
 {
-    m_configGroup.writeEntry("proxyPassword", proxyPassword);
+    m_configGroup.writeEntry("proxyPassword", value);
 }
 
 QString RdpHostSettings::proxyHost() const
 {
     return QString(m_configGroup.readEntry("proxyHost", Settings::proxyHost()));
 }
-void RdpHostSettings::setProxyHost(const QString &proxyHost)
+void RdpHostSettings::setProxyHost(const QString &value)
 {
-    m_configGroup.writeEntry("proxyHost", proxyHost);
+    m_configGroup.writeEntry("proxyHost", value);
 }
 
 // Gateway settings
@@ -329,63 +329,63 @@ bool RdpHostSettings::useGateway() const
 {
     return m_configGroup.readEntry("useGateway", Settings::useGateway());
 }
-void RdpHostSettings::setUseGateway(bool useGateway)
+void RdpHostSettings::setUseGateway(bool value)
 {
-    m_configGroup.writeEntry("useGateway", useGateway);
+    m_configGroup.writeEntry("useGateway", value);
 }
 
 RdpHostSettings::GatewayTransportType RdpHostSettings::gatewayTransportType() const
 {
     return GatewayTransportType(m_configGroup.readEntry("gatewayTransportType", int(Settings::gatewayTransportType())));
 }
-void RdpHostSettings::setGatewayTransportType(RdpHostSettings::GatewayTransportType gatewayTransportType)
+void RdpHostSettings::setGatewayTransportType(RdpHostSettings::GatewayTransportType value)
 {
-    m_configGroup.writeEntry("gatewayTransportType", int(gatewayTransportType));
+    m_configGroup.writeEntry("gatewayTransportType", int(value));
 }
 
 QString RdpHostSettings::gatewayUsername() const
 {
     return QString(m_configGroup.readEntry("gatewayUsername", Settings::gatewayUsername()));
 }
-void RdpHostSettings::setGatewayUsername(const QString &gatewayUsername)
+void RdpHostSettings::setGatewayUsername(const QString &value)
 {
-    m_configGroup.writeEntry("gatewayUsername", gatewayUsername);
+    m_configGroup.writeEntry("gatewayUsername", value);
 }
 
 QString RdpHostSettings::gatewayPassword() const
 {
     return QString(m_configGroup.readEntry("gatewayPassword", Settings::gatewayPassword()));
 }
-void RdpHostSettings::setGatewayPassword(const QString &gatewayPassword)
+void RdpHostSettings::setGatewayPassword(const QString &value)
 {
-    m_configGroup.writeEntry("gatewayPassword", gatewayPassword);
+    m_configGroup.writeEntry("gatewayPassword", value);
 }
 
 QString RdpHostSettings::gatewayServer() const
 {
     return QString(m_configGroup.readEntry("gatewayServer", Settings::gatewayServer()));
 }
-void RdpHostSettings::setGatewayServer(const QString &gatewayServer)
+void RdpHostSettings::setGatewayServer(const QString &value)
 {
-    m_configGroup.writeEntry("gatewayServer", gatewayServer);
+    m_configGroup.writeEntry("gatewayServer", value);
 }
 
 QString RdpHostSettings::gatewayDomain() const
 {
     return QString(m_configGroup.readEntry("gatewayDomain", Settings::gatewayDomain()));
 }
-void RdpHostSettings::setGatewayDomain(const QString &gatewayDomain)
+void RdpHostSettings::setGatewayDomain(const QString &value)
 {
-    m_configGroup.writeEntry("gatewayDomain", gatewayDomain);
+    m_configGroup.writeEntry("gatewayDomain", value);
 }
 
 QString RdpHostSettings::smartcardName() const
 {
     return QString(m_configGroup.readEntry("smartcardName", Settings::smartcardName()));
 }
-void RdpHostSettings::setSmartcardName(const QString &smartcardName)
+void RdpHostSettings::setSmartcardName(const QString &value)
 {
-    m_configGroup.writeEntry("smartcardName", smartcardName);
+    m_configGroup.writeEntry("smartcardName", value);
 }
 
 bool RdpHostSettings::securityNLA() const
@@ -479,23 +479,23 @@ RdpHostSettings::DesktopScaleFactor RdpHostSettings::desktopScaleFactor() const
 {
     return DesktopScaleFactor(m_configGroup.readEntry("desktopScaleFactor", Settings::desktopScaleFactor()));
 }
-void RdpHostSettings::setDesktopScaleFactor(DesktopScaleFactor desktopScaleFactor)
+void RdpHostSettings::setDesktopScaleFactor(DesktopScaleFactor value)
 {
-    m_configGroup.writeEntry("desktopScaleFactor", int(desktopScaleFactor));
+    m_configGroup.writeEntry("desktopScaleFactor", int(value));
 }
 int RdpHostSettings::desktopScaleFactorCustom() const
 {
     return m_configGroup.readEntry("desktopScaleFactorCustom", Settings::desktopScaleFactorCustom());
 }
-void RdpHostSettings::setDesktopScaleFactorCustom(int desktopScaleFactorCustom)
+void RdpHostSettings::setDesktopScaleFactorCustom(int value)
 {
-    m_configGroup.writeEntry("desktopScaleFactorCustom", desktopScaleFactorCustom);
+    m_configGroup.writeEntry("desktopScaleFactorCustom", value);
 }
 RdpHostSettings::DeviceScaleFactor RdpHostSettings::deviceScaleFactor() const
 {
     return DeviceScaleFactor(m_configGroup.readEntry("deviceScaleFactor", Settings::deviceScaleFactor()));
 }
-void RdpHostSettings::setDeviceScaleFactor(DeviceScaleFactor deviceScaleFactor)
+void RdpHostSettings::setDeviceScaleFactor(DeviceScaleFactor value)
 {
-    m_configGroup.writeEntry("deviceScaleFactor", int(deviceScaleFactor));
+    m_configGroup.writeEntry("deviceScaleFactor", int(value));
 }
