@@ -1430,6 +1430,23 @@ bool RdpSession::sendUnicodeCharacter(char32_t character)
     return true;
 }
 
+// The remote pixel under the pointer; the epsilon stops exact pixel positions rounding down.
+static QPointF remotePosition(QPointF position, const QWidget *source, const QRect &remoteRect)
+{
+    return {remoteRect.x() + std::floor(position.x() * remoteRect.width() / source->width() + 1e-6),
+            remoteRect.y() + std::floor(position.y() * remoteRect.height() / source->height() + 1e-6)};
+}
+
+// A negative rotation is stored as its 8-bit two's complement.
+static UINT16 wheelFlags(UINT16 wheel, int delta)
+{
+    const unsigned value = std::clamp(std::abs(delta), 0, 0xFF);
+    if (delta < 0) {
+        return wheel | PTR_FLAGS_WHEEL_NEGATIVE | (0x100 - value);
+    }
+    return wheel | value;
+}
+
 bool RdpSession::sendEvent(QEvent *event, QWidget *source)
 {
     return sendEvent(event, source, QRect{0, 0, m_size.width(), m_size.height()});
@@ -1458,10 +1475,7 @@ bool RdpSession::sendEvent(QEvent *event, QWidget *source, const QRect &remoteRe
     case QEvent::MouseButtonDblClick:
     case QEvent::MouseMove: {
         auto mouseEvent = static_cast<QMouseEvent *>(event);
-        // The remote pixel under the pointer; the epsilon stops exact pixel positions rounding down.
-        const auto position = mouseEvent->position();
-        const qreal x = remoteRect.x() + std::floor(position.x() * remoteRect.width() / source->width() + 1e-6);
-        const qreal y = remoteRect.y() + std::floor(position.y() * remoteRect.height() / source->height() + 1e-6);
+        const QPointF position = remotePosition(mouseEvent->position(), source, remoteRect);
 
         bool extendedEvent = false;
         UINT16 flags = 0;
@@ -1499,47 +1513,28 @@ bool RdpSession::sendEvent(QEvent *event, QWidget *source, const QRect &remoteRe
         }
 
         if (extendedEvent) {
-            freerdp_input_send_extended_mouse_event(input, flags, uint16_t(x), uint16_t(y));
+            freerdp_input_send_extended_mouse_event(input, flags, uint16_t(position.x()), uint16_t(position.y()));
         } else {
-            freerdp_input_send_mouse_event(input, flags, uint16_t(x), uint16_t(y));
+            freerdp_input_send_mouse_event(input, flags, uint16_t(position.x()), uint16_t(position.y()));
         }
 
         return true;
     }
     case QEvent::Wheel: {
         auto wheelEvent = static_cast<QWheelEvent *>(event);
-        auto delta = wheelEvent->angleDelta();
+        const QPoint delta = wheelEvent->angleDelta();
 
-        uint16_t flags = 0;
-        uint16_t value = 0;
+        UINT16 flags = 0;
         if (delta.y() != 0) {
-            value = std::clamp(std::abs(delta.y()), 0, 0xFF);
-            flags |= PTR_FLAGS_WHEEL;
-            if (wheelEvent->angleDelta().y() < 0) {
-                flags |= PTR_FLAGS_WHEEL_NEGATIVE;
-                flags = (flags & 0xFF00) | (0x100 - value);
-            } else {
-                flags |= value;
-            }
+            flags = wheelFlags(PTR_FLAGS_WHEEL, delta.y());
         } else if (delta.x() != 0) {
-            value = std::clamp(std::abs(delta.x()), 0, 0xFF);
-            flags |= PTR_FLAGS_HWHEEL;
-            if (wheelEvent->angleDelta().x() < 0) {
-                flags |= PTR_FLAGS_WHEEL_NEGATIVE;
-                flags = (flags & 0xFF00) | (0x100 - value);
-            } else {
-                flags |= value;
-            }
+            flags = wheelFlags(PTR_FLAGS_HWHEEL, delta.x());
         } else {
             break;
         }
 
-        // The remote pixel under the pointer; the epsilon stops exact pixel positions rounding down.
-        const auto position = wheelEvent->position();
-        const qreal x = remoteRect.x() + std::floor(position.x() * remoteRect.width() / source->width() + 1e-6);
-        const qreal y = remoteRect.y() + std::floor(position.y() * remoteRect.height() / source->height() + 1e-6);
-
-        freerdp_input_send_mouse_event(input, flags, uint16_t(x), uint16_t(y));
+        const QPointF position = remotePosition(wheelEvent->position(), source, remoteRect);
+        freerdp_input_send_mouse_event(input, flags, uint16_t(position.x()), uint16_t(position.y()));
         return true;
     }
     default:
