@@ -1683,7 +1683,8 @@ void RdpSession::run()
 
     LARGE_INTEGER due;
     due.QuadPart = 0;
-    if (!SetWaitableTimer(timer, &due, 1, nullptr, nullptr, false)) {
+    // FreeRDP's own events wake the loop; the timer is for clipboard retries and preventing session lock.
+    if (!SetWaitableTimer(timer, &due, 50, nullptr, nullptr, false)) {
         CloseHandle(timer);
         return;
     }
@@ -1699,10 +1700,8 @@ void RdpSession::run()
         }
 
         handles[0] = timer;
-        auto count = freerdp_get_event_handles(m_context.rdp, &handles[1], ARRAYSIZE(handles) - 1);
-
-        auto status = WaitForMultipleObjects(count, handles, FALSE, INFINITE);
-        if (status == WAIT_FAILED) {
+        const auto count = freerdp_get_event_handles(m_context.rdp, &handles[1], ARRAYSIZE(handles) - 1);
+        if (count == 0 || WaitForMultipleObjects(count + 1, handles, FALSE, INFINITE) == WAIT_FAILED) {
             emitErrorMessage();
             break;
         }
