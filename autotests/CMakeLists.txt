@@ -17,6 +17,7 @@ krdc_add_test(typetexttest)
 krdc_add_test(bookmarkstoretest ../bookmarkstore.cpp)
 
 # Without BUILD_ZEROCONF, so the model doesn't browse the network
+krdc_add_test(remotedesktopsmodeltest ../bookmarkstore.cpp ../remotedesktopsmodel.cpp)
 krdc_add_test(newconnectionpagetest
     ../bookmarkstore.cpp
     ../connectiondelegate.cpp
@@ -26,7 +27,7 @@ krdc_add_test(newconnectionpagetest
 )
 target_link_libraries(newconnectionpagetest KF6::IconThemes)
 
-foreach(test bookmarkstoretest newconnectionpagetest)
+foreach(test bookmarkstoretest remotedesktopsmodeltest newconnectionpagetest)
     target_compile_definitions(${test} PRIVATE TRANSLATION_DOMAIN="krdc")
     target_link_libraries(${test} KF6::Bookmarks)
     ecm_qt_declare_logging_category(${test} HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
