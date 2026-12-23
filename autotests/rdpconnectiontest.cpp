@@ -52,6 +52,8 @@ private Q_SLOTS:
     void wrongPassword();
     void serverNotRunning();
     void gatewayTurnedOff();
+    void invalidServerAddress_data();
+    void invalidServerAddress();
     void acceptGatewayConsent();
     void declineGatewayConsent();
     void gatewayServiceMessage();
@@ -251,6 +253,33 @@ void RdpConnectionTest::gatewayTurnedOff()
 
     QCOMPARE(error.stage, ConnectionError::Stage::Network);
     QVERIFY(!error.steps.join(QLatin1Char('\n')).contains(gateway));
+}
+
+void RdpConnectionTest::invalidServerAddress_data()
+{
+    QTest::addColumn<QString>("option");
+    QTest::addColumn<QString>("addressKey");
+
+    QTest::newRow("gateway") << QStringLiteral("useGateway") << QStringLiteral("gatewayServer");
+    QTest::newRow("proxy") << QStringLiteral("useProxy") << QStringLiteral("proxyHost");
+}
+
+// Connecting directly instead would send the login around the gateway or proxy
+void RdpConnectionTest::invalidServerAddress()
+{
+    QFETCH(const QString, option);
+    QFETCH(const QString, addressKey);
+    const QString address = QStringLiteral("server:99999");
+    KConfigGroup group = m_config.group(QStringLiteral("host"));
+    group.writeEntry(option, true);
+    group.writeEntry(addressKey, address);
+    const QSignalSpy connections(m_server.get(), &QTcpServer::newConnection);
+    createView();
+
+    const ConnectionError error = failToConnect();
+
+    QVERIFY(error.message.contains(address));
+    QVERIFY(connections.isEmpty());
 }
 
 void RdpConnectionTest::createGateway()

@@ -375,6 +375,15 @@ void RdpView::readGatewayPassword()
 
 void RdpView::startSession()
 {
+    if (m_hostSettings->useGateway() && RdpHostSettings::parseServerAddress(m_hostSettings->gatewayServer()).isEmpty()) {
+        refuseServerAddress(i18nc("@label %1 is a server address", "The gateway address “%1” is not valid.", m_hostSettings->gatewayServer()));
+        return;
+    }
+    if (m_hostSettings->useProxy() && RdpHostSettings::parseServerAddress(m_hostSettings->proxyHost()).isEmpty()) {
+        refuseServerAddress(i18nc("@label %1 is a server address", "The proxy address “%1” is not valid.", m_hostSettings->proxyHost()));
+        return;
+    }
+
     // Another tab's login may have been refused during a read.
     m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(gatewayPasswordKey()));
     if (!m_session->start()) {
@@ -385,6 +394,18 @@ void RdpView::startSession()
     // Lets Qt compose dead keys, see inputMethodEvent()
     setAttribute(Qt::WA_InputMethodEnabled, m_session->sendsText());
     setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
+}
+
+// Connecting without the gateway or proxy would send the login somewhere the user did not ask for.
+void RdpView::refuseServerAddress(const QString &message)
+{
+    ConnectionError report = ConnectionError::create(ConnectionError::Stage::Network, message);
+    report.title = i18nc("@title connection error", "Invalid address");
+    report.steps = {i18nc("@info", "Correct the address in the host settings.")};
+    report.actions = ConnectionError::EditSettings;
+    report.transient = false;
+    reportError(report);
+    Q_EMIT disconnected();
 }
 
 void RdpView::cancelConnection()
