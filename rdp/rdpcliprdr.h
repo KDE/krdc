@@ -41,7 +41,9 @@ public:
 
 private:
     static RdpClipboard *from(CliprdrClientContext *cliprdr);
+    bool exchangeAllowed() const;
 
+    static UINT onClientFileContentsRequest(CliprdrClientContext *cliprdr, const CLIPRDR_FILE_CONTENTS_REQUEST *fileContentsRequest);
     static UINT onDelegateFileSizeSuccess(wClipboardDelegate *delegate, const wClipboardFileSizeRequest *request, UINT64 fileSize);
     static UINT onDelegateFileSizeFailure(wClipboardDelegate *delegate, const wClipboardFileSizeRequest *request, UINT errorCode);
     static UINT onDelegateFileRangeSuccess(wClipboardDelegate *delegate, const wClipboardFileRangeRequest *request, const BYTE *data, UINT32 size);
@@ -57,6 +59,7 @@ private:
     CliprdrFileContext *m_fileContext = nullptr;
     QList<CLIPRDR_FORMAT *> m_serverFormats;
     CliprdrClientContext *m_cliprdr = nullptr;
+    pcCliprdrClientFileContentsRequest m_sendFileContentsRequest = nullptr;
     UINT32 m_clipboardCapabilities = 0;
 
     // Serialize retries on the session thread with the CLIPRDR callbacks.

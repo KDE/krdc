@@ -194,6 +194,7 @@ bool RdpView::startConnection()
         session->deleteLater();
     });
     m_session->setHostSettings(m_hostSettings.get());
+    updateClipboardExchange();
     m_session->setHost(m_host);
     m_session->setPort(m_port);
     m_session->setUser(m_user);
@@ -612,6 +613,25 @@ bool RdpView::supportsViewOnly() const
 bool RdpView::supportsClipboardSharing() const
 {
     return true;
+}
+
+void RdpView::setViewOnly(bool viewOnly)
+{
+    RemoteView::setViewOnly(viewOnly);
+    updateClipboardExchange();
+}
+
+void RdpView::updateConfiguration()
+{
+    RemoteView::updateConfiguration();
+    updateClipboardExchange();
+}
+
+void RdpView::updateClipboardExchange()
+{
+    if (m_session) {
+        m_session->setClipboardExchangeAllowed(m_hostSettings->clipboardSharing() && !m_viewOnly);
+    }
 }
 
 void RdpView::showLocalCursor(LocalCursorState state)

@@ -65,8 +65,10 @@ public:
     void setFullscreenMinimized(bool minimized) override;
 
     QPixmap takeScreenshot() override;
+    void updateConfiguration() override;
 
 public Q_SLOTS:
+    void setViewOnly(bool viewOnly) override;
     void scaleResize(int w, int h) override;
     void onAuthRequested();
     void onGatewayAuthRequested(const QString &user, const QString &domain);
@@ -98,6 +100,7 @@ protected:
 private:
     void onRectangleUpdated(const QRect &remoteRect, const QSize &remoteSize);
     void handleError(unsigned int error);
+    void updateClipboardExchange();
     void updateRemoteCursor();
     void localPointerUsed();
     void sendKeyAsText(QKeyEvent *event);

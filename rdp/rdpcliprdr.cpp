@@ -18,6 +18,8 @@
 #include <freerdp/version.h>
 #include <winpr/image.h>
 
+#include <utility>
+
 #include "krdc_debug.h"
 
 static void cliprdr_format_free(CLIPRDR_FORMAT *formats, size_t count)
@@ -36,6 +38,11 @@ static void cliprdr_format_free(CLIPRDR_FORMAT *formats, size_t count)
 RdpClipboard *RdpClipboard::from(CliprdrClientContext *cliprdr)
 {
     return reinterpret_cast<RdpClipboard *>(cliprdr_file_context_get_context(reinterpret_cast<CliprdrFileContext *>(cliprdr->custom)));
+}
+
+bool RdpClipboard::exchangeAllowed() const
+{
+    return m_krdp->session->clipboardExchangeAllowed();
 }
 
 namespace
@@ -420,6 +427,9 @@ UINT RdpClipboard::onSendClientFormatDataRequest(CliprdrClientContext *cliprdr, 
     if (!cliprdr->ClientFormatDataRequest) {
         return ERROR_INVALID_PARAMETER;
     }
+    if (!kclip->exchangeAllowed()) {
+        return CHANNEL_RC_OK;
+    }
 
     CLIPRDR_FORMAT_DATA_REQUEST formatDataRequest = {};
     formatDataRequest.common.msgType = CB_FORMAT_DATA_REQUEST;
@@ -601,8 +611,11 @@ UINT RdpClipboard::onServerFormatDataRequest(CliprdrClientContext *cliprdr, cons
     }
 
     ClipboardLocker lock(kclip->m_clipboard);
-    UINT32 size;
-    auto data = reinterpret_cast<BYTE *>(ClipboardGetData(kclip->m_clipboard, formatDataRequest->requestedFormatId, &size));
+    UINT32 size = 0;
+    BYTE *data = nullptr;
+    if (kclip->exchangeAllowed()) {
+        data = reinterpret_cast<BYTE *>(ClipboardGetData(kclip->m_clipboard, formatDataRequest->requestedFormatId, &size));
+    }
 
     // WinPR hands back a raw FILEDESCRIPTORW array; the wire format needs a cItems prefix.
     if (data && formatDataRequest->requestedFormatId == ClipboardGetFormatId(kclip->m_clipboard, "FileGroupDescriptorW")) {
@@ -781,6 +794,9 @@ UINT RdpClipboard::onServerFileContentsRequest(CliprdrClientContext *cliprdr, co
     if (!cliprdr || !fileContentsRequest || !cliprdr->ClientFileContentsResponse) {
         return ERROR_INVALID_PARAMETER;
     }
+    if (!kclip->exchangeAllowed()) {
+        return kclip->sendFileContentsResponse(fileContentsRequest->streamId, {}, false);
+    }
 
     ClipboardLocker lock(kclip->m_clipboard);
     wClipboardDelegate *delegate = ClipboardGetDelegate(kclip->m_clipboard);
@@ -807,6 +823,19 @@ UINT RdpClipboard::onServerFileContentsRequest(CliprdrClientContext *cliprdr, co
         return kclip->sendFileContentsResponse(fileContentsRequest->streamId, {}, false);
     }
     return kclip->sendFileContentsResponse(fileContentsRequest->streamId, {}, false);
+}
+
+// Called on the FUSE thread when a local application reads a file copied on the server.
+UINT RdpClipboard::onClientFileContentsRequest(CliprdrClientContext *cliprdr, const CLIPRDR_FILE_CONTENTS_REQUEST *fileContentsRequest)
+{
+    const auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
+
+    // The application gets a read error
+    if (!kclip->exchangeAllowed()) {
+        return ERROR_ACCESS_DENIED;
+    }
+    return kclip->m_sendFileContentsRequest(cliprdr, fileContentsRequest);
 }
 
 void RdpClipboard::scheduleFormatDataRetry(UINT32 formatId)
@@ -883,6 +912,7 @@ RdpClipboard::RdpClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr)
     cliprdr->ServerFormatListResponse = onServerFormatListResponse;
     cliprdr->ServerFormatDataRequest = onServerFormatDataRequest;
     cliprdr->ServerFormatDataResponse = onServerFormatDataResponse;
+    m_sendFileContentsRequest = std::exchange(cliprdr->ClientFileContentsRequest, onClientFileContentsRequest);
 
     m_fileContext = cliprdr_file_context_new(this);
     cliprdr_file_context_init(m_fileContext, cliprdr);
@@ -904,6 +934,7 @@ RdpClipboard::~RdpClipboard()
     cliprdr_file_context_uninit(m_fileContext, m_cliprdr);
     cliprdr_file_context_free(m_fileContext);
 
+    m_cliprdr->ClientFileContentsRequest = m_sendFileContentsRequest;
     m_cliprdr->custom = nullptr;
     m_cliprdr = nullptr;
     ClipboardDestroy(m_clipboard);

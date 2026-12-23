@@ -172,6 +172,15 @@ public:
     void destroyClipboard();
     void destroyDisplay();
     bool sendClipboard(const QMimeData *data);
+    /** Whether clipboard data may go in either direction. Set on the GUI thread, read on FreeRDP's threads. */
+    void setClipboardExchangeAllowed(bool allowed)
+    {
+        m_clipboardExchangeAllowed = allowed;
+    }
+    bool clipboardExchangeAllowed() const
+    {
+        return m_clipboardExchangeAllowed;
+    }
     void remoteClipboardChanged(QMimeData *data);
     bool sendResizeEvent(const QSize newSize);
     void setRemoteCursor(const QCursor &cursor);
@@ -271,6 +280,7 @@ private:
     // Shared between the GUI and FreeRDP threads.
     std::mutex m_clipboardMutex;
     std::unique_ptr<RdpClipboard> m_clipboard;
+    std::atomic_bool m_clipboardExchangeAllowed = false;
     std::mutex m_displayMutex;
     std::unique_ptr<RdpDisplay> m_display;
     // Handed to the display channel once it connects.

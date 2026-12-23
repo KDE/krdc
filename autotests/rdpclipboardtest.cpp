@@ -5,6 +5,7 @@
 */
 
 #include "fakerdpserver.h"
+#include "hostsettings.h"
 #include "remoteviewfactory.h"
 
 #include <KConfig>
@@ -103,6 +104,8 @@ private Q_SLOTS:
     void serverImageDecoding_data();
     void serverImageDecoding();
     void serverTransientFormatDataFailureRetries();
+    void blockedExchange_data();
+    void blockedExchange();
     void cleanup();
 
 private:
@@ -476,6 +479,46 @@ void RdpClipboardTest::serverTransientFormatDataFailureRetries()
         },
         Timeout));
     QCOMPARE(m_server->clientDataRequests, (QList<quint32>{CF_UNICODETEXT, CF_UNICODETEXT}));
+}
+
+void RdpClipboardTest::blockedExchange_data()
+{
+    QTest::addColumn<bool>("clipboardSharing");
+    QTest::addColumn<bool>("viewOnly");
+    QTest::newRow("sharing off") << false << false;
+    QTest::newRow("view only") << true << true;
+}
+
+void RdpClipboardTest::blockedExchange()
+{
+    QFETCH(bool, clipboardSharing);
+    QFETCH(bool, viewOnly);
+
+    QVERIFY(connectView());
+    const auto setBlocked = [&](bool blocked) {
+        m_view->hostSettings()->setClipboardSharing(!blocked || clipboardSharing);
+        m_view->updateConfiguration();
+        m_view->setViewOnly(blocked && viewOnly);
+    };
+
+    const qsizetype before = m_server->clientFormatLists.size();
+    QApplication::clipboard()->setText(QStringLiteral("announced"));
+    QVERIFY(QTest::qWaitFor(
+        [this, before] {
+            return m_server->clientFormatLists.size() > before;
+        },
+        Timeout));
+
+    setBlocked(true);
+    QVERIFY(m_server->sendServerFormatList({{CF_UNICODETEXT, {}}}));
+    const auto refused = requestFromClient(CF_UNICODETEXT);
+    QVERIFY(refused && !refused->ok);
+    // The client handles the format list first, so it would have sent a request before the refusal
+    QCOMPARE(m_server->clientDataRequests, QList<quint32>{});
+
+    setBlocked(false);
+    const auto answered = requestFromClient(CF_UNICODETEXT);
+    QVERIFY(answered && answered->ok);
 }
 
 int main(int argc, char *argv[])

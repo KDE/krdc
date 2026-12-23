@@ -1530,7 +1530,7 @@ void MainWindow::clipboardSharing(bool clipboardSharing)
 
     RemoteView *view = currentRemoteView();
     view->hostSettings()->setClipboardSharing(clipboardSharing);
-    saveHostPrefs();
+    applyHostConfiguration(view->url().url());
 }
 
 void MainWindow::updateKeyboardState()
