@@ -48,6 +48,9 @@ public:
     /** Called when a client has logged in, while it waits for the server to set up the session. */
     std::function<void()> onLogin;
 
+    /** Requires Network Level Authentication, and accepts no login. */
+    bool rejectLogins = false;
+
     /** Closes the connection, after telling the client why if @p errorInfo is one of the ERRINFO_ codes. */
     void disconnectClient(quint32 errorInfo = 0);
 

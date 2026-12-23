@@ -22,6 +22,7 @@
 #include <QThreadPool>
 
 #include <freerdp/error.h>
+#include <winpr/crypto.h>
 
 #include <chrono>
 #include <memory>
@@ -45,6 +46,9 @@ private Q_SLOTS:
     void refuseCertificate();
     void acceptCertificate_data();
     void acceptCertificate();
+    void wrongPassword();
+    void serverNotRunning();
+    void closedDuringSetup();
     void disconnectedByServer_data();
     void disconnectedByServer();
 
@@ -52,6 +56,7 @@ private:
     void createView(QLatin1String host = QLatin1String("localhost"));
     KMessageDialog *waitForCertificateDialog();
     bool waitForStopped();
+    ConnectionError failToConnect();
 
     RemoteViewFactory *m_factory = nullptr;
     KConfig m_config{QString(), KConfig::SimpleConfig}; // In memory
@@ -65,17 +70,18 @@ void RdpConnectionTest::initTestCase()
     const auto result = KPluginFactory::instantiatePlugin<RemoteViewFactory>(KPluginMetaData(QStringLiteral(RDP_PLUGIN_FILE)), this);
     QVERIFY2(result, qPrintable(result.errorText));
     m_factory = result.plugin;
-
-    KConfigGroup group = m_config.group(QStringLiteral("host"));
-    group.writeEntry("resolution", 0); // Fixed size, whatever the screen
-    group.writeEntry("sound", 2); // Disabled
-    group.writeEntry("securityNLA", false);
 }
 
 void RdpConnectionTest::init()
 {
     m_server = std::make_unique<FakeRdpServer>();
     m_loggedIn = false;
+
+    KConfigGroup group = m_config.group(QStringLiteral("host"));
+    group.writeEntry("resolution", 0); // Fixed size, whatever the screen
+    group.writeEntry("sound", 2); // Disabled
+    group.writeEntry("securityNLA", false);
+    group.writeEntry("authPkgKerberos", false); // Would look for a domain controller
 }
 
 void RdpConnectionTest::cleanup()
@@ -177,22 +183,79 @@ void RdpConnectionTest::acceptCertificate()
     QCOMPARE(waitForCertificateDialog() == nullptr, remember);
 }
 
+// Returns the error, which has an unknown stage if there was none
+ConnectionError RdpConnectionTest::failToConnect()
+{
+    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+    const auto failed = [&errors] {
+        return !errors.isEmpty();
+    };
+    if (!m_view->start() || !QTest::qWaitFor(failed, Timeout)) {
+        return {};
+    }
+    return errors.first().first().value<ConnectionError>();
+}
+
+// Repeating a wrong password by reconnecting automatically could lock the account
+void RdpConnectionTest::wrongPassword()
+{
+    BYTE hash[WINPR_MD4_DIGEST_LENGTH];
+    if (!winpr_Digest(WINPR_MD_MD4, "", 0, hash, sizeof(hash))) {
+        QSKIP("Network Level Authentication needs MD4, which this OpenSSL does not have");
+    }
+
+    m_server->rejectLogins = true;
+    m_config.group(QStringLiteral("host")).writeEntry("securityNLA", true);
+    createView();
+
+    const ConnectionError error = failToConnect();
+
+    QCOMPARE(error.stage, ConnectionError::Stage::Authentication);
+    QVERIFY(!error.transient);
+}
+
+void RdpConnectionTest::serverNotRunning()
+{
+    createView();
+    m_server->close();
+
+    const ConnectionError error = failToConnect();
+
+    QCOMPARE(error.stage, ConnectionError::Stage::Network);
+    QVERIFY(error.transient);
+}
+
+void RdpConnectionTest::closedDuringSetup()
+{
+    connect(m_server.get(), &QTcpServer::newConnection, this, [this] {
+        m_server->disconnectClient();
+    });
+    createView();
+
+    const ConnectionError error = failToConnect();
+
+    QCOMPARE(error.stage, ConnectionError::Stage::Session);
+    QVERIFY(error.transient);
+}
+
 void RdpConnectionTest::disconnectedByServer_data()
 {
     QTest::addColumn<quint32>("errorInfo");
     QTest::addColumn<bool>("isError");
+    QTest::addColumn<ConnectionError::Stage>("stage");
     QTest::addColumn<bool>("reconnects");
 
     // Reconnecting would take the session back from the other user
-    QTest::newRow("taken over by another user") << quint32(ERRINFO_DISCONNECTED_BY_OTHER_CONNECTION) << true << false;
-    QTest::newRow("user signed out") << quint32(ERRINFO_LOGOFF_BY_USER) << false << false;
-    QTest::newRow("connection lost") << quint32(ERRINFO_SUCCESS) << true << true;
+    QTest::newRow("taken over by another user") << quint32(ERRINFO_DISCONNECTED_BY_OTHER_CONNECTION) << true << ConnectionError::Stage::SessionEnded << false;
+    QTest::newRow("user signed out") << quint32(ERRINFO_LOGOFF_BY_USER) << false << ConnectionError::Stage::Unknown << false;
+    QTest::newRow("connection lost") << quint32(ERRINFO_SUCCESS) << true << ConnectionError::Stage::ConnectionLost << true;
 }
 
 void RdpConnectionTest::disconnectedByServer()
 {
     QFETCH(quint32, errorInfo);
     QFETCH(bool, isError);
+    QFETCH(ConnectionError::Stage, stage);
     QFETCH(bool, reconnects);
 
     createView();
@@ -207,7 +270,9 @@ void RdpConnectionTest::disconnectedByServer()
     QCOMPARE(errors.size(), isError ? 1 : 0);
     QCOMPARE(m_view->canceledByUser(), !isError);
     if (isError) {
-        QCOMPARE(errors.first().first().value<ConnectionError>().transient, reconnects);
+        const auto error = errors.first().first().value<ConnectionError>();
+        QCOMPARE(error.stage, stage);
+        QCOMPARE(error.transient, reconnects);
     }
 }
 

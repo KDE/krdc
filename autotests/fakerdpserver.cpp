@@ -344,6 +344,15 @@ void FakeRdpServer::incomingConnection(qintptr socket)
         qFatal("Cannot set up an RDP connection");
     }
 
+    if (rejectLogins) {
+        QFile accounts(m_dir.filePath(QStringLiteral("accounts"))); // Those that may log in: none
+        if (!accounts.open(QFile::WriteOnly)
+            || !freerdp_settings_set_string(context->settings, FreeRDP_NtlmSamFile, QFile::encodeName(accounts.fileName()).constData())
+            || !freerdp_settings_set_bool(context->settings, FreeRDP_NlaSecurity, TRUE)) {
+            qFatal("Cannot set up Network Level Authentication");
+        }
+    }
+
     m_notifier = new QSocketNotifier(socket, QSocketNotifier::Read);
     connect(m_notifier, &QSocketNotifier::activated, this, [this] {
         do {
