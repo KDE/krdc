@@ -9,6 +9,7 @@
 
 #include <KBookmarkManager>
 
+#include <QLocale>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -26,6 +27,7 @@ private Q_SLOTS:
     void init();
     void favoriteInHistoryIsOneEntry_data();
     void favoriteInHistoryIsOneEntry();
+    void bookmarkMovedToHistoryHasNoVisits();
     void differentAddressesStaySeparate();
     void listFollowsStore();
     void oldRowsAreReadableBeforeReset();
@@ -51,6 +53,7 @@ static QStringList entries(const RemoteDesktopsModel &model)
 void RemoteDesktopsModelTest::initTestCase()
 {
     QStandardPaths::setTestModeEnabled(true);
+    QLocale::setDefault(QLocale::c());
 }
 
 void RemoteDesktopsModelTest::init()
@@ -77,6 +80,7 @@ void RemoteDesktopsModelTest::favoriteInHistoryIsOneEntry()
     const QUrl url(u"vnc://megan"_s);
     m_store->addToHistory(url, u"visited"_s);
     KBookmark visited = m_store->find(url.url());
+    visited.setMetaDataItem(u"time_added"_s, u"1000000000"_s); // in 2001
     visited.setMetaDataItem(u"time_visited"_s, u"1700000000"_s);
     visited.setMetaDataItem(u"visit_count"_s, u"7"_s);
     m_store->add(url, u"favorite"_s);
@@ -90,6 +94,19 @@ void RemoteDesktopsModelTest::favoriteInHistoryIsOneEntry()
     QCOMPARE(model.index(0, RemoteDesktopsModel::Favorite).data(Qt::CheckStateRole).toInt(), int(Qt::Checked));
     QCOMPARE(model.index(0, RemoteDesktopsModel::LastConnected).data().toDateTime(), QDateTime::fromSecsSinceEpoch(1700000000));
     QCOMPARE(model.index(0, RemoteDesktopsModel::VisitCount).data().toInt(), 7);
+    const QString createdToolTip = model.index(0, RemoteDesktopsModel::Created).data(Qt::ToolTipRole).toString();
+    QVERIFY2(createdToolTip.contains(u"2001"_s), qPrintable(createdToolTip));
+}
+
+void RemoteDesktopsModelTest::bookmarkMovedToHistoryHasNoVisits()
+{
+    const QUrl url(u"vnc://megan"_s);
+    m_store->addToHistory(url);
+    m_store->find(url.url()).parentGroup().addBookmark(u"moved"_s, QUrl(u"vnc://moved"_s), QString());
+
+    const RemoteDesktopsModel model(nullptr, m_store.get());
+
+    QCOMPARE(model.index(1, RemoteDesktopsModel::VisitCount).data().toInt(), 0);
 }
 
 void RemoteDesktopsModelTest::differentAddressesStaySeparate()

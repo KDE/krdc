@@ -139,7 +139,7 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
             break; // else show default tooltip
         case RemoteDesktopsModel::Created:
             if (!item.created.isNull()) {
-                return QLocale().toString(item.lastConnected.toLocalTime(), QLocale::FormatType::LongFormat);
+                return QLocale().toString(item.created.toLocalTime(), QLocale::FormatType::LongFormat);
             }
             break; // else show default tooltip
         default:

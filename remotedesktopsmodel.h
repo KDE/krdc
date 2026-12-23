@@ -34,9 +34,9 @@ public:
     QString url;
     QDateTime lastConnected;
     QDateTime created;
-    int visits;
-    RemoteDesktop::Source source;
-    bool favorite;
+    int visits = 0;
+    RemoteDesktop::Source source = None;
+    bool favorite = false;
     bool operator<(const RemoteDesktop &rd) const
     {
         if (lastConnected == rd.lastConnected) {
