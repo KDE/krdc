@@ -406,13 +406,13 @@ DWORD RdpSession::verifyCertificateEx(freerdp *rdp,
 
 int RdpSession::logonErrorInfo(freerdp *rdp, UINT32 data, UINT32 type)
 {
-    auto session = reinterpret_cast<RdpContext *>(rdp->context)->session;
-    auto dataString = QString::fromUtf8(freerdp_get_logon_error_info_data(data));
-    auto typeString = QString::fromUtf8(freerdp_get_logon_error_info_type(type));
-
     if (!rdp || !rdp->context) {
         return -1;
     }
+
+    auto session = reinterpret_cast<RdpContext *>(rdp->context)->session;
+    auto dataString = QString::fromUtf8(freerdp_get_logon_error_info_data(data));
+    auto typeString = QString::fromUtf8(freerdp_get_logon_error_info_type(type));
 
     qCDebug(KRDC) << "Logon Error" << typeString << dataString;
     switch (type) {

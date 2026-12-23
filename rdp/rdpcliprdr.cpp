@@ -334,12 +334,12 @@ void *synthesizePngFromDibV5(wClipboard * /*clipboard*/, UINT32 /*formatId*/, co
 
 UINT RdpClipboard::onSendClientFormatList(CliprdrClientContext *cliprdr)
 {
-    auto kclip = from(cliprdr);
-    WINPR_ASSERT(kclip);
-
     if (!cliprdr) {
         return ERROR_INVALID_PARAMETER;
     }
+
+    auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
 
     ClipboardLocker lock(kclip->m_clipboard);
     UINT32 *pFormatIds = nullptr;
@@ -477,12 +477,12 @@ UINT RdpClipboard::onMonitorReady(CliprdrClientContext *cliprdr, const CLIPRDR_M
 
 UINT RdpClipboard::onServerCapabilities(CliprdrClientContext *cliprdr, const CLIPRDR_CAPABILITIES *capabilities)
 {
-    auto kclip = from(cliprdr);
-    WINPR_ASSERT(kclip);
-
     if (!cliprdr || !capabilities) {
         return ERROR_INVALID_PARAMETER;
     }
+
+    auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
 
     for (UINT32 index = 0; index < capabilities->cCapabilitiesSets; index++) {
         CLIPRDR_CAPABILITY_SET *capabilitySet = &(capabilities->capabilitySets[index]);
@@ -499,12 +499,12 @@ UINT RdpClipboard::onServerCapabilities(CliprdrClientContext *cliprdr, const CLI
 
 UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPRDR_FORMAT_LIST *formatList)
 {
-    auto kclip = from(cliprdr);
-    WINPR_ASSERT(kclip);
-
     if (!cliprdr || !formatList) {
         return ERROR_INVALID_PARAMETER;
     }
+
+    auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
 
     std::lock_guard lock(kclip->m_formatDataMutex);
     kclip->m_formatDataRetryDeadline = QDeadlineTimer::Forever;
@@ -603,12 +603,12 @@ UINT RdpClipboard::onServerFormatListResponse(CliprdrClientContext *cliprdr, con
 
 UINT RdpClipboard::onServerFormatDataRequest(CliprdrClientContext *cliprdr, const CLIPRDR_FORMAT_DATA_REQUEST *formatDataRequest)
 {
-    auto kclip = from(cliprdr);
-    WINPR_ASSERT(kclip);
-
     if (!cliprdr || !formatDataRequest || !cliprdr->ClientFormatDataResponse) {
         return ERROR_INVALID_PARAMETER;
     }
+
+    auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
 
     ClipboardLocker lock(kclip->m_clipboard);
     UINT32 size = 0;
@@ -645,12 +645,12 @@ UINT RdpClipboard::onServerFormatDataRequest(CliprdrClientContext *cliprdr, cons
 
 UINT RdpClipboard::onServerFormatDataResponse(CliprdrClientContext *cliprdr, const CLIPRDR_FORMAT_DATA_RESPONSE *formatDataResponse)
 {
-    auto kclip = from(cliprdr);
-    WINPR_ASSERT(kclip);
-
     if (!cliprdr || !formatDataResponse) {
         return ERROR_INVALID_PARAMETER;
     }
+
+    auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
 
     UINT32 requestedFormatId;
     {
@@ -788,12 +788,13 @@ UINT RdpClipboard::onDelegateFileRangeFailure(wClipboardDelegate *delegate, cons
 
 UINT RdpClipboard::onServerFileContentsRequest(CliprdrClientContext *cliprdr, const CLIPRDR_FILE_CONTENTS_REQUEST *fileContentsRequest)
 {
-    auto kclip = from(cliprdr);
-    WINPR_ASSERT(kclip);
-
     if (!cliprdr || !fileContentsRequest || !cliprdr->ClientFileContentsResponse) {
         return ERROR_INVALID_PARAMETER;
     }
+
+    auto kclip = from(cliprdr);
+    WINPR_ASSERT(kclip);
+
     if (!kclip->exchangeAllowed()) {
         return kclip->sendFileContentsResponse(fileContentsRequest->streamId, {}, false);
     }
