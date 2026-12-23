@@ -46,8 +46,11 @@
 
 static QUrl urlWithLogin(QUrl url, const QString &user, const QString &domain)
 {
-    // A null username removes the user info; an empty one leaves an '@' in the URL.
-    url.setUserName(user.isEmpty() ? QString() : user);
+    if (user.isEmpty()) {
+        url.setUserName(QString()); // Not an empty one, which leaves an '@' in the URL
+    } else if (user != url.userName()) { // The same name could get another encoding
+        url.setUserName(user);
+    }
     QUrlQuery query(url);
     const bool hasDomainItem = query.hasQueryItem(QStringLiteral("domain"));
     query.removeQueryItem(QStringLiteral("domain"));
@@ -452,7 +455,8 @@ void RdpView::askForLogin(bool savedPasswordRejected)
 // rdp://DOMAIN\user@host and rdp://user@host?domain=DOMAIN share one saved password.
 QString RdpView::passwordKey() const
 {
-    return urlWithLogin(m_url, m_user, m_domain).toDisplayString(QUrl::StripTrailingSlash);
+    // Passwords are saved under the encoding of setUserName(), however the address was entered
+    return urlWithLogin(m_url.adjusted(QUrl::RemoveUserInfo), m_user, m_domain).toDisplayString(QUrl::StripTrailingSlash);
 }
 
 QString RdpView::gatewayPasswordKey() const

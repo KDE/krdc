@@ -98,6 +98,7 @@ private Q_SLOTS:
 
     void rejectedPasswordAsksAgain();
     void cancelPassword();
+    void loginKeepsAddress();
     void shortPortExpansion_data();
     void shortPortExpansion();
     void keyboardEvents_data();
@@ -233,6 +234,17 @@ void VncTest::cancelPassword()
         Timeout));
     QCOMPARE(m_server->connectionCount(), connections);
     QCOMPARE(errors.size(), 0);
+}
+
+void VncTest::loginKeepsAddress()
+{
+    m_server = std::make_unique<FakeVncServer>(FakeVncServer::Options{.password = QByteArrayLiteral("secret")});
+    const QUrl url(QStringLiteral("vnc://alice%2Badmin:secret@127.0.0.1:%1").arg(m_server->serverPort()));
+    m_view.reset(m_factory->createView(nullptr, url, m_config.group(QStringLiteral("host"))));
+    QVERIFY(m_view->start());
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->status(), RemoteView::Connected, Timeout);
+
+    QCOMPARE(m_view->url(), url);
 }
 
 // Ends the input with a synthetic F12 so we know when the server has received every prior key

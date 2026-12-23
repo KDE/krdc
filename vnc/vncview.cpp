@@ -460,7 +460,8 @@ void VncView::updateImage()
     m_framebufferSize = frameUpdate.size;
 
     if (!m_initDone) {
-        if (!m_username.isEmpty()) {
+        // Setting the same name again could change its encoding, and so the address that settings are saved under
+        if (!m_username.isEmpty() && m_username != m_url.userName()) {
             m_url.setUserName(m_username);
         }
         setAttribute(Qt::WA_StaticContents);
