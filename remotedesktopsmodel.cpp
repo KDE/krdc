@@ -25,7 +25,7 @@ RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
     : QAbstractTableModel(parent)
     , m_store(store)
 {
-    connect(m_store->manager(), &KBookmarkManager::changed, this, &RemoteDesktopsModel::bookmarksChanged);
+    connect(m_store->manager(), &KBookmarkManager::changed, this, &RemoteDesktopsModel::rebuild);
     buildModelFromBookmarkGroup(m_store->manager()->root());
 
 #ifdef BUILD_ZEROCONF
@@ -188,25 +188,17 @@ QVariant RemoteDesktopsModel::headerData(int section, Qt::Orientation orientatio
     return QVariant();
 }
 
-// does not trigger view update, you must do this by hand after using this function
-void RemoteDesktopsModel::removeAllItemsFromSources(RemoteDesktop::Sources sources)
-{
-    QMutableListIterator<RemoteDesktop> iter(remoteDesktops);
-    while (iter.hasNext()) {
-        iter.next();
-        // if it matches any of the specified sources, remove it
-        if ((iter.value().source & sources) > 0) {
-            iter.remove();
-        }
-    }
-}
-
-void RemoteDesktopsModel::bookmarksChanged()
+void RemoteDesktopsModel::rebuild()
 {
     // Begin first, so views can still read the old rows
     beginResetModel();
-    removeAllItemsFromSources(RemoteDesktop::Bookmarks | RemoteDesktop::History);
+    remoteDesktops.clear();
     buildModelFromBookmarkGroup(m_store->manager()->root());
+    for (const RemoteDesktop &item : std::as_const(m_discovered)) {
+        if (!remoteDesktops.contains(item)) {
+            remoteDesktops.append(item);
+        }
+    }
     endResetModel();
 }
 
@@ -283,8 +275,7 @@ void RemoteDesktopsModel::servicesChanged()
     // redo list because it is easier than finding and removing one that disappeared
     const QList<KDNSSD::RemoteService::Ptr> services = zeroconfBrowser->services();
     QUrl url;
-    beginResetModel();
-    removeAllItemsFromSources(RemoteDesktop::Zeroconf);
+    m_discovered.clear();
     for (const KDNSSD::RemoteService::Ptr &service : services) {
         url.setScheme(m_protocols[service->type()].toLower());
         url.setHost(service->hostName());
@@ -292,16 +283,11 @@ void RemoteDesktopsModel::servicesChanged()
 
         RemoteDesktop item;
         item.url = url.url();
-
-        if (!remoteDesktops.contains(item)) {
-            item.title = service->serviceName();
-            item.source = RemoteDesktop::Zeroconf;
-            item.created = QDateTime::currentDateTime();
-            item.favorite = false;
-            item.visits = 0;
-            remoteDesktops.append(item);
-        }
+        item.title = service->serviceName();
+        item.source = RemoteDesktop::Zeroconf;
+        item.created = QDateTime::currentDateTime();
+        m_discovered.append(item);
     }
-    endResetModel();
+    rebuild();
 }
 #endif

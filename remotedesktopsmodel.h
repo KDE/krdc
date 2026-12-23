@@ -29,7 +29,6 @@ public:
         History = 0x2,
         Zeroconf = 0x4
     };
-    Q_DECLARE_FLAGS(Sources, Source)
     QString title;
     QString url;
     QDateTime lastConnected;
@@ -82,8 +81,8 @@ public:
 
 private:
     QList<RemoteDesktop> remoteDesktops;
+    QList<RemoteDesktop> m_discovered; // shown unless bookmarked or in the history
     QString getLastConnectedString(QDateTime lastConnected, bool fuzzy = false) const;
-    void removeAllItemsFromSources(RemoteDesktop::Sources sources);
     void buildModelFromBookmarkGroup(const KBookmarkGroup &group);
     BookmarkStore *m_store;
 
@@ -93,12 +92,10 @@ private:
 #endif
 
 private Q_SLOTS:
-    void bookmarksChanged();
+    void rebuild();
 #ifdef BUILD_ZEROCONF
     void servicesChanged();
 #endif
 };
-
-Q_DECLARE_OPERATORS_FOR_FLAGS(RemoteDesktop::Sources)
 
 #endif
