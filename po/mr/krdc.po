@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:01+0000\n"
+"POT-Creation-Date: 2026-12-23 01:08+0000\n"
 "PO-Revision-Date: 2013-04-01 11:09+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: American English <kde-i18n-doc@kde.org>\n"
@@ -27,7 +27,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "chetan@kompkin.com"
 
-#: bookmarkmanager.cpp:125
+#: bookmarkstore.cpp:32
 #, kde-format
 msgid "History"
 msgstr "इतिहास"
@@ -265,13 +265,13 @@ msgstr "संयोजीत करा..."
 msgid "&Remove"
 msgstr "काढून टाका"
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:766 mainwindow.cpp:1537
-#: mainwindow.cpp:1561
+#: config/hostpreferenceslist.cpp:98 mainwindow.cpp:771 mainwindow.cpp:1538
+#: mainwindow.cpp:1562
 #, kde-format
 msgid "Unusable URL"
 msgstr ""
 
-#: config/hostpreferenceslist.cpp:102 mainwindow.cpp:1561
+#: config/hostpreferenceslist.cpp:98 mainwindow.cpp:1562
 #, kde-format
 msgid "The selected host cannot be handled."
 msgstr ""
@@ -292,7 +292,7 @@ msgstr "सामान्य संयोजना"
 msgid "Hosts"
 msgstr ""
 
-#: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:428
+#: config/preferencesdialog.cpp:28 core/hostsettingsdialog.cpp:280
 #, kde-format
 msgid "Host Configuration"
 msgstr ""
@@ -312,35 +312,35 @@ msgstr ""
 msgid "Less than a minute ago"
 msgstr "एका मिनीटापेक्षा कमी वेळ अगोदर"
 
-#: connectiondelegate.cpp:37
+#: connectiondelegate.cpp:38
 #, kde-format
 msgid "A minute ago"
 msgid_plural "%1 minutes ago"
 msgstr[0] "एक मिनीट अगोदर"
 msgstr[1] "%1 मिनीटे अगोदर"
 
-#: connectiondelegate.cpp:39
+#: connectiondelegate.cpp:40
 #, kde-format
 msgid "An hour ago"
 msgid_plural "%1 hours ago"
 msgstr[0] "एक तास अगोदर"
 msgstr[1] "%1 तास अगोदर"
 
-#: connectiondelegate.cpp:43
+#: connectiondelegate.cpp:44
 #, kde-format
 msgid "Yesterday"
 msgid_plural "%1 days ago"
 msgstr[0] "काल"
 msgstr[1] "%1 दिवस अगोदर"
 
-#: connectiondelegate.cpp:45
+#: connectiondelegate.cpp:47
 #, kde-format
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
 msgstr[0] "एक महिना अगोदर"
 msgstr[1] "%1 महिने अगोदर"
 
-#: connectiondelegate.cpp:46
+#: connectiondelegate.cpp:49
 #, kde-format
 msgid "A year ago"
 msgid_plural "%1 years ago"
@@ -1017,45 +1017,45 @@ msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
 msgstr ""
 
-#: core/hostpreferences.cpp:426
+#: core/hostsettingsdialog.cpp:278
 #, fuzzy, kde-format
 #| msgid "Connected to %1"
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
 msgstr "%1 यास जुळलेले आहे"
 
-#: core/hostpreferences.cpp:435
+#: core/hostsettingsdialog.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "Some changes will only take effect after you reconnect to this host."
 msgstr ""
 
-#: core/hostpreferences.cpp:460 mainwindow.cpp:2448
+#: core/hostsettingsdialog.cpp:312 mainwindow.cpp:2455
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:button"
 msgid "Co&nnect"
 msgstr "जोडा"
 
-#: core/hostpreferences.cpp:474
+#: core/hostsettingsdialog.cpp:326
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
 msgstr ""
 
-#: core/hostpreferences.cpp:480
+#: core/hostsettingsdialog.cpp:332
 #, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
 msgstr ""
 
-#: core/hostpreferences.cpp:526
+#: core/hostsettingsdialog.cpp:379
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
 msgstr ""
 
-#: core/hostpreferences.cpp:528
+#: core/hostsettingsdialog.cpp:381
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1064,12 +1064,12 @@ msgid ""
 "follows the global setting."
 msgstr ""
 
-#: core/hostpreferences.cpp:542
+#: core/hostsettingsdialog.cpp:395
 #, kde-format
 msgid "Sho&w this dialog again for this host"
 msgstr ""
 
-#: core/hostpreferences.cpp:566
+#: core/hostsettingsdialog.cpp:419
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:button"
@@ -1096,13 +1096,13 @@ msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
 
-#: core/remoteview.cpp:1070
+#: core/remoteview.cpp:1068
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr ""
 
-#: core/remoteview.cpp:1075
+#: core/remoteview.cpp:1073
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1111,7 +1111,7 @@ msgid ""
 "Fingerprint: %3"
 msgstr ""
 
-#: core/remoteview.cpp:1077
+#: core/remoteview.cpp:1075
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1120,7 +1120,7 @@ msgid ""
 "connecting."
 msgstr ""
 
-#: core/remoteview.cpp:1079
+#: core/remoteview.cpp:1077
 #, fuzzy, kde-format
 #| msgctxt ""
 #| "Header of the connections list, the last time this connection was "
@@ -1130,74 +1130,74 @@ msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr "शेवटी जुळलेले"
 
-#: core/remoteview.cpp:1126
+#: core/remoteview.cpp:1124
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr ""
 
-#: core/remoteview.cpp:1152
+#: core/remoteview.cpp:1150
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteview.cpp:1155
+#: core/remoteview.cpp:1153
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr ""
 
-#: core/remoteview.cpp:1156
+#: core/remoteview.cpp:1154
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1158
+#: core/remoteview.cpp:1156
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr ""
 
-#: core/remoteview.cpp:1159
+#: core/remoteview.cpp:1157
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
 
-#: core/remoteview.cpp:1160
+#: core/remoteview.cpp:1158
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr ""
 
-#: core/remoteview.cpp:1164
+#: core/remoteview.cpp:1162
 #, fuzzy, kde-format
 #| msgid "Connection Failure"
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "जुळवणी अपयशी"
 
-#: core/remoteview.cpp:1165
+#: core/remoteview.cpp:1163
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr ""
 
-#: core/remoteview.cpp:1166
+#: core/remoteview.cpp:1164
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr ""
 
-#: core/remoteview.cpp:1168
+#: core/remoteview.cpp:1166
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteview.cpp:1169
+#: core/remoteview.cpp:1167
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1205,20 +1205,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteview.cpp:1170
+#: core/remoteview.cpp:1168
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteview.cpp:1174
+#: core/remoteview.cpp:1172
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteview.cpp:1176
+#: core/remoteview.cpp:1174
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1226,14 +1226,14 @@ msgid ""
 "again."
 msgstr ""
 
-#: core/remoteview.cpp:1181
+#: core/remoteview.cpp:1179
 #, fuzzy, kde-format
 #| msgid "Authentication failed. Please try again."
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "अधिप्रमाणन असफल. कृपया पुन्हा प्रयत्न करा"
 
-#: core/remoteview.cpp:1184
+#: core/remoteview.cpp:1182
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1276,14 +1276,14 @@ msgstr ""
 msgid "Could not check the SSH host key: %1"
 msgstr "%1 यास जुळलेले आहे"
 
-#: core/sshtunnelthread.cpp:224
+#: core/sshtunnelthread.cpp:225
 #, kde-format
 msgid "Error authenticating with password: %1"
 msgstr ""
 
-#: core/sshtunnelthread.cpp:230 core/sshtunnelthread.cpp:248
-#: core/sshtunnelthread.cpp:255 core/sshtunnelthread.cpp:263
-#: core/sshtunnelthread.cpp:276
+#: core/sshtunnelthread.cpp:231 core/sshtunnelthread.cpp:249
+#: core/sshtunnelthread.cpp:256 core/sshtunnelthread.cpp:264
+#: core/sshtunnelthread.cpp:277
 #, kde-format
 msgid "Error creating tunnel socket"
 msgstr ""
@@ -1319,33 +1319,33 @@ msgstr ""
 msgid "Tunnel via loopback address"
 msgstr ""
 
-#: floatingtoolbar.cpp:386
+#: floatingtoolbar.cpp:336
 #, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
 msgstr ""
 
-#: floatingtoolbar.cpp:396
+#: floatingtoolbar.cpp:346
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
 msgstr ""
 
-#: floatingtoolbar.cpp:397
+#: floatingtoolbar.cpp:347
 #, fuzzy, kde-format
 #| msgid "Bottom"
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "खाली"
 
-#: floatingtoolbar.cpp:398
+#: floatingtoolbar.cpp:348
 #, fuzzy, kde-format
 #| msgid "Left"
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "डावे"
 
-#: floatingtoolbar.cpp:399
+#: floatingtoolbar.cpp:349
 #, fuzzy, kde-format
 #| msgid "Right"
 msgctxt "@action:inmenu"
@@ -1458,7 +1458,7 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr ""
 
-#: mainwindow.cpp:112
+#: mainwindow.cpp:114
 #, fuzzy, kde-format
 #| msgctxt "Header of the connections list, title/url for remote connection"
 #| msgid "Remote Desktop"
@@ -1466,233 +1466,233 @@ msgctxt "@label"
 msgid "Remote desktops"
 msgstr "दूरस्थ डेस्कटॉप"
 
-#: mainwindow.cpp:186
+#: mainwindow.cpp:188
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr ""
 
-#: mainwindow.cpp:191
+#: mainwindow.cpp:193
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr ""
 
-#: mainwindow.cpp:192
+#: mainwindow.cpp:194
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr ""
 
-#: mainwindow.cpp:304
+#: mainwindow.cpp:307
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "जुळवणी"
 
-#: mainwindow.cpp:333
+#: mainwindow.cpp:336
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr ""
 
-#: mainwindow.cpp:337 mainwindow.cpp:366 mainwindow.cpp:2406
-#: mainwindow.cpp:2508
+#: mainwindow.cpp:341 mainwindow.cpp:370 mainwindow.cpp:2412
+#: mainwindow.cpp:2515
 #, kde-format
 msgid "New Connection"
 msgstr "नवीन जुळवणी"
 
-#: mainwindow.cpp:374
+#: mainwindow.cpp:378
 #, fuzzy, kde-format
 #| msgid "Connection Failure"
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "जुळवणी अपयशी"
 
-#: mainwindow.cpp:396
+#: mainwindow.cpp:400
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr ""
 
-#: mainwindow.cpp:397
+#: mainwindow.cpp:401
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr ""
 
-#: mainwindow.cpp:409
+#: mainwindow.cpp:413
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr ""
 
-#: mainwindow.cpp:410
+#: mainwindow.cpp:414
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr ""
 
-#: mainwindow.cpp:413
+#: mainwindow.cpp:417
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr ""
 
-#: mainwindow.cpp:422
+#: mainwindow.cpp:426
 #, kde-format
 msgid "Copy Screenshot to Clipboard"
 msgstr ""
 
-#: mainwindow.cpp:423
+#: mainwindow.cpp:427
 #, kde-format
 msgid "Screenshot"
 msgstr "स्क्रीनशॉट"
 
-#: mainwindow.cpp:438
+#: mainwindow.cpp:442
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr ""
 
-#: mainwindow.cpp:439
+#: mainwindow.cpp:443
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr ""
 
-#: mainwindow.cpp:446
+#: mainwindow.cpp:450
 #, kde-format
 msgid "View Only"
 msgstr ""
 
-#: mainwindow.cpp:448
+#: mainwindow.cpp:452
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
 msgstr ""
 
-#: mainwindow.cpp:453
+#: mainwindow.cpp:457
 #, kde-format
 msgid "Clipboard Sharing"
 msgstr ""
 
-#: mainwindow.cpp:455
+#: mainwindow.cpp:459
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
 msgstr ""
 
-#: mainwindow.cpp:459 mainwindow.cpp:2034
+#: mainwindow.cpp:463 mainwindow.cpp:2036
 #, kde-format
 msgid "Disconnect"
 msgstr "जुळवणी तोडा"
 
-#: mainwindow.cpp:467
+#: mainwindow.cpp:471
 #, kde-format
 msgid "Show Local Cursor"
 msgstr ""
 
-#: mainwindow.cpp:468
+#: mainwindow.cpp:472
 #, kde-format
 msgid "Local Cursor"
 msgstr ""
 
-#: mainwindow.cpp:474
+#: mainwindow.cpp:478
 #, kde-format
 msgid "Fit to Window"
 msgstr ""
 
-#: mainwindow.cpp:475
+#: mainwindow.cpp:479
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
 msgstr ""
 
-#: mainwindow.cpp:487
+#: mainwindow.cpp:491
 #, kde-format
 msgid "Zoom In"
 msgstr ""
 
-#: mainwindow.cpp:491
+#: mainwindow.cpp:495
 #, kde-format
 msgid "Zoom Out"
 msgstr ""
 
-#: mainwindow.cpp:497
+#: mainwindow.cpp:501
 #, kde-format
 msgid "Actual Size"
 msgstr ""
 
-#: mainwindow.cpp:504
+#: mainwindow.cpp:508
 #, kde-format
 msgid "Zoom"
 msgstr ""
 
-#: mainwindow.cpp:517
+#: mainwindow.cpp:521
 #, fuzzy, kde-format
 #| msgctxt "Header of the connections list, title/url for remote connection"
 #| msgid "Remote Desktop"
 msgid "Send Keyboard to Remote Desktop"
 msgstr "दूरस्थ डेस्कटॉप"
 
-#: mainwindow.cpp:518
+#: mainwindow.cpp:522
 #, fuzzy, kde-format
 #| msgid "&Keyboard layout:"
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "कळफलक रचना (&K):"
 
-#: mainwindow.cpp:538
+#: mainwindow.cpp:542
 #, kde-format
 msgid "Send Key Combination"
 msgstr ""
 
-#: mainwindow.cpp:539
+#: mainwindow.cpp:543
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
 msgstr ""
 
-#: mainwindow.cpp:546
+#: mainwindow.cpp:550
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr ""
 
-#: mainwindow.cpp:557 mainwindow.cpp:2071
+#: mainwindow.cpp:561 mainwindow.cpp:2073
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:567
+#: mainwindow.cpp:571
 #, kde-format
 msgid "Virtual Terminal"
 msgstr ""
 
-#: mainwindow.cpp:575
+#: mainwindow.cpp:579
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgid "Host Settings…"
 msgstr "संयोजना"
 
-#: mainwindow.cpp:589
+#: mainwindow.cpp:593
 #, kde-format
 msgid "Bookmarks"
 msgstr "ओळखचिन्हे"
 
-#: mainwindow.cpp:723
+#: mainwindow.cpp:727
 #, kde-format
 msgid ""
 "Unable to load connection data from “%1”.\n"
 "The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
 
-#: mainwindow.cpp:724
+#: mainwindow.cpp:728
 #, kde-format
 msgid "Load failed"
 msgstr ""
 
-#: mainwindow.cpp:731
+#: mainwindow.cpp:735
 #, kde-format
 msgid ""
 "“%1” is not a valid address.\n"
@@ -1700,19 +1700,19 @@ msgid ""
 "Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
 
-#: mainwindow.cpp:733
+#: mainwindow.cpp:737
 #, kde-format
 msgid "Malformed URL"
 msgstr "सदोषीत URL"
 
-#: mainwindow.cpp:765
+#: mainwindow.cpp:770
 #, kde-format
 msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
 "Supported protocols: %2"
 msgstr ""
 
-#: mainwindow.cpp:823
+#: mainwindow.cpp:835
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1724,65 +1724,65 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:1019
+#: mainwindow.cpp:1033
 #, kde-format
 msgid "Connecting to %1"
 msgstr ""
 
-#: mainwindow.cpp:1023
+#: mainwindow.cpp:1037
 #, kde-format
 msgid "Authenticating at %1"
 msgstr ""
 
-#: mainwindow.cpp:1027
+#: mainwindow.cpp:1041
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr ""
 
-#: mainwindow.cpp:1031
+#: mainwindow.cpp:1045
 #, kde-format
 msgid "Connected to %1"
 msgstr "%1 यास जुळलेले आहे"
 
-#: mainwindow.cpp:1067
+#: mainwindow.cpp:1082
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr ""
 
-#: mainwindow.cpp:1174
+#: mainwindow.cpp:1189
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Exit Full Screen Mode"
 msgstr "पूर्ण स्क्रीन"
 
-#: mainwindow.cpp:1175
+#: mainwindow.cpp:1190
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "पूर्ण स्क्रीन"
 
-#: mainwindow.cpp:1178
+#: mainwindow.cpp:1193
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgid "Full Screen Mode"
 msgstr "पूर्ण स्क्रीन"
 
-#: mainwindow.cpp:1179
+#: mainwindow.cpp:1194
 #, fuzzy, kde-format
 #| msgid "Full Screen"
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "पूर्ण स्क्रीन"
 
-#: mainwindow.cpp:1290
+#: mainwindow.cpp:1305
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
 
-#: mainwindow.cpp:1292
+#: mainwindow.cpp:1307
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1790,129 +1790,129 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1300
+#: mainwindow.cpp:1315
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1308
+#: mainwindow.cpp:1323
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1311
+#: mainwindow.cpp:1326
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
 
-#: mainwindow.cpp:1537
+#: mainwindow.cpp:1538
 #, kde-format
 msgid "The entered address cannot be handled by this connection type."
 msgstr ""
 
-#: mainwindow.cpp:1597
+#: mainwindow.cpp:1598
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "जोडा"
 
-#: mainwindow.cpp:1598
+#: mainwindow.cpp:1599
 #, fuzzy, kde-format
 #| msgid "Rename"
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "नाव बदला"
 
-#: mainwindow.cpp:1600 mainwindow.cpp:1784
+#: mainwindow.cpp:1601 mainwindow.cpp:1785
 #, fuzzy, kde-format
 #| msgid "Settings"
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "संयोजना"
 
-#: mainwindow.cpp:1603
+#: mainwindow.cpp:1604
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
 msgstr ""
 
-#: mainwindow.cpp:1607
+#: mainwindow.cpp:1608
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "काढून टाका"
 
-#: mainwindow.cpp:1623
+#: mainwindow.cpp:1624
 #, kde-format
 msgid "Rename %1"
 msgstr "नाव बदला %1"
 
-#: mainwindow.cpp:1623
+#: mainwindow.cpp:1624
 #, kde-format
 msgid "Rename %1 to"
 msgstr "%1 चे नाव बदला"
 
-#: mainwindow.cpp:1632
+#: mainwindow.cpp:1633
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "तुम्हाला नक्की नष्ट करायचे आहेत का %1?"
 
-#: mainwindow.cpp:1632
+#: mainwindow.cpp:1633
 #, kde-format
 msgid "Delete %1"
 msgstr "काढून टाका %1"
 
-#: mainwindow.cpp:1641
+#: mainwindow.cpp:1642
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr ""
 
-#: mainwindow.cpp:1659
+#: mainwindow.cpp:1660
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: mainwindow.cpp:1665
+#: mainwindow.cpp:1666
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
 msgstr ""
 
-#: mainwindow.cpp:1781
+#: mainwindow.cpp:1782
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "ओळखचिन्ह जोडा"
 
-#: mainwindow.cpp:1801
+#: mainwindow.cpp:1802
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr ""
 
-#: mainwindow.cpp:1802
+#: mainwindow.cpp:1803
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr ""
 
-#: mainwindow.cpp:1804
+#: mainwindow.cpp:1805
 #, fuzzy, kde-format
 #| msgid "Close Tab"
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "टॅब बंद करा"
 
-#: mainwindow.cpp:1861
+#: mainwindow.cpp:1862
 #, fuzzy, kde-format
 #| msgctxt "Header of the connections list, title/url for remote connection"
 #| msgid "Remote Desktop"
@@ -1920,7 +1920,7 @@ msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "दूरस्थ डेस्कटॉप"
 
-#: mainwindow.cpp:1862
+#: mainwindow.cpp:1863
 #, fuzzy, kde-format
 #| msgctxt "Header of the connections list, title/url for remote connection"
 #| msgid "Remote Desktop"
@@ -1928,61 +1928,61 @@ msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "दूरस्थ डेस्कटॉप"
 
-#: mainwindow.cpp:1935
+#: mainwindow.cpp:1937
 #, fuzzy, kde-format
 #| msgid "Filter"
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "गाळणी"
 
-#: mainwindow.cpp:1935
+#: mainwindow.cpp:1937
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr ""
 
-#: mainwindow.cpp:1937
+#: mainwindow.cpp:1939
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr ""
 
-#: mainwindow.cpp:1952
+#: mainwindow.cpp:1954
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1959
+#: mainwindow.cpp:1961
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1965
+#: mainwindow.cpp:1967
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "जुळवणी"
 
-#: mainwindow.cpp:2037
+#: mainwindow.cpp:2039
 #, kde-format
 msgid "Close Tab"
 msgstr "टॅब बंद करा"
 
-#: mainwindow.cpp:2067
+#: mainwindow.cpp:2069
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr ""
 
-#: mainwindow.cpp:2069
+#: mainwindow.cpp:2071
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr ""
 
-#: mainwindow.cpp:2074
+#: mainwindow.cpp:2076
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1990,7 +1990,7 @@ msgid ""
 "pasting does not work"
 msgstr ""
 
-#: mainwindow.cpp:2087
+#: mainwindow.cpp:2089
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1998,13 +1998,13 @@ msgid ""
 "while it has focus"
 msgstr ""
 
-#: mainwindow.cpp:2110
+#: mainwindow.cpp:2112
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr ""
 
-#: mainwindow.cpp:2118
+#: mainwindow.cpp:2120
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2016,7 +2016,7 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:2126
+#: mainwindow.cpp:2128
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
@@ -2024,72 +2024,72 @@ msgid_plural "Typing %1 characters takes %2."
 msgstr[0] ""
 msgstr[1] ""
 
-#: mainwindow.cpp:2134
+#: mainwindow.cpp:2136
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr ""
 
-#: mainwindow.cpp:2135
+#: mainwindow.cpp:2137
 #, fuzzy, kde-format
 #| msgid "Type"
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "प्रकार"
 
-#: mainwindow.cpp:2250
+#: mainwindow.cpp:2255
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 
-#: mainwindow.cpp:2251
+#: mainwindow.cpp:2256
 #, kde-format
 msgid "Confirm Quit"
 msgstr ""
 
-#: mainwindow.cpp:2430
+#: mainwindow.cpp:2437
 #, fuzzy, kde-format
 #| msgid "Connect to:"
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "यास जुळवा :"
 
-#: mainwindow.cpp:2432
+#: mainwindow.cpp:2439
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr ""
 
-#: mainwindow.cpp:2437
+#: mainwindow.cpp:2444
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr ""
 
-#: mainwindow.cpp:2445
+#: mainwindow.cpp:2452
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
 "methods."
 msgstr ""
 
-#: mainwindow.cpp:2449
+#: mainwindow.cpp:2456
 #, fuzzy, kde-format
 #| msgid "Connection Failure"
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "जुळवणी अपयशी"
 
-#: mainwindow.cpp:2559
+#: mainwindow.cpp:2566
 #, kde-format
 msgid "Remote Desktops"
 msgstr ""
 
-#: mainwindow.cpp:2587
+#: mainwindow.cpp:2594
 #, kde-format
 msgid "Filter"
 msgstr "गाळणी"
 
-#: mainwindow.cpp:2588
+#: mainwindow.cpp:2595
 #, fuzzy, kde-format
 #| msgctxt "Header of the connections list, title/url for remote connection"
 #| msgid "Remote Desktop"
@@ -2097,13 +2097,13 @@ msgctxt "@label:textbox"
 msgid "Filter remote desktops"
 msgstr "दूरस्थ डेस्कटॉप"
 
-#: mainwindow.cpp:2648
+#: mainwindow.cpp:2655
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
 msgstr ""
 
-#: mainwindow.cpp:2652
+#: mainwindow.cpp:2659
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
@@ -2895,7 +2895,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1392
+#: rdp/rdpsession.cpp:1192
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2906,67 +2906,67 @@ msgid ""
 "Fingerprint: %6\n"
 msgstr ""
 
-#: rdp/rdpview.cpp:405
+#: rdp/rdpview.cpp:406
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr ""
 
-#: rdp/rdpview.cpp:406
+#: rdp/rdpview.cpp:407
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr ""
 
-#: rdp/rdpview.cpp:412
+#: rdp/rdpview.cpp:413
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr ""
 
-#: rdp/rdpview.cpp:476
+#: rdp/rdpview.cpp:477
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr ""
 
-#: rdp/rdpview.cpp:498
+#: rdp/rdpview.cpp:499
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr ""
 
-#: rdp/rdpview.cpp:499
+#: rdp/rdpview.cpp:500
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:500
+#: rdp/rdpview.cpp:501
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:506
+#: rdp/rdpview.cpp:507
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr ""
 
-#: rdp/rdpview.cpp:507
+#: rdp/rdpview.cpp:508
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:508
+#: rdp/rdpview.cpp:509
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr ""
 
-#: rdp/rdpview.cpp:509
+#: rdp/rdpview.cpp:510
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2976,55 +2976,55 @@ msgid ""
 "%2"
 msgstr ""
 
-#: rdp/rdpview.cpp:524
+#: rdp/rdpview.cpp:525
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr ""
 
-#: rdp/rdpview.cpp:571
+#: rdp/rdpview.cpp:572
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
 msgstr ""
 
-#: rdp/rdpview.cpp:574
+#: rdp/rdpview.cpp:575
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr ""
 
-#: rdp/rdpview.cpp:595
+#: rdp/rdpview.cpp:596
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:596
+#: rdp/rdpview.cpp:597
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:598 rdp/rdpview.cpp:692 rdp/rdpview.cpp:700
+#: rdp/rdpview.cpp:599 rdp/rdpview.cpp:693 rdp/rdpview.cpp:701
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
 msgstr ""
 
-#: rdp/rdpview.cpp:601
+#: rdp/rdpview.cpp:602
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
 msgstr ""
 
-#: rdp/rdpview.cpp:607
+#: rdp/rdpview.cpp:608
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr ""
 
-#: rdp/rdpview.cpp:609
+#: rdp/rdpview.cpp:610
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3032,19 +3032,19 @@ msgid ""
 "Remote Desktop Users group, or log in with a different account."
 msgstr ""
 
-#: rdp/rdpview.cpp:617
+#: rdp/rdpview.cpp:618
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
 msgstr ""
 
-#: rdp/rdpview.cpp:618
+#: rdp/rdpview.cpp:619
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
 msgstr ""
 
-#: rdp/rdpview.cpp:620
+#: rdp/rdpview.cpp:621
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3052,37 +3052,37 @@ msgid ""
 "administrator to reset it."
 msgstr ""
 
-#: rdp/rdpview.cpp:625
+#: rdp/rdpview.cpp:626
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:627
+#: rdp/rdpview.cpp:628
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
 msgstr ""
 
-#: rdp/rdpview.cpp:628
+#: rdp/rdpview.cpp:629
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
 msgstr ""
 
-#: rdp/rdpview.cpp:633 spice/spiceview.cpp:1053 vnc/vncview.cpp:359
+#: rdp/rdpview.cpp:634 spice/spiceview.cpp:1085 vnc/vncview.cpp:364
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
 msgstr ""
 
-#: rdp/rdpview.cpp:644
+#: rdp/rdpview.cpp:645
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:647
+#: rdp/rdpview.cpp:648
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3090,7 +3090,7 @@ msgid ""
 "a security protocol."
 msgstr ""
 
-#: rdp/rdpview.cpp:651
+#: rdp/rdpview.cpp:652
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3098,7 +3098,7 @@ msgid ""
 "domain controller can be reached."
 msgstr ""
 
-#: rdp/rdpview.cpp:654
+#: rdp/rdpview.cpp:655
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3106,19 +3106,19 @@ msgid ""
 "support the level selected."
 msgstr ""
 
-#: rdp/rdpview.cpp:658
+#: rdp/rdpview.cpp:659
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
 msgstr ""
 
-#: rdp/rdpview.cpp:659
+#: rdp/rdpview.cpp:660
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:677
+#: rdp/rdpview.cpp:678
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3126,13 +3126,13 @@ msgid ""
 "unreachable or reject the connection."
 msgstr ""
 
-#: rdp/rdpview.cpp:684
+#: rdp/rdpview.cpp:685
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
 msgstr ""
 
-#: rdp/rdpview.cpp:685
+#: rdp/rdpview.cpp:686
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3140,20 +3140,20 @@ msgid ""
 "minute, then connect again."
 msgstr ""
 
-#: rdp/rdpview.cpp:691
+#: rdp/rdpview.cpp:692
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
 msgstr ""
 
-#: rdp/rdpview.cpp:694
+#: rdp/rdpview.cpp:695
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
 msgstr ""
 
-#: rdp/rdpview.cpp:695
+#: rdp/rdpview.cpp:696
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3161,13 +3161,13 @@ msgid ""
 "its resource authorization policy."
 msgstr ""
 
-#: rdp/rdpview.cpp:699
+#: rdp/rdpview.cpp:700
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
 msgstr ""
 
-#: rdp/rdpview.cpp:701
+#: rdp/rdpview.cpp:702
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3175,13 +3175,13 @@ msgid ""
 "policy."
 msgstr ""
 
-#: rdp/rdpview.cpp:704
+#: rdp/rdpview.cpp:705
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
 msgstr ""
 
-#: rdp/rdpview.cpp:706
+#: rdp/rdpview.cpp:707
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3189,62 +3189,62 @@ msgid ""
 "by this name."
 msgstr ""
 
-#: rdp/rdpview.cpp:710
+#: rdp/rdpview.cpp:711
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
 msgstr ""
 
-#: rdp/rdpview.cpp:711
+#: rdp/rdpview.cpp:712
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgctxt "@title connection error"
 msgid "Session refused"
 msgstr "सत्र"
 
-#: rdp/rdpview.cpp:715
+#: rdp/rdpview.cpp:716
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
 msgstr ""
 
-#: rdp/rdpview.cpp:718
+#: rdp/rdpview.cpp:719
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
 msgstr ""
 
-#: rdp/rdpview.cpp:722
+#: rdp/rdpview.cpp:723
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
 msgstr ""
 
-#: rdp/rdpview.cpp:726
+#: rdp/rdpview.cpp:727
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
 msgstr ""
 
-#: rdp/rdpview.cpp:734
+#: rdp/rdpview.cpp:735
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
 msgstr ""
 
-#: rdp/rdpview.cpp:735
+#: rdp/rdpview.cpp:736
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr ""
 
-#: rdp/rdpview.cpp:740
+#: rdp/rdpview.cpp:741
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
 msgstr ""
 
-#: rdp/rdpview.cpp:741
+#: rdp/rdpview.cpp:742
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3252,13 +3252,13 @@ msgid ""
 "the server."
 msgstr ""
 
-#: rdp/rdpview.cpp:756
+#: rdp/rdpview.cpp:757
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr ""
 
-#: rdp/rdpview.cpp:757
+#: rdp/rdpview.cpp:758
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3266,25 +3266,25 @@ msgid ""
 "is not busy."
 msgstr ""
 
-#: rdp/rdpview.cpp:1325
+#: rdp/rdpview.cpp:1326
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:191
+#: rdp/rdpviewfactory.cpp:185
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid "This file requires a gateway, but its address “%1” is not valid."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:192
+#: rdp/rdpviewfactory.cpp:186
 #, kde-format
 msgctxt "@title:window"
 msgid "Invalid Gateway"
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:201
+#: rdp/rdpviewfactory.cpp:195
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3292,7 +3292,7 @@ msgid ""
 "details. Continue only if you trust this file."
 msgstr ""
 
-#: rdp/rdpviewfactory.cpp:204
+#: rdp/rdpviewfactory.cpp:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Gateway from File?"
@@ -3372,25 +3372,25 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr ""
 
-#: remotedesktopsmodel.cpp:109
+#: remotedesktopsmodel.cpp:108
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "ओळखचिन्हे"
 
-#: remotedesktopsmodel.cpp:111
+#: remotedesktopsmodel.cpp:110
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "इतिहास"
 
-#: remotedesktopsmodel.cpp:113
+#: remotedesktopsmodel.cpp:112
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Zeroconf"
 msgstr ""
 
-#: remotedesktopsmodel.cpp:115
+#: remotedesktopsmodel.cpp:114
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "None"
@@ -3559,19 +3559,19 @@ msgstr ""
 msgid "LZ4"
 msgstr ""
 
-#: spice/spiceview.cpp:96
+#: spice/spiceview.cpp:95
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr ""
 
-#: spice/spiceview.cpp:97
+#: spice/spiceview.cpp:96
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr ""
 
-#: spice/spiceview.cpp:967
+#: spice/spiceview.cpp:999
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3579,18 +3579,18 @@ msgid ""
 "expired. Open a new file, or enter the password."
 msgstr ""
 
-#: spice/spiceview.cpp:969
+#: spice/spiceview.cpp:1001
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr ""
 
-#: spice/spiceview.cpp:1044
+#: spice/spiceview.cpp:1076
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr ""
 
-#: spice/spiceview.cpp:1045
+#: spice/spiceview.cpp:1077
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3598,13 +3598,13 @@ msgid ""
 "certificate is trusted."
 msgstr ""
 
-#: spice/spiceview.cpp:1048
+#: spice/spiceview.cpp:1080
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr ""
 
-#: spice/spiceview.cpp:1049
+#: spice/spiceview.cpp:1081
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3612,7 +3612,7 @@ msgid ""
 "version."
 msgstr ""
 
-#: spice/spiceview.cpp:1059
+#: spice/spiceview.cpp:1091
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3620,7 +3620,7 @@ msgid ""
 "this address."
 msgstr ""
 
-#: spice/spiceviewfactory.cpp:172
+#: spice/spiceviewfactory.cpp:166
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3628,7 +3628,7 @@ msgid ""
 "session. Continue only if you trust this file."
 msgstr ""
 
-#: spice/spiceviewfactory.cpp:174
+#: spice/spiceviewfactory.cpp:168
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Proxy from File?"
@@ -3816,22 +3816,22 @@ msgid ""
 "highest quality)."
 msgstr ""
 
-#: vnc/vncview.cpp:314
+#: vnc/vncview.cpp:319
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr ""
 
-#: vnc/vncview.cpp:314
+#: vnc/vncview.cpp:319
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "अधिप्रमाणन असफल. कृपया पुन्हा प्रयत्न करा"
 
-#: vnc/vncview.cpp:378
+#: vnc/vncview.cpp:383
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 
-#: vnc/vncview.cpp:381
+#: vnc/vncview.cpp:386
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3839,20 +3839,20 @@ msgid ""
 "failed attempts."
 msgstr ""
 
-#: vnc/vncview.cpp:382
+#: vnc/vncview.cpp:387
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr ""
 
-#: vnc/vncview.cpp:388
+#: vnc/vncview.cpp:393
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr ""
 
-#: vnc/vncview.cpp:390
+#: vnc/vncview.cpp:395
 #, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
