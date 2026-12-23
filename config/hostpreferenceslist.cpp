@@ -5,21 +5,17 @@
 */
 
 #include "hostpreferenceslist.h"
-#include "hostsettingsdialog.h"
 #include "krdc_debug.h"
 
 #include <KLocalizedString>
-#include <KMessageBox>
 #include <QIcon>
 
-#include <QFile>
 #include <QLayout>
 #include <QListWidget>
 
-HostPreferencesList::HostPreferencesList(QWidget *parent, MainWindow *mainWindow, KConfigGroup hostPrefsConfig)
+HostPreferencesList::HostPreferencesList(QWidget *parent, const KConfigGroup &hostPrefsConfig)
     : QWidget(parent)
     , m_hostPrefsConfig(hostPrefsConfig)
-    , m_mainWindow(mainWindow)
 {
     hostList = new QListWidget(this);
     connect(hostList, &QListWidget::itemSelectionChanged, this, &HostPreferencesList::selectionChanged);
@@ -68,35 +64,10 @@ void HostPreferencesList::configureHost()
 {
     const QList<QListWidgetItem *> selectedItems = hostList->selectedItems();
 
-    for (QListWidgetItem *selectedItem : selectedItems) {
-        const QString urlString = selectedItem->text();
-        const QUrl url = QUrl(urlString);
-
-        qCDebug(KRDC) << "Configure host: " << urlString;
-
-        HostSettingsDialog *dialog = nullptr;
-
-        const QList<RemoteViewFactory *> remoteViewFactories(m_mainWindow->remoteViewFactoriesList());
-        for (RemoteViewFactory *factory : remoteViewFactories) {
-            if (factory->supportsUrl(url)) {
-                dialog = factory->createHostSettingsDialog(m_hostPrefsConfig.group(urlString), this);
-                if (dialog) {
-                    qCDebug(KRDC) << "Found plugin to handle url (" << urlString << "): " << dialog->metaObject()->className();
-                } else {
-                    qCDebug(KRDC) << "Found plugin to handle url (" << urlString << "), but plugin does not provide a settings dialog";
-                }
-            }
-        }
-
-        if (dialog) {
-            dialog->setShownWhileConnected(m_mainWindow->isHostConnected(urlString));
-            if (dialog->showDialog(this)) {
-                m_mainWindow->applyHostConfiguration(urlString);
-            }
-            delete dialog;
-        } else {
-            KMessageBox::error(this, i18n("The selected host cannot be handled."), i18n("Unusable URL"));
-        }
+    for (const QListWidgetItem *selectedItem : selectedItems) {
+        const QString host = selectedItem->text();
+        qCDebug(KRDC) << "Configure host: " << host;
+        Q_EMIT configureRequested(host, this);
     }
 }
 

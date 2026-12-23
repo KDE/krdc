@@ -10,8 +10,8 @@
 #define MAINWINDOW_H
 
 #include "hostsettings.h"
+#include "protocolplugins.h"
 #include "remoteview.h"
-#include "remoteviewfactory.h"
 
 #include <KConfigGroup>
 #include <KXmlGuiWindow>
@@ -24,6 +24,7 @@ class BookmarkManager;
 class ConnectionStatusWidget;
 class ConnectionTab;
 class FloatingToolBar;
+class HostSettingsEditor;
 class NewConnectionPage;
 class OverlayMessage;
 class RemoteDesktopsModel;
@@ -45,10 +46,7 @@ public:
 
     /** The views of all connections that are open or opening, in tab order. */
     QList<RemoteView *> remoteViewList() const;
-    QList<RemoteViewFactory *> remoteViewFactoriesList() const;
     RemoteView *currentRemoteView() const;
-    bool isHostConnected(const QString &urlString) const;
-    void applyHostConfiguration(const QString &urlString);
 
 public Q_SLOTS:
     void newConnection(const QUrl &newUrl = QUrl(), bool switchFullscreenWhenConnected = false, const QString &tabName = QString());
@@ -118,9 +116,8 @@ private:
     void storeFit(ConnectionTab *tab, HostSettings::Fit fit);
     void zoomStep(bool zoomIn);
     void setupActions();
-    void loadAllPlugins();
     void updateProtocols();
-    void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString(), const QString &bookmarkName = QString());
+    void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString());
     /** All connection tabs, including those whose connection ended, in tab order. */
     QList<ConnectionTab *> connectionTabs() const;
     void statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus status);
@@ -142,9 +139,8 @@ private:
     /** The name shown in the tab of a connection, or empty when the tab shows its address. */
     QString connectionName(QWidget *tab, const QUrl &url) const;
     ConnectionError unexplainedDisconnect(const ConnectionStatusWidget *statusWidget) const;
-    RemoteViewFactory *factoryFor(const QUrl &url) const;
-    bool editHostSettings(const QUrl &url);
-    KConfigGroup hostConfigGroup(const QUrl &url) const;
+    bool isHostConnected(const QString &urlString) const;
+    void applyHostConfiguration(const QString &urlString);
     /** Applies the auto-reconnect setting to all error tabs. */
     void updateAutoReconnect();
     void setHostAutoReconnect(const QUrl &url, bool reconnect);
@@ -159,9 +155,8 @@ private:
 
     BookmarkManager *m_bookmarkManager;
 
-    QMap<int, RemoteViewFactory *> m_remoteViewFactories;
-    // Instantiated factories by plugin id, kept when disabled so open views stay valid
-    QHash<QString, RemoteViewFactory *> m_loadedFactories;
+    ProtocolPlugins m_plugins;
+    HostSettingsEditor *m_hostSettingsEditor = nullptr;
 
     bool m_switchFullscreenWhenConnected;
 

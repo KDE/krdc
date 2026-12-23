@@ -27,7 +27,7 @@ void BookmarkContextMenu::addActions()
 
     addAction(KBookmarkContextMenu::tr("Copy Link Address", "@action:inmenu"), this, &KBookmarkContextMenu::slotCopyLocation);
     addAction(KBookmarkContextMenu::tr("Properties", "@action:inmenu"), this, [this]() {
-        Q_EMIT editBookmark(bookmark().address(), bookmark().fullText(), bookmark().url());
+        Q_EMIT editBookmark(bookmark().address(), bookmark().url());
     });
 
     addSeparator();

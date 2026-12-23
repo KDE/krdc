@@ -7,11 +7,8 @@
 #ifndef HOSTPREFERENCESLIST_H
 #define HOSTPREFERENCESLIST_H
 
-#include "mainwindow.h"
-
 #include <KConfigGroup>
 
-#include <QDomDocument>
 #include <QPushButton>
 #include <QWidget>
 
@@ -22,7 +19,11 @@ class HostPreferencesList : public QWidget
     Q_OBJECT
 
 public:
-    HostPreferencesList(QWidget *parent, MainWindow *mainWindow, KConfigGroup hostPrefsConfig);
+    HostPreferencesList(QWidget *parent, const KConfigGroup &hostPrefsConfig);
+
+Q_SIGNALS:
+    /** The user wants to edit the settings of @p host. @p parent is for the dialogs. */
+    void configureRequested(const QString &host, QWidget *parent);
 
 private Q_SLOTS:
     void readConfig();
@@ -37,7 +38,6 @@ private:
     QPushButton *configureButton;
     QPushButton *removeButton;
     QListWidget *hostList;
-    MainWindow *m_mainWindow;
 };
 
 #endif // HOSTPREFERENCESLIST_H

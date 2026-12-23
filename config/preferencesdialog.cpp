@@ -23,8 +23,8 @@ PreferencesDialog::PreferencesDialog(QWidget *parent, KConfigSkeleton *skeleton)
     generalUi.setupUi(generalPage);
     addPage(generalPage, i18nc("General Config", "General"), QStringLiteral("krdc"), i18n("General Configuration"));
 
-    HostPreferencesList *hostPreferencesList =
-        new HostPreferencesList(this, qobject_cast<MainWindow *>(parent), skeleton->config()->group(QStringLiteral("hostpreferences")));
+    auto *hostPreferencesList = new HostPreferencesList(this, skeleton->config()->group(QStringLiteral("hostpreferences")));
+    connect(hostPreferencesList, &HostPreferencesList::configureRequested, this, &PreferencesDialog::hostSettingsRequested);
     addPage(hostPreferencesList, i18n("Hosts"), QStringLiteral("computer"), i18n("Host Configuration"));
 
     m_pluginSelector = new KPluginWidget();

@@ -23,6 +23,8 @@ public:
 
 Q_SIGNALS:
     void pluginsChanged();
+    /** The user wants to edit the settings of @p host. @p parent is for the dialogs. */
+    void hostSettingsRequested(const QString &host, QWidget *parent);
 
 protected:
     bool isDefault() override;

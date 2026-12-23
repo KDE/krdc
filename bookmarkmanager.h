@@ -31,7 +31,7 @@ public:
     void addActions() override;
 
 Q_SIGNALS:
-    void editBookmark(const QString &address, const QString &name, const QUrl &url);
+    void editBookmark(const QString &address, const QUrl &url);
 };
 
 class BookmarkMenu : public KBookmarkMenu
@@ -68,7 +68,7 @@ public:
 
 Q_SIGNALS:
     void openUrl(const QUrl &url, bool switchFullscreenWhenConnected, const QString &name);
-    void editBookmark(const QString &address, const QString &name, const QUrl &url);
+    void editBookmark(const QString &address, const QUrl &url);
 
 private Q_SLOTS:
     void openBookmark(const KBookmark &bm, Qt::MouseButtons, Qt::KeyboardModifiers) override;

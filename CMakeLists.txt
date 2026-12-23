@@ -184,7 +184,9 @@ target_sources(krdc PRIVATE
     connectionlistview.cpp
     connectionstatuswidget.cpp
     connectiontab.cpp
+    hostsettingseditor.cpp
     newconnectionpage.cpp
+    protocolplugins.cpp
     remotedesktopsmodel.cpp
     systemtrayicon.cpp
     tabbedviewwidget.cpp

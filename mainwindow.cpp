@@ -16,6 +16,7 @@
 #include "floatingtoolbar.h"
 #include "hostsettings.h"
 #include "hostsettingsdialog.h"
+#include "hostsettingseditor.h"
 #include "krdc_debug.h"
 #include "newconnectionpage.h"
 #include "overlaymessage.h"
@@ -33,7 +34,6 @@
 #include <KLocalizedString>
 #include <KMessageBox>
 #include <KNotifyConfigWidget>
-#include <KPluginMetaData>
 #include <KToggleAction>
 #include <KToggleFullScreenAction>
 #include <KToolBar>
@@ -232,7 +232,7 @@ MainWindow::MainWindow(QWidget *parent)
     , m_systemTrayIcon(nullptr)
     , m_remoteDesktopsDockWidget(nullptr)
 {
-    loadAllPlugins();
+    m_plugins.load();
 
     // Every key goes to the remote desktop while it has focus, so these settings are gone
     KConfigGroup generalGroup = Settings::self()->config()->group(QStringLiteral("General"));
@@ -294,6 +294,10 @@ MainWindow::MainWindow(QWidget *parent)
     }
 
     updateActionStatus(); // disable remote view actions
+
+    m_hostSettingsEditor = new HostSettingsEditor(&m_plugins, m_bookmarkManager->store(), this);
+    connect(m_hostSettingsEditor, &HostSettingsEditor::settingsChanged, this, &MainWindow::applyHostConfiguration);
+    connect(m_hostSettingsEditor, &HostSettingsEditor::settingsMoved, this, &MainWindow::updateAutoReconnect);
 
     m_newConnectionPage = new NewConnectionPage(m_remoteDesktopsModel, m_bookmarkManager->store(), this);
     updateProtocols();
@@ -591,43 +595,14 @@ void MainWindow::setupActions()
     m_bookmarkManager = new BookmarkManager(actionCollection(), bookmarkMenu->menu(), this);
     actionCollection()->addAction(QStringLiteral("bookmark"), bookmarkMenu);
     connect(m_bookmarkManager, &BookmarkManager::openUrl, this, &MainWindow::newConnection);
-    connect(m_bookmarkManager, &BookmarkManager::editBookmark, this, [this](const QString &address, const QString &name, const QUrl &url) {
-        showSettingsDialog(url.toString(), address, name);
+    connect(m_bookmarkManager, &BookmarkManager::editBookmark, this, [this](const QString &address, const QUrl &url) {
+        showSettingsDialog(url.toString(), address);
     });
-}
-
-void MainWindow::loadAllPlugins()
-{
-    const QList<KPluginMetaData> offers = KPluginMetaData::findPlugins(QStringLiteral("krdc"));
-    const KConfigGroup conf = KSharedConfig::openConfig()->group(QStringLiteral("Plugins"));
-
-    m_remoteViewFactories.clear();
-    for (const KPluginMetaData &plugin : offers) {
-        if (!plugin.isEnabled(conf)) {
-            continue;
-        }
-
-        RemoteViewFactory *component = m_loadedFactories.value(plugin.pluginId());
-        if (!component) {
-            const auto result = KPluginFactory::instantiatePlugin<RemoteViewFactory>(plugin);
-            if (!result) {
-                continue;
-            }
-            component = result.plugin;
-            m_loadedFactories.insert(plugin.pluginId(), component);
-        }
-        const int sorting = plugin.value(QStringLiteral("X-KDE-KRDC-Sorting"), 0);
-        m_remoteViewFactories.insert(sorting, component);
-    }
 }
 
 void MainWindow::updateProtocols()
 {
-    QStringList schemes;
-    for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-        schemes << factory->scheme();
-    }
-    m_newConnectionPage->setProtocols(schemes);
+    m_newConnectionPage->setProtocols(m_plugins.schemes());
 }
 
 void MainWindow::restoreOpenSessions()
@@ -636,7 +611,7 @@ void MainWindow::restoreOpenSessions()
     qsizetype i = 0;
     while (i < m_unopenedSessions.size() && !m_quitting) {
         const QUrl url(m_unopenedSessions.at(i));
-        if (factoryFor(url)) {
+        if (m_plugins.find(url)) {
             newConnection(url);
             m_unopenedSessions.removeAt(i);
         } else {
@@ -674,14 +649,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     QUrl url = newUrl.isEmpty() ? m_newConnectionPage->address() : newUrl;
 
     if (url.isLocalFile()) {
-        for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-            connectionFile = factory->loadConnectionFile(url);
-            if (connectionFile.url.isValid()) {
-                qCDebug(KRDC) << "Loaded file (" << url.path() << ") resulted in url (" << connectionFile.url << ") using "
-                              << factory->metaObject()->className();
-                break;
-            }
-        }
+        connectionFile = m_plugins.loadConnectionFile(url);
         if (connectionFile.url.isValid()) {
             url = connectionFile.url;
         } else {
@@ -707,12 +675,12 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     }
 
     RemoteView *view = nullptr;
-    KConfigGroup configGroup = hostConfigGroup(url);
+    KConfigGroup configGroup = HostSettingsEditor::configGroup(url);
 
     const bool fromFile = connectionFile.url.isValid();
     const bool newHostFromFile = fromFile && !configGroup.exists();
 
-    RemoteViewFactory *factory = factoryFor(url);
+    RemoteViewFactory *factory = m_plugins.find(url);
     if (factory) {
         if (fromFile && !factory->importFileSettings(connectionFile.settings, configGroup, this, replacementTarget != nullptr)) {
             return false;
@@ -722,10 +690,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     }
 
     if (!view) {
-        QStringList schemes;
-        for (RemoteViewFactory *installedFactory : std::as_const(m_remoteViewFactories)) {
-            schemes << installedFactory->scheme();
-        }
+        const QStringList schemes = m_plugins.schemes();
         KMessageBox::error(this,
                            i18n("No installed plugin can handle the “%1” protocol.\nSupported protocols: %2", url.scheme(), schemes.join(QStringLiteral(", "))),
                            i18n("Unusable URL"));
@@ -838,16 +803,15 @@ bool MainWindow::openConnection(const QUrl &newUrl,
         m_newConnectionPage->setAddress(url);
         newConnectionPage(false);
     });
-    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, tab = QPointer<ConnectionTab>(tab)]() {
+    connect(statusWidget, &ConnectionStatusWidget::editSettingsRequested, this, [this, tab]() {
         // Not while the dialog is open; it may change the setting.
         tab->statusWidget()->stopReconnectCountdown();
-        if (editHostSettings(tab->url())) {
-            // The tab may have been closed meanwhile.
-            if (tab) {
-                reconnectInTab(tab, false);
-            }
-        } else {
+        // The tab may be closed while the dialog is open.
+        const QPointer<ConnectionTab> openTab(tab);
+        if (!m_hostSettingsEditor->editForReconnect(tab->url(), this)) {
             updateAutoReconnect();
+        } else if (openTab) {
+            reconnectInTab(openTab, false);
         }
     });
     connect(statusWidget, &ConnectionStatusWidget::closeRequested, this, [this, tab]() {
@@ -1448,74 +1412,9 @@ void MainWindow::openTabSettings(int index)
     showSettingsDialog(url);
 }
 
-void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress, const QString &bookmarkName)
+void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress)
 {
-    std::unique_ptr<HostSettingsDialog> dialog;
-    RemoteViewFactory *preferencesFactory = nullptr;
-    const QUrl originalUrl = QUrl::fromUserInput(url);
-    const QString originalUrlString = originalUrl.toDisplayString(QUrl::StripTrailingSlash);
-    QString selectedBookmarkAddress = bookmarkAddress;
-    QString selectedBookmarkName = bookmarkName;
-
-    if (selectedBookmarkAddress.isEmpty()) {
-        const KBookmark bookmark = m_bookmarkManager->store()->find(originalUrlString);
-        if (!bookmark.isNull()) {
-            selectedBookmarkAddress = bookmark.address();
-            selectedBookmarkName = bookmark.fullText();
-        }
-    }
-
-    for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-        if (factory->supportsUrl(originalUrl)) {
-            preferencesFactory = factory;
-            dialog.reset(factory->createHostSettingsDialog(hostConfigGroup(originalUrl), this));
-            if (dialog) {
-                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "): " << dialog->metaObject()->className();
-            } else {
-                qCDebug(KRDC) << "Found plugin to handle url (" << originalUrlString << "), but plugin does not provide a settings dialog";
-            }
-        }
-    }
-
-    if (dialog) {
-        dialog->setShownWhileConnected(isHostConnected(originalUrlString));
-        if (!selectedBookmarkAddress.isEmpty()) {
-            dialog->setConnectionDetails(selectedBookmarkName, originalUrl);
-        }
-
-        const bool accepted = dialog->showDialog(this);
-        if (accepted) {
-            bool urlChanged = false;
-            if (!selectedBookmarkAddress.isEmpty()) {
-                const QUrl newUrl = dialog->connectionUrl();
-                if (!preferencesFactory->supportsUrl(newUrl)) {
-                    applyHostConfiguration(originalUrlString);
-                    KMessageBox::error(this, i18n("The entered address cannot be handled by this connection type."), i18n("Unusable URL"));
-                    return;
-                }
-
-                const QString newUrlString = newUrl.toDisplayString(QUrl::StripTrailingSlash);
-                if (newUrlString != originalUrlString) {
-                    urlChanged = true;
-                    KConfigGroup oldGroup = hostConfigGroup(originalUrl);
-                    KConfigGroup newGroup = Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(newUrlString);
-                    oldGroup.copyTo(&newGroup);
-                    oldGroup.deleteGroup();
-                    Settings::self()->config()->sync();
-                }
-
-                m_bookmarkManager->store()->update(selectedBookmarkAddress, dialog->connectionName(), newUrl);
-            }
-
-            if (urlChanged) {
-                updateAutoReconnect();
-            } else {
-                applyHostConfiguration(originalUrlString);
-            }
-        }
-    } else {
-        KMessageBox::error(this, i18n("The selected host cannot be handled."), i18n("Unusable URL"));
-    }
+    m_hostSettingsEditor->editConnection(url, isHostConnected(url), this, bookmarkAddress);
 }
 
 bool MainWindow::eventFilter(QObject *watched, QEvent *event)
@@ -2039,8 +1938,11 @@ void MainWindow::preferences()
     // configuration data
     connect(dialog, &KConfigDialog::settingsChanged, this, &MainWindow::updateConfiguration);
     connect(dialog, &PreferencesDialog::pluginsChanged, this, [this]() {
-        loadAllPlugins();
+        m_plugins.load();
         updateProtocols();
+    });
+    connect(dialog, &PreferencesDialog::hostSettingsRequested, this, [this](const QString &host, QWidget *parent) {
+        m_hostSettingsEditor->editHost(host, isHostConnected(host), parent);
     });
     // The Hosts page saves host settings without changing the dialog's own.
     connect(dialog, &QDialog::finished, this, &MainWindow::updateAutoReconnect);
@@ -2327,11 +2229,6 @@ QList<RemoteView *> MainWindow::remoteViewList() const
     return views;
 }
 
-QList<RemoteViewFactory *> MainWindow::remoteViewFactoriesList() const
-{
-    return m_remoteViewFactories.values();
-}
-
 RemoteView *MainWindow::currentRemoteView() const
 {
     const auto *tab = qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget());
@@ -2402,7 +2299,7 @@ void MainWindow::handleConnectionError(ConnectionTab *tab, const ConnectionError
     }
 
     if (error.fatal) {
-        statusWidget->setAutoReconnect(HostSettings::autoReconnect(hostConfigGroup(view->url())));
+        statusWidget->setAutoReconnect(HostSettings::autoReconnect(HostSettingsEditor::configGroup(view->url())));
         // Not inside the backend's signal emission.
         QTimer::singleShot(0, tab, [this, tab]() {
             detachRemoteView(tab);
@@ -2449,39 +2346,10 @@ QString MainWindow::connectionName(QWidget *tab, const QUrl &url) const
     return name == url.toDisplayString(QUrl::StripTrailingSlash) ? QString() : name;
 }
 
-RemoteViewFactory *MainWindow::factoryFor(const QUrl &url) const
-{
-    for (RemoteViewFactory *factory : std::as_const(m_remoteViewFactories)) {
-        if (factory->supportsUrl(url)) {
-            return factory;
-        }
-    }
-    return nullptr;
-}
-
-bool MainWindow::editHostSettings(const QUrl &url)
-{
-    RemoteViewFactory *factory = factoryFor(url);
-    if (!factory) {
-        return false;
-    }
-    std::unique_ptr<HostSettingsDialog> dialog(factory->createHostSettingsDialog(hostConfigGroup(url), this));
-    if (!dialog || !dialog->showDialog(this)) {
-        return false;
-    }
-    Settings::self()->config()->sync();
-    return true;
-}
-
-KConfigGroup MainWindow::hostConfigGroup(const QUrl &url) const
-{
-    return Settings::self()->config()->group(QStringLiteral("hostpreferences")).group(url.toDisplayString(QUrl::StripTrailingSlash));
-}
-
 void MainWindow::updateAutoReconnect()
 {
     for (ConnectionTab *tab : connectionTabs()) {
-        tab->statusWidget()->setAutoReconnect(HostSettings::autoReconnect(hostConfigGroup(tab->url())));
+        tab->statusWidget()->setAutoReconnect(HostSettings::autoReconnect(HostSettingsEditor::configGroup(tab->url())));
     }
     updateActionStatus();
 }
@@ -2491,7 +2359,7 @@ void MainWindow::setHostAutoReconnect(const QUrl &url, bool reconnect)
     if (!url.isValid()) {
         return;
     }
-    HostSettings::setAutoReconnect(hostConfigGroup(url), reconnect);
+    HostSettings::setAutoReconnect(HostSettingsEditor::configGroup(url), reconnect);
     Settings::self()->config()->sync();
     updateAutoReconnect();
 }
