@@ -17,18 +17,23 @@
 
 #include <KLocalizedString>
 #include <KMessageDialog>
+#include <KNotification>
 #include <KPasswordDialog>
 #include <KShell>
 #include <KWindowSystem>
 
 #include <QApplication>
 #include <QChar>
+#include <QDialogButtonBox>
 #include <QDir>
 #include <QEvent>
 #include <QInputDialog>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QPlainTextEdit>
+#include <QPushButton>
 #include <QScreen>
 #include <QSet>
 #include <QTimer>
@@ -292,6 +297,8 @@ bool RdpView::startConnection()
     connect(m_session.get(), &RdpSession::onGatewayAuthRequested, this, &RdpView::onGatewayAuthRequested);
     connect(m_session.get(), &RdpSession::onVerifyCertificate, this, &RdpView::onVerifyCertificate);
     connect(m_session.get(), &RdpSession::onVerifyChangedCertificate, this, &RdpView::onVerifyChangedCertificate);
+    connect(m_session.get(), &RdpSession::onGatewayConsentRequested, this, &RdpView::onGatewayConsentRequested);
+    connect(m_session.get(), &RdpSession::gatewayMessageReceived, this, &RdpView::onGatewayMessageReceived);
 
     connect(m_session.get(), &RdpSession::cursorChanged, this, &RdpView::setRemoteCursor);
     connect(m_session.get(), &RdpSession::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
@@ -543,6 +550,65 @@ void RdpView::confirmCertificate(const QString &title, const QString &question, 
                                                                             : RdpSession::CertificateResult::AcceptTemporarily);
     });
     dialog->open();
+}
+
+void RdpView::onGatewayConsentRequested(const QString &message)
+{
+    if (m_quitting) {
+        return;
+    }
+
+    auto *dialog = new QDialog(this);
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_prompt = dialog;
+    dialog->setWindowTitle(i18nc("@title:window", "Message From Gateway"));
+
+    auto *heading = new QLabel(
+        i18nc("@label %1 is a server address", "To connect through the gateway %1, you have to accept this message:", m_hostSettings->gatewayServer()));
+    heading->setTextFormat(Qt::PlainText);
+    heading->setWordWrap(true);
+    auto *text = new QPlainTextEdit(message);
+    text->setReadOnly(true);
+    auto *buttons = new QDialogButtonBox;
+    buttons->addButton(i18nc("@action:button accept the terms of a gateway", "&Accept"), QDialogButtonBox::AcceptRole);
+    // The default, as Return may still be meant for the password dialog.
+    buttons->addButton(i18nc("@action:button decline the terms of a gateway", "&Decline"), QDialogButtonBox::RejectRole)->setDefault(true);
+    connect(buttons, &QDialogButtonBox::accepted, dialog, &QDialog::accept);
+    connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::reject);
+
+    auto *layout = new QVBoxLayout(dialog);
+    layout->addWidget(heading);
+    layout->addWidget(text);
+    layout->addWidget(buttons);
+    dialog->resize(text->fontMetrics().averageCharWidth() * 80, dialog->sizeHint().height());
+
+    connect(dialog, &QDialog::finished, this, [this](int result) {
+        if (m_quitting) {
+            return;
+        }
+        if (result != QDialog::Accepted) {
+            cancelConnection();
+            return;
+        }
+        m_session->acceptGatewayConsent();
+    });
+    dialog->open();
+}
+
+void RdpView::onGatewayMessageReceived(const QString &message)
+{
+    const QString text = message.toHtmlEscaped(); // Notifications can have markup
+    if (m_gatewayNotification) {
+        // Updates are delayed until messages stop coming, so many of them do no harm.
+        m_gatewayNotification->setText(text);
+        return;
+    }
+    m_gatewayNotification = KNotification::event(QStringLiteral("gatewayMessage"),
+                                                 i18nc("@title %1 is a server address", "Message from gateway %1", m_hostSettings->gatewayServer()),
+                                                 text,
+                                                 QStringLiteral("krdc"),
+                                                 KNotification::CloseOnTimeout,
+                                                 QStringLiteral("krdc"));
 }
 
 void RdpView::handleError(const unsigned int error)

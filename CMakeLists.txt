@@ -235,6 +235,7 @@ configure_file(org.kde.krdc.desktop.cmake ${CMAKE_CURRENT_BINARY_DIR}/org.kde.kr
 
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/org.kde.krdc.desktop DESTINATION ${KDE_INSTALL_APPDIR})
 install(FILES org.kde.krdc.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
+install(FILES krdc.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})
 
 ecm_install_icons(
     ICONS sc-apps-krdc.svg

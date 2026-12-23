@@ -35,6 +35,7 @@ target_link_libraries(krdc_rdpplugin
     KF6::ConfigCore
     KF6::CoreAddons
     KF6::KCMUtils
+    KF6::Notifications
     KF6::WindowSystem
     KF6::XmlGui
     KF6::KIOWidgets

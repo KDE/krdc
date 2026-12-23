@@ -90,6 +90,8 @@ if(WITH_RDP)
             target_link_libraries(${test} Qt::Network freerdp winpr OpenSSL::Crypto)
         endforeach()
 
+        target_sources(rdpconnectiontest PRIVATE fakerdpgateway.cpp)
+
         find_package(FreeRDP-Server 3.27)
         set_package_properties(FreeRDP-Server PROPERTIES
             PURPOSE "Tests of RDP clipboard and display resize channels"

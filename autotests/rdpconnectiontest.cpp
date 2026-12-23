@@ -5,6 +5,7 @@
 */
 
 #include "connectionerror.h"
+#include "fakerdpgateway.h"
 #include "fakerdpserver.h"
 #include "remoteviewfactory.h"
 
@@ -15,7 +16,9 @@
 #include <KPluginMetaData>
 
 #include <QApplication>
+#include <QDialog>
 #include <QFile>
+#include <QPlainTextEdit>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -49,6 +52,9 @@ private Q_SLOTS:
     void wrongPassword();
     void serverNotRunning();
     void gatewayTurnedOff();
+    void acceptGatewayConsent();
+    void declineGatewayConsent();
+    void gatewayServiceMessage();
     void closedDuringSetup();
     void disconnectedByServer_data();
     void disconnectedByServer();
@@ -58,10 +64,13 @@ private:
     KMessageDialog *waitForCertificateDialog();
     bool waitForStopped();
     ConnectionError failToConnect();
+    void createGateway();
+    QPlainTextEdit *waitForGatewayText();
 
     RemoteViewFactory *m_factory = nullptr;
     KConfig m_config{QString(), KConfig::SimpleConfig}; // In memory
     std::unique_ptr<FakeRdpServer> m_server;
+    std::unique_ptr<FakeRdpGateway> m_gateway;
     std::unique_ptr<RemoteView> m_view;
     bool m_loggedIn = false;
 };
@@ -91,6 +100,7 @@ void RdpConnectionTest::cleanup()
     if (m_view) {
         m_view->startQuitting();
     }
+    m_gateway.reset();
     m_server.reset();
     QThreadPool::globalInstance()->waitForDone();
     m_view.reset();
@@ -241,6 +251,70 @@ void RdpConnectionTest::gatewayTurnedOff()
 
     QCOMPARE(error.stage, ConnectionError::Stage::Network);
     QVERIFY(!error.steps.join(QLatin1Char('\n')).contains(gateway));
+}
+
+void RdpConnectionTest::createGateway()
+{
+    m_gateway = std::make_unique<FakeRdpGateway>();
+    KConfigGroup group = m_config.group(QStringLiteral("host"));
+    group.writeEntry("useGateway", true);
+    group.writeEntry("gatewayServer", QStringLiteral("localhost:%1").arg(m_gateway->serverPort()));
+}
+
+QPlainTextEdit *RdpConnectionTest::waitForGatewayText()
+{
+    const auto shown = [this] {
+        return m_view->findChild<QPlainTextEdit *>() != nullptr;
+    };
+    return QTest::qWaitFor(shown, Timeout) ? m_view->findChild<QPlainTextEdit *>() : nullptr;
+}
+
+void RdpConnectionTest::acceptGatewayConsent()
+{
+    createGateway();
+    m_gateway->consentMessage = QStringLiteral("Only for <b>staff</b> & guests");
+    createView();
+    QVERIFY(m_view->start());
+    const QPlainTextEdit *text = waitForGatewayText();
+    QVERIFY(text);
+    QCOMPARE(text->toPlainText(), m_gateway->consentMessage);
+    QVERIFY(!m_gateway->consented);
+
+    qobject_cast<QDialog *>(text->window())->accept();
+
+    QTRY_VERIFY_WITH_TIMEOUT(m_gateway->consented, Timeout);
+}
+
+void RdpConnectionTest::declineGatewayConsent()
+{
+    createGateway();
+    m_gateway->consentMessage = QStringLiteral("Only for staff");
+    createView();
+    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+    QVERIFY(m_view->start());
+    const QPlainTextEdit *text = waitForGatewayText();
+    QVERIFY(text);
+
+    qobject_cast<QDialog *>(text->window())->reject();
+
+    QVERIFY(waitForStopped());
+    QVERIFY(!m_gateway->consented);
+    QVERIFY(m_view->canceledByUser());
+    QVERIFY(errors.isEmpty());
+}
+
+// Refusing the message, or waiting for the user to read it, would stop the connection
+void RdpConnectionTest::gatewayServiceMessage()
+{
+    createGateway();
+    createView();
+    QVERIFY(m_view->start());
+
+    const auto finished = [this] {
+        return m_gateway->answeredAfterMessage || m_view->status() == RemoteView::Disconnected;
+    };
+    QVERIFY(QTest::qWaitFor(finished, Timeout));
+    QVERIFY(m_gateway->answeredAfterMessage);
 }
 
 void RdpConnectionTest::closedDuringSetup()

@@ -432,17 +432,28 @@ int RdpSession::logonErrorInfo(freerdp *rdp, UINT32 data, UINT32 type)
     }
 }
 
-BOOL RdpSession::presentGatewayMessage(freerdp * /*instance*/,
+BOOL RdpSession::presentGatewayMessage(freerdp *instance,
                                        UINT32 /*type*/,
-                                       BOOL /*isDisplayMandatory*/,
-                                       BOOL /*isConsentMandatory*/,
-                                       size_t /*length*/,
-                                       const WCHAR * /*message*/)
+                                       BOOL isDisplayMandatory,
+                                       BOOL isConsentMandatory,
+                                       size_t length,
+                                       const WCHAR *message)
 {
-    // TODO: Implement
-    // TODO: run on UI thread
-    // TODO: Block, wait for result
-    return false;
+    auto session = reinterpret_cast<RdpContext *>(instance->context)->session;
+
+    // The length is in bytes. For an RPC gateway, FreeRDP before 3.32 can pass more than the text has.
+    const auto *begin = reinterpret_cast<const char16_t *>(message);
+    const auto *end = begin + (message ? length / sizeof(WCHAR) : 0);
+    const QString text = QString::fromUtf16(begin, std::find(begin, end, u'\0') - begin);
+
+    // The type is unreliable: FreeRDP 3.27 calls every message of an RPC gateway a consent message.
+    if (isConsentMandatory) {
+        return session->requestGatewayConsent(text);
+    }
+    if (isDisplayMandatory && !text.isEmpty()) {
+        Q_EMIT session->gatewayMessageReceived(text);
+    }
+    return true;
 }
 
 BOOL RdpSession::chooseSmartcard(freerdp * /*instance*/, SmartcardCertInfo ** /*cert_list*/, DWORD /*count*/, DWORD * /*choice*/, BOOL /*gateway*/)
@@ -1290,6 +1301,13 @@ void RdpSession::provideCertificateResult(CertificateResult result)
     m_promptCondition.notify_all();
 }
 
+void RdpSession::acceptGatewayConsent()
+{
+    std::scoped_lock lock(m_promptMutex);
+    m_consentAnswer = true;
+    m_promptCondition.notify_all();
+}
+
 void RdpSession::cancelPrompt()
 {
     std::scoped_lock lock(m_promptMutex);
@@ -1322,6 +1340,20 @@ DWORD RdpSession::waitForCertificateResult()
     }
 
     return 0;
+}
+
+bool RdpSession::requestGatewayConsent(const QString &message)
+{
+    if (message == m_acceptedGatewayMessage) {
+        return true;
+    }
+
+    Q_EMIT onGatewayConsentRequested(message);
+    if (!waitForAnswer(m_consentAnswer)) {
+        return false;
+    }
+    m_acceptedGatewayMessage = message;
+    return true;
 }
 
 void RdpSession::setHostSettings(RdpHostSettings *hostSettings)

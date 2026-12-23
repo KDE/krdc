@@ -26,6 +26,7 @@
 
 #define TCP_PORT_RDP 3389
 
+class KNotification;
 class QMimeData;
 class QResizeEvent;
 class RdpMonitorView;
@@ -74,6 +75,8 @@ public Q_SLOTS:
     void onGatewayAuthRequested(const QString &user, const QString &domain);
     void onVerifyCertificate(const QString &certificate, bool gateway);
     void onVerifyChangedCertificate(const QString &oldCertificate, const QString &newCertificate, bool gateway);
+    void onGatewayConsentRequested(const QString &message);
+    void onGatewayMessageReceived(const QString &message);
     void onLogonError(const QString &error);
     void setRemoteCursor(const QCursor cursor);
     void setRemoteCursorPosition(QPoint position);
@@ -124,6 +127,7 @@ private:
     void confirmCertificate(const QString &title, const QString &question, const QString &details);
     void cancelConnection();
     QPointer<QDialog> m_prompt;
+    QPointer<KNotification> m_gatewayNotification;
     RdpSession::Login m_enteredGatewayLogin;
     bool m_saveGatewayPassword = false;
     QString passwordKey() const;
