@@ -1213,7 +1213,14 @@ void RdpSession::channelDisconnected(void *context, const ChannelDisconnectedEve
 
 QString Certificate::toString() const
 {
-    return i18nc("@label", "Host: %1:%2\nCommon Name: %3\nSubject: %4\nIssuer: %5\nFingerprint: %6\n", host, port, commonName, subject, issuer, fingerprint);
+    return i18nc("@label",
+                 "Host: %1:%2\nCommon Name: %3\nSubject: %4\nIssuer: %5\nFingerprint: %6\n",
+                 host,
+                 QString::number(port),
+                 commonName,
+                 subject,
+                 issuer,
+                 fingerprint);
 }
 
 RdpSession::RdpSession(RdpView *view)
