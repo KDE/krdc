@@ -197,6 +197,7 @@ private:
     VncQualitySettings m_qualitySettings;
     ColorDepth m_colorDepth = bpp32;
     std::deque<ClientEvent> m_eventQueue;
+    int m_wakePipe[2] = {-1, -1}; // interrupts the wait for server messages when an event is queued
     // color table for 8bit indexed colors
     QList<QRgb> m_colorTable;
     // Set on this thread, delivered from the GUI thread by checkOutputErrorMessage()
@@ -211,6 +212,8 @@ private:
     bool clientCreate();
     // Run clientCreate(), again after each wrong password; returns false if it failed or was stopped.
     bool clientCreateWithRetries();
+    // Queue an event and wake this thread to send it; m_mutex must be held.
+    void queueEvent(ClientEvent event);
     // Send the events queued by the GUI thread; returns false if one could not be sent.
     bool sendQueuedEvents();
     // Flush queued key releases before closing a healthy connection, without blocking if the socket cannot write.

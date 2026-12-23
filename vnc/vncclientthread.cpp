@@ -496,12 +496,20 @@ VncClientThread::VncClientThread(QObject *parent)
     : QThread(parent)
     , cl(nullptr)
 {
+    if (pipe2(m_wakePipe, O_CLOEXEC | O_NONBLOCK) != 0) {
+        qCCritical(KRDC) << "Unable to create the wake pipe" << strerror(errno);
+    }
     connect(this, &QThread::finished, this, &VncClientThread::checkOutputErrorMessage);
 }
 
 VncClientThread::~VncClientThread()
 {
     clientDestroy();
+    for (const int fd : m_wakePipe) {
+        if (fd >= 0) {
+            close(fd);
+        }
+    }
 }
 
 void VncClientThread::setPendingFailure(FailureReason reason, const QString &details)
@@ -551,7 +559,7 @@ void VncClientThread::setShowLocalCursor(bool show)
     std::scoped_lock locker(m_mutex);
     m_showLocalCursor = show;
     if (isRunning()) {
-        m_eventQueue.emplace_back(ShowLocalCursorEvent{show});
+        queueEvent(ShowLocalCursorEvent{show});
     }
 }
 
@@ -584,7 +592,7 @@ void VncClientThread::updateQualitySettings(const VncQualitySettings &settings)
     }
     m_qualitySettings = settings;
     if (isRunning()) {
-        m_eventQueue.emplace_back(UpdateQualityEvent{settings});
+        queueEvent(UpdateQualityEvent{settings});
     }
 }
 
@@ -687,6 +695,13 @@ bool VncClientThread::clientCreateWithRetries()
     return true;
 }
 
+void VncClientThread::queueEvent(ClientEvent event)
+{
+    m_eventQueue.push_back(std::move(event));
+    // A full pipe is fine, as it already wakes the thread.
+    [[maybe_unused]] const ssize_t written = write(m_wakePipe[1], "", 1);
+}
+
 bool VncClientThread::sendQueuedEvents()
 {
     std::unique_lock locker(m_mutex);
@@ -751,12 +766,18 @@ void VncClientThread::run()
     }
     bool writeFailed = false;
     while (!isInterruptionRequested()) {
-        // WaitForMessage only checks the socket, which may be idle while libvncclient has buffered input.
-        const int i = cl->buffered > 0 ? 1 : WaitForMessage(cl, 500);
-        if (isInterruptionRequested() || i < 0) {
+        // The socket may be idle while libvncclient has buffered input.
+        const bool buffered = cl->buffered > 0;
+        pollfd fds[] = {{cl->sock, POLLIN, 0}, {m_wakePipe[0], POLLIN, 0}};
+        const int ready = poll(fds, std::size(fds), buffered ? 0 : -1);
+        if (isInterruptionRequested() || (ready < 0 && errno != EINTR)) {
             break;
         }
-        if (i && !HandleRFBServerMessage(cl)) {
+        if (fds[1].revents) {
+            char wakeups[256];
+            [[maybe_unused]] const ssize_t drained = read(m_wakePipe[0], wakeups, sizeof(wakeups));
+        }
+        if ((buffered || fds[0].revents) && !HandleRFBServerMessage(cl)) {
             qCritical(KRDC) << "HandleRFBServerMessage failed";
             writeFailed = true;
             break;
@@ -1170,7 +1191,7 @@ void VncClientThread::mouseEvent(int x, int y, int buttonMask)
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.emplace_back(PointerClientEvent{x, y, buttonMask});
+    queueEvent(PointerClientEvent{x, y, buttonMask});
 }
 
 void VncClientThread::keyEvent(int key, quint32 keycode, bool pressed)
@@ -1180,7 +1201,7 @@ void VncClientThread::keyEvent(int key, quint32 keycode, bool pressed)
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.emplace_back(KeyClientEvent{key, keycode, pressed});
+    queueEvent(KeyClientEvent{key, keycode, pressed});
 }
 
 void VncClientThread::clientCut(const QString &text)
@@ -1190,5 +1211,5 @@ void VncClientThread::clientCut(const QString &text)
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.emplace_back(ClientCutEvent{text});
+    queueEvent(ClientCutEvent{text});
 }
