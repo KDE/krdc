@@ -8,13 +8,28 @@
 #include "connectiontab.h"
 #include "connectionstatuswidget.h"
 #include "hostsettings.h"
+#include "krdc_debug.h"
 #include "settings.h"
 
+#include <KLocalizedString>
+
 #include <QStyle>
+#include <QTimer>
 
 #include <algorithm>
 #include <cstdlib>
 #include <utility>
+
+static ConnectionError unexplainedDisconnect(bool wasConnected)
+{
+    if (wasConnected) {
+        return ConnectionError::create(ConnectionError::Stage::SessionEnded, i18nc("@label", "The remote computer may have shut down or restarted."));
+    }
+
+    ConnectionError error = ConnectionError::create(ConnectionError::Stage::Unknown);
+    error.title = i18nc("@title connection error", "Closed before the session started");
+    return error;
+}
 
 ConnectionTab::ConnectionTab(RemoteView *view, const QUrl &url, const RemoteViewFactory::ConnectionFile &connectionFile, QWidget *parent)
     : QScrollArea(parent)
@@ -37,6 +52,11 @@ ConnectionTab::ConnectionTab(RemoteView *view, const QUrl &url, const RemoteView
     m_statusWidget = new ConnectionStatusWidget(url, sshTunnel, this);
     m_statusWidget->setGeometry(rect());
     m_statusWidget->raise();
+    connectStatusWidget();
+
+    connect(view, &RemoteView::statusChanged, this, &ConnectionTab::updateStatus);
+    connect(view, &RemoteView::disconnected, this, &ConnectionTab::handleDisconnected);
+    connect(view, &RemoteView::connectionError, this, &ConnectionTab::showError);
 }
 
 ConnectionTab::~ConnectionTab()
@@ -68,6 +88,119 @@ RemoteViewFactory::ConnectionFile ConnectionTab::connectionFile() const
 ConnectionStatusWidget *ConnectionTab::statusWidget() const
 {
     return m_statusWidget;
+}
+
+void ConnectionTab::connectStatusWidget()
+{
+    connect(m_statusWidget, &ConnectionStatusWidget::cancelRequested, this, &ConnectionTab::closeRequested);
+    connect(m_statusWidget, &ConnectionStatusWidget::closeRequested, this, &ConnectionTab::closeRequested);
+    connect(m_statusWidget, &ConnectionStatusWidget::retryRequested, this, [this]() {
+        const bool promptForSettings = !m_statusWidget->sessionDisconnected();
+        Q_EMIT reconnectRequested(promptForSettings, 0);
+    });
+    connect(m_statusWidget, &ConnectionStatusWidget::autoReconnectRequested, this, [this]() {
+        Q_EMIT reconnectRequested(false, m_statusWidget->reconnectAttempt() + 1);
+    });
+}
+
+void ConnectionTab::updateStatus(RemoteView::RemoteStatus status)
+{
+    qCDebug(KRDC) << status;
+
+    // handleDisconnected() deals with the end of the connection
+    if (!m_view || status == RemoteView::Disconnecting || status == RemoteView::Disconnected) {
+        return;
+    }
+
+    m_statusWidget->setStatus(status);
+    if (status == RemoteView::Connected) {
+        // Even after a non-fatal error: the session continued.
+        if (m_statusWidget->isAncestorOf(window()->focusWidget())) {
+            m_view->setFocus(Qt::OtherFocusReason);
+        }
+        m_statusWidget->hide();
+    }
+    Q_EMIT statusChanged(status);
+}
+
+void ConnectionTab::showError(const ConnectionError &error)
+{
+    // Only the first fatal error is the cause; the rest come from tearing down.
+    if (!m_view || m_statusWidget->hasFatalError() || m_view->canceledByUser()) {
+        qCDebug(KRDC) << "Ignoring error" << error.title << error.message;
+        return;
+    }
+
+    const QWidget *focus = window()->focusWidget();
+    const bool hadFocus = m_view == focus || m_statusWidget->isAncestorOf(focus);
+    m_statusWidget->show();
+    m_statusWidget->raise();
+    m_statusWidget->setError(error);
+    if (hadFocus) {
+        focusContent(Qt::OtherFocusReason);
+    }
+    Q_EMIT errorShown();
+
+    if (error.fatal) {
+        // Not inside the backend's signal emission.
+        QTimer::singleShot(0, this, &ConnectionTab::detachView);
+    }
+}
+
+void ConnectionTab::handleDisconnected()
+{
+    qCDebug(KRDC);
+
+    if (m_statusWidget->hasFatalError()) {
+        detachView();
+    } else if (m_view) {
+        // The backend's reason may arrive just after, so wait one pass.
+        QTimer::singleShot(0, this, &ConnectionTab::explainDisconnect);
+    }
+}
+
+void ConnectionTab::explainDisconnect()
+{
+    if (!m_view || m_statusWidget->hasFatalError()) {
+        return;
+    }
+    if (m_view->canceledByUser()) {
+        Q_EMIT closeRequested();
+        return;
+    }
+    // A non-fatal error shown during setup explains it, unless the session connected since.
+    if (m_statusWidget->hasError() && !m_statusWidget->wasConnected()) {
+        m_statusWidget->show();
+        detachView();
+        return;
+    }
+    showError(unexplainedDisconnect(m_statusWidget->wasConnected()));
+}
+
+void ConnectionTab::detachView()
+{
+    RemoteView *view = m_view;
+    if (!view) {
+        return;
+    }
+
+    m_view = nullptr; // ignores its later signals
+    if (!view->isQuitting()) {
+        view->startQuitting();
+    }
+    // Before connectionEnded(), as leaving full screen can resize the tab.
+    takeWidget();
+    view->deleteLater();
+    Q_EMIT connectionEnded();
+}
+
+void ConnectionTab::focusContent(Qt::FocusReason reason)
+{
+    if (m_statusWidget->isVisible()) {
+        m_statusWidget->setFocus(reason);
+    } else if (m_view) {
+        m_view->setFocus(reason);
+    }
 }
 
 void ConnectionTab::setBackgroundColor(const QColor &color)

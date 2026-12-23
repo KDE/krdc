@@ -9,6 +9,7 @@
 #define CONNECTIONTAB_H
 
 #include "hostsettings.h"
+#include "remoteview.h"
 #include "remoteviewfactory.h"
 
 #include <QScrollArea>
@@ -17,8 +18,8 @@
 class ConnectionStatusWidget;
 
 /**
- * The page of a connection in the tab widget. It shows one remote view, and stays after the
- * view is gone to show why. Reconnecting opens a new tab in its place.
+ * The page of a connection in the tab widget. It shows the progress of one remote view, then the
+ * view itself, and stays after the view is gone to show why. Reconnecting opens a new tab in its place.
  */
 class ConnectionTab : public QScrollArea
 {
@@ -41,11 +42,26 @@ public:
     /** Connection progress and errors, shown over the remote view. */
     ConnectionStatusWidget *statusWidget() const;
 
+    /** Gives focus to the part that is shown: the status page or the view. */
+    void focusContent(Qt::FocusReason reason);
+
     void setBackgroundColor(const QColor &color);
 
     /** Keeps the view's zoom fitting the width or height of the tab while it is not scaling. */
     void setFit(HostSettings::Fit value);
     HostSettings::Fit fit() const;
+
+Q_SIGNALS:
+    /** The view is connecting or connected. Its end is reported by the signals below. */
+    void statusChanged(RemoteView::RemoteStatus status);
+    /** The status page shows an error. The view is still there, but not for long if the error is fatal. */
+    void errorShown();
+    /** The view is gone, and the tab stays to show why. */
+    void connectionEnded();
+    /** The user closed the status page, or canceled the connection there or in a prompt of the view. */
+    void closeRequested();
+    /** @p autoReconnectAttempt counts automatic attempts; 0 when the user reconnects. */
+    void reconnectRequested(bool promptForSettings, int autoReconnectAttempt);
 
 protected:
     bool eventFilter(QObject *watched, QEvent *event) override;
@@ -53,6 +69,14 @@ protected:
     bool focusNextPrevChild(bool next) override;
 
 private:
+    void connectStatusWidget();
+    void updateStatus(RemoteView::RemoteStatus status);
+    void showError(const ConnectionError &error);
+    /** The view disconnected, whether or not the user asked for it. */
+    void handleDisconnected();
+    void explainDisconnect();
+    /** Removes the view and keeps the status page. */
+    void detachView();
     void applyFit();
 
     RemoteView *m_view;

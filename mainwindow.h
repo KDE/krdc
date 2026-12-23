@@ -9,18 +9,20 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "connectionopener.h"
 #include "protocolplugins.h"
 #include "remoteview.h"
 
 #include <KConfigGroup>
 #include <KXmlGuiWindow>
 
+#include <memory>
+
 class KPushButton;
 class KToggleAction;
 class KTabWidget;
 
 class BookmarkManager;
-class ConnectionStatusWidget;
 class ConnectionTab;
 class FloatingToolBar;
 class HostSettingsEditor;
@@ -33,6 +35,7 @@ class SystemTrayIcon;
 class TabbedViewWidget;
 
 class QDockWidget;
+class QScreen;
 class QToolBar;
 
 class MainWindow : public KXmlGuiWindow
@@ -82,6 +85,8 @@ private Q_SLOTS:
 
 private:
     void applyFullscreenState(bool fullscreen);
+    /** On @p screen, or the current one if it is null. */
+    void enterFullscreen(QScreen *screen);
     QToolBar *sessionToolbar() const;
     void focusNextArea(bool forward);
     void focusSessionControls();
@@ -103,25 +108,24 @@ private:
     void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString());
     /** All connection tabs, including those whose connection ended, in tab order. */
     QList<ConnectionTab *> connectionTabs() const;
-    void statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus status);
-    void handleConnectionError(ConnectionTab *tab, const ConnectionError &error);
-    /** The view disconnected, whether or not the user asked for it. */
-    void handleDisconnected(ConnectionTab *tab);
-    /** Removes the view and leaves the tab open to show the error. */
-    void detachRemoteView(ConnectionTab *tab);
-    void closeRemoteView(ConnectionTab *tab);
-    /** @p replacedTab is the tab to reconnect: the new tab takes its place and uses its connection file. */
-    bool openConnection(const QUrl &newUrl,
-                        bool switchFullscreenWhenConnected,
-                        const QString &tabName,
-                        ConnectionTab *replacedTab = nullptr,
-                        bool promptForSettings = true,
-                        int autoReconnectAttempt = 0);
-    /** @p autoReconnectAttempt counts automatic attempts; 0 when the user reconnects. */
-    void reconnectInTab(ConnectionTab *tab, bool promptForSettings = true, int autoReconnectAttempt = 0);
+    /** Opens the window if it is hidden or minimized. */
+    void showForConnecting();
+    ConnectionTab *createConnectionTab(std::unique_ptr<RemoteView> view, const Connection &connection, bool fullscreen);
+    void connectView(RemoteView *view);
+    void connectTab(ConnectionTab *tab);
+    /** Inserts @p tab before @p replacedTab, or last without one, and makes it current unless @p background is true. */
+    void showConnectionTab(ConnectionTab *tab, const QString &name, ConnectionTab *replacedTab = nullptr, bool background = false);
+    /** Opens the connection of @p tab again in a new tab in its place. */
+    void reconnectInTab(ConnectionTab *tab, bool promptForSettings, int autoReconnectAttempt = 0);
+    void editAddress(ConnectionTab *tab);
+    void editSettingsAndReconnect(ConnectionTab *tab);
+    void closeConnectionTab(ConnectionTab *tab);
+    void showStatus(ConnectionTab *tab, RemoteView::RemoteStatus status);
+    void handleConnected(ConnectionTab *tab);
+    void handleConnectionError(ConnectionTab *tab);
+    void handleConnectionEnded(const ConnectionTab *tab);
     /** The name shown in the tab of a connection, or empty when the tab shows its address. */
     QString connectionName(QWidget *tab, const QUrl &url) const;
-    ConnectionError unexplainedDisconnect(const ConnectionStatusWidget *statusWidget) const;
     bool isHostConnected(const QString &urlString) const;
     void applyHostConfiguration(const QString &urlString);
     /** Applies the auto-reconnect setting to all error tabs. */
@@ -140,6 +144,7 @@ private:
     BookmarkManager *m_bookmarkManager;
 
     ProtocolPlugins m_plugins;
+    const ConnectionOpener m_connectionOpener{&m_plugins, this};
     HostSettingsEditor *m_hostSettingsEditor = nullptr;
 
     bool m_switchFullscreenWhenConnected;

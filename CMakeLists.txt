@@ -182,6 +182,7 @@ target_sources(krdc PRIVATE
     bookmarkstore.cpp
     connectiondelegate.cpp
     connectionlistview.cpp
+    connectionopener.cpp
     connectionstatuswidget.cpp
     connectiontab.cpp
     hostsettingseditor.cpp
