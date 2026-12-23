@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 03:11+0000\n"
-"PO-Revision-Date: 2026-12-09 17:31+0100\n"
+"PO-Revision-Date: 2026-12-22 14:21+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -976,7 +976,7 @@ msgstr "Sessioni"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Verifica la chiave host SSH"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -986,6 +986,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"Il server SSH %1 sulla porta %2 ha presentato una chiave host sconosciuta.\n"
+"\n"
+"Impronta digitale: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -995,16 +998,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Confronta l'impronta digitale con quella ottenuta dall'amministratore del "
+"server tramite un canale affidabile. Se corrispondono, salva la chiave e "
+"prosegui con la connessione."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Ultima connessione"
+msgstr "Fidati e connettiti"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1115,25 +1117,20 @@ msgstr ""
 "effettua nuovamente la connessione."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Verifica della chiave dell'host non riuscita"
+msgstr "Verifica della chiave host SSH non riuscita"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Se il certificato del server è cambiato inaspettatamente, verifica tale "
-"modifica con l'amministratore del server prima di accettarlo."
+"Prima di effettuare nuovamente la connessione, verifica con l'amministratore "
+"del server l'impronta della chiave host SSH."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1143,45 +1140,35 @@ msgstr "Errore durante la connessione a %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Impossibile leggere l'impronta della chiave host del server SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Se il certificato del server è cambiato inaspettatamente, verifica tale "
-"modifica con l'amministratore del server prima di accettarlo."
+"Il server SSH ha presentato una chiave host diversa dopo la conferma. "
+"Verifica tale modifica con l'amministratore del server."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "Impossibile salvare la chiave host SSH nel file degli host noti: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Se il certificato del server è cambiato inaspettatamente, verifica tale "
-"modifica con l'amministratore del server prima di accettarlo."
+"Il server SSH ha presentato una chiave host diversa da quella registrata. "
+"Verifica tale modifica con l'amministratore del server."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Impossibile connettersi a %1"
+msgstr "Impossibile verificare la chiave host SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1638,7 +1625,7 @@ msgstr "Chiuso prima dell'inizio della sessione"
 #: vnc/vncpreferences.ui:48
 #, kde-format
 msgid "Display"
-msgstr "Mostra"
+msgstr "Schermo"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
 #: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:55
@@ -2508,12 +2495,10 @@ msgid "Access to this system requires a username and password."
 msgstr "L'accesso a questo sistema richiede un nome utente e una password."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "Le credenziali per «%1» non sono state accettate."
+msgstr "La password salvata non è stata accettata."
 
 #: rdp/rdpview.cpp:387
 #, kde-format

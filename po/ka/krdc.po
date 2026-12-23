@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-21 03:11+0000\n"
-"PO-Revision-Date: 2026-11-25 15:40+0100\n"
+"PO-Revision-Date: 2026-12-22 08:22+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -973,7 +973,7 @@ msgstr "სესიები"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "SSH ჰოსტის გასაღების გადამოწმება"
 
 #: core/remoteview.cpp:715
 #, kde-format
@@ -983,6 +983,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"SSH სერვერმა %1 პორტზე %2 უცნობი ჰოსტის გასაღები წარმოადგინა.\n"
+"\n"
+"თითის ანაბეჭდი: %3"
 
 #: core/remoteview.cpp:717
 #, kde-format
@@ -992,16 +995,14 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"შეადარეთ თითის ანაბეჭდი იმას, რომელიც თქვენი ადმინისტრატორისგან, დაცული "
+"არხით მიიღეთ. თუ ის ემთხვევა, შეინახეთ გასაღები და გააგრძელეთ დაკავშირება."
 
 #: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "ბოლო კავშირი"
+msgstr "ნდობა და დაკავშირება"
 
 #: core/remoteview.cpp:755
 #, kde-format
@@ -1105,26 +1106,20 @@ msgstr ""
 "თავიდან დაუკავშირდით."
 
 #: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "ავთენტიკაცია ჩავარდა"
+msgstr "SSH ჰოსტის გასაღების გადამოწმება ჩავარდა"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"თუ სერვერის სერტიფიკატი მოულოდნელად შეიცვალა, მის მიღებამდე დაადასტურეთ "
-"ცვლილება სერვერის ადმინისტრატორთან."
+"თავიდან დაკავშირებამდე გადაამოწმეთ SSH ჰოსტის გასაღების თითის ანაბეჭდი "
+"სერვერის ადმინისტრატორთან."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1134,45 +1129,35 @@ msgstr "%1-სთან მიერთების შეცდომა: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "SSH სერვერის ჰოსტის გასაღების თითის ანაბეჭდის წაკითხვა შეუძლებელია."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"თუ სერვერის სერტიფიკატი მოულოდნელად შეიცვალა, მის მიღებამდე დაადასტურეთ "
-"ცვლილება სერვერის ადმინისტრატორთან."
+"SSH სერვერმა დადასტურების შემდეგ სხვა ჰოსტის გასაღები წარმოადგინა. "
+"გადაამოწმეთ ცვლილება სერვერის ადმინისტრატორთან."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "SSH ჰოსტის გასაღების ცნობილი ჰოსტების ფაილში შენახვა შეუძლებელია: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"თუ სერვერის სერტიფიკატი მოულოდნელად შეიცვალა, მის მიღებამდე დაადასტურეთ "
-"ცვლილება სერვერის ადმინისტრატორთან."
+"SSH სერვერმა წარადგინა განსხვავებული ჰოსტის გასაღები, ვიდრე ჩანაწერში. "
+"გადაამოწმეთ ცვლილება სერვერის ადმინისტრატორთან."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "%1-სთან დაკავშირება შეუძლებელია"
+msgstr "SSH ჰოსტის გასაღების შემოწმება შეუძლებელია: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -2489,12 +2474,10 @@ msgid "Access to this system requires a username and password."
 msgstr "ამ სისტემაზე წვდომისთვის საჭიროა მომხმარებლის სახელი და პაროლი."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "ავტორიზაციის დეტალები \"%1\"-ისთვის მიღებული არ იყო."
+msgstr "შენახული პაროლი მიღებული არ იქნა."
 
 #: rdp/rdpview.cpp:387
 #, kde-format
