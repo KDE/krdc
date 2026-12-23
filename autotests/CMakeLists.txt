@@ -41,11 +41,14 @@ if(TARGET krdc_testplugin)
     ecm_qt_declare_logging_category(hostsettingseditortest HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
 endif()
 
+krdc_add_test(connectionstatuswidgettest ../connectionstatuswidget.cpp)
 krdc_add_test(sessionactionstest ../sessionactions.cpp ../connectiontab.cpp ../connectionstatuswidget.cpp ../zoomslideraction.cpp)
-target_compile_definitions(sessionactionstest PRIVATE TRANSLATION_DOMAIN="krdc")
-target_include_directories(sessionactionstest PRIVATE ${PROJECT_BINARY_DIR}) # krdc_version.h
-target_link_libraries(sessionactionstest Qt::Network KF6::XmlGui)
-ecm_qt_declare_logging_category(sessionactionstest HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
+foreach(test connectionstatuswidgettest sessionactionstest)
+    target_compile_definitions(${test} PRIVATE TRANSLATION_DOMAIN="krdc")
+    target_include_directories(${test} PRIVATE ${PROJECT_BINARY_DIR}) # krdc_version.h
+    target_link_libraries(${test} Qt::Network KF6::XmlGui)
+    ecm_qt_declare_logging_category(${test} HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
+endforeach()
 
 # Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteView's echo/loop checks rely on.
 find_program(XVFB_RUN xvfb-run)
