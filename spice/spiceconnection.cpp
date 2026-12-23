@@ -341,7 +341,7 @@ gint SpiceConnection::qtButtonsToSpiceMask(Qt::MouseButtons buttons)
 
 void SpiceConnection::handleKeyEvent(QKeyEvent *event)
 {
-    if (viewOnly() || !m_inputsChannel) {
+    if (!m_inputsChannel) {
         return;
     }
 
