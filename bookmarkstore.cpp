@@ -86,6 +86,11 @@ void BookmarkStore::add(const QUrl &url, const QString &title)
     m_manager->emitChanged();
 }
 
+void BookmarkStore::addConnection(const QUrl &url)
+{
+    add(url.adjusted(QUrl::RemovePassword), addressOf(url));
+}
+
 void BookmarkStore::update(const QString &address, const QString &title, const QUrl &url)
 {
     KBookmark bookmark = m_manager->findByAddress(address);

@@ -167,7 +167,7 @@ QList<KBookmarkOwner::FutureBookmark> BookmarkManager::currentBookmarkList() con
 
     const QList<RemoteView *> views = m_mainWindow->remoteViewList();
     for (RemoteView *view : views) {
-        const QUrl url = view->url();
+        const QUrl url = view->url().adjusted(QUrl::RemovePassword);
         const QString title = titleForUrl(url);
         KBookmarkOwner::FutureBookmark bookmark = KBookmarkOwner::FutureBookmark(title, url, QString());
         list.append(bookmark);

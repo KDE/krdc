@@ -27,6 +27,7 @@ private Q_SLOTS:
     void removeFromBookmarksKeepsHistory();
     void findPrefersBookmarkOverHistory();
     void reconnectMovesHistoryEntryToTop();
+    void bookmarkConnectionWithoutPassword();
 
 private:
     // The titles of all entries in document order, those in folders as "folder/title"
@@ -113,6 +114,15 @@ void BookmarkStoreTest::reconnectMovesHistoryEntryToTop()
     m_store->addToHistory(QUrl(u"vnc://user@host"_s), u"new title"_s);
 
     QCOMPARE(titles(), QStringList({u"history/host"_s, u"history/other"_s}));
+}
+
+void BookmarkStoreTest::bookmarkConnectionWithoutPassword()
+{
+    m_store->addConnection(QUrl(u"vnc://alice:s3cret@host"_s));
+
+    const KBookmark bookmark = m_store->find(u"vnc://alice@host"_s);
+    QCOMPARE(bookmark.url().url(), u"vnc://alice@host"_s);
+    QCOMPARE(bookmark.fullText(), u"vnc://alice@host"_s);
 }
 
 QTEST_MAIN(BookmarkStoreTest)

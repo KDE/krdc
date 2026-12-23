@@ -676,7 +676,7 @@ void MainWindow::openFromConnectionList(const QString &urlString, const QString 
     const QUrl url(urlString);
     // first check if url has already been opened; in case show the tab
     for (ConnectionTab *tab : connectionTabs()) {
-        if (tab->view() && tab->view()->url() == url) {
+        if (tab->view() && tab->view()->url().matches(url, QUrl::RemovePassword)) {
             m_tabWidget->setCurrentWidget(tab);
             return;
         }
@@ -1219,10 +1219,8 @@ void MainWindow::openTabSettings(int index)
         return;
     }
 
-    const QString url = view->url().url();
-    qCDebug(KRDC) << url;
-
-    showSettingsDialog(url);
+    qCDebug(KRDC) << view->url().toDisplayString();
+    showSettingsDialog(view->url().url());
 }
 
 void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress)
@@ -1287,7 +1285,7 @@ void MainWindow::tabContextMenu(int index, const QPoint &globalPos)
     if (auto *connectionTab = qobject_cast<ConnectionTab *>(tab); connectionTab && connectionTab->view()) {
         const QUrl url = connectionTab->view()->url();
         menu.addAction(QIcon::fromTheme(QStringLiteral("bookmark-new")), i18nc("@action:inmenu", "Add &Bookmark"), this, [this, url]() {
-            m_bookmarkManager->store()->add(url, url.toDisplayString(QUrl::StripTrailingSlash));
+            m_bookmarkManager->store()->addConnection(url);
         });
         menu.addAction(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:inmenu", "&Host Settings…"), this, [this, tab]() {
             if (tab) {

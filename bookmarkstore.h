@@ -32,6 +32,8 @@ public:
     void renameInHistory(const QUrl &url, const QString &title);
 
     void add(const QUrl &url, const QString &title);
+    /** Bookmarks the open connection to @p url by its address, without the password it may contain. */
+    void addConnection(const QUrl &url);
     void update(const QString &address, const QString &title, const QUrl &url);
     /** Renames all bookmarks and history entries of @p url. */
     void rename(const QString &url, const QString &title);
