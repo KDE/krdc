@@ -39,7 +39,7 @@ public:
 
     /** Whether scaling is enabled when session is not full screen */
     virtual bool windowedScale() const;
-    void setWindowedScale(bool scale);
+    virtual void setWindowedScale(bool scale);
 
     /** The side a fixed zoom keeps fitting to the window, when not scaling */
     enum class Fit {

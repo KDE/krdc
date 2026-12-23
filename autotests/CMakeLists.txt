@@ -150,7 +150,7 @@ if(WITH_VNC)
         krdc_add_test(vnctest fakevncserver.cpp)
         target_link_libraries(vnctest Qt::Network Qt::GuiPrivate KF6::XmlGui PkgConfig::VNCSERVER)
         # Loaded by path, so the test uses this build's plugin and not an installed one.
-        target_compile_definitions(vnctest PRIVATE VNC_PLUGIN_FILE="$<TARGET_FILE:krdc_vncplugin>")
+        target_compile_definitions(vnctest PRIVATE VNC_PLUGIN_FILE="$<TARGET_FILE:krdc_vncplugin>" SUPPORT_DESKTOP_RESIZE=${SUPPORT_DESKTOP_RESIZE})
         add_dependencies(vnctest krdc_vncplugin)
     endif()
 endif()

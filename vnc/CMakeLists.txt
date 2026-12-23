@@ -30,14 +30,14 @@ target_link_libraries(krdc_vncplugin
     krdccore
 )
 
-target_compile_definitions(krdc_vncplugin PRIVATE SUPPORT_UTF8_CLIPBOARD=${SUPPORT_UTF8_CLIPBOARD})
+target_compile_definitions(krdc_vncplugin PRIVATE SUPPORT_UTF8_CLIPBOARD=${SUPPORT_UTF8_CLIPBOARD} SUPPORT_DESKTOP_RESIZE=${SUPPORT_DESKTOP_RESIZE})
 
 if(HAIKU)
     target_link_libraries(krdc_vncplugin network)
 endif()
 
 add_library(kcm_krdc_vncplugin)
-target_compile_definitions(kcm_krdc_vncplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
+target_compile_definitions(kcm_krdc_vncplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\" SUPPORT_DESKTOP_RESIZE=${SUPPORT_DESKTOP_RESIZE})
 
 target_sources(kcm_krdc_vncplugin PRIVATE
     vncpreferences.cpp

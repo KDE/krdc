@@ -9,6 +9,7 @@
 
 #include <QDeadlineTimer>
 #include <QUrl>
+#include <QtEndian>
 #include <cerrno>
 #include <csignal>
 #include <cstddef>
@@ -765,6 +766,9 @@ void VncClientThread::run()
         m_failureSet = false;
     }
     bool writeFailed = false;
+#if SUPPORT_DESKTOP_RESIZE
+    bool resizable = false;
+#endif
     while (!isInterruptionRequested()) {
         // The socket may be idle while libvncclient has buffered input.
         const bool buffered = cl->buffered > 0;
@@ -782,6 +786,13 @@ void VncClientThread::run()
             writeFailed = true;
             break;
         }
+#if SUPPORT_DESKTOP_RESIZE
+        // Sent with the ExtendedDesktopSize extension; libvncclient up to 0.9.15 ignores screen id 0 (QEMU, wayvnc)
+        if (!resizable && cl->screen.width) {
+            resizable = true;
+            Q_EMIT desktopResizable();
+        }
+#endif
         if (!sendQueuedEvents()) {
             writeFailed = true;
             break;
@@ -1184,6 +1195,29 @@ bool ClientCutEvent::fire(rfbClient *cl) const
 #endif
 }
 
+bool ResizeDesktopEvent::fire(rfbClient *cl) const
+{
+    qCDebug(KRDC) << "Requesting desktop size" << size;
+#if SUPPORT_DESKTOP_RESIZE
+    // libvncclient's SendExtDesktopSize() sends uninitialized screen data up to 0.9.15, which servers can refuse
+    struct {
+        rfbSetDesktopSizeMsg header;
+        rfbExtDesktopScreen screen;
+    } message{};
+    static_assert(sizeof(message) == sz_rfbSetDesktopSizeMsg + sz_rfbExtDesktopScreen);
+    message.header.type = rfbSetDesktopSize;
+    message.header.width = message.screen.width = qToBigEndian<quint16>(size.width());
+    message.header.height = message.screen.height = qToBigEndian<quint16>(size.height());
+    message.header.numberOfScreens = 1;
+    message.screen.id = cl->screen.id;
+    message.screen.flags = cl->screen.flags;
+    return WriteToRFBServer(cl, reinterpret_cast<const char *>(&message), sizeof(message));
+#else
+    Q_UNUSED(cl)
+    return true;
+#endif
+}
+
 void VncClientThread::mouseEvent(int x, int y, int buttonMask)
 {
     if (!isRunning()) {
@@ -1212,4 +1246,14 @@ void VncClientThread::clientCut(const QString &text)
 
     std::scoped_lock lock(m_mutex);
     queueEvent(ClientCutEvent{text});
+}
+
+void VncClientThread::resizeDesktop(const QSize &size)
+{
+    if (!isRunning()) {
+        return;
+    }
+
+    std::scoped_lock lock(m_mutex);
+    queueEvent(ResizeDesktopEvent{size});
 }

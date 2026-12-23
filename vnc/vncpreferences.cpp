@@ -13,9 +13,9 @@
 
 K_PLUGIN_CLASS(VncPreferences)
 
-static bool defaultScaling()
+static bool defaultValue(const QString &setting)
 {
-    return Settings::self()->findItem(QStringLiteral("Scaling"))->getDefault().toBool();
+    return Settings::self()->findItem(setting)->getDefault().toBool();
 }
 
 VncPreferences::VncPreferences(QObject *parent)
@@ -28,7 +28,7 @@ VncPreferences::VncPreferences(QObject *parent)
     m_form.ui.sshTunnelSection->hide();
     alignLabelColumns(widget());
 
-    connect(m_form.ui.scaleToWindowRadio, &QRadioButton::toggled, this, &VncPreferences::updateScalingState);
+    connect(m_form.ui.originalSizeRadio, &QRadioButton::toggled, this, &VncPreferences::updateScalingState);
 
     addConfig(Settings::self(), widget());
 }
@@ -37,7 +37,7 @@ void VncPreferences::load()
 {
     m_form.runWhileSyncing([this]() {
         KCModule::load();
-        m_form.setScalingEnabled(Settings::scaling());
+        m_form.setScaling(Settings::scaling(), Settings::vncResizeDesktop());
         m_form.syncQualityPreset();
     });
     updateScalingState();
@@ -47,7 +47,7 @@ void VncPreferences::defaults()
 {
     m_form.runWhileSyncing([this]() {
         KCModule::defaults();
-        m_form.setScalingEnabled(defaultScaling());
+        m_form.setScaling(defaultValue(QStringLiteral("Scaling")), defaultValue(QStringLiteral("VncResizeDesktop")));
         m_form.syncQualityPreset();
     });
     updateScalingState();
@@ -65,7 +65,7 @@ void VncPreferences::updateScalingState()
 {
     const bool scaling = m_form.scalingEnabled();
     unmanagedWidgetChangeState(scaling != Settings::scaling());
-    unmanagedWidgetDefaultState(scaling == defaultScaling());
+    unmanagedWidgetDefaultState(scaling == defaultValue(QStringLiteral("Scaling")));
 }
 
 #include "vncpreferences.moc"

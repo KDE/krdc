@@ -11,6 +11,7 @@
 #include <poll.h>
 
 #include <mutex>
+#include <span>
 #include <utility>
 
 static FakeVncServer *serverOf(rfbClientPtr cl)
@@ -60,6 +61,7 @@ FakeVncServer::FakeVncServer(const Options &options)
     m_screen->kbdAddEvent = onKeyEvent;
     m_screen->ptrAddEvent = onPointerEvent;
     m_screen->setXCutText = onCutText;
+    m_screen->setDesktopSizeHook = onSetDesktopSize;
 #ifdef LIBVNCSERVER_HAVE_LIBZ
     m_screen->setXCutTextUTF8 = onCutTextUtf8;
 #endif
@@ -106,6 +108,7 @@ void FakeVncServer::incomingConnection(qintptr socket)
     keyboardEvents.clear();
     pointerEvents.clear();
     cutTexts.clear();
+    desktopSizeRequests.clear();
     ++m_connectionCount;
 
     m_client = rfbNewClient(m_screen, int(socket));
@@ -211,6 +214,22 @@ void FakeVncServer::onPointerEvent(int buttonMask, int x, int y, rfbClientPtr cl
     if (FakeVncServer *server = serverOf(cl)) {
         server->pointerEvents.append({buttonMask, x, y});
     }
+}
+
+int FakeVncServer::onSetDesktopSize(int width, int height, int numScreens, rfbExtDesktopScreen *screens, rfbClientPtr cl)
+{
+    FakeVncServer *server = serverOf(cl);
+    QString request = QStringLiteral("%1x%2:").arg(width).arg(height);
+    for (const rfbExtDesktopScreen &screen : std::span(screens, numScreens)) {
+        request += QStringLiteral(" %1+%2+%3 %4x%5").arg(screen.id).arg(screen.x).arg(screen.y).arg(screen.width).arg(screen.height);
+    }
+    server->desktopSizeRequests << request;
+
+    height -= height % 8;
+    std::vector<char> framebuffer(static_cast<std::size_t>(width) * static_cast<std::size_t>(height) * 4, 0);
+    rfbNewFramebuffer(server->m_screen, framebuffer.data(), width, height, 8, 3, 4);
+    server->m_framebuffer = std::move(framebuffer);
+    return rfbExtDesktopSize_Success;
 }
 
 void FakeVncServer::onCutText(char *str, int len, rfbClientPtr cl)

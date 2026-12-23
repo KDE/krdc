@@ -65,7 +65,13 @@ struct ClientCutEvent {
     bool fire(rfbClient *cl) const;
 };
 
-using ClientEvent = std::variant<ShowLocalCursorEvent, UpdateQualityEvent, KeyClientEvent, PointerClientEvent, ClientCutEvent>;
+struct ResizeDesktopEvent {
+    QSize size;
+
+    bool fire(rfbClient *cl) const;
+};
+
+using ClientEvent = std::variant<ShowLocalCursorEvent, UpdateQualityEvent, KeyClientEvent, PointerClientEvent, ClientCutEvent, ResizeDesktopEvent>;
 
 class VncClientThread : public QThread
 {
@@ -118,6 +124,7 @@ public:
     void provideCredentials(const QString &password, const QString &username = QString());
     void cancelCredentials();
     void setShowLocalCursor(bool show);
+    void resizeDesktop(const QSize &size);
 
     ColorDepth colorDepth() const;
 
@@ -129,6 +136,8 @@ Q_SIGNALS:
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 
     void clientConnected();
+    // The server takes resizeDesktop() requests, though it may still refuse them
+    void desktopResizable();
 
 public Q_SLOTS:
     void mouseEvent(int x, int y, int buttonMask);

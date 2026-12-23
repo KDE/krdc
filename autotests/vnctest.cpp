@@ -23,6 +23,7 @@
 #include <QKeyEvent>
 #include <QMimeData>
 #include <QMouseEvent>
+#include <QScrollArea>
 #include <QSignalSpy>
 #include <QTemporaryDir>
 #include <QTest>
@@ -113,6 +114,9 @@ private Q_SLOTS:
     void colorDepthAndQuality_data();
     void colorDepthAndQuality();
     void liveQualityUpdate();
+#if SUPPORT_DESKTOP_RESIZE
+    void resizeDesktop();
+#endif
 
 private:
     bool startWithWrongPassword();
@@ -124,6 +128,7 @@ private:
     RemoteViewFactory *m_factory = nullptr;
     KConfig m_config{QString(), KConfig::SimpleConfig}; // In memory
     std::unique_ptr<FakeVncServer> m_server;
+    std::unique_ptr<QScrollArea> m_window;
     std::unique_ptr<RemoteView> m_view;
 };
 
@@ -141,6 +146,7 @@ void VncTest::cleanup()
         m_view->startQuitting();
         m_view.reset();
     }
+    m_window.reset();
     if (m_server) {
         QVERIFY(QTest::qWaitFor(
             [this] {
@@ -150,6 +156,7 @@ void VncTest::cleanup()
         m_server.reset();
     }
     m_config.deleteGroup(QStringLiteral("host"));
+    Settings::setVncResizeDesktop(false);
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
 }
 
@@ -553,6 +560,75 @@ void VncTest::liveQualityUpdate()
     QCOMPARE(updated.compressLevel, 2);
     QCOMPARE(updated.jpegQualityLevel, -1);
 }
+
+#if SUPPORT_DESKTOP_RESIZE
+void VncTest::resizeDesktop()
+{
+    QVERIFY(connectView());
+    const auto framebufferIs = [this](const QSize &size) {
+        return QTest::qWaitFor(
+            [this, size] {
+                return m_view->framebufferSize() == size;
+            },
+            Timeout);
+    };
+
+    m_window = std::make_unique<QScrollArea>();
+    m_window->setFrameStyle(QFrame::NoFrame);
+    m_window->setWidget(m_view.get());
+    m_window->resize(120, 110);
+    m_window->show();
+
+    // Off by default: the desktop may be shared
+    m_view->updateConfiguration();
+    QVERIFY(flushPointerEvents());
+    QCOMPARE(m_server->desktopSizeRequests, QStringList());
+
+    // Nor for a host saved with a scaling choice before the setting existed
+    Settings::setVncResizeDesktop(true);
+    KConfigGroup group = m_view->hostSettings()->configGroup();
+    group.writeEntry("windowedScale", false);
+    m_view->updateConfiguration();
+    QVERIFY(flushPointerEvents());
+    QCOMPARE(m_server->desktopSizeRequests, QStringList());
+
+    // Zooming, which saves the scaling choice, keeps following the default
+    group.deleteEntry("windowedScale");
+    m_view->hostSettings()->setWindowedScale(false);
+    m_window->resize(300, 205);
+    m_view->scaleResize(300, 205);
+    QVERIFY(framebufferIs(QSize(300, 200)));
+
+    // Not repeated for the size that the server picked instead. setViewOnly() requests without the timer.
+    m_view->setViewOnly(false);
+
+    m_window->resize(400, 240);
+    m_view->setViewOnly(true);
+    m_window->resize(200, 160);
+    m_view->setViewOnly(false);
+    QVERIFY(framebufferIs(QSize(200, 160)));
+
+    m_window->resize(320, 240);
+    m_view->scaleResize(320, 240);
+    QVERIFY(framebufferIs(QSize(320, 240)));
+
+    // A tab in the background gets its size when it is shown
+    m_window->hide();
+    m_window->resize(260, 160);
+    m_view->setViewOnly(false);
+    m_window->resize(280, 160);
+    m_window->show();
+    QVERIFY(framebufferIs(QSize(280, 160)));
+
+    const QStringList expected = {
+        QStringLiteral("300x205: 1+0+0 300x205"),
+        QStringLiteral("200x160: 1+0+0 200x160"),
+        QStringLiteral("320x240: 1+0+0 320x240"),
+        QStringLiteral("280x160: 1+0+0 280x160"),
+    };
+    QCOMPARE(m_server->desktopSizeRequests, expected);
+}
+#endif
 
 int main(int argc, char *argv[])
 {

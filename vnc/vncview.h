@@ -17,6 +17,7 @@
 #include <memory>
 
 class KPasswordDialog;
+class QTimer;
 
 extern "C" {
 #include <rfb/rfbclient.h>
@@ -44,6 +45,7 @@ public:
 
     void showLocalCursor(LocalCursorState state) override;
     void enableScaling(bool scale) override;
+    void setViewOnly(bool viewOnly) override;
 
     void updateConfiguration() override;
 
@@ -56,6 +58,7 @@ protected:
 
     void paintEvent(QPaintEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
+    void showEvent(QShowEvent *event) override;
     void handleKeyEvent(QKeyEvent *event) override;
     bool typeCharacter(char32_t character) override;
     void handleWheelEvent(QWheelEvent *event) override;
@@ -68,6 +71,9 @@ private:
     void applyZoom();
     bool updateFramebufferSize();
     void askForPassword(bool includingUsername);
+    // Whether the remote desktop follows the size of the window
+    bool resizesDesktop() const;
+    void requestDesktopSize();
 
     VncClientThread *m_vncThread;
     bool m_initDone;
@@ -82,6 +88,8 @@ private:
     qreal m_verticalFactor;
     QSize m_framebufferSize; // latest remote framebuffer size in pixels
     QSize m_frameSize; // the logical frame size the view was last laid out for
+    QSize m_requestedDesktopSize; // invalid until the server takes requests
+    QTimer *m_desktopResizeTimer;
     int m_wheelRemainderV;
     int m_wheelRemainderH;
     int m_scrollMultiplier;

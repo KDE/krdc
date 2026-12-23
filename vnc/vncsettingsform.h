@@ -28,6 +28,7 @@ public:
     void setup(QWidget *parent)
     {
         ui.setupUi(parent);
+        ui.kcfg_VncResizeDesktop->setVisible(SUPPORT_DESKTOP_RESIZE);
 
         QObject::connect(ui.kcfg_Quality, &QComboBox::currentIndexChanged, ui.kcfg_Quality, [this]() {
             if (!m_syncing) {
@@ -56,14 +57,17 @@ public:
         updateQualityControls();
     }
 
+    // Resizing the remote desktop turns on scaling too, for servers that do not allow it
     bool scalingEnabled() const
     {
-        return ui.scaleToWindowRadio->isChecked();
+        return !ui.originalSizeRadio->isChecked();
     }
 
-    void setScalingEnabled(bool enabled) const
+    void setScaling(bool scale, bool resizeDesktop) const
     {
-        if (enabled) {
+        if (resizeDesktop) {
+            ui.kcfg_VncResizeDesktop->setChecked(true);
+        } else if (scale) {
             ui.scaleToWindowRadio->setChecked(true);
         } else {
             ui.originalSizeRadio->setChecked(true);

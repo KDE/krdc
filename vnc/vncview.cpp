@@ -18,6 +18,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 #include <QPixmap>
+#include <QScrollArea>
 #include <QTimer>
 
 #include "settings.h"
@@ -56,6 +57,7 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
     , m_firstPasswordTry(true)
     , m_horizontalFactor(1.0)
     , m_verticalFactor(1.0)
+    , m_desktopResizeTimer(new QTimer(this))
     , m_wheelRemainderV(0)
     , m_wheelRemainderH(0)
     , m_scrollMultiplier(1)
@@ -95,6 +97,19 @@ VncView::VncView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
         setCursor(QCursor(QPixmap::fromImage(image), hotspot.x(), hotspot.y()));
     });
 
+    connect(m_vncThread, &VncClientThread::desktopResizable, this, [this]() {
+        if (m_quitFlag) {
+            return;
+        }
+        m_requestedDesktopSize = m_framebufferSize;
+        requestDesktopSize();
+    });
+
+    // Wait until the user stops dragging
+    m_desktopResizeTimer->setSingleShot(true);
+    m_desktopResizeTimer->setInterval(500);
+    connect(m_desktopResizeTimer, &QTimer::timeout, this, &VncView::requestDesktopSize);
+
     m_hostSettings = std::make_unique<VncHostSettings>(configGroup);
 }
 
@@ -128,6 +143,7 @@ void VncView::scaleResize(int w, int h)
     RemoteView::scaleResize(w, h);
 
     qCDebug(KRDC) << w << h;
+    m_desktopResizeTimer->start();
     if (m_scale && w > 0 && h > 0 && !m_framebufferSize.isEmpty()) {
         const QSize frameSize = m_framebufferSize / devicePixelRatioF();
         if (frameSize.isEmpty()) {
@@ -148,6 +164,36 @@ void VncView::scaleResize(int w, int h)
     }
 }
 
+bool VncView::resizesDesktop() const
+{
+    return m_requestedDesktopSize.isValid() && m_hostSettings->resizeDesktop() && !viewOnly();
+}
+
+void VncView::requestDesktopSize()
+{
+    // A tab gets its size when it is shown
+    if (m_quitFlag || !resizesDesktop() || !isVisible()) {
+        return;
+    }
+    const auto *scrollArea = parentWidget() ? qobject_cast<QScrollArea *>(parentWidget()->parentWidget()) : nullptr;
+    if (!scrollArea) {
+        return;
+    }
+    // Compared with the last request, not the current size, so that a server that picks another size isn't asked again
+    const QSize size = scrollArea->maximumViewportSize() * devicePixelRatioF();
+    if (size.isEmpty() || size == m_requestedDesktopSize) {
+        return;
+    }
+    m_requestedDesktopSize = size;
+    m_vncThread->resizeDesktop(size);
+}
+
+void VncView::setViewOnly(bool viewOnly)
+{
+    RemoteView::setViewOnly(viewOnly);
+    requestDesktopSize();
+}
+
 void VncView::updateConfiguration()
 {
     RemoteView::updateConfiguration();
@@ -157,6 +203,7 @@ void VncView::updateConfiguration()
     if (m_vncThread) {
         m_vncThread->updateQualitySettings(m_hostSettings->effectiveQualitySettings());
     }
+    requestDesktopSize();
 
     if (m_initDone && parentWidget() && (!window() || !window()->isFullScreen())) {
         const bool wantScale = m_hostSettings->windowedScale();
@@ -441,7 +488,10 @@ bool VncView::updateFramebufferSize()
     } else {
         qCDebug(KRDC) << "Resizing: " << m_framebufferSize.width() << m_framebufferSize.height();
         applyZoom();
-        Q_EMIT framebufferSizeChanged(width(), height());
+        // The window and the desktop must not both follow each other
+        if (!resizesDesktop()) {
+            Q_EMIT framebufferSizeChanged(width(), height());
+        }
     }
     return true;
 }
@@ -595,6 +645,12 @@ void VncView::resizeEvent(QResizeEvent *event)
 {
     RemoteView::resizeEvent(event);
     update();
+}
+
+void VncView::showEvent(QShowEvent *event)
+{
+    RemoteView::showEvent(event);
+    m_desktopResizeTimer->start();
 }
 
 void VncView::handleMouseEvent(QMouseEvent *e)
@@ -755,6 +811,7 @@ void VncView::handleLocalClipboardChanged(const QMimeData *data)
 
 void VncView::handleDevicePixelRatioChange()
 {
+    m_desktopResizeTimer->start();
     if (updateFramebufferSize()) {
         update();
     }

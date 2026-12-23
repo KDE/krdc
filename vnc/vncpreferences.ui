@@ -34,9 +34,9 @@
       </attribute>
       <layout class="QFormLayout" name="displayLayout">
        <item row="0" column="0">
-        <widget class="QLabel" name="scalingLabel">
+        <widget class="QLabel" name="displayLabel">
          <property name="text">
-          <string>Scaling:</string>
+          <string>Display:</string>
          </property>
          <property name="alignment">
           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
@@ -60,7 +60,17 @@
          </property>
         </widget>
        </item>
-       <item row="2" column="0">
+       <item row="2" column="1">
+        <widget class="QRadioButton" name="kcfg_VncResizeDesktop">
+         <property name="text">
+          <string>Resize remote desktop to fit window</string>
+         </property>
+         <property name="toolTip">
+          <string>Keep the remote desktop the size of the window, for everyone who uses it. If the server does not allow this, the image is scaled to fit the window, but not in full screen mode.</string>
+         </property>
+        </widget>
+       </item>
+       <item row="3" column="0">
         <widget class="QLabel" name="colorDepthLabel">
          <property name="text">
           <string>Color &amp;depth:</string>
@@ -73,7 +83,7 @@
          </property>
         </widget>
        </item>
-       <item row="2" column="1">
+       <item row="3" column="1">
         <widget class="KComboBox" name="kcfg_VncColorDepth">
          <property name="sizePolicy">
           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">

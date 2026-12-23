@@ -6,6 +6,7 @@
 
 #include "vnchostsettings.h"
 
+static constexpr char resize_desktop_config_key[] = "resizeDesktop";
 static constexpr char quality_config_key[] = "quality";
 static constexpr char color_depth_config_key[] = "colorDepth";
 static constexpr char compress_level_config_key[] = "compressLevel";
@@ -26,6 +27,25 @@ VncHostSettings::VncHostSettings(const KConfigGroup &configGroup)
 bool VncHostSettings::windowedScale() const
 {
     return m_configGroup.readEntry("windowedScale", Settings::scaling());
+}
+
+void VncHostSettings::setWindowedScale(bool scale)
+{
+    // Or resizeDesktop() would no longer follow the default after a zoom
+    setResizeDesktop(resizeDesktop());
+    HostSettings::setWindowedScale(scale);
+}
+
+bool VncHostSettings::resizeDesktop() const
+{
+    // Hosts saved before this setting existed keep their scaling choice
+    const bool defaultValue = !m_configGroup.hasKey("windowedScale") && Settings::vncResizeDesktop();
+    return m_configGroup.readEntry(resize_desktop_config_key, defaultValue);
+}
+
+void VncHostSettings::setResizeDesktop(bool resize)
+{
+    m_configGroup.writeEntry(resize_desktop_config_key, resize);
 }
 
 void VncHostSettings::setQualityPreset(VncQualityPreset preset)

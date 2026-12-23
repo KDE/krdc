@@ -603,11 +603,15 @@ plugin opens its default settings.</para></listitem></varlistentry>
 <guilabel>Display</guilabel>, <guilabel>Input</guilabel>, and
 <guilabel>Connection</guilabel>.</para>
 
-<para>On the <guilabel>Display</guilabel> tab, <guilabel>Scaling:</guilabel>
+<para>On the <guilabel>Display</guilabel> tab, <guilabel>Display:</guilabel>
 chooses whether to display the remote desktop at its original size or scale it
-to fit the window. <guilabel>Color depth:</guilabel> follows
-the selected quality preset by default, or can be set to 24-bit, 16-bit, or
-8-bit color.</para>
+to fit the window. <guilabel>Resize remote desktop to fit window</guilabel>
+keeps the remote desktop matched to the &krdc; window as you resize it. This
+changes the desktop for everyone who uses it, and is not done while
+<guimenuitem>View Only</guimenuitem> is on. If the server does not allow it, the
+image is scaled to fit the window instead, but not in full screen mode.
+<guilabel>Color depth:</guilabel> follows the selected quality preset by
+default, or can be set to 24-bit, 16-bit, or 8-bit color.</para>
 
 <para>On the <guilabel>Input</guilabel> tab, <guilabel>Scroll multiplier:</guilabel>
 adjusts how many scroll events are sent for each mouse wheel step, and
@@ -622,9 +626,9 @@ offers <guilabel>High (Lossless)</guilabel>, <guilabel>Medium (Balanced)</guilab
 presets. Selecting a preset populates the <guilabel>Compression:</guilabel> and
 <guilabel>JPEG</guilabel> controls below, which can be adjusted individually to
 switch to a custom configuration. Per-host settings also include an option to
-connect through an SSH tunnel. Changes to scaling, input, compression, and JPEG
-settings apply immediately to an open VNC session; color depth and SSH tunnel
-changes take effect after reconnecting.</para>
+connect through an SSH tunnel. Changes to scaling, resizing, input, compression,
+and JPEG settings apply immediately to an open VNC session; color depth and SSH
+tunnel changes take effect after reconnecting.</para>
 </sect1>
 
 <sect1 id="rdp-settings">

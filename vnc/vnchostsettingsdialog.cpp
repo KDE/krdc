@@ -36,7 +36,7 @@ QWidget *VncHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTun
         m_form.ui.kcfg_VncCompressLevel->setValue(qualitySettings.compressLevel);
         m_form.ui.kcfg_VncEnableJpeg->setChecked(qualitySettings.enableJpeg);
         m_form.ui.kcfg_VncJpegQuality->setValue(qualitySettings.jpegQuality);
-        m_form.setScalingEnabled(m_settings.windowedScale());
+        m_form.setScaling(m_settings.windowedScale(), m_settings.resizeDesktop());
         m_form.syncQualityPreset();
     });
 
@@ -48,6 +48,7 @@ QWidget *VncHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTun
     };
     addLiveSetting(m_form.ui.originalSizeRadio);
     addLiveSetting(m_form.ui.scaleToWindowRadio);
+    addLiveSetting(m_form.ui.kcfg_VncResizeDesktop);
     addLiveSetting(m_form.ui.kcfg_ScrollMultiplier);
     addLiveSetting(m_form.ui.kcfg_DontCopyPasswords);
     addLiveSetting(m_form.ui.kcfg_VncCompressLevel);
@@ -63,7 +64,12 @@ void VncHostSettingsDialog::acceptConfig()
 {
     HostSettingsDialog::acceptConfig();
 
-    m_settings.setWindowedScale(m_form.scalingEnabled());
+    const bool resizeDesktop = m_form.ui.kcfg_VncResizeDesktop->isChecked();
+    // The zoom may have turned scaling off since resizing was chosen
+    if (!resizeDesktop || !m_settings.resizeDesktop()) {
+        m_settings.setWindowedScale(m_form.scalingEnabled());
+    }
+    m_settings.setResizeDesktop(resizeDesktop);
     m_settings.setColorDepth(static_cast<VncColorDepth>(m_form.ui.kcfg_VncColorDepth->currentIndex()));
     m_settings.setScrollMultiplier(m_form.ui.kcfg_ScrollMultiplier->value());
     m_settings.setDontCopyPasswords(m_form.ui.kcfg_DontCopyPasswords->isChecked());
