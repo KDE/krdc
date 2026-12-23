@@ -35,10 +35,13 @@ class RdpDisplayTest : public QObject
 
 private Q_SLOTS:
     void initTestCase();
+    void disconnectDuringResizeDelay();
     void resizeBeforeCapsIsDeferred();
     void cleanup();
 
 private:
+    void connectAndResize();
+
     RemoteViewFactory *m_factory = nullptr;
     KConfig m_config{QString(), KConfig::SimpleConfig};
     std::unique_ptr<QWidget> m_parent;
@@ -65,8 +68,8 @@ void RdpDisplayTest::cleanup()
     QCoreApplication::sendPostedEvents(nullptr, QEvent::DeferredDelete);
 }
 
-// Windows sends DisplayControlCaps only after logon; resizes made before the channel is ready must be held, not dropped.
-void RdpDisplayTest::resizeBeforeCapsIsDeferred()
+// Resizes before the DISP channel exists, then waits for the server to receive that size
+void RdpDisplayTest::connectAndResize()
 {
     m_parent = std::make_unique<QWidget>();
     m_parent->resize(800, 600);
@@ -84,7 +87,6 @@ void RdpDisplayTest::resizeBeforeCapsIsDeferred()
     const QSignalSpy disconnected(m_view.get(), &RemoteView::disconnected);
 
     QVERIFY(m_view->start());
-    // Resize before the DISP channel exists (login-time resize)
     m_view->scaleResize(1200, 800);
 
     const auto ready = [this, &disconnected] {
@@ -103,6 +105,25 @@ void RdpDisplayTest::resizeBeforeCapsIsDeferred()
             return !m_server->monitorLayouts.isEmpty();
         },
         Timeout));
+}
+
+// The pending resize must end with the session. If it doesn't, AddressSanitizer reports it while the next test runs.
+void RdpDisplayTest::disconnectDuringResizeDelay()
+{
+    connectAndResize();
+    if (QTest::currentTestFailed()) {
+        return;
+    }
+    m_view->scaleResize(1000, 700);
+}
+
+// Windows sends DisplayControlCaps only after logon; resizes made before the channel is ready must be held, not dropped.
+void RdpDisplayTest::resizeBeforeCapsIsDeferred()
+{
+    connectAndResize();
+    if (QTest::currentTestFailed()) {
+        return;
+    }
 
     QCOMPARE(m_server->monitorLayouts.size(), 1);
     const auto &monitors = m_server->monitorLayouts.first();

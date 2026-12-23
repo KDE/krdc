@@ -12,39 +12,57 @@
 struct RdpContext;
 
 /* Simple timer implementation: QTimers can only be used with threads started with QThread */
-#include <atomic>
 #include <chrono>
+#include <condition_variable>
+#include <functional>
 #include <mutex>
 #include <thread>
+#include <utility>
 
 class RdpDisplayTimer
 {
-    std::atomic_bool m_running = false;
+    std::mutex m_mutex;
+    std::condition_variable m_stopRequested;
+    std::thread m_thread;
+    bool m_waiting = false;
+    bool m_stopped = false;
 
 public:
     void start(std::function<void(void)> callback)
     {
-        if (m_running) {
+        std::lock_guard lock(m_mutex);
+        if (m_waiting || m_stopped) {
             return;
         }
-        m_running = true;
-        std::thread t([&, callback]() {
-            if (!m_running) {
-                return;
-            }
-            std::this_thread::sleep_for(std::chrono::milliseconds(500));
-            if (!m_running) {
-                return;
+        if (m_thread.joinable()) {
+            m_thread.join();
+        }
+        m_waiting = true;
+        m_thread = std::thread([this, callback = std::move(callback)]() {
+            {
+                std::unique_lock lock(m_mutex);
+                if (m_stopRequested.wait_for(lock, std::chrono::milliseconds(500), [this] {
+                        return m_stopped;
+                    })) {
+                    return;
+                }
+                m_waiting = false;
             }
             callback();
-            m_running = false;
         });
-        t.detach();
     }
 
+    // Waits for a running callback, so its owner can be deleted afterwards. The timer can't be started again.
     void stop()
     {
-        m_running = false;
+        {
+            std::lock_guard lock(m_mutex);
+            m_stopped = true;
+        }
+        m_stopRequested.notify_all();
+        if (m_thread.joinable()) {
+            m_thread.join();
+        }
     }
 };
 
