@@ -9,7 +9,6 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "hostsettings.h"
 #include "protocolplugins.h"
 #include "remoteview.h"
 
@@ -29,12 +28,11 @@ class NewConnectionPage;
 class OverlayMessage;
 class RemoteDesktopsModel;
 class RemoteView;
+class SessionActions;
 class SystemTrayIcon;
 class TabbedViewWidget;
-class ZoomSliderAction;
 
 class QDockWidget;
-class QActionGroup;
 class QToolBar;
 
 class MainWindow : public KXmlGuiWindow
@@ -67,19 +65,14 @@ private Q_SLOTS:
     void showMenubar();
     void resizeTabWidget(int w, int h);
     void showRemoteViewToolbar();
-    void takeScreenshot();
     void switchFullscreen();
     void minimizeFullScreen();
     void disconnectHost();
     void closeTab(int index);
     void openTabSettings(int index);
     void tabContextMenu(int index, const QPoint &globalPos);
-    void viewOnly(bool viewOnly);
-    void clipboardSharing(bool clipboardSharing);
-    void showLocalCursor(bool showLocalCursor);
-    void scale(bool scale);
     void updateActionStatus();
-    // Updates the keyboard actions and announces when keys start or stop going to the remote desktop
+    // Updates the Keyboard action and announces when keys start or stop going to the remote desktop
     void updateKeyboardState();
     void updateConfiguration();
     void tabChanged(int index);
@@ -104,17 +97,7 @@ private:
     void updateNewConnectionTabCloseButton();
     void updateTabBarVisibility();
     void updateFullscreenAction(bool fullscreen);
-    // Send Keys and capturing shortcuts
-    void updateKeyboardActions();
-    void typeClipboardText();
-    void updateZoomStatus();
-    // Shows the remote desktop at a fixed @p zoom, turning off Fit to Window. Saved to the host settings if @p save.
-    void setZoom(qreal zoom, bool save = true);
-    // Keeps the zoom fitting the width or height of the window, turning off Fit to Window
-    void setFit(HostSettings::Fit fit);
-    // Applies @p fit to @p tab and remembers it for the current window mode, without saving
-    void storeFit(ConnectionTab *tab, HostSettings::Fit fit);
-    void zoomStep(bool zoomIn);
+    void updateCaptureAction();
     void setupActions();
     void updateProtocols();
     void showSettingsDialog(const QString &url, const QString &bookmarkAddress = QString());
@@ -153,6 +136,7 @@ private:
 
     FloatingToolBar *m_toolBar;
 
+    SessionActions *m_sessionActions;
     BookmarkManager *m_bookmarkManager;
 
     ProtocolPlugins m_plugins;
@@ -180,8 +164,6 @@ private:
     OverlayMessage *m_overlayMessage = nullptr; // keyboard hints and short confirmations
     bool m_keyboardAnnouncedCaptured = false; // whether the last keyboard message said keys go to the remote desktop
     bool m_keyboardParked = false; // focus left the remote desktop because the window was deactivated
-    QActionGroup *m_sendKeysActions = nullptr; // Send Keys and its entries
-    ZoomSliderAction *m_zoomSlider = nullptr;
 };
 
 #endif

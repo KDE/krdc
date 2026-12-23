@@ -21,15 +21,14 @@
 #include "newconnectionpage.h"
 #include "overlaymessage.h"
 #include "remotedesktopsmodel.h"
+#include "sessionactions.h"
 #include "settings.h"
 #include "systemtrayicon.h"
 #include "tabbedviewwidget.h"
-#include "zoomslideraction.h"
 
 #include <KActionCollection>
 #include <KActionMenu>
 #include <KComboBox>
-#include <KFormat>
 #include <KLineEdit>
 #include <KLocalizedString>
 #include <KMessageBox>
@@ -40,9 +39,7 @@
 #include <KXMLGUIFactory>
 
 #include <QAbstractItemView>
-#include <QActionGroup>
 #include <QApplication>
-#include <QClipboard>
 #include <QContextMenuEvent>
 #include <QDockWidget>
 #include <QFontMetrics>
@@ -73,36 +70,10 @@
 #include <array>
 #include <functional>
 #include <memory>
-#include <optional>
 #include <utility>
 
 namespace
 {
-// Steps of Zoom In and Zoom Out, relative to the actual size of the remote desktop
-constexpr std::array zoomLevels{0.25, 0.33, 0.5, 0.67, 0.75, 0.8, 0.9, 1.0, 1.1, 1.25, 1.5, 1.75, 2.0, 3.0, 4.0};
-
-// The next level above or below @p current, which can be between levels while fitting
-std::optional<qreal> nextZoomLevel(qreal current, bool zoomIn)
-{
-    constexpr qreal tolerance = 0.005;
-    if (zoomIn) {
-        const auto it = std::find_if(zoomLevels.begin(), zoomLevels.end(), [current](qreal level) {
-            return level > current + tolerance;
-        });
-        if (it != zoomLevels.end()) {
-            return *it;
-        }
-    } else {
-        const auto it = std::find_if(zoomLevels.rbegin(), zoomLevels.rend(), [current](qreal level) {
-            return level < current - tolerance;
-        });
-        if (it != zoomLevels.rend()) {
-            return *it;
-        }
-    }
-    return std::nullopt;
-}
-
 QWidget *firstTabStop(QWidget *area)
 {
     for (QWidget *widget = area->nextInFocusChain(); widget != area; widget = widget->nextInFocusChain()) {
@@ -269,6 +240,7 @@ MainWindow::MainWindow(QWidget *parent)
     setCentralWidget(m_tabWidget);
 
     m_overlayMessage = new OverlayMessage(m_tabWidget);
+    connect(m_sessionActions, &SessionActions::messageRequested, m_overlayMessage, &OverlayMessage::showMessage);
 
     createDockWidget();
 
@@ -392,13 +364,6 @@ void MainWindow::setupActions()
     connect(focusControlsAction, &QAction::triggered, this, &MainWindow::focusSessionControls);
     addAction(focusControlsAction);
 
-    QAction *screenshotAction = actionCollection()->addAction(QStringLiteral("take_screenshot"));
-    screenshotAction->setText(i18n("Copy Screenshot to Clipboard"));
-    screenshotAction->setIconText(i18n("Screenshot"));
-    screenshotAction->setIcon(QIcon::fromTheme(QStringLiteral("camera-photo")));
-    actionCollection()->setDefaultShortcut(screenshotAction, Qt::CTRL | Qt::SHIFT | Qt::Key_S);
-    connect(screenshotAction, &QAction::triggered, this, &MainWindow::takeScreenshot);
-
     QAction *fullscreenAction = actionCollection()->addAction(
         QStringLiteral("switch_fullscreen")); // note: please do not switch to KStandardShortcut unless you know what you are doing (see history of this file)
     actionCollection()->setDefaultShortcuts(fullscreenAction, KStandardShortcut::fullScreen());
@@ -415,19 +380,12 @@ void MainWindow::setupActions()
     connect(minimizeFullScreenAction, &QAction::triggered, this, &MainWindow::minimizeFullScreen);
     addAction(minimizeFullScreenAction);
 
-    QAction *viewOnlyAction = actionCollection()->addAction(QStringLiteral("view_only"));
-    viewOnlyAction->setCheckable(true);
-    viewOnlyAction->setText(i18n("View Only"));
-    viewOnlyAction->setIcon(QIcon::fromTheme(QStringLiteral("document-preview")));
-    viewOnlyAction->setToolTip(i18nc("@info:tooltip", "Watch the remote desktop without sending it keyboard or mouse input"));
-    connect(viewOnlyAction, &QAction::triggered, this, &MainWindow::viewOnly);
-
-    QAction *clipboardSharingAction = actionCollection()->addAction(QStringLiteral("clipboard_sharing"));
-    clipboardSharingAction->setCheckable(true);
-    clipboardSharingAction->setText(i18n("Clipboard Sharing"));
-    clipboardSharingAction->setIcon(QIcon::fromTheme(QStringLiteral("edit-copy")));
-    clipboardSharingAction->setToolTip(i18nc("@info:tooltip", "Share the clipboard between this computer and the remote desktop"));
-    connect(clipboardSharingAction, &QAction::triggered, this, &MainWindow::clipboardSharing);
+    m_sessionActions = new SessionActions(actionCollection(), this);
+    connect(m_sessionActions, &SessionActions::hostSettingsChanged, this, &MainWindow::saveHostPrefs);
+    connect(m_sessionActions, &SessionActions::clipboardSharingChanged, this, [this](const QUrl &url) {
+        applyHostConfiguration(url.url());
+    });
+    connect(m_sessionActions, &SessionActions::viewOnlyChanged, this, &MainWindow::updateCaptureAction);
 
     QAction *disconnectAction = actionCollection()->addAction(QStringLiteral("disconnect"));
     disconnectAction->setText(i18n("Disconnect"));
@@ -435,92 +393,13 @@ void MainWindow::setupActions()
     actionCollection()->setDefaultShortcuts(disconnectAction, KStandardShortcut::close());
     connect(disconnectAction, &QAction::triggered, this, &MainWindow::disconnectHost);
 
-    QAction *showLocalCursorAction = actionCollection()->addAction(QStringLiteral("show_local_cursor"));
-    showLocalCursorAction->setCheckable(true);
-    showLocalCursorAction->setIcon(QIcon::fromTheme(QStringLiteral("input-mouse")));
-    showLocalCursorAction->setText(i18n("Show Local Cursor"));
-    showLocalCursorAction->setIconText(i18n("Local Cursor"));
-    connect(showLocalCursorAction, &QAction::triggered, this, &MainWindow::showLocalCursor);
-
-    QAction *scaleAction = actionCollection()->addAction(QStringLiteral("scale"));
-    scaleAction->setCheckable(true);
-    scaleAction->setIcon(QIcon::fromTheme(QStringLiteral("zoom-fit-best")));
-    scaleAction->setText(i18n("Fit to Window"));
-    scaleAction->setToolTip(i18nc("@info:tooltip", "Scale the remote desktop to fit the window"));
-    actionCollection()->setDefaultShortcut(scaleAction, Qt::CTRL | Qt::Key_9);
-    connect(scaleAction, &QAction::triggered, this, &MainWindow::scale);
-
-    const auto addFitAction = [this](const QString &name, const QString &icon, const QString &text, const QString &toolTip, HostSettings::Fit fit) {
-        QAction *action = actionCollection()->addAction(name);
-        action->setCheckable(true);
-        action->setIcon(QIcon::fromTheme(icon));
-        action->setText(text);
-        action->setToolTip(toolTip);
-        connect(action, &QAction::triggered, this, [this, fit](bool checked) {
-            setFit(checked ? fit : HostSettings::Fit::None);
-        });
-        return action;
-    };
-    QAction *fitWidthAction = addFitAction(QStringLiteral("fit_width"),
-                                           QStringLiteral("zoom-fit-width"),
-                                           i18n("Fit to Width"),
-                                           i18nc("@info:tooltip", "Zoom the remote desktop to fit the width of the window"),
-                                           HostSettings::Fit::Width);
-    QAction *fitHeightAction = addFitAction(QStringLiteral("fit_height"),
-                                            QStringLiteral("zoom-fit-height"),
-                                            i18n("Fit to Height"),
-                                            i18nc("@info:tooltip", "Zoom the remote desktop to fit the height of the window"),
-                                            HostSettings::Fit::Height);
-
-    // Not KStandardAction, which would add a View menu duplicating Session > Zoom
-    const auto addZoomAction = [this](const QString &name, const QString &icon, const QString &text, const QList<QKeySequence> &shortcuts) {
-        QAction *action = actionCollection()->addAction(name);
-        action->setIcon(QIcon::fromTheme(icon));
-        action->setText(text);
-        actionCollection()->setDefaultShortcuts(action, shortcuts);
-        return action;
-    };
-    QAction *zoomInAction = addZoomAction(QStringLiteral("zoom_in"), QStringLiteral("zoom-in"), i18n("Zoom In"), KStandardShortcut::zoomIn());
-    connect(zoomInAction, &QAction::triggered, this, [this]() {
-        zoomStep(true);
-    });
-    QAction *zoomOutAction = addZoomAction(QStringLiteral("zoom_out"), QStringLiteral("zoom-out"), i18n("Zoom Out"), KStandardShortcut::zoomOut());
-    connect(zoomOutAction, &QAction::triggered, this, [this]() {
-        zoomStep(false);
-    });
-    QAction *actualSizeAction = addZoomAction(QStringLiteral("zoom_original"),
-                                              QStringLiteral("zoom-original"),
-                                              i18n("Actual Size"),
-                                              KStandardShortcut::shortcut(KStandardShortcut::ActualSize));
-    connect(actualSizeAction, &QAction::triggered, this, [this]() {
-        setZoom(1.0);
-    });
-
-    // Not in the action collection, as it only fits in menus
-    m_zoomSlider = new ZoomSliderAction(zoomOutAction, zoomInAction, {zoomLevels.begin(), zoomLevels.end()}, this);
-    connect(m_zoomSlider, &ZoomSliderAction::zoomRequested, this, &MainWindow::setZoom);
-
-    // Shows the current zoom
-    KActionMenu *zoomMenu = new KActionMenu(QIcon::fromTheme(QStringLiteral("zoom-fit-best")), i18n("Zoom"), actionCollection());
-    zoomMenu->setPopupMode(QToolButton::InstantPopup);
-    actionCollection()->addAction(QStringLiteral("zoom"), zoomMenu);
-    zoomMenu->addAction(m_zoomSlider);
-    zoomMenu->addAction(zoomInAction);
-    zoomMenu->addAction(zoomOutAction);
-    zoomMenu->addAction(actualSizeAction);
-    zoomMenu->addSeparator();
-    zoomMenu->addAction(scaleAction);
-    zoomMenu->addAction(fitWidthAction);
-    zoomMenu->addAction(fitHeightAction);
-    // The fitted zoom changes with the window size
-    connect(zoomMenu->menu(), &QMenu::aboutToShow, this, &MainWindow::updateZoomStatus);
-
     // Checked while keys go to the remote desktop, which is while it has focus. Its tooltip says where keys go.
     QAction *captureAction = actionCollection()->addAction(QStringLiteral("capture_shortcuts"));
     captureAction->setCheckable(true);
     captureAction->setIcon(QIcon::fromTheme(QStringLiteral("preferences-desktop-keyboard-shortcut")));
     captureAction->setText(i18n("Send Keyboard to Remote Desktop"));
     captureAction->setIconText(i18nc("@action:button", "Keyboard"));
+    captureAction->setPriority(QAction::LowPriority); // icon only, like the session actions
     connect(captureAction, &QAction::triggered, this, [this](bool capture) {
         if (capture) {
             if (RemoteView *view = currentRemoteView()) {
@@ -529,52 +408,8 @@ void MainWindow::setupActions()
         } else {
             releaseSessionKeyboard();
         }
-        updateKeyboardActions();
+        updateCaptureAction();
     });
-
-    // Icon only on toolbars with text beside icons, so the toolbar fits small windows
-    for (QAction *action : {screenshotAction, viewOnlyAction, clipboardSharingAction, showLocalCursorAction, zoomInAction, zoomOutAction, captureAction}) {
-        action->setPriority(QAction::LowPriority);
-    }
-
-    // Combinations this computer would otherwise handle. The group toggles them and their shortcuts.
-    m_sendKeysActions = new QActionGroup(this);
-    m_sendKeysActions->setExclusionPolicy(QActionGroup::ExclusionPolicy::None);
-    KActionMenu *sendKeysMenu = new KActionMenu(QIcon::fromTheme(QStringLiteral("input-keyboard")), i18n("Send Key Combination"), actionCollection());
-    sendKeysMenu->setIconText(i18nc("@action:button Send a key combination to the remote desktop", "Send Keys"));
-    sendKeysMenu->setPopupMode(QToolButton::InstantPopup);
-    actionCollection()->addAction(QStringLiteral("send_keys"), sendKeysMenu);
-    m_sendKeysActions->addAction(sendKeysMenu);
-    const auto addSendKeysAction = [this](KActionMenu *menu, const QString &name, QKeyCombination combination) {
-        QAction *action = actionCollection()->addAction(name);
-        action->setText(
-            i18nc("@action %1 is a key combination, such as Ctrl+Alt+Del", "Send %1", QKeySequence(combination).toString(QKeySequence::NativeText)));
-        connect(action, &QAction::triggered, this, [this, combination]() {
-            if (RemoteView *view = currentRemoteView()) {
-                view->sendKeyCombination(combination);
-                view->setFocus();
-            }
-        });
-        menu->addAction(action);
-        m_sendKeysActions->addAction(action);
-    };
-    QAction *typeClipboardAction = actionCollection()->addAction(QStringLiteral("type_clipboard"));
-    typeClipboardAction->setText(i18n("Type Clipboard Text"));
-    connect(typeClipboardAction, &QAction::triggered, this, &MainWindow::typeClipboardText);
-    sendKeysMenu->addAction(typeClipboardAction);
-    m_sendKeysActions->addAction(typeClipboardAction);
-    sendKeysMenu->addSeparator();
-    addSendKeysAction(sendKeysMenu, QStringLiteral("send_ctrl_alt_del"), Qt::CTRL | Qt::ALT | Qt::Key_Delete);
-    actionCollection()->setDefaultShortcut(actionCollection()->action(QStringLiteral("send_ctrl_alt_del")), Qt::CTRL | Qt::ALT | Qt::Key_End);
-    addSendKeysAction(sendKeysMenu, QStringLiteral("send_meta"), QKeyCombination(Qt::Key_Meta));
-    addSendKeysAction(sendKeysMenu, QStringLiteral("send_print"), QKeyCombination(Qt::Key_Print));
-    // Rarely needed, so in a submenu
-    KActionMenu *terminalMenu = new KActionMenu(QIcon::fromTheme(QStringLiteral("utilities-terminal")), i18n("Virtual Terminal"), sendKeysMenu);
-    sendKeysMenu->addAction(terminalMenu);
-    m_sendKeysActions->addAction(terminalMenu);
-    for (int i = 0; i < 12; ++i) {
-        addSendKeysAction(terminalMenu, QStringLiteral("send_ctrl_alt_f%1").arg(i + 1), Qt::CTRL | Qt::ALT | Qt::Key(Qt::Key_F1 + i));
-    }
 
     QAction *hostSettingsAction = actionCollection()->addAction(QStringLiteral("host_settings"));
     hostSettingsAction->setText(i18n("Host Settings…"));
@@ -730,7 +565,7 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     view->setViewOnly(settings->viewOnly());
     const bool fullscreen = isFullScreen() || switchFullscreenWhenConnected;
 
-    view->setZoomFactor(std::clamp(settings->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
+    view->setZoomFactor(SessionActions::savedZoom(settings));
     view->enableScaling(fullscreen ? settings->fullscreenScale() : settings->windowedScale());
 
     auto *tab = new ConnectionTab(view, url, connectionFile, m_tabWidget);
@@ -746,17 +581,6 @@ bool MainWindow::openConnection(const QUrl &newUrl,
     connect(view, &RemoteView::keyboardReleaseRequested, this, [this, view]() {
         if (view == currentRemoteView()) {
             releaseSessionKeyboard();
-        }
-    });
-    connect(view, &RemoteView::typingStarted, this, &MainWindow::updateKeyboardActions);
-    connect(view, &RemoteView::typingFinished, this, [this, view](int skipped) {
-        updateKeyboardActions();
-        if (skipped > 0 && view == currentRemoteView()) {
-            m_overlayMessage->showMessage(i18ncp("@info",
-                                                 "%1 character could not be typed, because the remote desktop has no key for it.",
-                                                 "%1 characters could not be typed, because the remote desktop has no key for them.",
-                                                 skipped),
-                                          5000);
         }
     });
     connect(view, &RemoteView::disconnected, tab, [this, tab]() {
@@ -974,17 +798,6 @@ void MainWindow::statusChanged(ConnectionTab *tab, RemoteView::RemoteStatus stat
     }
 }
 
-void MainWindow::takeScreenshot()
-{
-    RemoteView *view = currentRemoteView();
-    if (!view) {
-        return;
-    }
-
-    QApplication::clipboard()->setPixmap(view->takeScreenshot());
-    m_overlayMessage->showMessage(i18nc("@info", "Screenshot copied to the clipboard."), 3000);
-}
-
 void MainWindow::switchFullscreen()
 {
     qCDebug(KRDC);
@@ -1088,7 +901,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         const bool restoreZoom = tab->fit() != HostSettings::Fit::None && fit == HostSettings::Fit::None;
         tab->setFit(fit);
         if (restoreZoom) {
-            view->setZoomFactor(std::clamp(settings->zoomFactor() / 100.0, zoomLevels.front(), zoomLevels.back()));
+            view->setZoomFactor(SessionActions::savedZoom(settings));
         }
     }
 
@@ -1503,39 +1316,9 @@ void MainWindow::tabContextMenu(int index, const QPoint &globalPos)
     menu.exec(globalPos);
 }
 
-void MainWindow::showLocalCursor(bool showLocalCursor)
-{
-    qCDebug(KRDC) << showLocalCursor;
-
-    RemoteView *view = currentRemoteView();
-    view->showLocalCursor(showLocalCursor ? RemoteView::CursorOn : RemoteView::CursorOff);
-    view->hostSettings()->setShowLocalCursor(showLocalCursor);
-    saveHostPrefs();
-}
-
-void MainWindow::viewOnly(bool viewOnly)
-{
-    qCDebug(KRDC) << viewOnly;
-
-    RemoteView *view = currentRemoteView();
-    view->setViewOnly(viewOnly);
-    view->hostSettings()->setViewOnly(viewOnly);
-    saveHostPrefs();
-    updateKeyboardActions();
-}
-
-void MainWindow::clipboardSharing(bool clipboardSharing)
-{
-    qCDebug(KRDC) << clipboardSharing;
-
-    RemoteView *view = currentRemoteView();
-    view->hostSettings()->setClipboardSharing(clipboardSharing);
-    applyHostConfiguration(view->url().url());
-}
-
 void MainWindow::updateKeyboardState()
 {
-    updateKeyboardActions();
+    updateCaptureAction();
 
     // Announce what the user did, not menus or other windows taking focus for a while
     RemoteView *view = currentRemoteView();
@@ -1562,146 +1345,6 @@ void MainWindow::updateKeyboardState()
     } else {
         m_overlayMessage->hide();
     }
-}
-
-void setActionStatus(QAction *action, bool enabled, bool visible, bool checked)
-{
-    action->setEnabled(enabled);
-    action->setVisible(visible);
-    action->setChecked(checked);
-}
-
-void MainWindow::scale(bool scale)
-{
-    qCDebug(KRDC);
-
-    RemoteView *view = currentRemoteView();
-    if (!view) {
-        return;
-    }
-
-    view->enableScaling(scale);
-    if (isFullScreen()) {
-        view->hostSettings()->setFullscreenScale(scale);
-    } else {
-        view->hostSettings()->setWindowedScale(scale);
-    }
-    if (scale) {
-        storeFit(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()), HostSettings::Fit::None);
-    }
-
-    saveHostPrefs();
-    updateZoomStatus();
-}
-
-void MainWindow::setFit(HostSettings::Fit fit)
-{
-    RemoteView *view = currentRemoteView();
-    if (!view) {
-        return;
-    }
-
-    if (fit != HostSettings::Fit::None && view->scaling()) {
-        view->enableScaling(false);
-        if (isFullScreen()) {
-            view->hostSettings()->setFullscreenScale(false);
-        } else {
-            view->hostSettings()->setWindowedScale(false);
-        }
-    }
-    storeFit(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()), fit);
-    // Turning a fit off keeps its zoom
-    if (fit == HostSettings::Fit::None) {
-        view->hostSettings()->setZoomFactor(qRound(view->zoomFactor() * 100));
-    }
-
-    saveHostPrefs();
-    updateZoomStatus();
-}
-
-void MainWindow::storeFit(ConnectionTab *tab, HostSettings::Fit fit)
-{
-    if (!tab || !tab->view() || tab->fit() == fit) {
-        return;
-    }
-    tab->setFit(fit);
-    if (isFullScreen()) {
-        tab->view()->hostSettings()->setFullscreenFit(fit);
-    } else {
-        tab->view()->hostSettings()->setWindowedFit(fit);
-    }
-}
-
-void MainWindow::setZoom(qreal zoom, bool save)
-{
-    RemoteView *view = currentRemoteView();
-    if (!view) {
-        return;
-    }
-    // Dragging the slider repeats levels
-    if (!save && !view->scaling() && qFuzzyCompare(zoom, view->zoomFactor())) {
-        return;
-    }
-
-    view->setZoomFactor(zoom);
-    view->hostSettings()->setZoomFactor(qRound(zoom * 100));
-    storeFit(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()), HostSettings::Fit::None);
-    if (view->scaling()) {
-        scale(false); // saves and updates the actions
-        return;
-    }
-
-    if (save) {
-        saveHostPrefs();
-    }
-    updateZoomStatus();
-}
-
-void MainWindow::zoomStep(bool zoomIn)
-{
-    if (RemoteView *view = currentRemoteView()) {
-        if (const auto zoom = nextZoomLevel(view->currentZoom(), zoomIn)) {
-            setZoom(*zoom);
-        }
-    }
-}
-
-void MainWindow::updateZoomStatus()
-{
-    RemoteView *view = currentRemoteView();
-    const bool scaled = view && view->scaling();
-    const auto *tab = qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget());
-    const HostSettings::Fit fit = view && !scaled ? tab->fit() : HostSettings::Fit::None;
-    const bool fitting = scaled || fit != HostSettings::Fit::None;
-    const qreal zoom = view ? view->zoomFactor() : 1.0;
-
-    auto *zoomMenu = actionCollection()->action(QStringLiteral("zoom"));
-    zoomMenu->setEnabled(view);
-    zoomMenu->setVisible(!view || view->supportsScaling());
-    QString icon = QStringLiteral("zoom");
-    QString level = i18nc("@action:button zoom level, %1 is a percentage", "%1%", qRound(zoom * 100));
-    if (scaled) {
-        icon = QStringLiteral("zoom-fit-best");
-        level = i18nc("@action:button zoom level", "Fit");
-    } else if (fit == HostSettings::Fit::Width) {
-        icon = QStringLiteral("zoom-fit-width");
-        level = i18nc("@action:button zoom level", "Fit Width");
-    } else if (fit == HostSettings::Fit::Height) {
-        icon = QStringLiteral("zoom-fit-height");
-        level = i18nc("@action:button zoom level", "Fit Height");
-    }
-    zoomMenu->setIcon(QIcon::fromTheme(icon));
-    zoomMenu->setIconText(level);
-    zoomMenu->setToolTip(i18nc("@info:tooltip %1 is a zoom level, such as Fit or 150%", "Zoom: %1", level));
-    m_zoomSlider->setZoom(view && fitting ? view->currentZoom() : zoom);
-
-    setActionStatus(actionCollection()->action(QStringLiteral("scale")), view, true, scaled);
-    setActionStatus(actionCollection()->action(QStringLiteral("fit_width")), view, true, fit == HostSettings::Fit::Width);
-    setActionStatus(actionCollection()->action(QStringLiteral("fit_height")), view, true, fit == HostSettings::Fit::Height);
-    // The fitted size changes with the window, so zoomStep() finds the next level when used
-    actionCollection()->action(QStringLiteral("zoom_in"))->setEnabled(view && (fitting || nextZoomLevel(zoom, true)));
-    actionCollection()->action(QStringLiteral("zoom_out"))->setEnabled(view && (fitting || nextZoomLevel(zoom, false)));
-    actionCollection()->action(QStringLiteral("zoom_original"))->setEnabled(view && (fitting || !qFuzzyCompare(zoom, 1.0)));
 }
 
 void MainWindow::showRemoteViewToolbar()
@@ -1790,18 +1433,15 @@ void MainWindow::updateActionStatus()
 {
     qCDebug(KRDC) << m_tabWidget->currentIndex();
 
-    // Disabled without a session, so the toolbar keeps its layout; hidden if the protocol lacks support
     const bool onNewConnectionPage = m_newConnectionPage && m_tabWidget->currentWidget() == m_newConnectionPage;
-    RemoteView *view = currentRemoteView();
-    const bool enabled = view;
+    const RemoteView *view = currentRemoteView();
 
     actionCollection()->action(QStringLiteral("new_connection"))->setEnabled(!onNewConnectionPage);
     const bool multipleTabs = m_tabWidget->count() > 1;
     actionCollection()->action(QStringLiteral("next_tab"))->setEnabled(multipleTabs);
     actionCollection()->action(QStringLiteral("previous_tab"))->setEnabled(multipleTabs);
 
-    actionCollection()->action(QStringLiteral("take_screenshot"))->setEnabled(enabled);
-    actionCollection()->action(QStringLiteral("host_settings"))->setEnabled(enabled);
+    actionCollection()->action(QStringLiteral("host_settings"))->setEnabled(view);
     // Error tabs and the new connection page have no session, so the action only closes them
     QAction *disconnectAction = actionCollection()->action(QStringLiteral("disconnect"));
     if (view) {
@@ -1814,111 +1454,25 @@ void MainWindow::updateActionStatus()
     // The new connection page is reopened whenever the last tab closes
     disconnectAction->setEnabled(onNewConnectionPage ? m_tabWidget->count() > 1 : m_tabWidget->count() > 0);
 
-    setActionStatus(actionCollection()->action(QStringLiteral("view_only")), enabled, view ? view->supportsViewOnly() : true, view ? view->viewOnly() : false);
-
-    setActionStatus(actionCollection()->action(QStringLiteral("clipboard_sharing")),
-                    enabled,
-                    view ? view->supportsClipboardSharing() : true,
-                    view ? view->hostSettings()->clipboardSharing() : false);
-
-    setActionStatus(actionCollection()->action(QStringLiteral("show_local_cursor")),
-                    enabled,
-                    view ? view->supportsLocalCursor() : true,
-                    view ? view->localCursorState() == RemoteView::CursorOn : false);
-
-    updateZoomStatus();
-    updateKeyboardActions();
+    m_sessionActions->setTab(qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget()));
+    updateCaptureAction();
 }
 
-void MainWindow::updateKeyboardActions()
+void MainWindow::updateCaptureAction()
 {
-    RemoteView *view = currentRemoteView();
-    const bool enabled = view && !view->viewOnly();
-    m_sendKeysActions->setEnabled(enabled);
-
-    QAction *typeClipboardAction = actionCollection()->action(QStringLiteral("type_clipboard"));
-    if (view && view->isTyping()) {
-        typeClipboardAction->setText(i18nc("@action", "Stop Typing"));
-        typeClipboardAction->setIcon(QIcon::fromTheme(QStringLiteral("process-stop")));
-        typeClipboardAction->setToolTip(i18nc("@info:tooltip", "Stop typing the clipboard text"));
-    } else {
-        typeClipboardAction->setText(i18n("Type Clipboard Text"));
-        typeClipboardAction->setIcon(QIcon::fromTheme(QStringLiteral("edit-paste")));
-        typeClipboardAction->setToolTip(
-            i18nc("@info:tooltip", "Type the text on the clipboard, for login screens and other places where pasting does not work"));
-    }
-
+    const RemoteView *view = currentRemoteView();
     QAction *captureAction = actionCollection()->action(QStringLiteral("capture_shortcuts"));
     const bool captured = view && view->keyboardCaptured();
-    captureAction->setEnabled(enabled && view->status() == RemoteView::Connected);
+    const bool canCapture = view && !view->viewOnly() && view->status() == RemoteView::Connected;
+    captureAction->setEnabled(canCapture);
     captureAction->setChecked(captured);
     if (captured) {
         captureAction->setToolTip(keyboardCapturedMessage());
+    } else if (canCapture) {
+        captureAction->setToolTip(keyboardLocalMessage());
     } else {
-        captureAction->setToolTip(
-            captureAction->isEnabled()
-                ? keyboardLocalMessage()
-                : i18nc("@info:tooltip", "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop while it has focus"));
+        captureAction->setToolTip(i18nc("@info:tooltip", "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop while it has focus"));
     }
-}
-
-void MainWindow::typeClipboardText()
-{
-    QPointer<RemoteView> view = currentRemoteView();
-    if (!view) {
-        return;
-    }
-    if (view->isTyping()) {
-        view->stopTyping();
-        return;
-    }
-
-    QString text = QGuiApplication::clipboard()->text();
-    text.replace(QLatin1String("\r\n"), QLatin1String("\n"));
-    text.replace(QLatin1Char('\r'), QLatin1Char('\n'));
-    // A copied line often ends with a line break, which would also press Enter
-    while (text.endsWith(QLatin1Char('\n'))) {
-        text.chop(1);
-    }
-    if (text.isEmpty()) {
-        m_overlayMessage->showMessage(i18nc("@info", "The clipboard contains no text."), 3000);
-        return;
-    }
-
-    QStringList warnings;
-    const int lines = text.count(QLatin1Char('\n')) + 1;
-    if (lines > 1) {
-        warnings << i18ncp("@info",
-                           "The text has %1 line. Typing it presses Enter after each line, which can run commands.",
-                           "The text has %1 lines. Typing it presses Enter after each line, which can run commands.",
-                           lines);
-    }
-    const int characters = text.toUcs4().size();
-    const auto duration = characters * RemoteView::typingInterval;
-    if (duration >= std::chrono::minutes(1)) {
-        warnings << i18ncp("@info %2 is a duration such as 2 hours and 5 minutes",
-                           "Typing %1 character takes %2.",
-                           "Typing %1 characters takes %2.",
-                           characters,
-                           KFormat().formatSpelloutDuration(duration.count()));
-    }
-    if (!warnings.isEmpty()
-        && KMessageBox::warningContinueCancel(this,
-                                              warnings.join(QLatin1String("\n\n")),
-                                              i18nc("@title:window", "Type Clipboard Text"),
-                                              KGuiItem(i18nc("@action:button", "Type Text"), QStringLiteral("edit-paste")))
-            != KMessageBox::Continue) {
-        if (view) {
-            view->setFocus();
-        }
-        return;
-    }
-    if (!view || view->status() != RemoteView::Connected) {
-        return;
-    }
-
-    view->typeText(text);
-    view->setFocus();
 }
 
 void MainWindow::preferences()
@@ -1973,7 +1527,7 @@ void MainWindow::applyHostConfiguration(const QString &urlString)
         }
     }
     if (updatedOpenView) {
-        updateZoomStatus();
+        m_sessionActions->updateZoomActions();
     }
 }
 
@@ -2014,7 +1568,7 @@ void MainWindow::updateConfiguration()
     for (RemoteView *view : remoteViewList()) {
         view->updateConfiguration();
     }
-    updateZoomStatus();
+    m_sessionActions->updateZoomActions();
     updateKeyboardState();
 }
 

@@ -188,6 +188,7 @@ target_sources(krdc PRIVATE
     newconnectionpage.cpp
     protocolplugins.cpp
     remotedesktopsmodel.cpp
+    sessionactions.cpp
     systemtrayicon.cpp
     tabbedviewwidget.cpp
     overlaymessage.cpp
