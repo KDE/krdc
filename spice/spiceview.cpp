@@ -10,12 +10,8 @@
 
 #include <cmath>
 
-#include <QApplication>
-#include <QBuffer>
-#include <QClipboard>
 #include <QGuiApplication>
 #include <QImage>
-#include <QMimeData>
 #include <QMouseEvent>
 #include <QPainter>
 #include <QScreen>
@@ -596,6 +592,7 @@ void SpiceView::connectSession()
 
 void SpiceView::disconnectSession()
 {
+    m_guestClipboard.setChannel(nullptr);
     g_signal_handlers_disconnect_by_data(m_spiceSession, this);
 }
 
@@ -621,12 +618,8 @@ void SpiceView::cbChannelNew(SpiceSession * /*session*/, SpiceChannel *channel, 
                            // Use it to send a pending monitor config once the agent is available.
                            {"main-agent-update", G_CALLBACK(cbMainAgentUpdate)},
                            {"main-mouse-update", G_CALLBACK(cbMainMouseUpdate)},
-                           // Clipboard: guest → client
-                           {"main-clipboard-selection-grab", G_CALLBACK(cbClipboardGrab)},
-                           {"main-clipboard-selection-request", G_CALLBACK(cbClipboardRequest)},
-                           {"main-clipboard-selection", G_CALLBACK(cbClipboardData)},
-                           {"main-clipboard-selection-release", G_CALLBACK(cbClipboardRelease)},
                        });
+        self->m_guestClipboard.setChannel(self->m_mainChannel);
         // The main channel is connected by spice_session_connect(); don't call
         // spice_channel_connect() on it — that would start a duplicate connection.
         shouldConnect = false;
@@ -684,6 +677,7 @@ void SpiceView::cbChannelDestroy(SpiceSession * /*session*/, SpiceChannel *chann
     g_signal_handlers_disconnect_by_data(channel, self);
 
     if (SPICE_IS_MAIN_CHANNEL(channel) && SPICE_MAIN_CHANNEL(channel) == self->m_mainChannel) {
+        self->m_guestClipboard.setChannel(nullptr);
         self->m_mainChannel = nullptr;
     } else if (SPICE_IS_DISPLAY_CHANNEL(channel) && SPICE_DISPLAY_CHANNEL(channel) == self->m_displayChannel) {
         self->m_displayChannel = nullptr;
@@ -1220,189 +1214,7 @@ void SpiceView::onMouseModeUpdate(bool serverMode)
     }
 }
 
-// ---------------------------------------------------------------------------
-// Clipboard sharing
-// ---------------------------------------------------------------------------
-
-// Guest tells us it has grabbed the clipboard and supports these types.
-// Return TRUE to acknowledge that we'll handle it.
-gboolean SpiceView::cbClipboardGrab(SpiceMainChannel * /*channel*/, guint selection, guint32 *types, guint ntypes, gpointer data)
-{
-    auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
-        return FALSE;
-    }
-
-    QList<guint32> typeList;
-    typeList.reserve(static_cast<int>(ntypes));
-    for (guint i = 0; i < ntypes; ++i)
-        typeList.append(types[i]);
-
-    QMetaObject::invokeMethod(
-        self,
-        [self, selection, typeList]() {
-            self->onClipboardGrab(selection, typeList);
-        },
-        Qt::QueuedConnection);
-    return TRUE;
-}
-
-// Guest is asking us to provide our local clipboard in the given type.
-// Return TRUE to indicate we'll call clipboard_selection_notify shortly.
-gboolean SpiceView::cbClipboardRequest(SpiceMainChannel *channel, guint selection, guint32 type, gpointer data)
-{
-    auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
-        return FALSE;
-    }
-
-    const QClipboard *cb = QApplication::clipboard();
-    if (!cb) {
-        return FALSE;
-    }
-
-    if (type == VD_AGENT_CLIPBOARD_UTF8_TEXT) {
-        const QByteArray text = cb->text().toUtf8();
-        if (text.isEmpty()) {
-            return FALSE;
-        }
-        spice_main_channel_clipboard_selection_notify(channel,
-                                                      selection,
-                                                      type,
-                                                      reinterpret_cast<const guchar *>(text.constData()),
-                                                      static_cast<gsize>(text.size()));
-        return TRUE;
-    }
-
-    if (type == VD_AGENT_CLIPBOARD_IMAGE_PNG || type == VD_AGENT_CLIPBOARD_IMAGE_BMP) {
-        const QImage img = cb->image();
-        if (img.isNull()) {
-            return FALSE;
-        }
-        QByteArray buf;
-        QBuffer buffer(&buf);
-        buffer.open(QIODevice::WriteOnly);
-        const char *fmt = (type == VD_AGENT_CLIPBOARD_IMAGE_PNG) ? "PNG" : "BMP";
-        if (!img.save(&buffer, fmt)) {
-            return FALSE;
-        }
-        spice_main_channel_clipboard_selection_notify(channel,
-                                                      selection,
-                                                      type,
-                                                      reinterpret_cast<const guchar *>(buf.constData()),
-                                                      static_cast<gsize>(buf.size()));
-        return TRUE;
-    }
-
-    return FALSE;
-}
-
-// Guest delivers clipboard data that it promised via grab.
-void SpiceView::cbClipboardData(SpiceMainChannel * /*channel*/, guint selection, guint32 type, guchar *clipdata, guint size, gpointer data)
-{
-    auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
-        return;
-    }
-    if (!clipdata || size == 0) {
-        return;
-    }
-    if (type != VD_AGENT_CLIPBOARD_UTF8_TEXT && type != VD_AGENT_CLIPBOARD_IMAGE_PNG && type != VD_AGENT_CLIPBOARD_IMAGE_BMP) {
-        return;
-    }
-
-    const QByteArray bytes(reinterpret_cast<const char *>(clipdata), static_cast<int>(size));
-    QMetaObject::invokeMethod(
-        self,
-        [self, selection, type, bytes]() {
-            self->onClipboardData(selection, type, bytes);
-        },
-        Qt::QueuedConnection);
-}
-
-// Guest has released clipboard ownership.
-void SpiceView::cbClipboardRelease(SpiceMainChannel * /*channel*/, guint selection, gpointer data)
-{
-    auto *self = static_cast<SpiceView *>(data);
-    if (self->m_quitFlag || selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
-        return;
-    }
-    QMetaObject::invokeMethod(
-        self,
-        [self, selection]() {
-            self->onClipboardRelease(selection);
-        },
-        Qt::QueuedConnection);
-}
-
-// ---------------------------------------------------------------------------
-// Queued clipboard handlers (GUI thread)
-// ---------------------------------------------------------------------------
-
-// Guest has grabbed clipboard with these types — request the best available type.
-void SpiceView::onClipboardGrab(guint /*selection*/, QList<guint32> types)
-{
-    if (!m_mainChannel || m_quitFlag) {
-        return;
-    }
-
-    // Prefer PNG image, then text. BMP is a fallback if PNG isn't offered.
-    if (types.contains(VD_AGENT_CLIPBOARD_IMAGE_PNG)) {
-        spice_main_channel_clipboard_selection_request(m_mainChannel, VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD, VD_AGENT_CLIPBOARD_IMAGE_PNG);
-    } else if (types.contains(VD_AGENT_CLIPBOARD_UTF8_TEXT)) {
-        spice_main_channel_clipboard_selection_request(m_mainChannel, VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD, VD_AGENT_CLIPBOARD_UTF8_TEXT);
-    } else if (types.contains(VD_AGENT_CLIPBOARD_IMAGE_BMP)) {
-        spice_main_channel_clipboard_selection_request(m_mainChannel, VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD, VD_AGENT_CLIPBOARD_IMAGE_BMP);
-    }
-}
-
-// Guest delivered clipboard data — set it on the Qt clipboard.
-void SpiceView::onClipboardData(guint /*selection*/, guint32 type, QByteArray data)
-{
-    QClipboard *cb = QApplication::clipboard();
-    if (!cb) {
-        return;
-    }
-
-    if (type == VD_AGENT_CLIPBOARD_UTF8_TEXT) {
-        cb->setText(QString::fromUtf8(data));
-    } else if (type == VD_AGENT_CLIPBOARD_IMAGE_PNG || type == VD_AGENT_CLIPBOARD_IMAGE_BMP) {
-        QImage img;
-        if (img.loadFromData(data)) {
-            cb->setImage(img);
-        }
-    }
-}
-
-// Guest released clipboard — nothing to do on our side (Qt doesn't have a "clear" API
-// that distinguishes "remote released" from user action, so we leave our clipboard alone).
-void SpiceView::onClipboardRelease(guint /*selection*/)
-{
-    // nothing required
-}
-
 void SpiceView::handleLocalClipboardChanged(const QMimeData *data)
 {
-    if (!m_mainChannel || m_quitFlag || !data) {
-        return;
-    }
-
-    if (!spice_main_channel_agent_test_capability(m_mainChannel, VD_AGENT_CAP_CLIPBOARD_BY_DEMAND)) {
-        return;
-    }
-
-    // Announce all types we can provide.
-    QList<guint32> types;
-    if (data->hasImage()) {
-        types.append(VD_AGENT_CLIPBOARD_IMAGE_PNG);
-    }
-    if (data->hasText()) {
-        types.append(VD_AGENT_CLIPBOARD_UTF8_TEXT);
-    }
-
-    if (types.isEmpty()) {
-        return;
-    }
-
-    spice_main_channel_clipboard_selection_grab(m_mainChannel, VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD, types.data(), static_cast<int>(types.size()));
+    m_guestClipboard.offer(data);
 }

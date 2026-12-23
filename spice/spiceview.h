@@ -8,10 +8,9 @@
 #define SPICEVIEW_H
 
 #include "remoteview.h"
+#include "spiceclipboard.h"
 #include "spicehostsettings.h"
 
-#include <QBuffer>
-#include <QClipboard>
 #include <QDialog>
 #include <QPoint>
 #include <QPointer>
@@ -93,6 +92,7 @@ private:
     SpiceCursorChannel *m_cursorChannel;
     SpiceInputsChannel *m_inputsChannel;
     SpicePlaybackChannel *m_playbackChannel;
+    SpiceClipboard m_guestClipboard;
 
     // Debounce timer for monitor config requests
     QTimer *m_resizeTimer;
@@ -182,12 +182,6 @@ private:
     static void cbMainAgentUpdate(SpiceChannel *channel, gpointer data);
     static void cbMainMouseUpdate(SpiceChannel *channel, gpointer data);
 
-    // clipboard signals from guest → client
-    static gboolean cbClipboardGrab(SpiceMainChannel *channel, guint selection, guint32 *types, guint ntypes, gpointer data);
-    static gboolean cbClipboardRequest(SpiceMainChannel *channel, guint selection, guint32 type, gpointer data);
-    static void cbClipboardData(SpiceMainChannel *channel, guint selection, guint32 type, guchar *clipdata, guint size, gpointer data);
-    static void cbClipboardRelease(SpiceMainChannel *channel, guint selection, gpointer data);
-
     // Handlers queued by the callbacks above
     void onChannelConnected();
     void onChannelDisconnected();
@@ -200,10 +194,6 @@ private:
     void onCursorHide();
     void sendMonitorConfig();
     void onMouseModeUpdate(bool serverMode);
-    // clipboard
-    void onClipboardGrab(guint selection, QList<guint32> types);
-    void onClipboardData(guint selection, guint32 type, QByteArray data);
-    void onClipboardRelease(guint selection);
 };
 
 #endif // SPICEVIEW_H
