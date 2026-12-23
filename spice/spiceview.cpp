@@ -10,6 +10,7 @@
 
 #include <cmath>
 
+#include <QAbstractScrollArea>
 #include <QGuiApplication>
 #include <QImage>
 #include <QMouseEvent>
@@ -24,6 +25,17 @@
 
 // Default SPICE port
 static constexpr int DEFAULT_SPICE_PORT = 5900;
+
+// The size available to the view without scroll bars, which must not shrink the guest's desktop
+static QSize availableSize(const QWidget *view)
+{
+    const QWidget *viewport = view->parentWidget();
+    if (!viewport) {
+        return QSize();
+    }
+    const auto *scrollArea = qobject_cast<const QAbstractScrollArea *>(viewport->parentWidget());
+    return scrollArea ? scrollArea->maximumViewportSize() : viewport->size();
+}
 
 // ---------------------------------------------------------------------------
 // Construction / destruction
@@ -194,7 +206,7 @@ void SpiceView::applyResolutionSetting()
     case SpiceHostSettings::Resolution::FixedWindow:
         // The window size is taken when this resolution is chosen, not on later resizes.
         if (m_resolution != resolution || !m_fixedSize.isValid()) {
-            m_fixedSize = parentWidget() ? parentWidget()->size() * devicePixelRatioF() : QSize();
+            m_fixedSize = availableSize(this) * devicePixelRatioF();
         }
         break;
     case SpiceHostSettings::Resolution::MatchWindow:
@@ -298,7 +310,8 @@ void SpiceView::enableScaling(bool scale)
     setMaximumSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX);
     if (m_scale) {
         if (!m_frame.isNull() && parentWidget()) {
-            scaleResize(parentWidget()->width(), parentWidget()->height());
+            const QSize size = availableSize(this);
+            scaleResize(size.width(), size.height());
         }
     } else {
         if (!m_frame.isNull()) {
@@ -399,7 +412,8 @@ void SpiceView::updateConfiguration()
     applyResolutionSetting();
     if (!m_fixedSize.isValid()) {
         if (parentWidget()) {
-            scaleResize(parentWidget()->width(), parentWidget()->height());
+            const QSize size = availableSize(this);
+            scaleResize(size.width(), size.height());
         }
     } else if (m_fixedSize != m_lastSentPhysicalSize) {
         m_resizeTimer->stop();
