@@ -22,6 +22,7 @@
 #include <cerrno>
 #include <cstring>
 #include <functional>
+#include <list>
 #include <memory>
 #include <vector>
 
@@ -106,7 +107,8 @@ struct ClientSession {
     ssh_event event = nullptr;
     ssh_server_callbacks_struct callbacks{};
     bool kexDone = false;
-    std::vector<std::unique_ptr<ForwardedChannel>> channels;
+    // A list, as libssh may call onMessage() while run() loops over the channels
+    std::list<std::unique_ptr<ForwardedChannel>> channels;
 
     std::function<void(const QString &, int)> recordForward;
 
