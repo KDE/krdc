@@ -230,7 +230,8 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
     m_countdownTimer->setInterval(1000);
     auto *diagnosticActions = new QHBoxLayout;
     m_detailsButton = new QPushButton(m_errorExtras);
-    m_copyDiagnosticsButton = new QPushButton(i18nc("@action:button", "Copy &diagnostic information"), m_errorExtras);
+    const QString copyDiagnosticsText = i18nc("@action:button", "Copy &diagnostic information");
+    m_copyDiagnosticsButton = new QPushButton(copyDiagnosticsText, m_errorExtras);
     for (QPushButton *button : {m_detailsButton, m_copyDiagnosticsButton}) {
         button->setFlat(true);
         button->setAutoDefault(true);
@@ -269,16 +270,12 @@ ConnectionStatusWidget::ConnectionStatusWidget(const QUrl &url, bool sshTunnel, 
         updateDetailsButton();
         settleLayout();
     });
-    connect(m_copyDiagnosticsButton, &QPushButton::clicked, this, [this]() {
+    connect(m_copyDiagnosticsButton, &QPushButton::clicked, this, [this, copyDiagnosticsText]() {
         QGuiApplication::clipboard()->setText(diagnostics());
-        const QString text = m_copyDiagnosticsButton->text();
-        const QString copied = i18nc("@info", "Copied to Clipboard");
-        if (text != copied) {
-            m_copyDiagnosticsButton->setText(copied);
-            QTimer::singleShot(2500, m_copyDiagnosticsButton, [button = m_copyDiagnosticsButton, text]() {
-                button->setText(text);
-            });
-        }
+        m_copyDiagnosticsButton->setText(i18nc("@info", "Copied to Clipboard"));
+        QTimer::singleShot(2500, m_copyDiagnosticsButton, [this, copyDiagnosticsText]() {
+            m_copyDiagnosticsButton->setText(copyDiagnosticsText);
+        });
     });
 
     m_heading->setText(i18nc("@title", "Connecting to %1", url.host()));
