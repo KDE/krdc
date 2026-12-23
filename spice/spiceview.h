@@ -92,7 +92,7 @@ private:
     SpiceCursorChannel *m_cursorChannel;
     SpiceInputsChannel *m_inputsChannel;
     SpicePlaybackChannel *m_playbackChannel;
-    SpiceClipboard m_guestClipboard;
+    SpiceClipboard m_guestClipboard{this};
 
     // Debounce timer for monitor config requests
     QTimer *m_resizeTimer;

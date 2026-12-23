@@ -14,6 +14,7 @@
 #include <spice-client-glib-2.0/spice-client.h>
 
 class QMimeData;
+class RemoteView;
 
 /**
  * Exchanges the clipboard with the guest agent. Runs on the GUI thread, including the GLib callbacks.
@@ -23,6 +24,7 @@ class SpiceClipboard : public QObject
     Q_OBJECT
 
 public:
+    explicit SpiceClipboard(RemoteView *view);
     ~SpiceClipboard() override;
 
     // Takes no reference: pass nullptr before the channel goes away.
@@ -31,6 +33,8 @@ public:
     void offer(const QMimeData *data);
 
 private:
+    bool exchangeAllowed() const;
+
     // GLib callbacks for the main channel's clipboard signals
     static gboolean cbGrab(SpiceMainChannel *channel, guint selection, guint32 *types, guint ntypes, gpointer data);
     static gboolean cbRequest(SpiceMainChannel *channel, guint selection, guint32 type, gpointer data);
@@ -40,6 +44,7 @@ private:
     void onGrab(const QList<guint32> &types);
     void onData(guint32 type, const QByteArray &content);
 
+    RemoteView *const m_view;
     SpiceMainChannel *m_channel = nullptr;
 };
 

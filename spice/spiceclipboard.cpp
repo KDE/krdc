@@ -5,6 +5,8 @@
 */
 
 #include "spiceclipboard.h"
+#include "hostsettings.h"
+#include "remoteview.h"
 
 #include <QBuffer>
 #include <QClipboard>
@@ -16,6 +18,11 @@
 #include <memory>
 
 #include <spice/vd_agent.h>
+
+SpiceClipboard::SpiceClipboard(RemoteView *view)
+    : m_view(view)
+{
+}
 
 SpiceClipboard::~SpiceClipboard()
 {
@@ -36,6 +43,12 @@ void SpiceClipboard::setChannel(SpiceMainChannel *channel)
     }
 }
 
+bool SpiceClipboard::exchangeAllowed() const
+{
+    return m_view->hostSettings()->clipboardSharing() && !m_view->viewOnly();
+}
+
+// RemoteView only passes on local content while the exchange is allowed.
 void SpiceClipboard::offer(const QMimeData *data)
 {
     if (!m_channel || !spice_main_channel_agent_test_capability(m_channel, VD_AGENT_CAP_CLIPBOARD_BY_DEMAND)) {
@@ -97,9 +110,9 @@ static QByteArray localContent(guint32 type)
 }
 
 // The guest wants the local clipboard content, usually after offer().
-gboolean SpiceClipboard::cbRequest(SpiceMainChannel *channel, guint selection, guint32 type, gpointer /*data*/)
+gboolean SpiceClipboard::cbRequest(SpiceMainChannel *channel, guint selection, guint32 type, gpointer data)
 {
-    if (selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD) {
+    if (selection != VD_AGENT_CLIPBOARD_SELECTION_CLIPBOARD || !static_cast<SpiceClipboard *>(data)->exchangeAllowed()) {
         return FALSE;
     }
 
@@ -130,7 +143,7 @@ void SpiceClipboard::cbData(SpiceMainChannel * /*channel*/, guint selection, gui
 
 void SpiceClipboard::onGrab(const QList<guint32> &types)
 {
-    if (!m_channel) {
+    if (!m_channel || !exchangeAllowed()) {
         return;
     }
 
@@ -160,5 +173,5 @@ void SpiceClipboard::onData(guint32 type, const QByteArray &content)
     default:
         return;
     }
-    QGuiApplication::clipboard()->setMimeData(mimeData.release());
+    m_view->remoteClipboardChanged(mimeData.release());
 }
