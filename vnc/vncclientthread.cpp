@@ -715,15 +715,15 @@ void VncClientThread::flushKeyReleases()
     while (!m_eventQueue.empty()) {
         const ClientEvent clientEvent = std::move(m_eventQueue.front());
         m_eventQueue.pop_front();
-        const auto *keyEvent = std::get_if<KeyClientEvent>(&clientEvent);
-        if (!keyEvent || keyEvent->pressed) {
+        const auto *key = std::get_if<KeyClientEvent>(&clientEvent);
+        if (!key || key->pressed) {
             continue;
         }
         locker.unlock();
         if (poll(&writable, 1, 0) <= 0 || !(writable.revents & POLLOUT) || (writable.revents & (POLLERR | POLLHUP))) {
             break;
         }
-        if (!keyEvent->fire(cl)) {
+        if (!key->fire(cl)) {
             break;
         }
         locker.lock();
