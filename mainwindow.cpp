@@ -1851,7 +1851,7 @@ void MainWindow::handleConnectionError(ConnectionTab *tab, const ConnectionError
     }
 
     if (error.fatal) {
-        statusWidget->setAutoReconnect(HostSettings::autoReconnect(HostSettingsEditor::configGroup(view->url())));
+        statusWidget->setAutoReconnect(HostSettings::autoReconnect(HostSettingsEditor::configGroup(tab->url())));
         // Not inside the backend's signal emission.
         QTimer::singleShot(0, tab, [this, tab]() {
             detachRemoteView(tab);
