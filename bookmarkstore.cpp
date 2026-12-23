@@ -88,6 +88,10 @@ void BookmarkStore::add(const QUrl &url, const QString &title)
 
 void BookmarkStore::addConnection(const QUrl &url)
 {
+    const KBookmark bookmark = find(addressOf(url));
+    if (!bookmark.isNull() && !isHistoryFolder(bookmark.parentGroup())) {
+        return;
+    }
     add(url.adjusted(QUrl::RemovePassword), addressOf(url));
 }
 
