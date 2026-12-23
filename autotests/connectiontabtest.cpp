@@ -18,6 +18,7 @@
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
+#include <QVBoxLayout>
 
 #include <algorithm>
 #include <memory>
@@ -103,6 +104,8 @@ private Q_SLOTS:
     void reconnect_data();
     void reconnect();
     void focusFollowsContent();
+    void lostConnectionMovesFocus_data();
+    void lostConnectionMovesFocus();
     void errorHasNoScrollBars();
 
 private:
@@ -257,10 +260,44 @@ void ConnectionTabTest::focusFollowsContent()
 
     m_view->setStatus(RemoteView::Connected);
     QCOMPARE(m_tab->focusWidget(), m_view);
+}
 
-    // Not fatal, as removing the view would move the focus too
-    m_view->reportError(message(SetupMessage));
-    QTRY_VERIFY(m_tab->statusWidget()->isAncestorOf(m_tab->focusWidget()));
+void ConnectionTabTest::lostConnectionMovesFocus_data()
+{
+    QTest::addColumn<QString>("focus");
+    QTest::addColumn<bool>("expectedMove");
+
+    QTest::newRow("remote desktop") << u"view"_s << true;
+    QTest::newRow("tab, after the host key") << u"tab"_s << true;
+    QTest::newRow("outside the tab") << u"toolbar"_s << false;
+}
+
+void ConnectionTabTest::lostConnectionMovesFocus()
+{
+    QFETCH(const QString, focus);
+    QFETCH(const bool, expectedMove);
+
+    QWidget window;
+    auto *layout = new QVBoxLayout(&window);
+    auto *toolbar = new QPushButton(&window);
+    ConnectionTab *tab = m_tab.release();
+    layout->addWidget(toolbar);
+    layout->addWidget(tab);
+    m_view->setStatus(RemoteView::Connected);
+    toolbar->setObjectName("toolbar"_L1);
+    tab->setObjectName("tab"_L1);
+    m_view->setObjectName("view"_L1);
+    window.show();
+    QVERIFY(QTest::qWaitForWindowActive(&window));
+    window.findChild<QWidget *>(focus)->setFocus();
+    QCOMPARE(QApplication::focusWidget()->objectName(), focus);
+
+    // At once, as VNC does
+    m_view->reportError(error(Reason, ConnectionError::Stage::ConnectionLost));
+    m_view->disconnectFromHost();
+
+    QTRY_VERIFY(tab->statusWidget()->focusProxy()->isVisible());
+    QCOMPARE(QApplication::focusWidget(), expectedMove ? tab->statusWidget()->focusProxy() : toolbar);
 }
 
 // Those of a remote desktop that is larger than the tab

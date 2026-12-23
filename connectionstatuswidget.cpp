@@ -841,6 +841,7 @@ QPushButton *ConnectionStatusWidget::addButton(const QString &text, const QStrin
     button->setAutoDefault(true);
     connect(button, &QPushButton::clicked, this, signal);
     m_buttonsLayout->addWidget(button);
+    button->show(); // The layout shows it later, which is too late to give it focus.
     if (m_buttonsLayout->count() == 1) {
         setFocusProxy(button);
     }

@@ -133,7 +133,7 @@ void ConnectionTab::showError(const ConnectionError &error)
     }
 
     const QWidget *focus = window()->focusWidget();
-    const bool hadFocus = m_view == focus || m_statusWidget->isAncestorOf(focus);
+    const bool hadFocus = isAncestorOf(focus);
     m_statusWidget->show();
     m_statusWidget->raise();
     m_statusWidget->setError(error);
