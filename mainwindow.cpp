@@ -452,6 +452,9 @@ void MainWindow::restoreOpenSessions()
         if (m_plugins.find(url)) {
             newConnection(url);
             m_unopenedSessions.removeAt(i);
+            if (isFullScreen() && m_fullscreenTab) {
+                m_tabWidget->setCurrentWidget(m_fullscreenTab);
+            }
         } else {
             ++i; // Kept for when its plugin is enabled again
         }
@@ -460,7 +463,6 @@ void MainWindow::restoreOpenSessions()
 
 void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConnected, const QString &tabName)
 {
-    m_switchFullscreenWhenConnected = switchFullscreenWhenConnected;
     showForConnecting();
 
     const bool entered = newUrl.isEmpty();
@@ -477,6 +479,9 @@ void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConn
     connection->name = tabName;
     if (std::unique_ptr<RemoteView> view = m_connectionOpener.createView(*connection, true)) {
         ConnectionTab *tab = createConnectionTab(std::move(view), *connection, isFullScreen() || switchFullscreenWhenConnected);
+        if (switchFullscreenWhenConnected) {
+            m_fullscreenTab = tab;
+        }
         showConnectionTab(tab, connection->name);
         tab->view()->start();
     }
@@ -498,7 +503,6 @@ void MainWindow::reconnectInTab(ConnectionTab *tab, bool promptForSettings, int 
         view->startQuitting();
     }
 
-    m_switchFullscreenWhenConnected = false;
     if (autoReconnectAttempt == 0) {
         showForConnecting();
         m_newConnectionPage->setAddress(connection.url);
@@ -511,10 +515,14 @@ void MainWindow::reconnectInTab(ConnectionTab *tab, bool promptForSettings, int 
         return;
     }
 
-    ConnectionTab *newTab = createConnectionTab(std::move(view), connection, isFullScreen());
-    newTab->statusWidget()->setReconnectAttempt(autoReconnectAttempt);
     // An automatic attempt in a background tab must not take the user away from the current one.
     const bool background = autoReconnectAttempt > 0 && oldTab != m_tabWidget->currentWidget();
+    const bool switchFullscreenWhenConnected = oldTab == m_fullscreenTab && !oldTab->statusWidget()->wasConnected() && !background;
+    ConnectionTab *newTab = createConnectionTab(std::move(view), connection, isFullScreen() || switchFullscreenWhenConnected);
+    newTab->statusWidget()->setReconnectAttempt(autoReconnectAttempt);
+    if (switchFullscreenWhenConnected) {
+        m_fullscreenTab = newTab;
+    }
     showConnectionTab(newTab, connection.name, oldTab, background);
     newTab->view()->start();
 
@@ -743,9 +751,12 @@ void MainWindow::showStatus(ConnectionTab *tab, RemoteView::RemoteStatus status)
 
 void MainWindow::handleConnected(ConnectionTab *tab)
 {
-    // when started with command line fullscreen argument
-    if (std::exchange(m_switchFullscreenWhenConnected, false) && !isFullScreen()) {
-        switchFullscreen();
+    if (tab == m_fullscreenTab) {
+        // Another one may have opened since, such as a remembered session
+        m_tabWidget->setCurrentWidget(tab);
+        if (!isFullScreen()) {
+            switchFullscreen();
+        }
     }
 
     if (Settings::rememberHistory()) {

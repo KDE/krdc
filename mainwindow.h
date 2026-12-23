@@ -16,6 +16,8 @@
 #include <KConfigGroup>
 #include <KXmlGuiWindow>
 
+#include <QPointer>
+
 #include <memory>
 
 class KPushButton;
@@ -147,7 +149,7 @@ private:
     const ConnectionOpener m_connectionOpener{&m_plugins, this};
     HostSettingsEditor *m_hostSettingsEditor = nullptr;
 
-    bool m_switchFullscreenWhenConnected;
+    QPointer<ConnectionTab> m_fullscreenTab; // goes full screen when it connects
 
     SystemTrayIcon *m_systemTrayIcon;
     RemoteDesktopsModel *m_remoteDesktopsModel;
