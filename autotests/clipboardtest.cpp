@@ -15,6 +15,7 @@
 #include <QImage>
 #include <QMimeData>
 #include <QPointer>
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
 #include <QThread>
@@ -175,8 +176,16 @@ private Q_SLOTS:
 
 void ClipboardTest::cleanup()
 {
-    QApplication::clipboard()->clear(QClipboard::Clipboard);
-    QCoreApplication::processEvents();
+    QClipboard *clipboard = QApplication::clipboard();
+    if (!clipboard->ownsClipboard()) {
+        return;
+    }
+    clipboard->clear(QClipboard::Clipboard);
+
+    // Qt on X11 reports its own clear a second time when the X server's event arrives.
+    // Wait for it here, or the next case's views get it as a local clipboard change.
+    QSignalSpy lateChange(clipboard, &QClipboard::dataChanged);
+    QVERIFY(lateChange.wait());
 }
 
 void ClipboardTest::echoLoopSuppression_data()
