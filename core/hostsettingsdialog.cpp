@@ -15,6 +15,7 @@
 #include <KLocalizedString>
 #include <KMessageWidget>
 
+#include <QAbstractButton>
 #include <QApplication>
 #include <QCheckBox>
 #include <QDialog>
@@ -35,6 +36,8 @@
 #include <QTabBar>
 #include <QToolButton>
 #include <QVBoxLayout>
+
+#include <algorithm>
 
 #ifdef USE_SSH_TUNNEL
 #include "sshtunnelwidget.h"
@@ -181,6 +184,30 @@ void HostSettingsDialog::addLiveSetting(QWidget *field, std::function<bool()> is
     if (field) {
         m_liveSettings.append({field, std::move(isLive)});
     }
+}
+
+void HostSettingsDialog::addRequiredField(QLineEdit *field, QAbstractButton *option)
+{
+    m_requiredFields.append({field, option});
+}
+
+bool HostSettingsDialog::RequiredField::isMissing() const
+{
+    return option->isChecked() && field->text().trimmed().isEmpty();
+}
+
+bool HostSettingsDialog::canAccept() const
+{
+    if (std::any_of(m_requiredFields.cbegin(), m_requiredFields.cend(), std::mem_fn(&RequiredField::isMissing))) {
+        return false;
+    }
+    if (!m_editConnectionDetails) {
+        return true;
+    }
+    const QUrl url = QUrl::fromUserInput(connectionUrlLineEdit->text().trimmed());
+    const bool validUrl =
+        url.isValid() && !url.scheme().isEmpty() && (!url.host().isEmpty() || url.port() >= 0) && (url.path().isEmpty() || url.path() == QStringLiteral("/"));
+    return !connectionNameLineEdit->text().trimmed().isEmpty() && validUrl;
 }
 
 void HostSettingsDialog::setupReconnectTracking(QWidget *root)
@@ -330,16 +357,6 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
         if (m_editConnectionDetails) {
             connectionUrlLineEdit = new QLineEdit(m_connectionUrl.toDisplayString(QUrl::StripTrailingSlash), allSettings);
             connectionLayout->addRow(i18nc("@label:textbox URL of a remote connection", "&URL:"), connectionUrlLineEdit);
-
-            const auto updateAcceptButton = [acceptButton, this]() {
-                const QUrl url = QUrl::fromUserInput(connectionUrlLineEdit->text().trimmed());
-                const bool validUrl = url.isValid() && !url.scheme().isEmpty() && (!url.host().isEmpty() || url.port() >= 0)
-                    && (url.path().isEmpty() || url.path() == QStringLiteral("/"));
-                acceptButton->setEnabled(!connectionNameLineEdit->text().trimmed().isEmpty() && validUrl);
-            };
-            connect(connectionNameLineEdit, &QLineEdit::textChanged, dialog, updateAcceptButton);
-            connect(connectionUrlLineEdit, &QLineEdit::textChanged, dialog, updateAcceptButton);
-            updateAcceptButton();
         } else {
             // Without a name, the connection is listed by its address.
             connectionNameLineEdit->setPlaceholderText(settings().configGroup().name());
@@ -348,6 +365,7 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
 
     m_quickSettings.clear();
     m_liveSettings.clear();
+    m_requiredFields.clear();
     if (connectionNameLineEdit) {
         addLiveSetting(connectionNameLineEdit);
     }
@@ -374,6 +392,24 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
 
         allSettingsLayout->addWidget(widget);
     }
+
+    const auto updateAcceptButton = [acceptButton, this]() {
+        acceptButton->setEnabled(canAccept());
+    };
+    if (m_editConnectionDetails) {
+        connect(connectionNameLineEdit, &QLineEdit::textChanged, dialog, updateAcceptButton);
+        connect(connectionUrlLineEdit, &QLineEdit::textChanged, dialog, updateAcceptButton);
+    }
+    for (const RequiredField &required : std::as_const(m_requiredFields)) {
+        connect(required.field, &QLineEdit::textChanged, dialog, updateAcceptButton);
+        connect(required.option, &QAbstractButton::toggled, dialog, updateAcceptButton);
+        connect(required.option, &QAbstractButton::clicked, dialog, [required]() {
+            if (required.isMissing()) {
+                required.field->setFocus(Qt::OtherFocusReason);
+            }
+        });
+    }
+    updateAcceptButton();
 
     // Not a quick setting: it matters only after connecting.
     autoReconnectCheckBox = new QCheckBox(i18nc("@option:check", "&Reconnect automatically when the connection is lost"), allSettings);
@@ -454,6 +490,7 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
     reconnectNotice = nullptr;
     m_reconnectCheck = nullptr;
     m_liveSettings.clear();
+    m_requiredFields.clear();
     delete guard.data();
     if (previousFocus && previousFocus->isVisible() && previousFocus->isEnabled()) {
         previousFocus->setFocus(Qt::OtherFocusReason);

@@ -32,6 +32,7 @@ QWidget *RdpHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTun
     addQuickSetting(rdpUi.resolutionField);
     addQuickSetting(rdpUi.kcfg_Sound);
     addQuickSetting(rdpUi.kcfg_ShareMedia);
+    addRequiredField(rdpUi.kcfg_GatewayServer, rdpUi.kcfg_UseGateway);
 
     rdpUi.kcfg_ScaleToSize->setChecked(m_settings.scaleToSize());
     rdpUi.kcfg_ConsoleMode->setChecked(m_settings.consoleMode());

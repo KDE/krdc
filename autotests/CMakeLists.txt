@@ -68,8 +68,9 @@ if(LIBSSH_FOUND AND EXISTS "${LIBSSH_INCLUDE_DIR}/libssh/server.h")
 endif()
 
 if(WITH_RDP)
-    set(rdp_plugin_tests rdpfiletest)
+    set(rdp_plugin_tests rdpfiletest rdphostsettingstest)
     krdc_add_test(rdpfiletest)
+    krdc_add_test(rdphostsettingstest)
 
     # Creates the fake server's certificate
     find_package(OpenSSL 3)

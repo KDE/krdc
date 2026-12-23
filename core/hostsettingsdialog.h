@@ -17,6 +17,7 @@
 
 class HostSettings;
 class KMessageWidget;
+class QAbstractButton;
 class QCheckBox;
 class QLineEdit;
 class QWidget;
@@ -80,6 +81,12 @@ protected:
      */
     void addLiveSetting(QWidget *field, std::function<bool()> isLive = {});
 
+    /**
+     * The dialog can only be accepted if @p field is filled in or @p option is unchecked.
+     * Call this from createProtocolSpecificConfigPage().
+     */
+    void addRequiredField(QLineEdit *field, QAbstractButton *option);
+
     /** Called when the user validates the config dialog. */
     virtual void acceptConfig();
 
@@ -92,7 +99,15 @@ private:
         std::function<bool()> isLive;
     };
 
+    struct RequiredField {
+        QLineEdit *field = nullptr;
+        QAbstractButton *option = nullptr;
+
+        bool isMissing() const;
+    };
+
     bool execDialog(QWidget *parent, bool beforeConnecting);
+    bool canAccept() const;
     void setupReconnectTracking(QWidget *root);
 
 #ifdef USE_SSH_TUNNEL
@@ -107,6 +122,7 @@ private:
 
     QList<QWidget *> m_quickSettings;
     QList<LiveSetting> m_liveSettings;
+    QList<RequiredField> m_requiredFields;
     std::function<bool()> m_reconnectCheck;
 
     QCheckBox *showAgainCheckBox;

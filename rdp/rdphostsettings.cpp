@@ -327,7 +327,7 @@ void RdpHostSettings::setProxyHost(const QString &value)
 // Gateway settings
 bool RdpHostSettings::useGateway() const
 {
-    return m_configGroup.readEntry("useGateway", Settings::useGateway());
+    return m_configGroup.readEntry("useGateway", Settings::useGateway()) && !gatewayServer().trimmed().isEmpty();
 }
 void RdpHostSettings::setUseGateway(bool value)
 {

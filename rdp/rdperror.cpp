@@ -78,7 +78,7 @@ static ConnectionError loginRejected(const QString &user, const RdpHostSettings 
     ConnectionError report = ConnectionError::create(Stage::Authentication,
                                                      user.isEmpty() ? QString() : i18nc("@label", "The credentials for “%1” were not accepted.", user),
                                                      details);
-    if (settings.useGateway() && !settings.gatewayServer().isEmpty()) {
+    if (settings.useGateway()) {
         report.steps << i18nc("@info", "Check the RD Gateway credentials in the host settings.");
     }
     return report;
@@ -119,7 +119,7 @@ static ConnectionError securityFailed(const QString &message, const RdpHostSetti
 
 static ConnectionError addGatewayStep(ConnectionError report, const RdpHostSettings &settings)
 {
-    if (settings.useGateway() && !settings.gatewayServer().isEmpty()) {
+    if (settings.useGateway()) {
         report.steps << i18nc("@info",
                               "Check the RD Gateway settings for this host. The gateway “%1” may be unreachable or reject the connection.",
                               settings.gatewayServer());

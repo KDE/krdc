@@ -136,6 +136,7 @@ public:
     void setProxyHost(const QString &value);
 
     // Gateway settings
+    /** Whether connections go through the gateway: it is turned on and has an address. */
     bool useGateway() const;
     void setUseGateway(bool value);
 
