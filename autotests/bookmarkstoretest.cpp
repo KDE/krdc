@@ -8,6 +8,7 @@
 
 #include <KBookmarkManager>
 
+#include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
@@ -27,6 +28,8 @@ private Q_SLOTS:
     void removeFromBookmarksKeepsHistory();
     void findPrefersBookmarkOverHistory();
     void reconnectMovesHistoryEntryToTop();
+    void historyChangedOutside();
+    void historyFolderDeletedOutside();
     void bookmarkConnectionWithoutPassword();
     void bookmarkConnectionOnce();
 
@@ -115,6 +118,38 @@ void BookmarkStoreTest::reconnectMovesHistoryEntryToTop()
     m_store->addToHistory(QUrl(u"vnc://user@host"_s), u"new title"_s);
 
     QCOMPARE(titles(), QStringList({u"history/host"_s, u"history/other"_s}));
+}
+
+void BookmarkStoreTest::historyChangedOutside()
+{
+    const QUrl url(u"vnc://host"_s);
+    m_store->addToHistory(url, u"visited"_s);
+    QSignalSpy reloaded(m_store->manager(), &KBookmarkManager::changed);
+    KBookmarkManager editor(m_store->manager()->path());
+    KBookmarkGroup folder = editor.root().first().toGroup();
+    folder.setFullText(u"Recent"_s);
+    folder.addBookmark(u"outside"_s, QUrl(u"vnc://outside"_s), QString());
+    editor.emitChanged();
+    QVERIFY(reloaded.wait());
+
+    m_store->addToHistory(QUrl(u"vnc://new"_s), u"new"_s);
+    m_store->renameInHistory(url, u"renamed"_s);
+
+    QCOMPARE(titles(), QStringList({u"history/new"_s, u"history/renamed"_s, u"history/outside"_s}));
+}
+
+void BookmarkStoreTest::historyFolderDeletedOutside()
+{
+    m_store->addToHistory(QUrl(u"vnc://host"_s), u"visited"_s);
+    QSignalSpy reloaded(m_store->manager(), &KBookmarkManager::changed);
+    KBookmarkManager editor(m_store->manager()->path());
+    editor.root().deleteBookmark(editor.root().first());
+    editor.emitChanged();
+    QVERIFY(reloaded.wait());
+
+    m_store->addToHistory(QUrl(u"vnc://new"_s), u"new"_s);
+
+    QCOMPARE(titles(), QStringList({u"history/new"_s}));
 }
 
 void BookmarkStoreTest::bookmarkConnectionWithoutPassword()

@@ -45,12 +45,13 @@ public:
     KBookmark find(const QString &url) const;
 
 private:
+    // Created if missing. Don't keep it: the manager replaces all bookmarks when the file changes outside KRDC.
+    KBookmarkGroup historyFolder();
     // All bookmarks of a URL in document order, as KBookmark::address()
     static QStringList findAddresses(const KBookmarkGroup &group, const QUrl &url);
     void removeAll(const QString &url, bool keepHistory, const QString &historyTitle);
 
     KBookmarkManager *m_manager;
-    KBookmarkGroup m_historyGroup;
 };
 
 #endif

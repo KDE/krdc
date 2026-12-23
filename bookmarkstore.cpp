@@ -21,20 +21,7 @@ BookmarkStore::BookmarkStore(const QString &file, QObject *parent)
     : QObject(parent)
     , m_manager(new KBookmarkManager(file, this))
 {
-    KBookmarkGroup root = m_manager->root();
-    KBookmark bm = root.first();
-    while (!bm.isNull() && !isHistoryFolder(bm)) { // get it also when user renamed it
-        bm = root.next(bm);
-    }
-
-    if (bm.isNull()) {
-        qCDebug(KRDC) << "History folder not found. Create it.";
-        bm = root.createNewFolder(i18n("History"));
-        bm.setMetaDataItem(QStringLiteral("krdc-history"), QStringLiteral("historyfolder"));
-        m_manager->emitChanged();
-    }
-
-    m_historyGroup = bm.toGroup();
+    historyFolder(); // creates it on the first start
 }
 
 KBookmarkManager *BookmarkStore::manager() const
@@ -47,34 +34,52 @@ bool BookmarkStore::isHistoryFolder(const KBookmark &bookmark)
     return bookmark.metaDataItem(QStringLiteral("krdc-history")) == QLatin1String("historyfolder");
 }
 
+KBookmarkGroup BookmarkStore::historyFolder()
+{
+    KBookmarkGroup root = m_manager->root();
+    for (KBookmark bm = root.first(); !bm.isNull(); bm = root.next(bm)) {
+        if (isHistoryFolder(bm)) { // get it also when user renamed it
+            return bm.toGroup();
+        }
+    }
+
+    qCDebug(KRDC) << "History folder not found. Create it.";
+    KBookmarkGroup folder = root.createNewFolder(i18n("History"));
+    folder.setMetaDataItem(QStringLiteral("krdc-history"), QStringLiteral("historyfolder"));
+    m_manager->emitChanged();
+    return folder;
+}
+
 void BookmarkStore::addToHistory(const QUrl &url, const QString &title)
 {
     const QUrl historyUrl = QUrl::fromUserInput(addressOf(url));
-    for (KBookmark bm = m_historyGroup.first(); !bm.isNull(); bm = m_historyGroup.next(bm)) {
+    KBookmarkGroup history = historyFolder();
+    for (KBookmark bm = history.first(); !bm.isNull(); bm = history.next(bm)) {
         if (bm.url() == historyUrl) {
             qCDebug(KRDC) << "Found URL. Move it at the history start.";
-            m_historyGroup.moveBookmark(bm, KBookmark());
+            history.moveBookmark(bm, KBookmark());
             bm.updateAccessMetadata();
-            m_manager->emitChanged(m_historyGroup);
+            m_manager->emitChanged(history);
             return;
         }
     }
 
     qCDebug(KRDC) << "Add new history bookmark.";
-    KBookmark bm = m_historyGroup.addBookmark(title.isEmpty() ? addressOf(historyUrl) : title, historyUrl, QString());
+    KBookmark bm = history.addBookmark(title.isEmpty() ? addressOf(historyUrl) : title, historyUrl, QString());
     bm.updateAccessMetadata();
-    m_historyGroup.moveBookmark(bm, KBookmark());
-    m_manager->emitChanged(m_historyGroup);
+    history.moveBookmark(bm, KBookmark());
+    m_manager->emitChanged(history);
 }
 
 void BookmarkStore::renameInHistory(const QUrl &url, const QString &title)
 {
     // History entries hold the address as addToHistory() stores it.
     const QUrl historyUrl = QUrl::fromUserInput(addressOf(url));
-    for (KBookmark bm = m_historyGroup.first(); !bm.isNull(); bm = m_historyGroup.next(bm)) {
+    const KBookmarkGroup history = historyFolder();
+    for (KBookmark bm = history.first(); !bm.isNull(); bm = history.next(bm)) {
         if (bm.url() == historyUrl) {
             bm.setFullText(title.isEmpty() ? addressOf(url) : title);
-            m_manager->emitChanged(m_historyGroup);
+            m_manager->emitChanged(history);
             return;
         }
     }
