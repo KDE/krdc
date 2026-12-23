@@ -250,16 +250,15 @@ and discovered connections.</para>
 <sect1 id="connection">
 <title>What happens when you connect</title>
 
-<para>Before connecting to a new host, &krdc; asks for the settings that most often
-need a change: the display size, and the sound or connection type. Click
-<guibutton>All Settings…</guibutton> to see every setting for the host, and to give
-the connection a <guilabel>Name</guilabel> that the connection list shows instead of
-its address. The settings are
+<para>Before connecting to a new host, &krdc; asks for its settings. For
+<acronym>RDP</acronym>, it first shows only those that most often need a change:
+the display size, the sound, and the shared folder. Click
+<guibutton>All Settings…</guibutton> to see every setting for the host, including the
+<guilabel>Name</guilabel> that the connection list shows instead of its address.
+Other protocols show all settings right away. The settings are
 grouped the same way as the default settings of the protocol in the
-<guilabel>Plugins</guilabel> preferences: <guilabel>Display</guilabel>,
-<guilabel>Local Resources</guilabel>, and for <acronym>RDP</acronym>
-<guilabel>Connection</guilabel> (session, gateway, proxy, and SSH tunnel) and
-<guilabel>Security</guilabel>. Click
+<guilabel>Plugins</guilabel> preferences. See <xref linkend="vnc-settings"/>,
+<xref linkend="rdp-settings"/>, and <xref linkend="spice-settings"/>. Click
 <guibutton>Connect</guibutton> to connect with the chosen settings. Clear
 <guilabel>Show this dialog again for this
 host</guilabel> to reuse them without being prompted on each connection.
@@ -268,13 +267,13 @@ host name or IP address can use a different configuration.</para>
 
 <para>
 <screenshot>
-<screeninfo>&krdc; connection speed selection</screeninfo>
+<screeninfo>&krdc; host settings before connecting</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="vnc_host_configuration.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
-	    <phrase>&krdc; connection speed selection</phrase>
+	    <phrase>&krdc; host settings before connecting</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -326,8 +325,7 @@ automatically after you disconnect or cancel a password prompt, or after errors
 that need a change, such as a wrong password.</para>
 
 <para>The default for all hosts is set in the <guilabel>General</guilabel>
-preferences. Each host can override it in its settings, under <guibutton>All
-Settings…</guibutton>.</para>
+preferences. Each host can override it in its settings.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -508,8 +506,9 @@ menu also has <guimenuitem>Next Tab</guimenuitem> and <guimenuitem>Previous Tab<
 <sect1 id="bookmarks">
 <title>Bookmarks and connection history</title>
 
-<para>To save a connection, choose
-<menuchoice><guimenu>Bookmarks</guimenu><guimenuitem>Add Bookmark</guimenuitem></menuchoice>.
+<para>To save a connection, right-click it in the connection list and check
+<guimenuitem>Favorite</guimenuitem>. When the tab bar is shown, you can also right-click
+the connection's tab and choose <guimenuitem>Add Bookmark</guimenuitem>.
 Open it again from the <guimenu>Bookmarks</guimenu> menu or the connection list.</para>
 
 <para>
@@ -584,13 +583,13 @@ plugin opens its default settings.</para></listitem></varlistentry>
 
 <para>
 <screenshot>
-<screeninfo>&krdc; preferences - <guilabel>VNC</guilabel> tab</screeninfo>
+<screeninfo>&krdc; preferences - <guilabel>VNC</guilabel> display tab</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="vnc_preferences.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
-	    <phrase>&krdc; preferences - <guilabel>VNC</guilabel> profiles tab</phrase>
+	    <phrase>&krdc; preferences - <guilabel>VNC</guilabel> display tab</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -630,17 +629,17 @@ changes take effect after reconnecting.</para>
 <para>The RDP configuration dialog contains the following tabs. Changes to
 connection settings may take effect only after reconnecting.</para>
 
-<para><emphasis role="bold">General</emphasis></para>
+<para><emphasis role="bold">Display and Local Resources</emphasis></para>
 
 <para>
 <screenshot>
-<screeninfo>&krdc; RDP preferences - General tab</screeninfo>
+<screeninfo>&krdc; RDP preferences - Display tab</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="rdp_preferences_general.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
-	    <phrase>&krdc; preferences - <guilabel>RDP</guilabel> general tab</phrase>
+	    <phrase>&krdc; preferences - <guilabel>RDP</guilabel> display tab</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -799,13 +798,13 @@ Users accounts, uncheck <guilabel>NTLM</guilabel>.</para>
 
 <para>
 <screenshot>
-<screeninfo>&krdc; preferences - <guilabel>SPICE</guilabel> tab</screeninfo>
+<screeninfo>&krdc; preferences - <guilabel>SPICE</guilabel> display tab</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="spice_preferences.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
-	    <phrase>&krdc; preferences - <guilabel>SPICE</guilabel> profiles tab</phrase>
+	    <phrase>&krdc; preferences - <guilabel>SPICE</guilabel> display tab</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -846,13 +845,13 @@ options.</para>
 
 <para>
 <screenshot>
-<screeninfo>&krdc; preferences - <guilabel>SSH</guilabel> tab</screeninfo>
+<screeninfo>&krdc; preferences - SSH tunnel settings</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="sshtunnel_preferences.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
-	    <phrase>&krdc; preferences - <guilabel>SSH</guilabel> tab</phrase>
+	    <phrase>&krdc; preferences - SSH tunnel settings</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
