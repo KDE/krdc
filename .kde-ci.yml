@@ -26,7 +26,12 @@ Options:
  run-clang-tidy: true
  require-clang-tidy-clean: false
  run-cppcheck: true
- cppcheck-arguments: '--enable=warning,style,performance'
+ cppcheck-arguments: >-
+   --enable=warning,style,performance
+   --suppress=constParameterCallback
+   --suppress=returnByReference
+   --suppress=shadowFunction
+   --suppress=useStlAlgorithm
  cppcheck-ignore-files: ['.agents/']
  require-cppcheck-clean: false
  report-compiler-warnings: false
