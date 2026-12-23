@@ -19,6 +19,15 @@ target_compile_definitions(bookmarkstoretest PRIVATE TRANSLATION_DOMAIN="krdc")
 target_link_libraries(bookmarkstoretest KF6::Bookmarks)
 ecm_qt_declare_logging_category(bookmarkstoretest HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
 
+if(TARGET krdc_testplugin)
+    krdc_add_test(hostsettingseditortest ../bookmarkstore.cpp ../hostsettingseditor.cpp ../protocolplugins.cpp)
+    # Loaded from a copy, so the test uses this build's plugin and not an installed one.
+    target_compile_definitions(hostsettingseditortest PRIVATE TRANSLATION_DOMAIN="krdc" TEST_PLUGIN_FILE="$<TARGET_FILE:krdc_testplugin>")
+    target_link_libraries(hostsettingseditortest KF6::Bookmarks KF6::CoreAddons KF6::WidgetsAddons)
+    add_dependencies(hostsettingseditortest krdc_testplugin)
+    ecm_qt_declare_logging_category(hostsettingseditortest HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
+endif()
+
 # Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteView's echo/loop checks rely on.
 find_program(XVFB_RUN xvfb-run)
 find_program(XAUTH xauth)
