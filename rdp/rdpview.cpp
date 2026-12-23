@@ -10,582 +10,138 @@
 #include "rdpview.h"
 
 #include "krdc_debug.h"
+#include "rdpconnection.h"
 #include "rdpcursor.h"
-#include "rdperror.h"
+#include "rdpmonitorview.h"
 
 #include <algorithm>
 
 #include <KLocalizedString>
 #include <KMessageDialog>
 #include <KNotification>
-#include <KPasswordDialog>
-#include <KShell>
-#include <KWindowSystem>
 
 #include <QApplication>
-#include <QChar>
 #include <QDialogButtonBox>
-#include <QDir>
 #include <QEvent>
-#include <QInputDialog>
-#include <QKeyEvent>
 #include <QLabel>
-#include <QMouseEvent>
 #include <QPainter>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QScreen>
-#include <QSet>
 #include <QTimer>
-#include <QUrlQuery>
 #include <QVBoxLayout>
-#include <QWindow>
 
-#ifdef HAVE_KSCREEN
-#include <KScreen/Config>
-#include <KScreen/GetConfigOperation>
-#include <KScreen/Output>
-#endif
-
-#include "rdpmonitorview.h"
-
-static QUrl urlWithLogin(QUrl url, const QString &user, const QString &domain)
+RdpView::RdpView(RdpConnection *connection, QWidget *parent)
+    : RemoteView(connection, parent)
+    , m_rdpConnection(connection)
 {
-    if (user.isEmpty()) {
-        url.setUserName(QString()); // Not an empty one, which leaves an '@' in the URL
-    } else if (user != url.userName()) { // The same name could get another encoding
-        url.setUserName(user);
-    }
-    QUrlQuery query(url);
-    const bool hasDomainItem = query.hasQueryItem(QStringLiteral("domain"));
-    query.removeQueryItem(QStringLiteral("domain"));
-    if (!domain.isEmpty()) {
-        query.addQueryItem(QStringLiteral("domain"), domain);
-    } else if (hasDomainItem) {
-        // Keep an empty domain= query item: the presence of the query is what
-        // disables the legacy DOMAIN\user username splitting when this URL is
-        // reloaded from a bookmark.
-        query.addQueryItem(QStringLiteral("domain"), QStringLiteral(""));
-    }
-    url.setQuery(query);
-    return url;
-}
-
-RdpView::RdpView(QWidget *parent, const QUrl &url, KConfigGroup configGroup, const QString &user, const QString &domain, const QString &password)
-    : RemoteView(parent)
-    , m_user(user)
-    , m_domain(domain)
-    , m_password(password)
-{
-    m_url = url;
-    m_host = url.host();
-    m_port = url.port();
-
-    if (m_user.isEmpty() && !m_url.userName().isEmpty()) {
-        m_user = m_url.userName();
-    }
-
-    if (m_domain.isEmpty()) {
-        if (m_url.hasQuery()) {
-            QUrlQuery query(m_url);
-            QString queryDomain = query.queryItemValue(QStringLiteral("domain"));
-            if (!queryDomain.isEmpty()) {
-                m_domain = queryDomain;
-            }
-        } else {
-            // convert legacy DOMAIN\\user@host URLs
-            QStringList splitted = m_user.split(QChar::fromLatin1('\\'));
-            if (splitted.size() == 2) {
-                m_domain = splitted[0];
-                m_user = splitted[1];
-            }
-        }
-    }
-
-    if (m_password.isEmpty() && !m_url.password().isEmpty()) {
-        m_password = m_url.password();
-    }
-
-    if (m_port <= 0) {
-        m_port = TCP_PORT_RDP;
-    }
-
-    m_hostSettings = std::make_unique<RdpHostSettings>(configGroup);
+    connect(connection, &RdpConnection::sessionStarted, this, &RdpView::handleSessionStarted);
+    connect(connection, &RdpConnection::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
+    connect(connection, &RdpConnection::certificateConfirmationRequested, this, &RdpView::confirmCertificate);
+    connect(connection, &RdpConnection::gatewayConsentRequested, this, &RdpView::askForGatewayConsent);
+    connect(connection, &RdpConnection::gatewayMessageReceived, this, &RdpView::showGatewayMessage);
+    connect(connection, &RdpConnection::quitting, this, &RdpView::destroyMonitorWindows);
 }
 
 RdpView::~RdpView()
 {
-    startQuitting();
+    destroyMonitorWindows();
 }
 
-QSize RdpView::framebufferSize()
+QRect RdpView::remoteRect() const
 {
-    if (m_session) {
-        return m_session->size();
+    return m_fullscreenMonitorRect.isEmpty() ? QRect(QPoint(0, 0), m_rdpConnection->framebufferSize()) : m_fullscreenMonitorRect;
+}
+
+void RdpView::handleSessionStarted()
+{
+    // Lets Qt compose dead keys, see inputMethodEvent()
+    setAttribute(Qt::WA_InputMethodEnabled, m_rdpConnection->sendsText());
+    setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
+
+    if (m_rdpConnection->hostSettings()->resolution() != RdpHostSettings::Resolution::AllScreens) {
+        return;
     }
 
-    return QSize{};
+    m_primaryScreen = nullptr;
+    const auto screens = QGuiApplication::screens();
+    const auto monitors = m_rdpConnection->monitors();
+    for (const auto &monitor : monitors) {
+        if (monitor.primary && monitor.id >= 0 && monitor.id < screens.size()) {
+            m_primaryScreen = screens.at(monitor.id);
+            break;
+        }
+    }
+    Q_EMIT fullScreenRequested(m_primaryScreen);
+
+    // The main window may already have entered full screen while
+    // the connection was being established. In that case the
+    // monitor geometry was not available to switchFullscreen().
+    if (window()->isFullScreen() && m_fullscreenMonitorRect.isEmpty()) {
+        switchFullscreen(true);
+    }
+}
+
+void RdpView::handleFramebufferResized()
+{
+    resize(sizeHint());
+    qCDebug(KRDC) << "freerdp resized rdp view" << sizeHint();
+    if (m_rdpConnection->hostSettings()->resolution() != RdpHostSettings::Resolution::MatchWindow
+        && m_rdpConnection->hostSettings()->resolution() != RdpHostSettings::Resolution::FixedWindow) {
+        Q_EMIT framebufferSizeChanged(width(), height());
+    }
 }
 
 void RdpView::scaleResize(int w, int h)
 {
-    RemoteView::scaleResize(w, h);
-
     // handle window resizes
     resize(sizeHint());
 
-    if (m_session) {
-        // Zoom only changes the displayed size, the resolution follows the window
-        m_session->sendResizeEvent(QSize(w, h) * m_session->outputScale());
-    }
+    // Zoom only changes the displayed size, the resolution follows the window
+    m_rdpConnection->requestResize(QSize(w, h) * m_rdpConnection->outputScale());
 }
 
 QSize RdpView::sizeHint() const
 {
-    if (!m_session) {
+    const QSize remoteSize = remoteRect().size();
+    if (remoteSize.isEmpty()) {
         return QSize{};
     }
 
-    const QSize remoteSize = m_fullscreenMonitorRect.isEmpty() ? m_session->size() : m_fullscreenMonitorRect.size();
-
     // when parent is resized and scaling is enabled, resize the view, preserving aspect ratio
-    if (m_hostSettings->scaleToSize() && parentWidget()) {
+    if (scaling() && parentWidget()) {
         return remoteSize.scaled(parentWidget()->size(), Qt::KeepAspectRatio);
     }
 
-    return remoteSize * (m_zoom / m_session->outputScale());
-}
-
-void RdpView::startQuittingConnection()
-{
-    if (m_quitting) {
-        return; // ignore repeated triggers
-    }
-
-    qCDebug(KRDC) << "Stopping RDP session";
-    m_quitting = true;
-
-    if (m_prompt) {
-        m_prompt->close();
-    }
-
-    unpressModifiers();
-
-    destroyMonitorWindows();
-
-    if (m_session) {
-        if (m_session->state() == RdpSession::State::Running) {
-            m_session->stop();
-        } else {
-            RdpSession::stopInBackground(m_session);
-        }
-    }
-
-    qCDebug(KRDC) << "RDP session stopped";
-    Q_EMIT disconnected();
-    setStatus(Disconnected);
-}
-
-bool RdpView::isQuitting() const
-{
-    return m_quitting;
-}
-
-// Hosts whose saved gateway login the gateway refused, so that connecting again asks for a new one
-// instead of repeating it, which could lock the account.
-static QSet<QString> s_refusedGatewayLogins;
-
-bool RdpView::startConnection()
-{
-    // The last reference can be released by the background stop task.
-    m_session = std::shared_ptr<RdpSession>(new RdpSession(this), [](RdpSession *session) {
-        session->deleteLater();
-    });
-    m_session->setHostSettings(m_hostSettings.get());
-    updateClipboardExchange();
-    m_session->setHost(m_host);
-    m_session->setPort(m_port);
-    m_session->setUser(m_user);
-    m_session->setDomain(m_domain);
-
-    m_session->setSize(initialSize());
-
-    connect(m_session.get(), &RdpSession::sizeChanged, this, [this]() {
-        resize(sizeHint());
-        qCDebug(KRDC) << "freerdp resized rdp view" << sizeHint();
-        if (m_hostSettings->resolution() != RdpHostSettings::Resolution::MatchWindow
-            && m_hostSettings->resolution() != RdpHostSettings::Resolution::FixedWindow) {
-            Q_EMIT framebufferSizeChanged(width(), height());
-        }
-    });
-    connect(m_session.get(), &RdpSession::rectangleUpdated, this, &RdpView::onRectangleUpdated);
-    connect(m_session.get(), &RdpSession::stateChanged, this, [this]() {
-        if (m_quitting) {
-            return;
-        }
-
-        switch (m_session->state()) {
-        case RdpSession::State::Starting:
-            // Starts before connecting, so it is no evidence of reaching the server.
-            break;
-        case RdpSession::State::Connected:
-            setStatus(Preparing);
-            break;
-        case RdpSession::State::Running:
-            if (m_savePassword) {
-                m_savePassword = false;
-                saveWalletPasswordForKey(passwordKey(), m_password);
-            }
-            if (m_hostSettings->resolution() == RdpHostSettings::Resolution::AllScreens) {
-                QScreen *primaryScreen = nullptr;
-                const auto screens = QGuiApplication::screens();
-                for (const auto &monitor : m_session->monitors()) {
-                    if (monitor.primary && monitor.id >= 0 && monitor.id < screens.size()) {
-                        primaryScreen = screens.at(monitor.id);
-                        break;
-                    }
-                }
-                m_primaryScreen = primaryScreen;
-                Q_EMIT fullScreenRequested(primaryScreen);
-
-                // The main window may already have entered full screen while
-                // the connection was being established. In that case the
-                // monitor geometry was not available to switchFullscreen().
-                if (window()->isFullScreen() && m_fullscreenMonitorRect.isEmpty()) {
-                    switchFullscreen(true);
-                }
-            }
-            s_refusedGatewayLogins.remove(gatewayPasswordKey());
-            if (m_saveGatewayPassword) {
-                m_saveGatewayPassword = false;
-                m_hostSettings->setGatewayUsername(m_enteredGatewayLogin.user);
-                m_hostSettings->setGatewayDomain(m_enteredGatewayLogin.domain);
-                const QString key = gatewayPasswordKey();
-                const QString previousPassword = m_hostSettings->gatewayPassword();
-                saveWalletPasswordForKey(key, m_enteredGatewayLogin.password, [this, key, previousPassword]() {
-                    if (m_quitting || m_session->state() != RdpSession::State::Running) {
-                        return;
-                    }
-                    // Preserve any settings edited while the write was pending.
-                    if (gatewayPasswordKey() == key && m_hostSettings->gatewayPassword() == previousPassword) {
-                        m_hostSettings->setGatewayPassword(QString());
-                    }
-                });
-            }
-            m_enteredGatewayLogin = {};
-            setStatus(Connected);
-            break;
-        case RdpSession::State::Closed:
-            m_savePassword = false;
-            m_saveGatewayPassword = false;
-            m_enteredGatewayLogin = {};
-            if (m_retryLogin) {
-                m_retryLogin = false;
-                askForLogin(true);
-                break;
-            }
-            Q_EMIT disconnected();
-            setStatus(Disconnected);
-            break;
-        default:
-            break;
-        }
-    });
-    connect(m_session.get(), &RdpSession::errorMessage, this, &RdpView::handleError);
-    connect(m_session.get(), &RdpSession::onLogonError, this, &RdpView::onLogonError);
-    connect(m_session.get(), &RdpSession::onAuthRequested, this, &RdpView::onAuthRequested);
-    connect(m_session.get(), &RdpSession::onGatewayAuthRequested, this, &RdpView::onGatewayAuthRequested);
-    connect(m_session.get(), &RdpSession::onVerifyCertificate, this, &RdpView::onVerifyCertificate);
-    connect(m_session.get(), &RdpSession::onVerifyChangedCertificate, this, &RdpView::onVerifyChangedCertificate);
-    connect(m_session.get(), &RdpSession::onGatewayConsentRequested, this, &RdpView::onGatewayConsentRequested);
-    connect(m_session.get(), &RdpSession::gatewayMessageReceived, this, &RdpView::onGatewayMessageReceived);
-
-    connect(m_session.get(), &RdpSession::cursorChanged, this, &RdpView::setRemoteCursor);
-    connect(m_session.get(), &RdpSession::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
-
-    setStatus(RdpView::Connecting);
-    readLoginPassword();
-    return true;
-}
-
-void RdpView::readLoginPassword()
-{
-    m_passwordFromWallet = false;
-    if (!m_password.isEmpty()) {
-        m_session->setPassword(m_password);
-        readOutputScaleFactors();
-        return;
-    }
-    readWalletPasswordForKey(passwordKey(), [this](const QString &password) {
-        m_passwordFromWallet = !password.isEmpty();
-        m_session->setPassword(password);
-        readOutputScaleFactors();
-    });
-}
-
-void RdpView::readOutputScaleFactors()
-{
-#ifdef HAVE_KSCREEN
-    // Deletes itself when finished
-    auto *operation = new KScreen::GetConfigOperation(KScreen::ConfigOperation::NoEDID);
-    connect(operation, &KScreen::ConfigOperation::finished, this, [this, operation]() {
-        if (m_quitting) {
-            return;
-        }
-
-        QHash<QString, qreal> scaleFactors;
-        if (operation->hasError()) {
-            qCWarning(KRDC) << "Unable to read output scale factors from KScreen:" << operation->errorString();
-        } else if (const auto config = operation->config()) {
-            for (const auto &output : config->outputs()) {
-                if (output && output->isConnected() && output->isEnabled()) {
-                    scaleFactors.insert(output->name(), output->scale());
-                }
-            }
-        }
-        m_session->setOutputScaleFactors(scaleFactors);
-        readGatewayPassword();
-    });
-#else
-    readGatewayPassword();
-#endif
-}
-
-// Read last, as the gateway can change in the host settings during a read.
-void RdpView::readGatewayPassword()
-{
-    if (!m_hostSettings->useGateway() || !passwordStorageEnabled()) {
-        startSession();
-        return;
-    }
-    if (const QString password = m_hostSettings->gatewayPassword(); !password.isEmpty()) {
-        m_session->setSavedGatewayPassword(password);
-        startSession();
-        return;
-    }
-    const QString key = gatewayPasswordKey();
-    readWalletPasswordForKey(key, [this, key](const QString &password) {
-        // Don't send it to another gateway.
-        if (gatewayPasswordKey() == key) {
-            m_session->setSavedGatewayPassword(password);
-        }
-        startSession();
-    });
-}
-
-void RdpView::startSession()
-{
-    if (m_hostSettings->useGateway() && RdpHostSettings::parseServerAddress(m_hostSettings->gatewayServer()).isEmpty()) {
-        refuseServerAddress(i18nc("@label %1 is a server address", "The gateway address “%1” is not valid.", m_hostSettings->gatewayServer()));
-        return;
-    }
-    if (m_hostSettings->useProxy() && RdpHostSettings::parseServerAddress(m_hostSettings->proxyHost()).isEmpty()) {
-        refuseServerAddress(i18nc("@label %1 is a server address", "The proxy address “%1” is not valid.", m_hostSettings->proxyHost()));
-        return;
-    }
-
-    // Another tab's login may have been refused during a read.
-    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(gatewayPasswordKey()));
-    if (!m_session->start()) {
-        Q_EMIT disconnected();
-        return;
-    }
-
-    // Lets Qt compose dead keys, see inputMethodEvent()
-    setAttribute(Qt::WA_InputMethodEnabled, m_session->sendsText());
-    setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
-}
-
-// Connecting without the gateway or proxy would send the login somewhere the user did not ask for.
-void RdpView::refuseServerAddress(const QString &message)
-{
-    ConnectionError report = ConnectionError::create(ConnectionError::Stage::Network, message);
-    report.title = i18nc("@title connection error", "Invalid address");
-    report.steps = {i18nc("@info", "Correct the address in the host settings.")};
-    report.actions = ConnectionError::EditSettings;
-    report.transient = false;
-    reportError(report);
-    Q_EMIT disconnected();
-}
-
-void RdpView::cancelConnection()
-{
-    setCanceledByUser();
-    startQuitting();
-}
-
-void RdpView::onAuthRequested()
-{
-    if (m_quitting) {
-        return;
-    }
-
-    askForLogin();
-}
-
-void RdpView::askForLogin(bool savedPasswordRejected)
-{
-    m_savePassword = false;
-    setStatus(Authenticating);
-
-    auto *dialog = new KPasswordDialog(this,
-                                       KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
-                                           | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    m_prompt = dialog;
-    initializePasswordDialog(*dialog);
-    // Without its own user name, the gateway uses this login too.
-    const bool sharedWithGateway = m_hostSettings->useGateway() && m_hostSettings->gatewayUsername().isEmpty();
-    dialog->setPrompt(sharedWithGateway ? i18nc("@label", "Access to the gateway and this system requires a username and password.")
-                                        : i18nc("@label", "Access to this system requires a username and password."));
-    dialog->setUsername(m_user);
-    dialog->setDomain(m_domain);
-    dialog->setPassword(m_password);
-    if (savedPasswordRejected) {
-        dialog->setKeepPassword(true);
-        dialog->showErrorMessage(i18nc("@info", "The saved password was not accepted."), KPasswordDialog::PasswordError);
-    }
-
-    connect(dialog, &QDialog::finished, this, [this, dialog, savedPasswordRejected](int result) {
-        if (m_quitting) {
-            return;
-        }
-        if (result != QDialog::Accepted) {
-            if (savedPasswordRejected) {
-                reportError(m_retryLoginError);
-                Q_EMIT disconnected();
-                setStatus(Disconnected);
-            } else {
-                cancelConnection();
-            }
-            return;
-        }
-
-        m_user = dialog->username();
-        m_domain = dialog->domain();
-        m_password = dialog->password();
-
-        // update m_url so it gets saved correctly
-        m_url = urlWithLogin(m_url, m_user, m_domain);
-
-        m_savePassword = acceptPasswordDialog(*dialog);
-
-        if (savedPasswordRejected) {
-            RdpSession::stopInBackground(m_session);
-            startConnection();
-        } else {
-            m_session->provideLogin({m_user, m_domain, m_password});
-        }
-    });
-    dialog->open();
-}
-
-// rdp://DOMAIN\user@host and rdp://user@host?domain=DOMAIN share one saved password.
-QString RdpView::passwordKey() const
-{
-    // Passwords are saved under the encoding of setUserName(), however the address was entered
-    return urlWithLogin(m_url.adjusted(QUrl::RemoveUserInfo), m_user, m_domain).toDisplayString(QUrl::StripTrailingSlash);
-}
-
-QString RdpView::gatewayPasswordKey() const
-{
-    return QStringLiteral("GATEWAY") + passwordKey() + QLatin1Char('/') + m_hostSettings->gatewayServer();
-}
-
-void RdpView::onGatewayAuthRequested(const QString &user, const QString &domain)
-{
-    if (m_quitting) {
-        return;
-    }
-
-    m_saveGatewayPassword = false;
-    m_enteredGatewayLogin = {};
-    setStatus(Authenticating);
-
-    auto *dialog = new KPasswordDialog(this,
-                                       KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowDomainLine
-                                           | (passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags));
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    m_prompt = dialog;
-    initializePasswordDialog(*dialog);
-    dialog->setPrompt(i18nc("@label %1 is a server address", "Access to the gateway %1 requires a username and password.", m_hostSettings->gatewayServer()));
-    dialog->setUsername(user);
-    dialog->setDomain(domain);
-
-    connect(dialog, &QDialog::finished, this, [this, dialog](int result) {
-        if (m_quitting) {
-            return;
-        }
-        if (result != QDialog::Accepted) {
-            cancelConnection();
-            return;
-        }
-
-        m_saveGatewayPassword = acceptPasswordDialog(*dialog);
-        m_enteredGatewayLogin = {dialog->username(), dialog->domain(), dialog->password()};
-        m_session->provideLogin(m_enteredGatewayLogin);
-    });
-    dialog->open();
-}
-
-void RdpView::onVerifyCertificate(const QString &certificate, bool gateway)
-{
-    confirmCertificate(i18nc("@title:dialog", "Verify Certificate"),
-                       gateway ? i18nc("@label", "The certificate for this gateway is unknown. Do you wish to continue?")
-                               : i18nc("@label", "The certificate for this system is unknown. Do you wish to continue?"),
-                       certificate);
-}
-
-void RdpView::onVerifyChangedCertificate(const QString &oldCertificate, const QString &newCertificate, bool gateway)
-{
-    confirmCertificate(i18nc("@title:dialog", "Certificate has Changed"),
-                       gateway ? i18nc("@label", "The certificate for this gateway has changed. Do you wish to continue?")
-                               : i18nc("@label", "The certificate for this system has changed. Do you wish to continue?"),
-                       i18nc("@label", "Previous certificate:\n%1\nNew Certificate:\n%2", oldCertificate, newCertificate));
+    return remoteSize * (zoomFactor() / m_rdpConnection->outputScale());
 }
 
 void RdpView::confirmCertificate(const QString &title, const QString &question, const QString &details)
 {
-    if (m_quitting) {
-        return;
-    }
-
     auto *dialog = new KMessageDialog(KMessageDialog::WarningContinueCancel, question, this);
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    m_prompt = dialog;
     dialog->setCaption(title);
     dialog->setIcon(QIcon::fromTheme(QStringLiteral("view-certficate")));
     dialog->setDetails(details);
     dialog->setDontAskAgainText(i18nc("@label", "Remember this certificate"));
     dialog->setButtons(KStandardGuiItem::cont(), KGuiItem(), KStandardGuiItem::cancel());
 
-    connect(dialog, &QDialog::finished, this, [this, dialog](int result) {
-        if (m_quitting) {
-            return;
+    openPrompt(dialog, [this, dialog](int result) {
+        if (result == KMessageDialog::PrimaryAction) {
+            m_rdpConnection->acceptCertificate(dialog->isDontAskAgainChecked());
+        } else {
+            m_rdpConnection->cancel();
         }
-        if (result != KMessageDialog::PrimaryAction) {
-            cancelConnection();
-            return;
-        }
-        m_session->provideCertificateResult(dialog->isDontAskAgainChecked() ? RdpSession::CertificateResult::AcceptPermanently
-                                                                            : RdpSession::CertificateResult::AcceptTemporarily);
     });
-    dialog->open();
 }
 
-void RdpView::onGatewayConsentRequested(const QString &message)
+void RdpView::askForGatewayConsent(const QString &message)
 {
-    if (m_quitting) {
-        return;
-    }
-
     auto *dialog = new QDialog(this);
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    m_prompt = dialog;
     dialog->setWindowTitle(i18nc("@title:window", "Message From Gateway"));
 
-    auto *heading = new QLabel(
-        i18nc("@label %1 is a server address", "To connect through the gateway %1, you have to accept this message:", m_hostSettings->gatewayServer()));
+    auto *heading = new QLabel(i18nc("@label %1 is a server address",
+                                     "To connect through the gateway %1, you have to accept this message:",
+                                     m_rdpConnection->hostSettings()->gatewayServer()));
     heading->setTextFormat(Qt::PlainText);
     heading->setWordWrap(true);
     auto *text = new QPlainTextEdit(message);
@@ -603,20 +159,16 @@ void RdpView::onGatewayConsentRequested(const QString &message)
     layout->addWidget(buttons);
     dialog->resize(text->fontMetrics().averageCharWidth() * 80, dialog->sizeHint().height());
 
-    connect(dialog, &QDialog::finished, this, [this](int result) {
-        if (m_quitting) {
-            return;
+    openPrompt(dialog, [this](int result) {
+        if (result == QDialog::Accepted) {
+            m_rdpConnection->acceptGatewayConsent();
+        } else {
+            m_rdpConnection->cancel();
         }
-        if (result != QDialog::Accepted) {
-            cancelConnection();
-            return;
-        }
-        m_session->acceptGatewayConsent();
     });
-    dialog->open();
 }
 
-void RdpView::onGatewayMessageReceived(const QString &message)
+void RdpView::showGatewayMessage(const QString &message)
 {
     const QString text = message.toHtmlEscaped(); // Notifications can have markup
     if (m_gatewayNotification) {
@@ -624,105 +176,22 @@ void RdpView::onGatewayMessageReceived(const QString &message)
         m_gatewayNotification->setText(text);
         return;
     }
-    m_gatewayNotification = KNotification::event(QStringLiteral("gatewayMessage"),
-                                                 i18nc("@title %1 is a server address", "Message from gateway %1", m_hostSettings->gatewayServer()),
-                                                 text,
-                                                 QStringLiteral("krdc"),
-                                                 KNotification::CloseOnTimeout,
-                                                 QStringLiteral("krdc"));
-}
-
-void RdpView::handleError(const unsigned int error)
-{
-    switch (error) {
-    case FREERDP_ERROR_SUCCESS:
-    case FREERDP_ERROR_CONNECT_CANCELLED: // by the user
-        return;
-    case FREERDP_ERROR_LOGOFF_BY_USER:
-        // The user signed out in the remote session: close quietly, as when disconnecting here.
-        setCanceledByUser();
-        return;
-    default:
-        break;
-    }
-
-    const ConnectionError report = RdpError::describe(error, stageForCurrentStatus(), m_user, m_host, *m_hostSettings);
-
-    if (m_passwordFromWallet && RdpError::isLoginRejected(error)) {
-        m_passwordFromWallet = false;
-        deleteWalletPasswordForKey(passwordKey());
-        // Ask for the new password once the session has closed.
-        m_retryLogin = true;
-        m_retryLoginError = report;
-        return;
-    }
-
-    if (RdpError::isAccountRefused(error) && m_hostSettings->useGateway() && !m_hostSettings->gatewayUsername().isEmpty()) {
-        s_refusedGatewayLogins.insert(gatewayPasswordKey());
-    }
-
-    reportError(report);
-}
-
-void RdpView::onLogonError(const QString &error)
-{
-    ConnectionError report =
-        ConnectionError::create(ConnectionError::Stage::Authentication, i18nc("@label", "The remote computer reported a problem while logging in."), error);
-    report.steps.prepend(i18nc("@info", "Check that this user may log in to the remote computer, and that the session is not busy."));
-    report.fatal = false;
-    reportError(report);
-}
-
-HostSettings *RdpView::hostSettings()
-{
-    return m_hostSettings.get();
+    m_gatewayNotification =
+        KNotification::event(QStringLiteral("gatewayMessage"),
+                             i18nc("@title %1 is a server address", "Message from gateway %1", m_rdpConnection->hostSettings()->gatewayServer()),
+                             text,
+                             QStringLiteral("krdc"),
+                             KNotification::CloseOnTimeout,
+                             QStringLiteral("krdc"));
 }
 
 QPixmap RdpView::takeScreenshot()
 {
-    if (m_session && !m_session->videoBuffer()->isNull()) {
-        return QPixmap::fromImage(*m_session->videoBuffer());
-    }
-    return QPixmap{};
-}
-
-bool RdpView::supportsScaling() const
-{
-    return true;
-}
-
-bool RdpView::supportsLocalCursor() const
-{
-    return true;
-}
-
-bool RdpView::supportsViewOnly() const
-{
-    return true;
-}
-
-bool RdpView::supportsClipboardSharing() const
-{
-    return true;
-}
-
-void RdpView::setViewOnly(bool viewOnly)
-{
-    RemoteView::setViewOnly(viewOnly);
-    updateClipboardExchange();
-}
-
-void RdpView::updateConfiguration()
-{
-    RemoteView::updateConfiguration();
-    updateClipboardExchange();
-}
-
-void RdpView::updateClipboardExchange()
-{
-    if (m_session) {
-        m_session->setClipboardExchangeAllowed(m_hostSettings->clipboardSharing() && !m_viewOnly);
-    }
+    QPixmap screenshot;
+    m_rdpConnection->withFramebuffer([&screenshot](const QImage &framebuffer) {
+        screenshot = QPixmap::fromImage(framebuffer);
+    });
+    return screenshot;
 }
 
 void RdpView::showLocalCursor(LocalCursorState state)
@@ -748,12 +217,12 @@ void RdpView::showLocalCursor(LocalCursorState state)
     update(paintedBefore | remoteCursorRect().toAlignedRect());
 }
 
-void RdpView::setRemoteCursor(const QCursor cursor)
+void RdpView::setRemoteCursor(const QCursor &cursor)
 {
     const QRect paintedBefore = remoteCursorRect().toAlignedRect();
 
     m_remoteCursor = cursor;
-    if (m_localCursorState != CursorOn) {
+    if (localCursorState() != CursorOn) {
         updateRemoteCursor();
         update(paintedBefore | remoteCursorRect().toAlignedRect());
     }
@@ -772,7 +241,7 @@ void RdpView::setRemoteCursorPosition(QPoint position)
     m_remoteCursorPosition = position;
     updateMonitorViewCursors();
 
-    if (m_localCursorState != CursorOn) {
+    if (localCursorState() != CursorOn) {
         if (firstPosition) {
             // The cursor is painted until the pointer is next used here, the
             // local one makes way.
@@ -788,17 +257,12 @@ void RdpView::updateRemoteCursor()
     // When the server has moved its cursor and told where it is, the cursor is
     // painted there, see paintEvent(). Otherwise, and for a cursor that is no
     // image, the local cursor has the remote cursor's shape.
-    if (m_remoteCursorPosition && m_localCursorState != CursorOn && !m_remoteCursor.pixmap().isNull()) {
+    if (m_remoteCursorPosition && localCursorState() != CursorOn && !m_remoteCursor.pixmap().isNull()) {
         setCursor(Qt::BlankCursor);
         return;
     }
 
-    if (!m_session) {
-        setCursor(m_remoteCursor);
-        return;
-    }
-
-    const QSize remoteSize = m_fullscreenMonitorRect.isEmpty() ? m_session->size() : m_fullscreenMonitorRect.size();
+    const QSize remoteSize = remoteRect().size();
     if (remoteSize.isEmpty()) {
         setCursor(m_remoteCursor);
         return;
@@ -811,51 +275,35 @@ void RdpView::updateRemoteCursor()
 
 QRectF RdpView::remoteCursorRect() const
 {
-    if (m_localCursorState == CursorOn || !m_remoteCursorPosition || !m_session) {
+    if (localCursorState() == CursorOn || !m_remoteCursorPosition) {
         return {};
     }
 
-    // The view shows the whole desktop, or the primary monitor's part of it
-    // when each monitor has a window of its own.
-    const QRect remoteRect = m_fullscreenMonitorRect.isEmpty() ? QRect(QPoint(0, 0), m_session->size()) : m_fullscreenMonitorRect;
-    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, remoteRect, size());
+    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, remoteRect(), size());
 }
 
 bool RdpView::scaling() const
 {
-    return m_hostSettings->scaleToSize();
+    return m_rdpConnection->hostSettings()->scaleToSize();
 }
 
 void RdpView::enableScaling(bool scale)
 {
-    m_hostSettings->setScaleToSize(scale);
+    m_rdpConnection->hostSettings()->setScaleToSize(scale);
     qCDebug(KRDC) << "Scaling changed" << scale;
     resize(sizeHint());
     update();
 }
 
-bool RdpView::typeCharacter(char32_t character)
-{
-    // Unicode input works on any layout, if the server supports it. Enter and Tab are keys, not text.
-    if (m_session && character != U'\n' && character != U'\t' && QChar::isPrint(character) && m_session->sendUnicodeCharacter(character)) {
-        return true;
-    }
-    return RemoteView::typeCharacter(character);
-}
-
 qreal RdpView::currentZoom() const
 {
-    if (!m_session) {
-        return RemoteView::currentZoom();
-    }
-
-    const QSize remoteSize = m_fullscreenMonitorRect.isEmpty() ? m_session->size() : m_fullscreenMonitorRect.size();
-    return remoteSize.isEmpty() ? 1.0 : width() * m_session->outputScale() / remoteSize.width();
+    const QSize remoteSize = remoteRect().size();
+    return remoteSize.isEmpty() ? 1.0 : width() * m_rdpConnection->outputScale() / remoteSize.width();
 }
 
 void RdpView::switchFullscreen(bool on)
 {
-    if (m_hostSettings->resolution() != RdpHostSettings::Resolution::AllScreens) {
+    if (m_rdpConnection->hostSettings()->resolution() != RdpHostSettings::Resolution::AllScreens) {
         RemoteView::switchFullscreen(on);
         return;
     }
@@ -888,7 +336,7 @@ void RdpView::setFullscreenMinimized(bool minimized)
     // WindowStateChange for every monitor and those events must not trigger
     // another group restore.
     m_monitorWindowsMinimized = minimized;
-    if (!minimized && m_hostSettings->resolution() == RdpHostSettings::Resolution::AllScreens) {
+    if (!minimized && m_rdpConnection->hostSettings()->resolution() == RdpHostSettings::Resolution::AllScreens) {
         Q_EMIT fullScreenRequested(m_primaryScreen);
     }
     for (QWidget *window : std::as_const(m_monitorWindows)) {
@@ -900,167 +348,54 @@ void RdpView::setFullscreenMinimized(bool minimized)
     }
 }
 
-QSize RdpView::initialSize()
-{
-    switch (m_hostSettings->resolution()) {
-    case RdpHostSettings::Resolution::Small:
-        return QSize{1280, 720};
-    case RdpHostSettings::Resolution::Medium:
-        return QSize{1600, 900};
-    case RdpHostSettings::Resolution::Large:
-        return QSize{1920, 1080};
-    case RdpHostSettings::Resolution::MatchScreen:
-    case RdpHostSettings::Resolution::AllScreens:
-        return window()->windowHandle()->screen()->size();
-    case RdpHostSettings::Resolution::Custom:
-        return QSize{m_hostSettings->width(), m_hostSettings->height()};
-    case RdpHostSettings::Resolution::MatchWindow:
-    case RdpHostSettings::Resolution::FixedWindow:
-    default:
-        return parentWidget()->size() * devicePixelRatio();
-    }
-}
-
 void RdpView::resizeEvent(QResizeEvent *event)
 {
     QWidget::resizeEvent(event);
-    if (m_localCursorState != CursorOn) {
+    if (localCursorState() != CursorOn) {
         updateRemoteCursor();
     }
 }
 
-void RdpView::changeEvent(QEvent *event)
+void RdpView::handleDevicePixelRatioChange()
 {
-    RemoteView::changeEvent(event);
-    if (event->type() == QEvent::DevicePixelRatioChange && m_localCursorState != CursorOn) {
+    if (localCursorState() != CursorOn) {
         updateRemoteCursor();
     }
 }
 
 void RdpView::paintEvent(QPaintEvent *event)
 {
-    if (!m_session || m_session->videoBuffer()->isNull()) {
-        return;
-    }
+    m_rdpConnection->withFramebuffer([this, event](const QImage &framebuffer) {
+        QPainter painter(this);
+        painter.setClipRect(event->rect());
 
-    QPainter painter;
-
-    painter.begin(this);
-    painter.setClipRect(event->rect());
-
-    const auto &image = *m_session->videoBuffer();
-
-    if (!m_fullscreenMonitorRect.isEmpty()) {
-        const QRect sourceRect = m_fullscreenMonitorRect.intersected(image.rect());
-        if (!sourceRect.isEmpty()) {
-            painter.drawImage(rect(), image, sourceRect);
+        if (!m_fullscreenMonitorRect.isEmpty()) {
+            const QRect sourceRect = m_fullscreenMonitorRect.intersected(framebuffer.rect());
+            if (!sourceRect.isEmpty()) {
+                painter.drawImage(rect(), framebuffer, sourceRect);
+            }
+        } else if (scaling() || !qFuzzyCompare(zoomFactor(), 1.0)) {
+            // Scale while drawing, so only the repainted area is processed
+            painter.setRenderHint(QPainter::SmoothPixmapTransform);
+            painter.drawImage(QRectF(rect()), framebuffer, QRectF(framebuffer.rect()));
+        } else {
+            QImage unscaledImage = framebuffer;
+            unscaledImage.setDevicePixelRatio(m_rdpConnection->outputScale());
+            painter.drawImage(QPoint{0, 0}, unscaledImage);
         }
-    } else if (m_hostSettings->scaleToSize() || !qFuzzyCompare(m_zoom, 1.0)) {
-        // Scale while drawing, so only the repainted area is processed
-        painter.setRenderHint(QPainter::SmoothPixmapTransform);
-        painter.drawImage(QRectF(rect()), image, QRectF(image.rect()));
-    } else {
-        auto unscaledImage = image;
-        unscaledImage.setDevicePixelRatio(m_session->outputScale());
-        painter.drawImage(QPoint{0, 0}, unscaledImage);
-    }
 
-    if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
-        const QPixmap pixmap = m_remoteCursor.pixmap();
-        painter.setRenderHint(QPainter::SmoothPixmapTransform);
-        painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
-    }
-
-    painter.end();
-}
-
-void RdpView::handleKeyEvent(QKeyEvent *event)
-{
-    if (!m_session) {
-        return;
-    }
-    if (m_session->sendsText()) {
-        sendKeyAsText(event);
-    } else {
-        m_session->sendEvent(event, this);
-    }
-}
-
-void RdpView::sendKeyAsText(QKeyEvent *event)
-{
-    const quint32 pressed = event->nativeScanCode();
-    quint32 scanCode;
-    if (event->type() == QEvent::KeyPress) {
-        scanCode = sendTextOf(event) ? 0 : usScanCode(event);
-        m_sentScanCodes.insert(pressed, scanCode);
-    } else {
-        scanCode = m_sentScanCodes.contains(pressed) ? m_sentScanCodes.take(pressed) : usScanCode(event);
-    }
-    if (scanCode) {
-        QKeyEvent usEvent(event->type(), event->key(), event->modifiers(), scanCode, event->nativeVirtualKey(), 0, QString(), event->isAutoRepeat());
-        m_session->sendEvent(&usEvent, this);
-    }
-}
-
-bool RdpView::sendTextOf(const QKeyEvent *event)
-{
-    const QList<uint> characters = event->text().toUcs4();
-    // Space also presses buttons, which takes a key
-    if (characters.isEmpty() || characters.first() == U' ' || event->modifiers() & (Qt::ControlModifier | Qt::AltModifier | Qt::MetaModifier)) {
-        return false;
-    }
-    return std::ranges::all_of(characters, [this](uint character) {
-        return QChar::isPrint(character) && m_session->sendUnicodeCharacter(character);
+        if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
+            const QPixmap pixmap = m_remoteCursor.pixmap();
+            painter.setRenderHint(QPainter::SmoothPixmapTransform);
+            painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
+        }
     });
-}
-
-// The server uses the US layout for the keys that are not sent as text, such as in shortcuts.
-quint32 RdpView::usScanCode(const QKeyEvent *event)
-{
-    constexpr quint32 capsLock = 66;
-    const int key = event->key();
-    const quint32 keysym = event->nativeVirtualKey();
-
-    // AltGr and other keys that only choose the character: ISO_Lock to ISO_Last_Group_Lock, Mode_switch
-    const bool levelKey = (keysym >= 0xfe01 && keysym <= 0xfe0f) || (keysym >= 0xfe11 && keysym <= 0xfe13) || keysym == 0xff7e;
-    if (levelKey || key == Qt::Key_Multi_key || (key >= Qt::Key_Dead_Grave && key <= Qt::Key_Dead_Longsolidusoverlay)) {
-        return 0;
-    }
-
-    // Often moved to Caps Lock, by Colemak for example
-    if (event->nativeScanCode() == capsLock) {
-        switch (key) {
-        case Qt::Key_Backspace:
-            return 22;
-        case Qt::Key_Escape:
-            return 9;
-        case Qt::Key_Control:
-            return 37;
-        default:
-            break;
-        }
-    }
-
-    if (key > Qt::Key_Space && key <= Qt::Key_AsciiTilde && !event->modifiers().testFlag(Qt::KeypadModifier)) {
-        const bool shiftHeld = event->modifiers().testFlag(Qt::ShiftModifier);
-        NativeKey usKey;
-        bool shift = false;
-        if (usKeyboardKey(shiftHeld ? key : QChar::toLower(uint(key)), &usKey, &shift) && shift == shiftHeld) {
-            return usKey.scanCode;
-        }
-    }
-    return event->nativeScanCode();
 }
 
 // Characters composed with dead keys, the Compose key or an input method
 void RdpView::inputMethodEvent(QInputMethodEvent *event)
 {
-    if (m_session && !viewOnly()) {
-        const QList<uint> characters = event->commitString().toUcs4();
-        for (const uint character : characters) {
-            typeCharacter(character);
-        }
-    }
+    m_rdpConnection->sendComposedText(event->commitString());
     event->accept();
 }
 
@@ -1075,7 +410,7 @@ void RdpView::localPointerUsed()
     const QRect painted = remoteCursorRect().toAlignedRect();
     m_remoteCursorPosition.reset();
     updateMonitorViewCursors();
-    if (m_localCursorState != CursorOn) {
+    if (localCursorState() != CursorOn) {
         updateRemoteCursor();
         update(painted);
     }
@@ -1084,67 +419,30 @@ void RdpView::localPointerUsed()
 void RdpView::handleMouseEvent(QMouseEvent *event)
 {
     localPointerUsed();
-
-    if (m_session) {
-        if (m_fullscreenMonitorRect.isEmpty()) {
-            m_session->sendEvent(event, this);
-        } else {
-            m_session->sendEvent(event, this, m_fullscreenMonitorRect);
-        }
-    }
+    m_rdpConnection->sendPointerEvent(event, remotePosition(event->position(), remoteRect(), size()));
 }
 
 void RdpView::handleWheelEvent(QWheelEvent *event)
 {
     localPointerUsed();
-
-    if (m_session) {
-        if (m_fullscreenMonitorRect.isEmpty()) {
-            m_session->sendEvent(event, this);
-        } else {
-            m_session->sendEvent(event, this, m_fullscreenMonitorRect);
-        }
-    }
+    m_rdpConnection->sendPointerEvent(event, remotePosition(event->position(), remoteRect(), size()));
 }
 
-void RdpView::onRectangleUpdated(const QRect &remoteRect, const QSize &remoteSize)
+void RdpView::handleFramebufferUpdated(const QRegion &region)
 {
+    const QRect updated = region.boundingRect();
     if (!m_fullscreenMonitorRect.isEmpty()) {
-        const QRect intersection = remoteRect.intersected(m_fullscreenMonitorRect);
-        if (intersection.isEmpty()) {
-            return;
-        }
-
-        const qreal sx = width() / static_cast<qreal>(m_fullscreenMonitorRect.width());
-        const qreal sy = height() / static_cast<qreal>(m_fullscreenMonitorRect.height());
-        const QRectF localUpdate{(intersection.x() - m_fullscreenMonitorRect.x()) * sx,
-                                 (intersection.y() - m_fullscreenMonitorRect.y()) * sy,
-                                 intersection.width() * sx,
-                                 intersection.height() * sy};
-        update(localUpdate.toAlignedRect());
+        update(updatedViewRect(updated, m_fullscreenMonitorRect, size()));
         return;
     }
 
-    // convert remoteRect based on remoteSize to local widget size()
-    auto ratio = (qreal)size().width() / remoteSize.width();
-    auto destRect =
-        QRect{qFloor(remoteRect.x() * ratio), qFloor(remoteRect.y() * ratio), qCeil(remoteRect.width() * ratio), qCeil(remoteRect.height() * ratio)};
-    update(destRect);
-}
-
-void RdpView::handleLocalClipboardChanged(const QMimeData *data)
-{
-    if (m_session) {
-        m_session->sendClipboard(data);
-    }
+    const qreal ratio = width() / static_cast<qreal>(m_rdpConnection->framebufferSize().width());
+    update(qFloor(updated.x() * ratio), qFloor(updated.y() * ratio), qCeil(updated.width() * ratio), qCeil(updated.height() * ratio));
 }
 
 void RdpView::focusInEvent(QFocusEvent *event)
 {
-    if (m_session) {
-        m_session->syncKeyState();
-    }
-
+    m_rdpConnection->syncKeyState();
     RemoteView::focusInEvent(event);
 }
 
@@ -1210,11 +508,7 @@ void RdpView::showMonitorWindowFullScreen(QWidget *window)
 
 QRect RdpView::primaryMonitorRect() const
 {
-    if (!m_session) {
-        return {};
-    }
-
-    const auto &monitors = m_session->monitors();
+    const auto monitors = m_rdpConnection->monitors();
     const auto primary = std::find_if(monitors.cbegin(), monitors.cend(), [](const RdpSession::MonitorGeometry &monitor) {
         return monitor.primary;
     });
@@ -1226,11 +520,7 @@ void RdpView::createMonitorWindows()
     destroyMonitorWindows();
     m_monitorWindowsMinimized = false;
 
-    if (!m_session) {
-        return;
-    }
-
-    const auto &monitors = m_session->monitors();
+    const auto monitors = m_rdpConnection->monitors();
     if (monitors.isEmpty()) {
         return;
     }
@@ -1261,19 +551,16 @@ void RdpView::createMonitorWindows()
         auto *layout = new QVBoxLayout(window);
         layout->setContentsMargins(0, 0, 0, 0);
 
-        auto *view = new RdpMonitorView(m_session.get(), monitor.virtualRect, window);
+        auto *view = new RdpMonitorView(m_rdpConnection, monitor.virtualRect, window);
         view->installEventFilter(this);
         connect(view, &RdpMonitorView::keyEventReceived, this, [this](QKeyEvent *event) {
             RemoteView::event(event);
         });
         connect(view, &RdpMonitorView::inputMethodEventReceived, this, &RdpView::inputMethodEvent);
-        connect(view, &RdpMonitorView::focusLost, this, [this]() {
-            unpressKeys();
-            unpressModifiers();
-        });
+        connect(view, &RdpMonitorView::focusLost, m_rdpConnection, &RemoteConnection::releaseKeys);
         view->setRemoteCursor(m_remoteCursor);
         connect(view, &RdpMonitorView::pointerUsed, this, &RdpView::localPointerUsed);
-        view->showLocalCursor(m_localCursorState == CursorOn);
+        view->showLocalCursor(localCursorState() == CursorOn);
         view->setRemoteCursorPosition(m_remoteCursorPosition);
         layout->addWidget(view);
 

@@ -25,3 +25,8 @@ bool RemoteViewFactory::importFileSettings(const QHash<QString, QString> & /*set
 {
     return true;
 }
+
+RemoteView *RemoteViewFactory::createView(RemoteConnection *connection, QWidget *parent) const
+{
+    return new RemoteView(connection, parent);
+}

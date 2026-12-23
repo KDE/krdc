@@ -3,6 +3,7 @@ target_compile_definitions(krdc_spiceplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_spiceplugin PRIVATE
     spiceclipboard.cpp
+    spiceconnection.cpp
     spicehostsettingsdialog.cpp
     spicehostsettings.cpp
     spiceviewfactory.cpp

@@ -24,10 +24,11 @@ change.
    libvncclient or spice-glib behavior. No tests of trivial getters and setters, enum
    values, constants, default constructors, "not null" or that a signal exists.
 5. **Test behavior through the public interface, not the code's structure.** Call what the app
-   or another plugin calls (`RemoteViewFactory`, `RemoteView`, a plugin loaded with
-   `KPluginFactory`), never internal helpers, private or protected members, or file-local
-   functions. A test view may subclass `RemoteView`, implementing its virtuals and setting its
-   status as a plugin does, but the test drives it only through public calls. Assert only the
+   or another plugin calls (`RemoteViewFactory`, `RemoteConnection`, `RemoteView`, a plugin
+   loaded with `KPluginFactory`), never internal helpers, private or protected members, or
+   file-local functions. A test may subclass `RemoteConnection`, implementing its virtuals and
+   setting its status as a plugin does, but the test drives it only through public calls. A
+   connection works without a view, so only create one to test the view. Assert only the
    result the code decides: no golden files or snapshots of whole outputs, no checks of call
    order, private state or that a mock was called. Don't mock what can be used for real.
    Moving, renaming, splitting or merging code without changing behavior must not break a

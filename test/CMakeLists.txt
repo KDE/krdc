@@ -11,7 +11,7 @@ target_compile_definitions(krdc_testplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 
 target_sources(krdc_testplugin PRIVATE
     testviewfactory.cpp
-    testview.cpp
+    testconnection.cpp
 )
 
 target_link_libraries(krdc_testplugin

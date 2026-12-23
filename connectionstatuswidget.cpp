@@ -323,7 +323,7 @@ bool ConnectionStatusWidget::sessionDisconnected() const
 
 bool ConnectionStatusWidget::wasConnected() const
 {
-    return m_reached >= RemoteView::Connected;
+    return m_reached >= RemoteConnection::Connected;
 }
 
 bool ConnectionStatusWidget::canReconnectAutomatically() const
@@ -591,10 +591,10 @@ void ConnectionStatusWidget::advanceTo(ConnectionError::Stage stage)
     }
 }
 
-void ConnectionStatusWidget::setStatus(RemoteView::RemoteStatus status)
+void ConnectionStatusWidget::setStatus(RemoteConnection::RemoteStatus status)
 {
     m_reached = qMax(m_reached, static_cast<int>(status));
-    if (status == RemoteView::Connected) {
+    if (status == RemoteConnection::Connected) {
         // Should this session drop, reconnecting starts over.
         m_reconnectAttempt = 0;
     }
@@ -603,22 +603,22 @@ void ConnectionStatusWidget::setStatus(RemoteView::RemoteStatus status)
     }
 
     switch (status) {
-    case RemoteView::Connecting:
+    case RemoteConnection::Connecting:
         log(i18nc("@info diagnostic timeline", "Connecting to the remote desktop service"));
         advanceTo(ConnectionError::Stage::Network);
         if (Row *r = row(ConnectionError::Stage::NameResolution); r && m_lookupId >= 0) {
             setRowState(r, State::Active);
         }
         break;
-    case RemoteView::Authenticating:
+    case RemoteConnection::Authenticating:
         log(i18nc("@info diagnostic timeline", "Authenticating"));
         advanceTo(ConnectionError::Stage::Authentication);
         break;
-    case RemoteView::Preparing:
+    case RemoteConnection::Preparing:
         log(i18nc("@info diagnostic timeline", "Preparing the session"));
         advanceTo(ConnectionError::Stage::Session);
         break;
-    case RemoteView::Connected:
+    case RemoteConnection::Connected:
         log(i18nc("@info diagnostic timeline", "Connected"));
         break;
     default:
@@ -636,15 +636,15 @@ bool ConnectionStatusWidget::observed(ConnectionError::Stage stage, ConnectionEr
     case Stage::NameResolution:
         return !m_resolvedAddress.isEmpty();
     case Stage::SshTunnel:
-        // The view only starts connecting once the tunnel is listening.
-        return m_reached >= RemoteView::Connecting || failedStage == Stage::Network || serverAnswered;
+        // The connection only starts once the tunnel is listening.
+        return m_reached >= RemoteConnection::Connecting || failedStage == Stage::Network || serverAnswered;
     case Stage::Network:
-        return m_reached >= RemoteView::Authenticating || serverAnswered;
+        return m_reached >= RemoteConnection::Authenticating || serverAnswered;
     case Stage::Security:
     case Stage::Authentication:
-        return m_reached >= RemoteView::Preparing;
+        return m_reached >= RemoteConnection::Preparing;
     case Stage::Session:
-        return m_reached >= RemoteView::Connected;
+        return m_reached >= RemoteConnection::Connected;
     default:
         return false;
     }

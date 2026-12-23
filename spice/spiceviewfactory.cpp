@@ -6,6 +6,7 @@
 
 #include "spiceviewfactory.h"
 #include "spicehostsettingsdialog.h"
+#include "spiceview.h"
 
 #include <KMessageBox>
 #include <KPluginFactory>
@@ -175,9 +176,14 @@ bool SpiceViewFactory::importFileSettings(const QHash<QString, QString> &entries
     return true;
 }
 
-RemoteView *SpiceViewFactory::createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
+RemoteConnection *SpiceViewFactory::createConnection(const QUrl &url, KConfigGroup configGroup)
 {
-    return new SpiceView(parent, url, configGroup, std::exchange(m_acceptedConnection, std::nullopt));
+    return new SpiceConnection(url, configGroup, std::exchange(m_acceptedConnection, std::nullopt));
+}
+
+RemoteView *SpiceViewFactory::createView(RemoteConnection *connection, QWidget *parent) const
+{
+    return new SpiceView(static_cast<SpiceConnection *>(connection), parent);
 }
 
 HostSettingsDialog *SpiceViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)

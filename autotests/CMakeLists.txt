@@ -73,7 +73,7 @@ foreach(test connectionstatuswidgettest connectiontabtest sessionactionstest)
     ecm_qt_declare_logging_category(${test} HEADER krdc_debug.h IDENTIFIER KRDC CATEGORY_NAME KRDC)
 endforeach()
 
-# Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteView's echo/loop checks rely on.
+# Qt's offscreen clipboard always returns ownsClipboard() == false, which RemoteConnection's echo/loop checks rely on.
 find_program(XVFB_RUN xvfb-run)
 find_program(XAUTH xauth)
 if(XVFB_RUN AND XAUTH)

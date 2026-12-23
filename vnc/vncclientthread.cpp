@@ -681,7 +681,7 @@ bool VncClientThread::clientCreateWithRetries()
         {
             std::scoped_lock failureLocker(m_failureMutex);
             if (m_passwordError && !isInterruptionRequested() && m_pendingFailure != FailureReason::TooManyAuthenticationTries) {
-                // Try again. Drop this attempt's failure, or it would quit the view while the next password dialog is open.
+                // Try again. Drop this attempt's failure, or it would end the connection while the next password dialog is open.
                 m_pendingFailure.reset();
                 m_pendingFailureDetails.clear();
                 continue;

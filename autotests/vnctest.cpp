@@ -143,7 +143,7 @@ void VncTest::initTestCase()
 void VncTest::cleanup()
 {
     if (m_view) {
-        m_view->startQuitting();
+        m_view->connection()->startQuitting();
         m_view.reset();
     }
     m_window.reset();
@@ -170,12 +170,12 @@ bool VncTest::connectView(const FakeVncServer::Options &options, const std::func
 
     m_server = std::make_unique<FakeVncServer>(options);
     const QUrl url(QStringLiteral("vnc://127.0.0.1:%1").arg(m_server->serverPort()));
-    m_view.reset(m_factory->createView(nullptr, url, group));
-    const QSignalSpy disconnected(m_view.get(), &RemoteView::disconnected);
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, group), nullptr));
+    const QSignalSpy disconnected(m_view->connection(), &RemoteConnection::disconnected);
     const auto finished = [this, &disconnected] {
-        return m_view->status() == RemoteView::Connected || !disconnected.isEmpty();
+        return m_view->connection()->status() == RemoteConnection::Connected || !disconnected.isEmpty();
     };
-    if (!m_view->start() || !QTest::qWaitFor(finished, Timeout) || !disconnected.isEmpty()) {
+    if (!m_view->connection()->start() || !QTest::qWaitFor(finished, Timeout) || !disconnected.isEmpty()) {
         return false;
     }
 
@@ -189,8 +189,8 @@ bool VncTest::startWithWrongPassword()
 {
     m_server = std::make_unique<FakeVncServer>(FakeVncServer::Options{.password = QByteArrayLiteral("secret")});
     const QUrl url(QStringLiteral("vnc://:wrong@127.0.0.1:%1").arg(m_server->serverPort()));
-    m_view.reset(m_factory->createView(nullptr, url, m_config.group(QStringLiteral("host"))));
-    return m_view->start();
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, m_config.group(QStringLiteral("host"))), nullptr));
+    return m_view->connection()->start();
 }
 
 KPasswordDialog *VncTest::waitForPasswordDialog()
@@ -200,7 +200,7 @@ KPasswordDialog *VncTest::waitForPasswordDialog()
         const auto dialogs = m_view->findChildren<KPasswordDialog *>();
         const auto it = std::ranges::find_if(dialogs, &QWidget::isVisible);
         visible = it == dialogs.end() ? nullptr : *it;
-        return visible || m_view->isQuitting();
+        return visible || m_view->connection()->isQuitting();
     };
     return QTest::qWaitFor(finished, Timeout) ? visible : nullptr;
 }
@@ -208,7 +208,7 @@ KPasswordDialog *VncTest::waitForPasswordDialog()
 void VncTest::rejectedPasswordAsksAgain()
 {
     QVERIFY(startWithWrongPassword());
-    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+    const QSignalSpy errors(m_view->connection(), &RemoteConnection::connectionError);
 
     for (const QString &password : {QStringLiteral("typo"), QStringLiteral("secret")}) {
         KPasswordDialog *dialog = waitForPasswordDialog();
@@ -217,23 +217,23 @@ void VncTest::rejectedPasswordAsksAgain()
         dialog->accept();
     }
 
-    QTRY_VERIFY_WITH_TIMEOUT(m_view->status() == RemoteView::Connected || m_view->isQuitting(), Timeout);
-    QCOMPARE(m_view->status(), RemoteView::Connected);
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->connection()->status() == RemoteConnection::Connected || m_view->connection()->isQuitting(), Timeout);
+    QCOMPARE(m_view->connection()->status(), RemoteConnection::Connected);
     QCOMPARE(errors.size(), 0);
 }
 
 void VncTest::cancelPassword()
 {
     QVERIFY(startWithWrongPassword());
-    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+    const QSignalSpy errors(m_view->connection(), &RemoteConnection::connectionError);
 
     KPasswordDialog *dialog = waitForPasswordDialog();
     QVERIFY(dialog);
     const int connections = m_server->connectionCount();
     dialog->reject();
 
-    QVERIFY(m_view->isQuitting());
-    QVERIFY(m_view->canceledByUser()); // or the tab offers to connect again
+    QVERIFY(m_view->connection()->isQuitting());
+    QVERIFY(m_view->connection()->canceledByUser()); // or the tab offers to connect again
     QVERIFY(QTest::qWaitFor(
         [this] {
             return !m_server->hasClient();
@@ -247,11 +247,11 @@ void VncTest::loginKeepsAddress()
 {
     m_server = std::make_unique<FakeVncServer>(FakeVncServer::Options{.password = QByteArrayLiteral("secret")});
     const QUrl url(QStringLiteral("vnc://alice%2Badmin:secret@127.0.0.1:%1").arg(m_server->serverPort()));
-    m_view.reset(m_factory->createView(nullptr, url, m_config.group(QStringLiteral("host"))));
-    QVERIFY(m_view->start());
-    QTRY_COMPARE_WITH_TIMEOUT(m_view->status(), RemoteView::Connected, Timeout);
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, m_config.group(QStringLiteral("host"))), nullptr));
+    QVERIFY(m_view->connection()->start());
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->connection()->status(), RemoteConnection::Connected, Timeout);
 
-    QCOMPARE(m_view->url(), url);
+    QCOMPARE(m_view->connection()->url(), url);
 }
 
 // Ends the input with a synthetic F12 so we know when the server has received every prior key
@@ -299,8 +299,8 @@ void VncTest::shortPortExpansion()
     QFETCH(int, expectedPort);
 
     KConfigGroup group = m_config.group(QStringLiteral("host"));
-    m_view.reset(m_factory->createView(nullptr, url, group));
-    QCOMPARE(m_view->port(), expectedPort);
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, group), nullptr));
+    QCOMPARE(m_view->connection()->port(), expectedPort);
 }
 
 void VncTest::keyboardEvents_data()
@@ -349,9 +349,9 @@ void VncTest::typeText()
 {
     QVERIFY(connectView());
 
-    QSignalSpy finished(m_view.get(), &RemoteView::typingFinished);
-    // \n delegates to RemoteView::typeCharacter (Return), é is Latin-1, € is Unicode, \x01 is skipped
-    m_view->typeText(QStringLiteral("\n\u00e9\u20ac\x01"));
+    QSignalSpy finished(m_view->connection(), &RemoteConnection::typingFinished);
+    // \n delegates to RemoteConnection::typeCharacter (Return), é is Latin-1, € is Unicode, \x01 is skipped
+    m_view->connection()->typeText(QStringLiteral("\n\u00e9\u20ac\x01"));
     QVERIFY(QTest::qWaitFor(
         [&finished] {
             return !finished.isEmpty();
@@ -379,7 +379,7 @@ void VncTest::qemuExtendedKeys()
     sendKey(m_view.get(), {QEvent::KeyPress, Qt::Key_Right, 114, 0xff53, Qt::NoModifier, false, true});
     sendKey(m_view.get(), {QEvent::KeyRelease, Qt::Key_Right, 114, 0xff53, Qt::NoModifier, false, true});
     // Synthetic key combination sends keycode 0, falling back to plain RFB key events
-    m_view->sendKeyCombination(QKeyCombination(Qt::Key_Delete));
+    m_view->connection()->sendKeyCombination(QKeyCombination(Qt::Key_Delete));
 
     QCOMPARE(receivedKeyEvents(),
              QStringLiteral("ext 0x61 0x1e down, ext 0x61 0x1e up, ext 0xff53 0xcd down, ext 0xff53 0xcd up, sym 0xffff down, sym 0xffff up"));
@@ -416,7 +416,7 @@ void VncTest::wheelScrolling()
     sendWheel(m_view.get(), pos, QPoint(-120, 0));
 
     // Host scroll_multiplier repeats each tick after live configuration update
-    m_view->hostSettings()->configGroup().writeEntry("scroll_multiplier", 3);
+    m_view->connection()->hostSettings()->configGroup().writeEntry("scroll_multiplier", 3);
     m_view->updateConfiguration();
     sendWheel(m_view.get(), pos, QPoint(0, 120));
 
@@ -515,7 +515,7 @@ void VncTest::colorDepthAndQuality()
     QFETCH(int, expectedBpp);
     QFETCH(bool, expectedTight);
 
-    // VncView::startConnection() indexes KMainWindow::memberList().at(0) when preset is Low
+    // VncView::applyQualityPreset() indexes KMainWindow::memberList().at(0) when preset is Low
     std::unique_ptr<KMainWindow> mainWindow;
     if (quality == QualityLow) {
         mainWindow = std::make_unique<KMainWindow>();
@@ -541,7 +541,7 @@ void VncTest::liveQualityUpdate()
     }));
 
     const int encodingsBefore = m_server->setEncodingsCount();
-    KConfigGroup group = m_view->hostSettings()->configGroup();
+    KConfigGroup group = m_view->connection()->hostSettings()->configGroup();
     group.writeEntry("quality", QualityCustom);
     group.writeEntry("compressLevel", 2);
     group.writeEntry("enableJpeg", false);
@@ -568,7 +568,7 @@ void VncTest::resizeDesktop()
     const auto framebufferIs = [this](const QSize &size) {
         return QTest::qWaitFor(
             [this, size] {
-                return m_view->framebufferSize() == size;
+                return m_view->connection()->framebufferSize() == size;
             },
             Timeout);
     };
@@ -586,7 +586,7 @@ void VncTest::resizeDesktop()
 
     // Nor for a host saved with a scaling choice before the setting existed
     Settings::setVncResizeDesktop(true);
-    KConfigGroup group = m_view->hostSettings()->configGroup();
+    KConfigGroup group = m_view->connection()->hostSettings()->configGroup();
     group.writeEntry("windowedScale", false);
     m_view->updateConfiguration();
     QVERIFY(flushPointerEvents());
@@ -594,18 +594,18 @@ void VncTest::resizeDesktop()
 
     // Zooming, which saves the scaling choice, keeps following the default
     group.deleteEntry("windowedScale");
-    m_view->hostSettings()->setWindowedScale(false);
+    m_view->connection()->hostSettings()->setWindowedScale(false);
     m_window->resize(300, 205);
     m_view->scaleResize(300, 205);
     QVERIFY(framebufferIs(QSize(300, 200)));
 
-    // Not repeated for the size that the server picked instead. setViewOnly() requests without the timer.
-    m_view->setViewOnly(false);
+    // Not repeated for the size that the server picked instead. updateConfiguration() requests without the timer.
+    m_view->updateConfiguration();
 
     m_window->resize(400, 240);
-    m_view->setViewOnly(true);
+    m_view->connection()->setViewOnly(true);
     m_window->resize(200, 160);
-    m_view->setViewOnly(false);
+    m_view->connection()->setViewOnly(false);
     QVERIFY(framebufferIs(QSize(200, 160)));
 
     m_window->resize(320, 240);
@@ -615,7 +615,7 @@ void VncTest::resizeDesktop()
     // A tab in the background gets its size when it is shown
     m_window->hide();
     m_window->resize(260, 160);
-    m_view->setViewOnly(false);
+    m_view->updateConfiguration();
     m_window->resize(280, 160);
     m_window->show();
     QVERIFY(framebufferIs(QSize(280, 160)));

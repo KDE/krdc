@@ -90,7 +90,7 @@ start_krdc() {
             if [ "$KRDC_WAYLAND" = kwin ]; then
                 [ -n "$(kwin_js 'PRINT w.caption);')" ] && WID=wayland
             else
-                grep -q 'RemoteView\|KRDC' "$LOG" && WID=wayland
+                grep -q 'RemoteConnection\|KRDC' "$LOG" && WID=wayland
             fi
         else
             WID=$(xdotool search --onlyvisible --class krdc 2>/dev/null | head -1)
@@ -284,10 +284,10 @@ wait_for() {
     return 1
 }
 wait_log() { wait_for "$LOG" "$1" "${2:-20}"; }
-# Anchored to MainWindow's status line: protocol threads also log "RemoteView::Connected <details>" before the first frame.
-wait_connected() { wait_log 'RemoteView::Connected$' "${1:-30}"; }
+# Anchored to MainWindow's status line: protocol threads also log "RemoteConnection::Connected <details>" before the first frame.
+wait_connected() { wait_log 'RemoteConnection::Connected$' "${1:-30}"; }
 # True if the session hasn't left Connected since it last got there.
-still_connected() { awk '/RemoteView::Connected$/{c=1} /RemoteView::Disconnect(ing|ed)$/{c=0} END{exit !c}' "$LOG"; }
+still_connected() { awk '/RemoteConnection::Connected$/{c=1} /RemoteConnection::Disconnect(ing|ed)$/{c=0} END{exit !c}' "$LOG"; }
 
 # Activate a top-level window (dialog) whose title matches, e.g. focus_window 'Password'.
 focus_window() {

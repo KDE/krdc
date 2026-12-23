@@ -97,7 +97,7 @@ QStringList typingWarnings(const QString &text)
                            lines);
     }
     const int characters = text.toUcs4().size();
-    const auto duration = characters * RemoteView::typingInterval;
+    const auto duration = characters * RemoteConnection::typingInterval;
     if (duration >= std::chrono::minutes(1)) {
         warnings << i18ncp("@info %2 is a duration such as 2 hours and 5 minutes",
                            "Typing %1 character takes %2.",
@@ -255,15 +255,21 @@ void SessionActions::setTab(ConnectionTab *tab)
     RemoteView *view = currentView();
     const bool hasView = view != nullptr;
     if (hasView) {
-        connect(view, &RemoteView::typingStarted, this, &SessionActions::updateSendKeysActions, Qt::UniqueConnection);
-        connect(view, &RemoteView::typingFinished, this, &SessionActions::typingFinished, Qt::UniqueConnection);
+        connect(view->connection(), &RemoteConnection::typingStarted, this, &SessionActions::updateSendKeysActions, Qt::UniqueConnection);
+        connect(view->connection(), &RemoteConnection::typingFinished, this, &SessionActions::typingFinished, Qt::UniqueConnection);
     }
 
     // Disabled without a session, so the toolbar keeps its layout; hidden if the protocol lacks support
     m_screenshotAction->setEnabled(hasView);
-    setActionStatus(m_viewOnlyAction, hasView, !hasView || view->supportsViewOnly(), hasView && view->viewOnly());
-    setActionStatus(m_clipboardSharingAction, hasView, !hasView || view->supportsClipboardSharing(), hasView && view->hostSettings()->clipboardSharing());
-    setActionStatus(m_localCursorAction, hasView, !hasView || view->supportsLocalCursor(), hasView && view->localCursorState() == RemoteView::CursorOn);
+    setActionStatus(m_viewOnlyAction, hasView, !hasView || view->connection()->supportsViewOnly(), hasView && view->connection()->viewOnly());
+    setActionStatus(m_clipboardSharingAction,
+                    hasView,
+                    !hasView || view->connection()->supportsClipboardSharing(),
+                    hasView && view->connection()->hostSettings()->clipboardSharing());
+    setActionStatus(m_localCursorAction,
+                    hasView,
+                    !hasView || view->connection()->supportsLocalCursor(),
+                    hasView && view->localCursorState() == RemoteView::CursorOn);
 
     updateZoomActions();
     updateSendKeysActions();
@@ -279,7 +285,7 @@ void SessionActions::updateZoomActions()
     const qreal zoom = hasView ? view->zoomFactor() : 1.0;
 
     m_zoomMenu->setEnabled(hasView);
-    m_zoomMenu->setVisible(!hasView || view->supportsScaling());
+    m_zoomMenu->setVisible(!hasView || view->connection()->supportsScaling());
     showZoomLevel(scaled, fit, zoom);
     m_zoomSlider->setZoom(hasView && fitting ? view->currentZoom() : zoom);
 
@@ -314,9 +320,9 @@ void SessionActions::showZoomLevel(bool scaled, HostSettings::Fit fit, qreal zoo
 void SessionActions::updateSendKeysActions()
 {
     const RemoteView *view = currentView();
-    m_sendKeysActions->setEnabled(view && !view->viewOnly());
+    m_sendKeysActions->setEnabled(view && !view->connection()->viewOnly());
 
-    if (view && view->isTyping()) {
+    if (view && view->connection()->isTyping()) {
         m_typeClipboardAction->setText(i18nc("@action", "Stop Typing"));
         m_typeClipboardAction->setIcon(QIcon::fromTheme(QStringLiteral("process-stop")));
         m_typeClipboardAction->setToolTip(i18nc("@info:tooltip", "Stop typing the clipboard text"));
@@ -353,8 +359,8 @@ void SessionActions::setViewOnly(bool viewOnly)
         return;
     }
 
-    view->setViewOnly(viewOnly);
-    view->hostSettings()->setViewOnly(viewOnly);
+    view->connection()->setViewOnly(viewOnly);
+    view->connection()->hostSettings()->setViewOnly(viewOnly);
     Q_EMIT hostSettingsChanged();
     updateSendKeysActions();
     Q_EMIT viewOnlyChanged();
@@ -369,8 +375,8 @@ void SessionActions::setClipboardSharing(bool share)
         return;
     }
 
-    view->hostSettings()->setClipboardSharing(share);
-    Q_EMIT clipboardSharingChanged(view->url());
+    view->connection()->hostSettings()->setClipboardSharing(share);
+    Q_EMIT clipboardSharingChanged(view->connection()->url());
 }
 
 void SessionActions::setShowLocalCursor(bool show)
@@ -383,14 +389,14 @@ void SessionActions::setShowLocalCursor(bool show)
     }
 
     view->showLocalCursor(show ? RemoteView::CursorOn : RemoteView::CursorOff);
-    view->hostSettings()->setShowLocalCursor(show);
+    view->connection()->hostSettings()->setShowLocalCursor(show);
     Q_EMIT hostSettingsChanged();
 }
 
 void SessionActions::sendKeyCombination(QKeyCombination combination)
 {
     if (RemoteView *view = currentView()) {
-        view->sendKeyCombination(combination);
+        view->connection()->sendKeyCombination(combination);
         view->setFocus();
     }
 }
@@ -401,8 +407,8 @@ void SessionActions::typeClipboardText()
     if (!view) {
         return;
     }
-    if (view->isTyping()) {
-        view->stopTyping();
+    if (view->connection()->isTyping()) {
+        view->connection()->stopTyping();
         return;
     }
 
@@ -415,11 +421,11 @@ void SessionActions::typeClipboardText()
     // The connection can end, and delete the view, while the user decides
     const QPointer<RemoteView> guard(view);
     const bool confirmed = confirmTyping(text);
-    if (guard.isNull() || (confirmed && view->status() != RemoteView::Connected)) {
+    if (guard.isNull() || (confirmed && view->connection()->status() != RemoteConnection::Connected)) {
         return;
     }
     if (confirmed) {
-        view->typeText(text);
+        view->connection()->typeText(text);
     }
     view->setFocus();
 }
@@ -438,7 +444,8 @@ bool SessionActions::confirmTyping(const QString &text)
 void SessionActions::typingFinished(int skipped)
 {
     updateSendKeysActions();
-    if (skipped > 0 && sender() == currentView()) {
+    const RemoteView *view = currentView();
+    if (skipped > 0 && view && sender() == view->connection()) {
         Q_EMIT messageRequested(i18ncp("@info",
                                        "%1 character could not be typed, because the remote desktop has no key for it.",
                                        "%1 characters could not be typed, because the remote desktop has no key for them.",
@@ -477,7 +484,7 @@ void SessionActions::setFit(HostSettings::Fit fit)
     storeFit(fit);
     // Turning a fit off keeps its zoom
     if (fit == HostSettings::Fit::None) {
-        view->hostSettings()->setZoomFactor(qRound(view->zoomFactor() * 100));
+        view->connection()->hostSettings()->setZoomFactor(qRound(view->zoomFactor() * 100));
     }
 
     Q_EMIT hostSettingsChanged();
@@ -496,7 +503,7 @@ void SessionActions::setZoom(qreal zoom, bool save)
     }
 
     view->setZoomFactor(zoom);
-    view->hostSettings()->setZoomFactor(qRound(zoom * 100));
+    view->connection()->hostSettings()->setZoomFactor(qRound(zoom * 100));
     storeFit(HostSettings::Fit::None);
     if (view->scaling()) {
         setFitToWindow(false); // saves and updates the actions
@@ -523,9 +530,9 @@ void SessionActions::storeScaling(bool scale)
     RemoteView *view = m_tab->view();
     view->enableScaling(scale);
     if (isFullScreen()) {
-        view->hostSettings()->setFullscreenScale(scale);
+        view->connection()->hostSettings()->setFullscreenScale(scale);
     } else {
-        view->hostSettings()->setWindowedScale(scale);
+        view->connection()->hostSettings()->setWindowedScale(scale);
     }
 }
 
@@ -536,8 +543,8 @@ void SessionActions::storeFit(HostSettings::Fit fit)
     }
     m_tab->setFit(fit);
     if (isFullScreen()) {
-        m_tab->view()->hostSettings()->setFullscreenFit(fit);
+        m_tab->view()->connection()->hostSettings()->setFullscreenFit(fit);
     } else {
-        m_tab->view()->hostSettings()->setWindowedFit(fit);
+        m_tab->view()->connection()->hostSettings()->setWindowedFit(fit);
     }
 }

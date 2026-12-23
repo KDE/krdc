@@ -6,7 +6,7 @@
 
 #include "spiceclipboard.h"
 #include "hostsettings.h"
-#include "remoteview.h"
+#include "remoteconnection.h"
 
 #include <QBuffer>
 #include <QClipboard>
@@ -19,8 +19,8 @@
 
 #include <spice/vd_agent.h>
 
-SpiceClipboard::SpiceClipboard(RemoteView *view)
-    : m_view(view)
+SpiceClipboard::SpiceClipboard(RemoteConnection *connection)
+    : m_connection(connection)
 {
 }
 
@@ -45,10 +45,10 @@ void SpiceClipboard::setChannel(SpiceMainChannel *channel)
 
 bool SpiceClipboard::exchangeAllowed() const
 {
-    return m_view->hostSettings()->clipboardSharing() && !m_view->viewOnly();
+    return m_connection->hostSettings()->clipboardSharing() && !m_connection->viewOnly();
 }
 
-// RemoteView only passes on local content while the exchange is allowed.
+// RemoteConnection only passes on local content while the exchange is allowed.
 void SpiceClipboard::offer(const QMimeData *data)
 {
     if (!m_channel || !spice_main_channel_agent_test_capability(m_channel, VD_AGENT_CAP_CLIPBOARD_BY_DEMAND)) {
@@ -173,5 +173,5 @@ void SpiceClipboard::onData(guint32 type, const QByteArray &content)
     default:
         return;
     }
-    m_view->remoteClipboardChanged(mimeData.release());
+    m_connection->remoteClipboardChanged(mimeData.release());
 }

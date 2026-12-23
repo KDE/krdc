@@ -100,7 +100,7 @@ void RdpConnectionTest::init()
 void RdpConnectionTest::cleanup()
 {
     if (m_view) {
-        m_view->startQuitting();
+        m_view->connection()->startQuitting();
     }
     m_gateway.reset();
     m_server.reset();
@@ -111,18 +111,18 @@ void RdpConnectionTest::cleanup()
 void RdpConnectionTest::createView(QLatin1String host)
 {
     const QUrl url(QStringLiteral("rdp://user:password@%1:%2").arg(host).arg(m_server->serverPort()));
-    m_view.reset(m_factory->createView(nullptr, url, m_config.group(QStringLiteral("host"))));
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, m_config.group(QStringLiteral("host"))), nullptr));
 }
 
 KMessageDialog *RdpConnectionTest::waitForCertificateDialog()
 {
     const auto finished = [this] {
-        return m_view->findChild<KMessageDialog *>() || m_view->status() == RemoteView::Connected;
+        return m_view->findChild<KMessageDialog *>() || m_view->connection()->status() == RemoteConnection::Connected;
     };
     return QTest::qWaitFor(finished, Timeout) ? m_view->findChild<KMessageDialog *>() : nullptr;
 }
 
-// RdpView stops the session in the global thread pool
+// RdpConnection stops the session in the global thread pool
 bool RdpConnectionTest::waitForStopped()
 {
     return QTest::qWaitFor(
@@ -138,10 +138,10 @@ void RdpConnectionTest::quitDuringLogin()
     const QSignalSpy connections(m_server.get(), &QTcpServer::newConnection);
     createView();
     m_server->onLogin = [this] {
-        m_view->startQuitting();
+        m_view->connection()->startQuitting();
     };
-    QVERIFY(m_view->start());
-    QTRY_VERIFY_WITH_TIMEOUT(m_view->isQuitting(), Timeout);
+    QVERIFY(m_view->connection()->start());
+    QTRY_VERIFY_WITH_TIMEOUT(m_view->connection()->isQuitting(), Timeout);
 
     // After the session has stopped, only a connection that waits to be accepted can be left.
     const auto finished = [&connections] {
@@ -158,7 +158,7 @@ void RdpConnectionTest::refuseCertificate()
         m_loggedIn = true;
     };
     createView(UntrustedHost);
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
     KMessageDialog *dialog = waitForCertificateDialog();
     QVERIFY(dialog);
 
@@ -166,8 +166,8 @@ void RdpConnectionTest::refuseCertificate()
 
     QVERIFY(waitForStopped());
     QVERIFY(!m_loggedIn);
-    QVERIFY(m_view->isQuitting());
-    QVERIFY(m_view->canceledByUser()); // or the tab offers to connect again
+    QVERIFY(m_view->connection()->isQuitting());
+    QVERIFY(m_view->connection()->canceledByUser()); // or the tab offers to connect again
 }
 
 void RdpConnectionTest::acceptCertificate_data()
@@ -183,28 +183,28 @@ void RdpConnectionTest::acceptCertificate()
     QFETCH(bool, remember);
 
     createView(UntrustedHost);
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
     KMessageDialog *dialog = waitForCertificateDialog();
     QVERIFY(dialog);
     dialog->setDontAskAgainChecked(remember);
     dialog->done(KMessageDialog::PrimaryAction);
-    QTRY_COMPARE_WITH_TIMEOUT(m_view->status(), RemoteView::Connected, Timeout);
-    m_view->startQuitting();
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->connection()->status(), RemoteConnection::Connected, Timeout);
+    m_view->connection()->startQuitting();
     QVERIFY(waitForStopped());
 
     createView(UntrustedHost);
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
     QCOMPARE(waitForCertificateDialog() == nullptr, remember);
 }
 
 // Returns the error, which has an unknown stage if there was none
 ConnectionError RdpConnectionTest::failToConnect()
 {
-    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
+    const QSignalSpy errors(m_view->connection(), &RemoteConnection::connectionError);
     const auto failed = [&errors] {
         return !errors.isEmpty();
     };
-    if (!m_view->start() || !QTest::qWaitFor(failed, Timeout)) {
+    if (!m_view->connection()->start() || !QTest::qWaitFor(failed, Timeout)) {
         return {};
     }
     return errors.first().first().value<ConnectionError>();
@@ -303,7 +303,7 @@ void RdpConnectionTest::acceptGatewayConsent()
     createGateway();
     m_gateway->consentMessage = QStringLiteral("Only for <b>staff</b> & guests");
     createView();
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
     const QPlainTextEdit *text = waitForGatewayText();
     QVERIFY(text);
     QCOMPARE(text->toPlainText(), m_gateway->consentMessage);
@@ -319,8 +319,8 @@ void RdpConnectionTest::declineGatewayConsent()
     createGateway();
     m_gateway->consentMessage = QStringLiteral("Only for staff");
     createView();
-    const QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
-    QVERIFY(m_view->start());
+    const QSignalSpy errors(m_view->connection(), &RemoteConnection::connectionError);
+    QVERIFY(m_view->connection()->start());
     const QPlainTextEdit *text = waitForGatewayText();
     QVERIFY(text);
 
@@ -328,7 +328,7 @@ void RdpConnectionTest::declineGatewayConsent()
 
     QVERIFY(waitForStopped());
     QVERIFY(!m_gateway->consented);
-    QVERIFY(m_view->canceledByUser());
+    QVERIFY(m_view->connection()->canceledByUser());
     QVERIFY(errors.isEmpty());
 }
 
@@ -337,10 +337,10 @@ void RdpConnectionTest::gatewayServiceMessage()
 {
     createGateway();
     createView();
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
 
     const auto finished = [this] {
-        return m_gateway->answeredAfterMessage || m_view->status() == RemoteView::Disconnected;
+        return m_gateway->answeredAfterMessage || m_view->connection()->status() == RemoteConnection::Disconnected;
     };
     QVERIFY(QTest::qWaitFor(finished, Timeout));
     QVERIFY(m_gateway->answeredAfterMessage);
@@ -380,16 +380,16 @@ void RdpConnectionTest::disconnectedByServer()
     QFETCH(bool, reconnects);
 
     createView();
-    QSignalSpy errors(m_view.get(), &RemoteView::connectionError);
-    const QSignalSpy disconnected(m_view.get(), &RemoteView::disconnected);
-    QVERIFY(m_view->start());
-    QTRY_COMPARE_WITH_TIMEOUT(m_view->status(), RemoteView::Connected, Timeout);
+    QSignalSpy errors(m_view->connection(), &RemoteConnection::connectionError);
+    const QSignalSpy disconnected(m_view->connection(), &RemoteConnection::disconnected);
+    QVERIFY(m_view->connection()->start());
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->connection()->status(), RemoteConnection::Connected, Timeout);
 
     m_server->disconnectClient(errorInfo);
 
     QTRY_COMPARE_WITH_TIMEOUT(disconnected.size(), 1, Timeout);
     QCOMPARE(errors.size(), isError ? 1 : 0);
-    QCOMPARE(m_view->canceledByUser(), !isError);
+    QCOMPARE(m_view->connection()->canceledByUser(), !isError);
     if (isError) {
         const auto error = errors.first().first().value<ConnectionError>();
         QCOMPARE(error.stage, stage);

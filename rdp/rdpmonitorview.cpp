@@ -4,6 +4,7 @@
  */
 
 #include "rdpmonitorview.h"
+#include "rdpconnection.h"
 #include "rdpcursor.h"
 
 #include <QFocusEvent>
@@ -13,23 +14,19 @@
 #include <QPainter>
 #include <QWheelEvent>
 
-#include "rdpsession.h"
-
-RdpMonitorView::RdpMonitorView(RdpSession *session, const QRect &remoteRect, QWidget *parent)
+RdpMonitorView::RdpMonitorView(RdpConnection *connection, const QRect &remoteRect, QWidget *parent)
     : QWidget(parent)
-    , m_session(session)
+    , m_connection(connection)
     , m_remoteRect(remoteRect)
 {
     setAttribute(Qt::WA_OpaquePaintEvent);
     setFocusPolicy(Qt::StrongFocus);
     setMouseTracking(true);
 
-    if (m_session) {
-        setAttribute(Qt::WA_InputMethodEnabled, m_session->sendsText());
-        setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
-        connect(m_session, &RdpSession::rectangleUpdated, this, &RdpMonitorView::onRectangleUpdated);
-        connect(m_session, &RdpSession::cursorChanged, this, &RdpMonitorView::setRemoteCursor);
-    }
+    setAttribute(Qt::WA_InputMethodEnabled, m_connection->sendsText());
+    setInputMethodHints(Qt::ImhSensitiveData | Qt::ImhNoPredictiveText);
+    connect(m_connection, &RemoteConnection::framebufferUpdated, this, &RdpMonitorView::onFramebufferUpdated);
+    connect(m_connection, &RemoteConnection::cursorChanged, this, &RdpMonitorView::setRemoteCursor);
 }
 
 void RdpMonitorView::showLocalCursor(bool show)
@@ -43,32 +40,23 @@ void RdpMonitorView::showLocalCursor(bool show)
 
 void RdpMonitorView::paintEvent(QPaintEvent *event)
 {
-    if (!m_session) {
-        return;
-    }
+    m_connection->withFramebuffer([this, event](const QImage &framebuffer) {
+        const QRect srcRect = m_remoteRect.intersected(framebuffer.rect());
+        if (srcRect.isEmpty()) {
+            return;
+        }
 
-    const QImage *buffer = m_session->videoBuffer();
-    if (!buffer || buffer->isNull()) {
-        return;
-    }
+        QPainter painter(this);
+        painter.setClipRegion(event->region());
+        painter.setRenderHint(QPainter::SmoothPixmapTransform, false);
+        painter.drawImage(rect(), framebuffer, srcRect);
 
-    QPainter painter(this);
-    painter.setClipRegion(event->region());
-    painter.setRenderHint(QPainter::SmoothPixmapTransform, false);
-
-    const QRect srcRect = m_remoteRect.intersected(QRect(QPoint(0, 0), buffer->size()));
-    if (srcRect.isEmpty()) {
-        return;
-    }
-
-    const QRect dstRect = rect();
-    painter.drawImage(dstRect, *buffer, srcRect);
-
-    if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
-        const QPixmap pixmap = m_remoteCursor.pixmap();
-        painter.setRenderHint(QPainter::SmoothPixmapTransform);
-        painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
-    }
+        if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
+            const QPixmap pixmap = m_remoteCursor.pixmap();
+            painter.setRenderHint(QPainter::SmoothPixmapTransform);
+            painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
+        }
+    });
 }
 
 void RdpMonitorView::keyPressEvent(QKeyEvent *event)
@@ -129,9 +117,7 @@ void RdpMonitorView::changeEvent(QEvent *event)
 
 void RdpMonitorView::focusInEvent(QFocusEvent *event)
 {
-    if (m_session) {
-        m_session->syncKeyState();
-    }
+    m_connection->syncKeyState();
     QWidget::focusInEvent(event);
 }
 
@@ -141,18 +127,9 @@ void RdpMonitorView::focusOutEvent(QFocusEvent *event)
     QWidget::focusOutEvent(event);
 }
 
-void RdpMonitorView::onRectangleUpdated(const QRect &remoteUpdate, const QSize & /*remoteSize*/)
+void RdpMonitorView::onFramebufferUpdated(const QRegion &region)
 {
-    const QRect intersect = remoteUpdate.intersected(m_remoteRect);
-    if (intersect.isEmpty()) {
-        return;
-    }
-
-    const qreal sx = width() / static_cast<qreal>(m_remoteRect.width());
-    const qreal sy = height() / static_cast<qreal>(m_remoteRect.height());
-
-    const QRectF localUpdate{(intersect.x() - m_remoteRect.x()) * sx, (intersect.y() - m_remoteRect.y()) * sy, intersect.width() * sx, intersect.height() * sy};
-    update(localUpdate.toAlignedRect());
+    update(updatedViewRect(region.boundingRect(), m_remoteRect, size()));
 }
 
 void RdpMonitorView::setRemoteCursor(const QCursor &cursor)
@@ -210,11 +187,7 @@ void RdpMonitorView::updateRemoteCursor()
     setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy), devicePixelRatioF()));
 }
 
-void RdpMonitorView::forwardInput(QEvent *event)
+void RdpMonitorView::forwardInput(QSinglePointEvent *event)
 {
-    if (!m_session) {
-        return;
-    }
-
-    m_session->sendEvent(event, this, m_remoteRect);
+    m_connection->sendPointerEvent(event, remotePosition(event->position(), m_remoteRect, size()));
 }

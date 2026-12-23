@@ -266,10 +266,10 @@ your own (`U`), edit `krdc_unittest.cpp`, then run:
 cmake -S $U -B $U/build -DKRDC_ROOT=$PWD && cmake --build $U/build && QT_QPA_PLATFORM=offscreen $U/build/krdc_unittest
 ```
 
-It links `build/bin/libkrdccore.so` and has a `FakeView`: a `RemoteView` with in-memory
-`HostSettings` that records the keys it forwards. To compile app or plugin sources in, pass
-`-DKRDC_EXTRA_SOURCES="mainwindow.cpp;..."`. Plugin classes also need that plugin's libraries
-linked (FreeRDP 3, libvncclient, spice-client-glib). Don't add these scratch tests to the repo;
+It links `build/bin/libkrdccore.so` and has a `FakeConnection`: a `RemoteConnection` with
+in-memory `HostSettings` that records the keys it sends. It needs a `RemoteView` only to test the
+widget. To compile app or plugin sources in, pass `-DKRDC_EXTRA_SOURCES="mainwindow.cpp;..."`.
+Plugin classes also need that plugin's libraries linked (FreeRDP 3, libvncclient, spice-client-glib). Don't add these scratch tests to the repo;
 a check worth keeping goes in `autotests/` under its rules.
 
 For realistic key routing through Qt's shortcut map, inject keys with
@@ -314,7 +314,7 @@ run with `KRDC_BUILD=$PWD/build-asan`.
 - The protocol smoke tests need Ctrl+W to reach the server. Release branches older than 27.04
   close the tab instead, and the smoke test says so.
 - To see exactly what the app forwards in the test plugin, add a temporary print in
-  `TestView::handleKeyEvent` (`test/testview.cpp`), then revert it.
+  `TestConnection::handleKeyEvent` (`test/testconnection.cpp`), then revert it.
 
 ## When you can't test it here
 

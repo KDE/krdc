@@ -73,7 +73,7 @@ std::unique_ptr<RemoteView> ConnectionOpener::createView(Connection &connection,
     }
 
     // Before the dialog, as the plugin may keep what the user accepted from the file for its next view
-    std::unique_ptr<RemoteView> view(factory->createView(m_window, connection.url, configGroup));
+    std::unique_ptr<RemoteView> view(factory->createView(factory->createConnection(connection.url, configGroup), m_window));
     qCDebug(KRDC) << "Found plugin to handle url (" << connection.url.toDisplayString() << "): " << view->metaObject()->className();
 
     if (promptForSettings && !promptForHostSettings(factory, configGroup, connection)) {
@@ -83,9 +83,9 @@ std::unique_ptr<RemoteView> ConnectionOpener::createView(Connection &connection,
         return nullptr;
     }
 
-    const HostSettings *settings = view->hostSettings();
+    const HostSettings *settings = view->connection()->hostSettings();
     view->showLocalCursor(settings->showLocalCursor() ? RemoteView::CursorOn : RemoteView::CursorOff);
-    view->setViewOnly(settings->viewOnly());
+    view->connection()->setViewOnly(settings->viewOnly());
     return view;
 }
 

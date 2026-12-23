@@ -256,7 +256,7 @@ MainWindow::MainWindow(QWidget *parent)
     // Tapping the host key outside the remote desktop sends keys to it again
     qApp->installEventFilter(new HostKeyTaps(this, [this]() {
         RemoteView *view = currentRemoteView();
-        if (view && !view->keyboardCaptured() && view->status() == RemoteView::Connected && !view->viewOnly() && !QApplication::activePopupWidget()) {
+        if (view && !view->keyboardCaptured() && view->connection()->acceptsInput() && !QApplication::activePopupWidget()) {
             view->setFocus(Qt::ShortcutFocusReason);
         }
     }));
@@ -483,7 +483,7 @@ void MainWindow::newConnection(const QUrl &newUrl, bool switchFullscreenWhenConn
             m_fullscreenTab = tab;
         }
         showConnectionTab(tab, connection->name);
-        tab->view()->start();
+        tab->view()->connection()->start();
     }
 }
 
@@ -500,7 +500,7 @@ void MainWindow::reconnectInTab(ConnectionTab *tab, bool promptForSettings, int 
     connection.name = connectionName(tab, tab->url());
 
     if (RemoteView *view = tab->releaseView()) {
-        view->startQuitting();
+        view->connection()->startQuitting();
     }
 
     if (autoReconnectAttempt == 0) {
@@ -524,7 +524,7 @@ void MainWindow::reconnectInTab(ConnectionTab *tab, bool promptForSettings, int 
         m_fullscreenTab = newTab;
     }
     showConnectionTab(newTab, connection.name, oldTab, background);
-    newTab->view()->start();
+    newTab->view()->connection()->start();
 
     if (oldTab) {
         m_tabWidget->removePage(oldTab);
@@ -553,7 +553,7 @@ ConnectionTab *MainWindow::createConnectionTab(std::unique_ptr<RemoteView> view,
         m_bookmarkManager->store()->renameInHistory(connection.url, connection.name);
     }
 
-    const HostSettings *settings = view->hostSettings();
+    const HostSettings *settings = view->connection()->hostSettings();
     view->setZoomFactor(SessionActions::savedZoom(settings));
     view->enableScaling(fullscreen ? settings->fullscreenScale() : settings->windowedScale());
 
@@ -585,7 +585,7 @@ void MainWindow::connectView(RemoteView *view)
 
 void MainWindow::connectTab(ConnectionTab *tab)
 {
-    connect(tab, &ConnectionTab::statusChanged, this, [this, tab](RemoteView::RemoteStatus status) {
+    connect(tab, &ConnectionTab::statusChanged, this, [this, tab](RemoteConnection::RemoteStatus status) {
         showStatus(tab, status);
     });
     connect(tab, &ConnectionTab::errorShown, this, [this, tab]() {
@@ -658,7 +658,7 @@ void MainWindow::openFromConnectionList(const QString &urlString, const QString 
     const QUrl url(urlString);
     // first check if url has already been opened; in case show the tab
     for (ConnectionTab *tab : connectionTabs()) {
-        if (tab->view() && tab->view()->url().matches(url, QUrl::RemovePassword)) {
+        if (tab->view() && tab->view()->connection()->url().matches(url, QUrl::RemovePassword)) {
             m_tabWidget->setCurrentWidget(tab);
             return;
         }
@@ -712,26 +712,26 @@ void MainWindow::resizeTabWidget(int w, int h)
     }
 }
 
-void MainWindow::showStatus(ConnectionTab *tab, RemoteView::RemoteStatus status)
+void MainWindow::showStatus(ConnectionTab *tab, RemoteConnection::RemoteStatus status)
 {
     const RemoteView *view = tab->view();
-    const QString host = view->url().host();
+    const QString host = view->connection()->url().host();
     QString iconName = QStringLiteral("krdc");
     QString message;
     switch (status) {
-    case RemoteView::Connecting:
+    case RemoteConnection::Connecting:
         iconName = QStringLiteral("network-connect");
         message = i18n("Connecting to %1", host);
         break;
-    case RemoteView::Authenticating:
+    case RemoteConnection::Authenticating:
         iconName = QStringLiteral("dialog-password");
         message = i18n("Authenticating at %1", host);
         break;
-    case RemoteView::Preparing:
+    case RemoteConnection::Preparing:
         iconName = QStringLiteral("view-history");
         message = i18n("Preparing connection to %1", host);
         break;
-    case RemoteView::Connected:
+    case RemoteConnection::Connected:
         message = i18n("Connected to %1", host);
         handleConnected(tab);
         break;
@@ -761,7 +761,7 @@ void MainWindow::handleConnected(ConnectionTab *tab)
 
     if (Settings::rememberHistory()) {
         // The user name may have been entered on login
-        const QUrl url = tab->view()->url();
+        const QUrl url = tab->view()->connection()->url();
         m_bookmarkManager->store()->addToHistory(url, connectionName(tab, url));
     }
 }
@@ -810,7 +810,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
 
     // Keys go to the remote desktop while it has focus, so only give it focus if it had it
     RemoteView *currentView = currentRemoteView();
-    const bool keyboardLocal = currentView && currentView->status() == RemoteView::Connected && !currentView->viewOnly() && !currentView->keyboardCaptured();
+    const bool keyboardLocal = currentView && currentView->connection()->acceptsInput() && !currentView->keyboardCaptured();
 
     if (!fullscreen) {
         // Leaving full screen mode
@@ -829,7 +829,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
 
         for (RemoteView *view : remoteViewList()) {
             view->switchFullscreen(false);
-            view->enableScaling(view->hostSettings()->windowedScale());
+            view->enableScaling(view->connection()->hostSettings()->windowedScale());
         }
 
         if (m_toolBar) {
@@ -864,7 +864,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         m_tabWidget->setDocumentMode(true);
 
         for (RemoteView *currentView : remoteViewList()) {
-            currentView->enableScaling(currentView->hostSettings()->fullscreenScale());
+            currentView->enableScaling(currentView->connection()->hostSettings()->fullscreenScale());
             currentView->switchFullscreen(true);
         }
 
@@ -877,7 +877,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         if (!view) {
             continue;
         }
-        const HostSettings *settings = view->hostSettings();
+        const HostSettings *settings = view->connection()->hostSettings();
         const HostSettings::Fit fit = fullscreen ? settings->fullscreenFit() : settings->windowedFit();
         // A side fit leaves its computed zoom behind, so go back to the saved one
         const bool restoreZoom = tab->fit() != HostSettings::Fit::None && fit == HostSettings::Fit::None;
@@ -1084,7 +1084,7 @@ void MainWindow::closeTab(int index)
         }
         // An error tab has no view
         if (RemoteView *view = tab->releaseView()) {
-            view->startQuitting();
+            view->connection()->startQuitting();
         }
         tab->deleteLater();
     }
@@ -1139,8 +1139,8 @@ void MainWindow::openTabSettings(int index)
         return;
     }
 
-    qCDebug(KRDC) << view->url().toDisplayString();
-    showSettingsDialog(view->url().url());
+    qCDebug(KRDC) << view->connection()->url().toDisplayString();
+    showSettingsDialog(view->connection()->url().url());
 }
 
 void MainWindow::showSettingsDialog(const QString &url, const QString &bookmarkAddress)
@@ -1166,7 +1166,7 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
         && static_cast<QWidget *>(watched)->hasFocus()) {
         auto *keyEvent = static_cast<QKeyEvent *>(event);
         RemoteView *view = currentRemoteView();
-        if (view && view->status() == RemoteView::Connected && !view->viewOnly()) {
+        if (view && view->connection()->acceptsInput()) {
             const auto modifiers = keyEvent->modifiers() & ~(Qt::KeypadModifier | Qt::GroupSwitchModifier);
             const bool enter = (keyEvent->key() == Qt::Key_Return || keyEvent->key() == Qt::Key_Enter) && modifiers == Qt::NoModifier;
             const QString text = keyEvent->text();
@@ -1203,7 +1203,7 @@ void MainWindow::tabContextMenu(int index, const QPoint &globalPos)
 
     QMenu menu(this);
     if (auto *connectionTab = qobject_cast<ConnectionTab *>(tab); connectionTab && connectionTab->view()) {
-        const QUrl url = connectionTab->view()->url();
+        const QUrl url = connectionTab->view()->connection()->url();
         menu.addAction(QIcon::fromTheme(QStringLiteral("bookmark-new")), i18nc("@action:inmenu", "Add &Bookmark"), this, [this, url]() {
             m_bookmarkManager->store()->addConnection(url);
         });
@@ -1255,7 +1255,7 @@ void MainWindow::updateKeyboardState()
 
     if (captured) {
         m_overlayMessage->showMessage(keyboardCapturedMessage(), 4000);
-    } else if (view && view->status() == RemoteView::Connected && !view->viewOnly()) {
+    } else if (view && view->connection()->acceptsInput()) {
         const QString hostKey = RemoteView::hostKeyName();
         QString message;
         if (parked) {
@@ -1387,7 +1387,7 @@ void MainWindow::updateCaptureAction()
     const RemoteView *view = currentRemoteView();
     QAction *captureAction = actionCollection()->action(QStringLiteral("capture_shortcuts"));
     const bool captured = view && view->keyboardCaptured();
-    const bool canCapture = view && !view->viewOnly() && view->status() == RemoteView::Connected;
+    const bool canCapture = view && view->connection()->acceptsInput();
     captureAction->setEnabled(canCapture);
     captureAction->setChecked(captured);
     if (captured) {
@@ -1433,7 +1433,7 @@ bool MainWindow::isHostConnected(const QString &urlString) const
     const QString normalized = QUrl::fromUserInput(urlString).toDisplayString(QUrl::StripTrailingSlash);
     const QList<RemoteView *> views = remoteViewList();
     return std::any_of(views.cbegin(), views.cend(), [&normalized](RemoteView *view) {
-        return view->url().toDisplayString(QUrl::StripTrailingSlash) == normalized;
+        return view->connection()->url().toDisplayString(QUrl::StripTrailingSlash) == normalized;
     });
 }
 
@@ -1445,7 +1445,7 @@ void MainWindow::applyHostConfiguration(const QString &urlString)
     const QString normalized = QUrl::fromUserInput(urlString).toDisplayString(QUrl::StripTrailingSlash);
     bool updatedOpenView = false;
     for (RemoteView *view : remoteViewList()) {
-        if (view->url().toDisplayString(QUrl::StripTrailingSlash) == normalized) {
+        if (view->connection()->url().toDisplayString(QUrl::StripTrailingSlash) == normalized) {
             view->updateConfiguration();
             updatedOpenView = true;
         }
@@ -1517,7 +1517,7 @@ void MainWindow::quit(bool systemEvent)
         if (Settings::rememberSessions()) {
             QStringList list;
             for (ConnectionTab *tab : connectionTabs()) {
-                const QUrl url = tab->view() ? tab->view()->url() : tab->url();
+                const QUrl url = tab->view() ? tab->view()->connection()->url() : tab->url();
                 list.append(url.toDisplayString(QUrl::StripTrailingSlash));
             }
             // A tab may have opened one meanwhile, after its plugin was enabled
@@ -1545,7 +1545,7 @@ void MainWindow::quit(bool systemEvent)
             tab->releaseView();
         }
         for (RemoteView *view : views) {
-            view->startQuitting();
+            view->connection()->startQuitting();
         }
 
         Settings::self()->save();
@@ -1598,7 +1598,7 @@ void MainWindow::changeEvent(QEvent *event)
         if (!isActiveWindow()) {
             RemoteView *view = currentRemoteView();
             QWidget *anchor = sessionFocusAnchor();
-            if (view && anchor && focusWidget() == view && view->status() == RemoteView::Connected && !view->viewOnly()) {
+            if (view && anchor && focusWidget() == view && view->connection()->acceptsInput()) {
                 anchor->setFocus(Qt::ActiveWindowFocusReason);
                 m_keyboardParked = true;
             }
@@ -1758,7 +1758,7 @@ void MainWindow::handleConnectionError(ConnectionTab *tab)
     m_tabWidget->setTabIcon(m_tabWidget->indexOf(tab), QIcon::fromTheme(QStringLiteral("dialog-error")));
 
     if (tab == m_tabWidget->currentWidget()) {
-        m_newConnectionPage->setAddress(tab->view()->url());
+        m_newConnectionPage->setAddress(tab->view()->connection()->url());
     }
     tab->statusWidget()->setAutoReconnect(HostSettings::autoReconnect(HostSettingsEditor::configGroup(tab->url())));
 }

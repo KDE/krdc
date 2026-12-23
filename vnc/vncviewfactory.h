@@ -9,7 +9,6 @@
 
 #include "remoteviewfactory.h"
 #include "vncpreferences.h"
-#include "vncview.h"
 
 class VncViewFactory : public RemoteViewFactory
 {
@@ -20,7 +19,9 @@ public:
 
     bool supportsUrl(const QUrl &url) const override;
 
-    RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;
+    RemoteConnection *createConnection(const QUrl &url, KConfigGroup configGroup) override;
+
+    RemoteView *createView(RemoteConnection *connection, QWidget *parent) const override;
 
     HostSettingsDialog *createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent) override;
 

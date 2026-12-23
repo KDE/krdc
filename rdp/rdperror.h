@@ -23,7 +23,7 @@ bool isAccountRefused(unsigned int error);
 /**
  * Describes @p error to the user.
  *
- * @param currentStage RemoteView::stageForCurrentStatus(), as some errors mean something else
+ * @param currentStage RemoteConnection::stageForCurrentStatus(), as some errors mean something else
  *                     once connected
  */
 ConnectionError describe(unsigned int error, ConnectionError::Stage currentStage, const QString &user, const QString &host, const RdpHostSettings &settings);

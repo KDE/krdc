@@ -48,16 +48,16 @@ ConnectionTab::ConnectionTab(RemoteView *view, const QUrl &url, const RemoteView
 
     bool sshTunnel = false;
 #ifdef USE_SSH_TUNNEL
-    sshTunnel = view->hostSettings()->useSshTunnel();
+    sshTunnel = view->connection()->hostSettings()->useSshTunnel();
 #endif
     m_statusWidget = new ConnectionStatusWidget(url, sshTunnel, this);
     m_statusWidget->setGeometry(rect());
     m_statusWidget->raise();
     connectStatusWidget();
 
-    connect(view, &RemoteView::statusChanged, this, &ConnectionTab::updateStatus);
-    connect(view, &RemoteView::disconnected, this, &ConnectionTab::handleDisconnected);
-    connect(view, &RemoteView::connectionError, this, &ConnectionTab::showError);
+    connect(view->connection(), &RemoteConnection::statusChanged, this, &ConnectionTab::updateStatus);
+    connect(view->connection(), &RemoteConnection::disconnected, this, &ConnectionTab::handleDisconnected);
+    connect(view->connection(), &RemoteConnection::connectionError, this, &ConnectionTab::showError);
 }
 
 ConnectionTab::~ConnectionTab()
@@ -104,17 +104,17 @@ void ConnectionTab::connectStatusWidget()
     });
 }
 
-void ConnectionTab::updateStatus(RemoteView::RemoteStatus status)
+void ConnectionTab::updateStatus(RemoteConnection::RemoteStatus status)
 {
     qCDebug(KRDC) << status;
 
     // handleDisconnected() deals with the end of the connection
-    if (!m_view || status == RemoteView::Disconnecting || status == RemoteView::Disconnected) {
+    if (!m_view || status == RemoteConnection::Disconnecting || status == RemoteConnection::Disconnected) {
         return;
     }
 
     m_statusWidget->setStatus(status);
-    if (status == RemoteView::Connected) {
+    if (status == RemoteConnection::Connected) {
         // Even after a non-fatal error: the session continued.
         if (m_statusWidget->isAncestorOf(window()->focusWidget())) {
             m_view->setFocus(Qt::OtherFocusReason);
@@ -127,7 +127,7 @@ void ConnectionTab::updateStatus(RemoteView::RemoteStatus status)
 void ConnectionTab::showError(const ConnectionError &error)
 {
     // Only the first fatal error is the cause; the rest come from tearing down.
-    if (!m_view || m_statusWidget->hasFatalError() || m_view->canceledByUser()) {
+    if (!m_view || m_statusWidget->hasFatalError() || m_view->connection()->canceledByUser()) {
         qCDebug(KRDC) << "Ignoring error" << error.title << error.message;
         return;
     }
@@ -165,7 +165,7 @@ void ConnectionTab::explainDisconnect()
     if (!m_view || m_statusWidget->hasFatalError()) {
         return;
     }
-    if (m_view->canceledByUser()) {
+    if (m_view->connection()->canceledByUser()) {
         Q_EMIT closeRequested();
         return;
     }
@@ -186,9 +186,7 @@ void ConnectionTab::detachView()
     }
 
     m_view = nullptr; // ignores its later signals
-    if (!view->isQuitting()) {
-        view->startQuitting();
-    }
+    view->connection()->startQuitting();
     // Before connectionEnded(), as leaving full screen can resize the tab.
     takeWidget();
     view->deleteLater();

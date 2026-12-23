@@ -7,7 +7,6 @@
 #ifndef VNCCLIENTTHREAD_H
 #define VNCCLIENTTHREAD_H
 
-#include "remoteview.h"
 #include "vncquality.h"
 
 #include <QImage>

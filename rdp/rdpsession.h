@@ -25,12 +25,13 @@
 #include <freerdp/freerdp.h>
 #include <freerdp/version.h>
 
+#include "remoteconnection.h"
+
 class RdpClipboard;
 class RdpDisplay;
 class RdpGraphics;
 class RdpRemovableDrives;
 class RdpSession;
-class RdpView;
 class RdpHostSettings;
 class QMimeData;
 
@@ -82,13 +83,9 @@ public:
         AcceptPermanently,
     };
 
-    struct Login {
-        QString user;
-        QString domain;
-        QString password;
-    };
+    using Login = RemoteConnection::Login;
 
-    RdpSession(RdpView *view);
+    explicit RdpSession(RemoteConnection *connection);
     ~RdpSession() override;
 
     /**
@@ -149,14 +146,14 @@ public:
     void stop();
     /**
      * Stops a session that is still connecting without waiting for it: libraries such as Kerberos
-     * can block it for minutes, and cannot be interrupted. Disconnects future signals to the view;
-     * already queued slots must check whether the view is quitting. The shared pointer's deleter
+     * can block it for minutes, and cannot be interrupted. Disconnects future signals to the connection;
+     * already queued slots must check whether it is quitting. The shared pointer's deleter
      * must use deleteLater(), since the last reference may be released by the background task.
      */
     static void stopInBackground(std::shared_ptr<RdpSession> session);
 
-    bool sendEvent(QEvent *event, const QWidget *source);
-    bool sendEvent(QEvent *event, const QWidget *source, const QRect &remoteRect);
+    /** Sends a key, or a mouse or wheel event whose position is in remote pixels. */
+    bool sendEvent(QEvent *event);
     /**
      * Types @p character with a Unicode keyboard event, independent of the keyboard layout.
      * Returns false if the server does not accept Unicode input.
@@ -190,7 +187,7 @@ public:
 
     const QImage *videoBuffer() const;
 
-    Q_SIGNAL void rectangleUpdated(const QRect &rectangle, const QSize &size);
+    Q_SIGNAL void rectangleUpdated(const QRect &rectangle);
 
     Q_SIGNAL void errorMessage(unsigned int error);
     // The FreeRDP thread waits for the answer to these until the session is stopped, which refuses the request.
@@ -272,8 +269,8 @@ private:
 
     void emitErrorMessage();
 
-    // Only for the GUI thread: a session that is still stopping outlives its view.
-    QPointer<RdpView> m_view;
+    // Only for the GUI thread: a session that is still stopping outlives its connection.
+    QPointer<RemoteConnection> m_connection;
 
     union {
         // krdc's context
@@ -326,7 +323,7 @@ private:
     QImage m_videoBuffer;
     std::atomic_bool m_errorEmitted = false;
 
-    // Owned by the view, so only for the GUI thread too.
+    // Owned by the connection, so only for the GUI thread too.
     RdpHostSettings *m_hostSettings = nullptr;
     QList<MonitorGeometry> m_monitors;
     QHash<QString, qreal> m_outputScaleFactors;

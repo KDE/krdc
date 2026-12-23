@@ -8,8 +8,8 @@
 #define SPICEVIEWFACTORY_H
 
 #include "remoteviewfactory.h"
+#include "spiceconnection.h"
 #include "spicepreferences.h"
-#include "spiceview.h"
 
 #include <QHash>
 
@@ -28,14 +28,16 @@ public:
 
     bool importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const override;
 
-    RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;
+    RemoteConnection *createConnection(const QUrl &url, KConfigGroup configGroup) override;
+
+    RemoteView *createView(RemoteConnection *connection, QWidget *parent) const override;
 
     HostSettingsDialog *createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent) override;
 
     QString scheme() const override;
 
 private:
-    // The connection that importFileSettings() accepted, for the createView() that follows it.
+    // The connection that importFileSettings() accepted, for the createConnection() that follows it.
     mutable std::optional<SpiceFileConnection> m_acceptedConnection;
 };
 

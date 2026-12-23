@@ -6,10 +6,8 @@
 
 #include "../connectiontab.h"
 #include "../connectionstatuswidget.h"
+#include "fakeconnection.h"
 #include "remoteview.h"
-
-#include <KConfig>
-#include <KConfigGroup>
 
 #include <QApplication>
 #include <QLabel>
@@ -43,20 +41,19 @@ static ConnectionError message(QLatin1StringView title)
     return message;
 }
 
-// A view whose connection the test moves on
-class TestView : public RemoteView
+// A connection that the test moves on
+class TestConnection : public FakeConnection
 {
-    Q_OBJECT
-
 public:
-    using RemoteView::reportError;
-    using RemoteView::setCanceledByUser;
-    using RemoteView::setStatus;
+    using RemoteConnection::reportError;
+    using RemoteConnection::setCanceledByUser;
+    using RemoteConnection::setStatus;
 
-    HostSettings *hostSettings() override
+    TestConnection()
+        : FakeConnection(Disconnected)
     {
-        return &m_settings;
     }
+
     void disconnectFromHost()
     {
         Q_EMIT disconnected();
@@ -69,25 +66,6 @@ protected:
         setStatus(Connecting);
         return true;
     }
-    void startQuittingConnection() override
-    {
-    }
-    void handleKeyEvent(QKeyEvent *) override
-    {
-    }
-    void handleWheelEvent(QWheelEvent *) override
-    {
-    }
-    void handleMouseEvent(QMouseEvent *) override
-    {
-    }
-    void handleLocalClipboardChanged(const QMimeData *) override
-    {
-    }
-
-private:
-    KConfig m_config{QString(), KConfig::SimpleConfig}; // in memory
-    HostSettings m_settings{m_config.group(u"host"_s)};
 };
 
 class ConnectionTabTest : public QObject
@@ -112,14 +90,17 @@ private:
     bool shows(QLatin1StringView text) const;
 
     std::unique_ptr<ConnectionTab> m_tab;
-    TestView *m_view = nullptr; // owned by the tab
+    // Owned by the tab
+    TestConnection *m_connection = nullptr;
+    RemoteView *m_view = nullptr;
 };
 
 void ConnectionTabTest::init()
 {
-    m_view = new TestView;
+    m_connection = new TestConnection;
+    m_view = new RemoteView(m_connection);
     m_tab = std::make_unique<ConnectionTab>(m_view, QUrl(u"test://127.0.0.1"_s), RemoteViewFactory::ConnectionFile(), nullptr);
-    QVERIFY(m_view->start());
+    QVERIFY(m_connection->start());
 }
 
 void ConnectionTabTest::cleanup()
@@ -140,9 +121,9 @@ void ConnectionTabTest::firstFatalErrorIsShown()
     const QSignalSpy closeRequests(m_tab.get(), &ConnectionTab::closeRequested);
     const QSignalSpy viewDeleted(m_view, &QObject::destroyed);
 
-    m_view->reportError(error(Reason));
-    m_view->reportError(error("Teardown"_L1));
-    m_view->disconnectFromHost();
+    m_connection->reportError(error(Reason));
+    m_connection->reportError(error("Teardown"_L1));
+    m_connection->disconnectFromHost();
 
     QTRY_COMPARE(viewDeleted.size(), 1);
     QVERIFY(!m_tab->view());
@@ -175,14 +156,14 @@ void ConnectionTabTest::explainDisconnect()
 
     QSignalSpy ended(m_tab.get(), &ConnectionTab::connectionEnded);
     if (setupMessage) {
-        m_view->reportError(message(SetupMessage));
+        m_connection->reportError(message(SetupMessage));
     }
     if (connected) {
-        m_view->setStatus(RemoteView::Connected);
+        m_connection->setStatus(RemoteConnection::Connected);
     }
-    m_view->disconnectFromHost();
+    m_connection->disconnectFromHost();
     if (lateReason) {
-        m_view->reportError(error(Reason, ConnectionError::Stage::ConnectionLost));
+        m_connection->reportError(error(Reason, ConnectionError::Stage::ConnectionLost));
     }
 
     QVERIFY(ended.wait());
@@ -201,8 +182,8 @@ void ConnectionTabTest::requestedDisconnectClosesTab()
 {
     QSignalSpy closeRequests(m_tab.get(), &ConnectionTab::closeRequested);
 
-    m_view->setCanceledByUser();
-    m_view->disconnectFromHost();
+    m_connection->setCanceledByUser();
+    m_connection->disconnectFromHost();
 
     QVERIFY(closeRequests.wait());
     QVERIFY(!m_tab->statusWidget()->hasError());
@@ -232,11 +213,11 @@ void ConnectionTabTest::reconnect()
     const QSignalSpy requests(m_tab.get(), &ConnectionTab::reconnectRequested);
     m_tab->statusWidget()->setReconnectAttempt(previousAttempt);
     if (connected) {
-        m_view->setStatus(RemoteView::Connected);
+        m_connection->setStatus(RemoteConnection::Connected);
     }
     ConnectionError lost = error(Reason, connected ? ConnectionError::Stage::ConnectionLost : ConnectionError::Stage::Network);
     lost.transient = true;
-    m_view->reportError(lost);
+    m_connection->reportError(lost);
     m_tab->statusWidget()->setAutoReconnect(automatic);
 
     // Reconnects right away, also during the countdown of an automatic attempt
@@ -258,7 +239,7 @@ void ConnectionTabTest::focusFollowsContent()
     m_tab->focusContent(Qt::OtherFocusReason);
     QVERIFY(m_tab->statusWidget()->isAncestorOf(m_tab->focusWidget()));
 
-    m_view->setStatus(RemoteView::Connected);
+    m_connection->setStatus(RemoteConnection::Connected);
     QCOMPARE(m_tab->focusWidget(), m_view);
 }
 
@@ -283,7 +264,7 @@ void ConnectionTabTest::lostConnectionMovesFocus()
     ConnectionTab *tab = m_tab.release();
     layout->addWidget(toolbar);
     layout->addWidget(tab);
-    m_view->setStatus(RemoteView::Connected);
+    m_connection->setStatus(RemoteConnection::Connected);
     toolbar->setObjectName("toolbar"_L1);
     tab->setObjectName("tab"_L1);
     m_view->setObjectName("view"_L1);
@@ -293,8 +274,8 @@ void ConnectionTabTest::lostConnectionMovesFocus()
     QCOMPARE(QApplication::focusWidget()->objectName(), focus);
 
     // At once, as VNC does
-    m_view->reportError(error(Reason, ConnectionError::Stage::ConnectionLost));
-    m_view->disconnectFromHost();
+    m_connection->reportError(error(Reason, ConnectionError::Stage::ConnectionLost));
+    m_connection->disconnectFromHost();
 
     QTRY_VERIFY(tab->statusWidget()->focusProxy()->isVisible());
     QCOMPARE(QApplication::focusWidget(), expectedMove ? tab->statusWidget()->focusProxy() : toolbar);
@@ -306,10 +287,10 @@ void ConnectionTabTest::errorHasNoScrollBars()
     m_tab->resize(400, 300);
     m_view->resize(800, 600);
     m_tab->show();
-    m_view->setStatus(RemoteView::Connected);
+    m_connection->setStatus(RemoteConnection::Connected);
     QTRY_VERIFY(m_tab->horizontalScrollBar()->isVisible() && m_tab->verticalScrollBar()->isVisible());
 
-    m_view->reportError(error(Reason));
+    m_connection->reportError(error(Reason));
     QTRY_VERIFY(!m_tab->horizontalScrollBar()->isVisible() && !m_tab->verticalScrollBar()->isVisible());
 }
 

@@ -9,6 +9,34 @@
 #include <QPixmap>
 #include <QRectF>
 
+#include <cmath>
+
+/**
+ * The pixel of the remote desktop, as a whole number, under @p position in a view of @p viewSize
+ * that shows @p remoteRect of the remote desktop over its whole area.
+ */
+inline QPointF remotePosition(const QPointF &position, const QRect &remoteRect, const QSize &viewSize)
+{
+    // The epsilon stops exact pixel positions rounding down
+    return {remoteRect.x() + std::floor(position.x() * remoteRect.width() / viewSize.width() + 1e-6),
+            remoteRect.y() + std::floor(position.y() * remoteRect.height() / viewSize.height() + 1e-6)};
+}
+
+/**
+ * The part of a view of @p viewSize that shows @p updated, when the view shows @p remoteRect of the
+ * remote desktop over its whole area.
+ */
+inline QRect updatedViewRect(const QRect &updated, const QRect &remoteRect, const QSize &viewSize)
+{
+    const QRect visible = updated.intersected(remoteRect);
+    if (visible.isEmpty()) {
+        return {};
+    }
+    const qreal sx = viewSize.width() / static_cast<qreal>(remoteRect.width());
+    const qreal sy = viewSize.height() / static_cast<qreal>(remoteRect.height());
+    return QRectF{(visible.x() - remoteRect.x()) * sx, (visible.y() - remoteRect.y()) * sy, visible.width() * sx, visible.height() * sy}.toAlignedRect();
+}
+
 inline QCursor scaledRemoteCursor(const QCursor &cursor, qreal scale, qreal devicePixelRatio = 1.0)
 {
     const QPixmap pixmap = cursor.pixmap();
@@ -35,8 +63,8 @@ inline QCursor scaledRemoteCursor(const QCursor &cursor, qreal scale, qreal devi
  * over its whole area paints the remote cursor when it is at @p position.
  *
  * The position, the rectangle and the cursor's image are in remote pixels.
- * This is how RdpSession::sendEvent() maps the local cursor to the remote
- * one, the other way around, so the painted cursor sits where a click would
+ * This is how remotePosition() maps the local cursor to the remote one,
+ * the other way around, so the painted cursor sits where a click would
  * land. The rectangle is outside the view when the cursor is on a part of the
  * desktop that it does not show.
  */

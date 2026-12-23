@@ -52,9 +52,15 @@ public:
     virtual ConnectionFile loadConnectionFile(const QUrl &url) const;
 
     /**
-     * Returns a new RemoteView implementing object.
+     * Returns a new connection to @p url, which is not started yet.
      */
-    virtual RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) = 0;
+    virtual RemoteConnection *createConnection(const QUrl &url, KConfigGroup configGroup) = 0;
+
+    /**
+     * Returns a new view of @p connection, which has to be from this factory's createConnection().
+     * The view takes ownership of it. The default implementation returns a plain RemoteView.
+     */
+    virtual RemoteView *createView(RemoteConnection *connection, QWidget *parent) const;
 
     /**
      * Returns a new settings dialog for the host of @p configGroup, or nullptr if the plugin has none.

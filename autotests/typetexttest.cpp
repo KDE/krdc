@@ -4,57 +4,11 @@
     SPDX-License-Identifier: GPL-2.0-or-later
 */
 
-#include "remoteview.h"
+#include "fakeconnection.h"
 
-#include <QKeyEvent>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
-
-// Scan codes are XKB keycodes: the evdev KEY_* code of linux/input-event-codes.h plus 8
-static QString keyEvent(bool press, int key, quint32 scanCode, quint32 keysym)
-{
-    return QString::asprintf("%s key %#x scan %u keysym %#x", press ? "press" : "release", key, scanCode, keysym);
-}
-
-// A connected view that records the key events it would send to the server.
-class RecordingView : public RemoteView
-{
-public:
-    RecordingView()
-    {
-        setStatus(Connected);
-    }
-
-    HostSettings *hostSettings() override
-    {
-        return nullptr;
-    }
-
-    QStringList events;
-
-protected:
-    bool startConnection() override
-    {
-        return true;
-    }
-    void startQuittingConnection() override
-    {
-    }
-    void handleKeyEvent(QKeyEvent *event) override
-    {
-        events << ::keyEvent(event->type() == QEvent::KeyPress, event->key(), event->nativeScanCode(), event->nativeVirtualKey());
-    }
-    void handleWheelEvent(QWheelEvent *) override
-    {
-    }
-    void handleMouseEvent(QMouseEvent *) override
-    {
-    }
-    void handleLocalClipboardChanged(const QMimeData *) override
-    {
-    }
-};
 
 class TypeTextTest : public QObject
 {
@@ -66,9 +20,10 @@ private Q_SLOTS:
     void typeText();
 };
 
+// Scan codes are XKB keycodes: the evdev KEY_* code of linux/input-event-codes.h plus 8
 static QStringList click(int key, quint32 scanCode, quint32 keysym)
 {
-    return {keyEvent(true, key, scanCode, keysym), keyEvent(false, key, scanCode, keysym)};
+    return {keyEventString(true, key, scanCode, keysym), keyEventString(false, key, scanCode, keysym)};
 }
 
 void TypeTextTest::initTestCase()
@@ -89,10 +44,10 @@ void TypeTextTest::typeText_data()
     QTest::newRow("backslash") << QStringLiteral("\\") << click(Qt::Key_Backslash, 51, 0x5c) << 0;
     QTest::newRow("end of bottom row") << QStringLiteral("/") << click(Qt::Key_Slash, 61, 0x2f) << 0;
     QTest::newRow("shifted symbol") << QStringLiteral("!")
-                                    << QStringList{keyEvent(true, Qt::Key_Shift, 50, 0xffe1),
-                                                   keyEvent(true, Qt::Key_Exclam, 10, 0x21),
-                                                   keyEvent(false, Qt::Key_Exclam, 10, 0x21),
-                                                   keyEvent(false, Qt::Key_Shift, 50, 0xffe1)}
+                                    << QStringList{keyEventString(true, Qt::Key_Shift, 50, 0xffe1),
+                                                   keyEventString(true, Qt::Key_Exclam, 10, 0x21),
+                                                   keyEventString(false, Qt::Key_Exclam, 10, 0x21),
+                                                   keyEventString(false, Qt::Key_Shift, 50, 0xffe1)}
                                     << 0;
     QTest::newRow("new line") << QStringLiteral("\n") << click(Qt::Key_Return, 36, 0xff0d) << 0;
     // Its low byte is 'a'
@@ -106,14 +61,14 @@ void TypeTextTest::typeText()
     QFETCH(QStringList, expectedEvents);
     QFETCH(int, expectedSkipped);
 
-    RecordingView view;
-    QSignalSpy finished(&view, &RemoteView::typingFinished);
-    view.typeText(text);
+    RecordingConnection connection;
+    QSignalSpy finished(&connection, &RemoteConnection::typingFinished);
+    connection.typeText(text);
     if (finished.isEmpty()) {
         QVERIFY(finished.wait());
     }
 
-    QCOMPARE(view.events, expectedEvents);
+    QCOMPARE(connection.events, expectedEvents);
     QCOMPARE(finished.count(), 1);
     QCOMPARE(finished.first().first().toInt(), expectedSkipped);
 }

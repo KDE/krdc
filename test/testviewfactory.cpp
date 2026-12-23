@@ -6,6 +6,7 @@
 
 #include "testviewfactory.h"
 #include "hostsettingsdialog.h"
+#include "testconnection.h"
 
 class TestHostSettingsDialog : public HostSettingsDialog
 {
@@ -43,9 +44,9 @@ bool TestViewFactory::supportsUrl(const QUrl &url) const
     return (url.scheme().compare(QLatin1String("test"), Qt::CaseInsensitive) == 0);
 }
 
-RemoteView *TestViewFactory::createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
+RemoteConnection *TestViewFactory::createConnection(const QUrl & /*url*/, KConfigGroup configGroup)
 {
-    return new TestView(parent, url, configGroup);
+    return new TestConnection(configGroup);
 }
 
 HostSettingsDialog *TestViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)

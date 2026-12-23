@@ -160,13 +160,13 @@ void SpiceFileTest::reopenSavedFileUrlWithoutFile()
 
     KConfig config(QString(), KConfig::SimpleConfig);
     KConfigGroup group = config.group(loaded.url.toString());
-    const std::unique_ptr<RemoteView> view(m_factory->createView(nullptr, loaded.url, group));
-    QSignalSpy errors(view.get(), &RemoteView::connectionError);
+    const std::unique_ptr<RemoteConnection> connection(m_factory->createConnection(loaded.url, group));
+    QSignalSpy errors(connection.get(), &RemoteConnection::connectionError);
 
-    QVERIFY(!view->start());
+    QVERIFY(!connection->start());
     QCOMPARE(errors.size(), 1);
     QCOMPARE(errors.at(0).at(0).value<ConnectionError>().stage, ConnectionError::Stage::Session);
-    QCOMPARE(view->status(), RemoteView::Disconnected);
+    QCOMPARE(connection->status(), RemoteConnection::Disconnected);
 }
 
 void SpiceFileTest::importFileSettings()
@@ -180,9 +180,9 @@ void SpiceFileTest::importFileSettings()
     QVERIFY(loaded.url.isValid());
     QVERIFY(m_factory->importFileSettings(loaded.settings, group, nullptr, true));
 
-    const std::unique_ptr<RemoteView> view(m_factory->createView(nullptr, loaded.url, group));
-    QCOMPARE(view->host(), QStringLiteral("pvespiceproxy:ticket"));
-    QCOMPARE(view->port(), 61000);
+    const std::unique_ptr<RemoteConnection> connection(m_factory->createConnection(loaded.url, group));
+    QCOMPARE(connection->host(), QStringLiteral("pvespiceproxy:ticket"));
+    QCOMPARE(connection->port(), 61000);
 }
 
 QTEST_MAIN(SpiceFileTest)

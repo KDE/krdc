@@ -112,7 +112,7 @@ void RdpKeyboardTest::initTestCase()
 void RdpKeyboardTest::cleanup()
 {
     // A view that is still connecting stops its session in the thread pool. Without a server it can't wait for an answer.
-    m_view->startQuitting();
+    m_view->connection()->startQuitting();
     m_server.reset();
     QThreadPool::globalInstance()->waitForDone();
     m_view.reset();
@@ -131,12 +131,12 @@ bool RdpKeyboardTest::connectView(int keyboardLayout)
 
     m_server = std::make_unique<FakeRdpServer>();
     const QUrl url(QStringLiteral("rdp://user:password@localhost:%1").arg(m_server->serverPort()));
-    m_view.reset(m_factory->createView(nullptr, url, group));
-    const QSignalSpy disconnected(m_view.get(), &RemoteView::disconnected);
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, group), nullptr));
+    const QSignalSpy disconnected(m_view->connection(), &RemoteConnection::disconnected);
     const auto finished = [this, &disconnected] {
-        return m_view->status() == RemoteView::Connected || !disconnected.isEmpty();
+        return m_view->connection()->status() == RemoteConnection::Connected || !disconnected.isEmpty();
     };
-    return m_view->start() && QTest::qWaitFor(finished, Timeout) && disconnected.isEmpty();
+    return m_view->connection()->start() && QTest::qWaitFor(finished, Timeout) && disconnected.isEmpty();
 }
 
 // Ends the input with F12, which every layout sends as a key, to know when the server has received it all
@@ -291,8 +291,8 @@ void RdpKeyboardTest::typeText()
     // A scan-code layout still types text as Unicode, except Enter and Tab
     QVERIFY(connectView(German));
 
-    QSignalSpy finished(m_view.get(), &RemoteView::typingFinished);
-    m_view->typeText(QStringLiteral("z\té\n😀\x01"));
+    QSignalSpy finished(m_view->connection(), &RemoteConnection::typingFinished);
+    m_view->connection()->typeText(QStringLiteral("z\té\n😀\x01"));
     QVERIFY(QTest::qWaitFor(
         [&finished] {
             return !finished.isEmpty();
@@ -312,9 +312,9 @@ void RdpKeyboardTest::typeText()
 void RdpKeyboardTest::viewOnlyInputMethod()
 {
     QVERIFY(connectView(SendAsText));
-    m_view->setViewOnly(true);
+    m_view->connection()->setViewOnly(true);
     send(m_view.get(), commit(QStringLiteral("é")));
-    m_view->setViewOnly(false);
+    m_view->connection()->setViewOnly(false);
     QCOMPARE(receivedEvents(), QString());
 }
 

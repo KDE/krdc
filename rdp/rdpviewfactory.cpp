@@ -5,7 +5,9 @@
 */
 
 #include "rdpviewfactory.h"
+#include "rdpconnection.h"
 #include "rdphostsettingsdialog.h"
+#include "rdpview.h"
 
 #include <QFile>
 #include <QFileInfo>
@@ -252,9 +254,14 @@ bool RdpViewFactory::importFileSettings(const QHash<QString, QString> &entries, 
     return true;
 }
 
-RemoteView *RdpViewFactory::createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup)
+RemoteConnection *RdpViewFactory::createConnection(const QUrl &url, KConfigGroup configGroup)
 {
-    return new RdpView(parent, url, configGroup);
+    return new RdpConnection(url, configGroup);
+}
+
+RemoteView *RdpViewFactory::createView(RemoteConnection *connection, QWidget *parent) const
+{
+    return new RdpView(static_cast<RdpConnection *>(connection), parent);
 }
 
 HostSettingsDialog *RdpViewFactory::createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent)

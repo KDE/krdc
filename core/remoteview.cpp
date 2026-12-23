@@ -7,45 +7,30 @@
 */
 
 #include "remoteview.h"
-#include "krdc_debug.h"
 #include "settings.h"
 
+#include <KLazyLocalizedString>
+#include <KLocalizedString>
 #include <KPasswordDialog>
 
-#include <KModifierKeyInfo>
+#include <QAbstractScrollArea>
 #include <QAction>
-#include <QApplication>
-#include <QBitmap>
-#include <QCryptographicHash>
 #include <QEvent>
-#include <QImage>
+#include <QGuiApplication>
 #include <QKeyEvent>
 #include <QMessageBox>
-#include <QMimeData>
 #include <QMouseEvent>
-#include <QPointer>
+#include <QPainter>
 #include <QPushButton>
-#include <QStandardPaths>
-#include <QThread>
-#include <QTimer>
 #include <QWheelEvent>
 
-#include <qt6keychain/keychain.h>
-
 #include <algorithm>
-#include <atomic>
-#include <cstring>
-#include <memory>
+#include <cmath>
 #include <utility>
 
 #ifdef HAVE_WAYLAND
 #include "waylandinhibition_p.h"
 #endif
-
-#include <KLazyLocalizedString>
-#include <KLocalizedString>
-
-#include "hostsettings.h"
 
 struct HostKey {
     // X11 keysym from nativeVirtualKey(). Qt::Key can't tell left from right.
@@ -78,179 +63,33 @@ bool RemoteView::isHostKey(const QKeyEvent *event)
     return hostKey && event->nativeVirtualKey() == hostKey->keysym;
 }
 
-static bool isModifierKey(int key)
-{
-    switch (key) {
-    case Qt::Key_Shift:
-    case Qt::Key_Control:
-    case Qt::Key_Meta:
-    case Qt::Key_Alt:
-    case Qt::Key_AltGr:
-    case Qt::Key_Super_L:
-    case Qt::Key_Super_R:
-    case Qt::Key_Hyper_L:
-    case Qt::Key_Hyper_R:
-        return true;
-    default:
-        return false;
-    }
-}
-
-const RemoteView::NativeKey *RemoteView::nativeKey(Qt::Key key)
-{
-    static constexpr NativeKey keys[] = {
-        {Qt::Key_Control, 37, 0xffe3, Qt::ControlModifier}, // Control_L
-        {Qt::Key_Alt, 64, 0xffe9, Qt::AltModifier}, // Alt_L
-        {Qt::Key_Shift, 50, 0xffe1, Qt::ShiftModifier}, // Shift_L
-        {Qt::Key_Meta, 133, 0xffeb, Qt::MetaModifier}, // Super_L
-        {Qt::Key_Delete, 119, 0xffff, Qt::NoModifier},
-        {Qt::Key_Print, 107, 0xff61, Qt::NoModifier},
-        {Qt::Key_F1, 67, 0xffbe, Qt::NoModifier},
-        {Qt::Key_F2, 68, 0xffbf, Qt::NoModifier},
-        {Qt::Key_F3, 69, 0xffc0, Qt::NoModifier},
-        {Qt::Key_F4, 70, 0xffc1, Qt::NoModifier},
-        {Qt::Key_F5, 71, 0xffc2, Qt::NoModifier},
-        {Qt::Key_F6, 72, 0xffc3, Qt::NoModifier},
-        {Qt::Key_F7, 73, 0xffc4, Qt::NoModifier},
-        {Qt::Key_F8, 74, 0xffc5, Qt::NoModifier},
-        {Qt::Key_F9, 75, 0xffc6, Qt::NoModifier},
-        {Qt::Key_F10, 76, 0xffc7, Qt::NoModifier},
-        {Qt::Key_F11, 95, 0xffc8, Qt::NoModifier},
-        {Qt::Key_F12, 96, 0xffc9, Qt::NoModifier},
-    };
-    for (const NativeKey &entry : keys) {
-        if (entry.key == key) {
-            return &entry;
-        }
-    }
-    return nullptr;
-}
-
-bool RemoteView::usKeyboardKey(char32_t character, NativeKey *key, bool *shift)
-{
-    // Characters of each key row, without and with Shift, and the evdev code of its first key
-    static constexpr struct {
-        const char *unshifted;
-        const char *shifted;
-        quint32 firstCode;
-    } rows[] = {
-        {"1234567890-=", "!@#$%^&*()_+", 2},
-        {"qwertyuiop[]", "QWERTYUIOP{}", 16},
-        {"asdfghjkl;'`", "ASDFGHJKL:\"~", 30},
-        {"\\", "|", 43},
-        {"zxcvbnm,./", "ZXCVBNM<>?", 44},
-    };
-    constexpr quint32 xkbOffset = 8;
-
-    *shift = false;
-    switch (character) {
-    case U'\n':
-        *key = {Qt::Key_Return, 28 + xkbOffset, 0xff0d, Qt::NoModifier};
-        return true;
-    case U'\t':
-        *key = {Qt::Key_Tab, 15 + xkbOffset, 0xff09, Qt::NoModifier};
-        return true;
-    case U' ':
-        *key = {Qt::Key_Space, 57 + xkbOffset, 0x20, Qt::NoModifier};
-        return true;
-    default:
-        break;
-    }
-    if (character == 0 || character > 0x7f) {
-        return false;
-    }
-
-    const char c = static_cast<char>(character);
-    for (const auto &row : rows) {
-        for (const bool shifted : {false, true}) {
-            const char *characters = shifted ? row.shifted : row.unshifted;
-            if (const char *found = strchr(characters, c)) {
-                // Qt names letter keys by their capital; ASCII keysyms match the character
-                const auto qtKey = static_cast<Qt::Key>(QChar::toUpper(character));
-                *key = {qtKey, row.firstCode + quint32(found - characters) + xkbOffset, character, Qt::NoModifier};
-                *shift = shifted;
-                return true;
-            }
-        }
-    }
-    return false;
-}
-
-void RemoteView::sendKeys(const QList<NativeKey> &keys)
-{
-    if (m_status != Connected || m_viewOnly) {
-        return;
-    }
-
-    Qt::KeyboardModifiers modifiers;
-    for (const NativeKey &key : keys) {
-        modifiers |= key.modifier;
-        QKeyEvent event(QEvent::KeyPress, key.key, modifiers, key.scanCode, key.keysym, 0);
-        handleKeyEvent(&event);
-    }
-    for (auto it = keys.crbegin(); it != keys.crend(); ++it) {
-        QKeyEvent event(QEvent::KeyRelease, it->key, modifiers, it->scanCode, it->keysym, 0);
-        handleKeyEvent(&event);
-        modifiers &= ~it->modifier;
-    }
-}
-
-// Tags clipboard data krdc sets with the RemoteView that received it
-static constexpr const char s_clipboardSourceMime[] = "application/x-krdc-source-view";
-
-static constexpr QLatin1StringView KEYCHAIN_SERVICE_NAME{"KRDC"};
-
-// Digest of the shareable content of clipboard data, ignoring krdc's tags
-static QByteArray clipboardFingerprint(const QMimeData *data)
-{
-    QCryptographicHash hash(QCryptographicHash::Sha1);
-    if (data->hasText()) {
-        // Line endings differ between platforms; do not let them look like new content
-        hash.addData(data->text().remove(QLatin1Char('\r')).toUtf8());
-    }
-    hash.addData(QByteArrayView("\0html\0", 7));
-    if (data->hasHtml()) {
-        hash.addData(data->html().toUtf8());
-    }
-    hash.addData(QByteArrayView("\0image\0", 8));
-    if (data->hasImage()) {
-        const QImage image = qvariant_cast<QImage>(data->imageData());
-        hash.addData(QByteArrayView(reinterpret_cast<const char *>(image.constBits()), image.sizeInBytes()));
-    }
-    return hash.result();
-}
-
-RemoteView::RemoteView(QWidget *parent)
+RemoteView::RemoteView(RemoteConnection *connection, QWidget *parent)
     : QWidget(parent)
-    , m_status(Disconnected)
-    , m_host(QString())
-    , m_port(0)
-    , m_viewOnly(false)
-    , m_scale(false)
-    , m_zoom(1.0)
-    , m_clipboard(nullptr)
-    , m_localCursorState(CursorOff)
-#ifdef USE_SSH_TUNNEL
-    , m_sshTunnelThread(nullptr)
-#endif
+    , m_connection(connection)
 {
     resize(0, 0);
     installEventFilter(this);
     setMouseTracking(true);
     setFocusPolicy(Qt::StrongFocus);
 
-    // Servers and remote applications drop keys that arrive in a burst
-    m_typingTimer.setSingleShot(true);
-    m_typingTimer.setInterval(typingInterval);
-    connect(&m_typingTimer, &QTimer::timeout, this, &RemoteView::typeNextCharacter);
-
-    static std::atomic<quint64> clipboardSourceCounter{0};
-    m_clipboardSourceId = ++clipboardSourceCounter;
-
-    m_clipboard = QApplication::clipboard();
-    connect(m_clipboard, &QClipboard::dataChanged, this, &RemoteView::localClipboardChanged);
-
-    m_modifierKeyInfo = new KModifierKeyInfo(this);
+    connection->setLocalDisplay([this] {
+        return RemoteConnection::LocalDisplay{screen(), availableSize(), devicePixelRatioF()};
+    });
+    connect(connection, &RemoteConnection::statusChanged, this, &RemoteView::handleStatusChanged);
+    connect(connection, &RemoteConnection::viewOnlyChanged, this, &RemoteView::handleViewOnlyChanged);
+    connect(connection, &RemoteConnection::framebufferResized, this, &RemoteView::handleFramebufferResized);
+    connect(connection, &RemoteConnection::framebufferUpdated, this, &RemoteView::handleFramebufferUpdated);
+    connect(connection, &RemoteConnection::cursorChanged, this, &RemoteView::setRemoteCursor);
+    connect(connection, &RemoteConnection::loginRequested, this, &RemoteView::askForLogin);
+#ifdef USE_SSH_TUNNEL
+    connect(connection, &RemoteConnection::sshHostKeyConfirmationRequested, this, &RemoteView::confirmSshHostKey);
+#endif
+    connect(connection, &RemoteConnection::quitting, this, [this] {
+        if (m_prompt) {
+            m_prompt->disconnect(this);
+            m_prompt->close();
+        }
+    });
 
 #ifdef HAVE_WAYLAND
     if (qGuiApp->platformName() == QLatin1String("wayland")) {
@@ -261,6 +100,10 @@ RemoteView::RemoteView(QWidget *parent)
 
 RemoteView::~RemoteView()
 {
+    // The connection can emit signals while it is deleted
+    m_connection->disconnect(this);
+    delete m_connection;
+
 #ifdef HAVE_WAYLAND
     if (qGuiApp->platformName() == QLatin1String("wayland")) {
         if (m_inhibition && m_inhibition->shortcutsAreInhibited()) {
@@ -270,96 +113,17 @@ RemoteView::~RemoteView()
 #endif
 }
 
-RemoteView::RemoteStatus RemoteView::status() const
+RemoteConnection *RemoteView::connection() const
 {
-    return m_status;
+    return m_connection;
 }
 
-void RemoteView::reportError(const ConnectionError &error)
+void RemoteView::handleStatusChanged(RemoteConnection::RemoteStatus status)
 {
-    qCWarning(KRDC) << "Connection error at stage" << ConnectionError::stageName(error.stage) << ":" << error.message << error.details;
-    Q_EMIT connectionError(error);
-}
-
-void RemoteView::setCanceledByUser()
-{
-    m_canceledByUser = true;
-}
-
-bool RemoteView::canceledByUser() const
-{
-    return m_canceledByUser;
-}
-
-ConnectionError::Stage RemoteView::stageForCurrentStatus() const
-{
-    switch (m_status) {
-    case Connected:
-        return ConnectionError::Stage::ConnectionLost;
-    case Authenticating:
-        return ConnectionError::Stage::Authentication;
-    case Preparing:
-        return ConnectionError::Stage::Session;
-    case Connecting:
-        return ConnectionError::Stage::Network;
-    default:
-        return ConnectionError::Stage::Unknown;
-    }
-}
-
-void RemoteView::setStatus(RemoteView::RemoteStatus s)
-{
-    if (m_status == s) {
-        return;
-    }
-
-    if (((1 + m_status) != s) && (s != Disconnected)) {
-        // follow state transition rules
-
-        if (s == Disconnecting) {
-            if (m_status == Disconnected) {
-                return;
-            }
-        } else {
-            Q_ASSERT(((int)s) >= 0);
-            if (m_status > s) {
-                m_status = Disconnected;
-                Q_EMIT statusChanged(Disconnected);
-            }
-            // smooth state transition
-            RemoteStatus origState = m_status;
-            for (int i = origState; i < s; ++i) {
-                m_status = (RemoteStatus)i;
-                Q_EMIT statusChanged((RemoteStatus)i);
-            }
-        }
-    }
-    m_status = s;
-    if (m_status != Connected) {
+    if (status != RemoteConnection::Connected) {
         m_pendingHostKey.reset();
     }
     updateKeyboardGrab();
-    Q_EMIT statusChanged(m_status);
-}
-
-bool RemoteView::supportsScaling() const
-{
-    return false;
-}
-
-bool RemoteView::supportsLocalCursor() const
-{
-    return false;
-}
-
-bool RemoteView::supportsViewOnly() const
-{
-    return false;
-}
-
-bool RemoteView::supportsClipboardSharing() const
-{
-    return false;
 }
 
 qreal RemoteView::zoomFactor() const
@@ -369,172 +133,20 @@ qreal RemoteView::zoomFactor() const
 
 qreal RemoteView::currentZoom() const
 {
-    return scaling() ? 1.0 : m_zoom;
-}
-
-void RemoteView::sendKeyCombination(QKeyCombination combination)
-{
-    QList<NativeKey> keys;
-    for (const Qt::Key modifier : {Qt::Key_Control, Qt::Key_Alt, Qt::Key_Shift, Qt::Key_Meta}) {
-        const NativeKey *native = nativeKey(modifier);
-        if (combination.keyboardModifiers() & native->modifier) {
-            keys << *native;
-        }
-    }
-    const NativeKey *key = nativeKey(combination.key());
-    if (!key) {
-        qCWarning(KRDC) << "Cannot send key" << combination.key();
-        return;
-    }
-    keys << *key;
-    sendKeys(keys);
-}
-
-void RemoteView::typeText(const QString &text)
-{
-    const bool wasTyping = isTyping();
-    m_typingQueue.append(text.toUcs4());
-    if (!wasTyping && isTyping()) {
-        Q_EMIT typingStarted();
-        typeNextCharacter();
-    }
-}
-
-bool RemoteView::isTyping() const
-{
-    return !m_typingQueue.isEmpty();
-}
-
-void RemoteView::stopTyping()
-{
-    if (!isTyping()) {
-        return;
-    }
-    m_typingQueue.clear();
-    m_typingTimer.stop();
-    Q_EMIT typingFinished(std::exchange(m_typingSkipped, 0));
-}
-
-void RemoteView::typeNextCharacter()
-{
-    if (m_status != Connected || m_viewOnly) {
-        stopTyping();
-        return;
-    }
-
-    if (!typeCharacter(m_typingQueue.takeFirst())) {
-        ++m_typingSkipped;
-    }
-    if (m_typingQueue.isEmpty()) {
-        Q_EMIT typingFinished(std::exchange(m_typingSkipped, 0));
-    } else {
-        m_typingTimer.start();
-    }
-}
-
-bool RemoteView::typeCharacter(char32_t character)
-{
-    NativeKey key;
-    bool shift;
-    if (!usKeyboardKey(character, &key, &shift)) {
-        return false;
-    }
-    sendKeys(shift ? QList<NativeKey>{*nativeKey(Qt::Key_Shift), key} : QList<NativeKey>{key});
-    return true;
-}
-
-QString RemoteView::host() const
-{
-    return m_host;
-}
-
-QSize RemoteView::framebufferSize()
-{
-    return QSize(0, 0);
-}
-
-void RemoteView::startQuitting()
-{
-    startQuittingConnection();
-
-#ifdef USE_SSH_TUNNEL
-    if (m_sshTunnelThread) {
-        delete m_sshTunnelThread;
-        m_sshTunnelThread = nullptr;
-    }
-#endif
-}
-
-bool RemoteView::isQuitting() const
-{
-    return false;
-}
-
-int RemoteView::port() const
-{
-    return m_port;
-}
-
-bool RemoteView::start()
-{
-#ifdef USE_SSH_TUNNEL
-    const HostSettings *prefs = hostSettings();
-    if (prefs->useSshTunnel()) {
-        Q_ASSERT(!m_sshTunnelThread);
-
-        m_sshTunnelThread = new SshTunnelThread(m_host.toUtf8(),
-                                                m_port,
-                                                /* tunnelPort */ 0,
-                                                prefs->sshTunnelPort(),
-                                                prefs->sshTunnelUserName().toUtf8(),
-                                                prefs->useSshTunnelLoopback());
-        connect(m_sshTunnelThread, &SshTunnelThread::hostKeyConfirmationRequested, this, &RemoteView::sshConfirmHostKey, Qt::QueuedConnection);
-        connect(m_sshTunnelThread, &SshTunnelThread::passwordRequest, this, &RemoteView::sshRequestPassword, Qt::QueuedConnection);
-        connect(m_sshTunnelThread, &SshTunnelThread::errorMessage, this, &RemoteView::sshErrorMessage);
-
-        m_host = QStringLiteral("127.0.0.1");
-
-        connect(m_sshTunnelThread, &SshTunnelThread::listenReady, this, [this] {
-            if (!m_sshTunnelThread) {
-                return; // quit after the tunnel's thread queued this
-            }
-            if (m_saveSshPassword) {
-                m_saveSshPassword = false;
-                saveWalletSshPassword();
-            }
-            m_port = m_sshTunnelThread->tunnelPort();
-            startConnection();
-        });
-        m_sshTunnelThread->start();
-        return true;
-    }
-#endif
-    return startConnection();
+    return m_horizontalFactor * devicePixelRatioF();
 }
 
 void RemoteView::updateConfiguration()
 {
+    m_connection->updateConfiguration();
     updateKeyboardGrab();
 }
 
-void RemoteView::keyEvent(QKeyEvent *)
+void RemoteView::handleViewOnlyChanged(bool viewOnly)
 {
-}
-
-bool RemoteView::viewOnly() const
-{
-    return m_viewOnly;
-}
-
-void RemoteView::setViewOnly(bool viewOnly)
-{
-    m_viewOnly = viewOnly;
-
     if (viewOnly) {
         setCursor(localDefaultCursor());
         m_pendingHostKey.reset();
-        unpressKeys();
-        unpressModifiers();
     } else {
         showLocalCursor(m_localCursorState);
     }
@@ -543,7 +155,7 @@ void RemoteView::setViewOnly(bool viewOnly)
 
 bool RemoteView::keyboardCaptured() const
 {
-    return m_status == Connected && !m_viewOnly && hasInputFocus();
+    return m_connection->acceptsInput() && hasInputFocus();
 }
 
 void RemoteView::updateKeyboardGrab()
@@ -592,9 +204,50 @@ bool RemoteView::scaling() const
     return m_scale;
 }
 
+QSize RemoteView::availableSize() const
+{
+    return parentWidget() ? parentWidget()->size() : QSize();
+}
+
+QSize RemoteView::sizeWithoutScrollBars() const
+{
+    const auto *scrollArea = parentWidget() ? qobject_cast<const QAbstractScrollArea *>(parentWidget()->parentWidget()) : nullptr;
+    return scrollArea ? scrollArea->maximumViewportSize() : RemoteView::availableSize();
+}
+
+bool RemoteView::windowFollowsFramebuffer() const
+{
+    return true;
+}
+
 void RemoteView::enableScaling(bool scale)
 {
-    m_scale = scale;
+    m_scale = scale && m_connection->supportsScaling();
+
+    if (m_scale) {
+        setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
+        setMinimumSize(1, 1);
+        if (parentWidget()) {
+            scaleResize(parentWidget()->width(), parentWidget()->height());
+        }
+    } else {
+        applyZoom();
+    }
+}
+
+void RemoteView::applyZoom()
+{
+    m_horizontalFactor = m_verticalFactor = m_zoom / devicePixelRatioF();
+
+    const QSize framebufferSize = m_connection->framebufferSize();
+    if (framebufferSize.isEmpty()) {
+        return;
+    }
+
+    const QSize size = (QSizeF(framebufferSize) * m_horizontalFactor).toSize();
+    setMaximumSize(size); // This is a hack to force Qt to center the view in the scroll area
+    setMinimumSize(size);
+    resize(size);
 }
 
 void RemoteView::setZoomFactor(qreal factor)
@@ -616,132 +269,165 @@ void RemoteView::setFullscreenMinimized(bool /*minimized*/)
 {
 }
 
-void RemoteView::scaleResize(int, int)
+void RemoteView::scaleResize(int w, int h)
 {
-}
-
-QUrl RemoteView::url() const
-{
-    return m_url;
-}
-
-bool RemoteView::passwordStorageEnabled() const
-{
-    return Settings::walletSupport();
-}
-
-void RemoteView::initializePasswordDialog(KPasswordDialog &dialog)
-{
-    dialog.setKeepPassword(passwordStorageEnabled() && hostSettings()->walletSupport());
-}
-
-bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
-{
-    // Disabling storage globally must not overwrite the host's preferred default.
-    if (!passwordStorageEnabled()) {
-        return false;
-    }
-    hostSettings()->setWalletSupport(dialog.keepPassword());
-    return dialog.keepPassword();
-}
-
-void RemoteView::readWalletPassword(std::function<void(const QString &)> onRead)
-{
-    readWalletPasswordForKey(m_url.toDisplayString(QUrl::StripTrailingSlash), std::move(onRead));
-}
-
-void RemoteView::saveWalletPassword(const QString &password)
-{
-    saveWalletPasswordForKey(m_url.toDisplayString(QUrl::StripTrailingSlash), password);
-}
-
-void RemoteView::deleteWalletPassword()
-{
-    deleteWalletPasswordForKey(m_url.toDisplayString(QUrl::StripTrailingSlash));
-}
-
-void RemoteView::readWalletPasswordForKey(const QString &key, std::function<void(const QString &)> onRead)
-{
-    if (!passwordStorageEnabled()) {
-        onRead(QString());
+    const QSize framebufferSize = m_connection->framebufferSize();
+    if (!m_scale || w <= 0 || h <= 0 || framebufferSize.isEmpty()) {
         return;
     }
 
-    // Not a child of the view: QtKeychain backends may not support deleting a running job.
-    auto *job = new QKeychain::ReadPasswordJob(KEYCHAIN_SERVICE_NAME, qApp);
-    job->setKey(key);
-    connect(job, &QKeychain::Job::finished, this, [this, job, onRead = std::move(onRead)]() {
-        if (isQuitting()) {
-            return;
-        }
+    m_horizontalFactor = static_cast<qreal>(w) / framebufferSize.width();
+    m_verticalFactor = static_cast<qreal>(h) / framebufferSize.height();
+    if (Settings::keepAspectRatio()) {
+        m_verticalFactor = m_horizontalFactor = qMin(m_verticalFactor, m_horizontalFactor);
+    }
 
-        QString password;
-        switch (job->error()) {
-        case QKeychain::NoError:
-            qCDebug(KRDC) << "Password read OK";
-            password = job->textData();
-            break;
-        case QKeychain::EntryNotFound:
-            qCDebug(KRDC) << "Password not found";
-            break;
-        default:
-            qCDebug(KRDC) << "QtKeychain read error:" << job->errorString();
-            break;
+    const QSize size(framebufferSize.width() * m_horizontalFactor, framebufferSize.height() * m_verticalFactor);
+    setMaximumSize(size); // This is a hack to force Qt to center the view in the scroll area
+    resize(size);
+}
+
+void RemoteView::handleFramebufferResized()
+{
+    if (m_connection->framebufferSize().isEmpty()) {
+        return;
+    }
+
+    if (m_scale) {
+        setMaximumSize(QSize(QWIDGETSIZE_MAX, QWIDGETSIZE_MAX));
+        if (parentWidget()) {
+            scaleResize(parentWidget()->width(), parentWidget()->height());
         }
-        onRead(password);
+    } else {
+        applyZoom();
+        if (windowFollowsFramebuffer()) {
+            Q_EMIT framebufferSizeChanged(width(), height());
+        }
+    }
+    update();
+}
+
+void RemoteView::handleDevicePixelRatioChange()
+{
+    handleFramebufferResized();
+}
+
+void RemoteView::handleFramebufferUpdated(const QRegion &region)
+{
+    QRegion viewRegion;
+    for (const QRect &rect : region) {
+        viewRegion += QRectF(rect.x() * m_horizontalFactor, rect.y() * m_verticalFactor, rect.width() * m_horizontalFactor, rect.height() * m_verticalFactor)
+                          .toAlignedRect()
+                          .adjusted(-1, -1, 1, 1);
+    }
+    update(viewRegion);
+}
+
+void RemoteView::paintEvent(QPaintEvent *event)
+{
+    if (m_horizontalFactor <= 0.0 || m_verticalFactor <= 0.0) {
+        return;
+    }
+
+    m_connection->withFramebuffer([this, event](const QImage &framebuffer) {
+        QPainter painter(this);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        for (const QRect &rect : event->region()) {
+            const QRectF source(rect.x() / m_horizontalFactor,
+                                rect.y() / m_verticalFactor,
+                                rect.width() / m_horizontalFactor,
+                                rect.height() / m_verticalFactor);
+            painter.drawImage(QRectF(rect), framebuffer, source);
+        }
     });
-    job->start();
 }
 
-void RemoteView::saveWalletPasswordForKey(const QString &key, const QString &password, std::function<void()> onSaved)
+QPointF RemoteView::framebufferPosition(const QPointF &position) const
 {
-    if (!passwordStorageEnabled() || password.isEmpty()) {
-        return;
+    // The epsilon stops exact pixel positions rounding down
+    return {std::floor(position.x() / m_horizontalFactor + 1e-6), std::floor(position.y() / m_verticalFactor + 1e-6)};
+}
+
+void RemoteView::handleMouseEvent(QMouseEvent *event)
+{
+    // QMouseEvent::position() can be rounded (bug in Qt), but QMouseEvent::globalPosition() is not.
+    const QPointF globalPosition = event->globalPosition();
+    const QPointF position = event->position().toPoint() + (globalPosition - globalPosition.toPoint());
+    m_connection->sendPointerEvent(event, framebufferPosition(position));
+}
+
+void RemoteView::handleWheelEvent(QWheelEvent *event)
+{
+    m_connection->sendPointerEvent(event, framebufferPosition(event->position()));
+}
+
+void RemoteView::setRemoteCursor(const QCursor &cursor)
+{
+    setCursor(m_localCursorState == CursorOn ? localDefaultCursor() : cursor);
+}
+
+void RemoteView::openPrompt(QDialog *dialog, std::function<void(int result)> onFinished)
+{
+    dialog->setAttribute(Qt::WA_DeleteOnClose);
+    m_prompt = dialog;
+    connect(dialog, &QDialog::finished, this, onFinished);
+    dialog->open();
+}
+
+void RemoteView::askForLogin(const RemoteConnection::LoginRequest &request)
+{
+    KPasswordDialog::KPasswordDialogFlags flags;
+    flags.setFlag(KPasswordDialog::ShowUsernameLine, request.needsUser);
+    flags.setFlag(KPasswordDialog::ShowDomainLine, request.needsDomain);
+    flags.setFlag(KPasswordDialog::ShowKeepPassword, request.canSavePassword);
+
+    auto *dialog = new KPasswordDialog(this, flags);
+    dialog->setPrompt(request.prompt);
+    dialog->setKeepPassword(request.savePassword);
+    if (request.needsUser) {
+        dialog->setUsername(request.login.user);
+    }
+    if (request.needsDomain) {
+        dialog->setDomain(request.login.domain);
+    }
+    dialog->setPassword(request.login.password);
+    if (!request.error.isEmpty()) {
+        dialog->showErrorMessage(request.error, KPasswordDialog::PasswordError);
     }
 
-    // Let an authenticated credential finish saving even if its view is closed.
-    // QtKeychain deletes the job after emitting finished().
-    auto *job = new QKeychain::WritePasswordJob(KEYCHAIN_SERVICE_NAME, qApp);
-    job->setKey(key);
-    job->setTextData(password);
-    connect(job, &QKeychain::Job::finished, job, [job]() {
-        if (job->error() == QKeychain::NoError) {
-            qCDebug(KRDC) << "Password write OK";
+    openPrompt(dialog, [this, dialog](int result) {
+        if (result == QDialog::Accepted) {
+            m_connection->provideLogin({dialog->username(), dialog->domain(), dialog->password()}, dialog->keepPassword());
         } else {
-            qCDebug(KRDC) << "QtKeychain write error:" << job->errorString();
+            m_connection->refuseLogin();
         }
-    });
-    if (onSaved) {
-        connect(job, &QKeychain::Job::finished, this, [job, onSaved = std::move(onSaved)]() {
-            if (job->error() == QKeychain::NoError) {
-                onSaved();
-            }
-        });
-    }
-    // Even a backend that finishes immediately must not re-enter the calling handler.
-    QTimer::singleShot(0, job, [job]() {
-        job->start();
     });
 }
 
-void RemoteView::deleteWalletPasswordForKey(const QString &key)
+#ifdef USE_SSH_TUNNEL
+void RemoteView::confirmSshHostKey(const QString &host, int port, const QString &fingerprint)
 {
-    if (!passwordStorageEnabled()) {
-        return;
-    }
+    auto *dialog = new QMessageBox(QMessageBox::Warning, i18nc("@title:window", "Verify SSH Host Key"), {}, QMessageBox::Cancel, this);
+    dialog->setOption(QMessageBox::Option::DontUseNativeDialog);
+    dialog->setTextFormat(Qt::PlainText);
+    dialog->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
+    dialog->setText(i18nc("@info", "The SSH server %1 on port %2 presented an unknown host key.\n\nFingerprint: %3", host, QString::number(port), fingerprint));
+    dialog->setInformativeText(i18nc("@info",
+                                     "Compare the fingerprint with one obtained from your server administrator through a trusted channel. "
+                                     "If it matches, save the key and continue connecting."));
+    const QAbstractButton *trustButton = dialog->addButton(i18nc("@action:button", "Trust and Connect"), QMessageBox::AcceptRole);
+    dialog->setDefaultButton(QMessageBox::Cancel);
+    dialog->setEscapeButton(QMessageBox::Cancel);
 
-    // Not in a nested event loop: the caller's view could be deleted while it runs.
-    auto *job = new QKeychain::DeletePasswordJob(KEYCHAIN_SERVICE_NAME, qApp);
-    job->setKey(key);
-    connect(job, &QKeychain::Job::finished, job, [job]() {
-        if (job->error() == QKeychain::NoError) {
-            qCDebug(KRDC) << "Password delete OK";
+    openPrompt(dialog, [this, dialog, trustButton](int) {
+        if (dialog->clickedButton() == trustButton) {
+            m_connection->acceptSshHostKey();
         } else {
-            qCDebug(KRDC) << "QtKeychain delete error:" << job->errorString();
+            m_connection->cancel();
         }
     });
-    job->start();
 }
+#endif
 
 QCursor RemoteView::localDefaultCursor() const
 {
@@ -764,8 +450,7 @@ void RemoteView::focusOutEvent(QFocusEvent *event)
 
     // A held-back host key was never sent, just drop it
     m_pendingHostKey.reset();
-    unpressKeys();
-    unpressModifiers();
+    m_connection->releaseKeys();
 
     QWidget::focusOutEvent(event);
 }
@@ -780,7 +465,7 @@ bool RemoteView::event(QEvent *event)
             if (m_pendingHostKey && keyEvent->isAutoRepeat()) {
                 return true;
             }
-            if (event->type() == QEvent::KeyPress && !keyEvent->isAutoRepeat() && m_modifiers.isEmpty()) {
+            if (event->type() == QEvent::KeyPress && !keyEvent->isAutoRepeat() && !m_connection->hasPressedModifiers()) {
                 // Could be a tap or a modifier, hold it back until we know.
                 // With another modifier down it is already a combination.
                 m_pendingHostKey.reset(keyEvent->clone());
@@ -796,7 +481,7 @@ bool RemoteView::event(QEvent *event)
             flushPendingHostKey();
         }
 
-        forwardKeyEvent(keyEvent);
+        m_connection->sendKeyEvent(keyEvent);
         return true;
         break;
     }
@@ -832,7 +517,7 @@ bool RemoteView::eventFilter(QObject *obj, QEvent *event)
             return true;
         }
     }
-    if (m_viewOnly) {
+    if (m_connection->viewOnly()) {
         if (event->type() == QEvent::KeyPress || event->type() == QEvent::KeyRelease || event->type() == QEvent::MouseButtonDblClick
             || event->type() == QEvent::MouseButtonPress || event->type() == QEvent::MouseButtonRelease || event->type() == QEvent::Wheel
             || event->type() == QEvent::MouseMove) {
@@ -859,168 +544,18 @@ bool RemoteView::eventFilter(QObject *obj, QEvent *event)
     return QWidget::eventFilter(obj, event);
 }
 
-void RemoteView::forwardKeyEvent(QKeyEvent *event)
-{
-    const int key = event->key();
-    if (isModifierKey(key)) {
-        if (event->type() == QEvent::KeyPress) {
-            m_modifiers[event->nativeScanCode()] = {key, event->nativeVirtualKey()};
-        } else {
-            auto pressed = m_modifiers.find(event->nativeScanCode());
-            if (pressed == m_modifiers.end()) {
-                pressed = std::find_if(m_modifiers.begin(), m_modifiers.end(), [key](const ModifierKey &modifier) {
-                    return modifier.synthesized && modifier.key == key;
-                });
-            }
-            if (pressed != m_modifiers.end()) {
-                const quint32 scanCode = pressed.key();
-                const ModifierKey modifier = *pressed;
-                m_modifiers.erase(pressed);
-                if (modifier.synthesized) {
-                    // Release the key KRDC pressed, which may be the other one of a left/right pair
-                    QKeyEvent release(QEvent::KeyRelease, key, event->modifiers(), scanCode, modifier.nativeVirtualKey, 0);
-                    handleKeyEvent(&release);
-                    return;
-                }
-            } else {
-                unpressModifiers();
-            }
-        }
-    } else if (const quint32 scanCode = event->nativeScanCode()) {
-        if (event->type() == QEvent::KeyPress) {
-            m_pressedKeys.insert(scanCode, {key, event->nativeVirtualKey()});
-        } else if (!m_pressedKeys.remove(scanCode)) {
-            // Pressed while focus was elsewhere, such as Enter on the session's tab
-            return;
-        }
-    }
-
-    handleKeyEvent(event);
-}
-
 void RemoteView::sendTypedKey(QKeyEvent *event)
 {
-    if (!keyboardCaptured()) {
-        return;
+    if (keyboardCaptured()) {
+        m_connection->sendTypedKey(event);
     }
-    // The Shift press went to the other widget, so the remote desktop needs its own
-    const bool shiftDown = std::ranges::any_of(m_modifiers, [](const ModifierKey &modifier) {
-        return modifier.key == Qt::Key_Shift;
-    });
-    if (event->modifiers().testFlag(Qt::ShiftModifier) && !shiftDown) {
-        const NativeKey *shift = nativeKey(Qt::Key_Shift);
-        QKeyEvent press(QEvent::KeyPress, Qt::Key_Shift, Qt::ShiftModifier, shift->scanCode, shift->keysym, 0);
-        handleKeyEvent(&press);
-        m_modifiers[shift->scanCode] = {Qt::Key_Shift, shift->keysym, true};
-    }
-    forwardKeyEvent(event);
 }
 
 void RemoteView::flushPendingHostKey()
 {
     if (m_pendingHostKey) {
         const std::unique_ptr<QKeyEvent> hostKey = std::move(m_pendingHostKey);
-        forwardKeyEvent(hostKey.get());
-    }
-}
-
-void RemoteView::localClipboardChanged()
-{
-    if (m_status != Connected) {
-        return;
-    }
-
-    if (!hostSettings()->clipboardSharing()) {
-        return;
-    }
-
-    if (m_viewOnly) {
-        return;
-    }
-
-    const QMimeData *data = m_clipboard->mimeData(QClipboard::Clipboard);
-    if (!data) {
-        return;
-    }
-
-    if (m_clipboard->ownsClipboard()) {
-        // Set by krdc: relay data from other views, but never echo our own
-        const QByteArray source = data->data(QLatin1String(s_clipboardSourceMime));
-        if (source.isEmpty() || source.toULongLong() == m_clipboardSourceId) {
-            return;
-        }
-        // Files from another view live on that view's FreeRDP FUSE mount,
-        // whose path is fixed per process, so they cannot be relayed. Clear
-        // our remote clipboard instead of leaving whatever we relayed last,
-        // so a paste there produces nothing rather than stale content.
-        if (data->hasUrls()) {
-            QMimeData empty;
-            empty.setText(QString());
-            handleLocalClipboardChanged(&empty);
-            return;
-        }
-    }
-
-    // A change can advertise text yet yield none, e.g. an offer that can no
-    // longer be read, and is then followed by the real content. Forwarding it
-    // would only clear the remote clipboard.
-    if (data->hasText() && data->text().isEmpty() && !data->hasUrls() && !data->hasHtml() && !data->hasImage()) {
-        return;
-    }
-
-    handleLocalClipboardChanged(data);
-}
-
-void RemoteView::remoteClipboardChanged(QMimeData *data)
-{
-    // Backends may deliver clipboard data from their network thread
-    if (QThread::currentThread() != thread()) {
-        // Own the data in the functor so it is freed if the view is
-        // destroyed before the queued call runs
-        QMetaObject::invokeMethod(
-            this,
-            [this, owned = std::unique_ptr<QMimeData>(data)]() mutable {
-                remoteClipboardChanged(owned.release());
-            },
-            Qt::QueuedConnection);
-        return;
-    }
-
-    if (!hostSettings()->clipboardSharing() || m_viewOnly) {
-        delete data;
-        return;
-    }
-
-    // Some servers announce back what the client just sent them. Dropping
-    // data that matches what krdc already holds keeps two sessions from
-    // relaying the same content to each other forever.
-    if (m_clipboard->ownsClipboard()) {
-        const QMimeData *current = m_clipboard->mimeData(QClipboard::Clipboard);
-        if (current && clipboardFingerprint(current) == clipboardFingerprint(data)) {
-            delete data;
-            return;
-        }
-    }
-
-    data->setData(QLatin1String(s_clipboardSourceMime), QByteArray::number(m_clipboardSourceId));
-    m_clipboard->setMimeData(data, QClipboard::Clipboard);
-}
-
-void RemoteView::unpressKeys()
-{
-    const auto keys = std::exchange(m_pressedKeys, {});
-    for (auto it = keys.cbegin(); it != keys.cend(); ++it) {
-        QKeyEvent event(QEvent::KeyRelease, it->key, Qt::NoModifier, it.key(), it->nativeVirtualKey, 0, QString(), false, 1, QInputDevice::primaryKeyboard());
-        handleKeyEvent(&event);
-    }
-}
-
-void RemoteView::unpressModifiers()
-{
-    const auto modifiers = std::exchange(m_modifiers, {});
-    for (auto it = modifiers.cbegin(); it != modifiers.cend(); ++it) {
-        QKeyEvent event(QEvent::KeyRelease, it->key, Qt::NoModifier, it.key(), it->nativeVirtualKey, 0, QString(), false, 1, QInputDevice::primaryKeyboard());
-        handleKeyEvent(&event);
+        m_connection->sendKeyEvent(hostKey.get());
     }
 }
 
@@ -1046,159 +581,4 @@ void RemoteView::setKeyboardGrabbed(bool grab)
 #endif
         releaseKeyboard();
     }
-}
-
-#ifdef USE_SSH_TUNNEL
-void RemoteView::readWalletSshPassword(std::function<void(const QString &)> onRead)
-{
-    readWalletPasswordForKey(QStringLiteral("SSHTUNNEL") + m_url.toDisplayString(QUrl::StripTrailingSlash), std::move(onRead));
-}
-
-void RemoteView::saveWalletSshPassword()
-{
-    saveWalletPasswordForKey(QStringLiteral("SSHTUNNEL") + m_url.toDisplayString(QUrl::StripTrailingSlash), m_sshTunnelThread->password());
-}
-
-void RemoteView::sshConfirmHostKey(const QString &host, int port, const QString &fingerprint)
-{
-    if (!m_sshTunnelThread || sender() != m_sshTunnelThread) {
-        return;
-    }
-
-    auto *dialog = new QMessageBox(QMessageBox::Warning, i18nc("@title:window", "Verify SSH Host Key"), {}, QMessageBox::Cancel, this);
-    dialog->setOption(QMessageBox::Option::DontUseNativeDialog);
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    dialog->setTextFormat(Qt::PlainText);
-    dialog->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
-    dialog->setText(i18nc("@info", "The SSH server %1 on port %2 presented an unknown host key.\n\nFingerprint: %3", host, QString::number(port), fingerprint));
-    dialog->setInformativeText(i18nc("@info",
-                                     "Compare the fingerprint with one obtained from your server administrator through a trusted channel. "
-                                     "If it matches, save the key and continue connecting."));
-    const auto *trustButton = dialog->addButton(i18nc("@action:button", "Trust and Connect"), QMessageBox::AcceptRole);
-    dialog->setDefaultButton(QMessageBox::Cancel);
-    dialog->setEscapeButton(QMessageBox::Cancel);
-
-    const QPointer<SshTunnelThread> tunnel(m_sshTunnelThread);
-    connect(tunnel, &QObject::destroyed, dialog, &QObject::deleteLater);
-    connect(dialog, &QMessageBox::finished, this, [this, dialog, trustButton, tunnel] {
-        if (!tunnel) {
-            return;
-        }
-        if (dialog->clickedButton() == trustButton) {
-            tunnel->acceptHostKey();
-        } else {
-            setCanceledByUser();
-            startQuitting();
-        }
-    });
-    dialog->open();
-}
-
-void RemoteView::sshRequestPassword(SshTunnelThread::PasswordRequestFlags flags)
-{
-    if (!m_sshTunnelThread || sender() != m_sshTunnelThread) {
-        return;
-    }
-    qCDebug(KRDC) << "request ssh password";
-    m_saveSshPassword = false;
-
-    if ((flags & SshTunnelThread::IgnoreWallet) == SshTunnelThread::IgnoreWallet) {
-        askForSshPassword();
-        return;
-    }
-    readWalletSshPassword([this](const QString &walletPassword) {
-        if (walletPassword.isNull()) {
-            askForSshPassword();
-        } else {
-            m_sshTunnelThread->setPassword(walletPassword, SshTunnelThread::PasswordFromWallet);
-        }
-    });
-}
-
-void RemoteView::askForSshPassword()
-{
-    const QPointer<SshTunnelThread> tunnel(m_sshTunnelThread);
-    auto *dialog = new KPasswordDialog(this, passwordStorageEnabled() ? KPasswordDialog::ShowKeepPassword : KPasswordDialog::NoFlags);
-    dialog->setAttribute(Qt::WA_DeleteOnClose);
-    initializePasswordDialog(*dialog);
-    dialog->setPrompt(i18n("Please enter the SSH password."));
-
-    connect(tunnel, &QObject::destroyed, dialog, &QObject::deleteLater);
-    connect(dialog, &QDialog::finished, this, [this, dialog, tunnel](int result) {
-        if (!tunnel) {
-            return;
-        }
-        if (result == QDialog::Accepted) {
-            m_saveSshPassword = acceptPasswordDialog(*dialog);
-            tunnel->setPassword(dialog->password(), SshTunnelThread::PasswordFromDialog);
-        } else {
-            qCDebug(KRDC) << "ssh password dialog not accepted";
-            setCanceledByUser();
-            startQuitting();
-        }
-    });
-    dialog->open();
-}
-
-void RemoteView::sshErrorMessage(const QString &message, SshTunnelThread::Failure failure)
-{
-    qCritical(KRDC) << failure << message;
-
-    const HostSettings *prefs = hostSettings();
-    const QString sshPort = QString::number(prefs->sshTunnelPort());
-    ConnectionError error =
-        ConnectionError::create(ConnectionError::Stage::SshTunnel, i18nc("@label", "The SSH tunnel on port %1 could not be set up.", sshPort), message);
-    switch (failure) {
-    case SshTunnelThread::Failure::Connect:
-        error.title = i18nc("@title connection error", "SSH server not reachable");
-        error.message = i18nc("@label", "The SSH server did not accept a connection on port %1.", sshPort);
-        error.steps = {
-            i18nc("@info", "Make sure the SSH server is running and listens on port %1.", sshPort),
-            i18nc("@info", "Check the host name, and that the computer is reachable from this network."),
-            i18nc("@info", "Check that no firewall blocks SSH connections."),
-        };
-        break;
-    case SshTunnelThread::Failure::Authentication:
-        error.title = i18nc("@title connection error", "SSH login failed");
-        error.message = prefs->sshTunnelUserName().isEmpty() ? i18nc("@label", "The SSH server did not accept the login.")
-                                                             : i18nc("@label", "The SSH server did not accept the login for “%1”.", prefs->sshTunnelUserName());
-        error.steps = {
-            i18nc("@info", "Check the SSH user name in the host settings, and the password."),
-            i18nc("@info", "If you use key authentication, add the key to your SSH agent with ssh-add, and make sure it is authorized on the server."),
-            i18nc("@info", "If the SSH server does not allow password logins, set up key authentication."),
-        };
-        break;
-    case SshTunnelThread::Failure::LocalSocket:
-        error.message = i18nc("@label", "No free local port could be opened for the tunnel on this computer.");
-        error.steps = {
-            i18nc("@info", "Close other applications that open many network connections, then connect again."),
-        };
-        error.actions = ConnectionError::Retry;
-        break;
-    case SshTunnelThread::Failure::HostKey:
-        error.title = i18nc("@title connection error", "SSH host key verification failed");
-        error.message = message;
-        error.details.clear();
-        error.steps = {i18nc("@info", "Confirm the SSH host key fingerprint with the server administrator before connecting again.")};
-        break;
-    }
-    // Report first: quitting emits disconnected().
-    reportError(error);
-    startQuitting();
-}
-#endif
-
-bool RemoteView::isCapsLockEnabled()
-{
-    return m_modifierKeyInfo->isKeyLatched(Qt::Key_CapsLock) || m_modifierKeyInfo->isKeyLocked(Qt::Key_CapsLock);
-}
-
-bool RemoteView::isNumLockEnabled()
-{
-    return m_modifierKeyInfo->isKeyLatched(Qt::Key_NumLock) || m_modifierKeyInfo->isKeyLocked(Qt::Key_NumLock);
-}
-
-bool RemoteView::isScrollLockEnabled()
-{
-    return m_modifierKeyInfo->isKeyLatched(Qt::Key_ScrollLock) || m_modifierKeyInfo->isKeyLocked(Qt::Key_ScrollLock);
 }

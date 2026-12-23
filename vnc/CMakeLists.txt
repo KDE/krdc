@@ -5,6 +5,7 @@ target_sources(krdc_vncplugin PRIVATE
     vnchostsettingsdialog.cpp
     vnchostsettings.cpp
     vncclientthread.cpp
+    vncconnection.cpp
     vncviewfactory.cpp
     vncview.cpp
 )

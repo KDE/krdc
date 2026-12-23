@@ -6,11 +6,10 @@
 
 #include "../sessionactions.h"
 #include "../connectiontab.h"
+#include "fakeconnection.h"
 #include "remoteview.h"
 
 #include <KActionCollection>
-#include <KConfig>
-#include <KConfigGroup>
 
 #include <QAction>
 #include <QApplication>
@@ -20,67 +19,47 @@
 #include <QTest>
 #include <QTimer>
 
-// A connected view that records the text typed into it.
+// A connected session that records the text typed into it.
+class TestConnection : public FakeConnection
+{
+public:
+    bool supportsScaling() const override
+    {
+        return true;
+    }
+
+    QString typed;
+
+protected:
+    bool typeCharacter(char32_t character) override
+    {
+        if (!FakeConnection::typeCharacter(character)) {
+            return false;
+        }
+        typed += QChar::fromUcs4(character);
+        return true;
+    }
+};
+
 class TestView : public RemoteView
 {
     Q_OBJECT
 
 public:
-    TestView()
-    {
-        setStatus(Connected);
-    }
+    using RemoteView::RemoteView;
 
-    HostSettings *hostSettings() override
-    {
-        return &m_settings;
-    }
-    bool supportsScaling() const override
-    {
-        return true;
-    }
     qreal currentZoom() const override
     {
         return scaling() ? scaledZoom : zoomFactor();
     }
 
     qreal scaledZoom = 1.0; // the zoom that Fit to Window results in
-    QString typed;
-
-protected:
-    bool typeCharacter(char32_t character) override
-    {
-        typed += QChar::fromUcs4(character);
-        return true;
-    }
-    bool startConnection() override
-    {
-        return true;
-    }
-    void startQuittingConnection() override
-    {
-    }
-    void handleKeyEvent(QKeyEvent *) override
-    {
-    }
-    void handleWheelEvent(QWheelEvent *) override
-    {
-    }
-    void handleMouseEvent(QMouseEvent *) override
-    {
-    }
-    void handleLocalClipboardChanged(const QMimeData *) override
-    {
-    }
-
-private:
-    KConfig m_config{QString(), KConfig::SimpleConfig}; // in memory
-    HostSettings m_settings{m_config.group(QStringLiteral("host"))};
 };
 
 // A tab with its view, which the tab owns
 struct Session {
-    TestView *view = new TestView;
+    TestConnection *connection = new TestConnection;
+    TestView *view = new TestView(connection);
     ConnectionTab tab{view, QUrl(QStringLiteral("test://host")), {}, nullptr};
 };
 
@@ -98,6 +77,8 @@ private Q_SLOTS:
     void zoomStepsEnd();
     void actionsFollowTab();
     void typeCopiedLine();
+    void reportsSkippedCharacters_data();
+    void reportsSkippedCharacters();
 
 private:
     KActionCollection m_collection{this};
@@ -132,8 +113,8 @@ void SessionActionsTest::zoomChoiceReplacesFitting()
     QCOMPARE(session.view->scaling(), expectedScale);
     QCOMPARE(session.tab.fit(), expectedFit);
     // for the next connection
-    QCOMPARE(session.view->hostSettings()->windowedScale(), expectedScale);
-    QCOMPARE(session.view->hostSettings()->windowedFit(), expectedFit);
+    QCOMPARE(session.connection->hostSettings()->windowedScale(), expectedScale);
+    QCOMPARE(session.connection->hostSettings()->windowedFit(), expectedFit);
 }
 
 void SessionActionsTest::fullScreenKeepsWindowedFit()
@@ -144,7 +125,7 @@ void SessionActionsTest::fullScreenKeepsWindowedFit()
     session.tab.setWindowState(Qt::WindowFullScreen);
     m_collection.action(QStringLiteral("scale"))->trigger();
 
-    const HostSettings *settings = session.view->hostSettings();
+    const HostSettings *settings = session.connection->hostSettings();
     QCOMPARE(settings->windowedFit(), HostSettings::Fit::Width);
     QCOMPARE(settings->windowedScale(), false);
     QCOMPARE(settings->fullscreenScale(), true);
@@ -211,7 +192,7 @@ void SessionActionsTest::actionsFollowTab()
     QAction *viewOnly = m_collection.action(QStringLiteral("view_only"));
 
     Session watched;
-    watched.view->setViewOnly(true);
+    watched.connection->setViewOnly(true);
     watched.view->enableScaling(true);
     m_actions.setTab(&watched.tab);
     QVERIFY(fitToWindow->isChecked());
@@ -225,7 +206,7 @@ void SessionActionsTest::actionsFollowTab()
     QVERIFY(sendCtrlAltDel->isEnabled());
 
     viewOnly->trigger();
-    QVERIFY(controlled.view->viewOnly());
+    QVERIFY(controlled.connection->viewOnly());
     QVERIFY(!sendCtrlAltDel->isEnabled());
 
     // The New Connection page
@@ -241,7 +222,7 @@ void SessionActionsTest::typeCopiedLine()
 
     Session session;
     m_actions.setTab(&session.tab);
-    QSignalSpy finished(session.view, &RemoteView::typingFinished);
+    QSignalSpy finished(session.connection, &RemoteConnection::typingFinished);
     // Leftover line breaks would make it ask first, so cancel that to fail instead of waiting for an answer
     QTimer cancelDialog;
     connect(&cancelDialog, &QTimer::timeout, this, []() {
@@ -253,7 +234,38 @@ void SessionActionsTest::typeCopiedLine()
     m_collection.action(QStringLiteral("type_clipboard"))->trigger();
 
     QVERIFY(finished.wait());
-    QCOMPARE(session.view->typed, QStringLiteral("ls -l"));
+    QCOMPARE(session.connection->typed, QStringLiteral("ls -l"));
+}
+
+void SessionActionsTest::reportsSkippedCharacters_data()
+{
+    QTest::addColumn<bool>("switchTab");
+    QTest::addColumn<int>("expectedMessages");
+
+    QTest::newRow("current tab") << false << 1;
+    QTest::newRow("another tab by now") << true << 0;
+}
+
+void SessionActionsTest::reportsSkippedCharacters()
+{
+    QFETCH(bool, switchTab);
+    QFETCH(int, expectedMessages);
+
+    // The US keyboard has no key for the second one
+    QGuiApplication::clipboard()->setText(QStringLiteral("a\u0161"));
+
+    Session session;
+    Session other;
+    m_actions.setTab(&session.tab);
+    QSignalSpy finished(session.connection, &RemoteConnection::typingFinished);
+    const QSignalSpy messages(&m_actions, &SessionActions::messageRequested);
+    m_collection.action(QStringLiteral("type_clipboard"))->trigger();
+    if (switchTab) {
+        m_actions.setTab(&other.tab);
+    }
+
+    QVERIFY(finished.wait());
+    QCOMPARE(messages.count(), expectedMessages);
 }
 
 int main(int argc, char *argv[])

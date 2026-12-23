@@ -53,7 +53,7 @@ public:
 
 Q_SIGNALS:
     /** The view is connecting or connected. Its end is reported by the signals below. */
-    void statusChanged(RemoteView::RemoteStatus status);
+    void statusChanged(RemoteConnection::RemoteStatus status);
     /** The status page shows an error. The view is still there, but not for long if the error is fatal. */
     void errorShown();
     /** The view is gone, and the tab stays to show why. */
@@ -70,7 +70,7 @@ protected:
 
 private:
     void connectStatusWidget();
-    void updateStatus(RemoteView::RemoteStatus status);
+    void updateStatus(RemoteConnection::RemoteStatus status);
     void showError(const ConnectionError &error);
     /** The view disconnected, whether or not the user asked for it. */
     void handleDisconnected();

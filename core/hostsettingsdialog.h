@@ -9,7 +9,7 @@
 #define HOSTSETTINGSDIALOG_H
 
 #include "krdccore_export.h"
-#include "remoteview.h"
+#include "remoteconnection.h"
 
 #include <QList>
 

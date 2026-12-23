@@ -11,18 +11,19 @@
 
 #include <optional>
 
-class RdpSession;
+class RdpConnection;
 class QFocusEvent;
 class QInputMethodEvent;
 class QKeyEvent;
 class QResizeEvent;
+class QSinglePointEvent;
 
 class RdpMonitorView : public QWidget
 {
     Q_OBJECT
 
 public:
-    RdpMonitorView(RdpSession *session, const QRect &remoteRect, QWidget *parent = nullptr);
+    RdpMonitorView(RdpConnection *connection, const QRect &remoteRect, QWidget *parent = nullptr);
 
     void showLocalCursor(bool show);
     void setRemoteCursor(const QCursor &cursor);
@@ -55,15 +56,13 @@ protected:
     void focusInEvent(QFocusEvent *event) override;
     void focusOutEvent(QFocusEvent *event) override;
 
-private Q_SLOTS:
-    void onRectangleUpdated(const QRect &remoteUpdate, const QSize &remoteSize);
-
 private:
-    void forwardInput(QEvent *event);
+    void onFramebufferUpdated(const QRegion &region);
+    void forwardInput(QSinglePointEvent *event);
     void updateRemoteCursor();
     QRectF remoteCursorRect() const;
 
-    RdpSession *m_session;
+    RdpConnection *m_connection;
     QRect m_remoteRect;
     QCursor m_remoteCursor;
     std::optional<QPoint> m_remoteCursorPosition;

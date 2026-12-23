@@ -9,8 +9,6 @@
 
 #include "remoteviewfactory.h"
 
-#include "testview.h"
-
 class TestViewFactory : public RemoteViewFactory
 {
     Q_OBJECT
@@ -20,7 +18,7 @@ public:
 
     bool supportsUrl(const QUrl &url) const override;
 
-    RemoteView *createView(QWidget *parent, const QUrl &url, KConfigGroup configGroup) override;
+    RemoteConnection *createConnection(const QUrl &url, KConfigGroup configGroup) override;
 
     HostSettingsDialog *createHostSettingsDialog(KConfigGroup configGroup, QWidget *parent) override;
 

@@ -87,21 +87,21 @@ void RdpInputTest::initTestCase()
     m_parent = std::make_unique<QWidget>();
     m_parent->resize(ScaledViewSize);
     const QUrl url(QStringLiteral("rdp://user:password@localhost:%1").arg(m_server->serverPort()));
-    m_view.reset(result.plugin->createView(m_parent.get(), url, group));
+    m_view.reset(result.plugin->createView(result.plugin->createConnection(url, group), m_parent.get()));
 
-    const QSignalSpy disconnected(m_view.get(), &RemoteView::disconnected);
+    const QSignalSpy disconnected(m_view->connection(), &RemoteConnection::disconnected);
     const auto finished = [this, &disconnected] {
-        return m_view->status() == RemoteView::Connected || !disconnected.isEmpty();
+        return m_view->connection()->status() == RemoteConnection::Connected || !disconnected.isEmpty();
     };
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
     QVERIFY(QTest::qWaitFor(finished, Timeout));
     QVERIFY(disconnected.isEmpty());
-    QCOMPARE(m_view->framebufferSize(), RemoteSize);
+    QCOMPARE(m_view->connection()->framebufferSize(), RemoteSize);
 }
 
 void RdpInputTest::init()
 {
-    m_view->setViewOnly(false);
+    m_view->connection()->setViewOnly(false);
     m_view->enableScaling(false);
     m_server->mouseEvents.clear();
     m_server->keyboardEvents.clear();
@@ -110,7 +110,7 @@ void RdpInputTest::init()
 void RdpInputTest::cleanupTestCase()
 {
     if (m_view) {
-        m_view->startQuitting();
+        m_view->connection()->startQuitting();
     }
     m_server.reset();
     QThreadPool::globalInstance()->waitForDone();
@@ -226,13 +226,13 @@ void RdpInputTest::wheel()
 
 void RdpInputTest::viewOnlySuppressesMouseAndWheel()
 {
-    m_view->setViewOnly(true);
+    m_view->connection()->setViewOnly(true);
     sendMouse(m_view.get(), QEvent::MouseMove, QPointF(10.0, 20.0), Qt::NoButton);
     sendMouse(m_view.get(), QEvent::MouseButtonPress, QPointF(10.0, 20.0), Qt::LeftButton);
     sendMouse(m_view.get(), QEvent::MouseButtonRelease, QPointF(10.0, 20.0), Qt::LeftButton);
     sendMouse(m_view.get(), QEvent::MouseButtonDblClick, QPointF(10.0, 20.0), Qt::LeftButton);
     sendWheel(m_view.get(), QPointF(10.0, 20.0), QPoint(0, 120));
-    m_view->setViewOnly(false);
+    m_view->connection()->setViewOnly(false);
 
     QVERIFY(flushEvents());
     QCOMPARE(m_server->mouseEvents, QStringList{});

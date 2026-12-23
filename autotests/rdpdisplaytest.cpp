@@ -59,7 +59,7 @@ void RdpDisplayTest::initTestCase()
 void RdpDisplayTest::cleanup()
 {
     if (m_view) {
-        m_view->startQuitting();
+        m_view->connection()->startQuitting();
     }
     m_server.reset();
     QThreadPool::globalInstance()->waitForDone();
@@ -83,14 +83,14 @@ void RdpDisplayTest::connectAndResize()
     m_server->enableDisplay = true;
 
     const QUrl url(QStringLiteral("rdp://user:password@localhost:%1").arg(m_server->serverPort()));
-    m_view.reset(m_factory->createView(m_parent.get(), url, group));
-    const QSignalSpy disconnected(m_view.get(), &RemoteView::disconnected);
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, group), m_parent.get()));
+    const QSignalSpy disconnected(m_view->connection(), &RemoteConnection::disconnected);
 
-    QVERIFY(m_view->start());
+    QVERIFY(m_view->connection()->start());
     m_view->scaleResize(1200, 800);
 
     const auto ready = [this, &disconnected] {
-        return (m_view->status() == RemoteView::Connected && m_server->dispCreationStatus.has_value()) || !disconnected.isEmpty();
+        return (m_view->connection()->status() == RemoteConnection::Connected && m_server->dispCreationStatus.has_value()) || !disconnected.isEmpty();
     };
     QVERIFY(QTest::qWaitFor(ready, Timeout));
     QVERIFY(disconnected.isEmpty());

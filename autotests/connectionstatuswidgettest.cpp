@@ -170,18 +170,18 @@ void ConnectionStatusWidgetTest::onlyUserChangesSetting()
 
 void ConnectionStatusWidgetTest::attemptsStartOverOnceConnected_data()
 {
-    QTest::addColumn<RemoteView::RemoteStatus>("reached");
+    QTest::addColumn<RemoteConnection::RemoteStatus>("reached");
     QTest::addColumn<int>("expectedAttempt");
     QTest::addColumn<bool>("expectedConnected");
 
     // Starting over here would keep a failing server from getting longer waits
-    QTest::newRow("dropped before connecting") << RemoteView::Preparing << 3 << false;
-    QTest::newRow("dropped after connecting") << RemoteView::Connected << 0 << true;
+    QTest::newRow("dropped before connecting") << RemoteConnection::Preparing << 3 << false;
+    QTest::newRow("dropped after connecting") << RemoteConnection::Connected << 0 << true;
 }
 
 void ConnectionStatusWidgetTest::attemptsStartOverOnceConnected()
 {
-    QFETCH(RemoteView::RemoteStatus, reached);
+    QFETCH(RemoteConnection::RemoteStatus, reached);
     QFETCH(int, expectedAttempt);
     QFETCH(bool, expectedConnected);
 
@@ -192,7 +192,7 @@ void ConnectionStatusWidgetTest::attemptsStartOverOnceConnected()
     warning.fatal = false;
     page.setError(warning);
     page.setStatus(reached);
-    page.setStatus(RemoteView::Disconnected);
+    page.setStatus(RemoteConnection::Disconnected);
 
     QCOMPARE(page.reconnectAttempt(), expectedAttempt);
     QCOMPARE(page.wasConnected(), expectedConnected);

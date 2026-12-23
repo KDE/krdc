@@ -8,7 +8,7 @@
 #define CONNECTIONSTATUSWIDGET_H
 
 #include "connectionerror.h"
-#include "remoteview.h"
+#include "remoteconnection.h"
 
 #include <QElapsedTimer>
 #include <QList>
@@ -36,7 +36,7 @@ public:
     ConnectionStatusWidget(const QUrl &url, bool sshTunnel, QWidget *parent);
     ~ConnectionStatusWidget() override;
 
-    void setStatus(RemoteView::RemoteStatus status);
+    void setStatus(RemoteConnection::RemoteStatus status);
     void setError(const ConnectionError &error);
     bool hasError() const;
     bool hasFatalError() const;
@@ -109,7 +109,7 @@ private:
     QString m_resolvedAddress;
     int m_lookupId = -1;
     bool m_hasError = false;
-    int m_reached = -1; // furthest RemoteView::RemoteStatus seen while connecting
+    int m_reached = -1; // furthest RemoteConnection::RemoteStatus seen while connecting
     ConnectionError m_error;
 
     QElapsedTimer m_elapsed;

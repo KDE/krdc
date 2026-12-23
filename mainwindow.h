@@ -122,7 +122,7 @@ private:
     void editAddress(ConnectionTab *tab);
     void editSettingsAndReconnect(ConnectionTab *tab);
     void closeConnectionTab(ConnectionTab *tab);
-    void showStatus(ConnectionTab *tab, RemoteView::RemoteStatus status);
+    void showStatus(ConnectionTab *tab, RemoteConnection::RemoteStatus status);
     void handleConnected(ConnectionTab *tab);
     void handleConnectionError(ConnectionTab *tab);
     void handleConnectionEnded(const ConnectionTab *tab);
