@@ -30,6 +30,14 @@ static QString withoutScheme(const QUrl &url, QUrl::FormattingOptions options = 
     return url.toString(options | QUrl::RemoveScheme).remove(leadingSlashes);
 }
 
+// Decodes existing %XX escapes first. Saved settings depend on this encoding, see HostSettingsEditor::configGroup().
+static QString percentEncoded(const QString &loginPart)
+{
+    QUrl url;
+    url.setUserName(loginPart, QUrl::TolerantMode);
+    return QString::fromLatin1(QUrl::toPercentEncoding(url.userName(QUrl::FullyDecoded)));
+}
+
 NewConnectionPage::NewConnectionPage(RemoteDesktopsModel *model, BookmarkStore *store, QWidget *parent)
     : QWidget(parent)
 {
@@ -92,7 +100,6 @@ void NewConnectionPage::setProtocol(const QString &scheme)
 QUrl NewConnectionPage::address() const
 {
     QString userInput = m_addressInput->text().trimmed();
-    qCDebug(KRDC) << "input url " << userInput;
 
     // An address with a scheme, such as a pasted one, picks its protocol
     QString scheme = m_protocolInput->currentText();
@@ -105,17 +112,22 @@ QUrl NewConnectionPage::address() const
         scheme = m_protocolInput->itemText(index);
         userInput = userInput.mid(match.capturedLength());
     }
-    // percent encode usernames so QUrl can parse it, decode existing %XX escapes first
+    // percent encode the user name and password so QUrl can parse them
     static const QRegularExpression hostExpression(QStringLiteral("@[^@]+$"));
     const int lastAtIndex = userInput.indexOf(hostExpression);
     if (lastAtIndex > 0) {
-        QUrl userUrl;
-        userUrl.setUserName(userInput.left(lastAtIndex), QUrl::TolerantMode);
-        userInput = QString::fromLatin1(QUrl::toPercentEncoding(userUrl.userName(QUrl::FullyDecoded))) + userInput.mid(lastAtIndex);
-        qCDebug(KRDC) << "input url " << userInput;
+        const QString login = userInput.left(lastAtIndex);
+        const auto colonIndex = login.indexOf(u':');
+        QString encodedLogin = percentEncoded(login.left(colonIndex)); // all of it without a colon
+        if (colonIndex >= 0) {
+            encodedLogin += u':' + percentEncoded(login.mid(colonIndex + 1));
+        }
+        userInput = encodedLogin + userInput.mid(lastAtIndex);
     }
 
-    return QUrl(scheme + QStringLiteral("://") + userInput);
+    QUrl url(scheme + QStringLiteral("://") + userInput);
+    qCDebug(KRDC) << "input url" << url.toDisplayString(); // without the password
+    return url;
 }
 
 QString NewConnectionPage::addressText() const

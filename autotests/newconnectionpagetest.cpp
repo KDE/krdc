@@ -30,6 +30,8 @@ private Q_SLOTS:
     void unknownProtocolIsRefused();
     void editAddress_data();
     void editAddress();
+    void enterPassword_data();
+    void enterPassword();
     void changedProtocolsKeepSelection();
     void removedProtocolFallsBackToDefault();
 
@@ -78,6 +80,8 @@ void NewConnectionPageTest::enterAddress_data()
     QTest::newRow("user name with escaped @") << u"rdp://alice%40example.org@megan"_s << u"rdp://alice%40example.org@megan"_s;
     QTest::newRow("user name with %") << u"50%alice@megan"_s << u"vnc://50%25alice@megan"_s;
     QTest::newRow("user name with #") << u"alice#EXT#@example.org@megan"_s << u"vnc://alice%23EXT%23%40example.org@megan"_s;
+    // Saved settings, history and passwords are found by the encoded address
+    QTest::newRow("user name with +") << u"alice+admin@megan"_s << u"vnc://alice%2Badmin@megan"_s;
     QTest::newRow("user name with @ and IPv6") << u"alice@example.org@[fe80::1]:5901"_s << u"vnc://alice%40example.org@[fe80::1]:5901"_s;
 }
 
@@ -118,6 +122,33 @@ void NewConnectionPageTest::editAddress()
 
     QVERIFY2(!m_page->addressText().contains(u"secret"_s), qPrintable(m_page->addressText()));
     QCOMPARE(m_page->address().toString(QUrl::FullyEncoded), expectedUrl);
+}
+
+void NewConnectionPageTest::enterPassword_data()
+{
+    QTest::addColumn<QString>("text");
+    QTest::addColumn<QString>("expectedUserName");
+    QTest::addColumn<QString>("expectedPassword");
+
+    QTest::newRow("with @ and :") << u"alice@example.org:p@ss:word@megan"_s << u"alice@example.org"_s << u"p@ss:word"_s;
+    QTest::newRow("escaped @ and :") << u"alice%3Abob:p%40ss@megan"_s << u"alice:bob"_s << u"p@ss"_s;
+    QTest::newRow("with %") << u"alice:50%off@megan"_s << u"alice"_s << u"50%off"_s;
+    QTest::newRow("empty") << u"alice:@megan"_s << u"alice"_s << QString();
+    QTest::newRow("without user name") << u":secret@megan"_s << QString() << u"secret"_s;
+}
+
+void NewConnectionPageTest::enterPassword()
+{
+    QFETCH(QString, text);
+    QFETCH(QString, expectedUserName);
+    QFETCH(QString, expectedPassword);
+
+    enter(text);
+
+    const QUrl url = m_page->address();
+    QCOMPARE(url.host(), u"megan"_s);
+    QCOMPARE(url.userName(), expectedUserName);
+    QCOMPARE(url.password(), expectedPassword);
 }
 
 void NewConnectionPageTest::changedProtocolsKeepSelection()
