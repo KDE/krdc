@@ -774,7 +774,7 @@ void ConnectionStatusWidget::updateErrorButtons()
         addButton(i18nc("@action:button", "Edit &Address"), QStringLiteral("document-edit"), &ConnectionStatusWidget::editAddressRequested);
     }
     if (m_error.actions & ConnectionError::EditSettings) {
-        addButton(i18nc("@action:button", "Edit &Host Settings…"), QStringLiteral("configure"), &ConnectionStatusWidget::editSettingsRequested);
+        addButton(i18nc("@action:button", "Ed&it Host Settings…"), QStringLiteral("configure"), &ConnectionStatusWidget::editSettingsRequested);
     }
     auto *closeButton = addButton(i18nc("@action:button", "Close &Tab"), QStringLiteral("tab-close"), &ConnectionStatusWidget::closeRequested);
     QWidget::setTabOrder({closeButton, m_autoReconnectCheckBox, m_detailsButton, m_copyDiagnosticsButton, m_technicalDetails});
@@ -823,7 +823,7 @@ void ConnectionStatusWidget::settleLayout()
 void ConnectionStatusWidget::updateDetailsButton()
 {
     m_detailsButton->setVisible(!m_technicalDetails->text().isEmpty());
-    m_detailsButton->setText(m_details->isHidden() ? i18nc("@action:button", "&Show details") : i18nc("@action:button", "&Hide details"));
+    m_detailsButton->setText(m_details->isHidden() ? i18nc("@action:button", "Show detai&ls") : i18nc("@action:button", "Hide detai&ls"));
 }
 
 void ConnectionStatusWidget::clearButtons()

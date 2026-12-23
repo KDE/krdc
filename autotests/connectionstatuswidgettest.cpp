@@ -13,6 +13,9 @@
 #include <QStandardPaths>
 #include <QTest>
 
+#include <algorithm>
+#include <functional>
+
 using namespace Qt::StringLiterals;
 
 // The page of a failed connection. No test waits for the countdown: while it runs, the button that
@@ -50,6 +53,8 @@ private Q_SLOTS:
     void onlyUserChangesSetting();
     void attemptsStartOverOnceConnected_data();
     void attemptsStartOverOnceConnected();
+    void uniqueLetters_data();
+    void uniqueLetters();
 };
 
 void ConnectionStatusWidgetTest::countdownStarts_data()
@@ -191,6 +196,49 @@ void ConnectionStatusWidgetTest::attemptsStartOverOnceConnected()
 
     QCOMPARE(page.reconnectAttempt(), expectedAttempt);
     QCOMPARE(page.wasConnected(), expectedConnected);
+}
+
+void ConnectionStatusWidgetTest::uniqueLetters_data()
+{
+    QTest::addColumn<bool>("countdown");
+    QTest::addColumn<bool>("details");
+
+    QTest::newRow("error") << false << false;
+    QTest::newRow("countdown") << true << false;
+    QTest::newRow("details shown") << false << true;
+}
+
+// KDE replaces letters that clash, but then they change with the state of the page
+void ConnectionStatusWidgetTest::uniqueLetters()
+{
+    QFETCH(bool, countdown);
+    QFETCH(bool, details);
+
+    ConnectionError error;
+    error.transient = true;
+    error.actions = ConnectionError::Actions(ConnectionError::Retry | ConnectionError::EditAddress | ConnectionError::EditSettings);
+    error.details = u"Details"_s;
+    ConnectionStatusWidget page(QUrl(u"vnc://127.0.0.1"_s), false, nullptr);
+    page.setError(error);
+    page.setAutoReconnect(countdown);
+
+    const auto buttons = page.findChildren<QPushButton *>();
+    if (details) {
+        // The first flat button shows the details
+        const auto detailsButton = std::find_if(buttons.cbegin(), buttons.cend(), std::mem_fn(&QPushButton::isFlat));
+        QVERIFY(detailsButton != buttons.cend());
+        (*detailsButton)->click();
+    }
+
+    QStringList letters{u"Alt+B"_s, u"Alt+F"_s, u"Alt+H"_s, u"Alt+S"_s}; // of the menu bar
+    letters << QKeySequence::mnemonic(page.findChild<QCheckBox *>()->text()).toString();
+    for (const QPushButton *button : buttons) {
+        if (button->isVisibleTo(&page)) {
+            letters << QKeySequence::mnemonic(button->text()).toString();
+        }
+    }
+    const QString shown = letters.join(u' ');
+    QVERIFY2(letters.removeDuplicates() == 0, qPrintable(shown));
 }
 
 int main(int argc, char *argv[])

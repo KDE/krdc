@@ -25,6 +25,7 @@
 #include "systemtrayicon.h"
 #include "tabbedviewwidget.h"
 
+#include <KAcceleratorManager>
 #include <KActionCollection>
 #include <KActionMenu>
 #include <KComboBox>
@@ -91,6 +92,8 @@ void enableToolbarKeyboardFocus(QToolBar *toolbar)
     for (QToolButton *button : buttons) {
         button->setFocusPolicy(Qt::FocusPolicy(button->focusPolicy() | Qt::TabFocus));
     }
+    // KDE gives letters to widgets that take focus, which would leave too few for the page.
+    KAcceleratorManager::setNoAccel(toolbar);
 }
 
 // Toolbar tooltips with the shortcut and the host key needed for it during a session.
