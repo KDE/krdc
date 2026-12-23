@@ -48,6 +48,7 @@ private Q_SLOTS:
     void acceptCertificate();
     void wrongPassword();
     void serverNotRunning();
+    void gatewayTurnedOff();
     void closedDuringSetup();
     void disconnectedByServer_data();
     void disconnectedByServer();
@@ -77,6 +78,7 @@ void RdpConnectionTest::init()
     m_server = std::make_unique<FakeRdpServer>();
     m_loggedIn = false;
 
+    m_config.deleteGroup(QStringLiteral("host"));
     KConfigGroup group = m_config.group(QStringLiteral("host"));
     group.writeEntry("resolution", 0); // Fixed size, whatever the screen
     group.writeEntry("sound", 2); // Disabled
@@ -223,6 +225,22 @@ void RdpConnectionTest::serverNotRunning()
 
     QCOMPARE(error.stage, ConnectionError::Stage::Network);
     QVERIFY(error.transient);
+}
+
+// Its address stays saved, but advice about it only misleads
+void RdpConnectionTest::gatewayTurnedOff()
+{
+    const QString gateway = QStringLiteral("gateway.invalid");
+    KConfigGroup group = m_config.group(QStringLiteral("host"));
+    group.writeEntry("useGateway", false);
+    group.writeEntry("gatewayServer", gateway);
+    createView();
+    m_server->close();
+
+    const ConnectionError error = failToConnect();
+
+    QCOMPARE(error.stage, ConnectionError::Stage::Network);
+    QVERIFY(!error.steps.join(QLatin1Char('\n')).contains(gateway));
 }
 
 void RdpConnectionTest::closedDuringSetup()
