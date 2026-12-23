@@ -14,6 +14,7 @@
 #include <QApplication>
 #include <QLabel>
 #include <QPushButton>
+#include <QScrollBar>
 #include <QSignalSpy>
 #include <QStandardPaths>
 #include <QTest>
@@ -102,6 +103,7 @@ private Q_SLOTS:
     void reconnect_data();
     void reconnect();
     void focusFollowsContent();
+    void errorHasNoScrollBars();
 
 private:
     bool shows(QLatin1StringView text) const;
@@ -259,6 +261,19 @@ void ConnectionTabTest::focusFollowsContent()
     // Not fatal, as removing the view would move the focus too
     m_view->reportError(message(SetupMessage));
     QTRY_VERIFY(m_tab->statusWidget()->isAncestorOf(m_tab->focusWidget()));
+}
+
+// Those of a remote desktop that is larger than the tab
+void ConnectionTabTest::errorHasNoScrollBars()
+{
+    m_tab->resize(400, 300);
+    m_view->resize(800, 600);
+    m_tab->show();
+    m_view->setStatus(RemoteView::Connected);
+    QTRY_VERIFY(m_tab->horizontalScrollBar()->isVisible() && m_tab->verticalScrollBar()->isVisible());
+
+    m_view->reportError(error(Reason));
+    QTRY_VERIFY(!m_tab->horizontalScrollBar()->isVisible() && !m_tab->verticalScrollBar()->isVisible());
 }
 
 int main(int argc, char *argv[])

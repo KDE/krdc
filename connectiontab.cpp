@@ -13,6 +13,7 @@
 
 #include <KLocalizedString>
 
+#include <QScrollBar>
 #include <QStyle>
 #include <QTimer>
 
@@ -191,6 +192,9 @@ void ConnectionTab::detachView()
     // Before connectionEnded(), as leaving full screen can resize the tab.
     takeWidget();
     view->deleteLater();
+    // QScrollArea keeps them for the size of the view.
+    horizontalScrollBar()->setRange(0, 0);
+    verticalScrollBar()->setRange(0, 0);
     Q_EMIT connectionEnded();
 }
 

@@ -1224,8 +1224,14 @@ void MainWindow::updateKeyboardState()
 {
     updateCaptureAction();
 
+    // After a fatal error, the view is still there for a moment.
+    const auto *tab = qobject_cast<ConnectionTab *>(m_tabWidget->currentWidget());
+    const RemoteView *view = tab && !tab->statusWidget()->hasFatalError() ? tab->view() : nullptr;
+    if (!view) {
+        m_overlayMessage->hide();
+    }
+
     // Announce what the user did, not menus or other windows taking focus for a while
-    RemoteView *view = currentRemoteView();
     const bool captured = view && view->keyboardCaptured();
     if (!isActiveWindow() || QApplication::activePopupWidget() || captured == m_keyboardAnnouncedCaptured) {
         return;
