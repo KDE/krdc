@@ -32,7 +32,11 @@ QWidget *RdpHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTun
     addQuickSetting(rdpUi.resolutionField);
     addQuickSetting(rdpUi.kcfg_Sound);
     addQuickSetting(rdpUi.kcfg_ShareMedia);
-    addRequiredField(rdpUi.kcfg_GatewayServer, rdpUi.kcfg_UseGateway);
+    const auto isValidAddress = [](const QString &address) {
+        return !RdpHostSettings::parseServerAddress(address).isEmpty();
+    };
+    addRequiredField(rdpUi.kcfg_GatewayServer, rdpUi.kcfg_UseGateway, isValidAddress);
+    addRequiredField(rdpUi.kcfg_ProxyHost, rdpUi.kcfg_UseProxy, isValidAddress);
 
     rdpUi.kcfg_ScaleToSize->setChecked(m_settings.scaleToSize());
     rdpUi.kcfg_ConsoleMode->setChecked(m_settings.consoleMode());

@@ -34,6 +34,7 @@
 #include <QStackedWidget>
 #include <QStyle>
 #include <QTabBar>
+#include <QTabWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -101,6 +102,18 @@ void showQuickRows(QVBoxLayout *layout, QWidget *page, const QList<QuickRow> &ro
         allSettingsButton->hide();
         alignLabelColumns(layout->parentWidget());
     });
+}
+
+void showTabOf(const QWidget *field, const QWidget *root)
+{
+    const auto tabWidgets = root->findChildren<QTabWidget *>();
+    for (QTabWidget *tabs : tabWidgets) {
+        for (int i = 0; i < tabs->count(); ++i) {
+            if (tabs->widget(i)->isAncestorOf(field)) {
+                tabs->setCurrentIndex(i);
+            }
+        }
+    }
 }
 
 QString hostDisplayName(const QString &urlString)
@@ -186,19 +199,20 @@ void HostSettingsDialog::addLiveSetting(QWidget *field, std::function<bool()> is
     }
 }
 
-void HostSettingsDialog::addRequiredField(QLineEdit *field, QAbstractButton *option)
+void HostSettingsDialog::addRequiredField(QLineEdit *field, QAbstractButton *option, std::function<bool(const QString &text)> isValid)
 {
-    m_requiredFields.append({field, option});
+    m_requiredFields.append({field, option, std::move(isValid)});
 }
 
-bool HostSettingsDialog::RequiredField::isMissing() const
+bool HostSettingsDialog::RequiredField::needsInput() const
 {
-    return option->isChecked() && field->text().trimmed().isEmpty();
+    const QString text = field->text();
+    return option->isChecked() && (text.trimmed().isEmpty() || (isValid && !isValid(text)));
 }
 
 bool HostSettingsDialog::canAccept() const
 {
-    if (std::any_of(m_requiredFields.cbegin(), m_requiredFields.cend(), std::mem_fn(&RequiredField::isMissing))) {
+    if (std::any_of(m_requiredFields.cbegin(), m_requiredFields.cend(), std::mem_fn(&RequiredField::needsInput))) {
         return false;
     }
     if (!m_editConnectionDetails) {
@@ -404,7 +418,7 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
         connect(required.field, &QLineEdit::textChanged, dialog, updateAcceptButton);
         connect(required.option, &QAbstractButton::toggled, dialog, updateAcceptButton);
         connect(required.option, &QAbstractButton::clicked, dialog, [required]() {
-            if (required.isMissing()) {
+            if (required.needsInput()) {
                 required.field->setFocus(Qt::OtherFocusReason);
             }
         });
@@ -448,11 +462,12 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
     }
 
     auto *buttonLayout = new QHBoxLayout;
+    QPushButton *allSettingsButton = nullptr;
     QWidget *lastSetting = showAgainCheckBox;
     if (quickRows.isEmpty()) {
         alignLabelColumns(body);
     } else {
-        auto *allSettingsButton = new QPushButton(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:button", "&All Settings…"), dialog);
+        allSettingsButton = new QPushButton(QIcon::fromTheme(QStringLiteral("configure")), i18nc("@action:button", "&All Settings…"), dialog);
         allSettingsButton->setAutoDefault(false);
         buttonLayout->addWidget(allSettingsButton);
         showQuickRows(layout, allSettings, quickRows, allSettingsButton, connectionNameLineEdit);
@@ -467,10 +482,20 @@ bool HostSettingsDialog::execDialog(QWidget *parent, bool beforeConnecting)
     // The buttons were created before the fields. Put them after the form in the focus chain.
     QWidget::setTabOrder(lastSetting, acceptButton);
     QWidget::setTabOrder(acceptButton, dialogButtonBox->button(QDialogButtonBox::Cancel));
-    for (QWidget *field = body->nextInFocusChain(); field != body; field = field->nextInFocusChain()) {
-        if (body->isAncestorOf(field) && field->isVisibleTo(dialog) && field->isEnabled() && (field->focusPolicy() & Qt::TabFocus)) {
-            field->setFocus(Qt::OtherFocusReason);
-            break;
+    const auto required = std::find_if(m_requiredFields.cbegin(), m_requiredFields.cend(), std::mem_fn(&RequiredField::needsInput));
+    if (required != m_requiredFields.cend()) {
+        // Show why the dialog can't be accepted.
+        if (allSettingsButton) {
+            allSettingsButton->click();
+        }
+        showTabOf(required->field, allSettings);
+        required->field->setFocus(Qt::OtherFocusReason);
+    } else {
+        for (QWidget *field = body->nextInFocusChain(); field != body; field = field->nextInFocusChain()) {
+            if (body->isAncestorOf(field) && field->isVisibleTo(dialog) && field->isEnabled() && (field->focusPolicy() & Qt::TabFocus)) {
+                field->setFocus(Qt::OtherFocusReason);
+                break;
+            }
         }
     }
 

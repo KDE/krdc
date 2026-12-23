@@ -83,9 +83,11 @@ protected:
 
     /**
      * The dialog can only be accepted if @p field is filled in or @p option is unchecked.
+     *
+     * Optional @p isValid may return false for a text that can't be used.
      * Call this from createProtocolSpecificConfigPage().
      */
-    void addRequiredField(QLineEdit *field, QAbstractButton *option);
+    void addRequiredField(QLineEdit *field, QAbstractButton *option, std::function<bool(const QString &text)> isValid = {});
 
     /** Called when the user validates the config dialog. */
     virtual void acceptConfig();
@@ -102,8 +104,9 @@ private:
     struct RequiredField {
         QLineEdit *field = nullptr;
         QAbstractButton *option = nullptr;
+        std::function<bool(const QString &text)> isValid;
 
-        bool isMissing() const;
+        bool needsInput() const;
     };
 
     bool execDialog(QWidget *parent, bool beforeConnecting);

@@ -280,7 +280,7 @@ RdpHostSettings::TlsSecLevel RdpHostSettings::tlsSecLevel() const
 // Proxy settings
 bool RdpHostSettings::useProxy() const
 {
-    return m_configGroup.readEntry("useProxy", Settings::useProxy());
+    return m_configGroup.readEntry("useProxy", Settings::useProxy()) && !proxyHost().trimmed().isEmpty();
 }
 void RdpHostSettings::setUseProxy(bool value)
 {
@@ -322,6 +322,12 @@ QString RdpHostSettings::proxyHost() const
 void RdpHostSettings::setProxyHost(const QString &value)
 {
     m_configGroup.writeEntry("proxyHost", value);
+}
+
+QUrl RdpHostSettings::parseServerAddress(const QString &address)
+{
+    const QUrl url = QUrl::fromUserInput(address);
+    return url.host().isEmpty() || url.port() == 0 ? QUrl() : url;
 }
 
 // Gateway settings
