@@ -11,6 +11,7 @@
 
 #include "krdc_debug.h"
 #include "rdpcursor.h"
+#include "rdperror.h"
 
 #include <algorithm>
 
@@ -539,213 +540,33 @@ void RdpView::confirmCertificate(const QString &title, const QString &question, 
     dialog->open();
 }
 
-// Errors of RD Gateway servers, which FreeRDP passes on but has no public names for.
-static constexpr unsigned int GatewayNapAccessDenied = 0x800759DB;
-static constexpr unsigned int GatewayRapAccessDenied = 0x800759DA;
-static constexpr unsigned int GatewayTargetConnectFailed = 0x800759DD;
-
 void RdpView::handleError(const unsigned int error)
 {
-    using Stage = ConnectionError::Stage;
-
     switch (error) {
-    case FREERDP_ERROR_BASE:
-        return; // no error, no need to show an error message
-    case FREERDP_ERROR_CONNECT_CANCELLED:
-        return; // user canceled connection, no need to show an error message
-    default:
-        break;
-    }
-
-    const QString details = QStringLiteral("%1 (0x%2): %3")
-                                .arg(QString::fromUtf8(freerdp_get_last_error_name(error)))
-                                .arg(error, 8, 16, QLatin1Char('0'))
-                                .arg(QString::fromUtf8(freerdp_get_last_error_string(error)));
-    ConnectionError report;
-
-    switch (error) {
-    case FREERDP_ERROR_AUTHENTICATION_FAILED:
-    case FREERDP_ERROR_CONNECT_LOGON_FAILURE:
-    case FREERDP_ERROR_CONNECT_WRONG_PASSWORD:
-    case FREERDP_ERROR_CONNECT_NO_OR_MISSING_CREDENTIALS:
-        report = ConnectionError::create(Stage::Authentication,
-                                         m_user.isEmpty() ? QString() : i18nc("@label", "The credentials for “%1” were not accepted.", m_user),
-                                         details);
-        if (!m_hostSettings->gatewayServer().isEmpty()) {
-            report.steps << i18nc("@info", "Check the RD Gateway credentials in the host settings.");
-        }
-        if (m_passwordFromWallet) {
-            m_passwordFromWallet = false;
-            deleteWalletPasswordForKey(passwordKey());
-            // Ask for the new password once the session has closed.
-            m_retryLogin = true;
-            m_retryLoginError = report;
-            return;
-        }
-        break;
-    case FREERDP_ERROR_CONNECT_ACCOUNT_LOCKED_OUT:
-    case FREERDP_ERROR_CONNECT_ACCOUNT_EXPIRED:
-    case FREERDP_ERROR_CONNECT_ACCOUNT_DISABLED:
-    case FREERDP_ERROR_CONNECT_ACCOUNT_RESTRICTION:
-    case FREERDP_ERROR_CONNECT_LOGON_TYPE_NOT_GRANTED:
-    case FREERDP_ERROR_CONNECT_ACCESS_DENIED:
-    case FREERDP_ERROR_CONNECT_CLIENT_REVOKED:
-    case FREERDP_ERROR_INSUFFICIENT_PRIVILEGES:
-    case FREERDP_ERROR_SERVER_INSUFFICIENT_PRIVILEGES:
-        report = ConnectionError::create(Stage::Authentication,
-                                         m_user.isEmpty() ? i18nc("@label", "This account may not log in remotely.")
-                                                          : i18nc("@label", "“%1” may not log in remotely.", m_user),
-                                         details);
-        report.title = i18nc("@title connection error", "Access denied");
-        // The gateway reports a refused login the same way, and its account can be a different one.
-        if (m_hostSettings->useGateway()) {
-            report.message = i18nc("@label", "The gateway or the remote computer refused this login.");
-        }
-        if (m_hostSettings->useGateway() && !m_hostSettings->gatewayUsername().isEmpty()) {
-            s_refusedGatewayLogins.insert(gatewayPasswordKey());
-        }
-        report.steps = {
-            i18nc("@info", "Check whether the account is locked, disabled or expired."),
-            i18nc("@info",
-                  "Ask the administrator of the remote computer to add the account to the Remote Desktop Users group, or log in with a different account."),
-        };
-        break;
-    case FREERDP_ERROR_CONNECT_PASSWORD_EXPIRED:
-    case FREERDP_ERROR_CONNECT_PASSWORD_CERTAINLY_EXPIRED:
-    case FREERDP_ERROR_CONNECT_PASSWORD_MUST_CHANGE:
-    case FREERDP_ERROR_SERVER_FRESH_CREDENTIALS_REQUIRED:
-        report =
-            ConnectionError::create(Stage::Authentication, i18nc("@label", "The password must be changed before it can be used to log in remotely."), details);
-        report.title = i18nc("@title connection error", "Password expired");
-        report.steps = {
-            i18nc("@info", "Change the password by logging in locally on the remote computer, or ask its administrator to reset it."),
-        };
-        report.actions = ConnectionError::Retry;
-        break;
-    case FREERDP_ERROR_CONNECT_KDC_UNREACHABLE:
-        report = ConnectionError::create(Stage::Authentication, i18nc("@label", "The Kerberos domain controller could not be reached."), details);
-        report.steps = {
-            i18nc("@info", "Check the domain you entered when logging in."),
-            i18nc("@info", "Connect to the network or VPN of the domain."),
-        };
-        break;
-    case FREERDP_ERROR_DNS_ERROR:
-    case FREERDP_ERROR_DNS_NAME_NOT_FOUND:
-        report = ConnectionError::create(Stage::NameResolution, i18nc("@label", "No IP address was found for this name."), details);
-        break;
-    case FREERDP_ERROR_TLS_CONNECT_FAILED:
-    case FREERDP_ERROR_SECURITY_NEGO_CONNECT_FAILED:
-#ifdef FREERDP_ERROR_CONNECT_HYBRID_REQUIRED_BY_SERVER // FreeRDP >= 3.31
-    case FREERDP_ERROR_CONNECT_HYBRID_REQUIRED_BY_SERVER:
-#endif
-        if (status() == Connected) {
-            report = ConnectionError::create(Stage::ConnectionLost, QString(), details);
-            break;
-        }
-        report = ConnectionError::create(Stage::Security, i18nc("@label", "The server and KRDC could not agree on a security protocol."), details);
-        // Logging in to a gateway fails with the same error, for example without a domain controller.
-        if (m_hostSettings->useGateway()) {
-            report.message = i18nc("@label", "Logging in to the gateway failed, or the server and KRDC could not agree on a security protocol.");
-        }
-        if (!m_hostSettings->authPkgNtlm()) {
-            report.steps.prepend(
-                i18nc("@info", "NTLM is turned off for this host. Turn it on in the host settings unless the domain controller can be reached."));
-        }
-        if (m_hostSettings->tlsSecLevel() != RdpHostSettings::TlsSecLevel::Any) {
-            report.steps.prepend(i18nc("@info", "Set the TLS security level in the host settings to “Any”. The server may not support the level selected."));
-        }
-#ifdef FREERDP_ERROR_CONNECT_HYBRID_REQUIRED_BY_SERVER
-        if (error == FREERDP_ERROR_CONNECT_HYBRID_REQUIRED_BY_SERVER) {
-            report.message = i18nc("@label", "The server requires Network Level Authentication (NLA).");
-            report.steps.prepend(i18nc("@info", "Enable NLA in the security settings for this host."));
-        }
-#endif
-        break;
-    case FREERDP_ERROR_CONNECT_FAILED:
-    case FREERDP_ERROR_CONNECT_TRANSPORT_FAILED:
-    case FREERDP_ERROR_MCS_CONNECT_INITIAL_ERROR:
-        if (status() == Connected) {
-            report = ConnectionError::create(Stage::ConnectionLost, QString(), details);
-        } else if (error == FREERDP_ERROR_CONNECT_FAILED) {
-            // refused, timed out or unreachable
-            report = ConnectionError::networkFailure(ConnectionError::NetworkFailure::Unknown, details);
-        } else {
-            // opened, then dropped by the server during the handshake
-            report = ConnectionError::serverClosedDuringSetup(details);
-        }
-        if (!m_hostSettings->gatewayServer().isEmpty()) {
-            report.steps << i18nc("@info",
-                                  "Check the RD Gateway settings for this host. The gateway “%1” may be unreachable or reject the connection.",
-                                  m_hostSettings->gatewayServer());
-        }
-        break;
-    case FREERDP_ERROR_CONNECT_ACTIVATION_TIMEOUT:
-    case FREERDP_ERROR_CONNECT_TARGET_BOOTING:
-    case FREERDP_ERROR_LOGON_TIMEOUT:
-        report = ConnectionError::create(Stage::Session, i18nc("@label", "The remote computer did not finish starting the session in time."), details);
-        report.steps = {i18nc("@info", "The remote computer may still be starting up or be under heavy load. Wait a minute, then connect again.")};
-        report.actions = ConnectionError::Retry;
-        report.transient = true;
-        break;
-    case GatewayRapAccessDenied:
-        report =
-            ConnectionError::create(Stage::Authentication, i18nc("@label", "The gateway does not allow this account to connect to “%1”.", m_host), details);
-        report.title = i18nc("@title connection error", "Access denied");
-        report.steps = {
-            i18nc("@info", "Try the full name of the computer. The gateway may only know it by that name."),
-            i18nc("@info", "Ask the administrator of the gateway to allow this account and computer in its resource authorization policy."),
-        };
-        break;
-    case GatewayNapAccessDenied:
-        report = ConnectionError::create(Stage::Authentication, i18nc("@label", "The gateway does not allow this device to connect."), details);
-        report.title = i18nc("@title connection error", "Access denied");
-        report.steps = {i18nc("@info", "Ask the administrator of the gateway to check its connection authorization policy.")};
-        break;
-    case GatewayTargetConnectFailed:
-        report = ConnectionError::create(Stage::Network, i18nc("@label", "The gateway could not reach “%1”.", m_host), details);
-        report.steps = {
-            i18nc("@info", "Make sure the remote computer is running, and that the gateway can reach it by this name."),
-        };
-        break;
-    case FREERDP_ERROR_SERVER_DENIED_CONNECTION:
-        report = ConnectionError::create(Stage::Session, i18nc("@label", "It accepted the connection, then refused to start a session."), details);
-        report.title = i18nc("@title connection error", "Session refused");
-        break;
-    case FREERDP_ERROR_PRE_CONNECT_FAILED:
-    case FREERDP_ERROR_POST_CONNECT_FAILED:
-        report = ConnectionError::create(Stage::Session, i18nc("@label", "The server did not accept the options selected for this host."), details);
-        break;
-    case FREERDP_ERROR_RPC_INITIATED_DISCONNECT:
-        report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "An administrator or another program disconnected this session."), details);
-        report.transient = false;
-        break;
-    case FREERDP_ERROR_RPC_INITIATED_LOGOFF:
-        report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "An administrator signed this session out."), details);
-        report.transient = false;
-        break;
-    case FREERDP_ERROR_RPC_INITIATED_DISCONNECT_BY_USER:
-        report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "The session was disconnected from the remote computer."), details);
-        report.transient = false;
-        break;
+    case FREERDP_ERROR_SUCCESS:
+    case FREERDP_ERROR_CONNECT_CANCELLED: // by the user
+        return;
     case FREERDP_ERROR_LOGOFF_BY_USER:
         // The user signed out in the remote session: close quietly, as when disconnecting here.
         setCanceledByUser();
         return;
-    case FREERDP_ERROR_DISCONNECTED_BY_OTHER_CONNECTION:
-        report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "Disconnected because someone else connected to this session."), details);
-        report.steps = {i18nc("@info", "Reconnect to take the session back. This disconnects the other user.")};
-        // Reconnecting automatically would take the session from them.
-        report.transient = false;
-        break;
-    case FREERDP_ERROR_IDLE_TIMEOUT:
-        report = ConnectionError::create(Stage::SessionEnded, i18nc("@label", "The session was closed after being idle for too long."), details);
-        report.steps = {i18nc("@info", "Reconnect to continue. The idle time limit is set by the administrator of the server.")};
-        report.transient = false;
-        break;
     default:
-        qCDebug(KRDC) << "Unhandled error" << error;
-        report = ConnectionError::create(stageForCurrentStatus(), QString(), details);
         break;
+    }
+
+    const ConnectionError report = RdpError::describe(error, stageForCurrentStatus(), m_user, m_host, *m_hostSettings);
+
+    if (m_passwordFromWallet && RdpError::isLoginRejected(error)) {
+        m_passwordFromWallet = false;
+        deleteWalletPasswordForKey(passwordKey());
+        // Ask for the new password once the session has closed.
+        m_retryLogin = true;
+        m_retryLoginError = report;
+        return;
+    }
+
+    if (RdpError::isAccountRefused(error) && m_hostSettings->useGateway() && !m_hostSettings->gatewayUsername().isEmpty()) {
+        s_refusedGatewayLogins.insert(gatewayPasswordKey());
     }
 
     reportError(report);

@@ -4,6 +4,7 @@ target_compile_definitions(krdc_rdpplugin PRIVATE TRANSLATION_DOMAIN=\"krdc\")
 target_sources(krdc_rdpplugin PRIVATE
     rdpcliprdr.cpp
     rdpdisp.cpp
+    rdperror.cpp
     rdpgraphics.cpp
     rdpmonitorview.cpp
     rdphostsettingsdialog.cpp
