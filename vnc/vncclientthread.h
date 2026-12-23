@@ -21,6 +21,7 @@
 #include <mutex>
 #include <optional>
 #include <utility>
+#include <variant>
 
 extern "C" {
 #include <rfb/rfbclient.h>
@@ -28,99 +29,43 @@ extern "C" {
 
 struct addrinfo;
 
-class ClientEvent
-{
-public:
-    virtual ~ClientEvent();
+// Requests from the GUI thread. fire() sends one from the VNC thread and returns false if that failed.
 
-    virtual bool fire(rfbClient *) = 0;
-    virtual bool flushOnStop() const
-    {
-        return false;
-    }
+struct ShowLocalCursorEvent {
+    bool show;
+
+    bool fire(rfbClient *cl) const;
 };
 
-class ShowLocalCursorEvent : public ClientEvent
-{
-public:
-    explicit ShowLocalCursorEvent(bool show)
-        : m_show(show)
-    {
-    }
+struct UpdateQualityEvent {
+    VncQualitySettings settings;
 
-    bool fire(rfbClient *) override;
-
-private:
-    bool m_show;
+    bool fire(rfbClient *cl) const;
 };
 
-class UpdateQualityEvent : public ClientEvent
-{
-public:
-    explicit UpdateQualityEvent(const VncQualitySettings &settings)
-        : m_settings(settings)
-    {
-    }
+struct KeyClientEvent {
+    int key;
+    quint32 keycode; // XT scan code for QEMU extended key events, or 0
+    bool pressed;
 
-    bool fire(rfbClient *) override;
-
-private:
-    VncQualitySettings m_settings;
+    bool fire(rfbClient *cl) const;
 };
 
-class KeyClientEvent : public ClientEvent
-{
-public:
-    KeyClientEvent(int key, quint32 keycode, int pressed)
-        : m_key(key)
-        , m_keycode(keycode)
-        , m_pressed(pressed)
-    {
-    }
+struct PointerClientEvent {
+    int x;
+    int y;
+    int buttonMask;
 
-    bool fire(rfbClient *) override;
-    bool flushOnStop() const override
-    {
-        return !m_pressed;
-    }
-
-private:
-    int m_key;
-    quint32 m_keycode; // XT scan code for QEMU extended key events, or 0
-    int m_pressed;
+    bool fire(rfbClient *cl) const;
 };
 
-class PointerClientEvent : public ClientEvent
-{
-public:
-    PointerClientEvent(int x, int y, int buttonMask)
-        : m_x(x)
-        , m_y(y)
-        , m_buttonMask(buttonMask)
-    {
-    }
-
-    bool fire(rfbClient *) override;
-
-private:
-    int m_x;
-    int m_y;
-    int m_buttonMask;
-};
-
-class ClientCutEvent : public ClientEvent
-{
-public:
-    explicit ClientCutEvent(const QString &text)
-        : text(text)
-    {
-    }
-
-    bool fire(rfbClient *) override;
-
-private:
+struct ClientCutEvent {
     QString text;
+
+    bool fire(rfbClient *cl) const;
 };
+
+using ClientEvent = std::variant<ShowLocalCursorEvent, UpdateQualityEvent, KeyClientEvent, PointerClientEvent, ClientCutEvent>;
 
 class VncClientThread : public QThread
 {
@@ -251,7 +196,7 @@ private:
     std::mutex m_mutex; // protects m_host, m_port, m_showLocalCursor, m_stopSocket, and m_eventQueue
     VncQualitySettings m_qualitySettings;
     ColorDepth m_colorDepth = bpp32;
-    std::deque<std::unique_ptr<ClientEvent>> m_eventQueue;
+    std::deque<ClientEvent> m_eventQueue;
     // color table for 8bit indexed colors
     QList<QRgb> m_colorTable;
     // Set on this thread, delivered from the GUI thread by checkOutputErrorMessage()

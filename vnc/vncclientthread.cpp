@@ -551,7 +551,7 @@ void VncClientThread::setShowLocalCursor(bool show)
     std::scoped_lock locker(m_mutex);
     m_showLocalCursor = show;
     if (isRunning()) {
-        m_eventQueue.push_back(std::make_unique<ShowLocalCursorEvent>(show));
+        m_eventQueue.emplace_back(ShowLocalCursorEvent{show});
     }
 }
 
@@ -584,7 +584,7 @@ void VncClientThread::updateQualitySettings(const VncQualitySettings &settings)
     }
     m_qualitySettings = settings;
     if (isRunning()) {
-        m_eventQueue.push_back(std::make_unique<UpdateQualityEvent>(settings));
+        m_eventQueue.emplace_back(UpdateQualityEvent{settings});
     }
 }
 
@@ -691,10 +691,14 @@ bool VncClientThread::sendQueuedEvents()
 {
     std::unique_lock locker(m_mutex);
     while (!m_eventQueue.empty() && !isInterruptionRequested()) {
-        std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
+        const ClientEvent clientEvent = std::move(m_eventQueue.front());
         m_eventQueue.pop_front();
         locker.unlock();
-        const bool ok = clientEvent->fire(cl);
+        const bool ok = std::visit(
+            [this](const auto &event) {
+                return event.fire(cl);
+            },
+            clientEvent);
         locker.lock();
         if (!ok) {
             qCritical(KRDC) << "Failed to send VNC client event";
@@ -709,16 +713,17 @@ void VncClientThread::flushKeyReleases()
     pollfd writable = {cl->sock, POLLOUT, 0};
     std::unique_lock locker(m_mutex);
     while (!m_eventQueue.empty()) {
-        std::unique_ptr<ClientEvent> clientEvent = std::move(m_eventQueue.front());
+        const ClientEvent clientEvent = std::move(m_eventQueue.front());
         m_eventQueue.pop_front();
-        if (!clientEvent->flushOnStop()) {
+        const auto *keyEvent = std::get_if<KeyClientEvent>(&clientEvent);
+        if (!keyEvent || keyEvent->pressed) {
             continue;
         }
         locker.unlock();
         if (poll(&writable, 1, 0) <= 0 || !(writable.revents & POLLOUT) || (writable.revents & (POLLERR | POLLHUP))) {
             break;
         }
-        if (!clientEvent->fire(cl)) {
+        if (!keyEvent->fire(cl)) {
             break;
         }
         locker.lock();
@@ -1102,40 +1107,36 @@ void VncClientThread::clientSetKeepalive()
     qCDebug(KRDC) << "TCP keepalive set";
 }
 
-ClientEvent::~ClientEvent()
-{
-}
-
-bool ShowLocalCursorEvent::fire(rfbClient *cl)
+bool ShowLocalCursorEvent::fire(rfbClient *cl) const
 {
     // From the server's point of view, "remote" cursor is the one local to the client.
-    cl->appData.useRemoteCursor = m_show;
+    cl->appData.useRemoteCursor = show;
     return SetFormatAndEncodings(cl);
 }
 
-bool UpdateQualityEvent::fire(rfbClient *cl)
+bool UpdateQualityEvent::fire(rfbClient *cl) const
 {
-    applyQualityToClient(cl, m_settings, cl->format.bitsPerPixel == 8);
+    applyQualityToClient(cl, settings, cl->format.bitsPerPixel == 8);
     qCDebug(KRDC) << "Updated VNC quality live: bpp=" << cl->format.bitsPerPixel << "encodings=" << cl->appData.encodingsString
                   << "compress=" << cl->appData.compressLevel << "jpeg=" << bool(cl->appData.enableJPEG) << "quality=" << cl->appData.qualityLevel;
     return SetFormatAndEncodings(cl);
 }
 
-bool PointerClientEvent::fire(rfbClient *cl)
+bool PointerClientEvent::fire(rfbClient *cl) const
 {
-    return SendPointerEvent(cl, m_x, m_y, m_buttonMask);
+    return SendPointerEvent(cl, x, y, buttonMask);
 }
 
-bool KeyClientEvent::fire(rfbClient *cl)
+bool KeyClientEvent::fire(rfbClient *cl) const
 {
     // The server maps the scan code with its own layout, so keys need not exist on its keymap
-    if (m_keycode && SupportsClient2Server(cl, rfbQemuEvent)) {
-        return SendExtendedKeyEvent(cl, m_key, m_keycode, m_pressed);
+    if (keycode && SupportsClient2Server(cl, rfbQemuEvent)) {
+        return SendExtendedKeyEvent(cl, key, keycode, pressed);
     }
-    return SendKeyEvent(cl, m_key, m_pressed);
+    return SendKeyEvent(cl, key, pressed);
 }
 
-bool ClientCutEvent::fire(rfbClient *cl)
+bool ClientCutEvent::fire(rfbClient *cl) const
 {
     QByteArray latin1Bytes = text.toLatin1();
     QByteArray utf8Bytes = text.toUtf8();
@@ -1169,7 +1170,7 @@ void VncClientThread::mouseEvent(int x, int y, int buttonMask)
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.push_back(std::make_unique<PointerClientEvent>(x, y, buttonMask));
+    m_eventQueue.emplace_back(PointerClientEvent{x, y, buttonMask});
 }
 
 void VncClientThread::keyEvent(int key, quint32 keycode, bool pressed)
@@ -1179,7 +1180,7 @@ void VncClientThread::keyEvent(int key, quint32 keycode, bool pressed)
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.push_back(std::make_unique<KeyClientEvent>(key, keycode, pressed));
+    m_eventQueue.emplace_back(KeyClientEvent{key, keycode, pressed});
 }
 
 void VncClientThread::clientCut(const QString &text)
@@ -1189,5 +1190,5 @@ void VncClientThread::clientCut(const QString &text)
     }
 
     std::scoped_lock lock(m_mutex);
-    m_eventQueue.push_back(std::make_unique<ClientCutEvent>(text));
+    m_eventQueue.emplace_back(ClientCutEvent{text});
 }
