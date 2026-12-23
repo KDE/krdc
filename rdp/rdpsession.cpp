@@ -617,6 +617,19 @@ bool RdpSession::addDeviceChannels(rdpSettings *settings)
         }
     }
 
+    if (m_hostSettings->sharePrinters()) {
+        // FreeRDP ends the session if it was built without the printer channel or a backend such as CUPS.
+        if (freerdp_load_channel_addin_entry("printer", "", nullptr, 0)) {
+            // Without a name, FreeRDP shares all printers.
+            const char *params[] = {"printer"};
+            if (!freerdp_client_add_device_channel(settings, 1, params)) {
+                return false;
+            }
+        } else {
+            qCWarning(KRDC) << "Not sharing printers as FreeRDP was built without printer support";
+        }
+    }
+
     return true;
 }
 

@@ -388,6 +388,15 @@ void RdpHostSettings::setSmartcardName(const QString &value)
     m_configGroup.writeEntry("smartcardName", value);
 }
 
+bool RdpHostSettings::sharePrinters() const
+{
+    return m_configGroup.readEntry("sharePrinters", Settings::sharePrinters());
+}
+void RdpHostSettings::setSharePrinters(bool enabled)
+{
+    m_configGroup.writeEntry("sharePrinters", enabled);
+}
+
 bool RdpHostSettings::securityNLA() const
 {
     return m_configGroup.readEntry("securityNLA", Settings::securityNLA());

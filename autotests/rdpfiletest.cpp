@@ -200,6 +200,7 @@ void RdpFileTest::untrustedSettingsIgnored()
                              QByteArray("full address:s:server\n"
                                         "drivestoredirect:s:*\n"
                                         "redirectsmartcards:i:1\n"
+                                        "redirectprinters:i:1\n"
                                         "enablecredsspsupport:i:0\n"
                                         "authentication level:i:0\n"
                                         "gatewayusagemethod:i:2\n"

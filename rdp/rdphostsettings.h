@@ -158,6 +158,9 @@ public:
     QString smartcardName() const;
     void setSmartcardName(const QString &value);
 
+    bool sharePrinters() const;
+    void setSharePrinters(bool enabled);
+
     bool securityNLA() const;
     void setSecurityNLA(bool enabled);
 
