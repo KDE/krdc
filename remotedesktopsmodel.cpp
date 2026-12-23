@@ -29,7 +29,7 @@ RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
     buildModelFromBookmarkGroup(m_store->manager()->root());
 
 #ifdef BUILD_ZEROCONF
-    // Add RDP and NX if they start announcing via Zeroconf:
+    // Add RDP if it starts announcing via Zeroconf:
     m_protocols[QLatin1String("_rfb._tcp")] = QLatin1String("vnc");
 
     zeroconfBrowser = new KDNSSD::ServiceBrowser(QLatin1String("_rfb._tcp"), true);

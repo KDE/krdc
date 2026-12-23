@@ -559,9 +559,9 @@ protected:
     void initializePasswordDialog(KPasswordDialog &dialog);
     bool acceptPasswordDialog(const KPasswordDialog &dialog);
 
-    void readWalletPassword(std::function<void(const QString &)> onRead, bool fromUserNameOnly = false);
-    void saveWalletPassword(const QString &password, bool fromUserNameOnly = false);
-    void deleteWalletPassword(bool fromUserNameOnly = false);
+    void readWalletPassword(std::function<void(const QString &)> onRead);
+    void saveWalletPassword(const QString &password);
+    void deleteWalletPassword();
     // Reads asynchronously. onRead gets a null string if there is no saved password, and does not run
     // once the view is quitting. Without password storage it runs before this returns.
     void readWalletPasswordForKey(const QString &key, std::function<void(const QString &)> onRead);

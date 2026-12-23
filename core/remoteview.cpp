@@ -645,19 +645,19 @@ bool RemoteView::acceptPasswordDialog(const KPasswordDialog &dialog)
     return dialog.keepPassword();
 }
 
-void RemoteView::readWalletPassword(std::function<void(const QString &)> onRead, bool fromUserNameOnly)
+void RemoteView::readWalletPassword(std::function<void(const QString &)> onRead)
 {
-    readWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash), std::move(onRead));
+    readWalletPasswordForKey(m_url.toDisplayString(QUrl::StripTrailingSlash), std::move(onRead));
 }
 
-void RemoteView::saveWalletPassword(const QString &password, bool fromUserNameOnly)
+void RemoteView::saveWalletPassword(const QString &password)
 {
-    saveWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash), password);
+    saveWalletPasswordForKey(m_url.toDisplayString(QUrl::StripTrailingSlash), password);
 }
 
-void RemoteView::deleteWalletPassword(bool fromUserNameOnly)
+void RemoteView::deleteWalletPassword()
 {
-    deleteWalletPasswordForKey(fromUserNameOnly ? m_url.userName() : m_url.toDisplayString(QUrl::StripTrailingSlash));
+    deleteWalletPasswordForKey(m_url.toDisplayString(QUrl::StripTrailingSlash));
 }
 
 void RemoteView::readWalletPasswordForKey(const QString &key, std::function<void(const QString &)> onRead)
