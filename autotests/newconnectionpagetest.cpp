@@ -27,7 +27,6 @@ private Q_SLOTS:
     void init();
     void enterAddress_data();
     void enterAddress();
-    void unknownProtocolIsRefused_data();
     void unknownProtocolIsRefused();
     void editAddress_data();
     void editAddress();
@@ -37,7 +36,6 @@ private Q_SLOTS:
 private:
     void enter(const QString &text);
 
-    const QStringList m_protocols{u"vnc"_s, u"rdp"_s, u"spice"_s};
     QTemporaryDir m_dir;
     std::unique_ptr<BookmarkStore> m_store;
     std::unique_ptr<RemoteDesktopsModel> m_model;
@@ -56,7 +54,7 @@ void NewConnectionPageTest::initTestCase()
 void NewConnectionPageTest::init()
 {
     m_page = std::make_unique<NewConnectionPage>(m_model.get(), m_store.get());
-    m_page->setProtocols(m_protocols);
+    m_page->setProtocols({u"vnc"_s, u"rdp"_s, u"spice"_s});
     m_page->setProtocol(u"vnc"_s);
 }
 
@@ -93,24 +91,11 @@ void NewConnectionPageTest::enterAddress()
     QCOMPARE(m_page->address().toString(QUrl::FullyEncoded), expectedUrl);
 }
 
-void NewConnectionPageTest::unknownProtocolIsRefused_data()
-{
-    QTest::addColumn<QString>("text");
-
-    QTest::newRow("host") << u"ssh://megan"_s;
-    QTest::newRow("user name and host") << u"ssh://alice@megan"_s;
-}
-
 void NewConnectionPageTest::unknownProtocolIsRefused()
 {
-    QFETCH(QString, text);
+    enter(u"ssh://alice@megan"_s);
 
-    enter(text);
-
-    // KRDC doesn't connect to an address with a path
-    const QUrl url = m_page->address();
-    QEXPECT_FAIL("user name and host", "The protocol becomes part of the user name", Continue);
-    QVERIFY2(!url.isValid() || !m_protocols.contains(url.scheme()) || !url.path().isEmpty(), qPrintable(url.toString()));
+    QVERIFY2(!m_page->address().isValid(), qPrintable(m_page->address().toString()));
 }
 
 void NewConnectionPageTest::editAddress_data()

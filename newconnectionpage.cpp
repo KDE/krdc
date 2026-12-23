@@ -99,10 +99,11 @@ QUrl NewConnectionPage::address() const
     static const QRegularExpression schemeExpression(QStringLiteral("^([a-zA-Z][a-zA-Z0-9+.-]*)://"));
     if (const QRegularExpressionMatch match = schemeExpression.match(userInput); match.hasMatch()) {
         const int index = m_protocolInput->findText(match.captured(1).toLower());
-        if (index >= 0) {
-            scheme = m_protocolInput->itemText(index);
-            userInput = userInput.mid(match.capturedLength());
+        if (index < 0) {
+            return QUrl();
         }
+        scheme = m_protocolInput->itemText(index);
+        userInput = userInput.mid(match.capturedLength());
     }
     // percent encode usernames so QUrl can parse it, decode existing %XX escapes first
     static const QRegularExpression hostExpression(QStringLiteral("@[^@]+$"));
