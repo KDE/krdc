@@ -430,14 +430,7 @@ void RdpView::handleWheelEvent(QWheelEvent *event)
 
 void RdpView::handleFramebufferUpdated(const QRegion &region)
 {
-    const QRect updated = region.boundingRect();
-    if (!m_fullscreenMonitorRect.isEmpty()) {
-        update(updatedViewRect(updated, m_fullscreenMonitorRect, size()));
-        return;
-    }
-
-    const qreal ratio = width() / static_cast<qreal>(m_rdpConnection->framebufferSize().width());
-    update(qFloor(updated.x() * ratio), qFloor(updated.y() * ratio), qCeil(updated.width() * ratio), qCeil(updated.height() * ratio));
+    update(updatedViewRect(region.boundingRect(), remoteRect(), size()));
 }
 
 void RdpView::focusInEvent(QFocusEvent *event)
