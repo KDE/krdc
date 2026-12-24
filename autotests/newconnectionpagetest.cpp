@@ -9,10 +9,12 @@
 #include "../remotedesktopsmodel.h"
 #include "settings.h"
 
+#include <QHeaderView>
 #include <QLineEdit>
 #include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTest>
+#include <QTreeView>
 
 #include <memory>
 
@@ -34,6 +36,9 @@ private Q_SLOTS:
     void enterPassword();
     void changedProtocolsKeepSelection();
     void removedProtocolFallsBackToDefault();
+    void leftKeyInListGoesToGroup();
+    void keepsSortColumnOfOldVersions();
+    void clickOnBookmarkIconRemovesBookmark();
 
 private:
     void enter(const QString &text);
@@ -169,6 +174,50 @@ void NewConnectionPageTest::removedProtocolFallsBackToDefault()
     m_page->setProtocols({u"vnc"_s, u"spice"_s});
 
     QCOMPARE(m_page->address().scheme(), u"spice"_s);
+}
+
+void NewConnectionPageTest::leftKeyInListGoesToGroup()
+{
+    m_store->add(QUrl(u"vnc://megan"_s), u"megan"_s);
+    Settings::setConnectionListCollapsedGroups({});
+    init(); // a new page starts with the bookmark
+
+    auto *list = m_page->findChild<QTreeView *>();
+    QVERIFY(list);
+    const QModelIndex group = list->model()->index(0, 0);
+    list->setCurrentIndex(list->model()->index(0, 0, group));
+    QCOMPARE(list->currentIndex().parent(), group);
+
+    QTest::keyClick(list, Qt::Key_Left);
+    QCOMPARE(list->currentIndex(), group);
+    QVERIFY(list->isExpanded(group));
+}
+
+void NewConnectionPageTest::keepsSortColumnOfOldVersions()
+{
+    Settings::setConnectionListSortColumn(1); // the name, after the bookmark
+    init();
+
+    auto *list = m_page->findChild<QTreeView *>();
+    QVERIFY(list);
+    QCOMPARE(list->header()->sortIndicatorSection(), int(RemoteDesktopsModel::Title));
+}
+
+void NewConnectionPageTest::clickOnBookmarkIconRemovesBookmark()
+{
+    const QString url = u"vnc://megan"_s;
+    m_store->add(QUrl(url), u"megan"_s);
+    QVERIFY(!m_store->find(url).isNull());
+    Settings::setConnectionListCollapsedGroups({});
+    init();
+    m_page->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_page.get()));
+
+    auto *list = m_page->findChild<QTreeView *>();
+    QVERIFY(list);
+    const QModelIndex bookmark = list->model()->index(0, RemoteDesktopsModel::Bookmark, list->model()->index(0, 0));
+    QTest::mouseClick(list->viewport(), Qt::LeftButton, {}, list->visualRect(bookmark).center());
+    QVERIFY(m_store->find(url).isNull());
 }
 
 QTEST_MAIN(NewConnectionPageTest)

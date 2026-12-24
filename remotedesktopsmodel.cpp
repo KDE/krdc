@@ -22,7 +22,7 @@
 #include <QStandardPaths>
 
 RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
-    : QAbstractTableModel(parent)
+    : QAbstractItemModel(parent)
     , m_store(store)
 {
     connect(m_store->manager(), &KBookmarkManager::changed, this, &RemoteDesktopsModel::rebuild);
@@ -41,12 +41,35 @@ RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
 
 int RemoteDesktopsModel::columnCount(const QModelIndex &) const
 {
-    return 6; // same as count of RemoteDesktopsModel::DisplayItems enum
+    return ColumnCount;
 }
 
-int RemoteDesktopsModel::rowCount(const QModelIndex &) const
+// The internal ID is 0 for a group, and 1 + the row of its group for a connection
+QModelIndex RemoteDesktopsModel::index(int row, int column, const QModelIndex &parent) const
 {
-    return remoteDesktops.size();
+    if (!hasIndex(row, column, parent)) {
+        return QModelIndex();
+    }
+    return createIndex(row, column, parent.isValid() ? quintptr(parent.row() + 1) : 0);
+}
+
+QModelIndex RemoteDesktopsModel::parent(const QModelIndex &index) const
+{
+    if (!index.isValid() || index.internalId() == 0) {
+        return QModelIndex();
+    }
+    return createIndex(int(index.internalId()) - 1, 0, quintptr(0));
+}
+
+int RemoteDesktopsModel::rowCount(const QModelIndex &parent) const
+{
+    if (!parent.isValid()) {
+        return m_groups.size();
+    }
+    if (parent.parent().isValid() || parent.column() > 0) {
+        return 0;
+    }
+    return m_groups[parent.row()].size();
 }
 
 Qt::ItemFlags RemoteDesktopsModel::flags(const QModelIndex &index) const
@@ -55,19 +78,19 @@ Qt::ItemFlags RemoteDesktopsModel::flags(const QModelIndex &index) const
         return Qt::NoItemFlags;
     }
     // Selectable, so the keyboard can move through the list
-    if (index.column() == RemoteDesktopsModel::Favorite) {
-        return Qt::ItemIsEnabled | Qt::ItemIsSelectable | Qt::ItemIsUserCheckable;
+    Qt::ItemFlags flags = Qt::ItemIsEnabled | Qt::ItemIsSelectable;
+    if (index.parent().isValid()) {
+        flags |= Qt::ItemNeverHasChildren; // or the view may expand and collapse connections too
+        flags.setFlag(Qt::ItemIsUserCheckable, index.column() == RemoteDesktopsModel::Bookmark);
     }
-    return Qt::ItemIsEnabled | Qt::ItemIsSelectable;
+    return flags;
 }
 
 bool RemoteDesktopsModel::setData(const QModelIndex &index, const QVariant &value, int role)
 {
-    if (index.isValid() && role == Qt::CheckStateRole && index.column() == RemoteDesktopsModel::Favorite) {
+    if (index.parent().isValid() && role == Qt::CheckStateRole && index.column() == RemoteDesktopsModel::Bookmark) {
         bool checked = (Qt::CheckState)value.toUInt() == Qt::Checked;
-        remoteDesktops[index.row()].favorite = checked;
-
-        RemoteDesktop rd = remoteDesktops.at(index.row());
+        const RemoteDesktop rd = m_groups[index.parent().row()].at(index.row()); // a copy, as the store resets the model
         if (checked) {
             m_store->add(QUrl(rd.url), rd.title);
         } else {
@@ -84,13 +107,17 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
         return QVariant();
     }
 
-    RemoteDesktop item = remoteDesktops.at(index.row());
+    if (!index.parent().isValid()) {
+        return groupData(index, role);
+    }
+
+    const RemoteDesktop &item = m_groups[index.parent().row()].at(index.row());
 
     switch (role) {
     case Qt::DisplayRole:
         switch (index.column()) {
-        case RemoteDesktopsModel::Favorite:
-            return item.favorite;
+        case RemoteDesktopsModel::Bookmark:
+            return item.bookmarked;
         case RemoteDesktopsModel::Title:
             return item.title;
         case RemoteDesktopsModel::LastConnected:
@@ -119,15 +146,15 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
         }
 
     case Qt::CheckStateRole:
-        if (index.column() == RemoteDesktopsModel::Favorite) {
-            return item.favorite ? Qt::Checked : Qt::Unchecked;
+        if (index.column() == RemoteDesktopsModel::Bookmark) {
+            return item.bookmarked ? Qt::Checked : Qt::Unchecked;
         }
         return QVariant();
 
     case Qt::ToolTipRole:
         switch (index.column()) {
-        case RemoteDesktopsModel::Favorite:
-            if (item.favorite) {
+        case RemoteDesktopsModel::Bookmark:
+            if (item.bookmarked) {
                 return i18nc("Remove the selected url from the bookarks menu", "Remove the bookmark for %1.", item.title);
             }
             return i18nc("Add the selected url to the bookmarks menu", "Bookmark %1.", item.title);
@@ -163,15 +190,27 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
     }
 }
 
+QVariant RemoteDesktopsModel::groupData(const QModelIndex &index, int role) const
+{
+    if (index.column() != RemoteDesktopsModel::Title || role != Qt::DisplayRole) {
+        return QVariant();
+    }
+    const auto count = m_groups[index.row()].size();
+    if (index.row() == Saved) {
+        return i18nc("Group in the connections list: bookmarks and history, %1 is their number", "Saved (%1)", count);
+    }
+    return i18nc("Group in the connections list: hosts found on the network, %1 is their number", "Discovered (%1)", count);
+}
+
 QVariant RemoteDesktopsModel::headerData(int section, Qt::Orientation orientation, int role) const
 {
-    if (orientation == Qt::Horizontal && section == RemoteDesktopsModel::Favorite && (role == Qt::ToolTipRole || role == Qt::AccessibleTextRole)) {
-        return i18nc("Header of the connections list, whether the connection is a favorite", "Favorite");
+    if (orientation == Qt::Horizontal && section == RemoteDesktopsModel::Bookmark && (role == Qt::ToolTipRole || role == Qt::AccessibleTextRole)) {
+        return i18nc("Header of the connections list, whether the connection is bookmarked", "Bookmark");
     }
     if (orientation == Qt::Horizontal && role == Qt::DisplayRole) {
         switch (section) {
-        case RemoteDesktopsModel::Favorite:
-            return QVariant(); // the favorite column is to small for a header
+        case RemoteDesktopsModel::Bookmark:
+            return QVariant(); // the column is too small for a header
         case RemoteDesktopsModel::Title:
             return i18nc("Header of the connections list, title/url for remote connection", "Remote Desktop");
         case RemoteDesktopsModel::LastConnected:
@@ -191,11 +230,14 @@ void RemoteDesktopsModel::rebuild()
 {
     // Begin first, so views can still read the old rows
     beginResetModel();
-    remoteDesktops.clear();
+    QList<RemoteDesktop> &saved = m_groups[Saved];
+    QList<RemoteDesktop> &discovered = m_groups[Discovered];
+    saved.clear();
+    discovered.clear();
     buildModelFromBookmarkGroup(m_store->manager()->root());
-    for (const RemoteDesktop &item : std::as_const(m_discovered)) {
-        if (!remoteDesktops.contains(item)) {
-            remoteDesktops.append(item);
+    for (const RemoteDesktop &item : std::as_const(m_announced)) {
+        if (!saved.contains(item) && !discovered.contains(item)) {
+            discovered.append(item);
         }
     }
     endResetModel();
@@ -204,6 +246,7 @@ void RemoteDesktopsModel::rebuild()
 // Danger Will Roobinson, confusing code ahead!
 void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &group)
 {
+    QList<RemoteDesktop> &saved = m_groups[Saved];
     KBookmark bm = group.first();
     while (!bm.isNull()) {
         if (bm.isGroup()) {
@@ -214,33 +257,33 @@ void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &grou
             RemoteDesktop item;
             item.title = bm.fullText();
             item.url = bm.url().url();
-            int index = remoteDesktops.indexOf(item); // search for this url to see if we need to update it
+            int index = saved.indexOf(item); // search for this url to see if we need to update it
             bool newItem = index < 0; // do we need to create a new item?
 
             // we want to merge all copies of a url into one link, so if the item exists, update it
             if (BookmarkStore::isHistoryFolder(group)) {
-                // set source and favorite (will override later if needed)
+                // set source and bookmarked (will override later if needed)
                 item.source = RemoteDesktop::History;
-                item.favorite = false;
+                item.bookmarked = false;
 
                 // since we are in the history folder collect statistics and add them
                 bool ok = false;
                 // first the created datetime
                 const QDateTime created = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QStringLiteral("time_added")).toLongLong(&ok));
                 if (ok) {
-                    (newItem ? item : remoteDesktops[index]).created = created;
+                    (newItem ? item : saved[index]).created = created;
                 }
                 // then the last visited datetime
                 ok = false;
                 const QDateTime connected = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QStringLiteral("time_visited")).toLongLong(&ok));
                 if (ok) {
-                    (newItem ? item : remoteDesktops[index]).lastConnected = connected;
+                    (newItem ? item : saved[index]).lastConnected = connected;
                 }
                 // finally the visited count
                 ok = false;
                 int visits = bm.metaDataItem(QStringLiteral("visit_count")).toInt(&ok);
                 if (ok) {
-                    (newItem ? item : remoteDesktops[index]).visits = visits;
+                    (newItem ? item : saved[index]).visits = visits;
                 }
             } else {
                 if (newItem) {
@@ -248,18 +291,18 @@ void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &grou
                     item.lastConnected = QDateTime();
                     item.created = QDateTime();
                     item.visits = 0;
-                    item.favorite = true;
+                    item.bookmarked = true;
                     item.source = RemoteDesktop::Bookmarks;
                 } else {
                     // otherwise override these fields with the info from the bookmark
-                    remoteDesktops[index].title = bm.fullText();
-                    remoteDesktops[index].favorite = true;
-                    remoteDesktops[index].source = RemoteDesktop::Bookmarks;
+                    saved[index].title = bm.fullText();
+                    saved[index].bookmarked = true;
+                    saved[index].source = RemoteDesktop::Bookmarks;
                 }
             }
             // if we have a new item, add it
             if (newItem) {
-                remoteDesktops.append(item);
+                saved.append(item);
             }
         }
         bm = group.next(bm); // next item in the group
@@ -272,7 +315,7 @@ void RemoteDesktopsModel::servicesChanged()
     // redo list because it is easier than finding and removing one that disappeared
     const QList<KDNSSD::RemoteService::Ptr> services = zeroconfBrowser->services();
     QUrl url;
-    m_discovered.clear();
+    m_announced.clear();
     for (const KDNSSD::RemoteService::Ptr &service : services) {
         url.setScheme(m_protocols[service->type()].toLower());
         url.setHost(service->hostName());
@@ -283,7 +326,7 @@ void RemoteDesktopsModel::servicesChanged()
         item.title = service->serviceName();
         item.source = RemoteDesktop::Zeroconf;
         item.created = QDateTime::currentDateTime();
-        m_discovered.append(item);
+        m_announced.append(item);
     }
     rebuild();
 }

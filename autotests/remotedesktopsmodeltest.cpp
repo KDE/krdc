@@ -38,12 +38,17 @@ private:
     std::unique_ptr<BookmarkStore> m_store;
 };
 
-// All entries as "title <url>", sorted
+static QModelIndex savedIndex(const RemoteDesktopsModel &model, int row, int column)
+{
+    return model.index(row, column, model.index(RemoteDesktopsModel::Saved, 0));
+}
+
+// All saved entries as "title <url>", sorted
 static QStringList entries(const RemoteDesktopsModel &model)
 {
     QStringList entries;
-    for (int row = 0; row < model.rowCount(); ++row) {
-        const QModelIndex index = model.index(row, RemoteDesktopsModel::Title);
+    for (int row = 0; row < model.rowCount(model.index(RemoteDesktopsModel::Saved, 0)); ++row) {
+        const QModelIndex index = savedIndex(model, row, RemoteDesktopsModel::Title);
         entries << u"%1 <%2>"_s.arg(index.data().toString(), index.data(RemoteDesktopsModel::UrlRole).toString());
     }
     entries.sort();
@@ -91,10 +96,10 @@ void RemoteDesktopsModelTest::favoriteInHistoryIsOneEntry()
     const RemoteDesktopsModel model(nullptr, m_store.get());
 
     QCOMPARE(entries(model), QStringList({u"favorite <vnc://megan>"_s}));
-    QCOMPARE(model.index(0, RemoteDesktopsModel::Favorite).data(Qt::CheckStateRole).toInt(), int(Qt::Checked));
-    QCOMPARE(model.index(0, RemoteDesktopsModel::LastConnected).data().toDateTime(), QDateTime::fromSecsSinceEpoch(1700000000));
-    QCOMPARE(model.index(0, RemoteDesktopsModel::VisitCount).data().toInt(), 7);
-    const QString createdToolTip = model.index(0, RemoteDesktopsModel::Created).data(Qt::ToolTipRole).toString();
+    QCOMPARE(savedIndex(model, 0, RemoteDesktopsModel::Bookmark).data(Qt::CheckStateRole).toInt(), int(Qt::Checked));
+    QCOMPARE(savedIndex(model, 0, RemoteDesktopsModel::LastConnected).data().toDateTime(), QDateTime::fromSecsSinceEpoch(1700000000));
+    QCOMPARE(savedIndex(model, 0, RemoteDesktopsModel::VisitCount).data().toInt(), 7);
+    const QString createdToolTip = savedIndex(model, 0, RemoteDesktopsModel::Created).data(Qt::ToolTipRole).toString();
     QVERIFY2(createdToolTip.contains(u"2001"_s), qPrintable(createdToolTip));
 }
 
@@ -106,7 +111,7 @@ void RemoteDesktopsModelTest::bookmarkMovedToHistoryHasNoVisits()
 
     const RemoteDesktopsModel model(nullptr, m_store.get());
 
-    QCOMPARE(model.index(1, RemoteDesktopsModel::VisitCount).data().toInt(), 0);
+    QCOMPARE(savedIndex(model, 1, RemoteDesktopsModel::VisitCount).data().toInt(), 0);
 }
 
 void RemoteDesktopsModelTest::differentAddressesStaySeparate()
@@ -146,7 +151,7 @@ void RemoteDesktopsModelTest::oldRowsAreReadableBeforeReset()
     const RemoteDesktopsModel model(nullptr, m_store.get());
     QString oldUrl;
     connect(&model, &QAbstractItemModel::modelAboutToBeReset, this, [&]() {
-        oldUrl = model.index(0, RemoteDesktopsModel::Title).data(RemoteDesktopsModel::UrlRole).toString();
+        oldUrl = savedIndex(model, 0, RemoteDesktopsModel::Title).data(RemoteDesktopsModel::UrlRole).toString();
     });
 
     m_store->addToHistory(QUrl(u"vnc://other"_s)); // now the first row
@@ -160,15 +165,15 @@ void RemoteDesktopsModelTest::toggleFavorite()
     m_store->addToHistory(url, u"visited"_s);
     RemoteDesktopsModel model(nullptr, m_store.get());
 
-    QVERIFY(model.setData(model.index(0, RemoteDesktopsModel::Favorite), Qt::Checked, Qt::CheckStateRole));
+    QVERIFY(model.setData(savedIndex(model, 0, RemoteDesktopsModel::Bookmark), Qt::Checked, Qt::CheckStateRole));
     const KBookmark favorite = m_store->find(url.url());
     QVERIFY(!BookmarkStore::isHistoryFolder(favorite.parentGroup()));
     QCOMPARE(favorite.fullText(), u"visited"_s);
 
-    QVERIFY(model.setData(model.index(0, RemoteDesktopsModel::Favorite), Qt::Unchecked, Qt::CheckStateRole));
+    QVERIFY(model.setData(savedIndex(model, 0, RemoteDesktopsModel::Bookmark), Qt::Unchecked, Qt::CheckStateRole));
     QVERIFY(BookmarkStore::isHistoryFolder(m_store->find(url.url()).parentGroup()));
     QCOMPARE(entries(model), QStringList({u"visited <vnc://megan>"_s}));
-    QCOMPARE(model.index(0, RemoteDesktopsModel::Favorite).data(Qt::CheckStateRole).toInt(), int(Qt::Unchecked));
+    QCOMPARE(savedIndex(model, 0, RemoteDesktopsModel::Bookmark).data(Qt::CheckStateRole).toInt(), int(Qt::Unchecked));
 }
 
 QTEST_GUILESS_MAIN(RemoteDesktopsModelTest)

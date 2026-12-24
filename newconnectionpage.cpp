@@ -161,14 +161,14 @@ bool NewConnectionPage::eventFilter(QObject *watched, QEvent *event)
 {
     if (event->type() == QEvent::KeyPress) {
         const auto *keyEvent = static_cast<QKeyEvent *>(event);
-        const QAbstractItemModel *model = m_list->model();
-        if (watched == m_addressInput && keyEvent->key() == Qt::Key_Down && keyEvent->modifiers() == Qt::NoModifier && model->rowCount() > 0) {
+        if (watched == m_addressInput && keyEvent->key() == Qt::Key_Down && keyEvent->modifiers() == Qt::NoModifier && m_list->model()->rowCount() > 0) {
             m_list->setFocus(Qt::TabFocusReason);
             const QModelIndex current = m_list->currentIndex();
-            m_list->setCurrentIndex(current.isValid() ? current : model->index(0, RemoteDesktopsModel::Title));
+            m_list->setCurrentIndex(current.isValid() ? current : m_list->firstEntry());
             return true;
         }
-        if (watched == m_list && keyEvent->key() == Qt::Key_Up && keyEvent->modifiers() == Qt::NoModifier && m_list->currentIndex().row() <= 0) {
+        if (watched == m_list && keyEvent->key() == Qt::Key_Up && keyEvent->modifiers() == Qt::NoModifier
+            && !m_list->indexAbove(m_list->currentIndex()).isValid()) {
             m_addressInput->setFocus(Qt::BacktabFocusReason);
             return true;
         }

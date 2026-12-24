@@ -8,8 +8,10 @@
 #ifndef REMOTEDESKTOPSMODEL_H
 #define REMOTEDESKTOPSMODEL_H
 
-#include <QAbstractTableModel>
+#include <QAbstractItemModel>
 #include <QDateTime>
+
+#include <array>
 
 class BookmarkStore;
 class KBookmarkGroup;
@@ -35,7 +37,7 @@ public:
     QDateTime created;
     int visits = 0;
     RemoteDesktop::Source source = None;
-    bool favorite = false;
+    bool bookmarked = false;
     bool operator<(const RemoteDesktop &rd) const
     {
         if (lastConnected == rd.lastConnected) {
@@ -49,20 +51,27 @@ public:
     }
 };
 
-class RemoteDesktopsModel : public QAbstractTableModel
+/** The known connections. The top-level rows are the groups, in the order of the Group enum. */
+class RemoteDesktopsModel : public QAbstractItemModel
 {
     Q_OBJECT
 
 public:
     explicit RemoteDesktopsModel(QObject *parent, BookmarkStore *store);
 
+    enum Group {
+        Saved, ///< Bookmarks and history
+        Discovered, ///< Announced on the network, but not saved
+    };
+
     enum DisplayItems {
-        Favorite,
         Title,
         LastConnected,
         VisitCount,
         Created,
-        Source
+        Source,
+        Bookmark,
+        ColumnCount,
     };
 
     enum DataRole {
@@ -72,6 +81,8 @@ public:
         SourceRole,
     };
 
+    QModelIndex index(int row, int column, const QModelIndex &parent = QModelIndex()) const override;
+    QModelIndex parent(const QModelIndex &index) const override;
     int rowCount(const QModelIndex &parent = QModelIndex()) const override;
     int columnCount(const QModelIndex &parent = QModelIndex()) const override;
     Qt::ItemFlags flags(const QModelIndex &index) const override;
@@ -80,8 +91,9 @@ public:
     QVariant headerData(int section, Qt::Orientation orientation, int role = Qt::DisplayRole) const override;
 
 private:
-    QList<RemoteDesktop> remoteDesktops;
-    QList<RemoteDesktop> m_discovered; // shown unless bookmarked or in the history
+    QVariant groupData(const QModelIndex &index, int role) const;
+    std::array<QList<RemoteDesktop>, 2> m_groups;
+    QList<RemoteDesktop> m_announced; // includes saved ones, which the Discovered group leaves out
     QString getLastConnectedString(QDateTime lastConnected, bool fuzzy = false) const;
     void buildModelFromBookmarkGroup(const KBookmarkGroup &group);
     BookmarkStore *m_store;
