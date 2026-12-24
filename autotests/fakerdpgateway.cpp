@@ -82,7 +82,9 @@ void FakeRdpGateway::readRequest(QTcpSocket *socket)
         return;
     }
     const QByteArray request = socket->read(end + 4);
-    if (request.startsWith("RDG_OUT_DATA")) {
+    if (refuseLogins) {
+        socket->write("HTTP/1.1 401 Unauthorized\r\nContent-Length: 0\r\n\r\n");
+    } else if (request.startsWith("RDG_OUT_DATA")) {
         m_out = socket;
         socket->write("HTTP/1.1 200 OK\r\nContent-Length: 10\r\n\r\n0123456789"); // Random data comes first
     } else if (!request.toLower().contains("transfer-encoding: chunked")) {

@@ -12,7 +12,7 @@
 #include <QTcpSocket>
 
 /**
- * An RD Gateway on a free loopback port that accepts every login. It uses the HTTP transport of
+ * An RD Gateway on a free loopback port that accepts every login by default. It uses the HTTP transport of
  * [MS-TSGU]. There is no RDP server behind it, so connections get no further than the gateway.
  *
  * Its certificate is the one that clients in this process trust, so create a FakeRdpServer first.
@@ -22,6 +22,7 @@ class FakeRdpGateway : public QSslServer
 public:
     FakeRdpGateway();
 
+    bool refuseLogins = false;
     /** The message the user has to accept to connect, if not empty. */
     QString consentMessage;
     /** Whether the client went on after the consent message. */

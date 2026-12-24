@@ -50,7 +50,9 @@ change.
    - Test what KRDC decides: what the server receives, or what KRDC does with what it sends.
      That a login or a frame gets through at all is the library's job (rule 4).
    - Wait for the event itself, never for a fixed time. A timeout may only fail a test.
-   - Never touch the user's keychain, known hosts, certificates or config.
+   - Never touch the user's keychain, known hosts, certificates or config. A fake KWallet is
+     allowed only on a private bus that the test starts itself and that can't activate services
+     (`savedpasswordtest`).
    - A fake server only gets code that a test in the same change needs. A library that KRDC
      itself doesn't use is an optional dependency: without it, the test isn't built.
    - Fix or delete a test that fails now and then. Don't retry it.

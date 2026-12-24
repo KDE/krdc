@@ -163,3 +163,31 @@ if(WITH_VNC)
         add_dependencies(vnctest krdc_vncplugin)
     endif()
 endif()
+
+# On other platforms, QtKeychain doesn't use D-Bus and would open the user's keychain. Before 0.16, it can't be told to use KWallet.
+if(UNIX AND NOT APPLE AND TARGET vnctest AND Qt6Keychain_VERSION VERSION_GREATER_EQUAL 0.16)
+    find_program(DBUS_RUN_SESSION dbus-run-session)
+    if(TARGET Qt6::DBus AND DBUS_RUN_SESSION)
+        krdc_add_test(savedpasswordtest fakekwallet.cpp fakevncserver.cpp)
+        target_link_libraries(savedpasswordtest Qt::DBus Qt::Network Qt6Keychain::Qt6Keychain PkgConfig::VNCSERVER)
+        target_compile_definitions(savedpasswordtest PRIVATE
+            DBUS_RUN_SESSION="${DBUS_RUN_SESSION}"
+            PRIVATE_BUS_CONFIG="${CMAKE_CURRENT_SOURCE_DIR}/privatebus.conf"
+            VNC_PLUGIN_FILE="$<TARGET_FILE:krdc_vncplugin>"
+        )
+        add_dependencies(savedpasswordtest krdc_vncplugin)
+        if(TARGET rdpconnectiontest)
+            target_sources(savedpasswordtest PRIVATE fakerdpgateway.cpp fakerdpserver.cpp)
+            target_include_directories(savedpasswordtest PRIVATE ${FreeRDP_INCLUDE_DIR} ${WinPR_INCLUDE_DIR})
+            target_link_libraries(savedpasswordtest freerdp winpr OpenSSL::Crypto)
+            target_compile_definitions(savedpasswordtest PRIVATE HAVE_RDP RDP_PLUGIN_FILE="$<TARGET_FILE:krdc_rdpplugin>")
+            add_dependencies(savedpasswordtest krdc_rdpplugin)
+        endif()
+        if(TARGET spiceconnectiontest)
+            target_sources(savedpasswordtest PRIVATE fakespiceserver.cpp)
+            target_link_libraries(savedpasswordtest PkgConfig::SPICESERVER)
+            target_compile_definitions(savedpasswordtest PRIVATE HAVE_SPICE SPICE_PLUGIN_FILE="$<TARGET_FILE:krdc_spiceplugin>")
+            add_dependencies(savedpasswordtest krdc_spiceplugin)
+        endif()
+    endif()
+endif()
