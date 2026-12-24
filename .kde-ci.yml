@@ -34,4 +34,5 @@ Options:
    --suppress=useStlAlgorithm
  cppcheck-ignore-files: ['.agents/']
  require-cppcheck-clean: false
+ gcovr-arguments: '--exclude "autotests/.*"'
  report-compiler-warnings: false
