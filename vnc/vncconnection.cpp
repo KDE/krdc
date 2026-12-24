@@ -76,7 +76,7 @@ VncConnection::VncConnection(const QUrl &url, const KConfigGroup &configGroup)
         }
     });
     connect(m_vncThread, &VncClientThread::cursorMoved, this, [this](const QPoint &position) {
-        if (!isQuitting()) {
+        if (!isQuitting() && m_ignoreCursorMoves.hasExpired()) {
             Q_EMIT cursorMoved(position);
         }
     });
@@ -388,6 +388,7 @@ void VncConnection::sendMouseEvent(QMouseEvent *e)
     if (!m_vncThread) {
         return;
     }
+    m_ignoreCursorMoves.setRemainingTime(1000);
     if (e->type() != QEvent::MouseMove) {
         if ((e->type() == QEvent::MouseButtonPress) || (e->type() == QEvent::MouseButtonDblClick)) {
             if (e->button() & Qt::LeftButton) {
@@ -427,6 +428,7 @@ void VncConnection::sendWheelEvent(QWheelEvent *event)
     if (!m_vncThread) {
         return;
     }
+    m_ignoreCursorMoves.setRemainingTime(1000);
     const auto delta = event->angleDelta();
     // Reset accumulation if direction changed
     const int accV = (delta.y() < 0) == (m_wheelRemainderV < 0) ? m_wheelRemainderV : 0;

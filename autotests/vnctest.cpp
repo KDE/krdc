@@ -637,6 +637,13 @@ void VncTest::cursorMovedAtServer()
     sendMouseMove(m_view.get(), QPointF(10, 10));
     QCOMPARE(m_view->cursor().shape(), Qt::BitmapCursor);
     QCOMPARE(paintedCursor(), QRect());
+
+    // Krfb reports the moves made here too
+    m_server->moveCursor(QPoint(9, 9));
+    QApplication::clipboard()->clear();
+    m_server->sendServerCutText(QStringLiteral("after the move"));
+    QTRY_COMPARE_WITH_TIMEOUT(QApplication::clipboard()->text(), QStringLiteral("after the move"), Timeout);
+    QCOMPARE(m_view->cursor().shape(), Qt::BitmapCursor);
 }
 
 #if SUPPORT_DESKTOP_RESIZE

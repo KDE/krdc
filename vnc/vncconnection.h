@@ -11,6 +11,7 @@
 #include "vncclientthread.h"
 #include "vnchostsettings.h"
 
+#include <QDeadlineTimer>
 #include <QHash>
 
 #include <memory>
@@ -77,6 +78,7 @@ private:
     QString m_username;
     QString m_password;
 
+    QDeadlineTimer m_ignoreCursorMoves; // Krfb reports the moves made here too, a bit later
     int m_buttonMask = 0;
     int m_wheelRemainderV = 0;
     int m_wheelRemainderH = 0;
