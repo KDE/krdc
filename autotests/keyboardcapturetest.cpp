@@ -249,6 +249,17 @@ enum DropCause {
     Disconnected,
 };
 
+static void dropCapture(RemoteView &view, int cause)
+{
+    if (cause == FocusLost) {
+        sendFocus(view, QEvent::FocusOut);
+    } else if (cause == ViewOnly) {
+        view.connection()->setViewOnly(true);
+    } else {
+        view.connection()->startQuitting();
+    }
+}
+
 void KeyboardCaptureTest::pendingHostKeyDropped_data()
 {
     QTest::addColumn<int>("cause");
@@ -268,13 +279,7 @@ void KeyboardCaptureTest::pendingHostKeyDropped()
 
     sendKey(view, QEvent::KeyPress, RightCtrl);
 
-    if (cause == FocusLost) {
-        sendFocus(view, QEvent::FocusOut);
-    } else if (cause == ViewOnly) {
-        connection->setViewOnly(true);
-    } else {
-        connection->startQuitting();
-    }
+    dropCapture(view, cause);
 
     QVERIFY(connection->events.isEmpty());
 
@@ -343,15 +348,16 @@ void KeyboardCaptureTest::orphanKeyReleaseDropped()
 
 void KeyboardCaptureTest::unpressesKeysAndModifierPairs_data()
 {
-    QTest::addColumn<bool>("viewOnly");
+    QTest::addColumn<int>("cause");
 
-    QTest::newRow("focus lost") << false;
-    QTest::newRow("view only") << true;
+    QTest::newRow("focus lost") << int(FocusLost);
+    QTest::newRow("view only") << int(ViewOnly);
+    QTest::newRow("disconnected") << int(Disconnected);
 }
 
 void KeyboardCaptureTest::unpressesKeysAndModifierPairs()
 {
-    QFETCH(bool, viewOnly);
+    QFETCH(int, cause);
 
     Settings::setHostKey(Settings::EnumHostKey::NoHostKey);
 
@@ -364,11 +370,7 @@ void KeyboardCaptureTest::unpressesKeysAndModifierPairs()
     sendKey(view, QEvent::KeyPress, KeyA, Qt::ControlModifier);
     connection->events.clear();
 
-    if (viewOnly) {
-        connection->setViewOnly(true);
-    } else {
-        sendFocus(view, QEvent::FocusOut);
-    }
+    dropCapture(view, cause);
 
     // Both keys of a left/right modifier pair must be released (bug 171924)
     QStringList actual = connection->events;
@@ -381,13 +383,9 @@ void KeyboardCaptureTest::unpressesKeysAndModifierPairs()
     expected.sort();
     QCOMPARE(actual, expected);
 
-    // Repeating focus loss or view-only must not emit duplicate releases
+    // Repeating it must not emit duplicate releases
     connection->events.clear();
-    if (viewOnly) {
-        connection->setViewOnly(true);
-    } else {
-        sendFocus(view, QEvent::FocusOut);
-    }
+    dropCapture(view, cause);
     QVERIFY(connection->events.isEmpty());
 }
 

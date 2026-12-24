@@ -388,7 +388,7 @@ void RemoteConnection::startQuitting()
     m_onLoginRefused = nullptr;
     Q_EMIT quitting();
 
-    unpressModifiers();
+    releaseKeys();
     startQuittingConnection();
 
 #ifdef USE_SSH_TUNNEL
