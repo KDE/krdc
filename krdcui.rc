@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE gui SYSTEM "kpartgui.dtd">
-<gui name="krdc" version="21">
+<gui name="krdc" version="22">
 <MenuBar>
     <Menu name="file">
         <Action name="new_connection" />
@@ -31,6 +31,7 @@
     </Menu>
 </MenuBar>
 <ToolBar fullWidth="false" name="krdc_remote_view_toolbar" newline="false"><text>Remote View Toolbar</text>
+    <Action name="hamburger_menu" />
     <Action name="new_connection" />
     <Separator />
     <Action name="zoom" />

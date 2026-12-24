@@ -29,6 +29,7 @@
 #include <KActionCollection>
 #include <KActionMenu>
 #include <KComboBox>
+#include <KHamburgerMenu>
 #include <KLineEdit>
 #include <KLocalizedString>
 #include <KMessageBox>
@@ -90,6 +91,9 @@ void enableToolbarKeyboardFocus(QToolBar *toolbar)
     // Qt toolbar buttons (including the overflow button) do not take Tab focus by default.
     const auto buttons = toolbar->findChildren<QToolButton *>(QString(), Qt::FindDirectChildrenOnly);
     for (QToolButton *button : buttons) {
+        if (button->maximumSize().isEmpty()) {
+            continue; // the hamburger menu while hidden
+        }
         button->setFocusPolicy(Qt::FocusPolicy(button->focusPolicy() | Qt::TabFocus));
     }
     // KDE gives letters to widgets that take focus, which would leave too few for the page.
@@ -433,6 +437,10 @@ void MainWindow::setupActions()
     configNotifyAction->setVisible(false);
     m_menubarAction = KStandardAction::showMenubar(this, &MainWindow::showMenubar, actionCollection());
     m_menubarAction->setChecked(!menuBar()->isHidden());
+    // Shown in the toolbar while the menubar is hidden
+    KHamburgerMenu *hamburgerMenu = KStandardAction::hamburgerMenu(nullptr, nullptr, actionCollection());
+    hamburgerMenu->setMenuBar(menuBar());
+    hamburgerMenu->setShowMenuBarAction(m_menubarAction);
 
     KActionMenu *bookmarkMenu = new KActionMenu(i18n("Bookmarks"), actionCollection());
     m_bookmarkManager = new BookmarkManager(actionCollection(), bookmarkMenu->menu(), this);
@@ -800,6 +808,7 @@ void MainWindow::applyMainWindowSettings(const KConfigGroup &group)
     // transition only change the autosave policy; we restore the live UI state ourselves.
     if (!m_updatingFullscreen) {
         KXmlGuiWindow::applyMainWindowSettings(group);
+        m_menubarAction->setChecked(!menuBar()->isHidden());
         const auto toolbars = toolBars();
         for (QToolBar *toolbar : toolbars) {
             enableToolbarKeyboardFocus(toolbar);
