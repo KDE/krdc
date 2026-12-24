@@ -89,6 +89,17 @@ static QByteArray buildTestDib32(const QImage &image)
     return dib;
 }
 
+static QByteArray withColorMasks(QByteArray dib)
+{
+    // BI_BITFIELDS puts red, green and blue masks between a 40-byte header and the pixels ([MS-WMF] 2.2.2.9)
+    qToLittleEndian<quint32>(3, dib.data() + 16); // biCompression = BI_BITFIELDS
+    QByteArray masks(12, '\0');
+    qToLittleEndian<quint32>(0x00FF0000, masks.data() + 0);
+    qToLittleEndian<quint32>(0x0000FF00, masks.data() + 4);
+    qToLittleEndian<quint32>(0x000000FF, masks.data() + 8);
+    return dib.insert(40, masks);
+}
+
 class RdpClipboardTest : public QObject
 {
     Q_OBJECT
@@ -423,6 +434,7 @@ void RdpClipboardTest::serverImageDecoding_data()
     QVERIFY(expected.save(&buffer, "PNG"));
 
     QTest::newRow("CF_DIB") << quint32(CF_DIB) << QString() << buildTestDib32(expected);
+    QTest::newRow("CF_DIB with color masks") << quint32(CF_DIB) << QString() << withColorMasks(buildTestDib32(expected));
     QTest::newRow("PNG") << quint32(0xC101) << QStringLiteral("PNG") << png;
 }
 

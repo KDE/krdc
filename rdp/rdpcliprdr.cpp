@@ -112,7 +112,9 @@ QImage dibToQImage(const BYTE *data, UINT32 size)
     }
 
     UINT32 colorTableSize = 0;
-    if (bmi->biBitCount == 1) {
+    if (bmi->biCompression == BI_BITFIELDS && bmi->biSize == sizeof(WINPR_BITMAP_INFO_HEADER)) {
+        colorTableSize = 3 * sizeof(UINT32); // color masks, which larger headers include
+    } else if (bmi->biBitCount == 1) {
         colorTableSize = 2 * sizeof(UINT32);
     } else if (bmi->biBitCount == 4) {
         colorTableSize = 16 * sizeof(UINT32);
