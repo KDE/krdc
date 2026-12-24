@@ -45,6 +45,7 @@
 static constexpr std::chrono::seconds Timeout{30};
 
 using Passwords = QMap<QString, QString>;
+using Answer = FakeVncServer::LoginAnswer;
 
 class SavedPasswordTest : public QObject
 {
@@ -58,6 +59,9 @@ private Q_SLOTS:
     void savedPassword();
     void rejectedPassword_data();
     void rejectedPassword();
+    void rightVncPasswordKept_data();
+    void rightVncPasswordKept();
+    void wrongVncPasswordDeleted();
     void notSaved_data();
     void notSaved();
 #ifdef HAVE_RDP
@@ -105,14 +109,16 @@ void SavedPasswordTest::init()
 void SavedPasswordTest::cleanup()
 {
     closeConnection();
-    if (m_vncServer) {
-        QVERIFY(QTest::qWaitFor(
+    const bool vncClientLeft = !m_vncServer
+        || QTest::qWaitFor(
             [this] {
                 return !m_vncServer->hasClient();
             },
-            Timeout));
-        m_vncServer.reset();
-    }
+            Timeout);
+    const bool walletFinished = finishWalletJobs();
+
+    // Release everything before checking, or the next test can't start
+    m_vncServer.reset();
 #ifdef HAVE_RDP
     m_gateway.reset();
     m_rdpServer.reset();
@@ -120,8 +126,10 @@ void SavedPasswordTest::cleanup()
 #ifdef HAVE_SPICE
     m_spiceServer.reset();
 #endif
-    QVERIFY(finishWalletJobs());
     m_wallet.reset();
+
+    QVERIFY(vncClientLeft);
+    QVERIFY(walletFinished);
 }
 
 // The VNC and SPICE servers only accept the password "secret"
@@ -233,7 +241,7 @@ void SavedPasswordTest::rejectedPassword()
 
     QVERIFY(m_connection->start());
     QTRY_COMPARE_WITH_TIMEOUT(requests.size(), 1, Timeout);
-    if (protocol != QLatin1String("vnc")) { // It keeps the old password until a new one is saved
+    if (protocol != QLatin1String("vnc")) { // See wrongVncPasswordDeleted()
         QTRY_COMPARE_WITH_TIMEOUT(m_wallet->passwords, Passwords(), Timeout);
     }
     provideLogin(QStringLiteral("typo"), true);
@@ -242,6 +250,68 @@ void SavedPasswordTest::rejectedPassword()
 
     QTRY_COMPARE_WITH_TIMEOUT(m_wallet->passwords, (Passwords{{url.toString(), QStringLiteral("secret")}}), Timeout);
     QCOMPARE(m_wallet->savedPasswords, QStringList{QStringLiteral("secret")}); // Not the typo
+}
+
+void SavedPasswordTest::rightVncPasswordKept_data()
+{
+    QTest::addColumn<bool>("resetBeforeLogin");
+    QTest::addColumn<Answer>("answer");
+    QTest::addColumn<bool>("asksAgain");
+
+    QTest::newRow("connection lost before the password was sent") << true << Answer::CheckPassword << true;
+    QTest::newRow("connection lost after the password was sent") << false << Answer::Disconnect << true;
+    QTest::newRow("user at the server declined") << false << Answer::Reject << true;
+    QTest::newRow("server blocks logins") << false << Answer::TooManyTries << false; // Trying again would extend the block
+}
+
+void SavedPasswordTest::rightVncPasswordKept()
+{
+    QFETCH(bool, resetBeforeLogin);
+    QFETCH(Answer, answer);
+    QFETCH(bool, asksAgain);
+
+    const QUrl url = startServer(QStringLiteral("vnc"));
+    m_vncServer->loginAnswer = answer;
+    if (resetBeforeLogin) {
+        m_wallet->onRead = [this] {
+            m_vncServer->resetConnection();
+        };
+    }
+    const Passwords saved{{url.toString(), QStringLiteral("secret")}};
+    m_wallet->passwords = saved;
+    createConnection(url);
+    const QSignalSpy requests(m_connection.get(), &RemoteConnection::loginRequested);
+    const QSignalSpy errors(m_connection.get(), &RemoteConnection::connectionError);
+
+    QVERIFY(m_connection->start());
+    QTRY_COMPARE_WITH_TIMEOUT(requests.size() + errors.size(), 1, Timeout);
+    QCOMPARE(requests.size(), asksAgain ? 1 : 0);
+    if (asksAgain) {
+        m_wallet->onRead = {};
+        m_vncServer->loginAnswer = Answer::CheckPassword;
+        provideLogin(QStringLiteral("secret"), false);
+        QTRY_COMPARE_WITH_TIMEOUT(m_connection->status(), RemoteConnection::Connected, Timeout);
+    }
+    QVERIFY(finishWalletJobs());
+    QCOMPARE(m_wallet->passwords, saved);
+}
+
+// Otherwise it would be tried first on every connection, until the server blocks logins
+void SavedPasswordTest::wrongVncPasswordDeleted()
+{
+    const QUrl url = startServer(QStringLiteral("vnc"));
+    const Passwords saved{{url.toString(), QStringLiteral("old")}};
+    m_wallet->passwords = saved;
+    createConnection(url);
+    const QSignalSpy requests(m_connection.get(), &RemoteConnection::loginRequested);
+
+    QVERIFY(m_connection->start());
+    QTRY_COMPARE_WITH_TIMEOUT(requests.size(), 1, Timeout);
+    QVERIFY(finishWalletJobs());
+    QCOMPARE(m_wallet->passwords, saved); // The user may still cancel
+
+    provideLogin(QStringLiteral("secret"), false);
+    QTRY_COMPARE_WITH_TIMEOUT(m_wallet->passwords, Passwords(), Timeout);
 }
 
 void SavedPasswordTest::notSaved_data()

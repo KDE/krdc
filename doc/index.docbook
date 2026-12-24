@@ -282,8 +282,10 @@ host name or IP address can use a different configuration.</para>
 <para>When the server requests authentication, enter your password and, if
 requested, your user name. The <guilabel>Remember password</guilabel> option
 allows &krdc; to store the entered password through the system credential store
-using QtKeychain after authentication succeeds. If an RDP server rejects the
-saved password, &krdc; forgets it and asks for the password again. The choice
+using QtKeychain after authentication succeeds. If the server rejects the
+saved password, &krdc; asks for the password again and forgets the saved one.
+With VNC, it only forgets it once a different password works, as a VNC server
+can reject a login for other reasons. The choice
 is remembered for this host. Previously saved passwords remain available even when this option
 is unchecked. The global <guilabel>Remember passwords</guilabel> setting controls
 both reading and saving passwords; when it is disabled, the authentication

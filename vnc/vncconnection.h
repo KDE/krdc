@@ -63,8 +63,8 @@ protected:
 private:
     void updateImage();
     void setCut(const QString &text);
-    void requestPassword(bool includingUsername);
-    void askForPassword(bool includingUsername);
+    void requestPassword(bool includingUsername, bool rejected);
+    void askForPassword(bool includingUsername, bool rejected);
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 
     VncClientThread *m_vncThread;
@@ -77,6 +77,7 @@ private:
     bool m_savePassword = false;
     QString m_username;
     QString m_password;
+    QString m_walletPassword; // null unless it was tried
 
     QDeadlineTimer m_ignoreCursorMoves; // Krfb reports the moves made here too, a bit later
     int m_buttonMask = 0;

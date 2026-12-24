@@ -56,10 +56,20 @@ public:
     void sendServerCutText(const QString &text);
     /** Moves the cursor as a user at the server does. */
     void moveCursor(const QPoint &position);
+    /** Resets the connection, so that the client can't send anything more. */
+    void resetConnection();
     bool hasClient() const;
     int connectionCount() const;
     int setEncodingsCount() const;
     EncodingState encodingState() const;
+
+    enum class LoginAnswer {
+        CheckPassword,
+        Reject,
+        Disconnect,
+        TooManyTries,
+    };
+    LoginAnswer loginAnswer = LoginAnswer::CheckPassword;
 
     /** Keys received in order: "sym <hex> down/up" or "ext <sym-hex> <xt-hex> down/up". */
     QStringList keyboardEvents;
@@ -76,6 +86,7 @@ private:
     void processReadable();
     void sendQemuExtendedKeyAck();
 
+    static rfbBool checkPassword(rfbClientPtr cl, const char *response, int length);
     static void onKeyEvent(rfbBool down, rfbKeySym keySym, rfbClientPtr cl);
     static void onPointerEvent(int buttonMask, int x, int y, rfbClientPtr cl);
     static int onSetDesktopSize(int width, int height, int numScreens, rfbExtDesktopScreen *screens, rfbClientPtr cl);

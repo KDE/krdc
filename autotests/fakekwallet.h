@@ -12,6 +12,8 @@
 #include <QObject>
 #include <QStringList>
 
+#include <functional>
+
 /**
  * The parts of KWallet's D-Bus interface that QtKeychain uses, with a wallet in memory.
  *
@@ -30,6 +32,8 @@ public:
     QMap<QString, QString> passwords;
     /** Every password saved so far, in order. */
     QStringList savedPasswords;
+    /** Called before a password is read. */
+    std::function<void()> onRead;
 
 public Q_SLOTS:
     Q_SCRIPTABLE QString networkWallet();

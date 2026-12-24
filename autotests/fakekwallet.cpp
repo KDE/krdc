@@ -47,6 +47,9 @@ int FakeKWallet::entryType(int, const QString &, const QString &key, const QStri
 
 QString FakeKWallet::readPassword(int, const QString &, const QString &key, const QString &)
 {
+    if (onRead) {
+        onRead();
+    }
     return passwords.value(key);
 }
 

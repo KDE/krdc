@@ -7,8 +7,10 @@
 #include "fakevncserver.h"
 
 #include <QSocketNotifier>
+#include <QtEndian>
 
 #include <poll.h>
+#include <sys/socket.h>
 
 #include <mutex>
 #include <span>
@@ -67,7 +69,7 @@ FakeVncServer::FakeVncServer(const Options &options)
 #endif
     if (!m_password.isEmpty()) {
         m_screen->authPasswdData = static_cast<void *>(m_passwordList);
-        m_screen->passwordCheck = rfbCheckPasswordByList;
+        m_screen->passwordCheck = checkPassword;
     }
     rfbInitServer(m_screen);
 
@@ -213,6 +215,30 @@ FakeVncServer::EncodingState FakeVncServer::encodingState() const
     state.jpegQualityLevel = m_client->tightQualityLevel;
 #endif
     return state;
+}
+
+void FakeVncServer::resetConnection()
+{
+    const linger discard{.l_onoff = 1, .l_linger = 0};
+    setsockopt(m_client->sock, SOL_SOCKET, SO_LINGER, &discard, sizeof(discard));
+    closeClient();
+}
+
+rfbBool FakeVncServer::checkPassword(rfbClientPtr cl, const char *response, int length)
+{
+    const LoginAnswer answer = serverOf(cl)->loginAnswer;
+    if (answer == LoginAnswer::CheckPassword) {
+        return rfbCheckPasswordByList(cl, response, length);
+    }
+    if (answer == LoginAnswer::Reject) {
+        return FALSE;
+    }
+    if (answer == LoginAnswer::TooManyTries) {
+        const quint32 result = qToBigEndian<quint32>(rfbVncAuthTooMany);
+        rfbWriteExact(cl, reinterpret_cast<const char *>(&result), sizeof(result));
+    }
+    shutdown(cl->sock, SHUT_RDWR); // Before libvncserver sends its own answer
+    return FALSE;
 }
 
 void FakeVncServer::onKeyEvent(rfbBool down, rfbKeySym keySym, rfbClientPtr cl)

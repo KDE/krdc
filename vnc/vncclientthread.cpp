@@ -394,7 +394,7 @@ bool VncClientThread::waitForCredentials(bool includingUsername, QString &passwo
     m_credentialState = CredentialState::Waiting;
     locker.unlock();
 
-    Q_EMIT passwordRequest(includingUsername);
+    Q_EMIT passwordRequest(includingUsername, std::exchange(m_passwordRejected, false));
 
     locker.lock();
     m_credentialCondition.wait(locker, [this]() {
@@ -475,8 +475,15 @@ void VncClientThread::outputHandler(const char *format, va_list args)
         setPendingFailure(FailureReason::AuthenticationFailed, message);
     }
     if ((message.contains(QLatin1String("VNC connection failed: Authentication failed, too many tries")))
-        || (message.contains(QLatin1String("VNC connection failed: Too many authentication failures")))) {
+        || (message.contains(QLatin1String("VNC connection failed: Too many authentication failures")))
+        || (message.contains(QLatin1String("VNC authentication failed - too many tries")))) {
         setPendingFailure(FailureReason::TooManyAuthenticationTries, message);
+    }
+
+    // With the server's reason, or without one in older protocol versions
+    if (message.startsWith(QLatin1String("VNC connection failed: ")) || message == QLatin1String("VNC authentication failed")) {
+        std::scoped_lock locker(m_failureMutex);
+        m_passwordRejected = m_passwordError; // Before a password was sent, the server refused the connection itself
     }
 
     // Also matches "Unknown VeNCrypt authentication scheme from VNC server".

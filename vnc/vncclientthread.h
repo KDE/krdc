@@ -134,7 +134,8 @@ Q_SIGNALS:
     void cursorMoved(const QPoint &position);
     /** Emitted when the server may never show a cursor. */
     void localCursorNeeded();
-    void passwordRequest(bool includingUsername = false);
+    /** @param rejected whether the server rejected the previous password, rather than the connection being lost */
+    void passwordRequest(bool includingUsername, bool rejected);
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 
     void clientConnected();
@@ -219,6 +220,7 @@ private:
     // raw libvncclient or operating system message for the pending failure
     QString m_pendingFailureDetails;
     bool m_passwordError = false;
+    bool m_passwordRejected = false; // only used by this thread
 
     // Initialise the VNC client library object.
     bool clientCreate();

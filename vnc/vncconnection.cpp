@@ -192,7 +192,7 @@ bool VncConnection::supportsClipboardSharing() const
     return true;
 }
 
-void VncConnection::requestPassword(bool includingUsername)
+void VncConnection::requestPassword(bool includingUsername, bool rejected)
 {
     if (isQuitting() || !m_vncThread) {
         return;
@@ -205,26 +205,33 @@ void VncConnection::requestPassword(bool includingUsername)
 
     // just try to get the password from the wallet the first time, otherwise it will loop (see issue #226283)
     if (!m_firstPasswordTry) {
-        askForPassword(includingUsername);
+        askForPassword(includingUsername, rejected);
         return;
     }
     readWalletPassword([this, includingUsername](const QString &walletPassword) {
         const QString password = walletPassword.isNull() ? m_url.password() : walletPassword;
         if (password.isNull()) {
-            askForPassword(includingUsername);
+            askForPassword(includingUsername, false);
             return;
         }
         m_firstPasswordTry = false;
+        m_walletPassword = walletPassword;
         m_username = m_url.userName();
         m_password = password;
         m_vncThread->provideCredentials(m_password, m_username);
     });
 }
 
-void VncConnection::askForPassword(bool includingUsername)
+void VncConnection::askForPassword(bool includingUsername, bool rejected)
 {
     LoginRequest request;
-    request.prompt = m_firstPasswordTry ? i18n("Access to the system requires a password.") : i18n("Authentication failed. Please try again.");
+    if (rejected) {
+        request.prompt = i18n("Authentication failed. Please try again.");
+    } else if (m_firstPasswordTry) {
+        request.prompt = i18n("Access to the system requires a password.");
+    } else {
+        request.prompt = i18n("The connection was lost during the login. Please try again.");
+    }
     request.needsUser = includingUsername;
     request.login.user = m_url.userName();
 
@@ -333,7 +340,11 @@ void VncConnection::updateImage()
         // Setting the same name again could change its encoding, and so the address that settings are saved under
         if (!m_username.isEmpty() && m_username != m_url.userName()) {
             m_url.setUserName(m_username);
+        } else if (!m_walletPassword.isNull() && m_password != m_walletPassword && !m_savePassword) {
+            // Not when the server rejects it, which can have other reasons, such as a user there declining the connection
+            deleteWalletPassword();
         }
+        m_walletPassword.clear();
         setStatus(Connected);
 
         m_initDone = true;
