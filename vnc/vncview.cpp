@@ -6,6 +6,7 @@
 */
 
 #include "vncview.h"
+#include "remotecursor.h"
 #include "vncconnection.h"
 
 VncView::VncView(VncConnection *connection, QWidget *parent)
@@ -21,6 +22,7 @@ VncView::VncView(VncConnection *connection, QWidget *parent)
     connect(&m_desktopResizeTimer, &QTimer::timeout, this, &VncView::requestDesktopSize);
     connect(connection, &VncConnection::desktopResizable, this, &VncView::requestDesktopSize);
     connect(connection, &RemoteConnection::viewOnlyChanged, this, &VncView::requestDesktopSize);
+    connect(connection, &RemoteConnection::viewOnlyChanged, this, &VncView::updateCursor);
 }
 
 QSize VncView::sizeHint() const
@@ -66,6 +68,18 @@ void VncView::showEvent(QShowEvent *event)
     m_desktopResizeTimer.start();
 }
 
+void VncView::resizeEvent(QResizeEvent *event)
+{
+    RemoteView::resizeEvent(event);
+    updateCursor();
+}
+
+void VncView::handleFramebufferResized()
+{
+    RemoteView::handleFramebufferResized();
+    updateCursor();
+}
+
 void VncView::handleDevicePixelRatioChange()
 {
     m_desktopResizeTimer.start();
@@ -89,18 +103,18 @@ void VncView::requestDesktopSize()
 void VncView::showLocalCursor(LocalCursorState state)
 {
     RemoteView::showLocalCursor(state);
-
-    if (state == CursorOn) {
-        // show local cursor, hide remote one
-        setCursor(localDefaultCursor());
-    } else {
-        // hide local cursor, show remote one
-        setCursor(Qt::BlankCursor);
-    }
-    m_vncConnection->setShowLocalCursor(state == CursorOn);
+    updateCursor();
 }
 
 void VncView::setRemoteCursor(const QCursor &cursor)
 {
-    setCursor(cursor);
+    m_remoteCursor = cursor;
+    updateCursor();
+}
+
+void VncView::updateCursor()
+{
+    const bool serverDrawsCursor = m_vncConnection->viewOnly() || localCursorState() == CursorOn;
+    setCursor(serverDrawsCursor ? localDefaultCursor() : scaledRemoteCursor(m_remoteCursor, qMin(m_horizontalFactor, m_verticalFactor), devicePixelRatioF()));
+    m_vncConnection->setServerDrawsCursor(serverDrawsCursor);
 }

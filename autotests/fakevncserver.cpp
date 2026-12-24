@@ -128,12 +128,14 @@ void FakeVncServer::processReadable()
             break;
         }
         rfbProcessClientMessage(m_client);
+        if (m_client->sock != RFB_INVALID_SOCKET) {
+            sendQemuExtendedKeyAck();
+            rfbUpdateClient(m_client);
+        }
+        // Reading or writing may have found that the client is gone
         if (m_client->sock == RFB_INVALID_SOCKET) {
             closeClient();
-            return;
         }
-        sendQemuExtendedKeyAck();
-        rfbUpdateClient(m_client);
     }
 }
 
@@ -193,6 +195,7 @@ FakeVncServer::EncodingState FakeVncServer::encodingState() const
     EncodingState state;
     state.bitsPerPixel = m_client->format.bitsPerPixel;
     state.preferredEncoding = m_client->preferredEncoding;
+    state.cursorShapes = m_client->enableCursorShapeUpdates;
 #ifdef LIBVNCSERVER_HAVE_LIBZ
     state.compressLevel = static_cast<int>(m_client->zlibCompressLevel);
 #endif

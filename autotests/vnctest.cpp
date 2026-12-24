@@ -114,6 +114,8 @@ private Q_SLOTS:
     void colorDepthAndQuality();
     void liveQualityUpdate();
     void viewOnlyKeepsCursorVisible();
+    void remoteCursor();
+    void remoteCursorScalesWithView();
 #if SUPPORT_DESKTOP_RESIZE
     void resizeDesktop();
 #endif
@@ -525,6 +527,8 @@ void VncTest::colorDepthAndQuality()
     const FakeVncServer::EncodingState state = m_server->encodingState();
     QCOMPARE(state.bitsPerPixel, expectedBpp);
     QCOMPARE(state.preferredEncoding == rfbEncodingTight, expectedTight);
+    // QEMU's cursor shapes are broken in other formats (bug 497215)
+    QCOMPARE(state.cursorShapes, expectedBpp == 32);
 }
 
 void VncTest::liveQualityUpdate()
@@ -567,6 +571,47 @@ void VncTest::viewOnlyKeepsCursorVisible()
     QVERIFY(m_view->connection()->start());
     QTRY_COMPARE_WITH_TIMEOUT(m_view->connection()->status(), RemoteConnection::Connected, Timeout);
     QCOMPARE(m_view->cursor().shape(), Qt::ArrowCursor);
+}
+
+// Bugs 497215 and 442356
+void VncTest::remoteCursor()
+{
+    QVERIFY(connectView());
+    const auto cursorIs = [this](Qt::CursorShape shape) {
+        return QTest::qWaitFor(
+            [this, shape] {
+                return m_view->cursor().shape() == shape && m_server->encodingState().cursorShapes == (shape == Qt::BitmapCursor);
+            },
+            Timeout);
+    };
+
+    // QEMU never draws the cursor itself, so the local one takes the shape it sends
+    QVERIFY(cursorIs(Qt::BitmapCursor));
+
+    // The server draws its cursor next to the local one
+    m_view->showLocalCursor(RemoteView::CursorOn);
+    QVERIFY(cursorIs(Qt::ArrowCursor));
+    m_view->showLocalCursor(RemoteView::CursorOff);
+    QVERIFY(cursorIs(Qt::BitmapCursor));
+
+    m_view->connection()->setViewOnly(true);
+    QVERIFY(cursorIs(Qt::ArrowCursor));
+    m_view->connection()->setViewOnly(false);
+    QVERIFY(cursorIs(Qt::BitmapCursor));
+    QCOMPARE(m_server->connectionCount(), 1);
+}
+
+void VncTest::remoteCursorScalesWithView()
+{
+    QVERIFY(connectView());
+    m_view->show();
+    QVERIFY(QTest::qWaitForWindowExposed(m_view.get()));
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->cursor().shape(), Qt::BitmapCursor, Timeout);
+    const QSizeF size = m_view->cursor().pixmap().deviceIndependentSize();
+
+    m_view->enableScaling(true);
+    m_view->scaleResize(300, 300); // from 100x100
+    QCOMPARE(m_view->cursor().pixmap().deviceIndependentSize(), size * 3);
 }
 
 #if SUPPORT_DESKTOP_RESIZE

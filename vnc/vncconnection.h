@@ -34,8 +34,8 @@ public:
     void sendMouseEvent(QMouseEvent *event) override;
     void sendWheelEvent(QWheelEvent *event) override;
 
-    /** Tells the server whether to leave out its cursor, as a local one is shown. */
-    void setShowLocalCursor(bool show);
+    /** Whether the server draws its cursor into the framebuffer, instead of sending the shape with cursorChanged(). */
+    void setServerDrawsCursor(bool serverDraws);
 
     /** Whether the remote desktop follows the size of the window. */
     bool resizesDesktop() const;

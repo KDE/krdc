@@ -11,8 +11,8 @@
 
 #include "krdc_debug.h"
 #include "rdpconnection.h"
-#include "rdpcursor.h"
 #include "rdpmonitorview.h"
+#include "remotecursor.h"
 
 #include <algorithm>
 

@@ -30,8 +30,8 @@ struct addrinfo;
 
 // Requests from the GUI thread. fire() sends one from the VNC thread and returns false if that failed.
 
-struct ShowLocalCursorEvent {
-    bool show;
+struct ServerDrawsCursorEvent {
+    bool serverDraws;
 
     bool fire(rfbClient *cl) const;
 };
@@ -70,7 +70,7 @@ struct ResizeDesktopEvent {
     bool fire(rfbClient *cl) const;
 };
 
-using ClientEvent = std::variant<ShowLocalCursorEvent, UpdateQualityEvent, KeyClientEvent, PointerClientEvent, ClientCutEvent, ResizeDesktopEvent>;
+using ClientEvent = std::variant<ServerDrawsCursorEvent, UpdateQualityEvent, KeyClientEvent, PointerClientEvent, ClientCutEvent, ResizeDesktopEvent>;
 
 class VncClientThread : public QThread
 {
@@ -96,7 +96,6 @@ public:
         UnsupportedAuthenticationType,
         ServerClosedConnection,
         ConnectionInterrupted,
-        AppleCompatibility, // not an error: the server needs a local cursor
     };
     Q_ENUM(FailureReason)
 
@@ -122,7 +121,8 @@ public:
     void updateQualitySettings(const VncQualitySettings &settings);
     void provideCredentials(const QString &password, const QString &username = QString());
     void cancelCredentials();
-    void setShowLocalCursor(bool show);
+    /** Whether the server draws its cursor into the image, instead of sending the shape with gotCursor(). */
+    void setServerDrawsCursor(bool serverDraws);
     void resizeDesktop(const QSize &size);
 
     ColorDepth colorDepth() const;
@@ -131,6 +131,8 @@ Q_SIGNALS:
     void imageUpdated();
     void gotCut(const QString &text);
     void gotCursor(const QImage &image, const QPoint &hotspot);
+    /** Emitted when the server may never show a cursor. */
+    void localCursorNeeded();
     void passwordRequest(bool includingUsername = false);
     void outputErrorMessage(VncClientThread::FailureReason reason, const QString &details);
 
@@ -200,8 +202,8 @@ private:
     QString m_username;
     bool m_credentialsCanceled = false;
     int m_port = 0;
-    bool m_showLocalCursor = false;
-    std::mutex m_mutex; // protects m_host, m_port, m_showLocalCursor, m_stopSocket, and m_eventQueue
+    bool m_serverDrawsCursor = false;
+    std::mutex m_mutex; // protects m_host, m_port, m_serverDrawsCursor, m_stopSocket, and m_eventQueue
     VncQualitySettings m_qualitySettings;
     ColorDepth m_colorDepth = bpp32;
     std::deque<ClientEvent> m_eventQueue;

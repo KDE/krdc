@@ -5,7 +5,7 @@
 
 #include "rdpmonitorview.h"
 #include "rdpconnection.h"
-#include "rdpcursor.h"
+#include "remotecursor.h"
 
 #include <QFocusEvent>
 #include <QImage>

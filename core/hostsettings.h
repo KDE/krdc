@@ -58,7 +58,7 @@ public:
     int zoomFactor() const;
     void setZoomFactor(int percent);
 
-    virtual bool showLocalCursor() const;
+    bool showLocalCursor() const;
     void setShowLocalCursor(bool show);
 
     bool viewOnly() const;

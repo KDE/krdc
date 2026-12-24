@@ -70,6 +70,11 @@ VncConnection::VncConnection(const QUrl &url, const KConfigGroup &configGroup)
         }
         Q_EMIT cursorChanged(QCursor(QPixmap::fromImage(image), hotspot.x(), hotspot.y()));
     });
+    connect(m_vncThread, &VncClientThread::localCursorNeeded, this, [this] {
+        if (!isQuitting()) {
+            Q_EMIT cursorChanged(QCursor(Qt::ArrowCursor));
+        }
+    });
     connect(m_vncThread, &VncClientThread::desktopResizable, this, [this]() {
         if (isQuitting()) {
             return;
@@ -244,12 +249,6 @@ void VncConnection::outputErrorMessage(VncClientThread::FailureReason reason, co
 
     qCritical(KRDC) << reason << details;
 
-    if (reason == Reason::AppleCompatibility) {
-        // The server never shows a cursor
-        Q_EMIT cursorChanged(QCursor(Qt::ArrowCursor));
-        return;
-    }
-
     // m_host may be a local SSH tunnel
 
     ConnectionError error;
@@ -299,8 +298,6 @@ void VncConnection::outputErrorMessage(VncClientThread::FailureReason reason, co
     case Reason::ConnectionInterrupted:
         error = ConnectionError::create(ConnectionError::Stage::ConnectionLost, QString(), details);
         break;
-    case Reason::AppleCompatibility:
-        Q_UNREACHABLE();
     }
 
     // Report first: quitting emits disconnected().
@@ -349,10 +346,10 @@ void VncConnection::updateImage()
     Q_EMIT framebufferUpdated(frameUpdate.dirtyRegion);
 }
 
-void VncConnection::setShowLocalCursor(bool show)
+void VncConnection::setServerDrawsCursor(bool serverDraws)
 {
     if (m_vncThread) {
-        m_vncThread->setShowLocalCursor(show);
+        m_vncThread->setServerDrawsCursor(serverDraws);
     }
 }
 
