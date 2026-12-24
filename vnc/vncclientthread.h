@@ -131,6 +131,7 @@ Q_SIGNALS:
     void imageUpdated();
     void gotCut(const QString &text);
     void gotCursor(const QImage &image, const QPoint &hotspot);
+    void cursorMoved(const QPoint &position);
     /** Emitted when the server may never show a cursor. */
     void localCursorNeeded();
     void passwordRequest(bool includingUsername = false);
@@ -164,6 +165,7 @@ private:
     static rfbCredential *credentialHandlerStatic(rfbClient *cl, int credentialType);
     static void outputHandlerStatic(const char *format, ...);
     static void cursorShapeHandlerStatic(rfbClient *cl, int xhot, int yhot, int width, int height, int bpp);
+    static rfbBool cursorPositionHandlerStatic(rfbClient *cl, int x, int y);
 
     // Member functions corresponding to the above static methods.
     rfbBool newclient();

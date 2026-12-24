@@ -6,6 +6,7 @@
 #pragma once
 
 #include <QCursor>
+#include <QPainter>
 #include <QPixmap>
 #include <QRectF>
 
@@ -80,4 +81,14 @@ inline QRectF remoteCursorRectInView(const QCursor &cursor, QPoint position, con
     const qreal scale = qMin(sx, sy);
     const QPointF local{(position.x() - remoteRect.x()) * sx, (position.y() - remoteRect.y()) * sy};
     return QRectF{local - QPointF(cursor.hotSpot()) * scale, pixmap.deviceIndependentSize() * scale};
+}
+
+/** Paints @p cursor over @p rect, see remoteCursorRectInView(). */
+inline void paintRemoteCursor(QPainter &painter, const QCursor &cursor, const QRectF &rect)
+{
+    if (!rect.isEmpty()) {
+        const QPixmap pixmap = cursor.pixmap();
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
+        painter.drawPixmap(rect, pixmap, QRectF(pixmap.rect()));
+    }
 }

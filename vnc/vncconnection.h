@@ -48,6 +48,8 @@ public:
 Q_SIGNALS:
     /** Emitted when the server takes requestDesktopSize(), though it may still refuse a size. */
     void desktopResizable();
+    /** Emitted when something else than this connection moved the remote cursor, in framebuffer pixels. */
+    void cursorMoved(const QPoint &position);
 
 protected:
     bool startConnection() override;

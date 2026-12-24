@@ -384,11 +384,7 @@ void RdpView::paintEvent(QPaintEvent *event)
             painter.drawImage(QRectF(QPointF(), size), framebuffer, QRectF(framebuffer.rect()));
         }
 
-        if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
-            const QPixmap pixmap = m_remoteCursor.pixmap();
-            painter.setRenderHint(QPainter::SmoothPixmapTransform);
-            painter.drawPixmap(cursorRect, pixmap, QRectF(pixmap.rect()));
-        }
+        paintRemoteCursor(painter, m_remoteCursor, remoteCursorRect());
     });
 }
 

@@ -75,6 +75,11 @@ VncConnection::VncConnection(const QUrl &url, const KConfigGroup &configGroup)
             Q_EMIT cursorChanged(QCursor(Qt::ArrowCursor));
         }
     });
+    connect(m_vncThread, &VncClientThread::cursorMoved, this, [this](const QPoint &position) {
+        if (!isQuitting()) {
+            Q_EMIT cursorMoved(position);
+        }
+    });
     connect(m_vncThread, &VncClientThread::desktopResizable, this, [this]() {
         if (isQuitting()) {
             return;

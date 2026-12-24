@@ -149,6 +149,15 @@ void VncClientThread::cursorShapeHandlerStatic(rfbClient *cl, int xhot, int yhot
     Q_EMIT t->gotCursor(argb, QPoint(xhot, yhot));
 }
 
+rfbBool VncClientThread::cursorPositionHandlerStatic(rfbClient *cl, int x, int y)
+{
+    VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
+    Q_ASSERT(t);
+
+    Q_EMIT t->cursorMoved(QPoint(x, y));
+    return true;
+}
+
 void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorDepth cd)
 {
     switch (cd) {
@@ -849,6 +858,7 @@ bool VncClientThread::clientCreate()
     cl->GotXCutTextUTF8 = cuttextUtf8Static;
 #endif
     cl->GotCursorShape = cursorShapeHandlerStatic;
+    cl->HandleCursorPos = cursorPositionHandlerStatic;
     rfbClientSetClientData(cl, nullptr, this);
 
     QString host;

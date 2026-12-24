@@ -172,6 +172,16 @@ void FakeVncServer::sendServerCutText(const QString &text)
 #endif
 }
 
+void FakeVncServer::moveCursor(const QPoint &position)
+{
+    m_screen->cursorX = position.x();
+    m_screen->cursorY = position.y();
+    if (m_client) {
+        m_client->cursorWasMoved = TRUE;
+        rfbUpdateClient(m_client);
+    }
+}
+
 bool FakeVncServer::hasClient() const
 {
     return m_client != nullptr;

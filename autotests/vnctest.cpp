@@ -116,6 +116,7 @@ private Q_SLOTS:
     void viewOnlyKeepsCursorVisible();
     void remoteCursor();
     void remoteCursorScalesWithView();
+    void cursorMovedAtServer();
 #if SUPPORT_DESKTOP_RESIZE
     void resizeDesktop();
 #endif
@@ -126,6 +127,7 @@ private:
     bool connectView(const FakeVncServer::Options &options = {}, const std::function<void(KConfigGroup &)> &configure = {});
     QString receivedKeyEvents();
     bool flushPointerEvents();
+    bool waitForCursor(Qt::CursorShape shape);
 
     RemoteViewFactory *m_factory = nullptr;
     KConfig m_config{QString(), KConfig::SimpleConfig}; // In memory
@@ -283,6 +285,17 @@ bool VncTest::flushPointerEvents()
     }
     m_server->pointerEvents.removeLast();
     return true;
+}
+
+// Keeps moving the pointer, as the server reports where its cursor is when it starts to send shapes
+bool VncTest::waitForCursor(Qt::CursorShape shape)
+{
+    return QTest::qWaitFor(
+        [this, shape] {
+            sendMouseMove(m_view.get(), QPointF(10, 10));
+            return m_view->cursor().shape() == shape;
+        },
+        Timeout);
 }
 
 void VncTest::shortPortExpansion_data()
@@ -578,11 +591,10 @@ void VncTest::remoteCursor()
 {
     QVERIFY(connectView());
     const auto cursorIs = [this](Qt::CursorShape shape) {
-        return QTest::qWaitFor(
-            [this, shape] {
-                return m_view->cursor().shape() == shape && m_server->encodingState().cursorShapes == (shape == Qt::BitmapCursor);
-            },
-            Timeout);
+        const auto served = [this, shape] {
+            return m_server->encodingState().cursorShapes == (shape == Qt::BitmapCursor);
+        };
+        return QTest::qWaitFor(served, Timeout) && waitForCursor(shape);
     };
 
     // QEMU never draws the cursor itself, so the local one takes the shape it sends
@@ -606,12 +618,39 @@ void VncTest::remoteCursorScalesWithView()
     QVERIFY(connectView());
     m_view->show();
     QVERIFY(QTest::qWaitForWindowExposed(m_view.get()));
-    QTRY_COMPARE_WITH_TIMEOUT(m_view->cursor().shape(), Qt::BitmapCursor, Timeout);
+    QVERIFY(waitForCursor(Qt::BitmapCursor));
     const QSizeF size = m_view->cursor().pixmap().deviceIndependentSize();
 
     m_view->enableScaling(true);
     m_view->scaleResize(300, 300); // from 100x100
     QCOMPARE(m_view->cursor().pixmap().deviceIndependentSize(), size * 3);
+}
+
+void VncTest::cursorMovedAtServer()
+{
+    QVERIFY(connectView());
+    // The framebuffer is black, and so is all but the cursor
+    const auto paintedCursor = [this] {
+        const QImage image = m_view->grab().toImage();
+        QRect painted;
+        for (int y = 0; y < image.height(); ++y) {
+            for (int x = 0; x < image.width(); ++x) {
+                if (qGray(image.pixel(x, y)) > 0) {
+                    painted |= QRect(x, y, 1, 1);
+                }
+            }
+        }
+        return painted;
+    };
+
+    m_server->moveCursor(QPoint(50, 60));
+    QTRY_VERIFY_WITH_TIMEOUT(paintedCursor().intersects(QRect(48, 58, 5, 5)), Timeout);
+    QCOMPARE(m_view->cursor().shape(), Qt::BlankCursor); // or there would be two
+
+    // The remote cursor follows the local one again
+    sendMouseMove(m_view.get(), QPointF(10, 10));
+    QCOMPARE(m_view->cursor().shape(), Qt::BitmapCursor);
+    QCOMPARE(paintedCursor(), QRect());
 }
 
 #if SUPPORT_DESKTOP_RESIZE

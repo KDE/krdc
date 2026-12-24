@@ -9,6 +9,7 @@
 
 #include <QByteArray>
 #include <QList>
+#include <QPoint>
 #include <QStringList>
 #include <QTcpServer>
 
@@ -53,6 +54,8 @@ public:
     ~FakeVncServer() override;
 
     void sendServerCutText(const QString &text);
+    /** Moves the cursor as a user at the server does. */
+    void moveCursor(const QPoint &position);
     bool hasClient() const;
     int connectionCount() const;
     int setEncodingsCount() const;

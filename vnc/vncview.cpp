@@ -23,6 +23,7 @@ VncView::VncView(VncConnection *connection, QWidget *parent)
     connect(connection, &VncConnection::desktopResizable, this, &VncView::requestDesktopSize);
     connect(connection, &RemoteConnection::viewOnlyChanged, this, &VncView::requestDesktopSize);
     connect(connection, &RemoteConnection::viewOnlyChanged, this, &VncView::updateCursor);
+    connect(connection, &VncConnection::cursorMoved, this, &VncView::setRemoteCursorPosition);
 }
 
 QSize VncView::sizeHint() const
@@ -108,13 +109,61 @@ void VncView::showLocalCursor(LocalCursorState state)
 
 void VncView::setRemoteCursor(const QCursor &cursor)
 {
+    update(remoteCursorRect().toAlignedRect());
     m_remoteCursor = cursor;
     updateCursor();
+}
+
+void VncView::setRemoteCursorPosition(std::optional<QPoint> position)
+{
+    if (m_remoteCursorPosition == position) {
+        return;
+    }
+    update(remoteCursorRect().toAlignedRect());
+    m_remoteCursorPosition = position;
+    updateCursor();
+}
+
+QRectF VncView::remoteCursorRect() const
+{
+    if (!m_remoteCursorPosition) {
+        return {};
+    }
+    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, QRect(QPoint(), m_vncConnection->framebufferSize()), size());
+}
+
+void VncView::paintEvent(QPaintEvent *event)
+{
+    RemoteView::paintEvent(event);
+
+    QPainter painter(this);
+    paintRemoteCursor(painter, m_remoteCursor, remoteCursorRect());
+}
+
+void VncView::handleMouseEvent(QMouseEvent *event)
+{
+    setRemoteCursorPosition(std::nullopt);
+    RemoteView::handleMouseEvent(event);
+}
+
+void VncView::handleWheelEvent(QWheelEvent *event)
+{
+    setRemoteCursorPosition(std::nullopt);
+    RemoteView::handleWheelEvent(event);
 }
 
 void VncView::updateCursor()
 {
     const bool serverDrawsCursor = m_vncConnection->viewOnly() || localCursorState() == CursorOn;
-    setCursor(serverDrawsCursor ? localDefaultCursor() : scaledRemoteCursor(m_remoteCursor, qMin(m_horizontalFactor, m_verticalFactor), devicePixelRatioF()));
+    const QRect painted = remoteCursorRect().toAlignedRect();
+    update(painted);
+    if (serverDrawsCursor) {
+        m_remoteCursorPosition.reset();
+        setCursor(localDefaultCursor());
+    } else if (!painted.isEmpty()) {
+        setCursor(Qt::BlankCursor);
+    } else {
+        setCursor(scaledRemoteCursor(m_remoteCursor, qMin(m_horizontalFactor, m_verticalFactor), devicePixelRatioF()));
+    }
     m_vncConnection->setServerDrawsCursor(serverDrawsCursor);
 }
