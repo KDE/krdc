@@ -379,9 +379,9 @@ void RdpView::paintEvent(QPaintEvent *event)
             painter.setRenderHint(QPainter::SmoothPixmapTransform);
             painter.drawImage(QRectF(rect()), framebuffer, QRectF(framebuffer.rect()));
         } else {
-            QImage unscaledImage = framebuffer;
-            unscaledImage.setDevicePixelRatio(m_rdpConnection->outputScale());
-            painter.drawImage(QPoint{0, 0}, unscaledImage);
+            // Not QImage::setDevicePixelRatio(), which would copy the whole framebuffer
+            const QSizeF size = QSizeF(framebuffer.size()) / m_rdpConnection->outputScale();
+            painter.drawImage(QRectF(QPointF(), size), framebuffer, QRectF(framebuffer.rect()));
         }
 
         if (const QRectF cursorRect = remoteCursorRect(); !cursorRect.isEmpty()) {
