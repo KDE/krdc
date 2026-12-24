@@ -114,12 +114,10 @@ QImage dibToQImage(const BYTE *data, UINT32 size)
     UINT32 colorTableSize = 0;
     if (bmi->biCompression == BI_BITFIELDS && bmi->biSize == sizeof(WINPR_BITMAP_INFO_HEADER)) {
         colorTableSize = 3 * sizeof(UINT32); // color masks, which larger headers include
-    } else if (bmi->biBitCount == 1) {
-        colorTableSize = 2 * sizeof(UINT32);
-    } else if (bmi->biBitCount == 4) {
-        colorTableSize = 16 * sizeof(UINT32);
-    } else if (bmi->biBitCount == 8) {
-        colorTableSize = 256 * sizeof(UINT32);
+    } else if (bmi->biBitCount == 1 || bmi->biBitCount == 4 || bmi->biBitCount == 8) {
+        const UINT32 maxColors = 1U << bmi->biBitCount;
+        const UINT32 colors = bmi->biClrUsed == 0 ? maxColors : std::min(bmi->biClrUsed, maxColors);
+        colorTableSize = colors * sizeof(UINT32);
     }
 
     bmpHeader.bfOffBits = sizeof(WINPR_BITMAP_FILE_HEADER) + bmi->biSize + colorTableSize;

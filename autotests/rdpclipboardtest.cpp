@@ -95,6 +95,24 @@ static QByteArray withoutImageSize(QByteArray dib)
     return dib;
 }
 
+// 8 bits per pixel, with only the colors in use in the table (biClrUsed)
+static QByteArray buildPaletteDib(const QImage &image)
+{
+    const QImage indexed = image.convertToFormat(QImage::Format_Indexed8);
+    QByteArray dib = buildTestDib32(image).first(40);
+    qToLittleEndian<quint16>(8, dib.data() + 14); // biBitCount
+    qToLittleEndian<quint32>(quint32(indexed.sizeInBytes()), dib.data() + 20); // biSizeImage
+    qToLittleEndian<quint32>(quint32(indexed.colorCount()), dib.data() + 32); // biClrUsed
+    const QList<QRgb> colors = indexed.colorTable();
+    for (const QRgb color : colors) {
+        dib.append(char(qBlue(color))).append(char(qGreen(color))).append(char(qRed(color))).append('\0');
+    }
+    for (int y = indexed.height() - 1; y >= 0; --y) {
+        dib.append(reinterpret_cast<const char *>(indexed.constScanLine(y)), indexed.bytesPerLine());
+    }
+    return dib;
+}
+
 static QByteArray withColorMasks(QByteArray dib)
 {
     // BI_BITFIELDS puts red, green and blue masks between a 40-byte header and the pixels ([MS-WMF] 2.2.2.9)
@@ -443,6 +461,7 @@ void RdpClipboardTest::serverImageDecoding_data()
     QTest::newRow("CF_DIB") << quint32(CF_DIB) << QString() << buildTestDib32(expected);
     QTest::newRow("CF_DIB with color masks") << quint32(CF_DIB) << QString() << withColorMasks(buildTestDib32(expected));
     QTest::newRow("CF_DIB with color masks, without image size") << quint32(CF_DIB) << QString() << withColorMasks(withoutImageSize(buildTestDib32(expected)));
+    QTest::newRow("CF_DIB with a short color table") << quint32(CF_DIB) << QString() << buildPaletteDib(expected);
     QTest::newRow("PNG") << quint32(0xC101) << QStringLiteral("PNG") << png;
 }
 
