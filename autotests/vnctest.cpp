@@ -11,7 +11,6 @@
 
 #include <KConfig>
 #include <KConfigGroup>
-#include <KMainWindow>
 #include <KPasswordDialog>
 #include <KPluginFactory>
 #include <KPluginMetaData>
@@ -514,12 +513,6 @@ void VncTest::colorDepthAndQuality()
     QFETCH(QByteArray, desktopName);
     QFETCH(int, expectedBpp);
     QFETCH(bool, expectedTight);
-
-    // VncView::applyQualityPreset() indexes KMainWindow::memberList().at(0) when preset is Low
-    std::unique_ptr<KMainWindow> mainWindow;
-    if (quality == QualityLow) {
-        mainWindow = std::make_unique<KMainWindow>();
-    }
 
     FakeVncServer::Options options;
     options.desktopName = desktopName;

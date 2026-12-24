@@ -34,7 +34,6 @@ protected:
     void setRemoteCursor(const QCursor &cursor) override;
 
 private:
-    void applyQualityPreset();
     void prepareForFrames();
     void requestDesktopSize();
 

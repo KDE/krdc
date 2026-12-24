@@ -25,7 +25,6 @@ target_link_libraries(krdc_vncplugin
     KF6::ConfigCore
     KF6::CoreAddons
     KF6::KCMUtils
-    KF6::XmlGui
     Qt::Gui
     PkgConfig::VNCCLIENT
     krdccore

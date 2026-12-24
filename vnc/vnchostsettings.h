@@ -18,6 +18,7 @@ public:
 
     bool windowedScale() const override;
     void setWindowedScale(bool scale) override;
+    bool showLocalCursor() const override;
 
     /** Whether the remote desktop follows the size of the window, if the server allows it. */
     bool resizeDesktop() const;

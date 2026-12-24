@@ -8,18 +8,10 @@
 #include "vncview.h"
 #include "vncconnection.h"
 
-#include <KActionCollection>
-#include <KMainWindow>
-#include <KXMLGUIClient>
-
-#include <QAction>
-
 VncView::VncView(VncConnection *connection, QWidget *parent)
     : RemoteView(connection, parent)
     , m_vncConnection(connection)
 {
-    // Once, when connecting starts: the Connecting status can be reported again later
-    connect(connection, &RemoteConnection::statusChanged, this, &VncView::applyQualityPreset, Qt::SingleShotConnection);
     connect(connection, &RemoteConnection::statusChanged, this, [this](RemoteConnection::RemoteStatus status) {
         if (status == RemoteConnection::Connected) {
             prepareForFrames();
@@ -36,19 +28,6 @@ VncView::VncView(VncConnection *connection, QWidget *parent)
     connect(&m_desktopResizeTimer, &QTimer::timeout, this, &VncView::requestDesktopSize);
     connect(connection, &VncConnection::desktopResizable, this, &VncView::requestDesktopSize);
     connect(connection, &RemoteConnection::viewOnlyChanged, this, &VncView::requestDesktopSize);
-}
-
-void VncView::applyQualityPreset()
-{
-    // set local cursor on by default because low quality mostly means slow internet connection
-    if (m_vncConnection->hostSettings()->qualityPreset() == VncQualityPreset::Low) {
-        showLocalCursor(RemoteView::CursorOn);
-        // KRDC does always just have one main window, so at(0) is safe
-        KXMLGUIClient *mainWindow = dynamic_cast<KXMLGUIClient *>(KMainWindow::memberList().at(0));
-        if (mainWindow) {
-            mainWindow->actionCollection()->action(QLatin1String("show_local_cursor"))->setChecked(true);
-        }
-    }
 }
 
 void VncView::prepareForFrames()

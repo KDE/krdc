@@ -29,6 +29,12 @@ bool VncHostSettings::windowedScale() const
     return m_configGroup.readEntry("windowedScale", Settings::scaling());
 }
 
+bool VncHostSettings::showLocalCursor() const
+{
+    // Low quality mostly means a slow connection, where the remote cursor lags behind
+    return HostSettings::showLocalCursor() || qualityPreset() == VncQualityPreset::Low;
+}
+
 void VncHostSettings::setWindowedScale(bool scale)
 {
     // Or resizeDesktop() would no longer follow the default after a zoom
