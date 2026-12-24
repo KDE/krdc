@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:08+0000\n"
-"PO-Revision-Date: 2026-12-13 15:12+0100\n"
+"POT-Creation-Date: 2026-12-24 00:59+0000\n"
+"PO-Revision-Date: 2026-12-23 11:35+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@latin\n"
@@ -34,7 +34,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "caslav.ilic@gmx.net,pejakm@gmail.com,nemhirsl@gmail.com"
 
-#: bookmarkstore.cpp:32
+#: bookmarkstore.cpp:47
 #, kde-format
 msgid "History"
 msgstr "Istorijat"
@@ -266,26 +266,15 @@ msgstr "levo"
 msgid "Right"
 msgstr "desno"
 
-#: config/hostpreferenceslist.cpp:30
+#: config/hostpreferenceslist.cpp:26
 #, kde-format
 msgid "&Configure…"
 msgstr "Po&desi…"
 
-#: config/hostpreferenceslist.cpp:36
+#: config/hostpreferenceslist.cpp:32
 #, kde-format
 msgid "&Remove"
 msgstr "U&kloni"
-
-#: config/hostpreferenceslist.cpp:98 mainwindow.cpp:771 mainwindow.cpp:1538
-#: mainwindow.cpp:1562
-#, kde-format
-msgid "Unusable URL"
-msgstr "Neupotrebljiv URL"
-
-#: config/hostpreferenceslist.cpp:98 mainwindow.cpp:1562
-#, kde-format
-msgid "The selected host cannot be handled."
-msgstr "Ne mogu da obradim izabrani domaćin."
 
 #: config/preferencesdialog.cpp:24
 #, kde-format
@@ -303,7 +292,7 @@ msgstr "Opšte podešavanje"
 msgid "Hosts"
 msgstr "Domaćini"
 
-#: config/preferencesdialog.cpp:28 core/hostsettingsdialog.cpp:280
+#: config/preferencesdialog.cpp:28 core/hostsettingsdialog.cpp:321
 #, kde-format
 msgid "Host Configuration"
 msgstr "Podešavanje domaćina"
@@ -374,6 +363,126 @@ msgstr[1] "pre %1 godine"
 msgstr[2] "pre %1 godina"
 msgstr[3] "pre godinu"
 
+#: connectionlistview.cpp:37
+#, kde-format
+msgctxt "@label"
+msgid "Remote desktops"
+msgstr "Udaljene površi"
+
+#: connectionlistview.cpp:143
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Co&nnect"
+msgstr "Pov&eži"
+
+#: connectionlistview.cpp:144
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Rename…"
+msgstr "Prei&menuj…"
+
+#: connectionlistview.cpp:146 mainwindow.cpp:1210
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Host Settings…"
+msgstr "Postavke &domaćina…"
+
+#: connectionlistview.cpp:149
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Favorite"
+msgstr "&Omiljena"
+
+#: connectionlistview.cpp:153
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Delete"
+msgstr "O&briši"
+
+# >> @title:window
+#: connectionlistview.cpp:169
+#, kde-format
+msgid "Rename %1"
+msgstr "Preimenovanje „%1“"
+
+#: connectionlistview.cpp:169
+#, kde-format
+msgid "Rename %1 to"
+msgstr "Preimenuj „%1“ u"
+
+#: connectionlistview.cpp:178
+#, kde-format
+msgid "Are you sure you want to delete %1?"
+msgstr "Želite li zaista da obrišete „%1“?"
+
+# >> @title:window
+#: connectionlistview.cpp:178
+#, kde-format
+msgid "Delete %1"
+msgstr "Brisanje „%1“"
+
+#: connectionlistview.cpp:187
+#, kde-format
+msgctxt "@title:menu"
+msgid "Sort &By"
+msgstr "&Poređaj po"
+
+#: connectionlistview.cpp:203
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "&Descending"
+msgstr "&Opadajuće"
+
+#: connectionlistview.cpp:209
+#, kde-format
+msgctxt "@title:menu"
+msgid "&Columns"
+msgstr "&Kolone"
+
+#: connectionopener.cpp:41
+#, kde-format
+msgid ""
+"Unable to load connection data from “%1”.\n"
+"The file may be damaged, or it is in a format KRDC does not support."
+msgstr ""
+"Ne mogu da učitam podatke o vezi iz „%1“.\n"
+"Fajl je možda oštećen, ili je u formatu koji KRDC ne podržava."
+
+#: connectionopener.cpp:42
+#, kde-format
+msgid "Load failed"
+msgstr "Učitavanje nije uspelo"
+
+#: connectionopener.cpp:49
+#, kde-format
+msgid ""
+"“%1” is not a valid address.\n"
+"\n"
+"Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
+msgstr ""
+"„%1“ nije ispravna adresa.\n"
+"\n"
+"Koristite oblik [korisnik@]domaćin[:port], na primer: user@192.168.1.10:5900"
+
+#: connectionopener.cpp:50
+#, kde-format
+msgid "Malformed URL"
+msgstr "Loše formiran URL"
+
+#: connectionopener.cpp:61
+#, kde-format
+msgid ""
+"No installed plugin can handle the “%1” protocol.\n"
+"Supported protocols: %2"
+msgstr ""
+"Nijedan instalirani priključak ne može da obradi protokol „%1“.\n"
+"Podržani protokoli: %2"
+
+#: connectionopener.cpp:64 hostsettingseditor.cpp:43 hostsettingseditor.cpp:105
+#, kde-format
+msgid "Unusable URL"
+msgstr "Neupotrebljiv URL"
+
 #: connectionstatuswidget.cpp:64
 #, kde-format
 msgctxt "@info:status connection step"
@@ -426,49 +535,49 @@ msgctxt "@info"
 msgid "Copied to Clipboard"
 msgstr "Kopirano u klipbord"
 
-#: connectionstatuswidget.cpp:284
+#: connectionstatuswidget.cpp:281
 #, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "Povezujem se sa %1"
 
-#: connectionstatuswidget.cpp:285
+#: connectionstatuswidget.cpp:282
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "Povezujem se sa %1"
 
-#: connectionstatuswidget.cpp:301
+#: connectionstatuswidget.cpp:298
 #, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
 msgstr "&Odustani"
 
-#: connectionstatuswidget.cpp:357
+#: connectionstatuswidget.cpp:354
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
 msgstr "Automatski se ponovo povezujem za %1 s"
 
-#: connectionstatuswidget.cpp:383
+#: connectionstatuswidget.cpp:380
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
 msgstr "Automatski se ponovo povezujem"
 
-#: connectionstatuswidget.cpp:391
+#: connectionstatuswidget.cpp:388
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
 msgstr "%1. automatski pokušaj ponovnog povezivanja"
 
-#: connectionstatuswidget.cpp:392
+#: connectionstatuswidget.cpp:389
 #, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
 msgstr "Ponovo se povezujem sa %1"
 
-#: connectionstatuswidget.cpp:403
+#: connectionstatuswidget.cpp:400
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
@@ -478,7 +587,7 @@ msgstr[1] "Povezujem se ponovo za %1 sekunde…"
 msgstr[2] "Povezujem se ponovo za %1 sekundi…"
 msgstr[3] "Povezujem se ponovo za %1 sekundu…"
 
-#: connectionstatuswidget.cpp:405
+#: connectionstatuswidget.cpp:402
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
@@ -488,169 +597,169 @@ msgstr[1] "Dosad nisu uspela %1 pokušaja."
 msgstr[2] "Dosad nije uspelo %1 pokušaja."
 msgstr[3] "Dosad nije uspeo jedan pokušaj."
 
-#: connectionstatuswidget.cpp:435
+#: connectionstatuswidget.cpp:432
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
 msgstr "U toku"
 
-#: connectionstatuswidget.cpp:511
+#: connectionstatuswidget.cpp:508
 #, kde-format
 msgctxt "@info connection step"
 msgid "Looking up the server address"
 msgstr "Traženje adrese servera"
 
-#: connectionstatuswidget.cpp:513
+#: connectionstatuswidget.cpp:510
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
 msgstr "Otvaranje SSH tunela"
 
-#: connectionstatuswidget.cpp:515
+#: connectionstatuswidget.cpp:512
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening a network connection"
 msgstr "Otvaranje mrežne veze"
 
-#: connectionstatuswidget.cpp:517
+#: connectionstatuswidget.cpp:514
 #, kde-format
 msgctxt "@info connection step"
 msgid "Securing the connection"
 msgstr "Obezbeđivanje veze"
 
-#: connectionstatuswidget.cpp:519
+#: connectionstatuswidget.cpp:516
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
 msgstr "Prijavljivanje"
 
-#: connectionstatuswidget.cpp:521
+#: connectionstatuswidget.cpp:518
 #, kde-format
 msgctxt "@info connection step"
 msgid "Starting the remote session"
 msgstr "Pokretanje udaljene sesije"
 
-#: connectionstatuswidget.cpp:523
+#: connectionstatuswidget.cpp:520
 #, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
 msgstr "Ponovno povezivanje"
 
-#: connectionstatuswidget.cpp:533
+#: connectionstatuswidget.cpp:530
 #, kde-format
 msgctxt "@info connection step"
 msgid "Server address resolved"
 msgstr "Adresa servera je razrešena"
 
-#: connectionstatuswidget.cpp:535
+#: connectionstatuswidget.cpp:532
 #, kde-format
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
 msgstr "SSH tunel je uspostavljen"
 
-#: connectionstatuswidget.cpp:537
+#: connectionstatuswidget.cpp:534
 #, kde-format
 msgctxt "@info connection step"
 msgid "Network connection established"
 msgstr "Mrežna veza je uspostavljena"
 
-#: connectionstatuswidget.cpp:539
+#: connectionstatuswidget.cpp:536
 #, kde-format
 msgctxt "@info connection step"
 msgid "Connection secured"
 msgstr "Veza je obezbeđena"
 
-#: connectionstatuswidget.cpp:542
+#: connectionstatuswidget.cpp:539
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
 msgstr "Pristup je odobren"
 
-#: connectionstatuswidget.cpp:544
+#: connectionstatuswidget.cpp:541
 #, kde-format
 msgctxt "@info connection step"
 msgid "Remote session started"
 msgstr "Udaljena sesija je pokrenuta"
 
-#: connectionstatuswidget.cpp:554
+#: connectionstatuswidget.cpp:551
 #, kde-format
 msgctxt "@info"
 msgid "Resolved to %1."
 msgstr "Razrešeno na %1."
 
-#: connectionstatuswidget.cpp:566
+#: connectionstatuswidget.cpp:563
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Local address lookup failed: %1"
 msgstr "Lokalno traženje adrese nije uspelo: %1"
 
-#: connectionstatuswidget.cpp:574
+#: connectionstatuswidget.cpp:571
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
 msgstr "%1 razrešeno na %2"
 
-#: connectionstatuswidget.cpp:610
+#: connectionstatuswidget.cpp:607
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
 msgstr "Povezujem se sa servisom udaljene površi"
 
-#: connectionstatuswidget.cpp:617
+#: connectionstatuswidget.cpp:614
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
 msgstr "Autentifikujem se"
 
-#: connectionstatuswidget.cpp:621
+#: connectionstatuswidget.cpp:618
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
 msgstr "Pripremam sesiju"
 
-#: connectionstatuswidget.cpp:625
+#: connectionstatuswidget.cpp:622
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "Povezan"
 
-#: connectionstatuswidget.cpp:662
+#: connectionstatuswidget.cpp:659
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr "Neuspeh u koraku: %1"
 
-#: connectionstatuswidget.cpp:744
+#: connectionstatuswidget.cpp:741
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr "Sesija sa %1 je završena"
 
-#: connectionstatuswidget.cpp:746
+#: connectionstatuswidget.cpp:743
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "Veza sa %1 je izgubljena"
 
-#: connectionstatuswidget.cpp:748
+#: connectionstatuswidget.cpp:745
 #, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "Ne mogu da se povežem sa %1"
 
-#: connectionstatuswidget.cpp:763
+#: connectionstatuswidget.cpp:760
 #, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
 msgstr "Poveži se ponovo &odmah"
 
-#: connectionstatuswidget.cpp:765
+#: connectionstatuswidget.cpp:762
 #, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
 msgstr "&Zaustavi ponovno povezivanje"
 
-#: connectionstatuswidget.cpp:766
+#: connectionstatuswidget.cpp:763
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -660,53 +769,71 @@ msgstr ""
 "Zaustavi pokušaje ponovnog povezivanja posle ove greške. Sledeći put će se "
 "domaćin i dalje automatski ponovo povezivati."
 
-#: connectionstatuswidget.cpp:768
+#: connectionstatuswidget.cpp:765
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
 msgstr "Poveži se p&onovo"
 
-#: connectionstatuswidget.cpp:768
+#: connectionstatuswidget.cpp:765
 #, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
 msgstr "Poveži se p&onovo"
 
-#: connectionstatuswidget.cpp:774
+#: connectionstatuswidget.cpp:771
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
 msgstr "Uredi &adresu"
 
-#: connectionstatuswidget.cpp:777
-#, kde-format
+#: connectionstatuswidget.cpp:774
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "Edit &Host Settings…"
 msgctxt "@action:button"
-msgid "Edit &Host Settings…"
+msgid "Ed&it Host Settings…"
 msgstr "Uredi postavke do&maćina…"
 
-#: connectionstatuswidget.cpp:779
+#: connectionstatuswidget.cpp:776
 #, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
 msgstr "Zatvori &jezičak"
 
-#: connectionstatuswidget.cpp:790
+#: connectionstatuswidget.cpp:787
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
 msgstr "Automatsko ponovno povezivanje je zaustavljeno"
 
-#: connectionstatuswidget.cpp:826
-#, kde-format
+#: connectionstatuswidget.cpp:823
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "&Show details"
 msgctxt "@action:button"
-msgid "&Show details"
+msgid "Show detai&ls"
 msgstr "&Prikaži detalje"
 
-#: connectionstatuswidget.cpp:826
-#, kde-format
+#: connectionstatuswidget.cpp:823
+#, fuzzy, kde-format
+#| msgctxt "@action:button"
+#| msgid "&Hide details"
 msgctxt "@action:button"
-msgid "&Hide details"
+msgid "Hide detai&ls"
 msgstr "&Sakrij detalje"
+
+#: connectiontab.cpp:27
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer may have shut down or restarted."
+msgstr "Udaljeni računar se možda ugasio ili ponovo pokrenuo."
+
+#: connectiontab.cpp:31
+#, kde-format
+msgctxt "@title connection error"
+msgid "Closed before the session started"
+msgstr "Zatvoreno pre početka sesije"
 
 #: core/connectionerror.cpp:15
 #, kde-format
@@ -1048,48 +1175,44 @@ msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
 msgstr "Povežite se na mrežu ili VPN u kojoj se nalazi udaljeni računar."
 
-#: core/hostsettingsdialog.cpp:278
+#: core/hostsettingsdialog.cpp:319
 #, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
 msgstr "Povezivanje sa %1"
 
-#: core/hostsettingsdialog.cpp:287
-#, fuzzy, kde-format
-#| msgid ""
-#| "Note that settings might only apply when you connect next time to this "
-#| "host."
+#: core/hostsettingsdialog.cpp:328
+#, kde-format
 msgctxt "@info"
 msgid "Some changes will only take effect after you reconnect to this host."
 msgstr ""
-"Može biti da će se postavke primeniti tek pri sledećem povezivanju na ovaj "
-"domaćin."
+"Neke izmene stupaju na snagu tek kada se ponovo povežete na ovaj domaćin."
 
-#: core/hostsettingsdialog.cpp:312 mainwindow.cpp:2455
+#: core/hostsettingsdialog.cpp:353 newconnectionpage.cpp:57
 #, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
 msgstr "Pov&eži"
 
-#: core/hostsettingsdialog.cpp:326
+#: core/hostsettingsdialog.cpp:367
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
 msgstr "&Ime:"
 
-#: core/hostsettingsdialog.cpp:332
+#: core/hostsettingsdialog.cpp:373
 #, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
 msgstr "&URL:"
 
-#: core/hostsettingsdialog.cpp:379
+#: core/hostsettingsdialog.cpp:429
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
 msgstr "&Automatski se ponovo povezuj pri gubitku veze"
 
-#: core/hostsettingsdialog.cpp:381
+#: core/hostsettingsdialog.cpp:431
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1101,12 +1224,12 @@ msgstr ""
 "pokrene, pokušavaj ponovno povezivanje sve dok se veza ne vrati. Ako se ovde "
 "ne izmeni, prati globalnu postavku."
 
-#: core/hostsettingsdialog.cpp:395
+#: core/hostsettingsdialog.cpp:445
 #, kde-format
 msgid "Sho&w this dialog again for this host"
 msgstr "Prikaži ovaj dijalog &ponovo za ovaj domaćin"
 
-#: core/hostsettingsdialog.cpp:419
+#: core/hostsettingsdialog.cpp:470
 #, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
@@ -1120,7 +1243,7 @@ msgstr "Sesije"
 
 # skip-rule: t-desktop
 #. i18n: ectx: label, entry (HostKey), group (General)
-#: core/krdc.kcfg:31
+#: core/krdc.kcfg:28
 #, kde-format
 msgid ""
 "Key that switches the keyboard between the remote desktop and this computer."
@@ -1128,7 +1251,7 @@ msgstr ""
 "Taster koji prebacuje tastaturu između udaljene površi i ovog računara."
 
 #. i18n: ectx: label, entry (AutoReconnect), group (General)
-#: core/krdc.kcfg:47
+#: core/krdc.kcfg:44
 #, kde-format
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
@@ -1139,7 +1262,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Overa SSH ključa domaćina"
 
 #: core/remoteview.cpp:1073
 #, kde-format
@@ -1149,6 +1272,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"SSH server %1 na portu %2 ponudio je nepoznat ključ domaćina.\n"
+"\n"
+"Otisak: %3"
 
 #: core/remoteview.cpp:1075
 #, kde-format
@@ -1158,17 +1284,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Uporedite otisak sa onim koji ste pouzdanim kanalom dobili od administratora "
+"servera. Ako se poklapa, sačuvajte ključ i nastavite povezivanje."
 
 # >> @title:column +
 #: core/remoteview.cpp:1077
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "poslednja veza"
+msgstr "Veruj i poveži se"
 
 #: core/remoteview.cpp:1124
 #, kde-format
@@ -1273,26 +1397,20 @@ msgstr ""
 "povežite."
 
 #: core/remoteview.cpp:1179
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Autentifikacija nije uspela"
+msgstr "Overa SSH ključa domaćina nije uspela"
 
 #: core/remoteview.cpp:1182
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Ako se sertifikat servera neočekivano promenio, potvrdite promenu sa "
-"administratorom servera pre nego što je prihvatite."
+"Potvrdite otisak SSH ključa domaćina sa administratorom servera pre ponovnog "
+"povezivanja."
 
 #: core/sshtunnelthread.cpp:96
 #, kde-format
@@ -1302,45 +1420,35 @@ msgstr "Greška pri povezivanju sa %1: %2"
 #: core/sshtunnelthread.cpp:110 core/sshtunnelthread.cpp:124
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Ne mogu da pročitam otisak ključa domaćina SSH servera."
 
 #: core/sshtunnelthread.cpp:128
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Ako se sertifikat servera neočekivano promenio, potvrdite promenu sa "
-"administratorom servera pre nego što je prihvatite."
+"SSH server je posle potvrde ponudio drugi ključ domaćina. Proverite sa "
+"administratorom servera da li je ključ promenjen."
 
 #: core/sshtunnelthread.cpp:144
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "Ne mogu da sačuvam SSH ključ domaćina u fajl poznatih domaćina: %1"
 
 #: core/sshtunnelthread.cpp:154
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Ako se sertifikat servera neočekivano promenio, potvrdite promenu sa "
-"administratorom servera pre nego što je prihvatite."
+"SSH server je ponudio ključ domaćina različit od zapisanog. Proverite sa "
+"administratorom servera da li je ključ promenjen."
 
 #: core/sshtunnelthread.cpp:157
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Ne mogu da se povežem sa %1"
+msgstr "Ne mogu da proverim SSH ključ domaćina: %1"
 
 #: core/sshtunnelthread.cpp:225
 #, kde-format
@@ -1414,6 +1522,16 @@ msgstr "&Levo"
 msgctxt "@action:inmenu"
 msgid "&Right"
 msgstr "D&esno"
+
+#: hostsettingseditor.cpp:43
+#, kde-format
+msgid "The selected host cannot be handled."
+msgstr "Ne mogu da obradim izabrani domaćin."
+
+#: hostsettingseditor.cpp:105
+#, kde-format
+msgid "The entered address cannot be handled by this connection type."
+msgstr "Ne mogu da obradim unetu adresu za ovaj tip veze."
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1530,328 +1648,157 @@ msgstr "Pokreni KRDC sa datim URL‑om preko celog ekrana (može samo jedan URL)
 msgid "URLs to connect after startup"
 msgstr "URL‑ovi za povezivanje nakon pokretanja"
 
-#: mainwindow.cpp:114
-#, kde-format
-msgctxt "@label"
-msgid "Remote desktops"
-msgstr "Udaljene površi"
-
-#: mainwindow.cpp:188
+#: mainwindow.cpp:124
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:193
+#: mainwindow.cpp:129
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr "Dok je udaljena površ u fokusu, prečica ide njoj."
 
-#: mainwindow.cpp:194
+#: mainwindow.cpp:130
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Dok je udaljena površ u fokusu, prvo kratko pritisnite %1."
 
-#: mainwindow.cpp:307
+#: mainwindow.cpp:238
 #, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Jezičci veza"
 
-#: mainwindow.cpp:336
+#: mainwindow.cpp:268
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE‑ov klijent udaljene površi je pokrenut"
 
-#: mainwindow.cpp:341 mainwindow.cpp:370 mainwindow.cpp:2412
-#: mainwindow.cpp:2515
+#: mainwindow.cpp:286 mainwindow.cpp:315 mainwindow.cpp:1666
+#: mainwindow.cpp:1678
 #, kde-format
 msgid "New Connection"
 msgstr "Nova veza"
 
-#: mainwindow.cpp:378
+#: mainwindow.cpp:323
 #, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Idi na adresu"
 
-#: mainwindow.cpp:400
+#: mainwindow.cpp:345
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Sledeći jezičak"
 
-#: mainwindow.cpp:401
+#: mainwindow.cpp:346
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "Prethodni jezičak"
 
-#: mainwindow.cpp:413
+#: mainwindow.cpp:358
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr "Fokusiraj sledeću oblast"
 
-#: mainwindow.cpp:414
+#: mainwindow.cpp:359
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr "Fokusiraj prethodnu oblast"
 
-#: mainwindow.cpp:417
+#: mainwindow.cpp:362
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr "Fokusiraj kontrole sesije"
 
-#: mainwindow.cpp:426
-#, kde-format
-msgid "Copy Screenshot to Clipboard"
-msgstr "Kopiraj snimak ekrana u klipbord"
-
-#: mainwindow.cpp:427
-#, kde-format
-msgid "Screenshot"
-msgstr "Snimak ekrana"
-
-#: mainwindow.cpp:442
+#: mainwindow.cpp:380
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Minimizuj prozor celog ekrana"
 
-#: mainwindow.cpp:443
+#: mainwindow.cpp:381
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Minimizuj"
 
-#: mainwindow.cpp:450
-#, kde-format
-msgid "View Only"
-msgstr "Samo pregled"
-
-#: mainwindow.cpp:452
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Watch the remote desktop without sending it keyboard or mouse input"
-msgstr "Gledaj udaljenu površ bez slanja unosa sa tastature ili miša"
-
-#: mainwindow.cpp:457
-#, kde-format
-msgid "Clipboard Sharing"
-msgstr "Deljenje klipborda"
-
-# skip-rule: t-desktop
-#: mainwindow.cpp:459
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Share the clipboard between this computer and the remote desktop"
-msgstr "Deli klipbord između ovog računara i udaljene površi"
-
-#: mainwindow.cpp:463 mainwindow.cpp:2036
+#: mainwindow.cpp:394 mainwindow.cpp:1372
 #, kde-format
 msgid "Disconnect"
 msgstr "Prekini vezu"
 
-# skip-rule: t-cursor
-#: mainwindow.cpp:471
-#, kde-format
-msgid "Show Local Cursor"
-msgstr "Prikaži lokalni pokazivač"
-
-# skip-rule: t-cursor
-#: mainwindow.cpp:472
-#, kde-format
-msgid "Local Cursor"
-msgstr "Lokalni pokazivač"
-
-#: mainwindow.cpp:478
-#, kde-format
-msgid "Fit to Window"
-msgstr "Uklopi u prozor"
-
-#: mainwindow.cpp:479
-#, kde-format
-msgctxt "@info:tooltip"
-msgid "Scale the remote desktop to fit the window"
-msgstr "Skaliraj udaljenu površ da stane u prozor"
-
-#: mainwindow.cpp:491
-#, kde-format
-msgid "Zoom In"
-msgstr "Uveličaj"
-
-#: mainwindow.cpp:495
-#, kde-format
-msgid "Zoom Out"
-msgstr "Umanji"
-
-#: mainwindow.cpp:501
-#, kde-format
-msgid "Actual Size"
-msgstr "Stvarna veličina"
-
-#: mainwindow.cpp:508
-#, kde-format
-msgid "Zoom"
-msgstr "Uveličanje"
-
-#: mainwindow.cpp:521
+#: mainwindow.cpp:403
 #, kde-format
 msgid "Send Keyboard to Remote Desktop"
 msgstr "Šalji tastaturu udaljenoj površi"
 
-#: mainwindow.cpp:522
+#: mainwindow.cpp:404
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Tastatura"
 
-#: mainwindow.cpp:542
-#, kde-format
-msgid "Send Key Combination"
-msgstr "Pošalji kombinaciju tastera"
-
-#: mainwindow.cpp:543
-#, kde-format
-msgctxt "@action:button Send a key combination to the remote desktop"
-msgid "Send Keys"
-msgstr "Pošalji tastere"
-
-#: mainwindow.cpp:550
-#, kde-format
-msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
-msgid "Send %1"
-msgstr "Pošalji %1"
-
-#: mainwindow.cpp:561 mainwindow.cpp:2073
-#, kde-format
-msgid "Type Clipboard Text"
-msgstr "Ukucaj tekst iz klipborda"
-
-#: mainwindow.cpp:571
-#, kde-format
-msgid "Virtual Terminal"
-msgstr "Virtuelni terminal"
-
-#: mainwindow.cpp:579
+#: mainwindow.cpp:418
 #, kde-format
 msgid "Host Settings…"
 msgstr "Postavke domaćina…"
 
-#: mainwindow.cpp:593
+#: mainwindow.cpp:432
 #, kde-format
 msgid "Bookmarks"
 msgstr "Obeleživači"
 
-#: mainwindow.cpp:727
-#, kde-format
-msgid ""
-"Unable to load connection data from “%1”.\n"
-"The file may be damaged, or it is in a format KRDC does not support."
-msgstr ""
-"Ne mogu da učitam podatke o vezi iz „%1“.\n"
-"Fajl je možda oštećen, ili je u formatu koji KRDC ne podržava."
-
-#: mainwindow.cpp:728
-#, kde-format
-msgid "Load failed"
-msgstr "Učitavanje nije uspelo"
-
-#: mainwindow.cpp:735
-#, kde-format
-msgid ""
-"“%1” is not a valid address.\n"
-"\n"
-"Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
-msgstr ""
-"„%1“ nije ispravna adresa.\n"
-"\n"
-"Koristite oblik [korisnik@]domaćin[:port], na primer: user@192.168.1.10:5900"
-
-#: mainwindow.cpp:737
-#, kde-format
-msgid "Malformed URL"
-msgstr "Loše formiran URL"
-
-#: mainwindow.cpp:770
-#, kde-format
-msgid ""
-"No installed plugin can handle the “%1” protocol.\n"
-"Supported protocols: %2"
-msgstr ""
-"Nijedan instalirani priključak ne može da obradi protokol „%1“.\n"
-"Podržani protokoli: %2"
-
-#: mainwindow.cpp:835
-#, kde-format
-msgctxt "@info"
-msgid ""
-"%1 character could not be typed, because the remote desktop has no key for "
-"it."
-msgid_plural ""
-"%1 characters could not be typed, because the remote desktop has no key for "
-"them."
-msgstr[0] "Ne mogu da ukucam %1 znak, jer udaljena površ nema taster za njega."
-msgstr[1] ""
-"Ne mogu da ukucam %1 znaka, jer udaljena površ nema tastere za njih."
-msgstr[2] ""
-"Ne mogu da ukucam %1 znakova, jer udaljena površ nema tastere za njih."
-msgstr[3] ""
-"Ne mogu da ukucam jedan znak, jer udaljena površ nema taster za njega."
-
-#: mainwindow.cpp:1033
+#: mainwindow.cpp:724
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Povezujem se sa %1"
 
-#: mainwindow.cpp:1037
+#: mainwindow.cpp:728
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Autentifikujem se kod %1"
 
-#: mainwindow.cpp:1041
+#: mainwindow.cpp:732
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Pripremam vezu sa %1"
 
-#: mainwindow.cpp:1045
+#: mainwindow.cpp:735
 #, kde-format
 msgid "Connected to %1"
 msgstr "Povezan sa %1"
 
-#: mainwindow.cpp:1082
-#, kde-format
-msgctxt "@info"
-msgid "Screenshot copied to the clipboard."
-msgstr "Snimak ekrana je kopiran u klipbord."
-
-#: mainwindow.cpp:1189
+#: mainwindow.cpp:903
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Napusti ceo ekran"
 
-#: mainwindow.cpp:1190
+#: mainwindow.cpp:904
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Napusti ceo ekran"
 
-#: mainwindow.cpp:1193
+#: mainwindow.cpp:907
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Preko celog ekrana"
 
-#: mainwindow.cpp:1194
+#: mainwindow.cpp:908
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Ceo ekran"
 
-#: mainwindow.cpp:1305
+#: mainwindow.cpp:1015
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1859,7 +1806,7 @@ msgstr ""
 "Tasteri idu ovom računaru. Kliknite na udaljenu površ da biste joj slali "
 "tastere."
 
-#: mainwindow.cpp:1307
+#: mainwindow.cpp:1017
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1869,7 +1816,7 @@ msgstr ""
 "Tasteri idu ovom računaru. Kratko pritisnite %1 ili kliknite na udaljenu "
 "površ da biste joj slali tastere."
 
-#: mainwindow.cpp:1315
+#: mainwindow.cpp:1025
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1877,7 +1824,7 @@ msgstr ""
 "Tasteri idu udaljenoj površi. Kratko pritisnite %1 da biste ih koristili na "
 "ovom računaru."
 
-#: mainwindow.cpp:1323
+#: mainwindow.cpp:1033
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1885,7 +1832,7 @@ msgstr ""
 "Tasteri idu udaljenoj površi. Pritisnite %1 da biste ih koristili na ovom "
 "računaru."
 
-#: mainwindow.cpp:1326
+#: mainwindow.cpp:1036
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1894,114 +1841,39 @@ msgstr ""
 "Tasteri idu udaljenoj površi. Kliknite van nje da biste ih koristili na ovom "
 "računaru."
 
-#: mainwindow.cpp:1538
-#, kde-format
-msgid "The entered address cannot be handled by this connection type."
-msgstr "Ne mogu da obradim unetu adresu za ovaj tip veze."
-
-#: mainwindow.cpp:1598
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "Co&nnect"
-msgstr "Pov&eži"
-
-#: mainwindow.cpp:1599
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Rename…"
-msgstr "Prei&menuj…"
-
-#: mainwindow.cpp:1601 mainwindow.cpp:1785
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Host Settings…"
-msgstr "Postavke &domaćina…"
-
-#: mainwindow.cpp:1604
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Favorite"
-msgstr "&Omiljena"
-
-#: mainwindow.cpp:1608
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Delete"
-msgstr "O&briši"
-
-# >> @title:window
-#: mainwindow.cpp:1624
-#, kde-format
-msgid "Rename %1"
-msgstr "Preimenovanje „%1“"
-
-#: mainwindow.cpp:1624
-#, kde-format
-msgid "Rename %1 to"
-msgstr "Preimenuj „%1“ u"
-
-#: mainwindow.cpp:1633
-#, kde-format
-msgid "Are you sure you want to delete %1?"
-msgstr "Želite li zaista da obrišete „%1“?"
-
-# >> @title:window
-#: mainwindow.cpp:1633
-#, kde-format
-msgid "Delete %1"
-msgstr "Brisanje „%1“"
-
-#: mainwindow.cpp:1642
-#, kde-format
-msgctxt "@title:menu"
-msgid "Sort &By"
-msgstr "&Poređaj po"
-
-#: mainwindow.cpp:1660
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Descending"
-msgstr "&Opadajuće"
-
-#: mainwindow.cpp:1666
-#, kde-format
-msgctxt "@title:menu"
-msgid "&Columns"
-msgstr "&Kolone"
-
-#: mainwindow.cpp:1782
+#: mainwindow.cpp:1207
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Dodaj &obeleživač"
 
-#: mainwindow.cpp:1802
+#: mainwindow.cpp:1227
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Pomeri jezičak &unazad"
 
-#: mainwindow.cpp:1803
+#: mainwindow.cpp:1228
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Pomeri jezičak u&napred"
 
-#: mainwindow.cpp:1805
+#: mainwindow.cpp:1230
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&Zatvori jezičak"
 
 # skip-rule: t-desktop
-#: mainwindow.cpp:1862
+#: mainwindow.cpp:1263
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Kucajte ili kliknite da biste slali tastere udaljenoj površi."
 
 # skip-rule: t-desktop
-#: mainwindow.cpp:1863
+#: mainwindow.cpp:1264
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -2009,70 +1881,36 @@ msgstr ""
 "Kratko pritisnite %1, kucajte ili kliknite da biste slali tastere udaljenoj "
 "površi."
 
-#: mainwindow.cpp:1937
-#, kde-format
-msgctxt "@action:button zoom level"
-msgid "Fit"
-msgstr "Uklopljeno"
-
-#: mainwindow.cpp:1937
-#, kde-format
-msgctxt "@action:button zoom level, %1 is a percentage"
-msgid "%1%"
-msgstr "%1%"
-
-#: mainwindow.cpp:1939
-#, kde-format
-msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
-msgid "Zoom: %1"
-msgstr "Uveličanje: %1"
-
-#: mainwindow.cpp:1954
+#: mainwindow.cpp:1280
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Kontrole sesije preko celog ekrana"
 
-#: mainwindow.cpp:1961
+#: mainwindow.cpp:1287
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Zadrži traku alatki vidljivom"
 
-#: mainwindow.cpp:1967
+#: mainwindow.cpp:1293
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Jezičci veza"
 
-#: mainwindow.cpp:2039
+#: mainwindow.cpp:1319
+#, fuzzy, kde-format
+#| msgid "Sessions"
+msgctxt "@action:button Opens the Session menu"
+msgid "Session"
+msgstr "Sesije"
+
+#: mainwindow.cpp:1375
 #, kde-format
 msgid "Close Tab"
 msgstr "Zatvori jezičak"
 
-#: mainwindow.cpp:2069
-#, kde-format
-msgctxt "@action"
-msgid "Stop Typing"
-msgstr ""
-
-#: mainwindow.cpp:2071
-#, fuzzy, kde-format
-#| msgid "Type Clipboard Text"
-msgctxt "@info:tooltip"
-msgid "Stop typing the clipboard text"
-msgstr "Ukucaj tekst iz klipborda"
-
-#: mainwindow.cpp:2076
-#, kde-format
-msgctxt "@info:tooltip"
-msgid ""
-"Type the text on the clipboard, for login screens and other places where "
-"pasting does not work"
-msgstr ""
-"Ukucaj tekst iz klipborda, na prijavnim ekranima i drugim mestima gde "
-"nalepljivanje ne radi"
-
-#: mainwindow.cpp:2089
+#: mainwindow.cpp:1398
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -2082,86 +1920,52 @@ msgstr ""
 "Šalje svaki taster, uključujući prečice kao što je Alt+Tab, udaljenoj površi "
 "dok je ona u fokusu"
 
-#: mainwindow.cpp:2112
-#, kde-format
-msgctxt "@info"
-msgid "The clipboard contains no text."
-msgstr "Klipbord ne sadrži tekst."
-
-#: mainwindow.cpp:2120
-#, kde-format
-msgctxt "@info"
-msgid ""
-"The text has %1 line. Typing it presses Enter after each line, which can run "
-"commands."
-msgid_plural ""
-"The text has %1 lines. Typing it presses Enter after each line, which can "
-"run commands."
-msgstr[0] ""
-"Tekst ima %1 red. Pri ukucavanju se posle svakog reda pritiska Enter, što "
-"može pokrenuti naredbe."
-msgstr[1] ""
-"Tekst ima %1 reda. Pri ukucavanju se posle svakog reda pritiska Enter, što "
-"može pokrenuti naredbe."
-msgstr[2] ""
-"Tekst ima %1 redova. Pri ukucavanju se posle svakog reda pritiska Enter, što "
-"može pokrenuti naredbe."
-msgstr[3] ""
-"Tekst ima jedan red. Pri ukucavanju se posle svakog reda pritiska Enter, što "
-"može pokrenuti naredbe."
-
-#: mainwindow.cpp:2128
-#, kde-format
-msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
-msgid "Typing %1 character takes %2."
-msgid_plural "Typing %1 characters takes %2."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-
-#: mainwindow.cpp:2136
-#, kde-format
-msgctxt "@title:window"
-msgid "Type Clipboard Text"
-msgstr "Ukucavanje teksta iz klipborda"
-
-#: mainwindow.cpp:2137
-#, kde-format
-msgctxt "@action:button"
-msgid "Type Text"
-msgstr "Ukucaj tekst"
-
-#: mainwindow.cpp:2255
+#: mainwindow.cpp:1509
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Želite li zaista da napustite KDE‑ov klijent udaljene površi?"
 
 # >> @title:window
-#: mainwindow.cpp:2256
+#: mainwindow.cpp:1510
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Potvrda napuštanja"
 
-#: mainwindow.cpp:2437
+#: mainwindow.cpp:1722
+#, kde-format
+msgid "Remote Desktops"
+msgstr "Udaljene površi"
+
+#: mainwindow.cpp:1738
+#, kde-format
+msgid "Filter"
+msgstr "Filter"
+
+#: mainwindow.cpp:1739
+#, kde-format
+msgctxt "@label:textbox"
+msgid "Filter remote desktops"
+msgstr "Filtriraj udaljene površi"
+
+#: newconnectionpage.cpp:47
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
 msgstr "&Poveži se sa:"
 
-#: mainwindow.cpp:2439
+#: newconnectionpage.cpp:49
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
 msgstr "Protokol"
 
-#: mainwindow.cpp:2444
+#: newconnectionpage.cpp:53
 #, kde-format
 msgid "Type here to connect to an address and filter the list."
 msgstr "Kucajte ovde da se povežete na adresu i filtrirate spisak."
 
 # rewrite-msgid: /line/field/
-#: mainwindow.cpp:2452
+#: newconnectionpage.cpp:54
 #, kde-format
 msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
@@ -2170,39 +1974,310 @@ msgstr ""
 "Ovde unesite IP ili DNS ime. Očistite polje da dobijete spisak metoda "
 "povezivanja."
 
-#: mainwindow.cpp:2456
+#: newconnectionpage.cpp:58
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Poveži se na adresu"
 
-#: mainwindow.cpp:2566
-#, kde-format
-msgid "Remote Desktops"
-msgstr "Udaljene površi"
-
-#: mainwindow.cpp:2594
-#, kde-format
-msgid "Filter"
-msgstr "Filter"
-
-#: mainwindow.cpp:2595
-#, kde-format
-msgctxt "@label:textbox"
-msgid "Filter remote desktops"
-msgstr "Filtriraj udaljene površi"
-
-#: mainwindow.cpp:2655
-#, kde-format
-msgctxt "@label"
-msgid "The remote computer may have shut down or restarted."
-msgstr "Udaljeni računar se možda ugasio ili ponovo pokrenuo."
-
-#: mainwindow.cpp:2659
+#: rdp/rdperror.cpp:57
 #, kde-format
 msgctxt "@title connection error"
-msgid "Closed before the session started"
-msgstr "Zatvoreno pre početka sesije"
+msgid "Access denied"
+msgstr "Pristup odbijen"
+
+#: rdp/rdperror.cpp:79
+#, kde-format
+msgctxt "@label"
+msgid "The credentials for “%1” were not accepted."
+msgstr "Akreditivi za „%1“ nisu prihvaćeni."
+
+#: rdp/rdperror.cpp:82
+#, kde-format
+msgctxt "@info"
+msgid "Check the RD Gateway credentials in the host settings."
+msgstr ""
+"Proverite akreditive za mrežni izlaz udaljene površi u postavkama domaćina."
+
+#: rdp/rdperror.cpp:92
+#, kde-format
+msgctxt "@label"
+msgid "The gateway or the remote computer refused this login."
+msgstr "Mrežni izlaz ili udaljeni računar odbio je ovu prijavu."
+
+#: rdp/rdperror.cpp:94
+#, kde-format
+msgctxt "@label"
+msgid "This account may not log in remotely."
+msgstr "Ovaj nalog ne sme da se prijavljuje na daljinu."
+
+#: rdp/rdperror.cpp:96
+#, kde-format
+msgctxt "@label"
+msgid "“%1” may not log in remotely."
+msgstr "„%1“ ne sme da se prijavljuje na daljinu."
+
+#: rdp/rdperror.cpp:101
+#, kde-format
+msgctxt "@info"
+msgid "Check whether the account is locked, disabled or expired."
+msgstr "Proverite da li je nalog zaključan, isključen ili istekao."
+
+#: rdp/rdperror.cpp:103
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the remote computer to add the account to the "
+"Remote Desktop Users group, or log in with a different account."
+msgstr ""
+"Zatražite od administratora udaljenog računara da doda nalog u grupu "
+"korisnika udaljene površi (Remote Desktop Users), ili se prijavite drugim "
+"nalogom."
+
+#: rdp/rdperror.cpp:112
+#, kde-format
+msgctxt "@info"
+msgid ""
+"NTLM is turned off for this host. Turn it on in the host settings unless the "
+"domain controller can be reached."
+msgstr ""
+"NTLM je isključen za ovaj domaćin. Uključite ga u postavkama domaćina, osim "
+"ako je kontroler domena dostupan."
+
+#: rdp/rdperror.cpp:115
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Set the TLS security level in the host settings to “Any”. The server may not "
+"support the level selected."
+msgstr ""
+"U postavkama domaćina postavite nivo bezbednosti TLS‑a na „bilo koji“. "
+"Server možda ne podržava izabrani nivo."
+
+#: rdp/rdperror.cpp:124
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the RD Gateway settings for this host. The gateway “%1” may be "
+"unreachable or reject the connection."
+msgstr ""
+"Proverite postavke mrežnog izlaza udaljene površi za ovaj domaćin. Mrežni "
+"izlaz „%1“ možda nije dostupan ili odbija vezu."
+
+#: rdp/rdperror.cpp:152
+#, kde-format
+msgctxt "@label"
+msgid "The password must be changed before it can be used to log in remotely."
+msgstr ""
+"Lozinka mora da se promeni pre nego što može da se koristi za prijavljivanje "
+"na daljinu."
+
+#: rdp/rdperror.cpp:153
+#, kde-format
+msgctxt "@title connection error"
+msgid "Password expired"
+msgstr "Lozinka je istekla"
+
+#: rdp/rdperror.cpp:154
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Change the password by logging in locally on the remote computer, or ask its "
+"administrator to reset it."
+msgstr ""
+"Promenite lozinku lokalnim prijavljivanjem na udaljeni računar, ili "
+"zatražite od njegovog administratora da je resetuje."
+
+#: rdp/rdperror.cpp:160
+#, kde-format
+msgctxt "@label"
+msgid "The Kerberos domain controller could not be reached."
+msgstr "Ne mogu da dođem do kontrolera domena Kerberosa."
+
+#: rdp/rdperror.cpp:162
+#, kde-format
+msgctxt "@info"
+msgid "Check the domain you entered when logging in."
+msgstr "Proverite domen koji ste uneli pri prijavljivanju."
+
+#: rdp/rdperror.cpp:163
+#, kde-format
+msgctxt "@info"
+msgid "Connect to the network or VPN of the domain."
+msgstr "Povežite se na mrežu ili VPN domena."
+
+#: rdp/rdperror.cpp:168
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this account to connect to “%1”."
+msgstr "Mrežni izlaz ne dozvoljava ovom nalogu da se poveže sa „%1“."
+
+#: rdp/rdperror.cpp:170
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Try the full name of the computer. The gateway may only know it by that name."
+msgstr ""
+"Pokušajte sa punim imenom računara. Mrežni izlaz ga možda zna samo pod tim "
+"imenom."
+
+#: rdp/rdperror.cpp:171
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to allow this account and computer in "
+"its resource authorization policy."
+msgstr ""
+"Zatražite od administratora mrežnog izlaza da dozvoli ovaj nalog i računar u "
+"svojoj smernici za ovlašćenje resursa."
+
+#: rdp/rdperror.cpp:175
+#, kde-format
+msgctxt "@label"
+msgid "The gateway does not allow this device to connect."
+msgstr "Mrežni izlaz ne dozvoljava ovom uređaju da se poveže."
+
+#: rdp/rdperror.cpp:176
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Ask the administrator of the gateway to check its connection authorization "
+"policy."
+msgstr ""
+"Zatražite od administratora mrežnog izlaza da proveri svoju smernicu za "
+"ovlašćenje veza."
+
+#: rdp/rdperror.cpp:179
+#, kde-format
+msgctxt "@label"
+msgid "The gateway could not reach “%1”."
+msgstr "Mrežni izlaz nije mogao da dođe do „%1“."
+
+#: rdp/rdperror.cpp:180
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the remote computer is running, and that the gateway can reach it "
+"by this name."
+msgstr ""
+"Proverite da li je udaljeni računar pokrenut i da li mrežni izlaz može da "
+"dođe do njega pod ovim imenom."
+
+#: rdp/rdperror.cpp:185 spice/spiceview.cpp:1093 vnc/vncview.cpp:411
+#, kde-format
+msgctxt "@label"
+msgid "No IP address was found for this name."
+msgstr "Nije nađena IP adresa za ovo ime."
+
+#: rdp/rdperror.cpp:199
+#, kde-format
+msgctxt "@label"
+msgid ""
+"Logging in to the gateway failed, or the server and KRDC could not agree on "
+"a security protocol."
+msgstr ""
+"Prijavljivanje na mrežni izlaz nije uspelo, ili server i KRDC nisu mogli da "
+"se dogovore o bezbednosnom protokolu."
+
+#: rdp/rdperror.cpp:200
+#, kde-format
+msgctxt "@label"
+msgid "The server and KRDC could not agree on a security protocol."
+msgstr "Server i KRDC nisu mogli da se dogovore o bezbednosnom protokolu."
+
+#: rdp/rdperror.cpp:208
+#, kde-format
+msgctxt "@label"
+msgid "The server requires Network Level Authentication (NLA)."
+msgstr "Server zahteva autentifikaciju na nivou mreže (NLA)."
+
+#: rdp/rdperror.cpp:209
+#, kde-format
+msgctxt "@info"
+msgid "Enable NLA in the security settings for this host."
+msgstr "Uključite NLA u bezbednosnim postavkama ovog domaćina."
+
+#: rdp/rdperror.cpp:217
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer did not finish starting the session in time."
+msgstr "Udaljeni računar nije na vreme završio pokretanje sesije."
+
+#: rdp/rdperror.cpp:218
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The remote computer may still be starting up or be under heavy load. Wait a "
+"minute, then connect again."
+msgstr ""
+"Udaljeni računar se možda još pokreće ili je jako opterećen. Sačekajte "
+"minut, pa se ponovo povežite."
+
+#: rdp/rdperror.cpp:225
+#, kde-format
+msgctxt "@label"
+msgid "It accepted the connection, then refused to start a session."
+msgstr "Server je prihvatio vezu, a zatim odbio da pokrene sesiju."
+
+#: rdp/rdperror.cpp:226
+#, kde-format
+msgctxt "@title connection error"
+msgid "Session refused"
+msgstr "Sesija je odbijena"
+
+#: rdp/rdperror.cpp:231
+#, kde-format
+msgctxt "@label"
+msgid "The server did not accept the options selected for this host."
+msgstr "Server nije prihvatio opcije izabrane za ovaj domaćin."
+
+#: rdp/rdperror.cpp:233
+#, kde-format
+msgctxt "@label"
+msgid "An administrator or another program disconnected this session."
+msgstr "Administrator ili drugi program prekinuo je ovu sesiju."
+
+#: rdp/rdperror.cpp:235
+#, kde-format
+msgctxt "@label"
+msgid "An administrator signed this session out."
+msgstr "Administrator je odjavio ovu sesiju."
+
+#: rdp/rdperror.cpp:237
+#, kde-format
+msgctxt "@label"
+msgid "The session was disconnected from the remote computer."
+msgstr "Sesija je prekinuta sa udaljenog računara."
+
+#: rdp/rdperror.cpp:239
+#, kde-format
+msgctxt "@label"
+msgid "Disconnected because someone else connected to this session."
+msgstr "Veza je prekinuta jer se neko drugi povezao na ovu sesiju."
+
+#: rdp/rdperror.cpp:240
+#, kde-format
+msgctxt "@info"
+msgid "Reconnect to take the session back. This disconnects the other user."
+msgstr ""
+"Ponovo se povežite da biste vratili sesiju. Time ćete prekinuti vezu drugog "
+"korisnika."
+
+#: rdp/rdperror.cpp:243
+#, kde-format
+msgctxt "@label"
+msgid "The session was closed after being idle for too long."
+msgstr "Sesija je zatvorena posle predugog mirovanja."
+
+#: rdp/rdperror.cpp:244
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Reconnect to continue. The idle time limit is set by the administrator of "
+"the server."
+msgstr ""
+"Ponovo se povežite da biste nastavili. Ograničenje vremena mirovanja "
+"postavlja administrator servera."
 
 #: rdp/rdpkeyboard.cpp:32
 msgid "Arabic (ar)"
@@ -2355,7 +2430,7 @@ msgstr "turski (tr)"
 
 #: rdp/rdpkeyboard.cpp:69
 msgid "Latin American Spanish (es-419)"
-msgstr ""
+msgstr "španski, latinoamerički (es-419)"
 
 #: rdp/rdpkeyboard.cpp:126
 #, kde-format
@@ -2366,7 +2441,7 @@ msgstr "kao na ovom računaru"
 #, kde-format
 msgctxt "@item:inlistbox a keyboard layout that is not listed"
 msgid "Other (Send as Text)"
-msgstr ""
+msgstr "drugi (šalji kao tekst)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:33
@@ -2376,54 +2451,49 @@ msgid "Display"
 msgstr "prikaz"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
+#. i18n: ectx: property (text), widget (QLabel, displayLabel)
 #: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:39
-#, fuzzy, kde-format
-#| msgid "Display"
+#: vnc/vncpreferences.ui:39
+#, kde-format
 msgid "Display:"
-msgstr "prikaz"
+msgstr "Prikaz:"
 
 #. i18n: ectx: property (text), widget (QRadioButton, dynamicResolutionRadio)
+#. i18n: ectx: property (text), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: rdp/rdppreferences.ui:64 spice/spicepreferences.ui:64
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#: vnc/vncpreferences.ui:66
+#, kde-format
 msgid "Resize remote desktop to fit window"
-msgstr "Skaliraj udaljenu površ da stane u prozor"
+msgstr "Prilagodi veličinu udaljene površi prozoru"
 
 #. i18n: ectx: property (text), widget (QRadioButton, fixedResolutionRadio)
 #: rdp/rdppreferences.ui:74 spice/spicepreferences.ui:77
-#, fuzzy, kde-format
-#| msgid "Resolution:"
+#, kde-format
 msgid "Fixed resolution"
-msgstr "Rezolucija:"
+msgstr "Koristi fiksnu rezoluciju"
 
 # skip-rule: t-desktop
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:104
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Type or click to send keys to the remote desktop."
+#, kde-format
 msgid "The fixed resolution requested from the remote desktop."
-msgstr "Kucajte ili kliknite da biste slali tastere udaljenoj površi."
+msgstr "Fiksna rezolucija koja se traži od udaljene površi."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:111 spice/spicepreferences.ui:114
-#, fuzzy, kde-format
-#| msgid "Small (1280x720)"
+#, kde-format
 msgid "Small (1280×720)"
 msgstr "mala (1280×720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:116 spice/spicepreferences.ui:119
-#, fuzzy, kde-format
-#| msgid "Medium (1600x900)"
+#, kde-format
 msgid "Medium (1600×900)"
 msgstr "srednja (1600×900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:121 spice/spicepreferences.ui:124
-#, fuzzy, kde-format
-#| msgid "Large (1920x1080)"
+#, kde-format
 msgid "Large (1920×1080)"
 msgstr "velika (1920×1080)"
 
@@ -2435,16 +2505,15 @@ msgstr "trenutna veličina prozora"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:131 spice/spicepreferences.ui:134
-#, fuzzy, kde-format
-#| msgid "Current Screen Resolution"
+#, kde-format
 msgid "Current Screen"
-msgstr "tekuća rezolucija ekrana"
+msgstr "trenutni ekran"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: rdp/rdppreferences.ui:136 rdp/rdppreferences.ui:279
-#: spice/spicepreferences.ui:139 vnc/vncpreferences.ui:240
+#: spice/spicepreferences.ui:139 vnc/vncpreferences.ui:250
 #, kde-format
 msgid "Custom"
 msgstr "poseban"
@@ -2452,66 +2521,54 @@ msgstr "poseban"
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:159 spice/spicepreferences.ui:162
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgid "Width"
-msgstr "Širi&na:"
+msgstr "Širina"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:165
 #, kde-format
 msgid "Width in pixels"
-msgstr ""
+msgstr "Širina u pikselima"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:165 spice/spicepreferences.ui:168
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop width. Only editable when Custom Resolution is selected "
-#| "above."
+#, kde-format
 msgid ""
 "This is the width of the remote desktop when Custom resolution is selected."
-msgstr ""
-"Posebna širina površi. Može da se menja samo kada je gore izabrana posebna "
-"rezolucija."
+msgstr "Ovo je širina udaljene površi kada je izabrana posebna rezolucija."
 
 #. i18n: ectx: property (text), widget (QLabel, customSizeSeparator)
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
 #: rdp/rdppreferences.ui:178 spice/spicepreferences.ui:184
-#: vnc/vncpreferences.ui:144
+#: vnc/vncpreferences.ui:154
 #, kde-format
 msgid "×"
-msgstr ""
+msgstr "×"
 
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:185 spice/spicepreferences.ui:191
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Height"
-msgstr "Vi&sina:"
+msgstr "Visina"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:188 spice/spicepreferences.ui:194
 #, kde-format
 msgid "Height in pixels"
-msgstr ""
+msgstr "Visina u pikselima"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:191 spice/spicepreferences.ui:197
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop height. Only editable when Custom Resolution is selected "
-#| "above."
+#, kde-format
 msgid ""
 "This is the height of the remote desktop when Custom resolution is selected."
-msgstr ""
-"Posebna visina površi. Može da se menja samo kada je gore izabrana posebna "
-"rezolucija."
+msgstr "Ovo je visina udaljene površi kada je izabrana posebna rezolucija."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceScaleToWindow)
@@ -2521,22 +2578,21 @@ msgid ""
 "Scale the remote desktop image locally to fit inside the KRDC window instead "
 "of showing scrollbars."
 msgstr ""
+"Lokalno skaliraj sliku udaljene površi da stane u prozor KRDC‑a umesto "
+"prikazivanja klizačkih traka."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:221
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "Scale to fit window"
-msgstr "Skaliraj udaljenu površ da stane u prozor"
+msgstr "Skaliraj da stane u prozor"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allScreensRadio)
 #: rdp/rdppreferences.ui:225
-#, fuzzy, kde-format
-#| msgid "Use All Screens Resolution"
+#, kde-format
 msgid "Use all screens (multi-monitor)"
-msgstr "rezolucija svih ekrana"
+msgstr "Koristi sve ekrane (više monitora)"
 
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
 #: rdp/rdppreferences.ui:235
@@ -2548,7 +2604,7 @@ msgstr "Faktor skaliranja površi:"
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #: rdp/rdppreferences.ui:269 rdp/rdppreferences.ui:334
-#: rdp/rdppreferences.ui:701
+#: rdp/rdppreferences.ui:718
 #, kde-format
 msgid "Auto"
 msgstr "automatski"
@@ -2615,7 +2671,7 @@ msgid "Disable All Acceleration"
 msgstr "bez ubrzanja"
 
 #. i18n: ectx: property (text), widget (QLabel, colorDepthLabel)
-#: rdp/rdppreferences.ui:403 vnc/vncpreferences.ui:66
+#: rdp/rdppreferences.ui:403 vnc/vncpreferences.ui:76
 #, kde-format
 msgid "Color &depth:"
 msgstr "&Dubina boja:"
@@ -2691,17 +2747,16 @@ msgstr "Raspored &tastature:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:533
-#, fuzzy, kde-format
-#| msgid ""
-#| "Use this to specify your keyboard layout. This layout setting is used to "
-#| "send the correct keyboard codes to the server."
+#, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
 "send the correct keyboard codes to the server. If your layout is not listed, "
 "choose Other (Send as Text) to send the characters you type instead."
 msgstr ""
 "Ovim navodite svoj raspored tastature. Ova postavka se koristi za slanje "
-"ispravnih kodova tastature serveru."
+"ispravnih kodova tastature serveru. Ako vaš raspored nije na spisku, "
+"izaberite „drugi (šalji kao tekst)“ da biste umesto toga slali znakove koje "
+"kucate."
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
 #: rdp/rdppreferences.ui:540
@@ -2724,27 +2779,52 @@ msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr "Deljena smart-kartica:"
 
+#. i18n: ectx: property (text), widget (QLabel, printersLabel)
+#: rdp/rdppreferences.ui:583
+#, kde-format
+msgid "Printers:"
+msgstr ""
+
+#. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
+#: rdp/rdppreferences.ui:590
+#, fuzzy, kde-format
+#| msgctxt "@label"
+#| msgid "The session was disconnected from the remote computer."
+msgid "Share with the remote computer"
+msgstr "Sesija je prekinuta sa udaljenog računara."
+
+#. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
+#: rdp/rdppreferences.ui:593
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
+#| msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+msgid ""
+"Programs on the remote computer can print on the printers of this computer."
+msgstr ""
+"Tasteri idu udaljenoj površi. Kratko pritisnite %1 da biste ih koristili na "
+"ovom računaru."
+
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:584 spice/spicepreferences.ui:288
-#: vnc/vncpreferences.ui:184
+#: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
+#: vnc/vncpreferences.ui:194
 #, kde-format
 msgid "Connection"
 msgstr "Veza"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
-#: rdp/rdppreferences.ui:590
+#: rdp/rdppreferences.ui:607
 #, kde-format
 msgid "Session:"
 msgstr "Sesija:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:597
+#: rdp/rdppreferences.ui:614
 #, kde-format
 msgid "Connect to the console (admin) session"
 msgstr "Poveži se na konzolnu (administratorsku) sesiju"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:600
+#: rdp/rdppreferences.ui:617
 #, kde-format
 msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
@@ -2754,13 +2834,13 @@ msgstr ""
 "računarom, umesto na novu korisničku sesiju."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:607
+#: rdp/rdppreferences.ui:624
 #, kde-format
 msgid "Keep the remote session from locking"
 msgstr "Spreči zaključavanje udaljene sesije"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:610
+#: rdp/rdppreferences.ui:627
 #, kde-format
 msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
@@ -2770,21 +2850,21 @@ msgstr ""
 "računar ne bi zaključao sesiju dok miruje."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
-#: rdp/rdppreferences.ui:636
+#: rdp/rdppreferences.ui:653
 #, kde-format
 msgid "Connect through a Remote Desktop Gateway"
 msgstr "Poveži se kroz mrežni izlaz udaljene površi"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#: rdp/rdppreferences.ui:643 rdp/rdppreferences.ui:729
+#: rdp/rdppreferences.ui:660 rdp/rdppreferences.ui:746
 #, kde-format
 msgid "Server:"
 msgstr "Server:"
 
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#: rdp/rdppreferences.ui:650 rdp/rdppreferences.ui:736
+#: rdp/rdppreferences.ui:667 rdp/rdppreferences.ui:753
 #, kde-format
 msgid "host:port"
 msgstr "domaćin:port"
@@ -2792,118 +2872,118 @@ msgstr "domaćin:port"
 # >> @title:window
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#: rdp/rdppreferences.ui:657 rdp/rdppreferences.ui:743
+#: rdp/rdppreferences.ui:674 rdp/rdppreferences.ui:760
 #, kde-format
 msgid "Username:"
 msgstr "Korisničko ime:"
 
 #. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
 #. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#: rdp/rdppreferences.ui:667 rdp/rdppreferences.ui:753
+#: rdp/rdppreferences.ui:684 rdp/rdppreferences.ui:770
 #, kde-format
 msgid "Password:"
 msgstr "Lozinka:"
 
 #. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:677
+#: rdp/rdppreferences.ui:694
 #, kde-format
 msgid "Domain:"
 msgstr "Domen:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:687
+#: rdp/rdppreferences.ui:704
 #, kde-format
 msgid "Transport type:"
 msgstr "Tip transporta:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:706 rdp/rdppreferences.ui:777
+#: rdp/rdppreferences.ui:723 rdp/rdppreferences.ui:794
 #, kde-format
 msgid "HTTP"
 msgstr "HTTP"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:711
+#: rdp/rdppreferences.ui:728
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
-#: rdp/rdppreferences.ui:722
+#: rdp/rdppreferences.ui:739
 #, kde-format
 msgid "Connect through a proxy server"
 msgstr "Poveži se kroz proksi server"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:763
+#: rdp/rdppreferences.ui:780
 #, kde-format
 msgid "Protocol:"
 msgstr "Protokol:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:782
+#: rdp/rdppreferences.ui:799
 #, kde-format
 msgid "SOCKS"
 msgstr "SOCKS"
 
 #. i18n: ectx: attribute (title), widget (QWidget, securityTab)
-#: rdp/rdppreferences.ui:809
+#: rdp/rdppreferences.ui:826
 #, kde-format
 msgid "Security"
 msgstr "Bezbednost"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
-#: rdp/rdppreferences.ui:815
+#: rdp/rdppreferences.ui:832
 #, kde-format
 msgid "Protocols:"
 msgstr "Protokoli:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:824
+#: rdp/rdppreferences.ui:841
 #, kde-format
 msgid "NLA"
 msgstr "NLA"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:827
+#: rdp/rdppreferences.ui:844
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr ""
 "Autentifikacija na nivou mreže: prijava pre pokretanja udaljene sesije."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:834
+#: rdp/rdppreferences.ui:851
 #, kde-format
 msgid "TLS"
 msgstr "TLS"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:837
+#: rdp/rdppreferences.ui:854
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr "TLS šifrovanje, uz prijavu na prijavnom ekranu udaljenog računara."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:844
+#: rdp/rdppreferences.ui:861
 #, kde-format
 msgid "RDP"
 msgstr "RDP"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:847
+#: rdp/rdppreferences.ui:864
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr "Standardna RDP bezbednost, starije šifrovanje ugrađeno u protokol."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:854
+#: rdp/rdppreferences.ui:871
 #, kde-format
 msgid "Ext"
 msgstr "Ext"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:857
+#: rdp/rdppreferences.ui:874
 #, kde-format
 msgid ""
 "Extended Network Level Authentication, which also checks that the account "
@@ -2913,13 +2993,13 @@ msgstr ""
 "i da li nalog sme da se prijavi."
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:879
+#: rdp/rdppreferences.ui:896
 #, kde-format
 msgid "TLS security level:"
 msgstr "Nivo bezbednosti TLS‑a:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:889
+#: rdp/rdppreferences.ui:906
 #, kde-format
 msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
@@ -2929,43 +3009,43 @@ msgstr ""
 "povezivanje sa starijim serverima."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:899
+#: rdp/rdppreferences.ui:916
 #, kde-format
 msgid "Any"
 msgstr "bilo koji"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:904
+#: rdp/rdppreferences.ui:921
 #, kde-format
 msgid "80 bit"
 msgstr "80‑bitni"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:909
+#: rdp/rdppreferences.ui:926
 #, kde-format
 msgid "112 bit"
 msgstr "112‑bitni"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:914
+#: rdp/rdppreferences.ui:931
 #, kde-format
 msgid "128 bit"
 msgstr "128‑bitni"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:919
+#: rdp/rdppreferences.ui:936
 #, kde-format
 msgid "192 bit"
 msgstr "192‑bitni"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:924
+#: rdp/rdppreferences.ui:941
 #, kde-format
 msgid "256 bit"
 msgstr "256‑bitni"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:932
+#: rdp/rdppreferences.ui:949
 #, kde-format
 msgid "Authentication packages:"
 msgstr "Paketi za autentifikaciju:"
@@ -2974,8 +3054,8 @@ msgstr "Paketi za autentifikaciju:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:935 rdp/rdppreferences.ui:947
-#: rdp/rdppreferences.ui:957 rdp/rdppreferences.ui:967
+#: rdp/rdppreferences.ui:952 rdp/rdppreferences.ui:964
+#: rdp/rdppreferences.ui:974 rdp/rdppreferences.ui:984
 #, kde-format
 msgid ""
 "Checked packages may be used during CredSSP/NLA negotiation; unchecked "
@@ -2987,31 +3067,31 @@ msgstr ""
 "nalozi Protected Users u Active Directory), isključite NTLM."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
-#: rdp/rdppreferences.ui:944
+#: rdp/rdppreferences.ui:961
 #, kde-format
 msgid "Kerberos"
 msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
-#: rdp/rdppreferences.ui:954
+#: rdp/rdppreferences.ui:971
 #, kde-format
 msgid "NTLM"
 msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:964
+#: rdp/rdppreferences.ui:981
 #, kde-format
 msgid "U2U"
 msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:989
+#: rdp/rdppreferences.ui:1006
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
 msgstr "Koristi podrazumevano carstvo Kerberosa za nemapirane domene"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:992
+#: rdp/rdppreferences.ui:1009
 #, kde-format
 msgid ""
 "Enable this for an alternate sign-in suffix that uses the default realm in "
@@ -3024,7 +3104,7 @@ msgstr ""
 "poslata tom carstvu. Ostavite ovo isključeno ako se podrazumevano carstvo ne "
 "odnosi na ovu vezu."
 
-#: rdp/rdpsession.cpp:1192
+#: rdp/rdpsession.cpp:1217
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3040,70 +3120,101 @@ msgstr ""
 "Izdavač: %5\n"
 "Otisak: %6\n"
 
-#: rdp/rdpview.cpp:406
+#: rdp/rdpview.cpp:379
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is a server address"
+#| msgid "This file requires a gateway, but its address “%1” is not valid."
+msgctxt "@label %1 is a server address"
+msgid "The gateway address “%1” is not valid."
+msgstr "Ovaj fajl zahteva mrežni izlaz, ali njegova adresa „%1“ nije ispravna."
+
+#: rdp/rdpview.cpp:383
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is a server address"
+#| msgid "This file requires a gateway, but its address “%1” is not valid."
+msgctxt "@label %1 is a server address"
+msgid "The proxy address “%1” is not valid."
+msgstr "Ovaj fajl zahteva mrežni izlaz, ali njegova adresa „%1“ nije ispravna."
+
+#: rdp/rdpview.cpp:403
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Invalid Gateway"
+msgctxt "@title connection error"
+msgid "Invalid address"
+msgstr "Loš mrežni izlaz"
+
+#: rdp/rdpview.cpp:404
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Check the RD Gateway credentials in the host settings."
+msgctxt "@info"
+msgid "Correct the address in the host settings."
+msgstr ""
+"Proverite akreditive za mrežni izlaz udaljene površi u postavkama domaćina."
+
+#: rdp/rdpview.cpp:439
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr ""
 "Pristup mrežnom izlazu i ovom sistemu zahteva korisničko ime i lozinku."
 
-#: rdp/rdpview.cpp:407
+#: rdp/rdpview.cpp:440
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Pristup ovom sistemu zahteva korisničko ime i lozinku."
 
-#: rdp/rdpview.cpp:413
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#: rdp/rdpview.cpp:446
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "Akreditivi za „%1“ nisu prihvaćeni."
+msgstr "Sačuvana lozinka nije prihvaćena."
 
-#: rdp/rdpview.cpp:477
+#: rdp/rdpview.cpp:511
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Pristup mrežnom izlazu %1 zahteva korisničko ime i lozinku."
 
-#: rdp/rdpview.cpp:499
+#: rdp/rdpview.cpp:533
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Provera sertifikata"
 
-#: rdp/rdpview.cpp:500
+#: rdp/rdpview.cpp:534
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Sertifikat za ovaj mrežni izlaz nije poznat. Želite li da nastavite?"
 
-#: rdp/rdpview.cpp:501
+#: rdp/rdpview.cpp:535
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Sertifikat za ovaj sistem nije poznat. Želite li da nastavite?"
 
-#: rdp/rdpview.cpp:507
+#: rdp/rdpview.cpp:541
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Sertifikat je promenjen"
 
-#: rdp/rdpview.cpp:508
+#: rdp/rdpview.cpp:542
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Sertifikat za ovaj mrežni izlaz se promenio. Želite li da nastavite?"
 
-#: rdp/rdpview.cpp:509
+#: rdp/rdpview.cpp:543
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Sertifikat za ovaj sistem se promenio. Želite li da nastavite?"
 
-#: rdp/rdpview.cpp:510
+#: rdp/rdpview.cpp:544
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3117,318 +3228,49 @@ msgstr ""
 "Novi sertifikat:\n"
 "%2"
 
-#: rdp/rdpview.cpp:525
+#: rdp/rdpview.cpp:559
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Zapamti ovaj sertifikat"
 
-#: rdp/rdpview.cpp:572
+#: rdp/rdpview.cpp:585
 #, kde-format
-msgctxt "@label"
-msgid "The credentials for “%1” were not accepted."
-msgstr "Akreditivi za „%1“ nisu prihvaćeni."
-
-#: rdp/rdpview.cpp:575
-#, kde-format
-msgctxt "@info"
-msgid "Check the RD Gateway credentials in the host settings."
+msgctxt "@title:window"
+msgid "Message From Gateway"
 msgstr ""
-"Proverite akreditive za mrežni izlaz udaljene površi u postavkama domaćina."
+
+#: rdp/rdpview.cpp:588
+#, kde-format
+msgctxt "@label %1 is a server address"
+msgid "To connect through the gateway %1, you have to accept this message:"
+msgstr ""
+
+#: rdp/rdpview.cpp:594
+#, kde-format
+msgctxt "@action:button accept the terms of a gateway"
+msgid "&Accept"
+msgstr ""
 
 #: rdp/rdpview.cpp:596
 #, kde-format
-msgctxt "@label"
-msgid "This account may not log in remotely."
-msgstr "Ovaj nalog ne sme da se prijavljuje na daljinu."
-
-#: rdp/rdpview.cpp:597
-#, kde-format
-msgctxt "@label"
-msgid "“%1” may not log in remotely."
-msgstr "„%1“ ne sme da se prijavljuje na daljinu."
-
-#: rdp/rdpview.cpp:599 rdp/rdpview.cpp:693 rdp/rdpview.cpp:701
-#, kde-format
-msgctxt "@title connection error"
-msgid "Access denied"
-msgstr "Pristup odbijen"
-
-#: rdp/rdpview.cpp:602
-#, kde-format
-msgctxt "@label"
-msgid "The gateway or the remote computer refused this login."
-msgstr "Mrežni izlaz ili udaljeni računar odbio je ovu prijavu."
-
-#: rdp/rdpview.cpp:608
-#, kde-format
-msgctxt "@info"
-msgid "Check whether the account is locked, disabled or expired."
-msgstr "Proverite da li je nalog zaključan, isključen ili istekao."
-
-#: rdp/rdpview.cpp:610
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Ask the administrator of the remote computer to add the account to the "
-"Remote Desktop Users group, or log in with a different account."
+msgctxt "@action:button decline the terms of a gateway"
+msgid "&Decline"
 msgstr ""
-"Zatražite od administratora udaljenog računara da doda nalog u grupu "
-"korisnika udaljene površi (Remote Desktop Users), ili se prijavite drugim "
-"nalogom."
-
-#: rdp/rdpview.cpp:618
-#, kde-format
-msgctxt "@label"
-msgid "The password must be changed before it can be used to log in remotely."
-msgstr ""
-"Lozinka mora da se promeni pre nego što može da se koristi za prijavljivanje "
-"na daljinu."
-
-#: rdp/rdpview.cpp:619
-#, kde-format
-msgctxt "@title connection error"
-msgid "Password expired"
-msgstr "Lozinka je istekla"
-
-#: rdp/rdpview.cpp:621
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Change the password by logging in locally on the remote computer, or ask its "
-"administrator to reset it."
-msgstr ""
-"Promenite lozinku lokalnim prijavljivanjem na udaljeni računar, ili "
-"zatražite od njegovog administratora da je resetuje."
-
-#: rdp/rdpview.cpp:626
-#, kde-format
-msgctxt "@label"
-msgid "The Kerberos domain controller could not be reached."
-msgstr "Ne mogu da dođem do kontrolera domena Kerberosa."
 
 #: rdp/rdpview.cpp:628
 #, kde-format
-msgctxt "@info"
-msgid "Check the domain you entered when logging in."
-msgstr "Proverite domen koji ste uneli pri prijavljivanju."
-
-#: rdp/rdpview.cpp:629
-#, kde-format
-msgctxt "@info"
-msgid "Connect to the network or VPN of the domain."
-msgstr "Povežite se na mrežu ili VPN domena."
-
-#: rdp/rdpview.cpp:634 spice/spiceview.cpp:1085 vnc/vncview.cpp:364
-#, kde-format
-msgctxt "@label"
-msgid "No IP address was found for this name."
-msgstr "Nije nađena IP adresa za ovo ime."
-
-#: rdp/rdpview.cpp:645
-#, kde-format
-msgctxt "@label"
-msgid "The server and KRDC could not agree on a security protocol."
-msgstr "Server i KRDC nisu mogli da se dogovore o bezbednosnom protokolu."
-
-#: rdp/rdpview.cpp:648
-#, kde-format
-msgctxt "@label"
-msgid ""
-"Logging in to the gateway failed, or the server and KRDC could not agree on "
-"a security protocol."
+msgctxt "@title %1 is a server address"
+msgid "Message from gateway %1"
 msgstr ""
-"Prijavljivanje na mrežni izlaz nije uspelo, ili server i KRDC nisu mogli da "
-"se dogovore o bezbednosnom protokolu."
 
-#: rdp/rdpview.cpp:652
-#, kde-format
-msgctxt "@info"
-msgid ""
-"NTLM is turned off for this host. Turn it on in the host settings unless the "
-"domain controller can be reached."
-msgstr ""
-"NTLM je isključen za ovaj domaćin. Uključite ga u postavkama domaćina, osim "
-"ako je kontroler domena dostupan."
-
-#: rdp/rdpview.cpp:655
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Set the TLS security level in the host settings to “Any”. The server may not "
-"support the level selected."
-msgstr ""
-"U postavkama domaćina postavite nivo bezbednosti TLS‑a na „bilo koji“. "
-"Server možda ne podržava izabrani nivo."
-
-#: rdp/rdpview.cpp:659
-#, kde-format
-msgctxt "@label"
-msgid "The server requires Network Level Authentication (NLA)."
-msgstr "Server zahteva autentifikaciju na nivou mreže (NLA)."
-
-#: rdp/rdpview.cpp:660
-#, kde-format
-msgctxt "@info"
-msgid "Enable NLA in the security settings for this host."
-msgstr "Uključite NLA u bezbednosnim postavkama ovog domaćina."
-
-#: rdp/rdpview.cpp:678
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Check the RD Gateway settings for this host. The gateway “%1” may be "
-"unreachable or reject the connection."
-msgstr ""
-"Proverite postavke mrežnog izlaza udaljene površi za ovaj domaćin. Mrežni "
-"izlaz „%1“ možda nije dostupan ili odbija vezu."
-
-#: rdp/rdpview.cpp:685
-#, kde-format
-msgctxt "@label"
-msgid "The remote computer did not finish starting the session in time."
-msgstr "Udaljeni računar nije na vreme završio pokretanje sesije."
-
-#: rdp/rdpview.cpp:686
-#, kde-format
-msgctxt "@info"
-msgid ""
-"The remote computer may still be starting up or be under heavy load. Wait a "
-"minute, then connect again."
-msgstr ""
-"Udaljeni računar se možda još pokreće ili je jako opterećen. Sačekajte "
-"minut, pa se ponovo povežite."
-
-#: rdp/rdpview.cpp:692
-#, kde-format
-msgctxt "@label"
-msgid "The gateway does not allow this account to connect to “%1”."
-msgstr "Mrežni izlaz ne dozvoljava ovom nalogu da se poveže sa „%1“."
-
-#: rdp/rdpview.cpp:695
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Try the full name of the computer. The gateway may only know it by that name."
-msgstr ""
-"Pokušajte sa punim imenom računara. Mrežni izlaz ga možda zna samo pod tim "
-"imenom."
-
-#: rdp/rdpview.cpp:696
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Ask the administrator of the gateway to allow this account and computer in "
-"its resource authorization policy."
-msgstr ""
-"Zatražite od administratora mrežnog izlaza da dozvoli ovaj nalog i računar u "
-"svojoj smernici za ovlašćenje resursa."
-
-#: rdp/rdpview.cpp:700
-#, kde-format
-msgctxt "@label"
-msgid "The gateway does not allow this device to connect."
-msgstr "Mrežni izlaz ne dozvoljava ovom uređaju da se poveže."
-
-#: rdp/rdpview.cpp:702
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Ask the administrator of the gateway to check its connection authorization "
-"policy."
-msgstr ""
-"Zatražite od administratora mrežnog izlaza da proveri svoju smernicu za "
-"ovlašćenje veza."
-
-#: rdp/rdpview.cpp:705
-#, kde-format
-msgctxt "@label"
-msgid "The gateway could not reach “%1”."
-msgstr "Mrežni izlaz nije mogao da dođe do „%1“."
-
-#: rdp/rdpview.cpp:707
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Make sure the remote computer is running, and that the gateway can reach it "
-"by this name."
-msgstr ""
-"Proverite da li je udaljeni računar pokrenut i da li mrežni izlaz može da "
-"dođe do njega pod ovim imenom."
-
-#: rdp/rdpview.cpp:711
-#, kde-format
-msgctxt "@label"
-msgid "It accepted the connection, then refused to start a session."
-msgstr "Server je prihvatio vezu, a zatim odbio da pokrene sesiju."
-
-#: rdp/rdpview.cpp:712
-#, kde-format
-msgctxt "@title connection error"
-msgid "Session refused"
-msgstr "Sesija je odbijena"
-
-#: rdp/rdpview.cpp:716
-#, kde-format
-msgctxt "@label"
-msgid "The server did not accept the options selected for this host."
-msgstr "Server nije prihvatio opcije izabrane za ovaj domaćin."
-
-#: rdp/rdpview.cpp:719
-#, kde-format
-msgctxt "@label"
-msgid "An administrator or another program disconnected this session."
-msgstr "Administrator ili drugi program prekinuo je ovu sesiju."
-
-#: rdp/rdpview.cpp:723
-#, kde-format
-msgctxt "@label"
-msgid "An administrator signed this session out."
-msgstr "Administrator je odjavio ovu sesiju."
-
-#: rdp/rdpview.cpp:727
-#, kde-format
-msgctxt "@label"
-msgid "The session was disconnected from the remote computer."
-msgstr "Sesija je prekinuta sa udaljenog računara."
-
-#: rdp/rdpview.cpp:735
-#, kde-format
-msgctxt "@label"
-msgid "Disconnected because someone else connected to this session."
-msgstr "Veza je prekinuta jer se neko drugi povezao na ovu sesiju."
-
-#: rdp/rdpview.cpp:736
-#, kde-format
-msgctxt "@info"
-msgid "Reconnect to take the session back. This disconnects the other user."
-msgstr ""
-"Ponovo se povežite da biste vratili sesiju. Time ćete prekinuti vezu drugog "
-"korisnika."
-
-#: rdp/rdpview.cpp:741
-#, kde-format
-msgctxt "@label"
-msgid "The session was closed after being idle for too long."
-msgstr "Sesija je zatvorena posle predugog mirovanja."
-
-#: rdp/rdpview.cpp:742
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Reconnect to continue. The idle time limit is set by the administrator of "
-"the server."
-msgstr ""
-"Ponovo se povežite da biste nastavili. Ograničenje vremena mirovanja "
-"postavlja administrator servera."
-
-#: rdp/rdpview.cpp:757
+#: rdp/rdpview.cpp:670
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "Udaljeni računar je javio problem pri prijavljivanju."
 
-#: rdp/rdpview.cpp:758
+#: rdp/rdpview.cpp:671
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3438,7 +3280,7 @@ msgstr ""
 "Proverite da li ovaj korisnik sme da se prijavi na udaljeni računar i da "
 "sesija nije zauzeta."
 
-#: rdp/rdpview.cpp:1326
+#: rdp/rdpview.cpp:1258
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3630,6 +3472,264 @@ msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
 msgstr "izvor"
 
+#: sessionactions.cpp:95
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The text has %1 line. Typing it presses Enter after each line, which can run "
+"commands."
+msgid_plural ""
+"The text has %1 lines. Typing it presses Enter after each line, which can "
+"run commands."
+msgstr[0] ""
+"Tekst ima %1 red. Pri ukucavanju se posle svakog reda pritiska Enter, što "
+"može pokrenuti naredbe."
+msgstr[1] ""
+"Tekst ima %1 reda. Pri ukucavanju se posle svakog reda pritiska Enter, što "
+"može pokrenuti naredbe."
+msgstr[2] ""
+"Tekst ima %1 redova. Pri ukucavanju se posle svakog reda pritiska Enter, što "
+"može pokrenuti naredbe."
+msgstr[3] ""
+"Tekst ima jedan red. Pri ukucavanju se posle svakog reda pritiska Enter, što "
+"može pokrenuti naredbe."
+
+#: sessionactions.cpp:103
+#, kde-format
+msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
+msgid "Typing %1 character takes %2."
+msgid_plural "Typing %1 characters takes %2."
+msgstr[0] "Kucanje %1 znaka traje %2."
+msgstr[1] "Kucanje %1 znaka traje %2."
+msgstr[2] "Kucanje %1 znakova traje %2."
+msgstr[3] "Kucanje jednog znaka traje %2."
+
+#: sessionactions.cpp:115
+#, kde-format
+msgid "Copy Screenshot to Clipboard"
+msgstr "Kopiraj snimak ekrana u klipbord"
+
+#: sessionactions.cpp:116
+#, kde-format
+msgid "Screenshot"
+msgstr "Snimak ekrana"
+
+#: sessionactions.cpp:120
+#, kde-format
+msgid "View Only"
+msgstr "Samo pregled"
+
+#: sessionactions.cpp:121
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Watch the remote desktop without sending it keyboard or mouse input"
+msgstr "Gledaj udaljenu površ bez slanja unosa sa tastature ili miša"
+
+#: sessionactions.cpp:124
+#, kde-format
+msgid "Clipboard Sharing"
+msgstr "Deljenje klipborda"
+
+# skip-rule: t-desktop
+#: sessionactions.cpp:125
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Share the clipboard between this computer and the remote desktop"
+msgstr "Deli klipbord između ovog računara i udaljene površi"
+
+# skip-rule: t-cursor
+#: sessionactions.cpp:128
+#, kde-format
+msgid "Show Local Cursor"
+msgstr "Prikaži lokalni pokazivač"
+
+# skip-rule: t-cursor
+#: sessionactions.cpp:129
+#, kde-format
+msgid "Local Cursor"
+msgstr "Lokalni pokazivač"
+
+#: sessionactions.cpp:143
+#, kde-format
+msgid "Fit to Window"
+msgstr "Uklopi u prozor"
+
+#: sessionactions.cpp:144
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Scale the remote desktop to fit the window"
+msgstr "Skaliraj udaljenu površ da stane u prozor"
+
+#: sessionactions.cpp:148
+#, fuzzy, kde-format
+#| msgid "Fit to Window"
+msgid "Fit to Width"
+msgstr "Uklopi u prozor"
+
+#: sessionactions.cpp:149
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Scale the remote desktop to fit the window"
+msgctxt "@info:tooltip"
+msgid "Zoom the remote desktop to fit the width of the window"
+msgstr "Skaliraj udaljenu površ da stane u prozor"
+
+#: sessionactions.cpp:154
+#, fuzzy, kde-format
+#| msgid "Height"
+msgid "Fit to Height"
+msgstr "Visina"
+
+#: sessionactions.cpp:155
+#, fuzzy, kde-format
+#| msgctxt "@info:tooltip"
+#| msgid "Scale the remote desktop to fit the window"
+msgctxt "@info:tooltip"
+msgid "Zoom the remote desktop to fit the height of the window"
+msgstr "Skaliraj udaljenu površ da stane u prozor"
+
+#: sessionactions.cpp:161
+#, kde-format
+msgid "Zoom In"
+msgstr "Uveličaj"
+
+#: sessionactions.cpp:166
+#, kde-format
+msgid "Zoom Out"
+msgstr "Umanji"
+
+#: sessionactions.cpp:171
+#, kde-format
+msgid "Actual Size"
+msgstr "Stvarna veličina"
+
+#: sessionactions.cpp:182
+#, kde-format
+msgid "Zoom"
+msgstr "Uveličanje"
+
+#: sessionactions.cpp:202
+#, kde-format
+msgid "Send Key Combination"
+msgstr "Pošalji kombinaciju tastera"
+
+#: sessionactions.cpp:203
+#, kde-format
+msgctxt "@action:button Send a key combination to the remote desktop"
+msgid "Send Keys"
+msgstr "Pošalji tastere"
+
+#: sessionactions.cpp:215
+#, kde-format
+msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
+msgid "Send %1"
+msgstr "Pošalji %1"
+
+#: sessionactions.cpp:224 sessionactions.cpp:324
+#, kde-format
+msgid "Type Clipboard Text"
+msgstr "Ukucaj tekst iz klipborda"
+
+#: sessionactions.cpp:235
+#, kde-format
+msgid "Virtual Terminal"
+msgstr "Virtuelni terminal"
+
+#: sessionactions.cpp:298 zoomslideraction.cpp:43
+#, kde-format
+msgctxt "@action:button zoom level, %1 is a percentage"
+msgid "%1%"
+msgstr "%1%"
+
+#: sessionactions.cpp:301
+#, kde-format
+msgctxt "@action:button zoom level"
+msgid "Fit"
+msgstr "Uklopljeno"
+
+#: sessionactions.cpp:304
+#, fuzzy, kde-format
+#| msgid "Width"
+msgctxt "@action:button zoom level"
+msgid "Fit Width"
+msgstr "Širina"
+
+#: sessionactions.cpp:307
+#, fuzzy, kde-format
+#| msgid "Height"
+msgctxt "@action:button zoom level"
+msgid "Fit Height"
+msgstr "Visina"
+
+#: sessionactions.cpp:311
+#, kde-format
+msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
+msgid "Zoom: %1"
+msgstr "Uveličanje: %1"
+
+#: sessionactions.cpp:320
+#, kde-format
+msgctxt "@action"
+msgid "Stop Typing"
+msgstr "Zaustavi kucanje"
+
+#: sessionactions.cpp:322
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Stop typing the clipboard text"
+msgstr "Zaustavi kucanje teksta iz klipborda"
+
+#: sessionactions.cpp:327
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"Type the text on the clipboard, for login screens and other places where "
+"pasting does not work"
+msgstr ""
+"Ukucaj tekst iz klipborda, na prijavnim ekranima i drugim mestima gde "
+"nalepljivanje ne radi"
+
+#: sessionactions.cpp:344
+#, kde-format
+msgctxt "@info"
+msgid "Screenshot copied to the clipboard."
+msgstr "Snimak ekrana je kopiran u klipbord."
+
+#: sessionactions.cpp:411
+#, kde-format
+msgctxt "@info"
+msgid "The clipboard contains no text."
+msgstr "Klipbord ne sadrži tekst."
+
+#: sessionactions.cpp:433
+#, kde-format
+msgctxt "@title:window"
+msgid "Type Clipboard Text"
+msgstr "Ukucavanje teksta iz klipborda"
+
+#: sessionactions.cpp:434
+#, kde-format
+msgctxt "@action:button"
+msgid "Type Text"
+msgstr "Ukucaj tekst"
+
+#: sessionactions.cpp:443
+#, kde-format
+msgctxt "@info"
+msgid ""
+"%1 character could not be typed, because the remote desktop has no key for "
+"it."
+msgid_plural ""
+"%1 characters could not be typed, because the remote desktop has no key for "
+"them."
+msgstr[0] "Ne mogu da ukucam %1 znak, jer udaljena površ nema taster za njega."
+msgstr[1] ""
+"Ne mogu da ukucam %1 znaka, jer udaljena površ nema tastere za njih."
+msgstr[2] ""
+"Ne mogu da ukucam %1 znakova, jer udaljena površ nema tastere za njih."
+msgstr[3] ""
+"Ne mogu da ukucam jedan znak, jer udaljena površ nema taster za njega."
+
 #. i18n: ectx: property (toolTip), widget (QRadioButton, dynamicResolutionRadio)
 #: spice/spicepreferences.ui:67
 #, kde-format
@@ -3637,63 +3737,54 @@ msgid ""
 "Keep the remote desktop the size of the window. The guest must run spice-"
 "vdagent."
 msgstr ""
+"Održavaj udaljenu površ u veličini prozora. Gost mora da ima pokrenut spice-"
+"vdagent."
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: spice/spicepreferences.ui:107
-#, fuzzy, kde-format
-#| msgid ""
-#| "The resolution requested from the remote desktop. The guest must have "
-#| "spice-vdagent running for dynamic resize to work."
+#, kde-format
 msgid ""
 "The fixed resolution requested from the remote desktop. The guest must run "
 "spice-vdagent to change its resolution."
 msgstr ""
-"Rezolucija koja se traži od udaljene površi. Da bi dinamička promena "
-"veličine radila, gost mora da ima pokrenut spice-vdagent."
+"Fiksna rezolucija koja se traži od udaljene površi. Da bi promenio "
+"rezoluciju, gost mora da ima pokrenut spice-vdagent."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:254
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "&Play on this computer"
-msgstr "na ovom računaru"
+msgstr "Puštaj na ovom &računaru"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:257
-#, fuzzy, kde-format
-#| msgid "Play audio from the remote host on this machine."
+#, kde-format
 msgid "Play audio from the remote desktop on this computer."
-msgstr "Puštaj zvuk sa udaljenog domaćina na ovoj mašini."
+msgstr "Puštaj zvuk sa udaljene površi na ovom računaru."
 
 #. i18n: ectx: property (text), widget (QLabel, microphoneLabel)
 #: spice/spicepreferences.ui:267
 #, kde-format
 msgid "Microphone:"
-msgstr ""
+msgstr "Mikrofon:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:277
 #, kde-format
 msgid "&Use this computer's microphone"
-msgstr ""
+msgstr "&Koristi mikrofon ovog računara"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:280
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a shortcut"
-#| msgid ""
-#| "Keys go to the remote desktop. Press %1 to use them on this computer."
+#, kde-format
 msgid "Let the remote desktop record from this computer's microphone."
-msgstr ""
-"Tasteri idu udaljenoj površi. Pritisnite %1 da biste ih koristili na ovom "
-"računaru."
+msgstr "Dozvoli udaljenoj površi da snima preko mikrofona ovog računara."
 
 #. i18n: ectx: property (text), widget (QLabel, imageCompressionLabel)
 #: spice/spicepreferences.ui:294
-#, fuzzy, kde-format
-#| msgid "Session:"
+#, kde-format
 msgid "Image &compression:"
-msgstr "Sesija:"
+msgstr "&Kompresija slika:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:313
@@ -3704,68 +3795,72 @@ msgid ""
 "least bandwidth; LZ4 and Off need the least processing time, for fast local "
 "networks. The server may not support every method."
 msgstr ""
+"Kompresija koju server treba prvenstveno da koristi za slike. Automatski "
+"režimi koriste QUIC za fotografije, a GLZ ili LZ za ostalo. GLZ traži "
+"najmanji protok; LZ4 i „isključena“ traže najmanje vremena obrade, za brze "
+"lokalne mreže. Server možda ne podržava svaki metod."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:317
 #, kde-format
 msgid "Server Default"
-msgstr ""
+msgstr "serverski podrazumevana"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:322
 #, kde-format
 msgid "Off"
-msgstr ""
+msgstr "isključena"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:327
 #, kde-format
 msgid "Automatic (GLZ)"
-msgstr ""
+msgstr "automatska (GLZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:332
 #, kde-format
 msgid "Automatic (LZ)"
-msgstr ""
+msgstr "automatska (LZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:337
 #, kde-format
 msgid "QUIC"
-msgstr ""
+msgstr "QUIC"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:342
 #, kde-format
 msgid "GLZ"
-msgstr ""
+msgstr "GLZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:347
 #, kde-format
 msgid "LZ"
-msgstr ""
+msgstr "LZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:352
 #, kde-format
 msgid "LZ4"
-msgstr ""
+msgstr "LZ4"
 
-#: spice/spiceview.cpp:95
+#: spice/spiceview.cpp:103
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
 msgstr "Za ovu vezu potreban je njen fajl veze."
 
-#: spice/spiceview.cpp:96
+#: spice/spiceview.cpp:104
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
 msgstr "Otvorite novi .vv fajl za ovu virtuelnu mašinu."
 
-#: spice/spiceview.cpp:999
+#: spice/spiceview.cpp:1007
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3775,18 +3870,18 @@ msgstr ""
 "Server je odbio lozinku iz fajla veze, koja je možda istekla. Otvorite novi "
 "fajl ili unesite lozinku."
 
-#: spice/spiceview.cpp:1001
+#: spice/spiceview.cpp:1009
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
 msgstr "Za povezivanje sa <b>%1</b> potrebna je autentifikacija."
 
-#: spice/spiceview.cpp:1076
+#: spice/spiceview.cpp:1084
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
 msgstr "TLS rukovanje nije uspelo."
 
-#: spice/spiceview.cpp:1077
+#: spice/spiceview.cpp:1085
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3796,13 +3891,13 @@ msgstr ""
 "Proverite da li server prihvata TLS samo na zasebnom portu i da li je njegov "
 "sertifikat pouzdan."
 
-#: spice/spiceview.cpp:1080
+#: spice/spiceview.cpp:1088
 #, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
 msgstr "Server je odbio SPICE vezu."
 
-#: spice/spiceview.cpp:1081
+#: spice/spiceview.cpp:1089
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3812,7 +3907,7 @@ msgstr ""
 "Proverite da li ovaj port pripada SPICE serveru sa saglasnom verzijom "
 "protokola."
 
-#: spice/spiceview.cpp:1091
+#: spice/spiceview.cpp:1099
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3838,76 +3933,75 @@ msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "Upotrebiti proksi iz fajla?"
 
-#. i18n: ectx: property (text), widget (QLabel, scalingLabel)
-#: vnc/vncpreferences.ui:39
-#, kde-format
-msgid "Scaling:"
-msgstr ""
-
 #. i18n: ectx: property (text), widget (QRadioButton, originalSizeRadio)
 #: vnc/vncpreferences.ui:49
 #, kde-format
 msgid "&Original size (no scaling)"
-msgstr ""
+msgstr "Izvo&rna veličina (bez skaliranja)"
 
 #. i18n: ectx: property (text), widget (QRadioButton, scaleToWindowRadio)
 #: vnc/vncpreferences.ui:59
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "&Scale to fit window"
-msgstr "Skaliraj udaljenu površ da stane u prozor"
+msgstr "&Skaliranje prema prozoru"
+
+#. i18n: ectx: property (toolTip), widget (QRadioButton, kcfg_VncResizeDesktop)
+#: vnc/vncpreferences.ui:69
+#, kde-format
+msgid ""
+"Keep the remote desktop the size of the window, for everyone who uses it. If "
+"the server does not allow this, the image is scaled to fit the window, but "
+"not in full screen mode."
+msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:91
+#: vnc/vncpreferences.ui:101
 #, kde-format
 msgid ""
 "Color depth requested from the VNC server. Automatic uses 24-bit color for "
 "High, Medium, and Custom quality, and 8-bit color for Low quality."
 msgstr ""
+"Dubina boja koja se traži od VNC servera. Automatska koristi 24‑bitne boje "
+"za visok, srednji i poseban kvalitet, a 8‑bitne boje za nizak kvalitet."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:95
+#: vnc/vncpreferences.ui:105
 #, kde-format
 msgid "Automatic (Match Quality)"
-msgstr ""
+msgstr "automatska (prema kvalitetu)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:100
-#, fuzzy, kde-format
-#| msgid "True Color (24 Bit)"
+#: vnc/vncpreferences.ui:110
+#, kde-format
 msgid "True Color (24-bit)"
 msgstr "pun kolor (24‑bitno)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:105
-#, fuzzy, kde-format
-#| msgid "High Color (16 Bit)"
+#: vnc/vncpreferences.ui:115
+#, kde-format
 msgid "High Color (16-bit)"
 msgstr "visoka (16‑bitno)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
-#: vnc/vncpreferences.ui:110
-#, fuzzy, kde-format
-#| msgid "Low Color (8 Bit)"
+#: vnc/vncpreferences.ui:120
+#, kde-format
 msgid "Low Color (8-bit, 256 colors)"
-msgstr "niska (8‑bitno)"
+msgstr "niska (8‑bitno, 256 boja)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, inputTab)
-#: vnc/vncpreferences.ui:119
+#: vnc/vncpreferences.ui:129
 #, kde-format
 msgid "Input"
-msgstr ""
+msgstr "Ulaz"
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
-#: vnc/vncpreferences.ui:125
-#, fuzzy, kde-format
-#| msgid "Scroll &multiplier:"
+#: vnc/vncpreferences.ui:135
+#, kde-format
 msgid "Scroll m&ultiplier:"
 msgstr "&Množilac klizanja:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:138
+#: vnc/vncpreferences.ui:148
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
@@ -3916,7 +4010,7 @@ msgstr ""
 "miša."
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
-#: vnc/vncpreferences.ui:141
+#: vnc/vncpreferences.ui:151
 #, kde-format
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel "
@@ -3928,134 +4022,132 @@ msgstr ""
 "na MacOS‑u."
 
 #. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
-#: vnc/vncpreferences.ui:160
-#, fuzzy, kde-format
-#| msgid "Clipboard Sharing"
+#: vnc/vncpreferences.ui:170
+#, kde-format
 msgid "Clipboard:"
-msgstr "Deljenje klipborda"
+msgstr "Klipbord:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
-#: vnc/vncpreferences.ui:173
-#, fuzzy, kde-format
-#| msgid ""
-#| "Don't copy passwords from supported password managers to remote hosts"
+#: vnc/vncpreferences.ui:183
+#, kde-format
 msgid "&Block passwords from password managers"
-msgstr "Ne kopiraj lozinke iz podržanih menadžera lozinki na udaljene domaćine"
+msgstr "&Blokiraj lozinke iz menadžera lozinki"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
-#: vnc/vncpreferences.ui:176
-#, fuzzy, kde-format
-#| msgid ""
-#| "Supported password managers (like KeePassXC) mark copied passwords with "
-#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-#| "filtering."
+#: vnc/vncpreferences.ui:186
+#, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with the "
 "MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
 "them to the remote clipboard."
 msgstr ""
 "Podržani menadžeri lozinki (poput KeePassXC) označavaju kopirane lozinke "
-"dodatnim MIME tipom „x-kde-passwordManagerHint“, koji se koristi za "
-"filtriranje."
+"MIME tipom „x-kde-passwordManagerHint“, po kome ih KRDC ne šalje u udaljeni "
+"klipbord."
 
 #. i18n: ectx: property (text), widget (QLabel, qualityLabel)
-#: vnc/vncpreferences.ui:190
+#: vnc/vncpreferences.ui:200
 #, kde-format
 msgid "&Quality:"
-msgstr ""
+msgstr "&Kvalitet:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:215 vnc/vncpreferences.ui:218
+#: vnc/vncpreferences.ui:225 vnc/vncpreferences.ui:228
 #, kde-format
 msgid ""
 "Select a preset for compression and JPEG settings, or adjust the individual "
 "controls below for a custom configuration."
 msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:225
-#, kde-format
-msgid "High (Lossless)"
-msgstr ""
-
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
-#: vnc/vncpreferences.ui:230
-#, kde-format
-msgid "Medium (Balanced)"
-msgstr ""
+"Izaberite pretpodešavanje za kompresiju i JPEG postavke, ili podesite "
+"pojedinačne kontrole ispod za posebnu postavu."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:235
-#, fuzzy, kde-format
-#| msgid "New Connection"
+#, kde-format
+msgid "High (Lossless)"
+msgstr "visok (bez gubitaka)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:240
+#, kde-format
+msgid "Medium (Balanced)"
+msgstr "srednji (uravnotežen)"
+
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
+#: vnc/vncpreferences.ui:245
+#, kde-format
 msgid "Low (Slow Connection)"
-msgstr "Nova veza"
+msgstr "nizak (spora veza)"
 
 #. i18n: ectx: property (text), widget (QLabel, compressionLabel)
-#: vnc/vncpreferences.ui:248
-#, fuzzy, kde-format
-#| msgid "Session:"
+#: vnc/vncpreferences.ui:258
+#, kde-format
 msgid "Com&pression:"
-msgstr "Sesija:"
+msgstr "Kompre&sija:"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
-#: vnc/vncpreferences.ui:276
+#: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
 msgstr ""
+"Nivo kompresije za ažuriranja slike (0 = najbrže, 9 = najmanji protok)."
 
 #. i18n: ectx: property (text), widget (QLabel, jpegLabel)
-#: vnc/vncpreferences.ui:317
+#: vnc/vncpreferences.ui:327
 #, kde-format
 msgid "JPEG:"
-msgstr ""
+msgstr "JPEG:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
-#: vnc/vncpreferences.ui:330
+#: vnc/vncpreferences.ui:340
 #, kde-format
 msgid "&Allow JPEG compression"
-msgstr ""
+msgstr "&Dozvoli JPEG kompresiju"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
-#: vnc/vncpreferences.ui:333
+#: vnc/vncpreferences.ui:343
 #, kde-format
 msgid ""
 "Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
 "connections."
 msgstr ""
+"Koristi JPEG kodiranje sa gubicima radi manjeg protoka na 16‑bitnim i "
+"24‑bitnim vezama."
 
 #. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
-#: vnc/vncpreferences.ui:343
+#: vnc/vncpreferences.ui:353
 #, kde-format
 msgid "&JPEG quality:"
-msgstr ""
+msgstr "JPEG kva&litet:"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
-#: vnc/vncpreferences.ui:371
+#: vnc/vncpreferences.ui:381
 #, kde-format
 msgid ""
 "JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
 "highest quality)."
 msgstr ""
+"Kvalitet JPEG slike kada je JPEG kompresija uključena (0 = najniži kvalitet, "
+"9 = najviši kvalitet)."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:366
 #, kde-format
 msgid "Access to the system requires a password."
 msgstr "Pristup sistemu zahteva lozinku."
 
-#: vnc/vncview.cpp:319
+#: vnc/vncview.cpp:366
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Autentifikacija nije uspela. Pokušajte ponovo."
 
-#: vnc/vncview.cpp:383
+#: vnc/vncview.cpp:430
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "VNC autentifikacija nije uspela zbog previše ponovljenih pokušaja."
 
-#: vnc/vncview.cpp:386
+#: vnc/vncview.cpp:433
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -4065,198 +4157,37 @@ msgstr ""
 "Sačekajte nekoliko minuta. Server neko vreme blokira prijave posle više "
 "neuspelih pokušaja."
 
-#: vnc/vncview.cpp:387
+#: vnc/vncview.cpp:434
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Zatim se ponovo povežite i pažljivo unesite lozinku."
 
-#: vnc/vncview.cpp:393
+#: vnc/vncview.cpp:440
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Server zahteva metod autentifikacije koji KRDC ne podržava."
 
-#: vnc/vncview.cpp:395
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Configure the VNC server to use standard VNC password authentication, or "
-#| "connect through an SSH tunnel."
+#: vnc/vncview.cpp:442
+#, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
+msgstr "Podesite VNC server da koristi VNC autentifikaciju lozinkom."
+
+#: zoomslideraction.cpp:175
+#, fuzzy, kde-format
+#| msgid "Zoom"
+msgctxt "@label:slider"
+msgid "Zoom"
+msgstr "Uveličanje"
+
+#: zoomslideraction.cpp:221
+#, kde-format
+msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
+msgid "Drag to zoom between %1 and %2"
 msgstr ""
-"Podesite VNC server da koristi standardnu VNC autentifikaciju lozinkom, ili "
-"se povežite kroz SSH tunel."
 
-#~ msgctxt "@info diagnostic timeline"
-#~ msgid "Connection dropped, reconnecting: %1"
-#~ msgstr "Veza je pala, ponovo se povezujem: %1"
-
-#~ msgctxt "@info diagnostic timeline"
-#~ msgid "Reconnected"
-#~ msgstr "Ponovo povezan"
-
-#~ msgctxt "@info"
-#~ msgid "KRDC keeps trying until the connection is back."
-#~ msgstr "KRDC pokušava sve dok se veza ne vrati."
-
-#~ msgctxt "@title"
-#~ msgid "Connection to %1 interrupted"
-#~ msgstr "Veza sa %1 je prekinuta"
-
-#~ msgctxt "@action:button"
-#~ msgid "&Disconnect"
-#~ msgstr "&Prekini vezu"
-
-#~ msgid "Connect to a Windows Remote Desktop (RDP)"
-#~ msgstr "Poveži se na udaljenu windows površ (RDP)"
-
-#~ msgid "New RDP Connection…"
-#~ msgstr "Nova RDP veza…"
-
-#~ msgid ""
-#~ "<html>Enter the address here. Port is optional.<br /><i>Example: "
-#~ "rdpserver:3389 (host:port)</i></html>"
-#~ msgstr ""
-#~ "<html>Unesite adresu ovde. Port nije obavezan.<br /><i>Na primer: "
-#~ "<tt>rdpserver:3389</tt> (domaćin:port)</i></html>"
-
-#~ msgid "New SPICE Connection…"
-#~ msgstr "Nova SPICE veza…"
-
-#~ msgid "Connect to a SPICE Remote Desktop"
-#~ msgstr "Poveži se na SPICE udaljenu površ"
-
-#~ msgid ""
-#~ "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></"
-#~ "html>"
-#~ msgstr ""
-#~ "<html>Unesite adresu ovde.<br /><i>Na primer: spice://myhost:5900</i></"
-#~ "html>"
-
-#~ msgid "New VNC Connection…"
-#~ msgstr "Nova VNC veza…"
-
-#~ msgid "Connect to a VNC Remote Desktop"
-#~ msgstr "Poveži se na VNC udaljenu površ"
-
-#~ msgid ""
-#~ "<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
-#~ "screen)</i></html>"
-#~ msgstr ""
-#~ "<html>Unesite adresu ovde.<br /><i>Primer: <tt>vncserver:1</tt> (domaćin:"
-#~ "port/ekran)</i></html>"
-
-#~ msgid ""
-#~ "Here you can specify the resolution of the remote desktop. This "
-#~ "resolution determines the size of the desktop that will be presented to "
-#~ "you."
-#~ msgstr ""
-#~ "Ovde možete navesti rezoluciju udaljene površi. Ona određuje veličinu "
-#~ "površi koja će vam biti predstavljena."
-
-#~ msgid "Small (1280x720)"
-#~ msgstr "mala (1280×720)"
-
-#~ msgid "Medium (1600x900)"
-#~ msgstr "srednja (1600×900)"
-
-#~ msgid "Large (1920x1080)"
-#~ msgstr "velika (1920×1080)"
-
-#~ msgid "Custom Resolution (…)"
-#~ msgstr "posebna rezolucija (…)"
-
-#~ msgid ""
-#~ "This is the width of the remote desktop. You can only change this value "
-#~ "manually if you select Custom as desktop resolution above."
-#~ msgstr ""
-#~ "Ovo je širina udaljene površi. Vrednost možete ručno postaviti samo ako "
-#~ "gore odaberete posebnu rezoluciju."
-
-#~ msgid ""
-#~ "This is the height of the remote desktop. You can only change this value "
-#~ "manually if you select Custom as desktop resolution above."
-#~ msgstr ""
-#~ "Ovo je visina udaljene površi. Vrednost možete ručno postaviti samo ako "
-#~ "gore odaberete posebnu rezoluciju."
-
-#~ msgid "Scale window contents to match resolution"
-#~ msgstr "Skaliraj sadržaj prozora prema rezoluciji"
-
-#~ msgid "Enable &audio playback"
-#~ msgstr "Uključi puštanje &zvuka"
-
-#~ msgid "Network"
-#~ msgstr "Mreža"
-
-#, fuzzy
-#~| msgid "Custom Resolution (…)"
-#~ msgid "Custom Size (…)"
-#~ msgstr "posebna rezolucija (…)"
-
-#, fuzzy
-#~| msgid ""
-#~| "Custom desktop width. Only editable when Custom Resolution is selected "
-#~| "above."
-#~ msgid "Target scaled width in pixels when Custom Size is selected above."
-#~ msgstr ""
-#~ "Posebna širina površi. Može da se menja samo kada je gore izabrana "
-#~ "posebna rezolucija."
-
-#, fuzzy
-#~| msgid ""
-#~| "Custom desktop height. Only editable when Custom Resolution is selected "
-#~| "above."
-#~ msgid "Target scaled height in pixels when Custom Size is selected above."
-#~ msgstr ""
-#~ "Posebna visina površi. Može da se menja samo kada je gore izabrana "
-#~ "posebna rezolucija."
-
-#~ msgid "Scale to Size:"
-#~ msgstr "Uklopi na veličinu:"
-
-#~ msgid "Minimal (640x480)"
-#~ msgstr "najmanja (640×480)"
-
-#~ msgid "Small (800x600)"
-#~ msgstr "mala (800×600)"
-
-#~ msgid "Normal (1024x768)"
-#~ msgstr "normalna (1024×768)"
-
-#~ msgid "Large (1280x1024)"
-#~ msgstr "velika (1280×1024)"
-
-#~ msgid "Very Large (1600x1200)"
-#~ msgstr "veoma velika (1600×1200)"
-
-#~ msgid "Connection &type:"
-#~ msgstr "&Tip veze:"
-
-#~ msgid ""
-#~ "Use this to specify the performance of your connection. Note that you "
-#~ "should select the speed of the weakest link - even if you have a high "
-#~ "speed connection, it will not help you if the remote computer uses a slow "
-#~ "modem. Choosing a level of quality that is too high on a slow link will "
-#~ "cause slower response times. Choosing a lower quality will increase "
-#~ "latencies in high speed connections and results in lower image quality, "
-#~ "especially in 'Low Quality' mode."
-#~ msgstr ""
-#~ "Koristite ovo da biste naveli performanse veze. Trebalo bi da izaberete "
-#~ "brzinu najslabije karike — čak i ako imate visokobrzinsku vezu, neće vam "
-#~ "biti od pomoći ako udaljeni računar koristi spori modem. Odabir "
-#~ "previsokog nivoa kvaliteta za sporu vezu izazvaće sporija vremena odziva. "
-#~ "Odabir nižeg kvaliteta povećaće kašnjenje u visokobrzinskim vezama i "
-#~ "rezultovaće sniženim kvalitetom slike, posebno u režimu niskog kvaliteta."
-
-#~ msgid "High Quality (LAN, direct connection)"
-#~ msgstr "visok kvalitet (LAN, direktna veza)"
-
-#~ msgid "Medium Quality (DSL, Cable, fast Internet)"
-#~ msgstr "srednji kvalitet (DSL, kabl, brzi internet)"
-
-#~ msgid "Low Quality (Modem, ISDN, slow Internet)"
-#~ msgstr "nizak kvalitet (modem, ISDN, spori internet)"
+#~ msgid "Scaling:"
+#~ msgstr "Skaliranje:"
