@@ -405,6 +405,7 @@ int main(int argc, char *argv[])
         qputenv(variable, QFile::encodeName(home.path()));
     }
     qputenv("DBUS_SESSION_BUS_ADDRESS", "disabled:");
+    qputenv("KRB5_CONFIG", "/dev/null"); // The gateway login would look for the default realm's server
     qputenv("no_proxy", "*");
     qputenv("QT_QPA_PLATFORM", "offscreen");
 
