@@ -132,10 +132,9 @@ void VncClientThread::cursorShapeHandlerStatic(rfbClient *cl, int xhot, int yhot
         qCWarning(KRDC) << "Unsupported bpp value for cursor shape:" << bpp;
         return;
     }
-    const QImage cursorImg(cl->rcSource, width, height, bpp * width, QImage::Format_RGB32);
 
     // Build an owning ARGB32 image so QPixmap/QCursor are constructed only on the GUI thread.
-    QImage argb = cursorImg.convertToFormat(QImage::Format_ARGB32);
+    QImage argb = QImage(cl->rcSource, width, height, QImage::Format_RGB32).convertToFormat(QImage::Format_ARGB32);
     for (int y = 0; y < height; ++y) {
         QRgb *line = reinterpret_cast<QRgb *>(argb.scanLine(y));
         const uint8_t *maskLine = cl->rcMask + static_cast<std::size_t>(y) * width;
@@ -1163,16 +1162,9 @@ bool ServerDrawsCursorEvent::fire(rfbClient *cl) const
     }
 
     // TigerVNC disconnects if the pixel format, which SetFormatAndEncodings() repeats, comes before the end of cursor shapes
-    struct {
-        rfbSetEncodingsMsg header;
-        uint32_t encoding = qToBigEndian<uint32_t>(rfbEncodingRaw);
-    } rawOnly{};
-    static_assert(sizeof(rawOnly) == sz_rfbSetEncodingsMsg + sizeof(uint32_t));
-    rawOnly.header.type = rfbSetEncodings;
-    rawOnly.header.nEncodings = qToBigEndian<uint16_t>(1);
+    static constexpr char rawOnly[] = {rfbSetEncodings, 0, 0, 1, 0, 0, 0, rfbEncodingRaw}; // padding, count and encoding
     // The full update makes TigerVNC keep track of the cursor it draws, or it never erases the first one
-    return WriteToRFBServer(cl, reinterpret_cast<const char *>(&rawOnly), sizeof(rawOnly)) && SetFormatAndEncodings(cl)
-        && SendFramebufferUpdateRequest(cl, 0, 0, cl->width, cl->height, FALSE);
+    return WriteToRFBServer(cl, rawOnly, sizeof(rawOnly)) && SetFormatAndEncodings(cl) && SendFramebufferUpdateRequest(cl, 0, 0, cl->width, cl->height, FALSE);
 }
 
 bool UpdateQualityEvent::fire(rfbClient *cl) const

@@ -16,6 +16,7 @@
 #include <KPluginMetaData>
 
 #include <QApplication>
+#include <QBitmap>
 #include <QClipboard>
 #include <QFile>
 #include <QFocusEvent>
@@ -293,7 +294,7 @@ bool VncTest::waitForCursor(Qt::CursorShape shape)
     return QTest::qWaitFor(
         [this, shape] {
             sendMouseMove(m_view.get(), QPointF(10, 10));
-            return m_view->cursor().shape() == shape;
+            return m_server->encodingState().cursorShapes == (shape == Qt::BitmapCursor) && m_view->cursor().shape() == shape;
         },
         Timeout);
 }
@@ -590,26 +591,20 @@ void VncTest::viewOnlyKeepsCursorVisible()
 void VncTest::remoteCursor()
 {
     QVERIFY(connectView());
-    const auto cursorIs = [this](Qt::CursorShape shape) {
-        const auto served = [this, shape] {
-            return m_server->encodingState().cursorShapes == (shape == Qt::BitmapCursor);
-        };
-        return QTest::qWaitFor(served, Timeout) && waitForCursor(shape);
-    };
 
     // QEMU never draws the cursor itself, so the local one takes the shape it sends
-    QVERIFY(cursorIs(Qt::BitmapCursor));
+    QVERIFY(waitForCursor(Qt::BitmapCursor));
 
     // The server draws its cursor next to the local one
     m_view->showLocalCursor(RemoteView::CursorOn);
-    QVERIFY(cursorIs(Qt::ArrowCursor));
+    QVERIFY(waitForCursor(Qt::ArrowCursor));
     m_view->showLocalCursor(RemoteView::CursorOff);
-    QVERIFY(cursorIs(Qt::BitmapCursor));
+    QVERIFY(waitForCursor(Qt::BitmapCursor));
 
     m_view->connection()->setViewOnly(true);
-    QVERIFY(cursorIs(Qt::ArrowCursor));
+    QVERIFY(waitForCursor(Qt::ArrowCursor));
     m_view->connection()->setViewOnly(false);
-    QVERIFY(cursorIs(Qt::BitmapCursor));
+    QVERIFY(waitForCursor(Qt::BitmapCursor));
     QCOMPARE(m_server->connectionCount(), 1);
 }
 
@@ -631,16 +626,7 @@ void VncTest::cursorMovedAtServer()
     QVERIFY(connectView());
     // The framebuffer is black, and so is all but the cursor
     const auto paintedCursor = [this] {
-        const QImage image = m_view->grab().toImage();
-        QRect painted;
-        for (int y = 0; y < image.height(); ++y) {
-            for (int x = 0; x < image.width(); ++x) {
-                if (qGray(image.pixel(x, y)) > 0) {
-                    painted |= QRect(x, y, 1, 1);
-                }
-            }
-        }
-        return painted;
+        return QRegion(m_view->grab().createMaskFromColor(Qt::black)).boundingRect();
     };
 
     m_server->moveCursor(QPoint(50, 60));
