@@ -15,7 +15,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"POT-Creation-Date: 2026-12-24 02:53+0000\n"
 "PO-Revision-Date: 2026-12-20 07:46+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
@@ -42,7 +42,7 @@ msgstr ""
 "shaforostoff@kde.ru,azamat.hackimov@gmail.com,mornie@basealt.ru,translation-"
 "team@basealt.ru"
 
-#: bookmarkmanager.cpp:125
+#: bookmarkmanager.cpp:127
 #, kde-format
 msgid "History"
 msgstr "Журнал"
@@ -990,13 +990,13 @@ msgstr "Все параметры…"
 msgid "Sessions"
 msgstr "Сеансы"
 
-#: core/remoteview.cpp:710
+#: core/remoteview.cpp:713
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr "Проверка ключа хоста SSH"
 
-#: core/remoteview.cpp:715
+#: core/remoteview.cpp:718
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1008,7 +1008,7 @@ msgstr ""
 "\n"
 "Отпечаток: %3"
 
-#: core/remoteview.cpp:717
+#: core/remoteview.cpp:720
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1019,79 +1019,79 @@ msgstr ""
 "Сравните отпечаток с полученным от администратора сервера по надёжному "
 "каналу. Если они совпадают, сохраните ключ и продолжите подключение."
 
-#: core/remoteview.cpp:719
+#: core/remoteview.cpp:722
 #, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr "Доверять и подключиться"
 
-#: core/remoteview.cpp:755
+#: core/remoteview.cpp:758
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Введите пароль SSH."
 
-#: core/remoteview.cpp:776
+#: core/remoteview.cpp:779
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Не удалось настроить SSH-туннель на порту %1."
 
-#: core/remoteview.cpp:779
+#: core/remoteview.cpp:782
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "Сервер SSH недоступен"
 
-#: core/remoteview.cpp:780
+#: core/remoteview.cpp:783
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "Сервер SSH не принял подключение на порту %1."
 
-#: core/remoteview.cpp:782
+#: core/remoteview.cpp:785
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Убедитесь, что сервер SSH запущен и ожидает подключений на порту %1."
 
-#: core/remoteview.cpp:783
+#: core/remoteview.cpp:786
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "Проверьте имя хоста и доступность компьютера из этой сети."
 
-#: core/remoteview.cpp:784
+#: core/remoteview.cpp:787
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Убедитесь, что подключения SSH не блокируются брандмауэром."
 
-#: core/remoteview.cpp:788
+#: core/remoteview.cpp:791
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Не удалось войти по SSH"
 
-#: core/remoteview.cpp:789
+#: core/remoteview.cpp:792
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "Сервер SSH не принял учётные данные."
 
-#: core/remoteview.cpp:790
+#: core/remoteview.cpp:793
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "Сервер SSH не принял учётные данные пользователя «%1»."
 
-#: core/remoteview.cpp:792
+#: core/remoteview.cpp:795
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Проверьте имя пользователя SSH в параметрах хоста, а также пароль."
 
-#: core/remoteview.cpp:793
+#: core/remoteview.cpp:796
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1101,7 +1101,7 @@ msgstr ""
 "Если используется аутентификация по ключу, добавьте ключ в агент SSH "
 "командой ssh-add и убедитесь, что ключ разрешён на сервере."
 
-#: core/remoteview.cpp:794
+#: core/remoteview.cpp:797
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1110,14 +1110,14 @@ msgstr ""
 "Если сервер SSH не разрешает вход по паролю, настройте аутентификацию по "
 "ключу."
 
-#: core/remoteview.cpp:798
+#: core/remoteview.cpp:801
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "Не удалось открыть на этом компьютере свободный локальный порт для туннеля."
 
-#: core/remoteview.cpp:800
+#: core/remoteview.cpp:803
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1127,13 +1127,13 @@ msgstr ""
 "Закройте другие приложения, открывающие много сетевых подключений, и "
 "подключитесь снова."
 
-#: core/remoteview.cpp:805
+#: core/remoteview.cpp:808
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "Ошибка проверки ключа хоста SSH"
 
-#: core/remoteview.cpp:808
+#: core/remoteview.cpp:811
 #, kde-format
 msgctxt "@info"
 msgid ""

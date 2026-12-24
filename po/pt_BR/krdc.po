@@ -19,7 +19,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 03:11+0000\n"
+"POT-Creation-Date: 2026-12-24 02:53+0000\n"
 "PO-Revision-Date: 2026-12-20 09:46-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -44,7 +44,7 @@ msgstr ""
 "wsjunior@gmail.com, asergioz@bol.com.br, henriquemarks@gmail.com, "
 "alvarenga@kde.org, geraldosimiao@fedoraproject.org"
 
-#: bookmarkmanager.cpp:125
+#: bookmarkmanager.cpp:127
 #, kde-format
 msgid "History"
 msgstr "Histórico"
@@ -985,13 +985,13 @@ msgstr "Todas as configurações…"
 msgid "Sessions"
 msgstr "Sessões"
 
-#: core/remoteview.cpp:710
+#: core/remoteview.cpp:713
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr "Verificar chave de host SSH"
 
-#: core/remoteview.cpp:715
+#: core/remoteview.cpp:718
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1003,7 +1003,7 @@ msgstr ""
 "\n"
 "Impressão digital: %3"
 
-#: core/remoteview.cpp:717
+#: core/remoteview.cpp:720
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1015,36 +1015,36 @@ msgstr ""
 "servidor por meio de um canal confiável. Se forem idênticas, salve a chave e "
 "prossiga com a conexão."
 
-#: core/remoteview.cpp:719
+#: core/remoteview.cpp:722
 #, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr "Confiar e conectar"
 
-#: core/remoteview.cpp:755
+#: core/remoteview.cpp:758
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Indique a senha de SSH."
 
-#: core/remoteview.cpp:776
+#: core/remoteview.cpp:779
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Não foi possível estabelecer o túnel SSH na porta %1."
 
-#: core/remoteview.cpp:779
+#: core/remoteview.cpp:782
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "Servidor SSH inacessível"
 
-#: core/remoteview.cpp:780
+#: core/remoteview.cpp:783
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "O servidor SSH não aceitou uma conexão na porta %1."
 
-#: core/remoteview.cpp:782
+#: core/remoteview.cpp:785
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1052,7 +1052,7 @@ msgstr ""
 "Certifique-se de que o servidor SSH esteja em execução e escutando na porta "
 "%1."
 
-#: core/remoteview.cpp:783
+#: core/remoteview.cpp:786
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1061,38 +1061,38 @@ msgstr ""
 "Verifique o nome do host e se o computador está acessível a partir desta "
 "rede."
 
-#: core/remoteview.cpp:784
+#: core/remoteview.cpp:787
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Verifique se nenhum firewall bloqueia conexões SSH."
 
-#: core/remoteview.cpp:788
+#: core/remoteview.cpp:791
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Falha no login SSH"
 
-#: core/remoteview.cpp:789
+#: core/remoteview.cpp:792
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "O servidor SSH não aceitou o login."
 
-#: core/remoteview.cpp:790
+#: core/remoteview.cpp:793
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "O servidor SSH não aceitou o login para “%1”."
 
-#: core/remoteview.cpp:792
+#: core/remoteview.cpp:795
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 "Verifique o nome de usuário SSH nas configurações do host, bem como a senha."
 
-#: core/remoteview.cpp:793
+#: core/remoteview.cpp:796
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1103,7 +1103,7 @@ msgstr ""
 "usando o comando ssh-add e certifique-se de que ela esteja autorizada no "
 "servidor."
 
-#: core/remoteview.cpp:794
+#: core/remoteview.cpp:797
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1112,14 +1112,14 @@ msgstr ""
 "Se o servidor SSH não permitir logins por senha, configure a autenticação "
 "por chave."
 
-#: core/remoteview.cpp:798
+#: core/remoteview.cpp:801
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "Não foi possível abrir uma porta local livre para o túnel neste computador."
 
-#: core/remoteview.cpp:800
+#: core/remoteview.cpp:803
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1129,13 +1129,13 @@ msgstr ""
 "Feche outros aplicativos que abrem muitas conexões de rede e, em seguida, "
 "conecte-se novamente."
 
-#: core/remoteview.cpp:805
+#: core/remoteview.cpp:808
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "Falha na verificação da chave de host SSH"
 
-#: core/remoteview.cpp:808
+#: core/remoteview.cpp:811
 #, kde-format
 msgctxt "@info"
 msgid ""

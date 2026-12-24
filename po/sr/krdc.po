@@ -10,8 +10,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-21 03:11+0000\n"
-"PO-Revision-Date: 2026-12-13 15:12+0100\n"
+"POT-Creation-Date: 2026-12-24 02:53+0000\n"
+"PO-Revision-Date: 2026-12-23 11:35+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr\n"
@@ -34,7 +34,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "caslav.ilic@gmx.net,pejakm@gmail.com,nemhirsl@gmail.com"
 
-#: bookmarkmanager.cpp:125
+#: bookmarkmanager.cpp:127
 #, kde-format
 msgid "History"
 msgstr "Историјат"
@@ -979,13 +979,13 @@ msgstr "Све поставке…"
 msgid "Sessions"
 msgstr "Сесије"
 
-#: core/remoteview.cpp:710
+#: core/remoteview.cpp:713
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Овера ССХ кључа домаћина"
 
-#: core/remoteview.cpp:715
+#: core/remoteview.cpp:718
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -993,8 +993,11 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"ССХ сервер %1 на порту %2 понудио је непознат кључ домаћина.\n"
+"\n"
+"Отисак: %3"
 
-#: core/remoteview.cpp:717
+#: core/remoteview.cpp:720
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1002,85 +1005,83 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Упоредите отисак са оним који сте поузданим каналом добили од администратора "
+"сервера. Ако се поклапа, сачувајте кључ и наставите повезивање."
 
 # >> @title:column +
-#: core/remoteview.cpp:719
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#: core/remoteview.cpp:722
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "последња веза"
+msgstr "Веруј и повежи се"
 
-#: core/remoteview.cpp:755
+#: core/remoteview.cpp:758
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Унесите ССХ лозинку."
 
-#: core/remoteview.cpp:776
+#: core/remoteview.cpp:779
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "Не могу да поставим ССХ тунел на порту %1."
 
-#: core/remoteview.cpp:779
+#: core/remoteview.cpp:782
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "ССХ сервер није доступан"
 
-#: core/remoteview.cpp:780
+#: core/remoteview.cpp:783
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "ССХ сервер није прихватио везу на порту %1."
 
-#: core/remoteview.cpp:782
+#: core/remoteview.cpp:785
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "Проверите да ли је ССХ сервер покренут и да ли ослушкује на порту %1."
 
-#: core/remoteview.cpp:783
+#: core/remoteview.cpp:786
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "Проверите име домаћина и да ли је рачунар доступан из ове мреже."
 
-#: core/remoteview.cpp:784
+#: core/remoteview.cpp:787
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Проверите да ниједан заштитни зид не блокира ССХ везе."
 
-#: core/remoteview.cpp:788
+#: core/remoteview.cpp:791
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "ССХ пријава није успела"
 
-#: core/remoteview.cpp:789
+#: core/remoteview.cpp:792
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "ССХ сервер није прихватио пријаву."
 
-#: core/remoteview.cpp:790
+#: core/remoteview.cpp:793
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "ССХ сервер није прихватио пријаву за „%1“."
 
-#: core/remoteview.cpp:792
+#: core/remoteview.cpp:795
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr "Проверите ССХ корисничко име у поставкама домаћина, и лозинку."
 
-#: core/remoteview.cpp:793
+#: core/remoteview.cpp:796
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1090,7 +1091,7 @@ msgstr ""
 "Ако користите аутентификацију кључем, додајте кључ у свој ССХ агент наредбом "
 "ssh-add и проверите да ли је овлашћен на серверу."
 
-#: core/remoteview.cpp:794
+#: core/remoteview.cpp:797
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1099,14 +1100,14 @@ msgstr ""
 "Ако ССХ сервер не дозвољава пријављивање лозинком, поставите аутентификацију "
 "кључем."
 
-#: core/remoteview.cpp:798
+#: core/remoteview.cpp:801
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "Не могу да отворим ниједан слободан локални порт за тунел на овом рачунару."
 
-#: core/remoteview.cpp:800
+#: core/remoteview.cpp:803
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1116,27 +1117,21 @@ msgstr ""
 "Затворите друге програме који отварају много мрежних веза, па се поново "
 "повежите."
 
-#: core/remoteview.cpp:805
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#: core/remoteview.cpp:808
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Аутентификација није успела"
+msgstr "Овера ССХ кључа домаћина није успела"
 
-#: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#: core/remoteview.cpp:811
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Ако се сертификат сервера неочекивано променио, потврдите промену са "
-"администратором сервера пре него што је прихватите."
+"Потврдите отисак ССХ кључа домаћина са администратором сервера пре поновног "
+"повезивања."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1146,45 +1141,35 @@ msgstr "Грешка при повезивању са %1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Не могу да прочитам отисак кључа домаћина ССХ сервера."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Ако се сертификат сервера неочекивано променио, потврдите промену са "
-"администратором сервера пре него што је прихватите."
+"ССХ сервер је после потврде понудио други кључ домаћина. Проверите са "
+"администратором сервера да ли је кључ промењен."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "Не могу да сачувам ССХ кључ домаћина у фајл познатих домаћина: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Ако се сертификат сервера неочекивано променио, потврдите промену са "
-"администратором сервера пре него што је прихватите."
+"ССХ сервер је понудио кључ домаћина различит од записаног. Проверите са "
+"администратором сервера да ли је кључ промењен."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Не могу да се повежем са %1"
+msgstr "Не могу да проверим ССХ кључ домаћина: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -2505,12 +2490,10 @@ msgid "Access to this system requires a username and password."
 msgstr "Приступ овом систему захтева корисничко име и лозинку."
 
 #: rdp/rdpview.cpp:345
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The credentials for “%1” were not accepted."
+#, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr "Акредитиви за „%1“ нису прихваћени."
+msgstr "Сачувана лозинка није прихваћена."
 
 #: rdp/rdpview.cpp:387
 #, kde-format
