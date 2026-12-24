@@ -393,8 +393,8 @@ void SpiceConnection::sendMouseEvent(QMouseEvent *event)
 
     if (m_serverMouseMode) {
         // Server-side mouse: send relative delta from last position.
-        if (!m_lastMousePos.isNull()) {
-            const QPoint delta = position - m_lastMousePos;
+        if (m_lastMousePos) {
+            const QPoint delta = position - *m_lastMousePos;
             if (!delta.isNull()) {
                 spice_inputs_channel_motion(m_inputsChannel, delta.x(), delta.y(), m_buttonMask);
             }
@@ -1010,7 +1010,7 @@ void SpiceConnection::onMouseModeUpdate(bool serverMode)
         return;
     }
     m_serverMouseMode = serverMode;
-    m_lastMousePos = QPoint(); // reset so next event doesn't send a huge delta
+    m_lastMousePos.reset(); // reset so next event doesn't send a huge delta
     qCDebug(KRDC) << "SPICE: mouse mode changed to" << (serverMode ? "server (relative)" : "client (absolute)");
     if (serverMode) {
         // Try to switch back to client mode — most desktops accept this.

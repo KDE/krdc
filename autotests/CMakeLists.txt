@@ -142,6 +142,15 @@ if(WITH_SPICE)
     # Loaded by path, so the test uses this build's plugin and not an installed one.
     target_compile_definitions(spicefiletest PRIVATE SPICE_PLUGIN_FILE="$<TARGET_FILE:krdc_spiceplugin>")
     add_dependencies(spicefiletest krdc_spiceplugin)
+
+    pkg_check_modules(SPICESERVER spice-server QUIET IMPORTED_TARGET)
+    if(SPICESERVER_FOUND)
+        krdc_add_test(spiceconnectiontest fakespiceserver.cpp)
+        target_link_libraries(spiceconnectiontest Qt::Network PkgConfig::SPICESERVER)
+        # Loaded by path, so the test uses this build's plugin and not an installed one.
+        target_compile_definitions(spiceconnectiontest PRIVATE SPICE_PLUGIN_FILE="$<TARGET_FILE:krdc_spiceplugin>")
+        add_dependencies(spiceconnectiontest krdc_spiceplugin)
+    endif()
 endif()
 
 if(WITH_VNC)

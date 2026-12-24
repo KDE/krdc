@@ -123,7 +123,7 @@ private:
     // Mouse mode: true = server-side relative, false = client absolute (default)
     bool m_serverMouseMode;
     // Last position sent (for computing relative deltas in server mode)
-    QPoint m_lastMousePos;
+    std::optional<QPoint> m_lastMousePos;
 
     std::unique_ptr<SpiceHostSettings> m_hostSettings;
 
