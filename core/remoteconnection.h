@@ -321,10 +321,10 @@ protected:
 
     /** A key as Qt reports it on X11 and Wayland. */
     struct NativeKey {
-        Qt::Key key;
-        quint32 scanCode; // XKB keycode (evdev + 8)
-        quint32 keysym; // X11 keysym
-        Qt::KeyboardModifier modifier; // for modifier keys
+        Qt::Key key = Qt::Key_unknown;
+        quint32 scanCode = 0; // XKB keycode (evdev + 8)
+        quint32 keysym = 0; // X11 keysym
+        Qt::KeyboardModifier modifier = Qt::NoModifier; // for modifier keys
     };
     /** Finds the US keyboard key for @p character and whether it needs Shift. */
     static bool usKeyboardKey(char32_t character, NativeKey *key, bool *shift);
@@ -414,16 +414,16 @@ private:
     KModifierKeyInfo *m_modifierKeyInfo;
 
     struct ModifierKey {
-        int key;
-        quint32 nativeVirtualKey;
+        int key = 0;
+        quint32 nativeVirtualKey = 0;
         // Pressed by KRDC for a key typed elsewhere, see sendTypedKey()
         bool synthesized = false;
     };
     // By scan code: Qt::Key can't tell left from right, and both may be down
     QMap<quint32, ModifierKey> m_modifiers;
     struct PressedKey {
-        int key;
-        quint32 nativeVirtualKey;
+        int key = 0;
+        quint32 nativeVirtualKey = 0;
     };
     // Keys other than modifiers that are down on the remote desktop, by scan code
     QHash<quint32, PressedKey> m_pressedKeys;

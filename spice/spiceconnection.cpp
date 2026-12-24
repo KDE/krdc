@@ -86,7 +86,7 @@ bool SpiceConnection::startConnection()
     m_spiceSession = spice_session_new();
 
     if (m_fileConnection) {
-        applyFileConnection();
+        applyFileConnection(*m_fileConnection);
     } else {
         const QByteArray hostBytes = m_host.toUtf8();
         const QByteArray portBytes = QByteArray::number(m_port);
@@ -129,31 +129,31 @@ bool SpiceConnection::startConnection()
     return true;
 }
 
-void SpiceConnection::applyFileConnection()
+void SpiceConnection::applyFileConnection(const SpiceFileConnection &file)
 {
-    g_object_set(m_spiceSession, "host", m_fileConnection->host.toUtf8().constData(), nullptr);
+    g_object_set(m_spiceSession, "host", file.host.toUtf8().constData(), nullptr);
     // With a TLS port, leave out the plain one: connecting to it would skip the certificate checks.
-    if (m_fileConnection->tlsPort > 0) {
-        g_object_set(m_spiceSession, "tls-port", QByteArray::number(m_fileConnection->tlsPort).constData(), nullptr);
+    if (file.tlsPort > 0) {
+        g_object_set(m_spiceSession, "tls-port", QByteArray::number(file.tlsPort).constData(), nullptr);
     } else {
-        g_object_set(m_spiceSession, "port", QByteArray::number(m_fileConnection->port).constData(), nullptr);
+        g_object_set(m_spiceSession, "port", QByteArray::number(file.port).constData(), nullptr);
     }
     // A saved password must not go to the host and proxy that a file names.
     m_firstPasswordTry = false;
-    if (!m_fileConnection->password.isEmpty()) {
-        g_object_set(m_spiceSession, "password", m_fileConnection->password.toUtf8().constData(), nullptr);
+    if (!file.password.isEmpty()) {
+        g_object_set(m_spiceSession, "password", file.password.toUtf8().constData(), nullptr);
     }
-    if (!m_fileConnection->ca.isEmpty()) {
+    if (!file.ca.isEmpty()) {
         GByteArray *ca = g_byte_array_new();
-        g_byte_array_append(ca, reinterpret_cast<const guint8 *>(m_fileConnection->ca.constData()), m_fileConnection->ca.size());
+        g_byte_array_append(ca, reinterpret_cast<const guint8 *>(file.ca.constData()), file.ca.size());
         g_object_set(m_spiceSession, "ca", ca, nullptr);
         g_byte_array_unref(ca);
     }
-    if (!m_fileConnection->certSubject.isEmpty()) {
-        g_object_set(m_spiceSession, "cert-subject", m_fileConnection->certSubject.toUtf8().constData(), "verify", SPICE_SESSION_VERIFY_SUBJECT, nullptr);
+    if (!file.certSubject.isEmpty()) {
+        g_object_set(m_spiceSession, "cert-subject", file.certSubject.toUtf8().constData(), "verify", SPICE_SESSION_VERIFY_SUBJECT, nullptr);
     }
-    if (!m_fileConnection->proxy.isEmpty()) {
-        g_object_set(m_spiceSession, "proxy", m_fileConnection->proxy.toUtf8().constData(), nullptr);
+    if (!file.proxy.isEmpty()) {
+        g_object_set(m_spiceSession, "proxy", file.proxy.toUtf8().constData(), nullptr);
     }
 }
 
@@ -424,8 +424,8 @@ namespace
 {
 
 struct SignalBinding {
-    const char *name;
-    GCallback callback;
+    const char *name = nullptr;
+    GCallback callback = nullptr;
 };
 
 void connectSignals(gpointer instance, gpointer userData, std::initializer_list<SignalBinding> bindings)
@@ -960,7 +960,7 @@ void SpiceConnection::onDisplayPrimary(QImage frame)
     Q_EMIT framebufferUpdated(m_frame.rect());
 }
 
-void SpiceConnection::onDisplayInvalidate(int x, int y, QImage patch)
+void SpiceConnection::onDisplayInvalidate(int x, int y, const QImage &patch)
 {
     if (m_frame.isNull()) {
         return;

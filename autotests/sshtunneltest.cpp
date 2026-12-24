@@ -71,6 +71,8 @@ Q_DECLARE_METATYPE(PasswordReply)
 // A connection to a remote desktop behind an SSH server, which stops where a plugin would connect.
 class TunneledConnection : public FakeConnection
 {
+    Q_OBJECT
+
 public:
     explicit TunneledConnection(const FakeSshServer &server)
         : FakeConnection(Disconnected)

@@ -44,6 +44,8 @@ static ConnectionError message(QLatin1StringView title)
 // A connection that the test moves on
 class TestConnection : public FakeConnection
 {
+    Q_OBJECT
+
 public:
     using RemoteConnection::reportError;
     using RemoteConnection::setCanceledByUser;

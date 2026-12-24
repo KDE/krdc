@@ -31,6 +31,7 @@
 #include <atomic>
 #include <cstring>
 #include <memory>
+#include <ranges>
 #include <utility>
 
 static bool isModifierKey(int key)
@@ -143,10 +144,10 @@ void RemoteConnection::sendKeys(const QList<NativeKey> &keys)
         QKeyEvent event(QEvent::KeyPress, key.key, modifiers, key.scanCode, key.keysym, 0);
         handleKeyEvent(&event);
     }
-    for (auto it = keys.crbegin(); it != keys.crend(); ++it) {
-        QKeyEvent event(QEvent::KeyRelease, it->key, modifiers, it->scanCode, it->keysym, 0);
+    for (const NativeKey &key : keys | std::views::reverse) {
+        QKeyEvent event(QEvent::KeyRelease, key.key, modifiers, key.scanCode, key.keysym, 0);
         handleKeyEvent(&event);
-        modifiers &= ~it->modifier;
+        modifiers &= ~key.modifier;
     }
 }
 

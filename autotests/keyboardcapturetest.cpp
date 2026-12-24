@@ -76,6 +76,8 @@ static bool sendShortcutOverride(RemoteView &view, Qt::Key key, Qt::KeyboardModi
 // Records mouse and wheel events too
 class InputConnection : public RecordingConnection
 {
+    Q_OBJECT
+
 public:
     void sendWheelEvent(QWheelEvent *) override
     {

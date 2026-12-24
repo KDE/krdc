@@ -366,7 +366,7 @@ void RemoteView::setRemoteCursor(const QCursor &cursor)
     setCursor(m_localCursorState == CursorOn ? localDefaultCursor() : cursor);
 }
 
-void RemoteView::openPrompt(QDialog *dialog, std::function<void(int result)> onFinished)
+void RemoteView::openPrompt(QDialog *dialog, const std::function<void(int result)> &onFinished)
 {
     dialog->setAttribute(Qt::WA_DeleteOnClose);
     m_prompt = dialog;

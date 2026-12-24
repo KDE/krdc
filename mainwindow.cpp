@@ -499,7 +499,7 @@ void MainWindow::reconnectInTab(ConnectionTab *tab, bool promptForSettings, int 
     connection.fileAccepted = true;
     connection.name = connectionName(tab, tab->url());
 
-    if (RemoteView *view = tab->releaseView()) {
+    if (const RemoteView *view = tab->releaseView()) {
         view->connection()->startQuitting();
     }
 
@@ -1083,7 +1083,7 @@ void MainWindow::closeTab(int index)
             return;
         }
         // An error tab has no view
-        if (RemoteView *view = tab->releaseView()) {
+        if (const RemoteView *view = tab->releaseView()) {
             view->connection()->startQuitting();
         }
         tab->deleteLater();
@@ -1544,7 +1544,7 @@ void MainWindow::quit(bool systemEvent)
         for (ConnectionTab *tab : connectionTabs()) {
             tab->releaseView();
         }
-        for (RemoteView *view : views) {
+        for (const RemoteView *view : views) {
             view->connection()->startQuitting();
         }
 

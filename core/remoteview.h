@@ -235,7 +235,7 @@ protected:
      * Opens @p dialog without blocking, and deletes it once it is closed. It closes without a
      * result if the connection quits; otherwise @p onFinished gets its result.
      */
-    void openPrompt(QDialog *dialog, std::function<void(int result)> onFinished);
+    void openPrompt(QDialog *dialog, const std::function<void(int result)> &onFinished);
 
     // Displayed size of a framebuffer pixel, in device independent pixels
     qreal m_horizontalFactor = 1.0;

@@ -80,8 +80,8 @@ private:
     int m_wheelRemainderH = 0;
     int m_scrollMultiplier = 1;
     struct PressedKey {
-        rfbKeySym keysym;
-        quint32 keycode;
+        rfbKeySym keysym = 0;
+        quint32 keycode = 0;
     };
     QHash<quint32, PressedKey> m_pressedKeys; // by native scan code, to release what was pressed
 };

@@ -138,7 +138,7 @@ private:
     void applyPasswordAndConnect(const QString &password);
     void askForPassword();
 
-    void applyFileConnection();
+    void applyFileConnection(const SpiceFileConnection &file);
     // Reads the resolution from the host preferences into m_resolution and m_fixedSize
     void applyResolutionSetting();
 
@@ -172,7 +172,7 @@ private:
     void onChannelError(int event, int ioErrorCode, bool nameNotFound, const QString &details);
     void requestPassword();
     void onDisplayPrimary(QImage frame);
-    void onDisplayInvalidate(int x, int y, QImage patch);
+    void onDisplayInvalidate(int x, int y, const QImage &patch);
     void onDisplayMark(bool mark);
     void sendMonitorConfig();
     void onMouseModeUpdate(bool serverMode);

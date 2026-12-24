@@ -512,7 +512,7 @@ bool VncConnection::typeCharacter(char32_t character)
 void VncConnection::handleLocalClipboardChanged(const QMimeData *data)
 {
     if (m_hostSettings->dontCopyPasswords()) {
-        if (data->hasFormat(QLatin1String("x-kde-passwordManagerHint"))) {
+        if (data->hasFormat(QStringLiteral("x-kde-passwordManagerHint"))) {
             qCDebug(KRDC) << "VNC clipboard data hasFormat x-kde-passwordManagerHint -- ignoring";
             return;
         }

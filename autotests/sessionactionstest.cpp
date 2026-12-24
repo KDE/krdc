@@ -22,6 +22,8 @@
 // A connected session that records the text typed into it.
 class TestConnection : public FakeConnection
 {
+    Q_OBJECT
+
 public:
     bool supportsScaling() const override
     {

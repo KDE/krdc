@@ -142,7 +142,7 @@ void RdpConnection::startQuittingConnection()
 
 // Hosts whose saved gateway login the gateway refused, so that connecting again asks for a new one
 // instead of repeating it, which could lock the account.
-static QSet<QString> s_refusedGatewayLogins;
+Q_GLOBAL_STATIC(QSet<QString>, s_refusedGatewayLogins)
 
 bool RdpConnection::startConnection()
 {
@@ -180,7 +180,7 @@ bool RdpConnection::startConnection()
                 m_savePassword = false;
                 saveWalletPasswordForKey(passwordKey(), m_password);
             }
-            s_refusedGatewayLogins.remove(gatewayPasswordKey());
+            s_refusedGatewayLogins->remove(gatewayPasswordKey());
             if (m_saveGatewayPassword) {
                 m_saveGatewayPassword = false;
                 m_hostSettings->setGatewayUsername(m_enteredGatewayLogin.user);
@@ -315,7 +315,7 @@ void RdpConnection::startSession()
     }
 
     // Another tab's login may have been refused during a read.
-    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins.contains(gatewayPasswordKey()));
+    m_session->setIgnoreSavedGatewayPassword(s_refusedGatewayLogins->contains(gatewayPasswordKey()));
     if (!m_session->start()) {
         Q_EMIT disconnected();
     }
@@ -488,7 +488,7 @@ void RdpConnection::handleError(const unsigned int error)
     }
 
     if (RdpError::isAccountRefused(error) && m_hostSettings->useGateway() && !m_hostSettings->gatewayUsername().isEmpty()) {
-        s_refusedGatewayLogins.insert(gatewayPasswordKey());
+        s_refusedGatewayLogins->insert(gatewayPasswordKey());
     }
 
     reportError(report);
