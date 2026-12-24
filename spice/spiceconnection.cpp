@@ -275,7 +275,7 @@ bool SpiceConnection::hasFixedSize() const
 void SpiceConnection::requestSize(const QSize &size)
 {
     // Not before the first frame, and not while the settings fix the size
-    if (hasFixedSize() || m_frame.isNull() || size.isEmpty() || !m_mainChannel || isQuitting() || size == m_lastSentPhysicalSize) {
+    if (hasFixedSize() || m_frame.isNull() || size.isEmpty() || !m_mainChannel || isQuitting()) {
         return;
     }
 
@@ -298,7 +298,7 @@ void SpiceConnection::updateConfiguration()
     }
 
     applyResolutionSetting();
-    if (hasFixedSize() && m_fixedSize != m_lastSentPhysicalSize) {
+    if (hasFixedSize()) {
         m_resizeTimer->stop();
         m_pendingResize = m_fixedSize;
         sendMonitorConfig();
@@ -980,7 +980,7 @@ void SpiceConnection::onDisplayMark(bool mark)
 
 void SpiceConnection::sendMonitorConfig()
 {
-    if (!m_mainChannel || !m_pendingResize.isValid() || isQuitting()) {
+    if (!m_mainChannel || !m_pendingResize.isValid() || m_pendingResize == m_lastSentPhysicalSize || isQuitting()) {
         return;
     }
 
