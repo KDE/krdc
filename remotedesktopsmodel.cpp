@@ -30,9 +30,9 @@ RemoteDesktopsModel::RemoteDesktopsModel(QObject *parent, BookmarkStore *store)
 
 #ifdef BUILD_ZEROCONF
     // Add RDP if it starts announcing via Zeroconf:
-    m_protocols[QLatin1String("_rfb._tcp")] = QLatin1String("vnc");
+    m_protocols[QStringLiteral("_rfb._tcp")] = QStringLiteral("vnc");
 
-    zeroconfBrowser = new KDNSSD::ServiceBrowser(QLatin1String("_rfb._tcp"), true);
+    zeroconfBrowser = new KDNSSD::ServiceBrowser(QStringLiteral("_rfb._tcp"), true);
     connect(zeroconfBrowser, &KDNSSD::ServiceBrowser::finished, this, &RemoteDesktopsModel::servicesChanged);
     zeroconfBrowser->startBrowse();
     qCDebug(KRDC) << "Browsing for zeroconf hosts.";
@@ -129,9 +129,8 @@ QVariant RemoteDesktopsModel::data(const QModelIndex &index, int role) const
         case RemoteDesktopsModel::Favorite:
             if (item.favorite) {
                 return i18nc("Remove the selected url from the bookarks menu", "Remove the bookmark for %1.", item.title);
-            } else {
-                return i18nc("Add the selected url to the bookmarks menu", "Bookmark %1.", item.title);
             }
+            return i18nc("Add the selected url to the bookmarks menu", "Bookmark %1.", item.title);
         case RemoteDesktopsModel::LastConnected:
             if (!item.lastConnected.isNull()) {
                 return QLocale().toString(item.lastConnected.toLocalTime(), QLocale::FormatType::LongFormat);
@@ -225,23 +224,21 @@ void RemoteDesktopsModel::buildModelFromBookmarkGroup(const KBookmarkGroup &grou
                 item.favorite = false;
 
                 // since we are in the history folder collect statistics and add them
-                QDateTime connected = QDateTime();
-                QDateTime created = QDateTime();
                 bool ok = false;
                 // first the created datetime
-                created = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QLatin1String("time_added")).toLongLong(&ok));
+                const QDateTime created = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QStringLiteral("time_added")).toLongLong(&ok));
                 if (ok) {
                     (newItem ? item : remoteDesktops[index]).created = created;
                 }
                 // then the last visited datetime
                 ok = false;
-                connected = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QLatin1String("time_visited")).toLongLong(&ok));
+                const QDateTime connected = QDateTime::fromSecsSinceEpoch(bm.metaDataItem(QStringLiteral("time_visited")).toLongLong(&ok));
                 if (ok) {
                     (newItem ? item : remoteDesktops[index]).lastConnected = connected;
                 }
                 // finally the visited count
                 ok = false;
-                int visits = bm.metaDataItem(QLatin1String("visit_count")).toInt(&ok);
+                int visits = bm.metaDataItem(QStringLiteral("visit_count")).toInt(&ok);
                 if (ok) {
                     (newItem ? item : remoteDesktops[index]).visits = visits;
                 }

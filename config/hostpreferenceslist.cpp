@@ -24,13 +24,13 @@ HostPreferencesList::HostPreferencesList(QWidget *parent, const KConfigGroup &ho
     configureButton = new QPushButton(this);
     configureButton->setEnabled(false);
     configureButton->setText(i18n("&Configure…"));
-    configureButton->setIcon(QIcon::fromTheme(QLatin1String("configure")));
+    configureButton->setIcon(QIcon::fromTheme(QStringLiteral("configure")));
     connect(configureButton, &QPushButton::clicked, this, &HostPreferencesList::configureHost);
 
     removeButton = new QPushButton(this);
     removeButton->setEnabled(false);
     removeButton->setText(i18n("&Remove"));
-    removeButton->setIcon(QIcon::fromTheme(QLatin1String("list-remove")));
+    removeButton->setIcon(QIcon::fromTheme(QStringLiteral("list-remove")));
     connect(removeButton, &QPushButton::clicked, this, &HostPreferencesList::removeHost);
 
     QVBoxLayout *buttonLayout = new QVBoxLayout;
@@ -49,10 +49,7 @@ HostPreferencesList::HostPreferencesList(QWidget *parent, const KConfigGroup &ho
 
 void HostPreferencesList::readConfig()
 {
-    QStringList urls = m_hostPrefsConfig.groupList();
-
-    for (int i = 0; i < urls.size(); ++i)
-        hostList->addItem(new QListWidgetItem(urls.at(i)));
+    hostList->addItems(m_hostPrefsConfig.groupList());
 }
 
 void HostPreferencesList::saveSettings()
@@ -88,7 +85,7 @@ void HostPreferencesList::removeHost()
 
 void HostPreferencesList::selectionChanged()
 {
-    const bool enabled = hostList->selectedItems().isEmpty() ? false : true;
+    const bool enabled = !hostList->selectedItems().isEmpty();
 
     configureButton->setEnabled(enabled);
     removeButton->setEnabled(enabled);

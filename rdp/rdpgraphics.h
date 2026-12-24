@@ -11,7 +11,7 @@
 class RdpGraphics
 {
 public:
-    RdpGraphics(rdpGraphics *graphics);
+    explicit RdpGraphics(rdpGraphics *graphics);
 
     static BOOL onPointerNew(rdpContext *context, rdpPointer *pointer);
     static void onPointerFree(rdpContext *context, rdpPointer *pointer);

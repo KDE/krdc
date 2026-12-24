@@ -76,8 +76,9 @@ QImage toOpaqueRgb32(const QImage &image)
     }
     for (int y = 0; y < converted.height(); ++y) {
         uchar *line = converted.scanLine(y);
-        for (int x = 0; x < converted.width(); ++x)
+        for (int x = 0; x < converted.width(); ++x) {
             line[x * 4 + 3] = 0xFF;
+        }
     }
     return converted;
 }
@@ -223,7 +224,7 @@ QByteArray encodeHtmlClipboardFormat(const QString &html)
     const char *suffix = "<!--EndFragment-->\n</body></html>";
 
     char header[256];
-    snprintf(header, sizeof(header), headerFmt, 0, 0, 0, 0, 0, 0);
+    snprintf(header, sizeof(header), headerFmt, 0U, 0U, 0U, 0U, 0U, 0U);
     UINT32 headerLen = strlen(header);
 
     UINT32 startHtml = headerLen;
@@ -252,7 +253,8 @@ QString decodeHtmlClipboardFormat(const BYTE *data, UINT32 size)
     int startFragment = -1;
     int endFragment = -1;
 
-    for (const auto &line : buf.split('\n')) {
+    const QList<QByteArray> lines = buf.split('\n');
+    for (const QByteArray &line : lines) {
         if (line.startsWith("StartFragment:")) {
             startFragment = line.mid(14).trimmed().toInt();
         } else if (line.startsWith("EndFragment:")) {
@@ -485,10 +487,10 @@ UINT RdpClipboard::onServerCapabilities(CliprdrClientContext *cliprdr, const CLI
     WINPR_ASSERT(kclip);
 
     for (UINT32 index = 0; index < capabilities->cCapabilitiesSets; index++) {
-        CLIPRDR_CAPABILITY_SET *capabilitySet = &(capabilities->capabilitySets[index]);
+        const CLIPRDR_CAPABILITY_SET *capabilitySet = &(capabilities->capabilitySets[index]);
 
         if ((capabilitySet->capabilitySetType == CB_CAPSTYPE_GENERAL) && (capabilitySet->capabilitySetLength >= CB_CAPSTYPE_GENERAL_LEN)) {
-            CLIPRDR_GENERAL_CAPABILITY_SET *generalCapabilitySet = reinterpret_cast<CLIPRDR_GENERAL_CAPABILITY_SET *>(capabilitySet);
+            const auto *generalCapabilitySet = reinterpret_cast<const CLIPRDR_GENERAL_CAPABILITY_SET *>(capabilitySet);
             kclip->m_clipboardCapabilities = generalCapabilitySet->generalFlags;
             break;
         }
@@ -543,19 +545,19 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
 
     // Prefer files over text: they are rarely advertised together, and when copying files
     // the server also offers a textual rendering of the path we do not want.
-    for (auto format : kclip->m_serverFormats) {
+    for (const auto *format : std::as_const(kclip->m_serverFormats)) {
         if (format->formatName && qstrcmp(format->formatName, "FileGroupDescriptorW") == 0) {
             return onSendClientFormatDataRequest(cliprdr, format->formatId);
         }
     }
 
-    for (auto format : kclip->m_serverFormats) {
+    for (const auto *format : std::as_const(kclip->m_serverFormats)) {
         if (format->formatId == CF_UNICODETEXT) {
             return onSendClientFormatDataRequest(cliprdr, CF_UNICODETEXT);
         }
     }
 
-    for (auto format : kclip->m_serverFormats) {
+    for (const auto *format : std::as_const(kclip->m_serverFormats)) {
         if (format->formatId == CF_TEXT) {
             return onSendClientFormatDataRequest(cliprdr, CF_TEXT);
         }
@@ -564,7 +566,7 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
     // No files or text advertised: request an image (or rich HTML) format.
     // Windows applications announce a subset of CF_DIBV5/CF_DIB/"PNG"/HTML
     // depending on the source, so walk the candidates.
-    for (auto format : kclip->m_serverFormats) {
+    for (const auto *format : std::as_const(kclip->m_serverFormats)) {
         if (format->formatId == CF_DIBV5 || format->formatId == CF_DIB) {
             if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK) {
                 return rc;
@@ -572,7 +574,7 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
             return CHANNEL_RC_OK;
         }
     }
-    for (auto format : kclip->m_serverFormats) {
+    for (const auto *format : std::as_const(kclip->m_serverFormats)) {
         if (format->formatName && qstrcmp(format->formatName, "PNG") == 0) {
             if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK) {
                 return rc;
@@ -580,7 +582,7 @@ UINT RdpClipboard::onServerFormatList(CliprdrClientContext *cliprdr, const CLIPR
             return CHANNEL_RC_OK;
         }
     }
-    for (auto format : kclip->m_serverFormats) {
+    for (const auto *format : std::as_const(kclip->m_serverFormats)) {
         if (format->formatName && qstrcmp(format->formatName, "HTML Format") == 0) {
             if ((rc = onSendClientFormatDataRequest(cliprdr, format->formatId)) != CHANNEL_RC_OK) {
                 return rc;
@@ -666,7 +668,7 @@ UINT RdpClipboard::onServerFormatDataResponse(CliprdrClientContext *cliprdr, con
     }
 
     CLIPRDR_FORMAT *format = nullptr;
-    for (auto tmpFormat : kclip->m_serverFormats) {
+    for (auto *tmpFormat : std::as_const(kclip->m_serverFormats)) {
         if (requestedFormatId == tmpFormat->formatId) {
             format = tmpFormat;
         }
@@ -871,7 +873,8 @@ void RdpClipboard::publishReceivedFiles()
 
     QDir dir(QString::fromUtf8(basePath));
     QList<QUrl> urls;
-    for (const QString &name : dir.entryList(QDir::AllEntries | QDir::NoDotAndDotDot)) {
+    const QStringList names = dir.entryList(QDir::AllEntries | QDir::NoDotAndDotDot);
+    for (const QString &name : names) {
         urls << QUrl::fromLocalFile(dir.filePath(name));
     }
     if (urls.isEmpty()) {
@@ -949,7 +952,8 @@ bool RdpClipboard::sendClipboard(const QMimeData *data)
     if (data->hasUrls()) {
         bool haveLocalFiles = false;
         QByteArray uriList;
-        for (const QUrl &url : data->urls()) {
+        const QList<QUrl> urls = data->urls();
+        for (const QUrl &url : urls) {
             if (!url.isLocalFile() || !QFileInfo::exists(url.toLocalFile())) {
                 continue;
             }

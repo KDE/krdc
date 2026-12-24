@@ -34,7 +34,7 @@
 
 struct HostKey {
     // X11 keysym from nativeVirtualKey(). Qt::Key can't tell left from right.
-    quint32 keysym;
+    quint32 keysym = 0;
     KLazyLocalizedString name;
 };
 
@@ -93,7 +93,7 @@ RemoteView::RemoteView(RemoteConnection *connection, QWidget *parent)
 
 #ifdef HAVE_WAYLAND
     if (qGuiApp->platformName() == QLatin1String("wayland")) {
-        m_inhibition.reset(new WaylandInhibition(this));
+        m_inhibition = std::make_unique<WaylandInhibition>(this);
     }
 #endif
 }
@@ -483,7 +483,6 @@ bool RemoteView::event(QEvent *event)
 
         m_connection->sendKeyEvent(keyEvent);
         return true;
-        break;
     }
     case QEvent::MouseButtonDblClick:
     case QEvent::MouseButtonPress:
@@ -491,11 +490,9 @@ bool RemoteView::event(QEvent *event)
     case QEvent::MouseMove:
         handleMouseEvent(static_cast<QMouseEvent *>(event));
         return true;
-        break;
     case QEvent::Wheel:
         handleWheelEvent(static_cast<QWheelEvent *>(event));
         return true;
-        break;
     case QEvent::DevicePixelRatioChange:
         handleDevicePixelRatioChange();
         return QWidget::event(event);

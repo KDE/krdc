@@ -40,7 +40,7 @@ HostSettingsDialog *VncViewFactory::createHostSettingsDialog(KConfigGroup config
 
 QString VncViewFactory::scheme() const
 {
-    return QLatin1String("vnc");
+    return QStringLiteral("vnc");
 }
 
 #include "vncviewfactory.moc"

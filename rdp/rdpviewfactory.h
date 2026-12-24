@@ -30,7 +30,7 @@ public:
 
     QString scheme() const override;
 
-    bool importFileSettings(const QHash<QString, QString> &settings, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const override;
+    bool importFileSettings(const QHash<QString, QString> &entries, KConfigGroup configGroup, QWidget *parent, bool previouslyAccepted) const override;
 };
 
 #endif // RDPVIEWFACTORY_H

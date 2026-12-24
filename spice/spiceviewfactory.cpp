@@ -193,7 +193,7 @@ HostSettingsDialog *SpiceViewFactory::createHostSettingsDialog(KConfigGroup conf
 
 QString SpiceViewFactory::scheme() const
 {
-    return QLatin1String("spice");
+    return QStringLiteral("spice");
 }
 
 #include "spiceviewfactory.moc"

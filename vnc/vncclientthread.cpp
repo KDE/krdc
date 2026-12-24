@@ -57,7 +57,7 @@ void VncClientThread::updatefbStaticPartial(rfbClient *cl, int x, int y, int w, 
     VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
-    return t->updatefbPartial(x, y, w, h);
+    t->updatefbPartial(x, y, w, h);
 }
 
 // Dispatch from this static callback context to the member context.
@@ -66,7 +66,7 @@ void VncClientThread::updateFbStaticFinished(rfbClient *cl)
     VncClientThread *t = static_cast<VncClientThread *>(rfbClientGetClientData(cl, nullptr));
     Q_ASSERT(t);
 
-    return t->updatefbFinished();
+    t->updatefbFinished();
 }
 
 // Dispatch from this static callback context to the member context.
@@ -163,12 +163,11 @@ void VncClientThread::setClientColorDepth(rfbClient *cl, VncClientThread::ColorD
     case bpp8:
         if (m_colorTable.isEmpty()) {
             m_colorTable.resize(256);
-            int r, g, b;
             for (int i = 0; i < 256; ++i) {
                 // Scale the 3-bit red, 3-bit green and 2-bit blue fields to the full 0-255 range.
-                r = (i & 0x07) * 255 / 7;
-                g = ((i >> 3) & 0x07) * 255 / 7;
-                b = ((i >> 6) & 0x03) * 255 / 3;
+                const int r = (i & 0x07) * 255 / 7;
+                const int g = ((i >> 3) & 0x07) * 255 / 7;
+                const int b = ((i >> 6) & 0x03) * 255 / 3;
                 m_colorTable[i] = qRgb(r, g, b);
             }
         }
@@ -1192,9 +1191,9 @@ bool KeyClientEvent::fire(rfbClient *cl) const
 bool ClientCutEvent::fire(rfbClient *cl) const
 {
     QByteArray latin1Bytes = text.toLatin1();
-    QByteArray utf8Bytes = text.toUtf8();
 
 #if SUPPORT_UTF8_CLIPBOARD
+    QByteArray utf8Bytes = text.toUtf8();
     rfbBool sendUtf8Result = SendClientCutTextUTF8(cl, utf8Bytes.data(), utf8Bytes.length());
     if (!sendUtf8Result) {
         // Some VNC servers may not support UTF-8 cut text, fallback to Latin1 if needed.

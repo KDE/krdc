@@ -55,8 +55,8 @@ void SmartcardReaderField::refreshReaders()
         char *readers = nullptr;
         DWORD length = SCARD_AUTOALLOCATE;
         if (SCardListReadersA(context, nullptr, reinterpret_cast<char *>(&readers), &length) == SCARD_S_SUCCESS) {
-            const QByteArray names(readers, length);
-            for (const QByteArray &name : names.split('\0')) {
+            const QList<QByteArray> names = QByteArray(readers, length).split('\0');
+            for (const QByteArray &name : names) {
                 if (!name.isEmpty()) {
                     const QString reader = QString::fromLocal8Bit(name);
                     addItem(reader, reader);

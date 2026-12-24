@@ -47,9 +47,7 @@ void RdpGraphics::onPointerFree(rdpContext * /*context*/, rdpPointer *pointer)
     auto ptx = reinterpret_cast<krdcPointer *>(pointer);
     WINPR_ASSERT(ptx);
 
-    if (ptx->pixmap) {
-        delete ptx->pixmap;
-    }
+    delete ptx->pixmap;
 }
 
 BOOL RdpGraphics::onPointerSet(rdpContext *context, rdpPointer *pointer)

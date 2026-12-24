@@ -56,7 +56,7 @@ HostSettingsDialog *TestViewFactory::createHostSettingsDialog(KConfigGroup confi
 
 QString TestViewFactory::scheme() const
 {
-    return QLatin1String("test");
+    return QStringLiteral("test");
 }
 
 #include "testviewfactory.moc"

@@ -141,7 +141,7 @@ Q_SIGNALS:
     // The server takes resizeDesktop() requests, though it may still refuse them
     void desktopResizable();
 
-public Q_SLOTS:
+public:
     void mouseEvent(int x, int y, int buttonMask);
     void keyEvent(int key, quint32 keycode, bool pressed);
     void clientCut(const QString &text);
@@ -246,7 +246,6 @@ private:
     // Turn on keepalive support.
     void clientSetKeepalive();
 
-private Q_SLOTS:
     void checkOutputErrorMessage();
 };
 

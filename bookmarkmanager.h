@@ -75,7 +75,7 @@ private Q_SLOTS:
     void openFolderinTabs(const KBookmarkGroup &bookmarkGroup) override;
 
 private:
-    QString urlForView(RemoteView *view) const;
+    QString urlForView(const RemoteView *view) const;
     QString titleForUrl(const QUrl &url) const;
 
     BookmarkMenu *m_bookmarkMenu;

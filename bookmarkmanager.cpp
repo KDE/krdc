@@ -133,15 +133,11 @@ void BookmarkManager::openFolderinTabs(const KBookmarkGroup &bookmarkGroup)
 
 QUrl BookmarkManager::currentUrl() const
 {
-    RemoteView *view = m_mainWindow->currentRemoteView();
-    if (view) {
-        return QUrl(urlForView(view));
-    } else {
-        return QUrl();
-    }
+    const RemoteView *view = m_mainWindow->currentRemoteView();
+    return view ? QUrl(urlForView(view)) : QUrl();
 }
 
-QString BookmarkManager::urlForView(RemoteView *view) const
+QString BookmarkManager::urlForView(const RemoteView *view) const
 {
     return view->connection()->url().toDisplayString(QUrl::UrlFormattingOption::StripTrailingSlash);
 }
@@ -166,7 +162,7 @@ QList<KBookmarkOwner::FutureBookmark> BookmarkManager::currentBookmarkList() con
     QList<KBookmarkOwner::FutureBookmark> list;
 
     const QList<RemoteView *> views = m_mainWindow->remoteViewList();
-    for (RemoteView *view : views) {
+    for (const RemoteView *view : views) {
         const QUrl url = view->connection()->url().adjusted(QUrl::RemovePassword);
         const QString title = titleForUrl(url);
         KBookmarkOwner::FutureBookmark bookmark = KBookmarkOwner::FutureBookmark(title, url, QString());

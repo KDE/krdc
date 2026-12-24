@@ -43,9 +43,9 @@ struct Input {
 };
 
 struct Key {
-    Qt::Key key;
-    quint32 keycode;
-    quint32 keysym;
+    Qt::Key key = Qt::Key_unknown;
+    quint32 keycode = 0;
+    quint32 keysym = 0;
     QString text;
 };
 

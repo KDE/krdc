@@ -41,6 +41,8 @@ static constexpr int s_iconSize = 22;
 
 class StageIcon : public QWidget
 {
+    Q_OBJECT
+
 public:
     enum class Kind {
         Pending,
@@ -812,7 +814,7 @@ void ConnectionStatusWidget::settleLayout()
     visit(m_content, false);
     visit(m_content, true);
     // Let the scroll area adopt the new content size now; only this widget's queued requests.
-    for (QObject *receiver : {static_cast<QObject *>(m_content), static_cast<QObject *>(m_scrollArea->viewport()), static_cast<QObject *>(m_scrollArea)}) {
+    for (QObject *receiver : std::initializer_list<QObject *>{m_content, m_scrollArea->viewport(), m_scrollArea}) {
         QCoreApplication::sendPostedEvents(receiver, QEvent::LayoutRequest);
     }
 }
@@ -876,3 +878,5 @@ QString ConnectionStatusWidget::diagnostics() const
     }
     return lines.join(QLatin1Char('\n'));
 }
+
+#include "connectionstatuswidget.moc"

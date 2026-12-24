@@ -71,7 +71,7 @@ private:
     QByteArray m_sshUserName;
     bool m_loopback;
     QString m_password;
-    PasswordOrigin m_passwordOrigin;
+    PasswordOrigin m_passwordOrigin = PasswordFromWallet;
 
     QSemaphore m_promptAnswered;
     std::atomic_bool m_stop_thread;

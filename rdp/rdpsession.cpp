@@ -54,11 +54,11 @@
 namespace
 {
 struct LocalScreenGeometry {
-    qsizetype id;
-    QScreen *screen;
+    qsizetype id = 0;
+    QScreen *screen = nullptr;
     QRect logicalRect;
     QRect rdpRect;
-    qreal scale;
+    qreal scale = 1;
     bool placed = false;
 };
 
@@ -1165,7 +1165,7 @@ void RdpSession::channelInitialized(void *context, const ChannelInitializedEvent
 void RdpSession::channelConnected(void *context, const ChannelConnectedEventArgs *e)
 {
     if (strcmp(e->name, CLIPRDR_SVC_CHANNEL_NAME) == 0) {
-        CliprdrClientContext *cliprdr = (CliprdrClientContext *)e->pInterface;
+        auto cliprdr = static_cast<CliprdrClientContext *>(e->pInterface);
 
         auto krdp = reinterpret_cast<RdpContext *>(context);
         WINPR_ASSERT(krdp);

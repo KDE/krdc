@@ -245,14 +245,14 @@ void SshTunnelThread::run()
         sin.sin_port = htons(m_tunnelPort);
         sin.sin_addr.s_addr = inet_addr("127.0.0.1");
 
-        if (bind(server_sock, (struct sockaddr *)&sin, sizeof sin) == -1) {
+        if (bind(server_sock, reinterpret_cast<sockaddr *>(&sin), sizeof sin) == -1) {
             Q_EMIT errorMessage(i18n("Error creating tunnel socket"), Failure::LocalSocket);
             return;
         }
 
         if (m_tunnelPort == 0) {
             socklen_t sin_len = sizeof sin;
-            if (getsockname(server_sock, (struct sockaddr *)&sin, &sin_len) == -1) {
+            if (getsockname(server_sock, reinterpret_cast<sockaddr *>(&sin), &sin_len) == -1) {
                 Q_EMIT errorMessage(i18n("Error creating tunnel socket"), Failure::LocalSocket);
                 return;
             }

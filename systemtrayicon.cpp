@@ -16,15 +16,15 @@ SystemTrayIcon::SystemTrayIcon(MainWindow *parent)
     : KStatusNotifierItem(parent)
     , m_mainWindow(parent)
 {
-    setIconByName(QLatin1String("krdc"));
+    setIconByName(QStringLiteral("krdc"));
     setStatus(KStatusNotifierItem::Active);
     setCategory(KStatusNotifierItem::ApplicationStatus);
 
-    setToolTipIconByName(QLatin1String("krdc"));
+    setToolTipIconByName(QStringLiteral("krdc"));
     setToolTipTitle(i18n("KDE Remote Desktop Client"));
 
     contextMenu()->addSeparator();
-    contextMenu()->addAction(parent->actionCollection()->action(QLatin1String("bookmark")));
+    contextMenu()->addAction(parent->actionCollection()->action(QStringLiteral("bookmark")));
     contextMenu()->addSeparator();
 
     connect(this, &KStatusNotifierItem::activateRequested, this, &SystemTrayIcon::checkActivatedWindow);

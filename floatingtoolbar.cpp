@@ -41,6 +41,8 @@ static constexpr int initialAutoHideTimeout = 2000;
  */
 class EdgeGlow : public QWidget
 {
+    Q_OBJECT
+
 public:
     explicit EdgeGlow(QWidget *parent)
         : QWidget(parent)
@@ -475,9 +477,9 @@ void FloatingToolBar::buildToolBar()
     mask.fill(Qt::white);
     maskPainter.setBrush(Qt::black);
     if (vertical) {
-        maskPainter.drawRoundedRect(topLeft ? -10 : 0, 0, myWidth + 10, myHeight, 2000 / (myWidth + 10), 2000 / myHeight, Qt::RelativeSize);
+        maskPainter.drawRoundedRect(topLeft ? -10 : 0, 0, myWidth + 10, myHeight, 2000.0 / (myWidth + 10), 2000.0 / myHeight, Qt::RelativeSize);
     } else {
-        maskPainter.drawRoundedRect(0, topLeft ? -10 : 0, myWidth, myHeight + 10, 2000 / myWidth, 2000 / (myHeight + 10), Qt::RelativeSize);
+        maskPainter.drawRoundedRect(0, topLeft ? -10 : 0, myWidth, myHeight + 10, 2000.0 / myWidth, 2000.0 / (myHeight + 10), Qt::RelativeSize);
     }
     maskPainter.end();
     setMask(mask);
@@ -509,9 +511,9 @@ void FloatingToolBar::buildToolBar()
     bufferPainter.setPen(pal.color(QPalette::Active, QPalette::Dark).lighter(40));
     bufferPainter.setRenderHints(QPainter::Antialiasing);
     if (vertical) {
-        bufferPainter.drawRoundedRect(topLeft ? -10 : 0, 0, myWidth + 10, myHeight, 2000 / (myWidth + 10), 2000 / myHeight, Qt::RelativeSize);
+        bufferPainter.drawRoundedRect(topLeft ? -10 : 0, 0, myWidth + 10, myHeight, 2000.0 / (myWidth + 10), 2000.0 / myHeight, Qt::RelativeSize);
     } else {
-        bufferPainter.drawRoundedRect(0, topLeft ? -10 : 0, myWidth, myHeight + 10, 2000 / myWidth, 2000 / (myHeight + 10), Qt::RelativeSize);
+        bufferPainter.drawRoundedRect(0, topLeft ? -10 : 0, myWidth, myHeight + 10, 2000.0 / myWidth, 2000.0 / (myHeight + 10), Qt::RelativeSize);
     }
     // 5.3. draw handle
     bufferPainter.translate(-0.5, -0.5);
@@ -643,3 +645,5 @@ void FloatingToolBar::animate()
         }
     }
 }
+
+#include "floatingtoolbar.moc"

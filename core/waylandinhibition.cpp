@@ -17,7 +17,7 @@
 class ShortcutsInhibitor : public QtWayland::zwp_keyboard_shortcuts_inhibitor_v1
 {
 public:
-    ShortcutsInhibitor(::zwp_keyboard_shortcuts_inhibitor_v1 *id)
+    explicit ShortcutsInhibitor(::zwp_keyboard_shortcuts_inhibitor_v1 *id)
         : QtWayland::zwp_keyboard_shortcuts_inhibitor_v1(id)
     {
     }
@@ -26,6 +26,7 @@ public:
     {
         destroy();
     }
+    Q_DISABLE_COPY_MOVE(ShortcutsInhibitor)
 
     void zwp_keyboard_shortcuts_inhibitor_v1_active() override
     {
@@ -48,6 +49,8 @@ private:
 
 class ShortcutsInhibitManager : public QWaylandClientExtensionTemplate<ShortcutsInhibitManager>, public QtWayland::zwp_keyboard_shortcuts_inhibit_manager_v1
 {
+    Q_OBJECT
+
 public:
     ShortcutsInhibitManager()
         : QWaylandClientExtensionTemplate<ShortcutsInhibitManager>(1)
@@ -119,7 +122,7 @@ WaylandInhibition::WaylandInhibition(QWidget *widget)
 
 WaylandInhibition::~WaylandInhibition()
 {
-    disableInhibition();
+    WaylandInhibition::disableInhibition();
 }
 
 bool WaylandInhibition::shortcutsAreInhibited() const
@@ -145,3 +148,5 @@ void WaylandInhibition::disableInhibition()
         m_window = nullptr;
     }
 }
+
+#include "waylandinhibition.moc"

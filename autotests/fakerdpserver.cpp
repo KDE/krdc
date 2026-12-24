@@ -239,7 +239,7 @@ FakeRdpServer::FakeRdpServer()
         || shutdown(sockets[1], SHUT_WR) != 0) {
         qFatal("Cannot create a connection request");
     }
-    incomingConnection(sockets[0]);
+    FakeRdpServer::incomingConnection(sockets[0]);
     m_peer->CheckFileDescriptor(m_peer);
     closeConnection();
     ::close(sockets[1]);

@@ -16,6 +16,8 @@ namespace
 {
 class SideTabStyle : public QProxyStyle
 {
+    Q_OBJECT
+
 public:
     using QProxyStyle::QProxyStyle;
 
@@ -297,10 +299,11 @@ bool TabbedViewWidget::isEmptyTabbarSpace(const QPoint &point) const
             }
         }
 
-        for (int i = 0; i < count(); ++i)
+        for (int i = 0; i < count(); ++i) {
             if (tabBar()->tabRect(i).contains(tabBar()->mapFromParent(point))) {
                 return false;
             }
+        }
 
         return true;
     }
@@ -340,3 +343,5 @@ void TabbedViewWidget::mouseReleaseEvent(QMouseEvent *event)
 
     QTabWidget::mouseReleaseEvent(event);
 }
+
+#include "tabbedviewwidget.moc"

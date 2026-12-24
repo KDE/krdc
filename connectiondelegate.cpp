@@ -36,18 +36,16 @@ QString ConnectionDelegate::displayText(const QVariant &value, const QLocale &lo
                     return i18n("Less than a minute ago");
                 }
                 return i18np("A minute ago", "%1 minutes ago", minutesAgo);
-            } else {
-                return i18np("An hour ago", "%1 hours ago", hoursAgo);
             }
-        } else { // 1 day or more
-            if (daysAgo < 30) {
-                return i18np("Yesterday", "%1 days ago", daysAgo);
-            }
-            if (daysAgo < 365) {
-                return i18np("Over a month ago", "%1 months ago", daysAgo / 30);
-            }
-            return i18np("A year ago", "%1 years ago", daysAgo / 365);
+            return i18np("An hour ago", "%1 hours ago", hoursAgo);
         }
+        if (daysAgo < 30) {
+            return i18np("Yesterday", "%1 days ago", daysAgo);
+        }
+        if (daysAgo < 365) {
+            return i18np("Over a month ago", "%1 months ago", daysAgo / 30);
+        }
+        return i18np("A year ago", "%1 years ago", daysAgo / 365);
     }
     // These aren't the strings you're looking for, move along.
     return QStyledItemDelegate::displayText(value, locale);

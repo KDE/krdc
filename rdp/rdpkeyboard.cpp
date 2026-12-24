@@ -21,10 +21,10 @@
 static constexpr int fallbackLayout = 7; // US English
 
 struct Layout {
-    int value; // Stored in the settings: never change or reuse one, take the next free one for a new layout
+    int value = 0; // Stored in the settings: never change or reuse one, take the next free one for a new layout
     KLazyLocalizedString name;
-    int windowsId;
-    const char *xkbLayouts; // Separated by spaces; "us(dvorak)" is any variant of us that starts with dvorak
+    int windowsId = 0;
+    const char *xkbLayouts = nullptr; // Separated by spaces; "us(dvorak)" is any variant of us that starts with dvorak
 };
 
 // clang-format off

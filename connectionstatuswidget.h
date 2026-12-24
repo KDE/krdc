@@ -72,7 +72,7 @@ private:
     };
 
     struct Row {
-        ConnectionError::Stage stage;
+        ConnectionError::Stage stage = ConnectionError::Stage::Unknown;
         State state = State::Pending;
         QWidget *container = nullptr;
         StageIcon *icon = nullptr;

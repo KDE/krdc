@@ -100,6 +100,8 @@ void enableToolbarKeyboardFocus(QToolBar *toolbar)
 // Installed after KXmlGui's KToolTipHelper, so it runs first.
 class ShortcutToolTips : public QObject
 {
+    Q_OBJECT
+
 public:
     explicit ShortcutToolTips(QWidget *window)
         : QObject(window)
@@ -140,6 +142,8 @@ private:
 // The view handles taps itself while it has focus; this lets them work everywhere else.
 class HostKeyTaps : public QObject
 {
+    Q_OBJECT
+
 public:
     HostKeyTaps(QWidget *window, std::function<void()> tapped)
         : QObject(window)
@@ -248,7 +252,8 @@ MainWindow::MainWindow(QWidget *parent)
     createDockWidget();
 
     setupGUI(ToolBar | Keys | Save | Create);
-    for (QToolBar *toolbar : toolBars()) {
+    const auto toolbars = toolBars();
+    for (QToolBar *toolbar : toolbars) {
         enableToolbarKeyboardFocus(toolbar);
     }
 
@@ -657,7 +662,8 @@ void MainWindow::openFromConnectionList(const QString &urlString, const QString 
 {
     const QUrl url(urlString);
     // first check if url has already been opened; in case show the tab
-    for (ConnectionTab *tab : connectionTabs()) {
+    const QList<ConnectionTab *> tabs = connectionTabs();
+    for (ConnectionTab *tab : tabs) {
         if (tab->view() && tab->view()->connection()->url().matches(url, QUrl::RemovePassword)) {
             m_tabWidget->setCurrentWidget(tab);
             return;
@@ -794,7 +800,8 @@ void MainWindow::applyMainWindowSettings(const KConfigGroup &group)
     // transition only change the autosave policy; we restore the live UI state ourselves.
     if (!m_updatingFullscreen) {
         KXmlGuiWindow::applyMainWindowSettings(group);
-        for (QToolBar *toolbar : toolBars()) {
+        const auto toolbars = toolBars();
+        for (QToolBar *toolbar : toolbars) {
             enableToolbarKeyboardFocus(toolbar);
         }
     }
@@ -809,7 +816,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
     QScopedValueRollback<bool> updatingFullscreen(m_updatingFullscreen, true);
 
     // Keys go to the remote desktop while it has focus, so only give it focus if it had it
-    RemoteView *currentView = currentRemoteView();
+    const RemoteView *currentView = currentRemoteView();
     const bool keyboardLocal = currentView && currentView->connection()->acceptsInput() && !currentView->keyboardCaptured();
 
     if (!fullscreen) {
@@ -822,12 +829,13 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         m_remoteDesktopsDockWidget->setVisible(m_guiItemsState.dockWidget);
         menuBar()->setVisible(m_guiItemsState.menuBar);
         statusBar()->setVisible(m_guiItemsState.statusBar);
-        toolBars().first()->setVisible(m_guiItemsState.toolBar);
+        toolBars().constFirst()->setVisible(m_guiItemsState.toolBar);
 
         m_tabWidget->tabBar()->setHidden(m_tabWidget->count() <= 1 && !Settings::showTabBar());
         m_tabWidget->setDocumentMode(false);
 
-        for (RemoteView *view : remoteViewList()) {
+        const QList<RemoteView *> views = remoteViewList();
+        for (RemoteView *view : views) {
             view->switchFullscreen(false);
             view->enableScaling(view->connection()->hostSettings()->windowedScale());
         }
@@ -845,7 +853,7 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         m_guiItemsState = {.dockWidget = !m_remoteDesktopsDockWidget->isHidden(),
                            .menuBar = !menuBar()->isHidden(),
                            .statusBar = !statusBar()->isHidden(),
-                           .toolBar = !toolBars().first()->isHidden()};
+                           .toolBar = !toolBars().constFirst()->isHidden()};
 
         // Keep the group while autosaving is disabled: autoSaveConfigGroup()
         // returns an invalid group until autosaving is enabled again.
@@ -858,21 +866,23 @@ void MainWindow::applyFullscreenState(bool fullscreen)
         m_remoteDesktopsDockWidget->setVisible(false);
         menuBar()->setVisible(false);
         statusBar()->setVisible(false);
-        toolBars().first()->setVisible(false);
+        toolBars().constFirst()->setVisible(false);
 
         m_tabWidget->tabBar()->hide();
         m_tabWidget->setDocumentMode(true);
 
-        for (RemoteView *currentView : remoteViewList()) {
-            currentView->enableScaling(currentView->connection()->hostSettings()->fullscreenScale());
-            currentView->switchFullscreen(true);
+        const QList<RemoteView *> views = remoteViewList();
+        for (RemoteView *view : views) {
+            view->enableScaling(view->connection()->hostSettings()->fullscreenScale());
+            view->switchFullscreen(true);
         }
 
         updateFullscreenAction(true);
         showRemoteViewToolbar();
     }
 
-    for (ConnectionTab *tab : connectionTabs()) {
+    const QList<ConnectionTab *> tabs = connectionTabs();
+    for (ConnectionTab *tab : tabs) {
         RemoteView *view = tab->view();
         if (!view) {
             continue;
@@ -1038,7 +1048,8 @@ QString MainWindow::keyboardCapturedMessage() const
 
 void MainWindow::minimizeFullScreen()
 {
-    for (RemoteView *view : remoteViewList()) {
+    const QList<RemoteView *> views = remoteViewList();
+    for (RemoteView *view : views) {
         view->setFullscreenMinimized(true);
     }
     showMinimized();
@@ -1134,7 +1145,7 @@ void MainWindow::openTabSettings(int index)
         return;
     }
     // Not view(), which is already null if reconnecting was canceled
-    RemoteView *view = qobject_cast<RemoteView *>(tab->widget());
+    const auto *view = qobject_cast<RemoteView *>(tab->widget());
     if (!view) {
         return;
     }
@@ -1444,7 +1455,8 @@ void MainWindow::applyHostConfiguration(const QString &urlString)
 
     const QString normalized = QUrl::fromUserInput(urlString).toDisplayString(QUrl::StripTrailingSlash);
     bool updatedOpenView = false;
-    for (RemoteView *view : remoteViewList()) {
+    const QList<RemoteView *> views = remoteViewList();
+    for (RemoteView *view : views) {
         if (view->connection()->url().toDisplayString(QUrl::StripTrailingSlash) == normalized) {
             view->updateConfiguration();
             updatedOpenView = true;
@@ -1480,7 +1492,8 @@ void MainWindow::updateConfiguration()
         m_systemTrayIcon = nullptr;
     }
 
-    for (ConnectionTab *tab : connectionTabs()) {
+    const QList<ConnectionTab *> tabs = connectionTabs();
+    for (ConnectionTab *tab : tabs) {
         tab->setBackgroundColor(Settings::backgroundColor());
     }
 
@@ -1489,7 +1502,8 @@ void MainWindow::updateConfiguration()
     updateAutoReconnect();
 
     // Send update configuration message to all views
-    for (RemoteView *view : remoteViewList()) {
+    const QList<RemoteView *> views = remoteViewList();
+    for (RemoteView *view : views) {
         view->updateConfiguration();
     }
     m_sessionActions->updateZoomActions();
@@ -1516,7 +1530,8 @@ void MainWindow::quit(bool systemEvent)
 
         if (Settings::rememberSessions()) {
             QStringList list;
-            for (ConnectionTab *tab : connectionTabs()) {
+            const QList<ConnectionTab *> tabs = connectionTabs();
+            for (const ConnectionTab *tab : tabs) {
                 const QUrl url = tab->view() ? tab->view()->connection()->url() : tab->url();
                 list.append(url.toDisplayString(QUrl::StripTrailingSlash));
             }
@@ -1541,7 +1556,8 @@ void MainWindow::quit(bool systemEvent)
 
         // Release all first, so quitting is not reported as unexpected.
         const QList<RemoteView *> views = remoteViewList();
-        for (ConnectionTab *tab : connectionTabs()) {
+        const QList<ConnectionTab *> tabs = connectionTabs();
+        for (ConnectionTab *tab : tabs) {
             tab->releaseView();
         }
         for (const RemoteView *view : views) {
@@ -1578,13 +1594,15 @@ void MainWindow::changeEvent(QEvent *event)
         const bool nowMinimized = windowState() & Qt::WindowMinimized;
 
         if (!wasMinimized && nowMinimized && (wasFullScreen || nowFullScreen)) {
-            for (RemoteView *view : remoteViewList()) {
+            const QList<RemoteView *> views = remoteViewList();
+            for (RemoteView *view : views) {
                 view->setFullscreenMinimized(true);
             }
         }
 
         if (wasMinimized && !nowMinimized) {
-            for (RemoteView *view : remoteViewList()) {
+            const QList<RemoteView *> views = remoteViewList();
+            for (RemoteView *view : views) {
                 view->setFullscreenMinimized(false);
             }
         }
@@ -1596,7 +1614,7 @@ void MainWindow::changeEvent(QEvent *event)
         // Don't capture the keyboard again when the window comes back, so Alt+Tab keeps
         // working until the user types or clicks into the session.
         if (!isActiveWindow()) {
-            RemoteView *view = currentRemoteView();
+            const RemoteView *view = currentRemoteView();
             QWidget *anchor = sessionFocusAnchor();
             if (view && anchor && focusWidget() == view && view->connection()->acceptsInput()) {
                 anchor->setFocus(Qt::ActiveWindowFocusReason);
@@ -1611,7 +1629,8 @@ void MainWindow::changeEvent(QEvent *event)
                 return;
             }
 
-            for (RemoteView *view : remoteViewList()) {
+            const QList<RemoteView *> views = remoteViewList();
+            for (RemoteView *view : views) {
                 view->setFullscreenMinimized(false);
             }
         });
@@ -1699,7 +1718,8 @@ QList<ConnectionTab *> MainWindow::connectionTabs() const
 QList<RemoteView *> MainWindow::remoteViewList() const
 {
     QList<RemoteView *> views;
-    for (ConnectionTab *tab : connectionTabs()) {
+    const QList<ConnectionTab *> tabs = connectionTabs();
+    for (const ConnectionTab *tab : tabs) {
         if (RemoteView *view = tab->view()) {
             views.append(view);
         }
@@ -1781,7 +1801,8 @@ QString MainWindow::connectionName(QWidget *tab, const QUrl &url) const
 
 void MainWindow::updateAutoReconnect()
 {
-    for (ConnectionTab *tab : connectionTabs()) {
+    const QList<ConnectionTab *> tabs = connectionTabs();
+    for (const ConnectionTab *tab : tabs) {
         tab->statusWidget()->setAutoReconnect(HostSettings::autoReconnect(HostSettingsEditor::configGroup(tab->url())));
     }
     updateActionStatus();
@@ -1796,3 +1817,5 @@ void MainWindow::setHostAutoReconnect(const QUrl &url, bool reconnect)
     Settings::self()->config()->sync();
     updateAutoReconnect();
 }
+
+#include "mainwindow.moc"

@@ -47,12 +47,12 @@ struct Certificate {
     QString toString() const;
 
     QString host;
-    quint16 port;
+    quint16 port = 0;
     QString commonName;
     QString subject;
     QString issuer;
     QString fingerprint;
-    int flags;
+    int flags = 0;
 };
 
 class RdpSession : public QObject
@@ -61,9 +61,9 @@ class RdpSession : public QObject
 
 public:
     struct MonitorGeometry {
-        int id;
+        int id = 0;
         QRect virtualRect;
-        bool primary;
+        bool primary = false;
     };
 
     /**
