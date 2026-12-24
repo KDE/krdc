@@ -89,6 +89,12 @@ static QByteArray buildTestDib32(const QImage &image)
     return dib;
 }
 
+static QByteArray withoutImageSize(QByteArray dib)
+{
+    qToLittleEndian<quint32>(0, dib.data() + 20); // biSizeImage
+    return dib;
+}
+
 static QByteArray withColorMasks(QByteArray dib)
 {
     // BI_BITFIELDS puts red, green and blue masks between a 40-byte header and the pixels ([MS-WMF] 2.2.2.9)
@@ -422,11 +428,12 @@ void RdpClipboardTest::serverImageDecoding_data()
     QTest::addColumn<QString>("formatName");
     QTest::addColumn<QByteArray>("payload");
 
-    QImage expected(2, 2, QImage::Format_RGB32);
-    expected.setPixel(0, 0, qRgb(0x12, 0x34, 0x56));
-    expected.setPixel(1, 0, qRgb(0x65, 0x43, 0x21));
-    expected.setPixel(0, 1, qRgb(0xFE, 0xDC, 0xBA));
-    expected.setPixel(1, 1, qRgb(0xAB, 0xCD, 0xEF));
+    // Large enough that reading from a wrong offset stays within the data
+    QImage expected(64, 64, QImage::Format_RGB32);
+    expected.fill(qRgb(0x12, 0x34, 0x56));
+    expected.setPixel(63, 0, qRgb(0x65, 0x43, 0x21));
+    expected.setPixel(0, 63, qRgb(0xFE, 0xDC, 0xBA));
+    expected.setPixel(63, 63, qRgb(0xAB, 0xCD, 0xEF));
 
     QByteArray png;
     QBuffer buffer(&png);
@@ -435,6 +442,7 @@ void RdpClipboardTest::serverImageDecoding_data()
 
     QTest::newRow("CF_DIB") << quint32(CF_DIB) << QString() << buildTestDib32(expected);
     QTest::newRow("CF_DIB with color masks") << quint32(CF_DIB) << QString() << withColorMasks(buildTestDib32(expected));
+    QTest::newRow("CF_DIB with color masks, without image size") << quint32(CF_DIB) << QString() << withColorMasks(withoutImageSize(buildTestDib32(expected)));
     QTest::newRow("PNG") << quint32(0xC101) << QStringLiteral("PNG") << png;
 }
 
@@ -462,11 +470,11 @@ void RdpClipboardTest::serverImageDecoding()
         Timeout));
 
     const QImage actual = QApplication::clipboard()->image();
-    QCOMPARE(actual.size(), QSize(2, 2));
+    QCOMPARE(actual.size(), QSize(64, 64));
     QCOMPARE(actual.pixel(0, 0), qRgb(0x12, 0x34, 0x56));
-    QCOMPARE(actual.pixel(1, 0), qRgb(0x65, 0x43, 0x21));
-    QCOMPARE(actual.pixel(0, 1), qRgb(0xFE, 0xDC, 0xBA));
-    QCOMPARE(actual.pixel(1, 1), qRgb(0xAB, 0xCD, 0xEF));
+    QCOMPARE(actual.pixel(63, 0), qRgb(0x65, 0x43, 0x21));
+    QCOMPARE(actual.pixel(0, 63), qRgb(0xFE, 0xDC, 0xBA));
+    QCOMPARE(actual.pixel(63, 63), qRgb(0xAB, 0xCD, 0xEF));
     QCOMPARE(m_server->clientDataRequests, QList<quint32>{formatId});
 }
 

@@ -106,7 +106,7 @@ QImage dibToQImage(const BYTE *data, UINT32 size)
     bmpHeader.bfType[1] = 'M';
 
     UINT32 pixelDataSize = bmi->biSizeImage;
-    if (pixelDataSize == 0 && bmi->biCompression == BI_RGB) {
+    if (pixelDataSize == 0 && (bmi->biCompression == BI_RGB || bmi->biCompression == BI_BITFIELDS)) {
         UINT32 rowSize = ((bmi->biWidth * bmi->biBitCount + 31) / 32) * 4;
         pixelDataSize = rowSize * abs(static_cast<INT32>(bmi->biHeight));
     }
