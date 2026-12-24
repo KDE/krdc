@@ -350,10 +350,7 @@ QPointF RemoteView::framebufferPosition(const QPointF &position) const
 
 void RemoteView::handleMouseEvent(QMouseEvent *event)
 {
-    // QMouseEvent::position() can be rounded (bug in Qt), but QMouseEvent::globalPosition() is not.
-    const QPointF globalPosition = event->globalPosition();
-    const QPointF position = event->position().toPoint() + (globalPosition - globalPosition.toPoint());
-    m_connection->sendPointerEvent(event, framebufferPosition(position));
+    m_connection->sendPointerEvent(event, framebufferPosition(event->position()));
 }
 
 void RemoteView::handleWheelEvent(QWheelEvent *event)
