@@ -12,15 +12,8 @@ VncView::VncView(VncConnection *connection, QWidget *parent)
     : RemoteView(connection, parent)
     , m_vncConnection(connection)
 {
-    connect(connection, &RemoteConnection::statusChanged, this, [this](RemoteConnection::RemoteStatus status) {
-        if (status == RemoteConnection::Connected) {
-            prepareForFrames();
-        }
-    });
-    connect(connection, &VncConnection::localCursorNeeded, this, [this] {
-        setCursor(localDefaultCursor());
-        m_forceLocalCursor = true;
-    });
+    setAttribute(Qt::WA_OpaquePaintEvent);
+    setFocusPolicy(Qt::WheelFocus);
 
     // Wait until the user stops dragging
     m_desktopResizeTimer.setSingleShot(true);
@@ -28,17 +21,6 @@ VncView::VncView(VncConnection *connection, QWidget *parent)
     connect(&m_desktopResizeTimer, &QTimer::timeout, this, &VncView::requestDesktopSize);
     connect(connection, &VncConnection::desktopResizable, this, &VncView::requestDesktopSize);
     connect(connection, &RemoteConnection::viewOnlyChanged, this, &VncView::requestDesktopSize);
-}
-
-void VncView::prepareForFrames()
-{
-    setAttribute(Qt::WA_OpaquePaintEvent);
-
-    if (!m_hasRemoteCursor) {
-        setCursor(((localCursorState() == CursorOn) || m_forceLocalCursor) ? localDefaultCursor() : Qt::BlankCursor);
-    }
-
-    setFocusPolicy(Qt::WheelFocus);
 }
 
 QSize VncView::sizeHint() const
@@ -107,7 +89,6 @@ void VncView::requestDesktopSize()
 void VncView::showLocalCursor(LocalCursorState state)
 {
     RemoteView::showLocalCursor(state);
-    m_hasRemoteCursor = false;
 
     if (state == CursorOn) {
         // show local cursor, hide remote one
@@ -121,6 +102,5 @@ void VncView::showLocalCursor(LocalCursorState state)
 
 void VncView::setRemoteCursor(const QCursor &cursor)
 {
-    m_hasRemoteCursor = true;
     setCursor(cursor);
 }

@@ -48,8 +48,6 @@ public:
 Q_SIGNALS:
     /** Emitted when the server takes requestDesktopSize(), though it may still refuse a size. */
     void desktopResizable();
-    /** Emitted when the server never shows a cursor. */
-    void localCursorNeeded();
 
 protected:
     bool startConnection() override;

@@ -113,6 +113,7 @@ private Q_SLOTS:
     void colorDepthAndQuality_data();
     void colorDepthAndQuality();
     void liveQualityUpdate();
+    void viewOnlyKeepsCursorVisible();
 #if SUPPORT_DESKTOP_RESIZE
     void resizeDesktop();
 #endif
@@ -552,6 +553,20 @@ void VncTest::liveQualityUpdate()
     QCOMPARE(updated.preferredEncoding, rfbEncodingTight);
     QCOMPARE(updated.compressLevel, 2);
     QCOMPARE(updated.jpegQualityLevel, -1);
+}
+
+// The server draws its own cursor into the picture, so the local one must not be hidden
+void VncTest::viewOnlyKeepsCursorVisible()
+{
+    m_server = std::make_unique<FakeVncServer>(FakeVncServer::Options{});
+    const QUrl url(QStringLiteral("vnc://127.0.0.1:%1").arg(m_server->serverPort()));
+    m_view.reset(m_factory->createView(m_factory->createConnection(url, m_config.group(QStringLiteral("host"))), nullptr));
+    m_view->showLocalCursor(RemoteView::CursorOff);
+    m_view->connection()->setViewOnly(true);
+
+    QVERIFY(m_view->connection()->start());
+    QTRY_COMPARE_WITH_TIMEOUT(m_view->connection()->status(), RemoteConnection::Connected, Timeout);
+    QCOMPARE(m_view->cursor().shape(), Qt::ArrowCursor);
 }
 
 #if SUPPORT_DESKTOP_RESIZE

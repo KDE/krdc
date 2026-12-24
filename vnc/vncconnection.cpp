@@ -245,7 +245,8 @@ void VncConnection::outputErrorMessage(VncClientThread::FailureReason reason, co
     qCritical(KRDC) << reason << details;
 
     if (reason == Reason::AppleCompatibility) {
-        Q_EMIT localCursorNeeded();
+        // The server never shows a cursor
+        Q_EMIT cursorChanged(QCursor(Qt::ArrowCursor));
         return;
     }
 

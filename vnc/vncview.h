@@ -34,13 +34,10 @@ protected:
     void setRemoteCursor(const QCursor &cursor) override;
 
 private:
-    void prepareForFrames();
     void requestDesktopSize();
 
     VncConnection *const m_vncConnection;
     QTimer m_desktopResizeTimer;
-    bool m_forceLocalCursor = false;
-    bool m_hasRemoteCursor = false;
 };
 
 #endif
