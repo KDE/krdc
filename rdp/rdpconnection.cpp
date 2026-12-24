@@ -90,8 +90,9 @@ QSize RdpConnection::framebufferSize() const
 
 void RdpConnection::withFramebuffer(const std::function<void(const QImage &)> &use)
 {
-    if (m_session && !m_session->videoBuffer()->isNull()) {
-        use(*m_session->videoBuffer());
+    const QImage buffer = m_session ? m_session->videoBuffer() : QImage();
+    if (!buffer.isNull()) {
+        use(buffer);
     }
 }
 

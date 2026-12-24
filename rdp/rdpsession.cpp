@@ -225,21 +225,21 @@ BOOL RdpSession::postConnect(freerdp *rdp)
 
     session->setState(State::Connected);
 
-    auto &buffer = session->m_videoBuffer;
-    buffer =
-        QImage(freerdp_settings_get_uint32(settings, FreeRDP_DesktopWidth), freerdp_settings_get_uint32(settings, FreeRDP_DesktopHeight), QImage::Format_RGB32);
+    QImage buffer(freerdp_settings_get_uint32(settings, FreeRDP_DesktopWidth),
+                  freerdp_settings_get_uint32(settings, FreeRDP_DesktopHeight),
+                  QImage::Format_RGB32);
 
     if (!gdi_init_ex(rdp, PIXEL_FORMAT_BGRX32, buffer.bytesPerLine(), buffer.bits(), nullptr)) {
         qCWarning(KRDC) << "Could not initialize GDI subsystem";
         return false;
     }
+    session->setVideoBuffer(std::move(buffer));
 
     auto gdi = ctx->gdi;
     if (!gdi || gdi->width < 0 || gdi->height < 0) {
         return false;
     }
 
-    session->m_size = QSize(gdi->width, gdi->height);
     Q_EMIT session->sizeChanged();
 
     ctx->update->EndPaint = endPaint;
@@ -1118,16 +1118,16 @@ BOOL RdpSession::resizeDisplay(rdpContext *context)
     auto settings = context->settings;
     WINPR_ASSERT(settings);
 
-    auto &buffer = session->m_videoBuffer;
-    buffer =
-        QImage(freerdp_settings_get_uint32(settings, FreeRDP_DesktopWidth), freerdp_settings_get_uint32(settings, FreeRDP_DesktopHeight), QImage::Format_RGB32);
+    QImage buffer(freerdp_settings_get_uint32(settings, FreeRDP_DesktopWidth),
+                  freerdp_settings_get_uint32(settings, FreeRDP_DesktopHeight),
+                  QImage::Format_RGB32);
 
     if (!gdi_resize_ex(gdi, buffer.width(), buffer.height(), buffer.bytesPerLine(), PIXEL_FORMAT_BGRX32, buffer.bits(), nullptr)) {
         qCWarning(KRDC) << "Failed resizing GDI subsystem";
         return false;
     }
 
-    session->m_size = buffer.size();
+    session->setVideoBuffer(std::move(buffer));
     Q_EMIT session->sizeChanged();
 
     return true;
@@ -1369,6 +1369,7 @@ void RdpSession::setHostSettings(RdpHostSettings *hostSettings)
 
 QSize RdpSession::size() const
 {
+    const std::scoped_lock lock(m_videoBufferMutex);
     return m_size;
 }
 
@@ -1438,9 +1439,17 @@ void RdpSession::stopInBackground(std::shared_ptr<RdpSession> session)
     });
 }
 
-const QImage *RdpSession::videoBuffer() const
+QImage RdpSession::videoBuffer() const
 {
-    return &m_videoBuffer;
+    const std::scoped_lock lock(m_videoBufferMutex);
+    return m_videoBuffer;
+}
+
+void RdpSession::setVideoBuffer(QImage &&buffer)
+{
+    const std::scoped_lock lock(m_videoBufferMutex);
+    m_size = buffer.size();
+    m_videoBuffer = std::move(buffer);
 }
 
 bool RdpSession::sendUnicodeCharacter(char32_t character)

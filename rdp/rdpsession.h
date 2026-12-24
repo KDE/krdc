@@ -185,7 +185,8 @@ public:
     void setRemoteCursor(const QCursor &cursor);
     void setRemoteCursorPosition(QPoint position);
 
-    const QImage *videoBuffer() const;
+    /** The remote desktop. The copy stays valid when the desktop is resized. */
+    QImage videoBuffer() const;
 
     Q_SIGNAL void rectangleUpdated(const QRect &rectangle);
 
@@ -255,6 +256,7 @@ public:
 
 private:
     void setState(State newState);
+    void setVideoBuffer(QImage &&buffer);
 
     bool onAuthenticate(char **username, char **password, char **domain);
     bool onAuthenticateGateway(char **username, char **password, char **domain);
@@ -320,6 +322,7 @@ private:
 
     std::thread m_thread;
 
+    mutable std::mutex m_videoBufferMutex; // also protects m_size, once connected
     QImage m_videoBuffer;
     std::atomic_bool m_errorEmitted = false;
 
