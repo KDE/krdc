@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 02:53+0000\n"
-"PO-Revision-Date: 2026-12-19 08:27+0400\n"
+"PO-Revision-Date: 2026-12-24 10:25+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -974,7 +974,7 @@ msgstr "الجلسات"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "تحقق من مفتاح مضيف SSH"
 
 #: core/remoteview.cpp:718
 #, kde-format
@@ -984,6 +984,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"قدم خادم SSH %1 على المنفذ %2 مفتاح مضيف غير معروف.\n"
+"\n"
+"البصمة: %3"
 
 #: core/remoteview.cpp:720
 #, kde-format
@@ -993,16 +996,14 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"قارن البصمة ببصمة حصلت عليها من مدير الخادم عبر قناة موثوقة. إن تطابقت، احفظ "
+"المفتاح وتابع الاتصال."
 
 #: core/remoteview.cpp:722
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "أخر اتصال"
+msgstr "ثِق واتصل"
 
 #: core/remoteview.cpp:758
 #, kde-format
@@ -1103,24 +1104,18 @@ msgid ""
 msgstr "أغلق التطبيقات الأخرى التي تفتح اتصالات شبكة كثيرة، ثم اتصل مجددًا."
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "التأكد من مفتاح المضيف فشل"
+msgstr "فشل التحقق من مفتاح مضيف SSH"
 
 #: core/remoteview.cpp:811
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
-msgstr ""
-"إذا تغيرت شهادة الخادم بشكل غير متوقع، فأكد التغيير مع مدير الخادم قبل قبوله."
+msgstr "أكّد بصمة مفتاح مضيف SSH مع مدير الخادم قبل الاتصال مجددًا."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1130,43 +1125,33 @@ msgstr "خطأ في  الاتّصال ب%1: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "تعذّرت قراءة بصمة مفتاح مضيف SSH."
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"إذا تغيرت شهادة الخادم بشكل غير متوقع، فأكد التغيير مع مدير الخادم قبل قبوله."
+"قدّم خادم SSH مفتاح مضيف مختلفًا بعد التأكيد. تحقق من التغيير مع مدير الخادم."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "تعذّر حفظ مفتاح مضيف SSH في ملف المضيفين المعروفين: %1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"إذا تغيرت شهادة الخادم بشكل غير متوقع، فأكد التغيير مع مدير الخادم قبل قبوله."
+"قدّم خادم SSH مفتاح مضيف مختلفًا عن المسجّل. تحقق من التغيير مع مدير الخادم."
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "تعذّر الاتصال بـ %1"
+msgstr "تعذّر فحص مفتاح مضيف SSH: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format

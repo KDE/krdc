@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kdenetwork-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 02:53+0000\n"
-"PO-Revision-Date: 2026-12-17 22:12+0300\n"
+"PO-Revision-Date: 2026-12-24 18:06+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -230,7 +230,7 @@ msgstr "Kullanılamaz URL"
 #: config/hostpreferenceslist.cpp:99 mainwindow.cpp:975
 #, kde-format
 msgid "The selected host cannot be handled."
-msgstr "Seçilen makine kullanılmaz."
+msgstr "Seçilen ana bilgisayar kullanılamıyor."
 
 #: config/preferencesdialog.cpp:24
 #, kde-format
@@ -246,12 +246,12 @@ msgstr "Genel Yapılandırma"
 #: config/preferencesdialog.cpp:28
 #, kde-format
 msgid "Hosts"
-msgstr "Makineler"
+msgstr "Ana Makineler"
 
 #: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
 msgid "Host Configuration"
-msgstr "Makine Yapılandırması"
+msgstr "Ana Bilgisayar Yapılandırması"
 
 #: config/preferencesdialog.cpp:33 config/preferencesdialog.cpp:34
 #, kde-format
@@ -589,7 +589,7 @@ msgstr "SSH tüneli açılıyor…"
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Looking up the host name"
-msgstr "Makine adı aranıyor…"
+msgstr "Ana bilgisayar adı aranıyor…"
 
 #: core/connectionerror.cpp:19
 #, kde-format
@@ -643,7 +643,9 @@ msgstr "SSH tüneli açılamadı"
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH tunnel user name and port in the host settings."
-msgstr "Makine ayarlarında, SSH tüneli kullanıcı adını ve kapısını denetleyin."
+msgstr ""
+"Ana bilgisayar ayarlarında, SSH tüneli kullanıcı adını ve kapısını "
+"denetleyin."
 
 #: core/connectionerror.cpp:48
 #, kde-format
@@ -746,8 +748,8 @@ msgctxt "@info"
 msgid ""
 "Review the security settings for this host, or reset them to their defaults."
 msgstr ""
-"Bu makine için olan güvenlik ayarlarını denetleyin veya onları varsayılan "
-"değerlerine sıfırlayın."
+"Bu ana bilgisayar için olan güvenlik ayarlarını denetleyin veya onları "
+"varsayılan değerlerine sıfırlayın."
 
 #: core/connectionerror.cpp:76
 #, kde-format
@@ -804,8 +806,8 @@ msgid ""
 "Reset advanced options in the host settings, such as graphics acceleration "
 "or color depth, to their defaults."
 msgstr ""
-"Makine ayarlarında, grafik ivmelendirme veya renk derinliği gibi gelişmiş "
-"ayarları varsayılan değerlerine sıfırlayın."
+"Ana bilgisayar ayarlarında, grafik ivmelendirme veya renk derinliği gibi "
+"gelişmiş ayarları varsayılan değerlerine sıfırlayın."
 
 #: core/connectionerror.cpp:91
 #, kde-format
@@ -980,7 +982,7 @@ msgstr "Oturumlar"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "SSH Ana Bilgisayar Anahtarı Denetle"
 
 #: core/remoteview.cpp:718
 #, kde-format
@@ -990,6 +992,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"%2. kapıdaki SSH sunucusu %1, bilinmeyen bir ana bilgisayar anahtarı sundu.\n"
+"\n"
+"Parmak izi: %3"
 
 #: core/remoteview.cpp:720
 #, kde-format
@@ -1047,8 +1052,8 @@ msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
-"Makine adını denetleyin ve bilgisayarın ağdan erişilebilir olduğundan emin "
-"olun."
+"Ana bilgisayar adını denetleyin ve bilgisayarın ağdan erişilebilir "
+"olduğundan emin olun."
 
 #: core/remoteview.cpp:787
 #, kde-format
@@ -1080,7 +1085,8 @@ msgstr "SSH sunucusu, “%1” için olan oturum açma isteğini kabul etmedi."
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
-msgstr "Makine ayarlarından SSH kullanıcı adını ve parolasını denetleyin."
+msgstr ""
+"Ana bilgisayar ayarlarından SSH kullanıcı adını ve parolasını denetleyin."
 
 #: core/remoteview.cpp:796
 #, kde-format
@@ -1146,7 +1152,7 @@ msgstr "%1 konumuna bağlanırken hata: %2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "SSH sunucusunun ana bilgisayar anahtarı parmak izi okunamadı."
 
 #: core/sshtunnelthread.cpp:135
 #, fuzzy, kde-format
@@ -1165,6 +1171,8 @@ msgstr ""
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"SSH ana bilgisayar anahtarı, bilinen ana bilgisayar dosyasına kaydedilemedi: "
+"%1"
 
 #: core/sshtunnelthread.cpp:161
 #, fuzzy, kde-format
@@ -1458,7 +1466,7 @@ msgid ""
 msgstr ""
 "“%1”, geçerli bir adres değil.\n"
 "\n"
-"[kullanıcı-adı]makine[:kapı] biçimini kullanın; örneğin, "
+"[kullanıcı-adı]ana-bilgisayar[:kapı] biçimini kullanın; örneğin, "
 "kullanıcı@192.168.1.19:5000."
 
 #: mainwindow.cpp:307
@@ -2238,7 +2246,7 @@ msgstr "Sunucu:"
 #: rdp/rdppreferences.ui:818 rdp/rdppreferences.ui:904
 #, kde-format
 msgid "host:port"
-msgstr "makine:kapı"
+msgstr "ana-bilgisayar:kapı"
 
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
@@ -2485,7 +2493,7 @@ msgid ""
 "Issuer: %5\n"
 "Fingerprint: %6\n"
 msgstr ""
-"Makine: %1:%2\n"
+"Ana bilgisayar: %1:%2\n"
 "Yaygın ad: %3\n"
 "Konu: %4\n"
 "Veren: %5\n"
@@ -2583,7 +2591,8 @@ msgstr "“%1” için olan kimlik bilgileri kabul edilmedi."
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
 msgstr ""
-"Makine ayarlarından Uzak Masaüstü Geçidi kimlik bilgilerini denetleyin."
+"Ana bilgisayar ayarlarından, Uzak Masaüstü Geçidi kimlik bilgilerini "
+"denetleyin."
 
 #: rdp/rdpview.cpp:519
 #, kde-format
@@ -2697,8 +2706,8 @@ msgid ""
 "NTLM is turned off for this host. Turn it on in the host settings unless the "
 "domain controller can be reached."
 msgstr ""
-"Bu makine için NTLM kapalı. Etki alanı denetleyicisine ulaşılamadığı sürece "
-"makine ayarlarında bu özelliği açın."
+"Bu ana bilgisayar için NTLM kapalı. Etki alanı denetleyicisine ulaşılamadığı "
+"sürece ana bilgisayar ayarlarında bu özelliği açın."
 
 #: rdp/rdpview.cpp:578
 #, kde-format
@@ -2707,8 +2716,8 @@ msgid ""
 "Set the TLS security level in the host settings to “Any”. The server may not "
 "support the level selected."
 msgstr ""
-"Makine ayarlarından güvenlik düzeyini “Herhangi biri” olarak ayarlayın. "
-"Sunucu, seçtiğiniz düzeyi desteklemiyor olabilir."
+"Ana bilgisayar ayarlarından güvenlik düzeyini “Herhangi biri” olarak "
+"ayarlayın. Sunucu, seçtiğiniz düzeyi desteklemiyor olabilir."
 
 #: rdp/rdpview.cpp:582
 #, kde-format
@@ -2722,7 +2731,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
-msgstr "Bu makine için güvenlik ayarlarından NLA’yı etkinleştirin."
+msgstr "Bu ana bilgisayar için güvenlik ayarlarından NLA’yı etkinleştirin."
 
 #: rdp/rdpview.cpp:601
 #, kde-format
@@ -2731,8 +2740,8 @@ msgid ""
 "Check the RD Gateway settings for this host. The gateway “%1” may be "
 "unreachable or reject the connection."
 msgstr ""
-"Bu makine için olan Uzak Masaüstü Geçidi ayarlarını denetleyin. “%1” geçidi "
-"erişilemez veya bağlantıyı reddediyor olabilir."
+"Bu ana bilgisayar için olan Uzak Masaüstü Geçidi ayarlarını denetleyin. “%1” "
+"geçidi erişilemez veya bağlantıyı reddediyor olabilir."
 
 #: rdp/rdpview.cpp:608
 #, kde-format
@@ -2824,7 +2833,7 @@ msgstr "Oturum Reddedildi"
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
-msgstr "Sunucu, bu makine için seçili olan seçenekleri kabul etmedi."
+msgstr "Sunucu, bu ana bilgisayar için seçili olan seçenekleri kabul etmedi."
 
 #: rdp/rdpview.cpp:641
 #, kde-format
