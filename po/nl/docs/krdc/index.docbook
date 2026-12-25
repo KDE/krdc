@@ -384,39 +384,31 @@ as Authors, publish date, the abstract, and Keywords -->
 >Wat gebeurt er wanneer u verbinding maakt</title>
 
 <para
->Voordat er verbinding wordt gemaakt met een nieuwe host, vraagt ​​&krdc; om de instellingen die het vaakst moeten worden aangepast: de schermgrootte, het geluid en het verbindingstype. Klik op <guibutton
->Alle instellingen…</guibutton
-> om alle instellingen voor de host te bekijken en de verbinding een <guilabel
->Naam</guilabel
-> te geven; deze naam wordt vervolgens in de verbindingslijst getoond in plaats van het adres. De instellingen zijn op dezelfde wijze gegroepeerd als de standaardinstellingen van het protocol onder <guilabel
->Plug-ins</guilabel
-> in de voorkeuren: <guilabel
->Scherm</guilabel
->, <guilabel
->Lokale bronnen</guilabel
->, en voor <acronym
+>Voordat er verbinding wordt gemaakt met een nieuwe host, vraagt ​​&krdc; om de instellingen daarvoor. Voor <acronym
 >RDP</acronym
-> ook <guilabel
->Verbinding</guilabel
-> (sessie, gateway, proxy en SSH-tunnel) en <guilabel
->Beveiliging</guilabel
->. Klik op <guibutton
+> worden in eerste instantie alleen de instellingen getoond die het vaakst moeten worden aangepast: de schermgrootte, het geluid en de gedeelde map. Klik op <guibutton
+>Alle instellingen…</guibutton
+> om alle beschikbare instellingen voor de host te bekijken, inclusief de <guilabel
+>Naam</guilabel
+> die in de verbindingslijst wordt weergegeven in plaats van het adres. Bij andere protocollen worden direct alle instellingen getoond. De instellingen zijn op dezelfde wijze gegroepeerd als de standaardinstellingen van het betreffende protocol onder <guilabel
+>Plugins</guilabel
+> in het voorkeurenvenster. Zie <xref linkend="vnc-settings"/>, <xref linkend="rdp-settings"/> en <xref linkend="spice-settings"/>. Klik op <guibutton
 >Verbinden</guibutton
 > om verbinding te maken met de gekozen instellingen. Schakel de optie <guilabel
 >Dit dialoogvenster opnieuw tonen voor deze host</guilabel
-> uit als u deze instellingen wilt hergebruiken zonder dat er bij elke verbinding opnieuw om wordt gevraagd. Instellingen zijn gekoppeld aan het verbindingsadres; bij verbinding via een andere hostnaam of een ander IP-adres kan een andere configuratie worden gebruikt.</para>
+> uit als u deze instellingen wilt hergebruiken zonder dat er bij elke verbinding opnieuw om wordt gevraagd. Instellingen zijn gekoppeld aan het verbindingsadres; bij gebruik van een andere hostnaam of een ander IP-adres kan een andere configuratie worden toegepast.</para>
 
 <para>
 <screenshot>
 <screeninfo
->Selectie van verbindingssnelheid van &krdc;</screeninfo>
+>&krdc; host-instellingen voor verbinden</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="vnc_host_configuration.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Selectie van verbindingssnelheid van &krdc;</phrase>
+>&krdc; host-instellingen voor verbinden</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -453,6 +445,9 @@ as Authors, publish date, the abstract, and Keywords -->
 > voor toekomstige verbindingen.</para>
 
 <para
+>Een Remote Desktop Gateway kan vereisen dat u telkens wanneer u verbinding maakt, een bericht accepteert, zoals gebruiksvoorwaarden. Als u dit afwijst, wordt de verbinding geannuleerd. Andere berichten van de gateway verschijnen als meldingen.</para>
+
+<para
 >Het tabbladpictogram geeft de verbindingsstatus aan. Zodra de authenticatie is geslaagd, kunt u het externe bureaublad bekijken of besturen.</para>
 
 <para
@@ -474,9 +469,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >De standaardinstelling voor alle hosts wordt bepaald in de <guilabel
 >Algemene</guilabel
-> voorkeuren. Elke host kan hiervan afwijken via de eigen instellingen, onder <guibutton
->Alle instellingen…</guibutton
->.</para>
+> voorkeuren. Elke host kan hiervan afwijken via de eigen instellingen.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -503,13 +496,17 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Van links naar rechts bevat de werkbalk de volgende knoppen. Het menu <guimenu
->Sessie</guimenu
-> bevat dezelfde bedieningselementen, evenals <guimenuitem
->Lokale cursor tonen</guimenuitem
-> — waarmee een lokale muisaanwijzer wordt weergegeven om de positie ervan op het externe bureaublad beter te kunnen volgen — en <guimenuitem
->Hostinstellingen…</guimenuitem
-> voor de huidige verbinding.</para>
+>From left to right, the toolbar contains the following buttons. <guimenuitem
+>View Only</guimenuitem
+> is only in the <guimenu
+>Session</guimenu
+> menu, which holds the same controls, along with <guimenuitem
+>Show Local Cursor</guimenuitem
+>, which shows a local mouse pointer to help track its position over the remote desktop (most <acronym
+>VNC</acronym
+> servers then show the remote pointer too), and <guimenuitem
+>Host Settings…</guimenuitem
+> for the current connection.</para>
 
 <variablelist>
 <varlistentry>
@@ -529,9 +526,13 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Bepaal hoe groot het externe bureaublad wordt weergegeven. De knop toont het huidige zoomniveau en opent het zoommenu; de knoppen aan weerszijden ervan dienen om uit en in te zoomen. <guimenuitem
+>Bepaal hoe groot het externe bureaublad wordt weergegeven. De knop toont het huidige zoomniveau en opent het zoommenu. <guimenuitem
 >Passend in venster</guimenuitem
-> schaalt het externe bureaublad naar de beschikbare vensterruimte; &krdc; onthoudt afzonderlijke instellingen voor de venstermodus en de modus voor volledig scherm. <guimenuitem
+> schaalt het externe bureaublad naar de beschikbare vensterruimte. <guimenuitem
+>Passend in breedte</guimenuitem
+> en <guimenuitem
+>Passend in hoogte</guimenuitem
+> schalen de weergave zo dat één zijde het venster vult, waarbij de schaling zich blijft aanpassen aan de venstergrootte; voor de andere zijde verschijnt indien nodig een schuifbalk. &krdc; onthoudt afzonderlijke instellingen voor de venstermodus en de modus voor volledig scherm. <guimenuitem
 >Inzoomen</guimenuitem
 >, <guimenuitem
 >Uitzoomen</guimenuitem
@@ -566,12 +567,12 @@ as Authors, publish date, the abstract, and Keywords -->
 </varlistentry>
 <varlistentry>
 <term
-><guibutton
->Alleen kijken</guibutton
+><guimenuitem
+>Alleen weergeven</guimenuitem
 ></term>
 <listitem
 ><para
->Bekijk het externe bureaublad zonder toetsenbord- of muisinvoer te verzenden. Ook het delen van het klembord is uitgeschakeld zolang deze optie actief is. Klik nogmaals op de knop om de besturing van het externe bureaublad te hervatten.</para
+>Bekijk het externe bureaublad zonder toetsenbord- of muisinvoer te verzenden. Ook het delen van het klembord is uitgeschakeld zolang deze optie actief is. Zet nogmaals uit op de knop om de besturing van het externe bureaublad te hervatten.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -643,8 +644,8 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Schakel het uitwisselen van het klembord tussen uw computer en het externe bureaublad in of uit. De ondersteunde inhoud hangt af van het protocol en de server. Voor het uitwisselen van het klembord moet <guibutton
->Alleen weergeven</guibutton
+>Schakel het uitwisselen van het klembord tussen uw computer en het externe bureaublad in of uit. De ondersteunde inhoud hangt af van het protocol en de server. Voor het uitwisselen van het klembord moet <guimenuitem
+>Alleen weergeven</guimenuitem
 > zijn uitgeschakeld.</para
 ></listitem>
 </varlistentry>
@@ -671,7 +672,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Geef het externe bureaublad weer in volledig scherm. De knop verandert in <guibutton
 >Volledig scherm verlaten</guibutton
->; hiermee keert u terug naar het normale venster. In de modus voor volledig scherm bevat een zwevende werkbalk bovenaan het scherm dezelfde bedieningselementen. Deze wordt verborgen wanneer u hem niet gebruikt, en de rand van het scherm licht op zodra de aanwijzer in de buurt komt. Om de werkbalk weer te geven, houd u de aanwijzer even bij de rand, veegt u vanaf de rand naar binnen (op een aanraakscherm) of drukt u op de <link linkend="keyboard-input"
+>; hiermee keert u terug naar het normale venster. In de modus voor volledig scherm bevat een zwevende werkbalk bovenaan het scherm dezelfde bedieningselementen, en de bijbehorende knop <guibutton
+>Session</guibutton
+> opent het menu <guimenu
+>Sessie</guimenu
+>. Deze wordt verborgen wanneer u hem niet gebruikt, en de rand van het scherm licht op zodra de aanwijzer in de buurt komt. Om de werkbalk weer te geven, houd u de aanwijzer even bij de rand, veegt u vanaf de rand naar binnen (op een aanraakscherm) of drukt u op de <link linkend="keyboard-input"
 >hosttoets</link
 >. Met <guimenuitem
 >Werkbalk zichtbaar houden</guimenuitem
@@ -778,15 +783,13 @@ as Authors, publish date, the abstract, and Keywords -->
 >Bladwijzers en verbindingsgeschiedenis</title>
 
 <para
->Om een ​​verbinding op te slaan, kiest u <menuchoice
-><guimenu
->Bladwijzers</guimenu
-><guimenuitem
+>Om een ​​verbinding op te slaan, klikt u er met de rechtermuisknop op in de verbindingslijst en selecteert u <guimenuitem
+>Favoriet</guimenuitem
+>. Wanneer de tabbladenbalk zichtbaar is, kunt u ook met de rechtermuisknop op het tabblad van de verbinding klikken en <guimenuitem
 >Bladwijzer toevoegen</guimenuitem
-></menuchoice
->. Open deze opnieuw via het menu <guimenu
+> kiezen. U kunt de verbinding vervolgens opnieuw openen via het menu <guimenu
 >Bladwijzers</guimenu
-> of de verbindingslijst.</para>
+> of vanuit de verbindingslijst.</para>
 
 <para>
 <screenshot>
@@ -907,7 +910,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <screeninfo
 >&krdc; voorkeuren - <guilabel
 >VNC</guilabel
-> tabblad</screeninfo>
+> tabblad weergave</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="vnc_preferences.png" format="PNG"/>
@@ -916,7 +919,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	    <phrase
 >&krdc; voorkeuren - <guilabel
 >VNC</guilabel
-> tabblad met profielen</phrase>
+> tabblad weergave</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -934,9 +937,13 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >Op het tabblad <guilabel
 >Scherm</guilabel
-> bepaalt <guilabel
->Schaling:</guilabel
-> of het externe bureaublad op de oorspronkelijke grootte wordt weergegeven, dan wel wordt geschaald om te passen in het venster. <guilabel
+> kiest <guilabel
+>Weergave:</guilabel
+> of het externe bureaublad op de oorspronkelijke grootte wordt getoond, of dat het wordt geschaald om in het venster te passen. Met <guilabel
+>Extern bureaublad aanpassen aan venstergrootte</guilabel
+> blijft het externe bureaublad afgestemd op het &krdc;-venster wanneer u de grootte daarvan wijzigt. Dit heeft gevolgen voor het bureaublad voor iedereen die er gebruik van maakt; deze functie werkt niet wanneer de modus <guimenuitem
+>Alleen weergeven</guimenuitem
+> is ingeschakeld. Als de server dit niet toestaat, wordt het beeld in plaats daarvan geschaald om in het venster te passen (echter niet in de modus Volledig scherm. De instelling <guilabel
 >Kleurdiepte:</guilabel
 > volgt standaard de gekozen kwaliteitsinstelling, maar kan ook handmatig worden ingesteld op 24-bits, 16-bits of 8-bits kleur.</para>
 
@@ -966,7 +973,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >Compressie:</guilabel
 > en <guilabel
 >JPEG</guilabel
-> automatisch ingevuld; deze kunnen vervolgens afzonderlijk worden aangepast voor een eigen configuratie. Per host zijn er bovendien instellingen beschikbaar om verbinding te maken via een SSH-tunnel. Wijzigingen in de schaling, invoer, compressie en JPEG-instellingen worden direct toegepast op een actieve VNC-sessie; wijzigingen in kleurdiepte en SSH-tunnelinstellingen worden pas van kracht nadat de verbinding opnieuw is opgebouwd.</para>
+> automatisch ingevuld; deze kunnen vervolgens afzonderlijk worden aangepast voor een eigen configuratie. Per host zijn er bovendien instellingen beschikbaar om verbinding te maken via een SSH-tunnel. Wijzigingen in de schaling, grootte wijzigen, invoer, compressie en JPEG-instellingen worden direct toegepast op een actieve VNC-sessie; wijzigingen in kleurdiepte en SSH-tunnelinstellingen worden pas van kracht nadat de verbinding opnieuw is opgebouwd.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -978,13 +985,13 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><emphasis role="bold"
->Algemeen</emphasis
+>Scherm en lokale hulpbronnen</emphasis
 ></para>
 
 <para>
 <screenshot>
 <screeninfo
->&krdc; RDP-voorkeuren - tabblad Algemeen</screeninfo>
+>&krdc; RDP-voorkeuren - tabblad Scherm</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="rdp_preferences_general.png" format="PNG"/>
@@ -993,7 +1000,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	    <phrase
 >&krdc; voorkeuren - <guilabel
 >RDP</guilabel
-> algemeen tabblad</phrase>
+> tabblad weergave</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -1034,16 +1041,16 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><guilabel
->Acceleration:</guilabel
-> selects the graphics encoding mode, including H.264, RemoteFX, or disabling acceleration. <guilabel
->Color depth:</guilabel
-> controls the number of colors used for the remote desktop; some acceleration modes require 32-bit color. <guilabel
->Keyboard layout:</guilabel
-> should match the keyboard you use so that key presses are interpreted correctly. If your layout is not in the list, such as Colemak or a custom layout, choose <guilabel
->Other (Send as Text)</guilabel
-> to send the characters you type. Shortcuts then use the US layout. <guilabel
->Same as This Computer</guilabel
-> does this for layouts it knows have no equivalent.</para>
+>Versnelling:</guilabel
+> selecteert de modus voor grafische codering, waaronder H.264, RemoteFX of het uitschakelen van versnelling. <guilabel
+>Kleurdiepte:</guilabel
+> bepaalt het aantal kleuren dat voor het externe bureaublad wordt gebruikt; sommige versnellingsmodi vereisen 32-bits kleur. <guilabel
+>Toetsenbordindeling:</guilabel
+> moet overeenkomen met het toetsenbord dat u gebruikt, zodat toetsaanslagen correct worden geïnterpreteerd. Als uw toetsenbordindeling niet in de lijst staat, zoals Colemak of een aangepaste indeling, kies dan <guilabel
+>Overig (als tekst verzenden)</guilabel
+> om de tekens die u typt te versturen. Sneltoetsen gebruiken in dat geval de Amerikaanse indeling. <guilabel
+>Zelfde als op deze computer</guilabel
+> wordt gebruikt voor indelingen waarvan bekend is dat er geen equivalent voor bestaat.</para>
 
 <para
 ><guilabel
@@ -1060,7 +1067,9 @@ as Authors, publish date, the abstract, and Keywords -->
 >Andere map…</guilabel
 > om een ​​willekeurige map te selecteren. Er wordt pas een map gedeeld als u er een kiest. <guilabel
 >Gedeelde smartcard:</guilabel
-> hiermee geeft u de naam op van de smartcard die naar de server moet worden doorgeleid.</para>
+> hiermee geeft u de naam op van de smartcard die naar de server moet worden doorgeleid. <guilabel
+>Printers:</guilabel
+> stelt programma's op de externe computer in staat om af te drukken via alle printers die op deze computer beschikbaar zijn, inclusief printers op het netwerk. Er worden geen printers gedeeld, tenzij u dit zelf inschakelt.</para>
 
 <para
 ><emphasis role="bold"
@@ -1239,7 +1248,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <screeninfo
 >&krdc; voorkeuren - <guilabel
 >SPICE</guilabel
-> tabblad</screeninfo>
+> tabblad weergave</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="spice_preferences.png" format="PNG"/>
@@ -1248,7 +1257,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	    <phrase
 >&krdc; voorkeuren - <guilabel
 >SPICE</guilabel
-> tabblad met profielen</phrase>
+> tabblad weergave</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -1310,18 +1319,14 @@ as Authors, publish date, the abstract, and Keywords -->
 <para>
 <screenshot>
 <screeninfo
->&krdc; voorkeuren - <guilabel
->SSH</guilabel
-> tabblad</screeninfo>
+>&krdc; voorkeuren - SSH-tunnelinstellingen</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="sshtunnel_preferences.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->&krdc; voorkeuren - <guilabel
->SSH</guilabel
-> tabblad</phrase>
+>&krdc; voorkeuren - SSH-tunnelinstellingen</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>

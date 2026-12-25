@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 00:59+0000\n"
+"POT-Creation-Date: 2026-12-25 01:02+0000\n"
 "PO-Revision-Date: 2026-11-21 20:08+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -181,19 +181,19 @@ msgstr ""
 "uşbu tugmani bosing. Boşqa tugmalar bilan birga odatdagidek işlaydi."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:187 core/remoteview.cpp:59
+#: config/general.ui:187 core/remoteview.cpp:44
 #, kde-format
 msgid "Right Ctrl"
 msgstr "Öng Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:192 core/remoteview.cpp:60
+#: config/general.ui:192 core/remoteview.cpp:45
 #, kde-format
 msgid "Right Alt"
 msgstr "Öng Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
-#: config/general.ui:197 core/remoteview.cpp:61
+#: config/general.ui:197 core/remoteview.cpp:46
 #, kde-format
 msgid "Right Meta"
 msgstr "Öng Meta"
@@ -319,21 +319,21 @@ msgid_plural "%1 hours ago"
 msgstr[0] "Bir soat oldin"
 msgstr[1] "%1 soat oldin"
 
-#: connectiondelegate.cpp:44
+#: connectiondelegate.cpp:43
 #, kde-format
 msgid "Yesterday"
 msgid_plural "%1 days ago"
 msgstr[0] "Keça"
 msgstr[1] "%1 kun oldin"
 
-#: connectiondelegate.cpp:47
+#: connectiondelegate.cpp:46
 #, kde-format
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
 msgstr[0] "Bir oydan köproq oldin"
 msgstr[1] "%1 oy oldin"
 
-#: connectiondelegate.cpp:49
+#: connectiondelegate.cpp:48
 #, kde-format
 msgid "A year ago"
 msgid_plural "%1 years ago"
@@ -358,7 +358,7 @@ msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "&Qayta nomlaş…"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1210
+#: connectionlistview.cpp:146 mainwindow.cpp:1221
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
@@ -459,37 +459,37 @@ msgstr ""
 msgid "Unusable URL"
 msgstr "Yaroqsiz URL manzil"
 
-#: connectionstatuswidget.cpp:64
+#: connectionstatuswidget.cpp:66
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Not started"
 msgstr "Boşlanmagan"
 
-#: connectionstatuswidget.cpp:67
+#: connectionstatuswidget.cpp:69
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Done"
 msgstr "Tayyor"
 
-#: connectionstatuswidget.cpp:70
+#: connectionstatuswidget.cpp:72
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Failed"
 msgstr "Xatolik yuz berdi"
 
-#: connectionstatuswidget.cpp:73
+#: connectionstatuswidget.cpp:75
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Information"
 msgstr "Maʼlumot"
 
-#: connectionstatuswidget.cpp:223
+#: connectionstatuswidget.cpp:225
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
 msgstr "&Avtomatik qayta ulaniş"
 
-#: connectionstatuswidget.cpp:225
+#: connectionstatuswidget.cpp:227
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -499,61 +499,61 @@ msgstr ""
 "Uşbu xostga ulaniş har safar uzilganda, urinişlar orasida uzoqroq kutib "
 "qayta ulanişga urinaveriş. Uşbu xost sozlamalarida saqlanadi."
 
-#: connectionstatuswidget.cpp:233
+#: connectionstatuswidget.cpp:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
 msgstr "&Diagnostika maʼlumotlarini nusxalaş"
 
-#: connectionstatuswidget.cpp:275
+#: connectionstatuswidget.cpp:277
 #, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
 msgstr "Vaqtinçalik xotiraga nusxalandi"
 
-#: connectionstatuswidget.cpp:281
+#: connectionstatuswidget.cpp:283
 #, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "%1 ga ulanmoqda"
 
-#: connectionstatuswidget.cpp:282
+#: connectionstatuswidget.cpp:284
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "%1 ga ulanmoqda"
 
-#: connectionstatuswidget.cpp:298
+#: connectionstatuswidget.cpp:300
 #, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
 msgstr "&Bekor qiliş"
 
-#: connectionstatuswidget.cpp:354
+#: connectionstatuswidget.cpp:356
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
 msgstr "%1 soniyadan söng avtomatik qayta ulanilmoqda"
 
-#: connectionstatuswidget.cpp:380
+#: connectionstatuswidget.cpp:382
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
 msgstr "Avtomatik qayta ulanilmoqda"
 
-#: connectionstatuswidget.cpp:388
+#: connectionstatuswidget.cpp:390
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
 msgstr "Avtomatik qayta ulaniş urinishi %1"
 
-#: connectionstatuswidget.cpp:389
+#: connectionstatuswidget.cpp:391
 #, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
 msgstr "%1 ga qayta ulanilmoqda"
 
-#: connectionstatuswidget.cpp:400
+#: connectionstatuswidget.cpp:402
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
@@ -561,7 +561,7 @@ msgid_plural "Reconnecting in %1 seconds…"
 msgstr[0] "%1 soniyadan söng qayta ulanilmoqda…"
 msgstr[1] "%1 soniyadan söng qayta ulanilmoqda…"
 
-#: connectionstatuswidget.cpp:402
+#: connectionstatuswidget.cpp:404
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
@@ -569,169 +569,169 @@ msgid_plural "%1 attempts failed so far."
 msgstr[0] "Şu vaqtgaça %1 ta uriniş muvaffaqiyatsiz tugadi."
 msgstr[1] "Şu vaqtgaça %1 ta uriniş muvaffaqiyatsiz tugadi."
 
-#: connectionstatuswidget.cpp:432
+#: connectionstatuswidget.cpp:434
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
 msgstr "Jarayonda"
 
-#: connectionstatuswidget.cpp:508
+#: connectionstatuswidget.cpp:510
 #, kde-format
 msgctxt "@info connection step"
 msgid "Looking up the server address"
 msgstr "Server manzili qidirilmoqda"
 
-#: connectionstatuswidget.cpp:510
+#: connectionstatuswidget.cpp:512
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
 msgstr "SSH tunneli oçilmoqda"
 
-#: connectionstatuswidget.cpp:512
+#: connectionstatuswidget.cpp:514
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening a network connection"
 msgstr "Tarmoq ulanişi oçilmoqda"
 
-#: connectionstatuswidget.cpp:514
+#: connectionstatuswidget.cpp:516
 #, kde-format
 msgctxt "@info connection step"
 msgid "Securing the connection"
 msgstr "Ulaniş himoyalanmoqda"
 
-#: connectionstatuswidget.cpp:516
+#: connectionstatuswidget.cpp:518
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
 msgstr "Kirilmoqda"
 
-#: connectionstatuswidget.cpp:518
+#: connectionstatuswidget.cpp:520
 #, kde-format
 msgctxt "@info connection step"
 msgid "Starting the remote session"
 msgstr "Masofaviy seans boşlanmoqda"
 
-#: connectionstatuswidget.cpp:520
+#: connectionstatuswidget.cpp:522
 #, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
 msgstr "Qayta ulanilmoqda"
 
-#: connectionstatuswidget.cpp:530
+#: connectionstatuswidget.cpp:532
 #, kde-format
 msgctxt "@info connection step"
 msgid "Server address resolved"
 msgstr "Server manzili aniqlandi"
 
-#: connectionstatuswidget.cpp:532
+#: connectionstatuswidget.cpp:534
 #, kde-format
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
 msgstr "SSH tunneli örnatildi"
 
-#: connectionstatuswidget.cpp:534
+#: connectionstatuswidget.cpp:536
 #, kde-format
 msgctxt "@info connection step"
 msgid "Network connection established"
 msgstr "Tarmoq ulanişi örnatildi"
 
-#: connectionstatuswidget.cpp:536
+#: connectionstatuswidget.cpp:538
 #, kde-format
 msgctxt "@info connection step"
 msgid "Connection secured"
 msgstr "Ulaniş himoyalandi"
 
-#: connectionstatuswidget.cpp:539
+#: connectionstatuswidget.cpp:541
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
 msgstr "Kirişga ruxsat berildi"
 
-#: connectionstatuswidget.cpp:541
+#: connectionstatuswidget.cpp:543
 #, kde-format
 msgctxt "@info connection step"
 msgid "Remote session started"
 msgstr "Masofaviy seans boşlandi"
 
-#: connectionstatuswidget.cpp:551
+#: connectionstatuswidget.cpp:553
 #, kde-format
 msgctxt "@info"
 msgid "Resolved to %1."
 msgstr "%1 ga aniqlandi."
 
-#: connectionstatuswidget.cpp:563
+#: connectionstatuswidget.cpp:565
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Local address lookup failed: %1"
 msgstr "Mahalliy manzilni qidiriş amalga oşmadi: %1"
 
-#: connectionstatuswidget.cpp:571
+#: connectionstatuswidget.cpp:573
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
 msgstr "%1 manzili %2 ga aniqlandi"
 
-#: connectionstatuswidget.cpp:607
+#: connectionstatuswidget.cpp:609
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
 msgstr "Masofaviy iş stoli xizmatiga ulanilmoqda"
 
-#: connectionstatuswidget.cpp:614
+#: connectionstatuswidget.cpp:616
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
 msgstr "Autentifikatsiya qilinmoqda"
 
-#: connectionstatuswidget.cpp:618
+#: connectionstatuswidget.cpp:620
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
 msgstr "Seans tayyorlanmoqda"
 
-#: connectionstatuswidget.cpp:622
+#: connectionstatuswidget.cpp:624
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
 msgstr "Ulangan"
 
-#: connectionstatuswidget.cpp:659
+#: connectionstatuswidget.cpp:661
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
 msgstr "Quyidagi bosqiçda xatolik: %1"
 
-#: connectionstatuswidget.cpp:741
+#: connectionstatuswidget.cpp:743
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
 msgstr "%1 bilan seans yakunlandi"
 
-#: connectionstatuswidget.cpp:743
+#: connectionstatuswidget.cpp:745
 #, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
 msgstr "%1 bilan ulaniş yöqoldi"
 
-#: connectionstatuswidget.cpp:745
+#: connectionstatuswidget.cpp:747
 #, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
 msgstr "%1 ga ulanib bölmadi"
 
-#: connectionstatuswidget.cpp:760
+#: connectionstatuswidget.cpp:762
 #, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
 msgstr "&Hozir qayta ulaniş"
 
-#: connectionstatuswidget.cpp:762
+#: connectionstatuswidget.cpp:764
 #, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
 msgstr "Qayta ulanişni &töxtatiş"
 
-#: connectionstatuswidget.cpp:763
+#: connectionstatuswidget.cpp:765
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -741,25 +741,25 @@ msgstr ""
 "Uşbu xatolikdan söng qayta ulanişga urinişni töxtatiş. Xost keyingi safar "
 "avtomatik qayta ulanişda davom etadi."
 
-#: connectionstatuswidget.cpp:765
+#: connectionstatuswidget.cpp:767
 #, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
 msgstr "&Qayta ulaniş"
 
-#: connectionstatuswidget.cpp:765
+#: connectionstatuswidget.cpp:767
 #, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
 msgstr "Qayta &ulaniş"
 
-#: connectionstatuswidget.cpp:771
+#: connectionstatuswidget.cpp:773
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
 msgstr "&Manzilni tahrirlaş"
 
-#: connectionstatuswidget.cpp:774
+#: connectionstatuswidget.cpp:776
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit &Host Settings…"
@@ -767,19 +767,19 @@ msgctxt "@action:button"
 msgid "Ed&it Host Settings…"
 msgstr "&Xost sozlamalarini tahrirlaş…"
 
-#: connectionstatuswidget.cpp:776
+#: connectionstatuswidget.cpp:778
 #, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
 msgstr "&Varaqni yopiş"
 
-#: connectionstatuswidget.cpp:787
+#: connectionstatuswidget.cpp:789
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
 msgstr "Avtomatik qayta ulaniş töxtatildi"
 
-#: connectionstatuswidget.cpp:823
+#: connectionstatuswidget.cpp:825
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "&Show details"
@@ -787,7 +787,7 @@ msgctxt "@action:button"
 msgid "Show detai&ls"
 msgstr "&Tafsilotlarni körsatiş"
 
-#: connectionstatuswidget.cpp:823
+#: connectionstatuswidget.cpp:825
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "&Hide details"
@@ -1239,13 +1239,135 @@ msgid ""
 msgstr ""
 "Ulaniş uzilganda avtomatik qayta ulaniş. Xostlar buni bekor qilişi mumkin."
 
-#: core/remoteview.cpp:1068
+#: core/remoteconnection.cpp:852
+#, kde-format
+msgid "Please enter the SSH password."
+msgstr "Iltimos, SSH parolini kiriting."
+
+#: core/remoteconnection.cpp:866
+#, kde-format
+msgctxt "@label"
+msgid "The SSH tunnel on port %1 could not be set up."
+msgstr "%1-portdagi SSH tunnelini sozlab bölmadi."
+
+#: core/remoteconnection.cpp:869
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH server not reachable"
+msgstr "SSH serveriga ulanib bölmadi"
+
+#: core/remoteconnection.cpp:870
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept a connection on port %1."
+msgstr "SSH serveri %1-portda ulanişni qabul qilmadi."
+
+#: core/remoteconnection.cpp:872
+#, kde-format
+msgctxt "@info"
+msgid "Make sure the SSH server is running and listens on port %1."
+msgstr ""
+"SSH serveri işlayotganligiga va %1-portni tinglayotganligiga işonç hosil "
+"qiling."
+
+#: core/remoteconnection.cpp:873
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check the host name, and that the computer is reachable from this network."
+msgstr ""
+"Xost nomini va kompyuterga uşbu tarmoqdan ulaniş mumkinligini tekşiring."
+
+#: core/remoteconnection.cpp:874
+#, kde-format
+msgctxt "@info"
+msgid "Check that no firewall blocks SSH connections."
+msgstr ""
+"SSH ulanişlarini heç qanday xavfsizlik devori bloklamayotganini tekşiring."
+
+#: core/remoteconnection.cpp:878
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH login failed"
+msgstr "SSH kiriş amalga oşmadi"
+
+#: core/remoteconnection.cpp:879
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login."
+msgstr "SSH serveri kirişni qabul qilmadi."
+
+#: core/remoteconnection.cpp:880
+#, kde-format
+msgctxt "@label"
+msgid "The SSH server did not accept the login for “%1”."
+msgstr "SSH serveri “%1” uçun kirişni qabul qilmadi."
+
+#: core/remoteconnection.cpp:882
+#, kde-format
+msgctxt "@info"
+msgid "Check the SSH user name in the host settings, and the password."
+msgstr "Xost sozlamalaridagi SSH foydalanuvçi nomini va parolni tekşiring."
+
+#: core/remoteconnection.cpp:883
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If you use key authentication, add the key to your SSH agent with ssh-add, "
+"and make sure it is authorized on the server."
+msgstr ""
+"Agar kalit orqali autentifikatsiyadan foydalansangiz, ssh-add yordamida "
+"kalitni SSH agentingizga qöşing va u serverda tasdiqlanganligiga işonç hosil "
+"qiling."
+
+#: core/remoteconnection.cpp:884
+#, kde-format
+msgctxt "@info"
+msgid ""
+"If the SSH server does not allow password logins, set up key authentication."
+msgstr ""
+"Agar SSH serveri parol bilan kirişga ruxsat bermasa, kalit orqali "
+"autentifikatsiyani sozlang."
+
+#: core/remoteconnection.cpp:888
+#, kde-format
+msgctxt "@label"
+msgid "No free local port could be opened for the tunnel on this computer."
+msgstr "Uşbu kompyuterda tunnel uçun böş mahalliy port oçib bölmadi."
+
+#: core/remoteconnection.cpp:890
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Close other applications that open many network connections, then connect "
+"again."
+msgstr ""
+"Köp tarmoq ulanişlarini oçadigan boşqa ilovalarni yoping, söngra qayta "
+"ulaning."
+
+#: core/remoteconnection.cpp:895
+#, kde-format
+msgctxt "@title connection error"
+msgid "SSH host key verification failed"
+msgstr "SSH xost kalitini tekşiriş amalga oşmadi"
+
+#: core/remoteconnection.cpp:898
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Confirm the SSH host key fingerprint with the server administrator before "
+"connecting again."
+msgstr ""
+"Qayta ulanişdan oldin SSH xost kalitining barmoq izini server maʼmuri bilan "
+"tasdiqlang."
+
+#: core/remoteview.cpp:410
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr "SSH xost kalitini tekşiriş"
 
-#: core/remoteview.cpp:1073
+#: core/remoteview.cpp:414
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1257,7 +1379,7 @@ msgstr ""
 "\n"
 "Barmoq izi: %3"
 
-#: core/remoteview.cpp:1075
+#: core/remoteview.cpp:416
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1268,133 +1390,11 @@ msgstr ""
 "Barmoq izini server maʼmuringizdan işonçli kanal orqali olingani bilan "
 "soliştiring. Agar mos kelsa, kalitni saqlang va ulanişni davom ettiring."
 
-#: core/remoteview.cpp:1077
+#: core/remoteview.cpp:418
 #, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
 msgstr "Işoniş va ulaniş"
-
-#: core/remoteview.cpp:1124
-#, kde-format
-msgid "Please enter the SSH password."
-msgstr "Iltimos, SSH parolini kiriting."
-
-#: core/remoteview.cpp:1150
-#, kde-format
-msgctxt "@label"
-msgid "The SSH tunnel on port %1 could not be set up."
-msgstr "%1-portdagi SSH tunnelini sozlab bölmadi."
-
-#: core/remoteview.cpp:1153
-#, kde-format
-msgctxt "@title connection error"
-msgid "SSH server not reachable"
-msgstr "SSH serveriga ulanib bölmadi"
-
-#: core/remoteview.cpp:1154
-#, kde-format
-msgctxt "@label"
-msgid "The SSH server did not accept a connection on port %1."
-msgstr "SSH serveri %1-portda ulanişni qabul qilmadi."
-
-#: core/remoteview.cpp:1156
-#, kde-format
-msgctxt "@info"
-msgid "Make sure the SSH server is running and listens on port %1."
-msgstr ""
-"SSH serveri işlayotganligiga va %1-portni tinglayotganligiga işonç hosil "
-"qiling."
-
-#: core/remoteview.cpp:1157
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Check the host name, and that the computer is reachable from this network."
-msgstr ""
-"Xost nomini va kompyuterga uşbu tarmoqdan ulaniş mumkinligini tekşiring."
-
-#: core/remoteview.cpp:1158
-#, kde-format
-msgctxt "@info"
-msgid "Check that no firewall blocks SSH connections."
-msgstr ""
-"SSH ulanişlarini heç qanday xavfsizlik devori bloklamayotganini tekşiring."
-
-#: core/remoteview.cpp:1162
-#, kde-format
-msgctxt "@title connection error"
-msgid "SSH login failed"
-msgstr "SSH kiriş amalga oşmadi"
-
-#: core/remoteview.cpp:1163
-#, kde-format
-msgctxt "@label"
-msgid "The SSH server did not accept the login."
-msgstr "SSH serveri kirişni qabul qilmadi."
-
-#: core/remoteview.cpp:1164
-#, kde-format
-msgctxt "@label"
-msgid "The SSH server did not accept the login for “%1”."
-msgstr "SSH serveri “%1” uçun kirişni qabul qilmadi."
-
-#: core/remoteview.cpp:1166
-#, kde-format
-msgctxt "@info"
-msgid "Check the SSH user name in the host settings, and the password."
-msgstr "Xost sozlamalaridagi SSH foydalanuvçi nomini va parolni tekşiring."
-
-#: core/remoteview.cpp:1167
-#, kde-format
-msgctxt "@info"
-msgid ""
-"If you use key authentication, add the key to your SSH agent with ssh-add, "
-"and make sure it is authorized on the server."
-msgstr ""
-"Agar kalit orqali autentifikatsiyadan foydalansangiz, ssh-add yordamida "
-"kalitni SSH agentingizga qöşing va u serverda tasdiqlanganligiga işonç hosil "
-"qiling."
-
-#: core/remoteview.cpp:1168
-#, kde-format
-msgctxt "@info"
-msgid ""
-"If the SSH server does not allow password logins, set up key authentication."
-msgstr ""
-"Agar SSH serveri parol bilan kirişga ruxsat bermasa, kalit orqali "
-"autentifikatsiyani sozlang."
-
-#: core/remoteview.cpp:1172
-#, kde-format
-msgctxt "@label"
-msgid "No free local port could be opened for the tunnel on this computer."
-msgstr "Uşbu kompyuterda tunnel uçun böş mahalliy port oçib bölmadi."
-
-#: core/remoteview.cpp:1174
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Close other applications that open many network connections, then connect "
-"again."
-msgstr ""
-"Köp tarmoq ulanişlarini oçadigan boşqa ilovalarni yoping, söngra qayta "
-"ulaning."
-
-#: core/remoteview.cpp:1179
-#, kde-format
-msgctxt "@title connection error"
-msgid "SSH host key verification failed"
-msgstr "SSH xost kalitini tekşiriş amalga oşmadi"
-
-#: core/remoteview.cpp:1182
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Confirm the SSH host key fingerprint with the server administrator before "
-"connecting again."
-msgstr ""
-"Qayta ulanişdan oldin SSH xost kalitining barmoq izini server maʼmuri bilan "
-"tasdiqlang."
 
 #: core/sshtunnelthread.cpp:96
 #, kde-format
@@ -1476,31 +1476,31 @@ msgstr "Port:"
 msgid "Tunnel via loopback address"
 msgstr "Loopback manzili orqali tunnel"
 
-#: floatingtoolbar.cpp:336
+#: floatingtoolbar.cpp:338
 #, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
 msgstr "Asboblar panelini köçiriş"
 
-#: floatingtoolbar.cpp:346
+#: floatingtoolbar.cpp:348
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
 msgstr "&Yuqoriga"
 
-#: floatingtoolbar.cpp:347
+#: floatingtoolbar.cpp:349
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
 msgstr "&Pastga"
 
-#: floatingtoolbar.cpp:348
+#: floatingtoolbar.cpp:350
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
 msgstr "&Çapga"
 
-#: floatingtoolbar.cpp:349
+#: floatingtoolbar.cpp:351
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
@@ -1632,157 +1632,157 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "Işga tuşgandan söng ulaniladigan URL manzillar"
 
-#: mainwindow.cpp:124
+#: mainwindow.cpp:126
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:129
+#: mainwindow.cpp:131
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr "Masofaviy iş stoli fokusda bölganida, tezkor tugma unga yuboriladi."
 
-#: mainwindow.cpp:130
+#: mainwindow.cpp:132
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Masofaviy iş stoli fokusda bölganida, avval %1 tugmasini bosing."
 
-#: mainwindow.cpp:238
+#: mainwindow.cpp:242
 #, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Ulaniş varaqlari"
 
-#: mainwindow.cpp:268
+#: mainwindow.cpp:273
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE masofaviy iş stoli mijozi işga tuşdi"
 
-#: mainwindow.cpp:286 mainwindow.cpp:315 mainwindow.cpp:1666
-#: mainwindow.cpp:1678
+#: mainwindow.cpp:291 mainwindow.cpp:320 mainwindow.cpp:1685
+#: mainwindow.cpp:1697
 #, kde-format
 msgid "New Connection"
 msgstr "Yangi ulaniş"
 
-#: mainwindow.cpp:323
+#: mainwindow.cpp:328
 #, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Manzilga ötiş"
 
-#: mainwindow.cpp:345
+#: mainwindow.cpp:350
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Keyingi varaq"
 
-#: mainwindow.cpp:346
+#: mainwindow.cpp:351
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "Oldingi varaq"
 
-#: mainwindow.cpp:358
+#: mainwindow.cpp:363
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr "Keyingi sohani fokuslaş"
 
-#: mainwindow.cpp:359
+#: mainwindow.cpp:364
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr "Oldingi sohani fokuslaş"
 
-#: mainwindow.cpp:362
+#: mainwindow.cpp:367
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr "Seans boşqaruvlarini fokuslaş"
 
-#: mainwindow.cpp:380
+#: mainwindow.cpp:385
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Töliq ekran oynasini yiğiş"
 
-#: mainwindow.cpp:381
+#: mainwindow.cpp:386
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Yiğiş"
 
-#: mainwindow.cpp:394 mainwindow.cpp:1372
+#: mainwindow.cpp:399 mainwindow.cpp:1383
 #, kde-format
 msgid "Disconnect"
 msgstr "Uziş"
 
-#: mainwindow.cpp:403
+#: mainwindow.cpp:408
 #, kde-format
 msgid "Send Keyboard to Remote Desktop"
 msgstr "Klaviaturani masofaviy iş stoliga yuboriş"
 
-#: mainwindow.cpp:404
+#: mainwindow.cpp:409
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Klaviatura"
 
-#: mainwindow.cpp:418
+#: mainwindow.cpp:423
 #, kde-format
 msgid "Host Settings…"
 msgstr "Xost sozlamalari…"
 
-#: mainwindow.cpp:432
+#: mainwindow.cpp:437
 #, kde-format
 msgid "Bookmarks"
 msgstr "Xatçöplar"
 
-#: mainwindow.cpp:724
+#: mainwindow.cpp:730
 #, kde-format
 msgid "Connecting to %1"
 msgstr "%1 ga ulanmoqda"
 
-#: mainwindow.cpp:728
+#: mainwindow.cpp:734
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "%1 da autentifikatsiya qilinmoqda"
 
-#: mainwindow.cpp:732
+#: mainwindow.cpp:738
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "%1 ga ulaniş tayyorlanmoqda"
 
-#: mainwindow.cpp:735
+#: mainwindow.cpp:741
 #, kde-format
 msgid "Connected to %1"
 msgstr "%1 ga ulandi"
 
-#: mainwindow.cpp:903
+#: mainwindow.cpp:913
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Töliq ekran rejimidan çiqiş"
 
-#: mainwindow.cpp:904
+#: mainwindow.cpp:914
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Töliq ekrandan çiqiş"
 
-#: mainwindow.cpp:907
+#: mainwindow.cpp:917
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Töliq ekran rejimi"
 
-#: mainwindow.cpp:908
+#: mainwindow.cpp:918
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Töliq ekran"
 
-#: mainwindow.cpp:1015
+#: mainwindow.cpp:1025
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1790,7 +1790,7 @@ msgstr ""
 "Tugmalar uşbu kompyuterga ketadi. Tugmalarni masofaviy iş stoliga yuboriş "
 "uçun unga bosing."
 
-#: mainwindow.cpp:1017
+#: mainwindow.cpp:1027
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1800,7 +1800,7 @@ msgstr ""
 "Tugmalar uşbu kompyuterga ketadi. Tugmalarni masofaviy iş stoliga yuboriş "
 "uçun %1 tugmasini bosing yoki unga bosing."
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1035
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1808,7 +1808,7 @@ msgstr ""
 "Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
 "%1 tugmasini bosing."
 
-#: mainwindow.cpp:1033
+#: mainwindow.cpp:1043
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1816,7 +1816,7 @@ msgstr ""
 "Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
 "%1 ni bosing."
 
-#: mainwindow.cpp:1036
+#: mainwindow.cpp:1046
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1825,37 +1825,37 @@ msgstr ""
 "Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
 "uning taşqarisiga bosing."
 
-#: mainwindow.cpp:1207
+#: mainwindow.cpp:1218
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "&Xatçöp qöşiş"
 
-#: mainwindow.cpp:1227
+#: mainwindow.cpp:1238
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Varaqni &orqaga suriş"
 
-#: mainwindow.cpp:1228
+#: mainwindow.cpp:1239
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Varaqni &oldinga suriş"
 
-#: mainwindow.cpp:1230
+#: mainwindow.cpp:1241
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&Varaqni yopiş"
 
-#: mainwindow.cpp:1263
+#: mainwindow.cpp:1274
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Tugmalarni masofaviy iş stoliga yuboriş uçun yozing yoki bosing."
 
-#: mainwindow.cpp:1264
+#: mainwindow.cpp:1275
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -1863,36 +1863,36 @@ msgstr ""
 "Tugmalarni masofaviy iş stoliga yuboriş uçun %1 tugmasini bosing, yozing "
 "yoki bosing."
 
-#: mainwindow.cpp:1280
+#: mainwindow.cpp:1291
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Töliq ekranli seans boşqaruvlari"
 
-#: mainwindow.cpp:1287
+#: mainwindow.cpp:1298
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Asboblar panelini körinadigan qilib saqlaş"
 
-#: mainwindow.cpp:1293
+#: mainwindow.cpp:1304
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Ulaniş varaqlari"
 
-#: mainwindow.cpp:1319
+#: mainwindow.cpp:1330
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
 msgstr "Seanslar"
 
-#: mainwindow.cpp:1375
+#: mainwindow.cpp:1386
 #, kde-format
 msgid "Close Tab"
 msgstr "Tabni yopiş"
 
-#: mainwindow.cpp:1398
+#: mainwindow.cpp:1409
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1902,27 +1902,27 @@ msgstr ""
 "Masofaviy iş stoli fokusda bölganida, har bir tugmani, jumladan Alt+Tab kabi "
 "tezkor tugmalarni ham unga yuboradi"
 
-#: mainwindow.cpp:1509
+#: mainwindow.cpp:1523
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "KDE masofaviy iş stoli mijozidan çiqişga işonçingiz komilmi?"
 
-#: mainwindow.cpp:1510
+#: mainwindow.cpp:1524
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Çiqişni tasdiqlaş"
 
-#: mainwindow.cpp:1722
+#: mainwindow.cpp:1742
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Masofaviy iş stollari"
 
-#: mainwindow.cpp:1738
+#: mainwindow.cpp:1758
 #, kde-format
 msgid "Filter"
 msgstr "Filtr"
 
-#: mainwindow.cpp:1739
+#: mainwindow.cpp:1759
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
@@ -1959,6 +1959,129 @@ msgstr ""
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Manzilga ulaniş"
+
+#: rdp/rdpconnection.cpp:309
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is a server address"
+#| msgid "This file requires a gateway, but its address “%1” is not valid."
+msgctxt "@label %1 is a server address"
+msgid "The gateway address “%1” is not valid."
+msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
+
+#: rdp/rdpconnection.cpp:313
+#, fuzzy, kde-format
+#| msgctxt "@info %1 is a server address"
+#| msgid "This file requires a gateway, but its address “%1” is not valid."
+msgctxt "@label %1 is a server address"
+msgid "The proxy address “%1” is not valid."
+msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
+
+#: rdp/rdpconnection.cpp:328
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Invalid Gateway"
+msgctxt "@title connection error"
+msgid "Invalid address"
+msgstr "Yaroqsiz şlyuz"
+
+#: rdp/rdpconnection.cpp:329
+#, fuzzy, kde-format
+#| msgctxt "@info"
+#| msgid "Check the RD Gateway credentials in the host settings."
+msgctxt "@info"
+msgid "Correct the address in the host settings."
+msgstr "Xost sozlamalarida RD Gateway hisob maʼlumotlarini tekşiring."
+
+#: rdp/rdpconnection.cpp:351
+#, kde-format
+msgctxt "@info"
+msgid "The saved password was not accepted."
+msgstr "Saqlangan parol qabul qilinmadi."
+
+#: rdp/rdpconnection.cpp:375
+#, kde-format
+msgctxt "@label"
+msgid "Access to the gateway and this system requires a username and password."
+msgstr ""
+"Şlyuzga va uşbu tizimga kiriş uçun foydalanuvçi nomi va parol talab qilinadi."
+
+#: rdp/rdpconnection.cpp:376
+#, kde-format
+msgctxt "@label"
+msgid "Access to this system requires a username and password."
+msgstr "Uşbu tizimga kiriş uçun foydalanuvçi nomi va parol talab qilinadi."
+
+#: rdp/rdpconnection.cpp:417
+#, kde-format
+msgctxt "@label %1 is a server address"
+msgid "Access to the gateway %1 requires a username and password."
+msgstr "%1 şlyuziga kiriş uçun foydalanuvçi nomi va parol talab qilinadi."
+
+#: rdp/rdpconnection.cpp:430
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Verify Certificate"
+msgstr "Sertifikatni tasdiqlaş"
+
+#: rdp/rdpconnection.cpp:431
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway is unknown. Do you wish to continue?"
+msgstr "Uşbu şlyuz uçun sertifikat nomaʼlum. Davom etişni xohlaysizmi?"
+
+#: rdp/rdpconnection.cpp:432
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this system is unknown. Do you wish to continue?"
+msgstr "Uşbu tizim uçun sertifikat nomaʼlum. Davom etişni xohlaysizmi?"
+
+#: rdp/rdpconnection.cpp:438
+#, kde-format
+msgctxt "@title:dialog"
+msgid "Certificate has Changed"
+msgstr "Sertifikat özgargan"
+
+#: rdp/rdpconnection.cpp:439
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this gateway has changed. Do you wish to continue?"
+msgstr "Uşbu şlyuz uçun sertifikat özgargan. Davom etişni xohlaysizmi?"
+
+#: rdp/rdpconnection.cpp:440
+#, kde-format
+msgctxt "@label"
+msgid "The certificate for this system has changed. Do you wish to continue?"
+msgstr "Uşbu tizim uçun sertifikat özgargan. Davom etişni xohlaysizmi?"
+
+#: rdp/rdpconnection.cpp:441
+#, kde-format
+msgctxt "@label"
+msgid ""
+"Previous certificate:\n"
+"%1\n"
+"New Certificate:\n"
+"%2"
+msgstr ""
+"Oldingi sertifikat:\n"
+"%1\n"
+"Yangi sertifikat:\n"
+"%2"
+
+#: rdp/rdpconnection.cpp:500
+#, kde-format
+msgctxt "@label"
+msgid "The remote computer reported a problem while logging in."
+msgstr "Masofaviy kompyuter kirişda muammo haqida xabar berdi."
+
+#: rdp/rdpconnection.cpp:501
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this user may log in to the remote computer, and that the session "
+"is not busy."
+msgstr ""
+"Uşbu foydalanuvçi masofaviy kompyuterga kira olişini va seans band "
+"emasligini tekşiring."
 
 #: rdp/rdperror.cpp:57
 #, kde-format
@@ -2137,7 +2260,7 @@ msgstr ""
 "Masofaviy kompyuter işlayotganligiga va şlyuz unga uşbu nom bilan ulana "
 "olişiga işonç hosil qiling."
 
-#: rdp/rdperror.cpp:185 spice/spiceview.cpp:1093 vnc/vncview.cpp:411
+#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:262
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3095,7 +3218,7 @@ msgstr ""
 "yuborilişi mumkin. Agar standart soha uşbu ulanişga aloqador bölmasa, buni "
 "belgilanmagan holda qoldiring."
 
-#: rdp/rdpsession.cpp:1217
+#: rdp/rdpsession.cpp:1216
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3111,184 +3234,61 @@ msgstr ""
 "Taqdim etuvçi: %5\n"
 "Barmoq izi: %6\n"
 
-#: rdp/rdpview.cpp:379
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
-msgctxt "@label %1 is a server address"
-msgid "The gateway address “%1” is not valid."
-msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
-
-#: rdp/rdpview.cpp:383
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
-msgctxt "@label %1 is a server address"
-msgid "The proxy address “%1” is not valid."
-msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
-
-#: rdp/rdpview.cpp:403
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Invalid Gateway"
-msgctxt "@title connection error"
-msgid "Invalid address"
-msgstr "Yaroqsiz şlyuz"
-
-#: rdp/rdpview.cpp:404
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Check the RD Gateway credentials in the host settings."
-msgctxt "@info"
-msgid "Correct the address in the host settings."
-msgstr "Xost sozlamalarida RD Gateway hisob maʼlumotlarini tekşiring."
-
-#: rdp/rdpview.cpp:439
-#, kde-format
-msgctxt "@label"
-msgid "Access to the gateway and this system requires a username and password."
-msgstr ""
-"Şlyuzga va uşbu tizimga kiriş uçun foydalanuvçi nomi va parol talab qilinadi."
-
-#: rdp/rdpview.cpp:440
-#, kde-format
-msgctxt "@label"
-msgid "Access to this system requires a username and password."
-msgstr "Uşbu tizimga kiriş uçun foydalanuvçi nomi va parol talab qilinadi."
-
-#: rdp/rdpview.cpp:446
-#, kde-format
-msgctxt "@info"
-msgid "The saved password was not accepted."
-msgstr "Saqlangan parol qabul qilinmadi."
-
-#: rdp/rdpview.cpp:511
-#, kde-format
-msgctxt "@label %1 is a server address"
-msgid "Access to the gateway %1 requires a username and password."
-msgstr "%1 şlyuziga kiriş uçun foydalanuvçi nomi va parol talab qilinadi."
-
-#: rdp/rdpview.cpp:533
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Verify Certificate"
-msgstr "Sertifikatni tasdiqlaş"
-
-#: rdp/rdpview.cpp:534
-#, kde-format
-msgctxt "@label"
-msgid "The certificate for this gateway is unknown. Do you wish to continue?"
-msgstr "Uşbu şlyuz uçun sertifikat nomaʼlum. Davom etişni xohlaysizmi?"
-
-#: rdp/rdpview.cpp:535
-#, kde-format
-msgctxt "@label"
-msgid "The certificate for this system is unknown. Do you wish to continue?"
-msgstr "Uşbu tizim uçun sertifikat nomaʼlum. Davom etişni xohlaysizmi?"
-
-#: rdp/rdpview.cpp:541
-#, kde-format
-msgctxt "@title:dialog"
-msgid "Certificate has Changed"
-msgstr "Sertifikat özgargan"
-
-#: rdp/rdpview.cpp:542
-#, kde-format
-msgctxt "@label"
-msgid "The certificate for this gateway has changed. Do you wish to continue?"
-msgstr "Uşbu şlyuz uçun sertifikat özgargan. Davom etişni xohlaysizmi?"
-
-#: rdp/rdpview.cpp:543
-#, kde-format
-msgctxt "@label"
-msgid "The certificate for this system has changed. Do you wish to continue?"
-msgstr "Uşbu tizim uçun sertifikat özgargan. Davom etişni xohlaysizmi?"
-
-#: rdp/rdpview.cpp:544
-#, kde-format
-msgctxt "@label"
-msgid ""
-"Previous certificate:\n"
-"%1\n"
-"New Certificate:\n"
-"%2"
-msgstr ""
-"Oldingi sertifikat:\n"
-"%1\n"
-"Yangi sertifikat:\n"
-"%2"
-
-#: rdp/rdpview.cpp:559
+#: rdp/rdpview.cpp:125
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Uşbu sertifikatni eslab qoliş"
 
-#: rdp/rdpview.cpp:585
+#: rdp/rdpview.cpp:140
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
 msgstr ""
 
-#: rdp/rdpview.cpp:588
+#: rdp/rdpview.cpp:143
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
 msgstr ""
 
-#: rdp/rdpview.cpp:594
+#: rdp/rdpview.cpp:150
 #, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
 msgstr ""
 
-#: rdp/rdpview.cpp:596
+#: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
 msgstr ""
 
-#: rdp/rdpview.cpp:628
+#: rdp/rdpview.cpp:181
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
 msgstr ""
 
-#: rdp/rdpview.cpp:670
-#, kde-format
-msgctxt "@label"
-msgid "The remote computer reported a problem while logging in."
-msgstr "Masofaviy kompyuter kirişda muammo haqida xabar berdi."
-
-#: rdp/rdpview.cpp:671
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Check that this user may log in to the remote computer, and that the session "
-"is not busy."
-msgstr ""
-"Uşbu foydalanuvçi masofaviy kompyuterga kira olişini va seans band "
-"emasligini tekşiring."
-
-#: rdp/rdpview.cpp:1258
+#: rdp/rdpview.cpp:537
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
 msgstr "KRDC – Ekran %1"
 
-#: rdp/rdpviewfactory.cpp:185
+#: rdp/rdpviewfactory.cpp:187
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid "This file requires a gateway, but its address “%1” is not valid."
 msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
 
-#: rdp/rdpviewfactory.cpp:186
+#: rdp/rdpviewfactory.cpp:188
 #, kde-format
 msgctxt "@title:window"
 msgid "Invalid Gateway"
 msgstr "Yaroqsiz şlyuz"
 
-#: rdp/rdpviewfactory.cpp:195
+#: rdp/rdpviewfactory.cpp:197
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3298,7 +3298,7 @@ msgstr ""
 "Uşbu fayl “%1” şlyuzi orqali ulanadi, u kiriş maʼlumotlaringizni qölga "
 "kiritişi mumkin. Faqat uşbu faylga işonsangizgina davom eting."
 
-#: rdp/rdpviewfactory.cpp:198
+#: rdp/rdpviewfactory.cpp:200
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Gateway from File?"
@@ -3416,26 +3416,26 @@ msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "%1 ni xatçöpga qöşiş."
 
-#: remotedesktopsmodel.cpp:170
+#: remotedesktopsmodel.cpp:169
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
 msgstr "Tanlangan"
 
-#: remotedesktopsmodel.cpp:177
+#: remotedesktopsmodel.cpp:176
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "Masofaviy iş stoli"
 
-#: remotedesktopsmodel.cpp:179
+#: remotedesktopsmodel.cpp:178
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "Oxirgi ulaniş"
 
-#: remotedesktopsmodel.cpp:181
+#: remotedesktopsmodel.cpp:180
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3443,13 +3443,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "Taşriflar"
 
-#: remotedesktopsmodel.cpp:183
+#: remotedesktopsmodel.cpp:182
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "Yaratilgan"
 
-#: remotedesktopsmodel.cpp:185
+#: remotedesktopsmodel.cpp:184
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -3599,7 +3599,7 @@ msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
 msgstr "%1 ni yuboriş"
 
-#: sessionactions.cpp:224 sessionactions.cpp:324
+#: sessionactions.cpp:224 sessionactions.cpp:330
 #, kde-format
 msgid "Type Clipboard Text"
 msgstr "Vaqtinçalik xotira matnini teriş"
@@ -3609,51 +3609,51 @@ msgstr "Vaqtinçalik xotira matnini teriş"
 msgid "Virtual Terminal"
 msgstr "Virtual terminal"
 
-#: sessionactions.cpp:298 zoomslideraction.cpp:43
+#: sessionactions.cpp:304 zoomslideraction.cpp:43
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
 msgstr "%1%"
 
-#: sessionactions.cpp:301
+#: sessionactions.cpp:307
 #, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
 msgstr "Moslaş"
 
-#: sessionactions.cpp:304
+#: sessionactions.cpp:310
 #, fuzzy, kde-format
 #| msgid "&Width:"
 msgctxt "@action:button zoom level"
 msgid "Fit Width"
 msgstr "&Qalinligi:"
 
-#: sessionactions.cpp:307
+#: sessionactions.cpp:313
 #, fuzzy, kde-format
 #| msgid "H&eight:"
 msgctxt "@action:button zoom level"
 msgid "Fit Height"
 msgstr "&Böyi:"
 
-#: sessionactions.cpp:311
+#: sessionactions.cpp:317
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
 msgstr "Miqyas: %1"
 
-#: sessionactions.cpp:320
+#: sessionactions.cpp:326
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
 msgstr "Terişni töxtatiş"
 
-#: sessionactions.cpp:322
+#: sessionactions.cpp:328
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
 msgstr "Vaqtinçalik xotira matnini terişni töxtatiş"
 
-#: sessionactions.cpp:327
+#: sessionactions.cpp:333
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -3663,31 +3663,31 @@ msgstr ""
 "Qöyiş işlamaydigan kiriş ekranlari va boşqa joylar uçun vaqtinçalik "
 "xotiradagi matnni teriş"
 
-#: sessionactions.cpp:344
+#: sessionactions.cpp:350
 #, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
 msgstr "Ekran rasmi vaqtinçalik xotiraga nusxalandi."
 
-#: sessionactions.cpp:411
+#: sessionactions.cpp:417
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
 msgstr "Vaqtinçalik xotirada matn yöq."
 
-#: sessionactions.cpp:433
+#: sessionactions.cpp:439
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
 msgstr "Vaqtinçalik xotira matnini teriş"
 
-#: sessionactions.cpp:434
+#: sessionactions.cpp:440
 #, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
 msgstr "Matnni teriş"
 
-#: sessionactions.cpp:443
+#: sessionactions.cpp:450
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3700,6 +3700,75 @@ msgstr[0] ""
 "%1 ta belgini terib bölmadi, çunki masofaviy iş stolida uning uçun tugma yöq."
 msgstr[1] ""
 "%1 ta belgini terib bölmadi, çunki masofaviy iş stolida ular uçun tugma yöq."
+
+#: spice/spiceconnection.cpp:79
+#, kde-format
+msgctxt "@label"
+msgid "This connection needs its connection file."
+msgstr "Uşbu ulaniş uçun uning ulaniş fayli kerak."
+
+#: spice/spiceconnection.cpp:80
+#, kde-format
+msgctxt "@info"
+msgid "Open a new .vv file for this virtual machine."
+msgstr "Uşbu virtual maşina uçun yangi .vv faylini oçing."
+
+#: spice/spiceconnection.cpp:865
+#, kde-format
+msgctxt "@info"
+msgid ""
+"The server rejected the password in the connection file, which may have "
+"expired. Open a new file, or enter the password."
+msgstr ""
+"Server ulaniş faylidagi parolni rad etdi, uning muddati tugagan bölişi "
+"mumkin. Yangi fayl oçing yoki parolni kiriting."
+
+#: spice/spiceconnection.cpp:867
+#, kde-format
+msgid "Authentication is required to connect to <b>%1</b>."
+msgstr "<b>%1</b> ga ulaniş uçun autentifikatsiya talab qilinadi."
+
+#: spice/spiceconnection.cpp:927
+#, kde-format
+msgctxt "@label"
+msgid "The TLS handshake failed."
+msgstr "TLS aloqasini örnatiş amalga oşmadi."
+
+#: spice/spiceconnection.cpp:928
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check whether the server accepts TLS only on a separate port, and that its "
+"certificate is trusted."
+msgstr ""
+"Server TLS ni faqat alohida portda qabul qilişini va uning sertifikati "
+"işonçli ekanligini tekşiring."
+
+#: spice/spiceconnection.cpp:931
+#, kde-format
+msgctxt "@label"
+msgid "The server rejected the SPICE connection."
+msgstr "Server SPICE ulanişini rad etdi."
+
+#: spice/spiceconnection.cpp:932
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Check that this port belongs to a SPICE server with a compatible protocol "
+"version."
+msgstr ""
+"Uşbu port mos keladigan protokol versiyasiga ega SPICE serveriga tegişli "
+"ekanligini tekşiring."
+
+#: spice/spiceconnection.cpp:942
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Make sure the virtual machine is running, and its SPICE display listens on "
+"this address."
+msgstr ""
+"Virtual maşina işlayotganligiga va uning SPICE displeyi uşbu manzilni "
+"tinglayotganligiga işonç hosil qiling."
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, dynamicResolutionRadio)
 #: spice/spicepreferences.ui:67
@@ -3826,76 +3895,7 @@ msgstr ""
 msgid "LZ4"
 msgstr ""
 
-#: spice/spiceview.cpp:103
-#, kde-format
-msgctxt "@label"
-msgid "This connection needs its connection file."
-msgstr "Uşbu ulaniş uçun uning ulaniş fayli kerak."
-
-#: spice/spiceview.cpp:104
-#, kde-format
-msgctxt "@info"
-msgid "Open a new .vv file for this virtual machine."
-msgstr "Uşbu virtual maşina uçun yangi .vv faylini oçing."
-
-#: spice/spiceview.cpp:1007
-#, kde-format
-msgctxt "@info"
-msgid ""
-"The server rejected the password in the connection file, which may have "
-"expired. Open a new file, or enter the password."
-msgstr ""
-"Server ulaniş faylidagi parolni rad etdi, uning muddati tugagan bölişi "
-"mumkin. Yangi fayl oçing yoki parolni kiriting."
-
-#: spice/spiceview.cpp:1009
-#, kde-format
-msgid "Authentication is required to connect to <b>%1</b>."
-msgstr "<b>%1</b> ga ulaniş uçun autentifikatsiya talab qilinadi."
-
-#: spice/spiceview.cpp:1084
-#, kde-format
-msgctxt "@label"
-msgid "The TLS handshake failed."
-msgstr "TLS aloqasini örnatiş amalga oşmadi."
-
-#: spice/spiceview.cpp:1085
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Check whether the server accepts TLS only on a separate port, and that its "
-"certificate is trusted."
-msgstr ""
-"Server TLS ni faqat alohida portda qabul qilişini va uning sertifikati "
-"işonçli ekanligini tekşiring."
-
-#: spice/spiceview.cpp:1088
-#, kde-format
-msgctxt "@label"
-msgid "The server rejected the SPICE connection."
-msgstr "Server SPICE ulanişini rad etdi."
-
-#: spice/spiceview.cpp:1089
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Check that this port belongs to a SPICE server with a compatible protocol "
-"version."
-msgstr ""
-"Uşbu port mos keladigan protokol versiyasiga ega SPICE serveriga tegişli "
-"ekanligini tekşiring."
-
-#: spice/spiceview.cpp:1099
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Make sure the virtual machine is running, and its SPICE display listens on "
-"this address."
-msgstr ""
-"Virtual maşina işlayotganligiga va uning SPICE displeyi uşbu manzilni "
-"tinglayotganligiga işonç hosil qiling."
-
-#: spice/spiceviewfactory.cpp:166
+#: spice/spiceviewfactory.cpp:167
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid ""
@@ -3905,11 +3905,58 @@ msgstr ""
 "Uşbu fayl “%1” proksisi orqali ulanadi, u seansni tutib olişi mumkin. Faqat "
 "uşbu faylga işonsangizgina davom eting."
 
-#: spice/spiceviewfactory.cpp:168
+#: spice/spiceviewfactory.cpp:169
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "Fayldagi proksidan foydalanilsinmi?"
+
+#: vnc/vncconnection.cpp:227
+#, kde-format
+msgid "Access to the system requires a password."
+msgstr "Tizimga kiriş uçun parol talab qilinadi."
+
+#: vnc/vncconnection.cpp:227
+#, kde-format
+msgid "Authentication failed. Please try again."
+msgstr "Autentifikatsiya amalga oşmadi. Qaytadan urinib köring."
+
+#: vnc/vncconnection.cpp:281
+#, kde-format
+msgid "VNC authentication failed because of too many authentication tries."
+msgstr ""
+"Juda köp autentifikatsiya urinişlari tufayli VNC autentifikatsiyasi amalga "
+"oşmadi."
+
+#: vnc/vncconnection.cpp:284
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Wait a few minutes. The server blocks logins for a while after several "
+"failed attempts."
+msgstr ""
+"Bir neça daqiqa kuting. Server bir neçta muvaffaqiyatsiz urinişdan söng "
+"kirişlarni biroz vaqtga bloklaydi."
+
+#: vnc/vncconnection.cpp:285
+#, kde-format
+msgctxt "@info"
+msgid "Then connect again and enter the password carefully."
+msgstr "Söngra qayta ulaning va parolni ehtiyotkorlik bilan kiriting."
+
+#: vnc/vncconnection.cpp:291
+#, kde-format
+msgctxt "@label"
+msgid ""
+"The server requires an authentication method that KRDC does not support."
+msgstr ""
+"Server KRDC qöllab-quvvatlamaydigan autentifikatsiya usulini talab qiladi."
+
+#: vnc/vncconnection.cpp:293
+#, kde-format
+msgctxt "@info"
+msgid "Configure the VNC server to use VNC password authentication."
+msgstr "VNC serverini VNC parol autentifikatsiyasidan foydalaniş uçun sozlang."
 
 #. i18n: ectx: property (text), widget (QRadioButton, originalSizeRadio)
 #: vnc/vncpreferences.ui:49
@@ -4113,53 +4160,6 @@ msgid ""
 msgstr ""
 "JPEG siqiş yoqilganda JPEG tasvir sifati (0 = eng past sifat, 9 = eng yuqori "
 "sifat)."
-
-#: vnc/vncview.cpp:366
-#, kde-format
-msgid "Access to the system requires a password."
-msgstr "Tizimga kiriş uçun parol talab qilinadi."
-
-#: vnc/vncview.cpp:366
-#, kde-format
-msgid "Authentication failed. Please try again."
-msgstr "Autentifikatsiya amalga oşmadi. Qaytadan urinib köring."
-
-#: vnc/vncview.cpp:430
-#, kde-format
-msgid "VNC authentication failed because of too many authentication tries."
-msgstr ""
-"Juda köp autentifikatsiya urinişlari tufayli VNC autentifikatsiyasi amalga "
-"oşmadi."
-
-#: vnc/vncview.cpp:433
-#, kde-format
-msgctxt "@info"
-msgid ""
-"Wait a few minutes. The server blocks logins for a while after several "
-"failed attempts."
-msgstr ""
-"Bir neça daqiqa kuting. Server bir neçta muvaffaqiyatsiz urinişdan söng "
-"kirişlarni biroz vaqtga bloklaydi."
-
-#: vnc/vncview.cpp:434
-#, kde-format
-msgctxt "@info"
-msgid "Then connect again and enter the password carefully."
-msgstr "Söngra qayta ulaning va parolni ehtiyotkorlik bilan kiriting."
-
-#: vnc/vncview.cpp:440
-#, kde-format
-msgctxt "@label"
-msgid ""
-"The server requires an authentication method that KRDC does not support."
-msgstr ""
-"Server KRDC qöllab-quvvatlamaydigan autentifikatsiya usulini talab qiladi."
-
-#: vnc/vncview.cpp:442
-#, kde-format
-msgctxt "@info"
-msgid "Configure the VNC server to use VNC password authentication."
-msgstr "VNC serverini VNC parol autentifikatsiyasidan foydalaniş uçun sozlang."
 
 #: zoomslideraction.cpp:175
 #, fuzzy, kde-format

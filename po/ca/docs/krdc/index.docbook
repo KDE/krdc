@@ -388,39 +388,31 @@ as Authors, publish date, the abstract, and Keywords -->
 >Què passa quan es connecta</title>
 
 <para
->Abans de connectar-se a un servidor nou, el &krdc; demana la configuració que necessita un canvi més sovint: la mida de la pantalla i el so o el tipus de connexió. Feu clic a <guibutton
->Tota la configuració…</guibutton
-> per a veure tots els paràmetres del servidor i per a donar a la connexió un <guilabel
->Nom</guilabel
-> que mostri la llista de connexions en lloc de la seva adreça. Els paràmetres s'agrupen de la mateixa manera que els paràmetres predeterminats del protocol a les preferències dels <guilabel
->Connectors</guilabel
->: <guilabel
->Visualització</guilabel
->, <guilabel
->Recursos locals</guilabel
-> i per a una <guilabel
->Connexió</guilabel
-> <acronym
+>Abans de connectar-se a un servidor nou, el &krdc; demana els seus paràmetres. Per al <acronym
 >RDP</acronym
-> (sessió, passarel·la, servidor intermediari i túnel SSH) i <guilabel
->Seguretat</guilabel
->. Feu clic a <guibutton
+>, primer mostra només aquells que més sovint necessiten un canvi: la mida de la pantalla, el so i la carpeta compartida. Feu clic a <guibutton
+>Tota la configuració…</guibutton
+> per a veure cada paràmetre del servidor, incloent-hi el <guilabel
+>Nom</guilabel
+> que la llista de connexions mostrarà en lloc de la seva adreça. Altres protocols mostren tots els paràmetres immediatament. Els paràmetres s'agrupen de la mateixa manera que els paràmetres predeterminats del protocol a les preferències dels <guilabel
+>Connectors</guilabel
+>. Vegeu <xref linkend="vnc-settings"/>, <xref linkend="rdp-settings"/> i <xref linkend="spice-settings"/>. Feu clic a <guibutton
 >Connecta</guibutton
-> per connectar amb la configuració seleccionada. Netegeu <guilabel
+> per connectar amb els paràmetres seleccionats. Netegeu <guilabel
 >Mostra aquest diàleg una altra vegada per a aquest servidor</guilabel
 > per a reutilitzar-los sense que es demanin en cada connexió. La configuració està associada amb l'adreça de connexió; connectar-se amb un nom de servidor o una adreça IP diferent pot utilitzar una configuració diferent.</para>
 
 <para>
 <screenshot>
 <screeninfo
->Seleccionant la velocitat de connexió del &krdc;</screeninfo>
+>Paràmetres del servidor &krdc; abans de connectar</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="vnc_host_configuration.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Seleccionant la velocitat de connexió del &krdc;</phrase>
+>Paràmetres del servidor &krdc; abans de connectar</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -457,6 +449,9 @@ as Authors, publish date, the abstract, and Keywords -->
 > per a les connexions posteriors.</para>
 
 <para
+>Una passarel·la d'escriptori remot pot requerir que accepteu un missatge, com ara les condicions d'ús, cada vegada que us connecteu. La negativa cancel·la la connexió. Altres missatges de la passarel·la apareixen com a notificacions.</para>
+
+<para
 >La icona de la pestanya indica l'estat de la connexió. Després que l'autenticació sigui correcta, podreu veure o controlar l'escriptori remot.</para>
 
 <para
@@ -478,9 +473,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >El valor predeterminat per a tots els servidors està establert a les preferències de <guilabel
 >General</guilabel
->. Cada servidor pot anul·lar-ho a la seva configuració, a <guibutton
->Tota la configuració…</guibutton
->.</para>
+>. Cada servidor pot anul·lar-ho a la seva configuració.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -507,13 +500,17 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->D'esquerra a dreta, la barra d'eines conté els botons següents. El menú <guimenu
->Sessió</guimenu
-> conté els mateixos controls, juntament amb <guimenuitem
->Mostra el cursor local</guimenuitem
->, que mostra un punter del ratolí local per ajudar a fer un seguiment de la seva posició sobre l'escriptori remot, i <guimenuitem
->Configuració del servidor…</guimenuitem
-> per a la connexió actual.</para>
+>From left to right, the toolbar contains the following buttons. <guimenuitem
+>View Only</guimenuitem
+> is only in the <guimenu
+>Session</guimenu
+> menu, which holds the same controls, along with <guimenuitem
+>Show Local Cursor</guimenuitem
+>, which shows a local mouse pointer to help track its position over the remote desktop (most <acronym
+>VNC</acronym
+> servers then show the remote pointer too), and <guimenuitem
+>Host Settings…</guimenuitem
+> for the current connection.</para>
 
 <variablelist>
 <varlistentry>
@@ -533,15 +530,27 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Trieu la mida que es mostra de l'escriptori remot. El botó mostra el nivell d'ampliació actual i obre el menú de zoom; els seus botons a banda i banda redueixen i amplien. <guimenuitem
+>Trieu la mida que es mostra de l'escriptori remot. El botó mostra el nivell d'ampliació actual i obre el menú de zoom. <guimenuitem
 >Ajusta a la finestra</guimenuitem
-> escala l'escriptori remot a l'àrea de la finestra disponible; el &krdc; recorda opcions separades per als modes de finestra i pantalla completa. <guimenuitem
+> escala l'escriptori remot a l'àrea de la finestra disponible. <guimenuitem
+>Ajusta a l'amplada</guimenuitem
+> i <guimenuitem
+>Ajusta a l'altura</guimenuitem
+> la amplia de manera que un costat ompli la finestra i segueixi la mida de la finestra, amb una barra de desplaçament per a l'altre costat quan sigui necessari. El &krdc; recorda aquestes opcions per separat per als modes de finestra i pantalla completa. El control lliscant <guimenuitem
 >Amplia</guimenuitem
 >, <guimenuitem
 >Redueix</guimenuitem
 > i <guimenuitem
 >Mida real</guimenuitem
-> la mostra a una mida fixa, des del 25% al 400%, la qual el &krdc; recorda per a cada servidor. El zoom només canvia la mida de la imatge que es mostra i afegeix barres de desplaçament quan cal. Mai canvia la resolució remota: quan això segueix la finestra, com amb la <guilabel
+> la mostren a una mida fixa, des del 25% al 400%, la qual el &krdc; recorda per a cada servidor. <keycap
+>&Left;</keycap
+>, <keycap
+>&Right;</keycap
+> i la roda del ratolí mouen el control lliscant en el mateixos passos que <guimenuitem
+>Amplia</guimenuitem
+> i <guimenuitem
+>Redueix</guimenuitem
+>.El zoom només canvia la mida de la imatge que es mostra i afegeix barres de desplaçament quan cal. Mai canvia la resolució remota: quan això segueix la finestra, com amb la <guilabel
 >Mida actual de la finestra</guilabel
 > amb la resolució <acronym
 >SPICE</acronym
@@ -570,12 +579,12 @@ as Authors, publish date, the abstract, and Keywords -->
 </varlistentry>
 <varlistentry>
 <term
-><guibutton
->Només visualitzar</guibutton
+><guimenuitem
+>Només visualitzar</guimenuitem
 ></term>
 <listitem
 ><para
->Observa l'escriptori remot sense enviar l'entrada del teclat ni la del ratolí. La compartició del porta-retalls també se suprimeix mentre aquesta opció està activada. Torneu a fer clic al botó per a reprendre el control de l'escriptori remot.</para
+>Observa l'escriptori remot sense enviar l'entrada del teclat ni la del ratolí. La compartició del porta-retalls també se suprimeix mentre aquesta opció està activada. Desactiveu-ho de nou per a reprendre el control de l'escriptori remot.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -647,8 +656,8 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Activa o desactiva l'intercanvi del porta-retalls entre l'ordinador i l'escriptori remot. El contingut suportat depèn del protocol i del servidor. L'intercanvi del porta-retalls requereix que <guibutton
->Només visualitzar</guibutton
+>Activa o desactiva l'intercanvi del porta-retalls entre l'ordinador i l'escriptori remot. El contingut suportat depèn del protocol i del servidor. L'intercanvi del porta-retalls requereix que <guimenuitem
+>Només visualitzar</guimenuitem
 > estigui desactivat.</para
 ></listitem>
 </varlistentry>
@@ -675,7 +684,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Mostra l'escriptori remot a pantalla completa. El botó canvia a <guibutton
 >Surt del mode de pantalla completa</guibutton
->, que torna a la finestra normal. A pantalla completa, hi ha una barra d'eines flotant a la part superior de la pantalla que té els mateixos controls. S'oculta quan no l'utilitzeu, i aquesta vora de la pantalla brilla quan s'apropa el punter. Per a mostrar la barra d'eines, deixeu el punter a la vora per un moment, llisqueu-lo des de la vora en una pantalla tàctil o premeu la <link linkend="keyboard-input"
+>, que torna a la finestra normal. A pantalla completa, hi ha una barra d'eines flotant a la part superior de la pantalla que té els mateixos controls, i el seu botó <guibutton
+>Sessió</guibutton
+> obre el menú de <guimenu
+>Sessió</guimenu
+>. S'oculta quan no l'utilitzeu, i aquesta vora de la pantalla brilla quan s'apropa el punter. Per a mostrar la barra d'eines, deixeu el punter a la vora per un moment, llisqueu-lo des de la vora en una pantalla tàctil o premeu la <link linkend="keyboard-input"
 >tecla de servidor</link
 >. <guimenuitem
 >Mantén visible la barra d'eines</guimenuitem
@@ -782,12 +795,10 @@ as Authors, publish date, the abstract, and Keywords -->
 >Adreces d'interès i historial de connexions</title>
 
 <para
->Per a desar una connexió, trieu <menuchoice
-><guimenu
->Adreces d'interès</guimenu
-><guimenuitem
+>Per a desar una connexió, feu-hi clic amb el botó dret a la llista de connexions i marqueu <guimenuitem
+>Preferida</guimenuitem
+>. Quan es mostra la barra de pestanyes, també podeu feu clic amb el botó dret a la pestanya de la connexió i trieu <guimenuitem
 >Afegeix una adreça d'interès</guimenuitem
-></menuchoice
 >. Obriu-la de nou des del menú <guimenu
 >Adreces d'interès</guimenu
 > o de la llista de connexions.</para>
@@ -909,7 +920,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para>
 <screenshot>
 <screeninfo
->Preferències del &krdc; - La pestanya <guilabel
+>Preferències del &krdc; - La pestanya de visualització del <guilabel
 >VNC</guilabel
 ></screeninfo>
 	<mediaobject>
@@ -918,7 +929,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferències del &krdc; - La pestanya de perfils <guilabel
+>Preferències del &krdc; - La pestanya de visualització del <guilabel
 >VNC</guilabel
 ></phrase>
 	  </textobject>
@@ -939,8 +950,12 @@ as Authors, publish date, the abstract, and Keywords -->
 >A la pestanya <guilabel
 >Visualització</guilabel
 >, <guilabel
->Escalat:</guilabel
-> tria si es mostra l'escriptori remot a la seva mida original o l'escala per ajustar-se a la pantalla. <guilabel
+>Visualització:</guilabel
+> trieu si es mostra l'escriptori remot a la seva mida original o s'escala per ajustar-se a la finestra. <guilabel
+>Canvia la mida de l'escriptori remot per ajustar-lo a la finestra</guilabel
+> manté l'escriptori remot coincident amb la finestra del &krdc; mentre el canvieu de mida. Això canvia l'escriptori per a tothom que l'utilitza, i no es fa mentre <guimenuitem
+>Només visualitzar</guimenuitem
+> està activat. Si el servidor no ho permet, la imatge s'escala per ajustar-se a la finestra, però no en mode de pantalla completa. <guilabel
 >Profunditat del color:</guilabel
 > segueix el predefinit de qualitat seleccionat predeterminat, o es pot establir a color de 24 bits, 16 bits o 8 bits.</para>
 
@@ -970,7 +985,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >Compressió:</guilabel
 > i <guilabel
 >JPEG</guilabel
-> de sota, els quals es poden ajustar individualment per a canviar a una configuració personalitzada. La configuració per servidor també inclou una opció per connectar-se a través d'un túnel SSH.</para>
+> de sota, els quals es poden ajustar individualment per a canviar a una configuració personalitzada. La configuració per servidor també inclou una opció per connectar-se a través d'un túnel SSH. Els canvis en l'escalat, el canvi de mida, l'entrada, la compressió i la configuració JPEG s'apliquen immediatament a una sessió VNC oberta; la profunditat de color i els canvis del túnel SSH tenen efecte després de tornar a connectar.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -982,20 +997,20 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><emphasis role="bold"
->General</emphasis
+>Visualització i recursos locals</emphasis
 ></para>
 
 <para>
 <screenshot>
 <screeninfo
->Preferències RDP del &krdc; - La pestanya General</screeninfo>
+>Preferències RDP del &krdc; - La pestanya Visualització</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="rdp_preferences_general.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferències del &krdc; - La pestanya general del <guilabel
+>Preferències del &krdc; - La pestanya visualització del <guilabel
 >RDP</guilabel
 ></phrase>
 	  </textobject>
@@ -1064,7 +1079,9 @@ as Authors, publish date, the abstract, and Keywords -->
 >Altres carpetes…</guilabel
 > per triar qualsevol carpeta. No es comparteix cap carpeta tret que en trieu una. <guilabel
 >Targeta intel·ligent compartida:</guilabel
-> especifica el nom de targeta intel·ligent per redirigir al servidor.</para>
+> especifica el nom de targeta intel·ligent per redirigir al servidor. <guilabel
+>Impressores:</guilabel
+> permet que els programes de l'ordinador remot imprimeixin a totes les impressores disponibles en aquest ordinador, incloses les que es troben a la xarxa. No es comparteixen impressores tret que ho activeu.</para>
 
 <para
 ><emphasis role="bold"
@@ -1241,7 +1258,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para>
 <screenshot>
 <screeninfo
->Preferències del &krdc; - La pestanya <guilabel
+>Preferències del &krdc; - La pestanya visualització del <guilabel
 >SPICE</guilabel
 ></screeninfo>
 	<mediaobject>
@@ -1250,7 +1267,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferències del &krdc; - La pestanya de perfils del <guilabel
+>Preferències del &krdc; - La pestanya visualització del <guilabel
 >SPICE</guilabel
 ></phrase>
 	  </textobject>
@@ -1314,18 +1331,14 @@ as Authors, publish date, the abstract, and Keywords -->
 <para>
 <screenshot>
 <screeninfo
->Preferències del &krdc; - La pestanya <guilabel
->SSH</guilabel
-></screeninfo>
+>Preferències del &krdc; - Paràmetres de túnel SSH</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="sshtunnel_preferences.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferències del &krdc; - La pestanya <guilabel
->SSH</guilabel
-></phrase>
+>Preferències del &krdc; - Paràmetres de túnel SSH</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
