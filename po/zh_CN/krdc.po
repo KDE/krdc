@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdeorg\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:02+0000\n"
+"POT-Creation-Date: 2026-12-26 01:10+0000\n"
 "PO-Revision-Date: 2024-04-22 16:04\n"
 "Last-Translator: \n"
 "Language-Team: Chinese Simplified\n"
@@ -345,7 +345,7 @@ msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "重命名(&R)…"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1221
+#: connectionlistview.cpp:146 mainwindow.cpp:1230
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
@@ -1306,13 +1306,13 @@ msgid ""
 "connecting again."
 msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
 
-#: core/remoteview.cpp:410
+#: core/remoteview.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr ""
 
-#: core/remoteview.cpp:414
+#: core/remoteview.cpp:411
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1321,7 +1321,7 @@ msgid ""
 "Fingerprint: %3"
 msgstr ""
 
-#: core/remoteview.cpp:416
+#: core/remoteview.cpp:413
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1330,7 +1330,7 @@ msgid ""
 "connecting."
 msgstr ""
 
-#: core/remoteview.cpp:418
+#: core/remoteview.cpp:415
 #, fuzzy, kde-format
 #| msgctxt ""
 #| "Header of the connections list, the last time this connection was "
@@ -1580,163 +1580,163 @@ msgstr "在全屏模式下以指定 URL 启动 KRDC(只能对一个 URL 起效)"
 msgid "URLs to connect after startup"
 msgstr "启动后要连接的 URL"
 
-#: mainwindow.cpp:126
+#: mainwindow.cpp:130
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:135
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
 msgstr "当远程桌面获得焦点时，快捷键会发送到远程桌面。"
 
-#: mainwindow.cpp:132
+#: mainwindow.cpp:136
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "当远程桌面获得焦点时，请先点击 %1。"
 
-#: mainwindow.cpp:242
+#: mainwindow.cpp:246
 #, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "连接标签页"
 
-#: mainwindow.cpp:273
+#: mainwindow.cpp:277
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE 远程桌面客户端已启动"
 
-#: mainwindow.cpp:291 mainwindow.cpp:320 mainwindow.cpp:1685
-#: mainwindow.cpp:1697
+#: mainwindow.cpp:295 mainwindow.cpp:324 mainwindow.cpp:1694
+#: mainwindow.cpp:1706
 #, kde-format
 msgid "New Connection"
 msgstr "新建连接"
 
-#: mainwindow.cpp:328
+#: mainwindow.cpp:332
 #, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "转到地址"
 
-#: mainwindow.cpp:350
+#: mainwindow.cpp:354
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "下一个标签页"
 
-#: mainwindow.cpp:351
+#: mainwindow.cpp:355
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "上一个标签页"
 
-#: mainwindow.cpp:363
+#: mainwindow.cpp:367
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr "聚焦下一个区域"
 
-#: mainwindow.cpp:364
+#: mainwindow.cpp:368
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr "聚焦上一个区域"
 
-#: mainwindow.cpp:367
+#: mainwindow.cpp:371
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr "聚焦会话控制"
 
-#: mainwindow.cpp:385
+#: mainwindow.cpp:389
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "最小化全屏窗口"
 
-#: mainwindow.cpp:386
+#: mainwindow.cpp:390
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "最小化"
 
-#: mainwindow.cpp:399 mainwindow.cpp:1383
+#: mainwindow.cpp:403 mainwindow.cpp:1392
 #, kde-format
 msgid "Disconnect"
 msgstr "断开连接"
 
-#: mainwindow.cpp:408
+#: mainwindow.cpp:412
 #, kde-format
 msgid "Send Keyboard to Remote Desktop"
 msgstr "发送键盘事件到远程桌面"
 
-#: mainwindow.cpp:409
+#: mainwindow.cpp:413
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "键盘"
 
-#: mainwindow.cpp:423
+#: mainwindow.cpp:427
 #, kde-format
 msgid "Host Settings…"
 msgstr "主机设置…"
 
-#: mainwindow.cpp:437
+#: mainwindow.cpp:445
 #, kde-format
 msgid "Bookmarks"
 msgstr "书签"
 
-#: mainwindow.cpp:730
+#: mainwindow.cpp:738
 #, kde-format
 msgid "Connecting to %1"
 msgstr "正在连接到 %1"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:742
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "正在 %1 上进行身份验证..."
 
-#: mainwindow.cpp:738
+#: mainwindow.cpp:746
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "正在准备连接到 %1"
 
-#: mainwindow.cpp:741
+#: mainwindow.cpp:749
 #, kde-format
 msgid "Connected to %1"
 msgstr "已连接到 %1"
 
-#: mainwindow.cpp:913
+#: mainwindow.cpp:922
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "退出全屏模式"
 
-#: mainwindow.cpp:914
+#: mainwindow.cpp:923
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "退出全屏"
 
-#: mainwindow.cpp:917
+#: mainwindow.cpp:926
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "全屏模式"
 
-#: mainwindow.cpp:918
+#: mainwindow.cpp:927
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "全屏"
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1034
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr "按键将发送到本机。点击远程桌面以向其发送按键。"
 
-#: mainwindow.cpp:1027
+#: mainwindow.cpp:1036
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1744,91 +1744,91 @@ msgid ""
 "it."
 msgstr "按键将发送到本机。点击 %1 或点击远程桌面以向其发送按键。"
 
-#: mainwindow.cpp:1035
+#: mainwindow.cpp:1044
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr "按键将发送到远程桌面。点击 %1 以在本机使用这些按键。"
 
-#: mainwindow.cpp:1043
+#: mainwindow.cpp:1052
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr "按键将发送到远程桌面。按 %1 以在本机使用这些按键。"
 
-#: mainwindow.cpp:1046
+#: mainwindow.cpp:1055
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr "按键将发送到远程桌面。点击远程桌面外部以在本机使用这些按键。"
 
-#: mainwindow.cpp:1218
+#: mainwindow.cpp:1227
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "添加书签(&B)"
 
-#: mainwindow.cpp:1238
+#: mainwindow.cpp:1247
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "后移标签页(&B)"
 
-#: mainwindow.cpp:1239
+#: mainwindow.cpp:1248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "前移标签页(&F)"
 
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:1250
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "关闭标签页(&C)"
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1283
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "键入或点击以发送按键到远程桌面。"
 
-#: mainwindow.cpp:1275
+#: mainwindow.cpp:1284
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "点击 %1，键入或点击以发送按键到远程桌面。"
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1300
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "全屏会话控制"
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1307
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "始终显示工具栏"
 
-#: mainwindow.cpp:1304
+#: mainwindow.cpp:1313
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "连接标签页"
 
-#: mainwindow.cpp:1330
+#: mainwindow.cpp:1339
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
 msgstr "会话"
 
-#: mainwindow.cpp:1386
+#: mainwindow.cpp:1395
 #, kde-format
 msgid "Close Tab"
 msgstr "关闭标签页"
 
-#: mainwindow.cpp:1409
+#: mainwindow.cpp:1418
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1837,27 +1837,27 @@ msgid ""
 msgstr ""
 "当远程桌面获得焦点时，将包括 Alt+Tab 等快捷键在内的所有按键发送到远程桌面。"
 
-#: mainwindow.cpp:1523
+#: mainwindow.cpp:1532
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "您确定要退出 KDE 远程桌面客户端吗？"
 
-#: mainwindow.cpp:1524
+#: mainwindow.cpp:1533
 #, kde-format
 msgid "Confirm Quit"
 msgstr "确认退出"
 
-#: mainwindow.cpp:1742
+#: mainwindow.cpp:1751
 #, kde-format
 msgid "Remote Desktops"
 msgstr "远程桌面"
 
-#: mainwindow.cpp:1758
+#: mainwindow.cpp:1767
 #, kde-format
 msgid "Filter"
 msgstr "过滤"
 
-#: mainwindow.cpp:1759
+#: mainwindow.cpp:1768
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
@@ -1893,7 +1893,7 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "连接到地址"
 
-#: rdp/rdpconnection.cpp:309
+#: rdp/rdpconnection.cpp:310
 #, fuzzy, kde-format
 #| msgctxt "@info %1 is a server address"
 #| msgid "This file requires a gateway, but its address “%1” is not valid."
@@ -1901,7 +1901,7 @@ msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
 msgstr "此文件需要一个网关，但其地址“%1”无效。"
 
-#: rdp/rdpconnection.cpp:313
+#: rdp/rdpconnection.cpp:314
 #, fuzzy, kde-format
 #| msgctxt "@info %1 is a server address"
 #| msgid "This file requires a gateway, but its address “%1” is not valid."
@@ -1909,7 +1909,7 @@ msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
 msgstr "此文件需要一个网关，但其地址“%1”无效。"
 
-#: rdp/rdpconnection.cpp:328
+#: rdp/rdpconnection.cpp:329
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Invalid Gateway"
@@ -1917,7 +1917,7 @@ msgctxt "@title connection error"
 msgid "Invalid address"
 msgstr "无效的网关"
 
-#: rdp/rdpconnection.cpp:329
+#: rdp/rdpconnection.cpp:330
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check the RD Gateway credentials in the host settings."
@@ -1925,67 +1925,67 @@ msgctxt "@info"
 msgid "Correct the address in the host settings."
 msgstr "请检查主机设置中的 RD 网关登录凭据。"
 
-#: rdp/rdpconnection.cpp:351
+#: rdp/rdpconnection.cpp:352
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "保存的密码不被接受。"
 
-#: rdp/rdpconnection.cpp:375
+#: rdp/rdpconnection.cpp:376
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "访问此网关和系统需要用户名和密码。"
 
-#: rdp/rdpconnection.cpp:376
+#: rdp/rdpconnection.cpp:377
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "访问此系统需要用户名和密码。"
 
-#: rdp/rdpconnection.cpp:417
+#: rdp/rdpconnection.cpp:418
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "访问网关 %1 需要用户名和密码。"
 
-#: rdp/rdpconnection.cpp:430
+#: rdp/rdpconnection.cpp:431
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "验证证书"
 
-#: rdp/rdpconnection.cpp:431
+#: rdp/rdpconnection.cpp:432
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "此网关的证书未知。您确定要继续吗？"
 
-#: rdp/rdpconnection.cpp:432
+#: rdp/rdpconnection.cpp:433
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "此系统的证书未知。您确定要继续吗？"
 
-#: rdp/rdpconnection.cpp:438
+#: rdp/rdpconnection.cpp:439
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "证书已改变"
 
-#: rdp/rdpconnection.cpp:439
+#: rdp/rdpconnection.cpp:440
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "此网关的证书已经改变。您确定要继续吗？"
 
-#: rdp/rdpconnection.cpp:440
+#: rdp/rdpconnection.cpp:441
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "此系统的证书已经改变。您确定要继续吗？"
 
-#: rdp/rdpconnection.cpp:441
+#: rdp/rdpconnection.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -1999,13 +1999,13 @@ msgstr ""
 "新的证书：\n"
 "%2"
 
-#: rdp/rdpconnection.cpp:500
+#: rdp/rdpconnection.cpp:501
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "远程计算机在登录时报告了问题。"
 
-#: rdp/rdpconnection.cpp:501
+#: rdp/rdpconnection.cpp:502
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2177,7 +2177,7 @@ msgid ""
 "by this name."
 msgstr "请确保远程计算机正在运行，并且网关能够通过此名称访问它。"
 
-#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:262
+#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:269
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3776,22 +3776,28 @@ msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "使用文件中的代理服务器？"
 
-#: vnc/vncconnection.cpp:227
-#, kde-format
-msgid "Access to the system requires a password."
-msgstr "访问此系统需要密码。"
-
-#: vnc/vncconnection.cpp:227
+#: vnc/vncconnection.cpp:229
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "认证失败，请再试一次。"
 
-#: vnc/vncconnection.cpp:281
+#: vnc/vncconnection.cpp:231
+#, kde-format
+msgid "Access to the system requires a password."
+msgstr "访问此系统需要密码。"
+
+#: vnc/vncconnection.cpp:233
+#, fuzzy, kde-format
+#| msgid "Authentication failed. Please try again."
+msgid "The connection was lost during the login. Please try again."
+msgstr "认证失败，请再试一次。"
+
+#: vnc/vncconnection.cpp:288
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "VNC 认证失败，因为连接尝试次数过多。"
 
-#: vnc/vncconnection.cpp:284
+#: vnc/vncconnection.cpp:291
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3799,20 +3805,20 @@ msgid ""
 "failed attempts."
 msgstr "请稍等几分钟。服务器在多次登录失败后会暂时阻止登录。"
 
-#: vnc/vncconnection.cpp:285
+#: vnc/vncconnection.cpp:292
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "然后重新连接并小心输入密码。"
 
-#: vnc/vncconnection.cpp:291
+#: vnc/vncconnection.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "服务器要求一种 KRDC 不支持的身份认证方式。"
 
-#: vnc/vncconnection.cpp:293
+#: vnc/vncconnection.cpp:300
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid ""

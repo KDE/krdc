@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:02+0000\n"
+"POT-Creation-Date: 2026-12-26 01:10+0000\n"
 "PO-Revision-Date: 2026-12-24 21:26+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -359,7 +359,7 @@ msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "&Преименуване…"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1221
+#: connectionlistview.cpp:146 mainwindow.cpp:1230
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
@@ -1354,13 +1354,13 @@ msgstr ""
 "Потвърждаване на пръстовия отпечатък на ключа на SSH хоста със системния "
 "администратор преди повторно свързване."
 
-#: core/remoteview.cpp:410
+#: core/remoteview.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr "Проверка на ключа на SSH хоста"
 
-#: core/remoteview.cpp:414
+#: core/remoteview.cpp:411
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1372,7 +1372,7 @@ msgstr ""
 "\n"
 "Отпечатък: %3"
 
-#: core/remoteview.cpp:416
+#: core/remoteview.cpp:413
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1384,7 +1384,7 @@ msgstr ""
 "надежден канал. Запазване на ключа и продължаване на свързването при "
 "съвпадение."
 
-#: core/remoteview.cpp:418
+#: core/remoteview.cpp:415
 #, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
@@ -1627,13 +1627,13 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "URL адреси за свързване след стартиране"
 
-#: mainwindow.cpp:126
+#: mainwindow.cpp:130
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:135
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
@@ -1641,145 +1641,145 @@ msgstr ""
 "Когато отдалеченият работен плот е фокусиран, клавишната комбинация се "
 "изпраща към него."
 
-#: mainwindow.cpp:132
+#: mainwindow.cpp:136
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Когато отдалеченият работен плот е активен, първо натиснете %1."
 
-#: mainwindow.cpp:242
+#: mainwindow.cpp:246
 #, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Раздели на връзките"
 
-#: mainwindow.cpp:273
+#: mainwindow.cpp:277
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Зареден е клиент за отдалечено работно място в KDE"
 
-#: mainwindow.cpp:291 mainwindow.cpp:320 mainwindow.cpp:1685
-#: mainwindow.cpp:1697
+#: mainwindow.cpp:295 mainwindow.cpp:324 mainwindow.cpp:1694
+#: mainwindow.cpp:1706
 #, kde-format
 msgid "New Connection"
 msgstr "Нова връзка"
 
-#: mainwindow.cpp:328
+#: mainwindow.cpp:332
 #, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Отиване до адрес"
 
-#: mainwindow.cpp:350
+#: mainwindow.cpp:354
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Следващ раздел"
 
-#: mainwindow.cpp:351
+#: mainwindow.cpp:355
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "Предишен раздел"
 
-#: mainwindow.cpp:363
+#: mainwindow.cpp:367
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr "Фокус върху следваща област"
 
-#: mainwindow.cpp:364
+#: mainwindow.cpp:368
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr "Фокус върху предходна област"
 
-#: mainwindow.cpp:367
+#: mainwindow.cpp:371
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr "Фокус върху контролите на сесията"
 
-#: mainwindow.cpp:385
+#: mainwindow.cpp:389
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Минимизиране на прозорец"
 
-#: mainwindow.cpp:386
+#: mainwindow.cpp:390
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Минимизиране"
 
-#: mainwindow.cpp:399 mainwindow.cpp:1383
+#: mainwindow.cpp:403 mainwindow.cpp:1392
 #, kde-format
 msgid "Disconnect"
 msgstr "Изключване"
 
-#: mainwindow.cpp:408
+#: mainwindow.cpp:412
 #, kde-format
 msgid "Send Keyboard to Remote Desktop"
 msgstr "Изпращане на клавиатурата до отдалеченото работно място"
 
-#: mainwindow.cpp:409
+#: mainwindow.cpp:413
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Клавиатура"
 
-#: mainwindow.cpp:423
+#: mainwindow.cpp:427
 #, kde-format
 msgid "Host Settings…"
 msgstr "Настройки на хоста…"
 
-#: mainwindow.cpp:437
+#: mainwindow.cpp:445
 #, kde-format
 msgid "Bookmarks"
 msgstr "Отметки"
 
-#: mainwindow.cpp:730
+#: mainwindow.cpp:738
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Свързване с %1"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:742
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Удостоверяване в %1"
 
-#: mainwindow.cpp:738
+#: mainwindow.cpp:746
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Подготовка на връзка с %1"
 
-#: mainwindow.cpp:741
+#: mainwindow.cpp:749
 #, kde-format
 msgid "Connected to %1"
 msgstr "Свързан с %1"
 
-#: mainwindow.cpp:913
+#: mainwindow.cpp:922
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Излизане от пълен екран"
 
-#: mainwindow.cpp:914
+#: mainwindow.cpp:923
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Излизане от пълен екран"
 
-#: mainwindow.cpp:917
+#: mainwindow.cpp:926
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Режим на пълен екран"
 
-#: mainwindow.cpp:918
+#: mainwindow.cpp:927
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Пълен екран"
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1034
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1787,7 +1787,7 @@ msgstr ""
 "Клавишите се изпращат към този компютър. Щракнете върху отдалечения работен "
 "плот за изпращане на клавишите към него."
 
-#: mainwindow.cpp:1027
+#: mainwindow.cpp:1036
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1797,7 +1797,7 @@ msgstr ""
 "Клавишите се изпращат към този компютър. Докоснете %1 или щракнете върху "
 "отдалечения работен плот за изпращане на клавишите към него."
 
-#: mainwindow.cpp:1035
+#: mainwindow.cpp:1044
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1805,7 +1805,7 @@ msgstr ""
 "Клавишите се изпращат към отдалечения работен плот. Докоснете %1 за го "
 "използвате на този компютър."
 
-#: mainwindow.cpp:1043
+#: mainwindow.cpp:1052
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1813,7 +1813,7 @@ msgstr ""
 "Клавишите се изпращат към отдалечения работен плот. Натискане на %1 за "
 "използване на този компютър."
 
-#: mainwindow.cpp:1046
+#: mainwindow.cpp:1055
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1822,31 +1822,31 @@ msgstr ""
 "Клавишите се изпращат към отдалечения работен плот. Кликнете извън него за "
 "използване на този компютър."
 
-#: mainwindow.cpp:1218
+#: mainwindow.cpp:1227
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Добавяне на &отметка"
 
-#: mainwindow.cpp:1238
+#: mainwindow.cpp:1247
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Преместване на раздела &назад"
 
-#: mainwindow.cpp:1239
+#: mainwindow.cpp:1248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Преместване на раздела  &напред"
 
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:1250
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "Затваряне на подпрозорец&"
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1283
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
@@ -1854,7 +1854,7 @@ msgstr ""
 "Натиснете клавиш или кликнете за изпращане на клавиши до отдалеченото "
 "работно място."
 
-#: mainwindow.cpp:1275
+#: mainwindow.cpp:1284
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -1862,35 +1862,35 @@ msgstr ""
 "Докоснете %1, натиснете клавиш или  кликнете с мишката за изпращане на "
 "клавиши до отдалеченото работно място."
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1300
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Контроли на сесията в цял екран"
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1307
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Постоянно показване на лентата с инструменти"
 
-#: mainwindow.cpp:1304
+#: mainwindow.cpp:1313
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Раздели на връзките"
 
-#: mainwindow.cpp:1330
+#: mainwindow.cpp:1339
 #, kde-format
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
 msgstr "Сесия"
 
-#: mainwindow.cpp:1386
+#: mainwindow.cpp:1395
 #, kde-format
 msgid "Close Tab"
 msgstr "Затваряне на подпрозорец"
 
-#: mainwindow.cpp:1409
+#: mainwindow.cpp:1418
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1900,28 +1900,28 @@ msgstr ""
 "Изпращане на всеки клавиш, включително комбинации като Alt+Tab, към "
 "отдалечения работен плот, докато той е на фокус"
 
-#: mainwindow.cpp:1523
+#: mainwindow.cpp:1532
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr ""
 "Наистина ли искате да напуснете програмата за отдалечено работно място в KDE?"
 
-#: mainwindow.cpp:1524
+#: mainwindow.cpp:1533
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Потвърждение на излизането"
 
-#: mainwindow.cpp:1742
+#: mainwindow.cpp:1751
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Отдалечени работни места"
 
-#: mainwindow.cpp:1758
+#: mainwindow.cpp:1767
 #, kde-format
 msgid "Filter"
 msgstr "Филтриране"
 
-#: mainwindow.cpp:1759
+#: mainwindow.cpp:1768
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
@@ -1959,91 +1959,91 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Свързване към адреса"
 
-#: rdp/rdpconnection.cpp:309
+#: rdp/rdpconnection.cpp:310
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
 msgstr "Адресът на шлюза „%1“ е невалиден."
 
-#: rdp/rdpconnection.cpp:313
+#: rdp/rdpconnection.cpp:314
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
 msgstr "Адресът на прокси сървъра „%1“ не е валиден."
 
-#: rdp/rdpconnection.cpp:328
+#: rdp/rdpconnection.cpp:329
 #, kde-format
 msgctxt "@title connection error"
 msgid "Invalid address"
 msgstr "Невалиден адрес"
 
-#: rdp/rdpconnection.cpp:329
+#: rdp/rdpconnection.cpp:330
 #, kde-format
 msgctxt "@info"
 msgid "Correct the address in the host settings."
 msgstr "Корекция на адреса в настройките на хоста."
 
-#: rdp/rdpconnection.cpp:351
+#: rdp/rdpconnection.cpp:352
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "Запазената парола не беше приета."
 
-#: rdp/rdpconnection.cpp:375
+#: rdp/rdpconnection.cpp:376
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr "Достъпът до шлюза и тази система изисква потребителско име и парола."
 
-#: rdp/rdpconnection.cpp:376
+#: rdp/rdpconnection.cpp:377
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Достъпът до системата изисква потребителско име и парола."
 
-#: rdp/rdpconnection.cpp:417
+#: rdp/rdpconnection.cpp:418
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Достъпът до шлюза %1 изисква потребителско име и парола."
 
-#: rdp/rdpconnection.cpp:430
+#: rdp/rdpconnection.cpp:431
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Проверка на сертификат"
 
-#: rdp/rdpconnection.cpp:431
+#: rdp/rdpconnection.cpp:432
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Сертификатът за този шлюз е неизвестен. Желаете ли да продължите?"
 
-#: rdp/rdpconnection.cpp:432
+#: rdp/rdpconnection.cpp:433
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Сертификатът за тази система е неизвестен. Да се продължи ли?"
 
-#: rdp/rdpconnection.cpp:438
+#: rdp/rdpconnection.cpp:439
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Сертификатът е променен"
 
-#: rdp/rdpconnection.cpp:439
+#: rdp/rdpconnection.cpp:440
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Сертификатът за този шлюз е променен. Желаете ли да продължите?"
 
-#: rdp/rdpconnection.cpp:440
+#: rdp/rdpconnection.cpp:441
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Сертификатът за тази система е променен Да се продължи ли?"
 
-#: rdp/rdpconnection.cpp:441
+#: rdp/rdpconnection.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2057,13 +2057,13 @@ msgstr ""
 "Нов сертификат:\n"
 "%2"
 
-#: rdp/rdpconnection.cpp:500
+#: rdp/rdpconnection.cpp:501
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr "Отдалеченият компютър съобщи за проблем при влизането."
 
-#: rdp/rdpconnection.cpp:501
+#: rdp/rdpconnection.cpp:502
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2254,7 +2254,7 @@ msgstr ""
 "Уверете се, че отдалеченият компютър е включен и че шлюзът има достъп до "
 "него чрез това име."
 
-#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:262
+#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:269
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3879,22 +3879,28 @@ msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "Използване на прокси от файл?"
 
-#: vnc/vncconnection.cpp:227
-#, kde-format
-msgid "Access to the system requires a password."
-msgstr "Достъпът до системата изисква парола."
-
-#: vnc/vncconnection.cpp:227
+#: vnc/vncconnection.cpp:229
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Неуспешно удостоверяване. Опитайте отново."
 
-#: vnc/vncconnection.cpp:281
+#: vnc/vncconnection.cpp:231
+#, kde-format
+msgid "Access to the system requires a password."
+msgstr "Достъпът до системата изисква парола."
+
+#: vnc/vncconnection.cpp:233
+#, fuzzy, kde-format
+#| msgid "Authentication failed. Please try again."
+msgid "The connection was lost during the login. Please try again."
+msgstr "Неуспешно удостоверяване. Опитайте отново."
+
+#: vnc/vncconnection.cpp:288
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "Грешка при удостоверяване на VNC поради твърде много опити."
 
-#: vnc/vncconnection.cpp:284
+#: vnc/vncconnection.cpp:291
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3904,20 +3910,20 @@ msgstr ""
 "Изчакайте няколко минути. Сървърът блокира влизанетото за известно време "
 "след няколко неуспешни опита."
 
-#: vnc/vncconnection.cpp:285
+#: vnc/vncconnection.cpp:292
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "След това се свържете отново и въведете паролата внимателно."
 
-#: vnc/vncconnection.cpp:291
+#: vnc/vncconnection.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Сървърът изисква метод за удостоверяване, който KRDC не поддържа."
 
-#: vnc/vncconnection.cpp:293
+#: vnc/vncconnection.cpp:300
 #, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."

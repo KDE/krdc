@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:02+0000\n"
+"POT-Creation-Date: 2026-12-26 01:10+0000\n"
 "PO-Revision-Date: 2026-12-17 01:57+0200\n"
 "Last-Translator: Liudas Ališauskas <liudas@akmc.lt>\n"
 "Language-Team: Lithuanian <kde-i18n-lt@kde.org>\n"
@@ -365,7 +365,7 @@ msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Pe&rvadinti…"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1221
+#: connectionlistview.cpp:146 mainwindow.cpp:1230
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
@@ -1392,13 +1392,13 @@ msgstr ""
 "Jei serverio liudijimas netikėtai pasikeitė, prieš jį priimdami, "
 "patvirtinkite pakeitimą pas serverio administratorių."
 
-#: core/remoteview.cpp:410
+#: core/remoteview.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr ""
 
-#: core/remoteview.cpp:414
+#: core/remoteview.cpp:411
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1407,7 +1407,7 @@ msgid ""
 "Fingerprint: %3"
 msgstr ""
 
-#: core/remoteview.cpp:416
+#: core/remoteview.cpp:413
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1416,7 +1416,7 @@ msgid ""
 "connecting."
 msgstr ""
 
-#: core/remoteview.cpp:418
+#: core/remoteview.cpp:415
 #, fuzzy, kde-format
 #| msgctxt ""
 #| "Header of the connections list, the last time this connection was "
@@ -1675,13 +1675,13 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "Paleidus programą jungtis prie šių URL"
 
-#: mainwindow.cpp:126
+#: mainwindow.cpp:130
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:135
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1691,151 +1691,151 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:132
+#: mainwindow.cpp:136
 #, fuzzy, kde-format
 #| msgid "Scale Remote Screen to Fit Window Size"
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Keisti nuotolinio ekrano mastelį taip, kad tilptų į langą"
 
-#: mainwindow.cpp:242
+#: mainwindow.cpp:246
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Prisijungimas"
 
-#: mainwindow.cpp:273
+#: mainwindow.cpp:277
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "KDE nuotolinio darbalaukio kliento programa paleista"
 
-#: mainwindow.cpp:291 mainwindow.cpp:320 mainwindow.cpp:1685
-#: mainwindow.cpp:1697
+#: mainwindow.cpp:295 mainwindow.cpp:324 mainwindow.cpp:1694
+#: mainwindow.cpp:1706
 #, kde-format
 msgid "New Connection"
 msgstr "Naujas ryšys"
 
-#: mainwindow.cpp:328
+#: mainwindow.cpp:332
 #, fuzzy, kde-format
 #| msgid "Goto Address"
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Eiti adresu"
 
-#: mainwindow.cpp:350
+#: mainwindow.cpp:354
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Kita kortelė"
 
-#: mainwindow.cpp:351
+#: mainwindow.cpp:355
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "Ankstesnė kortelė"
 
-#: mainwindow.cpp:363
+#: mainwindow.cpp:367
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr ""
 
-#: mainwindow.cpp:364
+#: mainwindow.cpp:368
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr ""
 
-#: mainwindow.cpp:367
+#: mainwindow.cpp:371
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr ""
 
-#: mainwindow.cpp:385
+#: mainwindow.cpp:389
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Suskleisti viso ekrano langą"
 
-#: mainwindow.cpp:386
+#: mainwindow.cpp:390
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Suskleisti"
 
-#: mainwindow.cpp:399 mainwindow.cpp:1383
+#: mainwindow.cpp:403 mainwindow.cpp:1392
 #, kde-format
 msgid "Disconnect"
 msgstr "Atsijungti"
 
-#: mainwindow.cpp:408
+#: mainwindow.cpp:412
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgid "Send Keyboard to Remote Desktop"
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:409
+#: mainwindow.cpp:413
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Klaviatūra"
 
-#: mainwindow.cpp:423
+#: mainwindow.cpp:427
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
 msgid "Host Settings…"
 msgstr "Taisyti mazgo nuostatas…"
 
-#: mainwindow.cpp:437
+#: mainwindow.cpp:445
 #, kde-format
 msgid "Bookmarks"
 msgstr "Žymelės"
 
-#: mainwindow.cpp:730
+#: mainwindow.cpp:738
 #, kde-format
 msgid "Connecting to %1"
 msgstr "Jungiamasi prie %1"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:742
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Nustatoma tapatybė ties %1"
 
-#: mainwindow.cpp:738
+#: mainwindow.cpp:746
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Ruošiamasi prisijungti prie %1"
 
-#: mainwindow.cpp:741
+#: mainwindow.cpp:749
 #, kde-format
 msgid "Connected to %1"
 msgstr "Prisijungta prie %1"
 
-#: mainwindow.cpp:913
+#: mainwindow.cpp:922
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Išjungti viso ekrano veikseną"
 
-#: mainwindow.cpp:914
+#: mainwindow.cpp:923
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Išjungti viso ekrano veikseną"
 
-#: mainwindow.cpp:917
+#: mainwindow.cpp:926
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Viso ekrano veiksena"
 
-#: mainwindow.cpp:918
+#: mainwindow.cpp:927
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Visas ekranas"
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1034
 #, fuzzy, kde-format
 #| msgid ""
 #| "A folder on this computer that the remote computer can read and write."
@@ -1845,7 +1845,7 @@ msgstr ""
 "Šiame kompiuteryje esantis aplankas, kurį nuotolinis kompiuteris galės "
 "skaityti ir į kurį galės rašyti."
 
-#: mainwindow.cpp:1027
+#: mainwindow.cpp:1036
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1853,7 +1853,7 @@ msgid ""
 "it."
 msgstr ""
 
-#: mainwindow.cpp:1035
+#: mainwindow.cpp:1044
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1863,7 +1863,7 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1043
+#: mainwindow.cpp:1052
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1873,7 +1873,7 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1046
+#: mainwindow.cpp:1055
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1884,76 +1884,76 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1218
+#: mainwindow.cpp:1227
 #, fuzzy, kde-format
 #| msgid "Add Bookmark"
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "Pridėti žymelę"
 
-#: mainwindow.cpp:1238
+#: mainwindow.cpp:1247
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Perkelti kortelę &pirmyn"
 
-#: mainwindow.cpp:1239
+#: mainwindow.cpp:1248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Perkelti kortelę a&tgal"
 
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:1250
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "&Užverti kortelę"
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1283
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:1275
+#: mainwindow.cpp:1284
 #, fuzzy, kde-format
 #| msgid "Connect to a VNC Remote Desktop"
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
 msgstr "Prisijungti prie VNC nuotolinio darbalaukio"
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1300
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr ""
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1307
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr ""
 
-#: mainwindow.cpp:1304
+#: mainwindow.cpp:1313
 #, fuzzy, kde-format
 #| msgid "Connection"
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Prisijungimas"
 
-#: mainwindow.cpp:1330
+#: mainwindow.cpp:1339
 #, fuzzy, kde-format
 #| msgid "Sessions"
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
 msgstr "Seansai"
 
-#: mainwindow.cpp:1386
+#: mainwindow.cpp:1395
 #, kde-format
 msgid "Close Tab"
 msgstr "Užverti kortelę"
 
-#: mainwindow.cpp:1409
+#: mainwindow.cpp:1418
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -1965,27 +1965,27 @@ msgstr ""
 "Patikrinkite, ar nuotoliniame kompiuteryje įjungtas nuotolinis darbalaukio "
 "bendrinimas."
 
-#: mainwindow.cpp:1523
+#: mainwindow.cpp:1532
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Ar tikrai norite išjungti KDE nuotolinio darbalaukio kliento programą?"
 
-#: mainwindow.cpp:1524
+#: mainwindow.cpp:1533
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Patvirtinti išjungimą"
 
-#: mainwindow.cpp:1742
+#: mainwindow.cpp:1751
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Nuotoliniai darbalaukiai"
 
-#: mainwindow.cpp:1758
+#: mainwindow.cpp:1767
 #, kde-format
 msgid "Filter"
 msgstr "Filtras"
 
-#: mainwindow.cpp:1759
+#: mainwindow.cpp:1768
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label:textbox"
@@ -2024,7 +2024,7 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "Prisijungti prie adreso"
 
-#: rdp/rdpconnection.cpp:309
+#: rdp/rdpconnection.cpp:310
 #, fuzzy, kde-format
 #| msgctxt "@info %1 is a server address"
 #| msgid "This file requires a gateway, but its address “%1” is not valid."
@@ -2033,7 +2033,7 @@ msgid "The gateway address “%1” is not valid."
 msgstr ""
 "Šis failas reikalauja tinklų sietuvo, bet jo adresas „%1“ nėra tinkamas."
 
-#: rdp/rdpconnection.cpp:313
+#: rdp/rdpconnection.cpp:314
 #, fuzzy, kde-format
 #| msgctxt "@info %1 is a server address"
 #| msgid "This file requires a gateway, but its address “%1” is not valid."
@@ -2042,7 +2042,7 @@ msgid "The proxy address “%1” is not valid."
 msgstr ""
 "Šis failas reikalauja tinklų sietuvo, bet jo adresas „%1“ nėra tinkamas."
 
-#: rdp/rdpconnection.cpp:328
+#: rdp/rdpconnection.cpp:329
 #, fuzzy, kde-format
 #| msgctxt "@title:window"
 #| msgid "Invalid Gateway"
@@ -2050,7 +2050,7 @@ msgctxt "@title connection error"
 msgid "Invalid address"
 msgstr "Netinkamas tinklų sietuvas"
 
-#: rdp/rdpconnection.cpp:329
+#: rdp/rdpconnection.cpp:330
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check the RD Gateway credentials in the host settings."
@@ -2058,7 +2058,7 @@ msgctxt "@info"
 msgid "Correct the address in the host settings."
 msgstr "Patikrinkite mazgo nuostatose RD tinklų sietuvo prisijungimo duomenis."
 
-#: rdp/rdpconnection.cpp:351
+#: rdp/rdpconnection.cpp:352
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The credentials for “%1” were not accepted."
@@ -2066,7 +2066,7 @@ msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "Prisijungimo duomenys, skirti „%1“, nebuvo priimti."
 
-#: rdp/rdpconnection.cpp:375
+#: rdp/rdpconnection.cpp:376
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
@@ -2074,14 +2074,14 @@ msgstr ""
 "Norint gauti prieigą prie tinklų sietuvo ir šio kompiuterio, reikia nurodyti "
 "naudotojo vardą ir slaptažodį."
 
-#: rdp/rdpconnection.cpp:376
+#: rdp/rdpconnection.cpp:377
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr ""
 "Prieigai prie šios sistemos reikia nurodyti naudotojo vardą ir slaptažodį."
 
-#: rdp/rdpconnection.cpp:417
+#: rdp/rdpconnection.cpp:418
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
@@ -2089,43 +2089,43 @@ msgstr ""
 "Norint gauti prieigą prie tinklų sietuvo %1, reikia nurodyti naudotojo vardą "
 "ir slaptažodį."
 
-#: rdp/rdpconnection.cpp:430
+#: rdp/rdpconnection.cpp:431
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Patvirtinti liudijimą"
 
-#: rdp/rdpconnection.cpp:431
+#: rdp/rdpconnection.cpp:432
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Šio tinklų sietuvo liudijimas yra nežinomas. Ar norite tęsti?"
 
-#: rdp/rdpconnection.cpp:432
+#: rdp/rdpconnection.cpp:433
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Šios sistemos liudijimas yra nežinomas. Ar norite tęsti?"
 
-#: rdp/rdpconnection.cpp:438
+#: rdp/rdpconnection.cpp:439
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Liudijimas pasikeitė"
 
-#: rdp/rdpconnection.cpp:439
+#: rdp/rdpconnection.cpp:440
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Šio tinklų sietuvo liudijimas pasikeitė. Ar norite tęsti?"
 
-#: rdp/rdpconnection.cpp:440
+#: rdp/rdpconnection.cpp:441
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Šios sistemos liudijimas pasikeitė. Ar norite tęsti?"
 
-#: rdp/rdpconnection.cpp:441
+#: rdp/rdpconnection.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2139,14 +2139,14 @@ msgstr ""
 "Naujas liudijimas:\n"
 "%2"
 
-#: rdp/rdpconnection.cpp:500
+#: rdp/rdpconnection.cpp:501
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
 msgstr ""
 "Nuotolinis kompiuteris pranešė apie problemą prisijungiant prie paskyros."
 
-#: rdp/rdpconnection.cpp:501
+#: rdp/rdpconnection.cpp:502
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2342,7 +2342,7 @@ msgstr ""
 "Įsitikinkite, kad nuotolinis kompiuteris veikia ir kad tinklų sietuvas gali "
 "jį pasiekti pagal jo pavadinimą."
 
-#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:262
+#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:269
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -3997,24 +3997,30 @@ msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "Naudoti įgaliotąjį serverį iš failo?"
 
-#: vnc/vncconnection.cpp:227
-#, kde-format
-msgid "Access to the system requires a password."
-msgstr "Norint gauti prieigą prie kompiuterio, reikia nurodyti slaptažodį."
-
-#: vnc/vncconnection.cpp:227
+#: vnc/vncconnection.cpp:229
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Tapatybės nustatymas patyrė nesėkmę. Bandykite dar kartą."
 
-#: vnc/vncconnection.cpp:281
+#: vnc/vncconnection.cpp:231
+#, kde-format
+msgid "Access to the system requires a password."
+msgstr "Norint gauti prieigą prie kompiuterio, reikia nurodyti slaptažodį."
+
+#: vnc/vncconnection.cpp:233
+#, fuzzy, kde-format
+#| msgid "Authentication failed. Please try again."
+msgid "The connection was lost during the login. Please try again."
+msgstr "Tapatybės nustatymas patyrė nesėkmę. Bandykite dar kartą."
+
+#: vnc/vncconnection.cpp:288
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr ""
 "VNC tapatybės patvirtinimas patyrė nesėkmę dėl per daug bandymų nustatyti "
 "tapatybę."
 
-#: vnc/vncconnection.cpp:284
+#: vnc/vncconnection.cpp:291
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -4024,20 +4030,20 @@ msgstr ""
 "Palaukite kelias minutes. Serveris po keleto nesėkmingų bandymų tam tikrą "
 "laiką blokuoja prisijungimus prie kompiuterio paskyros."
 
-#: vnc/vncconnection.cpp:285
+#: vnc/vncconnection.cpp:292
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
 msgstr "Tada prisijunkite dar kartą ir atidžiai įveskite slaptažodį."
 
-#: vnc/vncconnection.cpp:291
+#: vnc/vncconnection.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
 msgstr "Serveris reikalauja tapatybės nustatymo metodo, kurio KRDC nepalaiko."
 
-#: vnc/vncconnection.cpp:293
+#: vnc/vncconnection.cpp:300
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid ""

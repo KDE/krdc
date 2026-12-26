@@ -11,8 +11,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:02+0000\n"
-"PO-Revision-Date: 2026-12-22 09:03+0200\n"
+"POT-Creation-Date: 2026-12-26 01:10+0000\n"
+"PO-Revision-Date: 2026-12-25 15:15+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -377,7 +377,7 @@ msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "Пере&йменувати…"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1221
+#: connectionlistview.cpp:146 mainwindow.cpp:1230
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
@@ -785,12 +785,10 @@ msgid "Edit &Address"
 msgstr "&Редагувати адресу"
 
 #: connectionstatuswidget.cpp:776
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit &Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Ed&it Host Settings…"
-msgstr "Редагувати параметри в&узла…"
+msgstr "&Редагувати параметри вузла…"
 
 #: connectionstatuswidget.cpp:778
 #, kde-format
@@ -805,20 +803,16 @@ msgid "Stopped reconnecting automatically"
 msgstr "Припинено автоматичні спроби повторного з'єднання"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show detai&ls"
-msgstr "Пок&азати подробиці"
+msgstr "По&казати подробиці"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Hide detai&ls"
-msgstr "С&ховати подробиці"
+msgstr "Приховати под&робиці"
 
 #: connectiontab.cpp:27
 #, kde-format
@@ -1394,13 +1388,13 @@ msgstr ""
 "Перед повторним підключенням узгодьте відбиток ключа вузла SSH із "
 "адміністратором сервера."
 
-#: core/remoteview.cpp:410
+#: core/remoteview.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
 msgstr "Перевірити ключ SSH вузла"
 
-#: core/remoteview.cpp:414
+#: core/remoteview.cpp:411
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1412,7 +1406,7 @@ msgstr ""
 "\n"
 "Відбиток: %3"
 
-#: core/remoteview.cpp:416
+#: core/remoteview.cpp:413
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1424,7 +1418,7 @@ msgstr ""
 "через надійний канал. Якщо вони збігаються, збережіть ключ і продовжуйте "
 "встановлення з'єднання."
 
-#: core/remoteview.cpp:418
+#: core/remoteview.cpp:415
 #, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
@@ -1666,13 +1660,13 @@ msgstr ""
 msgid "URLs to connect after startup"
 msgstr "Адреси URL, з якими з’єднатись після запуску"
 
-#: mainwindow.cpp:126
+#: mainwindow.cpp:130
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: mainwindow.cpp:131
+#: mainwindow.cpp:135
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
@@ -1680,145 +1674,145 @@ msgstr ""
 "Доки віддалена стільниця перебуває у фокусі, клавіатурні скорочення "
 "передаватимуться цій віддаленій стільниці."
 
-#: mainwindow.cpp:132
+#: mainwindow.cpp:136
 #, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
 msgstr "Доки віддалена стільниця перебуває у фокусі, спочатку натисніть %1."
 
-#: mainwindow.cpp:242
+#: mainwindow.cpp:246
 #, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
 msgstr "Вкладки з'єднань"
 
-#: mainwindow.cpp:273
+#: mainwindow.cpp:277
 #, kde-format
 msgid "KDE Remote Desktop Client started"
 msgstr "Запущено клієнт віддаленої стільниці KDE"
 
-#: mainwindow.cpp:291 mainwindow.cpp:320 mainwindow.cpp:1685
-#: mainwindow.cpp:1697
+#: mainwindow.cpp:295 mainwindow.cpp:324 mainwindow.cpp:1694
+#: mainwindow.cpp:1706
 #, kde-format
 msgid "New Connection"
 msgstr "Нове з'єднання"
 
-#: mainwindow.cpp:328
+#: mainwindow.cpp:332
 #, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Перейти до адреси"
 
-#: mainwindow.cpp:350
+#: mainwindow.cpp:354
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
 msgstr "Наступна вкладка"
 
-#: mainwindow.cpp:351
+#: mainwindow.cpp:355
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
 msgstr "Попередня вкладка"
 
-#: mainwindow.cpp:363
+#: mainwindow.cpp:367
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
 msgstr "Фокусувати наступну область"
 
-#: mainwindow.cpp:364
+#: mainwindow.cpp:368
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
 msgstr "Фокусувати попередню область"
 
-#: mainwindow.cpp:367
+#: mainwindow.cpp:371
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
 msgstr "Фокусувати елементи керування сеансом"
 
-#: mainwindow.cpp:385
+#: mainwindow.cpp:389
 #, kde-format
 msgid "Minimize Full Screen Window"
 msgstr "Мінімізувати повноекранне вікно"
 
-#: mainwindow.cpp:386
+#: mainwindow.cpp:390
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
 msgstr "Мінімізувати"
 
-#: mainwindow.cpp:399 mainwindow.cpp:1383
+#: mainwindow.cpp:403 mainwindow.cpp:1392
 #, kde-format
 msgid "Disconnect"
 msgstr "Роз’єднатись"
 
-#: mainwindow.cpp:408
+#: mainwindow.cpp:412
 #, kde-format
 msgid "Send Keyboard to Remote Desktop"
 msgstr "Надсилати події клавіатури на віддалену стільницю"
 
-#: mainwindow.cpp:409
+#: mainwindow.cpp:413
 #, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
 msgstr "Клавіатура"
 
-#: mainwindow.cpp:423
+#: mainwindow.cpp:427
 #, kde-format
 msgid "Host Settings…"
 msgstr "Параметри вузла…"
 
-#: mainwindow.cpp:437
+#: mainwindow.cpp:445
 #, kde-format
 msgid "Bookmarks"
 msgstr "Закладки"
 
-#: mainwindow.cpp:730
+#: mainwindow.cpp:738
 #, kde-format
 msgid "Connecting to %1"
 msgstr "З'єднання з %1"
 
-#: mainwindow.cpp:734
+#: mainwindow.cpp:742
 #, kde-format
 msgid "Authenticating at %1"
 msgstr "Автентифікація на %1"
 
-#: mainwindow.cpp:738
+#: mainwindow.cpp:746
 #, kde-format
 msgid "Preparing connection to %1"
 msgstr "Підготовка з'єднання з %1"
 
-#: mainwindow.cpp:741
+#: mainwindow.cpp:749
 #, kde-format
 msgid "Connected to %1"
 msgstr "З'єднано з %1"
 
-#: mainwindow.cpp:913
+#: mainwindow.cpp:922
 #, kde-format
 msgid "Exit Full Screen Mode"
 msgstr "Вийти з повноекранного режиму"
 
-#: mainwindow.cpp:914
+#: mainwindow.cpp:923
 #, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
 msgstr "Вийти з повноекранного режиму"
 
-#: mainwindow.cpp:917
+#: mainwindow.cpp:926
 #, kde-format
 msgid "Full Screen Mode"
 msgstr "Повноекранний режим"
 
-#: mainwindow.cpp:918
+#: mainwindow.cpp:927
 #, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "На весь екран"
 
-#: mainwindow.cpp:1025
+#: mainwindow.cpp:1034
 #, kde-format
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
@@ -1826,7 +1820,7 @@ msgstr ""
 "Натискання клавіш передаватимуться системі цього комп'ютера. Клацніть у "
 "вікні віддаленої стільниці, щоб скасувати це."
 
-#: mainwindow.cpp:1027
+#: mainwindow.cpp:1036
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid ""
@@ -1836,7 +1830,7 @@ msgstr ""
 "Натискання клавіш передаватимуться системі цього комп'ютера. Натисніть %1 "
 "або клацніть у вікні віддаленої стільниці, щоб скасувати це."
 
-#: mainwindow.cpp:1035
+#: mainwindow.cpp:1044
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
@@ -1844,7 +1838,7 @@ msgstr ""
 "Натискання комбінацій клавіш передаються віддаленій стільниці. Натисніть %1, "
 "щоб передавати їх системі на цьому комп'ютері."
 
-#: mainwindow.cpp:1043
+#: mainwindow.cpp:1052
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
@@ -1852,7 +1846,7 @@ msgstr ""
 "Натискання комбінацій клавіш передаються віддаленій стільниці. Натисніть %1, "
 "щоб передавати їх системі на цьому комп'ютері."
 
-#: mainwindow.cpp:1046
+#: mainwindow.cpp:1055
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1861,31 +1855,31 @@ msgstr ""
 "Натискання комбінацій клавіш передаються віддаленій стільниці. Клацніть "
 "ззовні, щоб передавати їх системі на цьому комп'ютері."
 
-#: mainwindow.cpp:1218
+#: mainwindow.cpp:1227
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
 msgstr "&Додати закладку"
 
-#: mainwindow.cpp:1238
+#: mainwindow.cpp:1247
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
 msgstr "Перейти на вкладку &назад"
 
-#: mainwindow.cpp:1239
+#: mainwindow.cpp:1248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
 msgstr "Перейти на вкладку &вперед"
 
-#: mainwindow.cpp:1241
+#: mainwindow.cpp:1250
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
 msgstr "З&акрити вкладку"
 
-#: mainwindow.cpp:1274
+#: mainwindow.cpp:1283
 #, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
@@ -1893,7 +1887,7 @@ msgstr ""
 "Введіть щось або клацніть, щоб надсилати події клавіатури на віддалену "
 "стільницю."
 
-#: mainwindow.cpp:1275
+#: mainwindow.cpp:1284
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
@@ -1901,36 +1895,35 @@ msgstr ""
 "Натисніть %1, введіть щось або клацніть, щоб надсилати події клавіатури на "
 "віддалену стільницю."
 
-#: mainwindow.cpp:1291
+#: mainwindow.cpp:1300
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
 msgstr "Засоби керування сеансом у повноекранному режимі"
 
-#: mainwindow.cpp:1298
+#: mainwindow.cpp:1307
 #, kde-format
 msgid "Keep Toolbar Visible"
 msgstr "Зберігати видимість панелі інструментів"
 
-#: mainwindow.cpp:1304
+#: mainwindow.cpp:1313
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
 msgstr "Вкладки з'єднань"
 
-#: mainwindow.cpp:1330
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#: mainwindow.cpp:1339
+#, kde-format
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
-msgstr "Сеанси"
+msgstr "Сеанс"
 
-#: mainwindow.cpp:1386
+#: mainwindow.cpp:1395
 #, kde-format
 msgid "Close Tab"
 msgstr "Закрити вкладку"
 
-#: mainwindow.cpp:1409
+#: mainwindow.cpp:1418
 #, kde-format
 msgctxt "@info:tooltip"
 msgid ""
@@ -1940,27 +1933,27 @@ msgstr ""
 "Надсилати усі події клавіатури, зокрема натискання клавіатурних скорочень, "
 "зокрема Alt+Tab, на віддалену стільницю, доки вона перебуває у фокусі"
 
-#: mainwindow.cpp:1523
+#: mainwindow.cpp:1532
 #, kde-format
 msgid "Are you sure you want to quit the KDE Remote Desktop Client?"
 msgstr "Закрити Клієнт віддалених стільниць KDE?"
 
-#: mainwindow.cpp:1524
+#: mainwindow.cpp:1533
 #, kde-format
 msgid "Confirm Quit"
 msgstr "Підтвердження виходу"
 
-#: mainwindow.cpp:1742
+#: mainwindow.cpp:1751
 #, kde-format
 msgid "Remote Desktops"
 msgstr "Віддалені стільниці"
 
-#: mainwindow.cpp:1758
+#: mainwindow.cpp:1767
 #, kde-format
 msgid "Filter"
 msgstr "Фільтр"
 
-#: mainwindow.cpp:1759
+#: mainwindow.cpp:1768
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
@@ -2000,102 +1993,92 @@ msgctxt "@info:tooltip"
 msgid "Connect to the address"
 msgstr "З'єднання з адресою"
 
-#: rdp/rdpconnection.cpp:309
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#: rdp/rdpconnection.cpp:310
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
-msgstr "Для цього файла потрібен шлюз, але його адреса, «%1», є некоректною."
+msgstr "Адреса шлюзу «%1» є некоректною."
 
-#: rdp/rdpconnection.cpp:313
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#: rdp/rdpconnection.cpp:314
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
-msgstr "Для цього файла потрібен шлюз, але його адреса, «%1», є некоректною."
-
-#: rdp/rdpconnection.cpp:328
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Invalid Gateway"
-msgctxt "@title connection error"
-msgid "Invalid address"
-msgstr "Некоректний шлюз"
+msgstr "Адреса проксі «%1» є некоректною."
 
 #: rdp/rdpconnection.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Check the RD Gateway credentials in the host settings."
+#, kde-format
+msgctxt "@title connection error"
+msgid "Invalid address"
+msgstr "Неправильна адреса"
+
+#: rdp/rdpconnection.cpp:330
+#, kde-format
 msgctxt "@info"
 msgid "Correct the address in the host settings."
-msgstr ""
-"Перевірте реєстраційні дані для шлюзу віддаленої стільниці у параметрах "
-"вузла."
+msgstr "Виправте адресу у параметрах вузла."
 
-#: rdp/rdpconnection.cpp:351
+#: rdp/rdpconnection.cpp:352
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
 msgstr "Збережений пароль не прийнято."
 
-#: rdp/rdpconnection.cpp:375
+#: rdp/rdpconnection.cpp:376
 #, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
 msgstr ""
 "Для доступу до шлюзу і цієї системи потрібне ім'я користувача і пароль."
 
-#: rdp/rdpconnection.cpp:376
+#: rdp/rdpconnection.cpp:377
 #, kde-format
 msgctxt "@label"
 msgid "Access to this system requires a username and password."
 msgstr "Для доступу до цієї системи потрібне ім'я користувача і пароль."
 
-#: rdp/rdpconnection.cpp:417
+#: rdp/rdpconnection.cpp:418
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
 msgstr "Для доступу до шлюзу %1 потрібне ім'я користувача і пароль."
 
-#: rdp/rdpconnection.cpp:430
+#: rdp/rdpconnection.cpp:431
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Verify Certificate"
 msgstr "Перевірка сертифіката"
 
-#: rdp/rdpconnection.cpp:431
+#: rdp/rdpconnection.cpp:432
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
 msgstr "Сертифікат для цього шлюзу є невідомим. Хочете продовжувати?"
 
-#: rdp/rdpconnection.cpp:432
+#: rdp/rdpconnection.cpp:433
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system is unknown. Do you wish to continue?"
 msgstr "Сертифікат для цієї системи є невідомим. Хочете продовжувати?"
 
-#: rdp/rdpconnection.cpp:438
+#: rdp/rdpconnection.cpp:439
 #, kde-format
 msgctxt "@title:dialog"
 msgid "Certificate has Changed"
 msgstr "Сертифікат змінено"
 
-#: rdp/rdpconnection.cpp:439
+#: rdp/rdpconnection.cpp:440
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
 msgstr "Сертифікат для цього шлюзу було змінено. Хочете продовжувати?"
 
-#: rdp/rdpconnection.cpp:440
+#: rdp/rdpconnection.cpp:441
 #, kde-format
 msgctxt "@label"
 msgid "The certificate for this system has changed. Do you wish to continue?"
 msgstr "Сертифікат для цієї системи було змінено. Хочете продовжувати?"
 
-#: rdp/rdpconnection.cpp:441
+#: rdp/rdpconnection.cpp:442
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -2109,7 +2092,7 @@ msgstr ""
 "Новий сертифікат:\n"
 "%2"
 
-#: rdp/rdpconnection.cpp:500
+#: rdp/rdpconnection.cpp:501
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
@@ -2117,7 +2100,7 @@ msgstr ""
 "Віддаленим комп'ютером повідомлено про проблему під час спроби увійти до "
 "системи."
 
-#: rdp/rdpconnection.cpp:501
+#: rdp/rdpconnection.cpp:502
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2311,7 +2294,7 @@ msgstr ""
 "Переконайтеся, що віддалений комп'ютер працює, і що шлюз може з ним "
 "зв'язатися за цією назвою."
 
-#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:262
+#: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:269
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
@@ -2934,26 +2917,22 @@ msgstr "Спільна картка пам’яті:"
 #: rdp/rdppreferences.ui:583
 #, kde-format
 msgid "Printers:"
-msgstr ""
+msgstr "Принтери:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:590
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The session was disconnected from the remote computer."
+#, kde-format
 msgid "Share with the remote computer"
-msgstr "З'єднання з сеансом розірвано з віддаленого комп'ютера."
+msgstr "Спільно використовувати з віддаленим комп'ютером"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:593
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+#, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
 msgstr ""
-"Натискання комбінацій клавіш передаються віддаленій стільниці. Натисніть %1, "
-"щоб передавати їх системі на цьому комп'ютері."
+"Програми на віддаленому комп'ютері можуть друкувати на принтерах цього "
+"комп’ютера."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
 #: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
@@ -3283,32 +3262,32 @@ msgstr "Запам'ятати цей сертифікат"
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
-msgstr ""
+msgstr "Повідомлення від шлюзу"
 
 #: rdp/rdpview.cpp:143
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
 msgstr ""
+"Щоб встановити з'єднання через шлюз %1, вам слід прийняти це повідомлення:"
 
 #: rdp/rdpview.cpp:150
-#, fuzzy, kde-format
-#| msgid "Accept"
+#, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
-msgstr "Прийняти"
+msgstr "&Прийняти"
 
 #: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
-msgstr ""
+msgstr "Від&хилити"
 
 #: rdp/rdpview.cpp:181
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
-msgstr ""
+msgstr "Повідомлення від шлюзу %1"
 
 #: rdp/rdpview.cpp:537
 #, kde-format
@@ -3584,32 +3563,26 @@ msgid "Scale the remote desktop to fit the window"
 msgstr "Масштабувати віддалену стільницю до розмірів вікна"
 
 #: sessionactions.cpp:148
-#, fuzzy, kde-format
-#| msgid "Fit to Window"
+#, kde-format
 msgid "Fit to Width"
-msgstr "Підібрати за вікном"
+msgstr "Підібрати за шириною"
 
 #: sessionactions.cpp:149
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the width of the window"
-msgstr "Масштабувати віддалену стільницю до розмірів вікна"
+msgstr "Масштабувати віддалену стільницю до ширини вікна"
 
 #: sessionactions.cpp:154
-#, fuzzy, kde-format
-#| msgid "Height"
+#, kde-format
 msgid "Fit to Height"
-msgstr "Висота"
+msgstr "Підібрати за висотою"
 
 #: sessionactions.cpp:155
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the height of the window"
-msgstr "Масштабувати віддалену стільницю до розмірів вікна"
+msgstr "Масштабувати віддалену стільницю до висоти вікна"
 
 #: sessionactions.cpp:161
 #, kde-format
@@ -3671,18 +3644,16 @@ msgid "Fit"
 msgstr "Вмістити"
 
 #: sessionactions.cpp:310
-#, fuzzy, kde-format
-#| msgid "Width"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Width"
-msgstr "Ширина"
+msgstr "Підібрати за шириною"
 
 #: sessionactions.cpp:313
-#, fuzzy, kde-format
-#| msgid "Height"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Height"
-msgstr "Висота"
+msgstr "Підібрати за висотою"
 
 #: sessionactions.cpp:317
 #, kde-format
@@ -3964,22 +3935,28 @@ msgctxt "@title:window"
 msgid "Use Proxy from File?"
 msgstr "Використати проксі з файла?"
 
-#: vnc/vncconnection.cpp:227
-#, kde-format
-msgid "Access to the system requires a password."
-msgstr "Для доступу до системи необхідний пароль."
-
-#: vnc/vncconnection.cpp:227
+#: vnc/vncconnection.cpp:229
 #, kde-format
 msgid "Authentication failed. Please try again."
 msgstr "Помилка розпізнавання. Будь ласка, повторіть спробу."
 
-#: vnc/vncconnection.cpp:281
+#: vnc/vncconnection.cpp:231
+#, kde-format
+msgid "Access to the system requires a password."
+msgstr "Для доступу до системи необхідний пароль."
+
+#: vnc/vncconnection.cpp:233
+#, fuzzy, kde-format
+#| msgid "Authentication failed. Please try again."
+msgid "The connection was lost during the login. Please try again."
+msgstr "Помилка розпізнавання. Будь ласка, повторіть спробу."
+
+#: vnc/vncconnection.cpp:288
 #, kde-format
 msgid "VNC authentication failed because of too many authentication tries."
 msgstr "Автентифікація VNC зазнала невдачі; було занадто багато спроб входу."
 
-#: vnc/vncconnection.cpp:284
+#: vnc/vncconnection.cpp:291
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -3989,7 +3966,7 @@ msgstr ""
 "Зачекайте декілька хвилин. Сервер блокує спроби увійти певний час після "
 "декількох невдалих спроб."
 
-#: vnc/vncconnection.cpp:285
+#: vnc/vncconnection.cpp:292
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
@@ -3997,7 +3974,7 @@ msgstr ""
 "Потім спробуйте встановити з'єднання знову і не помиліться при введенні "
 "пароля."
 
-#: vnc/vncconnection.cpp:291
+#: vnc/vncconnection.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -4005,7 +3982,7 @@ msgid ""
 msgstr ""
 "Сервер вимагає способу розпізнавання, підтримку якого у KRDC не передбачено."
 
-#: vnc/vncconnection.cpp:293
+#: vnc/vncconnection.cpp:300
 #, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
@@ -4031,6 +4008,9 @@ msgid ""
 "the server does not allow this, the image is scaled to fit the window, but "
 "not in full screen mode."
 msgstr ""
+"Синхронізувати розмір віддаленої стільниці із розмірами вікна — для всіх "
+"користувачів. Якщо сервер цього не дозволяє, зображення масштабується так, "
+"щоб вміститися у вікні (але не у повноекранному режимі)."
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:101
@@ -4215,8 +4195,7 @@ msgstr ""
 "9 — найвища якість)."
 
 #: zoomslideraction.cpp:175
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@label:slider"
 msgid "Zoom"
 msgstr "Масштаб"
@@ -4225,7 +4204,7 @@ msgstr "Масштаб"
 #, kde-format
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
-msgstr ""
+msgstr "Перетягніть для масштабування від %1 до %2"
 
 #~ msgid "Scaling:"
 #~ msgstr "Масштабування:"
