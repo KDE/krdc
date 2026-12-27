@@ -927,7 +927,7 @@ msgstr "会话"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "验证 SSH 主机密钥"
 
 #: core/remoteview.cpp:718
 #, kde-format
@@ -937,6 +937,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"端口 %2 上的 SSH 服务器 %1 提供了未知的主机密钥。\n"
+"\n"
+"指纹：%3"
 
 #: core/remoteview.cpp:720
 #, kde-format
@@ -946,16 +949,14 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"将此指纹与通过可信渠道从服务器管理员处获取的指纹进行比较。如果匹配，请保存此"
+"密钥并继续连接。"
 
 #: core/remoteview.cpp:722
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "上次连接"
+msgstr "信任并连接"
 
 #: core/remoteview.cpp:758
 #, kde-format
@@ -1055,24 +1056,18 @@ msgid ""
 msgstr "关闭其他打开大量网络连接的应用程序，然后重新连接。"
 
 #: core/remoteview.cpp:808
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "身份验证失败"
+msgstr "SSH 主机密钥验证失败"
 
 #: core/remoteview.cpp:811
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
-msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+msgstr "再次连接前，请与服务器管理员确认 SSH 主机密钥指纹。"
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1082,41 +1077,31 @@ msgstr "连接到 %1 时出错：%2"
 #: core/sshtunnelthread.cpp:117 core/sshtunnelthread.cpp:131
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "无法读取 SSH 服务器的主机密钥指纹。"
 
 #: core/sshtunnelthread.cpp:135
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
-msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+msgstr "确认之后，SSH 服务器显示的主机密钥不同。请与服务器管理员核实此更改。"
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "无法保存SSH 主机密钥到已知主机文件：%1"
 
 #: core/sshtunnelthread.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
-msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+msgstr "SSH 服务器提供的密钥与记录中的密钥不同。请与服务器管理员核实此更改。"
 
 #: core/sshtunnelthread.cpp:164
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "无法连接到 %1"
+msgstr "无法检查 SSH 主机密钥：%1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
