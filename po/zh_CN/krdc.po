@@ -742,12 +742,10 @@ msgid "Edit &Address"
 msgstr "编辑地址(&A)"
 
 #: connectionstatuswidget.cpp:776
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit &Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Ed&it Host Settings…"
-msgstr "编辑主机设置(&H)…"
+msgstr "编辑主机设置(&I)…"
 
 #: connectionstatuswidget.cpp:778
 #, kde-format
@@ -762,20 +760,16 @@ msgid "Stopped reconnecting automatically"
 msgstr "已停止自动重新连接"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show detai&ls"
-msgstr "显示详情(&S)"
+msgstr "显示详情(&L)"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Hide detai&ls"
-msgstr "隐藏详情(&H)"
+msgstr "隐藏详情(&L)"
 
 #: connectiontab.cpp:27
 #, kde-format
@@ -1115,13 +1109,10 @@ msgid "Connect to %1"
 msgstr "连接到 %1"
 
 #: core/hostsettingsdialog.cpp:328
-#, fuzzy, kde-format
-#| msgid ""
-#| "Note that settings might only apply when you connect next time to this "
-#| "host."
+#, kde-format
 msgctxt "@info"
 msgid "Some changes will only take effect after you reconnect to this host."
-msgstr "请注意，这些设置需在您下次登录到此主机时才会生效。"
+msgstr "某些更改只有在您重新连接到此主机后才会生效。"
 
 #: core/hostsettingsdialog.cpp:353 newconnectionpage.cpp:57
 #, kde-format
@@ -1287,30 +1278,24 @@ msgid ""
 msgstr "关闭其他打开大量网络连接的应用程序，然后重新连接。"
 
 #: core/remoteconnection.cpp:895
-#, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "身份验证失败"
+msgstr "SSH 主机密钥验证失败"
 
 #: core/remoteconnection.cpp:898
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
-msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+msgstr "再次连接前，请与服务器管理员确认 SSH 主机密钥指纹。"
 
 #: core/remoteview.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "验证 SSH 主机密钥"
 
 #: core/remoteview.cpp:411
 #, kde-format
@@ -1320,6 +1305,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"端口 %2 上的 SSH 服务器 %1 提供了未知的主机密钥。\n"
+"\n"
+"指纹：%3"
 
 #: core/remoteview.cpp:413
 #, kde-format
@@ -1329,16 +1317,14 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"将此指纹与通过可信渠道从服务器管理员处获取的指纹进行比较。如果匹配，请保存此"
+"密钥并继续连接。"
 
 #: core/remoteview.cpp:415
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "上次连接"
+msgstr "信任并连接"
 
 #: core/sshtunnelthread.cpp:96
 #, kde-format
@@ -1348,41 +1334,31 @@ msgstr "连接到 %1 时出错：%2"
 #: core/sshtunnelthread.cpp:110 core/sshtunnelthread.cpp:124
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "无法读取 SSH 服务器的主机密钥指纹。"
 
 #: core/sshtunnelthread.cpp:128
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
-msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+msgstr "确认之后，SSH 服务器显示的主机密钥不同。请与服务器管理员核实此更改。"
 
 #: core/sshtunnelthread.cpp:144
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
-msgstr ""
+msgstr "无法保存SSH 主机密钥到已知主机文件：%1"
 
 #: core/sshtunnelthread.cpp:154
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
+#, kde-format
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
-msgstr "如果服务器证书意外更改，请在接受之前先与服务器管理员确认该变更。"
+msgstr "SSH 服务器提供的密钥与记录中的密钥不同。请与服务器管理员核实此更改。"
 
 #: core/sshtunnelthread.cpp:157
-#, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "无法连接到 %1"
+msgstr "无法检查 SSH 主机密钥：%1"
 
 #: core/sshtunnelthread.cpp:225
 #, kde-format
@@ -1817,8 +1793,7 @@ msgid "Connection tabs"
 msgstr "连接标签页"
 
 #: mainwindow.cpp:1339
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
 msgstr "会话"
@@ -1894,36 +1869,28 @@ msgid "Connect to the address"
 msgstr "连接到地址"
 
 #: rdp/rdpconnection.cpp:310
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
-msgstr "此文件需要一个网关，但其地址“%1”无效。"
+msgstr "网关地址“%1”无效。"
 
 #: rdp/rdpconnection.cpp:314
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
-msgstr "此文件需要一个网关，但其地址“%1”无效。"
+msgstr "代理服务器地址“%1”无效。"
 
 #: rdp/rdpconnection.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Invalid Gateway"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Invalid address"
-msgstr "无效的网关"
+msgstr "无效地址"
 
 #: rdp/rdpconnection.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Check the RD Gateway credentials in the host settings."
+#, kde-format
 msgctxt "@info"
 msgid "Correct the address in the host settings."
-msgstr "请检查主机设置中的 RD 网关登录凭据。"
+msgstr "请在主机设置中的更正地址。"
 
 #: rdp/rdpconnection.cpp:352
 #, kde-format
@@ -2435,7 +2402,7 @@ msgstr "土耳其语(tr)"
 
 #: rdp/rdpkeyboard.cpp:69
 msgid "Latin American Spanish (es-419)"
-msgstr ""
+msgstr "拉丁美洲西班牙语 (es-419)"
 
 #: rdp/rdpkeyboard.cpp:126
 #, kde-format
@@ -2446,7 +2413,7 @@ msgstr "与这台计算机相同"
 #, kde-format
 msgctxt "@item:inlistbox a keyboard layout that is not listed"
 msgid "Other (Send as Text)"
-msgstr ""
+msgstr "其他 (作为文本发送)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:33
@@ -2459,56 +2426,47 @@ msgstr "显示"
 #. i18n: ectx: property (text), widget (QLabel, displayLabel)
 #: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:39
 #: vnc/vncpreferences.ui:39
-#, fuzzy, kde-format
-#| msgid "Display"
+#, kde-format
 msgid "Display:"
-msgstr "显示"
+msgstr "显示："
 
 #. i18n: ectx: property (text), widget (QRadioButton, dynamicResolutionRadio)
 #. i18n: ectx: property (text), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: rdp/rdppreferences.ui:64 spice/spicepreferences.ui:64
 #: vnc/vncpreferences.ui:66
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "Resize remote desktop to fit window"
-msgstr "缩放远程桌面以适应窗口"
+msgstr "调整远程桌面大小以适应窗口"
 
 #. i18n: ectx: property (text), widget (QRadioButton, fixedResolutionRadio)
 #: rdp/rdppreferences.ui:74 spice/spicepreferences.ui:77
-#, fuzzy, kde-format
-#| msgid "Resolution:"
+#, kde-format
 msgid "Fixed resolution"
-msgstr "分辨率："
+msgstr "固定分辨率"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:104
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Type or click to send keys to the remote desktop."
+#, kde-format
 msgid "The fixed resolution requested from the remote desktop."
-msgstr "键入或点击以发送按键到远程桌面。"
+msgstr "远程桌面请求的固定分辨率。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:111 spice/spicepreferences.ui:114
-#, fuzzy, kde-format
-#| msgid "Small (1280x720)"
+#, kde-format
 msgid "Small (1280×720)"
-msgstr "小 (1280x720)"
+msgstr "小 (1280×720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:116 spice/spicepreferences.ui:119
-#, fuzzy, kde-format
-#| msgid "Medium (1600x900)"
+#, kde-format
 msgid "Medium (1600×900)"
-msgstr "中 (1600x900)"
+msgstr "中 (1600×900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:121 spice/spicepreferences.ui:124
-#, fuzzy, kde-format
-#| msgid "Large (1920x1080)"
+#, kde-format
 msgid "Large (1920×1080)"
-msgstr "大 (1920x1080)"
+msgstr "大 (1920×1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:126 spice/spicepreferences.ui:129
@@ -2518,10 +2476,9 @@ msgstr "当前窗口大小"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:131 spice/spicepreferences.ui:134
-#, fuzzy, kde-format
-#| msgid "Current Screen Resolution"
+#, kde-format
 msgid "Current Screen"
-msgstr "当前屏幕分辨率"
+msgstr "当前屏幕"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
@@ -2535,28 +2492,24 @@ msgstr "自定义"
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:159 spice/spicepreferences.ui:162
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgid "Width"
-msgstr "宽度(&W)："
+msgstr "宽度"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:165
 #, kde-format
 msgid "Width in pixels"
-msgstr ""
+msgstr "宽度 (像素)"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:165 spice/spicepreferences.ui:168
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop width. Only editable when Custom Resolution is selected "
-#| "above."
+#, kde-format
 msgid ""
 "This is the width of the remote desktop when Custom resolution is selected."
-msgstr "自定义桌面宽度。仅在上方选择“自定义分辨率”时可编辑。"
+msgstr "选择自定义分辨率时，这是远程桌面的宽度。"
 
 #. i18n: ectx: property (text), widget (QLabel, customSizeSeparator)
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
@@ -2564,33 +2517,29 @@ msgstr "自定义桌面宽度。仅在上方选择“自定义分辨率”时可
 #: vnc/vncpreferences.ui:154
 #, kde-format
 msgid "×"
-msgstr ""
+msgstr "×"
 
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:185 spice/spicepreferences.ui:191
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Height"
-msgstr "高度(&E)："
+msgstr "高度"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:188 spice/spicepreferences.ui:194
 #, kde-format
 msgid "Height in pixels"
-msgstr ""
+msgstr "高度 (像素)"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:191 spice/spicepreferences.ui:197
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop height. Only editable when Custom Resolution is selected "
-#| "above."
+#, kde-format
 msgid ""
 "This is the height of the remote desktop when Custom resolution is selected."
-msgstr "自定义桌面高度。仅在上方选择“自定义分辨率”时可编辑。"
+msgstr "选择自定义分辨率时，这是远程桌面的高度。"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceScaleToWindow)
@@ -2599,23 +2548,20 @@ msgstr "自定义桌面高度。仅在上方选择“自定义分辨率”时可
 msgid ""
 "Scale the remote desktop image locally to fit inside the KRDC window instead "
 "of showing scrollbars."
-msgstr ""
+msgstr "本地缩放远程桌面画面以适用于 KRDC 窗口，而不是显示滚动栏。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:221
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "Scale to fit window"
-msgstr "缩放远程桌面以适应窗口"
+msgstr "缩放以适合窗口"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allScreensRadio)
 #: rdp/rdppreferences.ui:225
-#, fuzzy, kde-format
-#| msgid "Use All Screens Resolution"
+#, kde-format
 msgid "Use all screens (multi-monitor)"
-msgstr "使用所有屏幕分辨率"
+msgstr "使用所有屏幕 (多显示器)"
 
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
 #: rdp/rdppreferences.ui:235
@@ -2769,15 +2715,14 @@ msgstr "键盘布局(&K)："
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:533
-#, fuzzy, kde-format
-#| msgid ""
-#| "Use this to specify your keyboard layout. This layout setting is used to "
-#| "send the correct keyboard codes to the server."
+#, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
 "send the correct keyboard codes to the server. If your layout is not listed, "
 "choose Other (Send as Text) to send the characters you type instead."
-msgstr "使用此处指定您的键盘布局。此布局设置用于向服务器发送正确的键盘代码。"
+msgstr ""
+"使用此选项指定键盘布局。此布局设置用于向服务器发送正确的键盘代码。如果您的布"
+"局未列出，请选择“其他 (作为文本发送)”，改为发送您输入的字符。"
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
 #: rdp/rdppreferences.ui:540
@@ -2802,24 +2747,20 @@ msgstr "共享的智能卡："
 #: rdp/rdppreferences.ui:583
 #, kde-format
 msgid "Printers:"
-msgstr ""
+msgstr "打印机："
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:590
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The session was disconnected from the remote computer."
+#, kde-format
 msgid "Share with the remote computer"
-msgstr "会话已与远程计算机断开连接。"
+msgstr "共享给远程计算机"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:593
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+#, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
-msgstr "按键将发送到远程桌面。点击 %1 以在本机使用这些按键。"
+msgstr "远程计算机上的程序可以在此计算机的打印机上打印。"
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
 #: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
@@ -3135,31 +3076,31 @@ msgstr "记住此证书"
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
-msgstr ""
+msgstr "来自网关的消息"
 
 #: rdp/rdpview.cpp:143
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
-msgstr ""
+msgstr "要连接到网关 %1，您必须接受此消息："
 
 #: rdp/rdpview.cpp:150
 #, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
-msgstr ""
+msgstr "接受(&A)"
 
 #: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
-msgstr ""
+msgstr "拒绝(&D)"
 
 #: rdp/rdpview.cpp:181
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
-msgstr ""
+msgstr "来自网关 %1 的消息"
 
 #: rdp/rdpview.cpp:537
 #, kde-format
@@ -3417,32 +3358,26 @@ msgid "Scale the remote desktop to fit the window"
 msgstr "缩放远程桌面以适应窗口"
 
 #: sessionactions.cpp:148
-#, fuzzy, kde-format
-#| msgid "Fit to Window"
+#, kde-format
 msgid "Fit to Width"
-msgstr "适应窗口"
+msgstr "适合宽度"
 
 #: sessionactions.cpp:149
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the width of the window"
-msgstr "缩放远程桌面以适应窗口"
+msgstr "缩放远程桌面以适应窗口宽度"
 
 #: sessionactions.cpp:154
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Fit to Height"
-msgstr "高度(&E)："
+msgstr "适合高度"
 
 #: sessionactions.cpp:155
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the height of the window"
-msgstr "缩放远程桌面以适应窗口"
+msgstr "缩放远程桌面以适应窗口高度"
 
 #: sessionactions.cpp:161
 #, kde-format
@@ -3504,18 +3439,16 @@ msgid "Fit"
 msgstr "自适应"
 
 #: sessionactions.cpp:310
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Width"
-msgstr "宽度(&W)："
+msgstr "适合宽度"
 
 #: sessionactions.cpp:313
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Height"
-msgstr "高度(&E)："
+msgstr "适合高度"
 
 #: sessionactions.cpp:317
 #, kde-format
@@ -3646,61 +3579,52 @@ msgstr "请确保虚拟机正在运行，并且其 SPICE 显示监听此地址�
 msgid ""
 "Keep the remote desktop the size of the window. The guest must run spice-"
 "vdagent."
-msgstr ""
+msgstr "保持远程桌面与窗口大小一致。客户机必须运行 spice-vdagent。"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: spice/spicepreferences.ui:107
-#, fuzzy, kde-format
-#| msgid ""
-#| "The resolution requested from the remote desktop. The guest must have "
-#| "spice-vdagent running for dynamic resize to work."
+#, kde-format
 msgid ""
 "The fixed resolution requested from the remote desktop. The guest must run "
 "spice-vdagent to change its resolution."
 msgstr ""
-"远程桌面请求的分辨率。要实现动态调整大小，客户端必须运行 spice-vdagent。"
+"远程桌面请求的固定分辨率。客户机必须运行 spice-vdagent 才能更改其分辨率。"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:254
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "&Play on this computer"
-msgstr "在此电脑上播放"
+msgstr "在本机上播放(&P)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:257
-#, fuzzy, kde-format
-#| msgid "Play audio from the remote host on this machine."
+#, kde-format
 msgid "Play audio from the remote desktop on this computer."
-msgstr "通过本机播放来自远程主机的音频。"
+msgstr "通过本机播放来自远程桌面的音频。"
 
 #. i18n: ectx: property (text), widget (QLabel, microphoneLabel)
 #: spice/spicepreferences.ui:267
 #, kde-format
 msgid "Microphone:"
-msgstr ""
+msgstr "麦克风："
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:277
 #, kde-format
 msgid "&Use this computer's microphone"
-msgstr ""
+msgstr "使用本机麦克风(&U)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:280
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a shortcut"
-#| msgid ""
-#| "Keys go to the remote desktop. Press %1 to use them on this computer."
+#, kde-format
 msgid "Let the remote desktop record from this computer's microphone."
-msgstr "按键将发送到远程桌面。按 %1 以在本机使用这些按键。"
+msgstr "让远程桌面使用本机的麦克风进行录音。"
 
 #. i18n: ectx: property (text), widget (QLabel, imageCompressionLabel)
 #: spice/spicepreferences.ui:294
-#, fuzzy, kde-format
-#| msgid "Session:"
+#, kde-format
 msgid "Image &compression:"
-msgstr "会话："
+msgstr "图像压缩(&C)："
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:313
@@ -3711,54 +3635,57 @@ msgid ""
 "least bandwidth; LZ4 and Off need the least processing time, for fast local "
 "networks. The server may not support every method."
 msgstr ""
+"服务器对画面采用的首选压缩方式。自动模式使用针对照片类图像设计的 QUIC 算法，"
+"其他模式则使用 GLZ 或 LZ 算法。GLZ 所需带宽最少；LZ4 和“关”所需算力最少，适合"
+"高速局域网。服务器可能不支持所有压缩方式。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:317
 #, kde-format
 msgid "Server Default"
-msgstr ""
+msgstr "服务器默认值"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:322
 #, kde-format
 msgid "Off"
-msgstr ""
+msgstr "关"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:327
 #, kde-format
 msgid "Automatic (GLZ)"
-msgstr ""
+msgstr "自动 (GLZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:332
 #, kde-format
 msgid "Automatic (LZ)"
-msgstr ""
+msgstr "自动 (LZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:337
 #, kde-format
 msgid "QUIC"
-msgstr ""
+msgstr "QUIC"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:342
 #, kde-format
 msgid "GLZ"
-msgstr ""
+msgstr "GLZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:347
 #, kde-format
 msgid "LZ"
-msgstr ""
+msgstr "LZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:352
 #, kde-format
 msgid "LZ4"
-msgstr ""
+msgstr "LZ4"
 
 #: spice/spiceviewfactory.cpp:167
 #, kde-format
@@ -3787,10 +3714,9 @@ msgid "Access to the system requires a password."
 msgstr "访问此系统需要密码。"
 
 #: vnc/vncconnection.cpp:233
-#, fuzzy, kde-format
-#| msgid "Authentication failed. Please try again."
+#, kde-format
 msgid "The connection was lost during the login. Please try again."
-msgstr "认证失败，请再试一次。"
+msgstr ""
 
 #: vnc/vncconnection.cpp:288
 #, kde-format
@@ -3819,28 +3745,22 @@ msgid ""
 msgstr "服务器要求一种 KRDC 不支持的身份认证方式。"
 
 #: vnc/vncconnection.cpp:300
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "Configure the VNC server to use standard VNC password authentication, or "
-#| "connect through an SSH tunnel."
+#, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
-msgstr "配置 VNC 服务器使用标准的 VNC 密码身份认证，或通过 SSH 隧道连接。"
+msgstr "配置 VNC 服务器以使用 VNC 密码认证。"
 
 #. i18n: ectx: property (text), widget (QRadioButton, originalSizeRadio)
 #: vnc/vncpreferences.ui:49
 #, kde-format
 msgid "&Original size (no scaling)"
-msgstr ""
+msgstr "原始大小(不缩放)(&O)"
 
 #. i18n: ectx: property (text), widget (QRadioButton, scaleToWindowRadio)
 #: vnc/vncpreferences.ui:59
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "&Scale to fit window"
-msgstr "缩放远程桌面以适应窗口"
+msgstr "缩放以适合窗口(&S)"
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: vnc/vncpreferences.ui:69
@@ -3850,6 +3770,8 @@ msgid ""
 "the server does not allow this, the image is scaled to fit the window, but "
 "not in full screen mode."
 msgstr ""
+"保持所有用户的远程桌面窗口的大小。如果服务器不允许这样做，画面将被缩放以适合"
+"窗口，但不会以全屏模式显示。"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:101
@@ -3858,46 +3780,44 @@ msgid ""
 "Color depth requested from the VNC server. Automatic uses 24-bit color for "
 "High, Medium, and Custom quality, and 8-bit color for Low quality."
 msgstr ""
+"VNC 服务器请求的色彩位深。“自动”模式的高画质、中画质和自定义画质使用 24 位色"
+"彩，低画质使用 8 位色彩。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:105
 #, kde-format
 msgid "Automatic (Match Quality)"
-msgstr ""
+msgstr "自动 (匹配画质)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:110
-#, fuzzy, kde-format
-#| msgid "True Color (24 Bit)"
+#, kde-format
 msgid "True Color (24-bit)"
-msgstr "真彩色(24位)"
+msgstr "真彩色 (24 位)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:115
-#, fuzzy, kde-format
-#| msgid "High Color (16 Bit)"
+#, kde-format
 msgid "High Color (16-bit)"
-msgstr "高彩色(16位)"
+msgstr "高彩色 (16位)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:120
-#, fuzzy, kde-format
-#| msgid "Low Color (8 Bit)"
+#, kde-format
 msgid "Low Color (8-bit, 256 colors)"
-msgstr "低彩色(8位)"
+msgstr "低彩色 (8 位，256 色)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, inputTab)
 #: vnc/vncpreferences.ui:129
 #, kde-format
 msgid "Input"
-msgstr ""
+msgstr "输入"
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
 #: vnc/vncpreferences.ui:135
-#, fuzzy, kde-format
-#| msgid "Scroll &multiplier:"
+#, kde-format
 msgid "Scroll m&ultiplier:"
-msgstr "滚动倍增量(&M)："
+msgstr "滚动倍增量(&U)："
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
 #: vnc/vncpreferences.ui:148
@@ -3919,39 +3839,32 @@ msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
 #: vnc/vncpreferences.ui:170
-#, fuzzy, kde-format
-#| msgid "Clipboard Sharing"
+#, kde-format
 msgid "Clipboard:"
-msgstr "剪贴板共享"
+msgstr "剪贴板："
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
 #: vnc/vncpreferences.ui:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Don't copy passwords from supported password managers to remote hosts"
+#, kde-format
 msgid "&Block passwords from password managers"
-msgstr "不将密码复制到远程主机上 (需密码管理器支持)"
+msgstr "阻止来自密码管理器的密码(&B)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
 #: vnc/vncpreferences.ui:186
-#, fuzzy, kde-format
-#| msgid ""
-#| "Supported password managers (like KeePassXC) mark copied passwords with "
-#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-#| "filtering."
+#, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with the "
 "MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
 "them to the remote clipboard."
 msgstr ""
-"支持的密码管理器会对已复制的密码标记上“x-kde-passwordManagerHint”的附加 MIME "
-"类型，本功能会依此进行过滤。"
+"支持的密码管理器 (如 KeePassXC) 会将复制的密码标记为 MIME 类型“x-kde-"
+"passwordManagerHint”，KRDC 会利用该类型避免将其发送到远程剪贴板。"
 
 #. i18n: ectx: property (text), widget (QLabel, qualityLabel)
 #: vnc/vncpreferences.ui:200
 #, kde-format
 msgid "&Quality:"
-msgstr ""
+msgstr "画质(&Q)："
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
@@ -3960,52 +3873,50 @@ msgstr ""
 msgid ""
 "Select a preset for compression and JPEG settings, or adjust the individual "
 "controls below for a custom configuration."
-msgstr ""
+msgstr "选择压缩和 JPEG 设置的预设，或调整下方的各项控件以自定义配置。"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:235
 #, kde-format
 msgid "High (Lossless)"
-msgstr ""
+msgstr "高 (无损)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:240
 #, kde-format
 msgid "Medium (Balanced)"
-msgstr ""
+msgstr "中 (平衡)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:245
-#, fuzzy, kde-format
-#| msgid "New Connection"
+#, kde-format
 msgid "Low (Slow Connection)"
-msgstr "新建连接"
+msgstr "低 (慢速连接)"
 
 #. i18n: ectx: property (text), widget (QLabel, compressionLabel)
 #: vnc/vncpreferences.ui:258
-#, fuzzy, kde-format
-#| msgid "Session:"
+#, kde-format
 msgid "Com&pression:"
-msgstr "会话："
+msgstr "压缩(&P)："
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
 #: vnc/vncpreferences.ui:286
 #, kde-format
 msgid ""
 "Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
-msgstr ""
+msgstr "画面更新的压缩级别 (0 = 最低延迟，9 = 最小带宽)。"
 
 #. i18n: ectx: property (text), widget (QLabel, jpegLabel)
 #: vnc/vncpreferences.ui:327
 #, kde-format
 msgid "JPEG:"
-msgstr ""
+msgstr "JPEG："
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
 #: vnc/vncpreferences.ui:340
 #, kde-format
 msgid "&Allow JPEG compression"
-msgstr ""
+msgstr "允许JPEG 压缩(&A)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
 #: vnc/vncpreferences.ui:343
@@ -4013,13 +3924,13 @@ msgstr ""
 msgid ""
 "Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
 "connections."
-msgstr ""
+msgstr "使用有损 JPEG 子编码，以降低 16 位和 24 位色深连接的带宽占用。"
 
 #. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
 #: vnc/vncpreferences.ui:353
 #, kde-format
 msgid "&JPEG quality:"
-msgstr ""
+msgstr "JPEG 画质(&J)："
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
 #: vnc/vncpreferences.ui:381
@@ -4027,11 +3938,10 @@ msgstr ""
 msgid ""
 "JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
 "highest quality)."
-msgstr ""
+msgstr "启用 JPEG 压缩时的 JPEG 画质 (0 = 最低画质，9 = 最高画质)。"
 
 #: zoomslideraction.cpp:175
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@label:slider"
 msgid "Zoom"
 msgstr "缩放"
@@ -4040,165 +3950,4 @@ msgstr "缩放"
 #, kde-format
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
-msgstr ""
-
-#~ msgctxt "@info diagnostic timeline"
-#~ msgid "Connection dropped, reconnecting: %1"
-#~ msgstr "连接已断开，正在重新连接：%1"
-
-#~ msgctxt "@info diagnostic timeline"
-#~ msgid "Reconnected"
-#~ msgstr "已重新连接"
-
-#~ msgctxt "@info"
-#~ msgid "KRDC keeps trying until the connection is back."
-#~ msgstr "KRDC 会持续尝试，直到连接恢复为止。"
-
-#~ msgctxt "@title"
-#~ msgid "Connection to %1 interrupted"
-#~ msgstr "与 %1 的连接已中断"
-
-#~ msgctxt "@action:button"
-#~ msgid "&Disconnect"
-#~ msgstr "断开连接(&D)"
-
-#~ msgid "Connect to a Windows Remote Desktop (RDP)"
-#~ msgstr "连接到 Windows 远程桌面(RDP)"
-
-#~ msgid "New RDP Connection…"
-#~ msgstr "新建 RDP 连接…"
-
-#~ msgid ""
-#~ "<html>Enter the address here. Port is optional.<br /><i>Example: "
-#~ "rdpserver:3389 (host:port)</i></html>"
-#~ msgstr ""
-#~ "<html>在此输入地址，端口是可选字段。<br /><i>示例：rdpserver:3389 (主机:端"
-#~ "口)</i></html>"
-
-#~ msgid "New SPICE Connection…"
-#~ msgstr "新建 SPICE 连接…"
-
-#~ msgid "Connect to a SPICE Remote Desktop"
-#~ msgstr "连接到 SPICE 远程桌面"
-
-#~ msgid ""
-#~ "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></"
-#~ "html>"
-#~ msgstr "<html>在此输入地址。<br /><i>示例：spice://myhost:5900</i></html>"
-
-#~ msgid "New VNC Connection…"
-#~ msgstr "新建 VNC 连接…"
-
-#~ msgid "Connect to a VNC Remote Desktop"
-#~ msgstr "连接到 VNC 远程桌面"
-
-#~ msgid ""
-#~ "<html>Enter the address here.<br /><i>Example: vncserver:1 (host:port / "
-#~ "screen)</i></html>"
-#~ msgstr ""
-#~ "<html>在此输入地址。<br /><i>示例：vncserver:1 (主机:端口 /屏幕)</i></"
-#~ "html>"
-
-#~ msgid ""
-#~ "Here you can specify the resolution of the remote desktop. This "
-#~ "resolution determines the size of the desktop that will be presented to "
-#~ "you."
-#~ msgstr "您可在此指定远程桌面的分辨率。此分辨率决定了您所能看到的桌面大小。"
-
-#~ msgid "Small (1280x720)"
-#~ msgstr "小 (1280x720)"
-
-#~ msgid "Medium (1600x900)"
-#~ msgstr "中 (1600x900)"
-
-#~ msgid "Large (1920x1080)"
-#~ msgstr "大 (1920x1080)"
-
-#~ msgid "Custom Resolution (…)"
-#~ msgstr "自定义分辨率 (…)"
-
-#~ msgid ""
-#~ "This is the width of the remote desktop. You can only change this value "
-#~ "manually if you select Custom as desktop resolution above."
-#~ msgstr ""
-#~ "这是远程桌面的宽度。只有当您在上面选择了自定义桌面分辨率时，才能手动更改此"
-#~ "值。"
-
-#~ msgid ""
-#~ "This is the height of the remote desktop. You can only change this value "
-#~ "manually if you select Custom as desktop resolution above."
-#~ msgstr ""
-#~ "这是远程桌面的高度。只有当您在上面选择了自定义桌面分辨率时，才能手动更改此"
-#~ "值。"
-
-#~ msgid "Scale window contents to match resolution"
-#~ msgstr "缩放窗口内容以匹配分辨率"
-
-#~ msgid "Enable &audio playback"
-#~ msgstr "启用音频回放(&A)"
-
-#~ msgid "Network"
-#~ msgstr "网络"
-
-#, fuzzy
-#~| msgid "Custom Resolution (…)"
-#~ msgid "Custom Size (…)"
-#~ msgstr "自定义分辨率 (…)"
-
-#, fuzzy
-#~| msgid ""
-#~| "Custom desktop width. Only editable when Custom Resolution is selected "
-#~| "above."
-#~ msgid "Target scaled width in pixels when Custom Size is selected above."
-#~ msgstr "自定义桌面宽度。仅在上方选择“自定义分辨率”时可编辑。"
-
-#, fuzzy
-#~| msgid ""
-#~| "Custom desktop height. Only editable when Custom Resolution is selected "
-#~| "above."
-#~ msgid "Target scaled height in pixels when Custom Size is selected above."
-#~ msgstr "自定义桌面高度。仅在上方选择“自定义分辨率”时可编辑。"
-
-#~ msgid "Scale to Size:"
-#~ msgstr "缩放为大小："
-
-#~ msgid "Minimal (640x480)"
-#~ msgstr "很小(640x480)"
-
-#~ msgid "Small (800x600)"
-#~ msgstr "小(800x600)"
-
-#~ msgid "Normal (1024x768)"
-#~ msgstr "普通(1024x768)"
-
-#~ msgid "Large (1280x1024)"
-#~ msgstr "大(1280x1024)"
-
-#~ msgid "Very Large (1600x1200)"
-#~ msgstr "很大(1600x1200)"
-
-#~ msgid "Connection &type:"
-#~ msgstr "连接类型(&T)："
-
-#~ msgid ""
-#~ "Use this to specify the performance of your connection. Note that you "
-#~ "should select the speed of the weakest link - even if you have a high "
-#~ "speed connection, it will not help you if the remote computer uses a slow "
-#~ "modem. Choosing a level of quality that is too high on a slow link will "
-#~ "cause slower response times. Choosing a lower quality will increase "
-#~ "latencies in high speed connections and results in lower image quality, "
-#~ "especially in 'Low Quality' mode."
-#~ msgstr ""
-#~ "使用此选项指定连接的性能。请注意，您应当选择最差的连接速度 - 就算您有高速"
-#~ "连接，但如果对方使用慢的调制解调器，您的高速网络也起不到作用。在慢速连接上"
-#~ "选择太高的质量将导致响应时间变缓。选择较低质量将增加高速连接的等待时间并导"
-#~ "致较低的图像质量，特别是“低质量”模式。"
-
-#~ msgid "High Quality (LAN, direct connection)"
-#~ msgstr "高质量(局域网、直接连接)"
-
-#~ msgid "Medium Quality (DSL, Cable, fast Internet)"
-#~ msgstr "中质量(DSL、有线电视网、快速 Internet)"
-
-#~ msgid "Low Quality (Modem, ISDN, slow Internet)"
-#~ msgstr "低质量(调制解调器、ISDN、慢速 Internet)"
+msgstr "拖动以在 %1 和 %2 范围内缩放"
