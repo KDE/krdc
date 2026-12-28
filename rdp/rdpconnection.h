@@ -52,6 +52,8 @@ public:
 
     void sendMouseEvent(QMouseEvent *event) override;
     void sendWheelEvent(QWheelEvent *event) override;
+    bool hasTouchChannel() const;
+    bool sendTouchEvent(int externalId, RdpSession::TouchAction action, QPoint position);
 
     /** Answers certificateConfirmationRequested(). To refuse, call cancel(). */
     void acceptCertificate(bool remember);

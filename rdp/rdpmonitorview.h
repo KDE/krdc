@@ -17,6 +17,7 @@ class QInputMethodEvent;
 class QKeyEvent;
 class QResizeEvent;
 class QSinglePointEvent;
+class QTouchEvent;
 
 class RdpMonitorView : public QWidget
 {
@@ -43,6 +44,7 @@ Q_SIGNALS:
     void focusLost();
 
 protected:
+    bool event(QEvent *event) override;
     void paintEvent(QPaintEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
     void keyReleaseEvent(QKeyEvent *event) override;
@@ -59,6 +61,7 @@ protected:
 private:
     void onFramebufferUpdated(const QRegion &region);
     void forwardInput(QSinglePointEvent *event);
+    bool handleTouchEvent(QTouchEvent *event);
     void updateRemoteCursor();
     QRectF remoteCursorRect() const;
 

@@ -29,12 +29,14 @@
 #include <QPushButton>
 #include <QScreen>
 #include <QTimer>
+#include <QTouchEvent>
 #include <QVBoxLayout>
 
 RdpView::RdpView(RdpConnection *connection, QWidget *parent)
     : RemoteView(connection, parent)
     , m_rdpConnection(connection)
 {
+    setAttribute(Qt::WA_AcceptTouchEvents, true);
     connect(connection, &RdpConnection::sessionStarted, this, &RdpView::handleSessionStarted);
     connect(connection, &RdpConnection::cursorPositionChanged, this, &RdpView::setRemoteCursorPosition);
     connect(connection, &RdpConnection::certificateConfirmationRequested, this, &RdpView::confirmCertificate);
@@ -412,8 +414,76 @@ void RdpView::localPointerUsed()
     }
 }
 
+bool RdpView::event(QEvent *event)
+{
+    switch (event->type()) {
+    case QEvent::TouchBegin:
+    case QEvent::TouchUpdate:
+    case QEvent::TouchEnd:
+    case QEvent::TouchCancel:
+        if (handleTouchEvent(static_cast<QTouchEvent *>(event))) {
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+    return RemoteView::event(event);
+}
+
+bool RdpView::handleTouchEvent(QTouchEvent *event)
+{
+    if (m_rdpConnection->viewOnly() || !m_rdpConnection->hasTouchChannel()) {
+        return false;
+    }
+
+    if (event->type() == QEvent::TouchBegin && !hasFocus()) {
+        setFocus(Qt::MouseFocusReason);
+    }
+
+    localPointerUsed();
+
+    const QRect remote = remoteRect();
+    const QSize viewSize = size();
+    if (remote.isEmpty() || viewSize.isEmpty()) {
+        return false;
+    }
+
+    const bool canceled = event->type() == QEvent::TouchCancel;
+    for (const QEventPoint &point : event->points()) {
+        RdpSession::TouchAction action;
+        if (canceled) {
+            action = RdpSession::TouchAction::End;
+        } else {
+            switch (point.state()) {
+            case QEventPoint::Pressed:
+                action = RdpSession::TouchAction::Begin;
+                break;
+            case QEventPoint::Updated:
+                action = RdpSession::TouchAction::Update;
+                break;
+            case QEventPoint::Released:
+                action = RdpSession::TouchAction::End;
+                break;
+            case QEventPoint::Stationary:
+            default:
+                continue;
+            }
+        }
+
+        const QPoint pos = remotePosition(point.position(), remote, viewSize).toPoint();
+        m_rdpConnection->sendTouchEvent(point.id(), action, pos);
+    }
+
+    event->accept();
+    return true;
+}
+
 void RdpView::handleMouseEvent(QMouseEvent *event)
 {
+    if (m_rdpConnection->hasTouchChannel() && event->source() != Qt::MouseEventNotSynthesized) {
+        return;
+    }
     localPointerUsed();
     m_rdpConnection->sendPointerEvent(event, remotePosition(event->position(), remoteRect(), size()));
 }

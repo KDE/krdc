@@ -20,6 +20,7 @@
 #include <optional>
 
 class KNotification;
+class QTouchEvent;
 class RdpConnection;
 
 class RdpView : public RemoteView
@@ -43,6 +44,7 @@ public:
     QPixmap takeScreenshot() override;
 
 protected:
+    bool event(QEvent *event) override;
     void paintEvent(QPaintEvent *event) override;
     void resizeEvent(QResizeEvent *event) override;
     void inputMethodEvent(QInputMethodEvent *event) override;
@@ -51,6 +53,7 @@ protected:
 
     void handleWheelEvent(QWheelEvent *event) override;
     void handleMouseEvent(QMouseEvent *event) override;
+    bool handleTouchEvent(QTouchEvent *event);
     void handleDevicePixelRatioChange() override;
     void handleFramebufferResized() override;
     void handleFramebufferUpdated(const QRegion &region) override;

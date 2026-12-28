@@ -20,8 +20,10 @@
 #include <QRect>
 #include <QSize>
 
+#include <freerdp/channels/rdpei.h>
 #include <freerdp/client/cliprdr.h>
 #include <freerdp/client/disp.h>
+#include <freerdp/client/rdpei.h>
 #include <freerdp/freerdp.h>
 #include <freerdp/version.h>
 
@@ -81,6 +83,12 @@ public:
         DoNotAccept,
         AcceptTemporarily,
         AcceptPermanently,
+    };
+
+    enum class TouchAction {
+        Begin,
+        Update,
+        End,
     };
 
     using Login = RemoteConnection::Login;
@@ -168,8 +176,12 @@ public:
 
     void initializeClipboard(RdpContext *krdp, CliprdrClientContext *cliprdr);
     void initializeDisplay(RdpContext *krdp, DispClientContext *disp);
+    void initializeTouch(RdpeiClientContext *rdpei);
     void destroyClipboard();
     void destroyDisplay();
+    void destroyTouch();
+    bool hasTouchChannel() const;
+    bool sendTouchEvent(int externalId, TouchAction action, QPoint position);
     bool sendClipboard(const QMimeData *data);
     /** Whether clipboard data may go in either direction. Set on the GUI thread, read on FreeRDP's threads. */
     void setClipboardExchangeAllowed(bool allowed)
@@ -287,6 +299,8 @@ private:
     std::atomic_bool m_clipboardExchangeAllowed = false;
     std::mutex m_displayMutex;
     std::unique_ptr<RdpDisplay> m_display;
+    mutable std::mutex m_rdpeiMutex;
+    RdpeiClientContext *m_rdpei = nullptr;
     // Handed to the display channel once it connects.
     QSize m_requestedDisplaySize;
     std::unique_ptr<RdpGraphics> m_graphics;

@@ -786,6 +786,9 @@ int RdpSession::clientContextStart(rdpContext *context)
     if (!freerdp_settings_set_bool(settings, FreeRDP_SupportDynamicChannels, true)) {
         return -1;
     }
+    if (!freerdp_settings_set_bool(settings, FreeRDP_MultiTouchInput, true)) {
+        return -1;
+    }
     // Some servers send device requests for unknown IDs, which would otherwise end the session
     if (!freerdp_settings_set_bool(settings, FreeRDP_IgnoreInvalidDevices, true)) {
         return -1;
@@ -1185,6 +1188,17 @@ void RdpSession::channelConnected(void *context, const ChannelConnectedEventArgs
         WINPR_ASSERT(disp);
 
         session->initializeDisplay(krdp, disp);
+    } else if (strcmp(e->name, RDPEI_DVC_CHANNEL_NAME) == 0) {
+        auto krdp = reinterpret_cast<RdpContext *>(context);
+        WINPR_ASSERT(krdp);
+
+        auto session = krdp->session;
+        WINPR_ASSERT(session);
+
+        auto rdpei = static_cast<RdpeiClientContext *>(e->pInterface);
+        WINPR_ASSERT(rdpei);
+
+        session->initializeTouch(rdpei);
     } else {
         freerdp_client_OnChannelConnectedEventHandler(context, e);
     }
@@ -1205,6 +1219,11 @@ void RdpSession::channelDisconnected(void *context, const ChannelDisconnectedEve
         WINPR_ASSERT(disp);
         Q_UNUSED(disp);
         session->destroyDisplay();
+    } else if (strcmp(e->name, RDPEI_DVC_CHANNEL_NAME) == 0) {
+        auto session = reinterpret_cast<RdpContext *>(context)->session;
+        WINPR_ASSERT(session);
+
+        session->destroyTouch();
     } else {
         freerdp_client_OnChannelDisconnectedEventHandler(context, e);
     }
@@ -1779,6 +1798,57 @@ void RdpSession::destroyDisplay()
     if (m_display) {
         m_display.reset(nullptr);
     }
+}
+
+void RdpSession::initializeTouch(RdpeiClientContext *rdpei)
+{
+    std::lock_guard lock(m_rdpeiMutex);
+    m_rdpei = rdpei;
+}
+
+void RdpSession::destroyTouch()
+{
+    std::lock_guard lock(m_rdpeiMutex);
+    m_rdpei = nullptr;
+}
+
+bool RdpSession::hasTouchChannel() const
+{
+    std::lock_guard lock(m_rdpeiMutex);
+    return m_rdpei != nullptr;
+}
+
+bool RdpSession::sendTouchEvent(int externalId, TouchAction action, QPoint position)
+{
+    std::lock_guard lock(m_rdpeiMutex);
+    if (!m_rdpei) {
+        return false;
+    }
+
+    INT32 contactId = 0;
+    const INT32 extId = static_cast<INT32>(externalId);
+    const INT32 x = static_cast<INT32>(position.x());
+    const INT32 y = static_cast<INT32>(position.y());
+    UINT rc = CHANNEL_RC_OK;
+
+    switch (action) {
+    case TouchAction::Begin:
+        if (m_rdpei->TouchBegin) {
+            rc = m_rdpei->TouchBegin(m_rdpei, extId, x, y, &contactId);
+        }
+        break;
+    case TouchAction::Update:
+        if (m_rdpei->TouchUpdate) {
+            rc = m_rdpei->TouchUpdate(m_rdpei, extId, x, y, &contactId);
+        }
+        break;
+    case TouchAction::End:
+        if (m_rdpei->TouchEnd) {
+            rc = m_rdpei->TouchEnd(m_rdpei, extId, x, y, &contactId);
+        }
+        break;
+    }
+    return rc == CHANNEL_RC_OK;
 }
 
 void RdpSession::remoteClipboardChanged(QMimeData *data)

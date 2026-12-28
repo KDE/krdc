@@ -675,6 +675,16 @@ void RdpConnection::sendWheelEvent(QWheelEvent *event)
     }
 }
 
+bool RdpConnection::hasTouchChannel() const
+{
+    return m_session && m_session->hasTouchChannel();
+}
+
+bool RdpConnection::sendTouchEvent(int externalId, RdpSession::TouchAction action, QPoint position)
+{
+    return m_session && !viewOnly() && m_session->sendTouchEvent(externalId, action, position);
+}
+
 void RdpConnection::handleLocalClipboardChanged(const QMimeData *data)
 {
     if (m_session) {

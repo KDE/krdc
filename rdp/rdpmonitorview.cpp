@@ -12,6 +12,7 @@
 #include <QKeyEvent>
 #include <QMouseEvent>
 #include <QPainter>
+#include <QTouchEvent>
 #include <QWheelEvent>
 
 RdpMonitorView::RdpMonitorView(RdpConnection *connection, const QRect &remoteRect, QWidget *parent)
@@ -20,6 +21,7 @@ RdpMonitorView::RdpMonitorView(RdpConnection *connection, const QRect &remoteRec
     , m_remoteRect(remoteRect)
 {
     setAttribute(Qt::WA_OpaquePaintEvent);
+    setAttribute(Qt::WA_AcceptTouchEvents, true);
     setFocusPolicy(Qt::StrongFocus);
     setMouseTracking(true);
 
@@ -183,7 +185,76 @@ void RdpMonitorView::updateRemoteCursor()
     setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy), devicePixelRatioF()));
 }
 
+bool RdpMonitorView::event(QEvent *event)
+{
+    switch (event->type()) {
+    case QEvent::TouchBegin:
+    case QEvent::TouchUpdate:
+    case QEvent::TouchEnd:
+    case QEvent::TouchCancel:
+        if (handleTouchEvent(static_cast<QTouchEvent *>(event))) {
+            return true;
+        }
+        break;
+    default:
+        break;
+    }
+    return QWidget::event(event);
+}
+
+bool RdpMonitorView::handleTouchEvent(QTouchEvent *event)
+{
+    if (m_connection->viewOnly() || !m_connection->hasTouchChannel()) {
+        return false;
+    }
+
+    if (event->type() == QEvent::TouchBegin && !hasFocus()) {
+        setFocus(Qt::MouseFocusReason);
+    }
+
+    Q_EMIT pointerUsed();
+
+    const QSize viewSize = size();
+    if (m_remoteRect.isEmpty() || viewSize.isEmpty()) {
+        return false;
+    }
+
+    const bool canceled = event->type() == QEvent::TouchCancel;
+    for (const QEventPoint &point : event->points()) {
+        RdpSession::TouchAction action;
+        if (canceled) {
+            action = RdpSession::TouchAction::End;
+        } else {
+            switch (point.state()) {
+            case QEventPoint::Pressed:
+                action = RdpSession::TouchAction::Begin;
+                break;
+            case QEventPoint::Updated:
+                action = RdpSession::TouchAction::Update;
+                break;
+            case QEventPoint::Released:
+                action = RdpSession::TouchAction::End;
+                break;
+            case QEventPoint::Stationary:
+            default:
+                continue;
+            }
+        }
+
+        const QPoint pos = remotePosition(point.position(), m_remoteRect, viewSize).toPoint();
+        m_connection->sendTouchEvent(point.id(), action, pos);
+    }
+
+    event->accept();
+    return true;
+}
+
 void RdpMonitorView::forwardInput(QSinglePointEvent *event)
 {
+    if (auto *mouseEvent = dynamic_cast<QMouseEvent *>(event)) {
+        if (m_connection->hasTouchChannel() && mouseEvent->source() != Qt::MouseEventNotSynthesized) {
+            return;
+        }
+    }
     m_connection->sendPointerEvent(event, remotePosition(event->position(), m_remoteRect, size()));
 }
