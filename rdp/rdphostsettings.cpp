@@ -514,3 +514,21 @@ void RdpHostSettings::setDeviceScaleFactor(DeviceScaleFactor value)
 {
     m_configGroup.writeEntry("deviceScaleFactor", int(value));
 }
+
+RdpHostSettings::CursorScaleFactor RdpHostSettings::cursorScaleFactor() const
+{
+    return CursorScaleFactor(m_configGroup.readEntry("cursorScaleFactor", Settings::cursorScaleFactor()));
+}
+void RdpHostSettings::setCursorScaleFactor(CursorScaleFactor value)
+{
+    m_configGroup.writeEntry("cursorScaleFactor", int(value));
+}
+
+int RdpHostSettings::cursorScaleFactorCustom() const
+{
+    return m_configGroup.readEntry("cursorScaleFactorCustom", Settings::cursorScaleFactorCustom());
+}
+void RdpHostSettings::setCursorScaleFactorCustom(int value)
+{
+    m_configGroup.writeEntry("cursorScaleFactorCustom", value);
+}

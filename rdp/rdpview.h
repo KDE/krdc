@@ -40,6 +40,7 @@ public:
     void switchFullscreen(bool on) override;
     void setFullscreenMinimized(bool minimized) override;
     void scaleResize(int w, int h) override;
+    void updateConfiguration() override;
 
     QPixmap takeScreenshot() override;
 
@@ -74,6 +75,7 @@ private:
     void updateRemoteCursor();
     void localPointerUsed();
     QRectF remoteCursorRect() const;
+    qreal cursorScaleForView(qreal viewScale) const;
 
     void createMonitorWindows();
     void destroyMonitorWindows();
@@ -87,6 +89,7 @@ private:
 
     QCursor m_remoteCursor;
     std::optional<QPoint> m_remoteCursorPosition;
+    QRect m_paintedCursorRect;
 
     QList<QWidget *> m_monitorWindows;
     QHash<QWidget *, QPointer<QScreen>> m_monitorScreens;
