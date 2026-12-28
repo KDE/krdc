@@ -411,6 +411,8 @@ private:
 
     QClipboard *m_clipboard;
     quint64 m_clipboardSourceId;
+    // Some clipboard sources only provide their data after the application gains focus.
+    bool m_clipboardRetryPending = false;
     KModifierKeyInfo *m_modifierKeyInfo;
 
     struct ModifierKey {

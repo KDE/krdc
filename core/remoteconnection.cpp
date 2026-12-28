@@ -23,7 +23,9 @@
 #include <QMouseEvent>
 #include <QScreen>
 #include <QThread>
+#include <QTimer>
 #include <QWheelEvent>
+#include <QWindow>
 
 #include <qt6keychain/keychain.h>
 
@@ -188,6 +190,17 @@ RemoteConnection::RemoteConnection()
     static std::atomic<quint64> clipboardSourceCounter{0};
     m_clipboardSourceId = ++clipboardSourceCounter;
     connect(m_clipboard, &QClipboard::dataChanged, this, &RemoteConnection::localClipboardChanged);
+    connect(qGuiApp, &QGuiApplication::focusWindowChanged, this, [this](QWindow *window) {
+        // An offer can become readable only after the application is focused. dataChanged
+        // arrived while it was not, so pick it up now.
+        if (window && m_clipboardRetryPending) {
+            QTimer::singleShot(0, this, [this] {
+                if (m_clipboardRetryPending) {
+                    localClipboardChanged();
+                }
+            });
+        }
+    });
 }
 
 void RemoteConnection::setLocalDisplay(std::function<LocalDisplay()> localDisplay)
@@ -706,6 +719,8 @@ bool RemoteConnection::hasPressedModifiers() const
 
 void RemoteConnection::localClipboardChanged()
 {
+    m_clipboardRetryPending = false;
+
     if (m_status != Connected) {
         return;
     }
@@ -720,6 +735,7 @@ void RemoteConnection::localClipboardChanged()
 
     const QMimeData *data = m_clipboard->mimeData(QClipboard::Clipboard);
     if (!data) {
+        m_clipboardRetryPending = true;
         return;
     }
 
@@ -743,8 +759,11 @@ void RemoteConnection::localClipboardChanged()
 
     // A change can advertise text yet yield none, e.g. an offer that can no
     // longer be read, and is then followed by the real content. Forwarding it
-    // would only clear the remote clipboard.
-    if (data->hasText() && data->text().isEmpty() && !data->hasUrls() && !data->hasHtml() && !data->hasImage()) {
+    // would only clear the remote clipboard. The same applies while an offer
+    // has no usable formats at all; it may be filled in once we are focused.
+    const bool hasOtherContent = data->hasUrls() || data->hasHtml() || data->hasImage();
+    if (!hasOtherContent && (!data->hasText() || data->text().isEmpty())) {
+        m_clipboardRetryPending = true;
         return;
     }
 
