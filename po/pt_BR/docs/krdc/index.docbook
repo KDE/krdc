@@ -398,39 +398,31 @@ as Authors, publish date, the abstract, and Keywords -->
 >O que acontece quando você se conecta</title>
 
 <para
->Antes de se conectar a um novo host, o &krdc; solicita as configurações que, com maior frequência, precisam ser alteradas: o tamanho da tela, o som ou o tipo de conexão. Clique em <guibutton
->Todas as configurações…</guibutton
-> para visualizar todas as opções disponíveis para o host e para atribuir um <guilabel
->Nome</guilabel
-> à conexão — nome que será exibido na lista de conexões em vez do endereço do host. As configurações estão agrupadas da mesma forma que as definições padrão do protocolo, encontradas nas preferências de <guilabel
->Plugins</guilabel
->: <guilabel
->Tela</guilabel
->, <guilabel
->Recursos locais</guilabel
-> e, para o protocolo <acronym
+>Antes de se conectar a um novo host, o &krdc; solicita suas configurações. Para o <acronym
 >RDP</acronym
->, <guilabel
->Conexão</guilabel
-> (sessão, gateway, proxy e túnel SSH) e <guilabel
->Segurança</guilabel
->. Clique em <guibutton
+>, ele exibe inicialmente apenas as opções que mais frequentemente precisam ser alteradas: o tamanho da tela, o som e a pasta compartilhada. Clique em <guibutton
+>Todas as configurações…</guibutton
+> para visualizar todas as opções disponíveis para o host, incluindo o <guilabel
+>Nome</guilabel
+> que aparece na lista de conexões (em vez do endereço do host). Outros protocolos exibem todas as configurações imediatamente. As opções são agrupadas da mesma forma que as configurações padrão do protocolo, encontradas nas preferências de <guilabel
+>Plugins</guilabel
+>. Consulte <xref linkend="vnc-settings"/>, <xref linkend="rdp-settings"/> e <xref linkend="spice-settings"/>. Clique em <guibutton
 >Conectar</guibutton
-> para estabelecer a conexão com as definições escolhidas. Desmarque a opção <guilabel
+> para estabelecer a conexão com as configurações escolhidas. Desmarque a opção <guilabel
 >Mostrar esta janela novamente para este host</guilabel
-> caso deseje reutilizar essas configurações sem que o sistema solicite confirmação a cada nova conexão. As configurações ficam vinculadas ao endereço da conexão; portanto, ao conectar-se utilizando um nome de host ou endereço IP diferente, é possível que uma configuração distinta seja aplicada.</para>
+> caso deseje reutilizar essas configurações sem que o sistema solicite confirmação a cada nova conexão. As configurações estão vinculadas ao endereço de conexão; portanto, ao conectar-se utilizando um nome de host ou endereço IP diferente, é possível que uma configuração distinta seja aplicada.</para>
 
 <para>
 <screenshot>
 <screeninfo
->Seleção da velocidade de conexão do &krdc;</screeninfo>
+>Configurações do host no &krdc; antes da conexão</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="vnc_host_configuration.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Seleção da velocidade de conexão do &krdc;</phrase>
+>Configurações do host no &krdc; antes da conexão</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>
@@ -439,7 +431,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >Quando o servidor solicitar autenticação, insira sua senha e, se solicitado, seu nome de usuário. A opção <guilabel
 >Lembrar senha</guilabel
-> permite que o &krdc; armazene a senha inserida — por meio do armazenamento de credenciais do sistema, utilizando o QtKeychain — após a conclusão bem-sucedida da autenticação. Se um servidor RDP rejeitar a senha salva, o &krdc; a descarta e solicita a senha novamente.Essa escolha é memorizada para o host em questão. Senhas salvas anteriormente permanecem disponíveis, mesmo que essa opção esteja desmarcada. A configuração global <guilabel
+> permite que o &krdc; armazene a senha inserida — por meio do armazenamento de credenciais do sistema, utilizando o QtKeychain — após a conclusão bem-sucedida da autenticação. Se o servidor rejeitar a senha salva, o &krdc; solicita a senha novamente e descarta a que estava salva. No caso do VNC, ele só descarta a senha salva quando uma senha diferente funciona, já que um servidor VNC pode rejeitar um login por outros motivos. Essa escolha é memorizada para o host em questão. Senhas salvas anteriormente permanecem disponíveis, mesmo que essa opção esteja desmarcada. A configuração global <guilabel
 >Lembrar senhas</guilabel
 > controla tanto a leitura quanto o salvamento de senhas; quando ela está desativada, a janela de autenticação não oferece a opção de memorizar a senha.</para>
 
@@ -467,6 +459,9 @@ as Authors, publish date, the abstract, and Keywords -->
 > para conexões futuras.</para>
 
 <para
+>Um gateway de área de trabalho remota pode exigir que você aceite uma mensagem, como os termos de uso, a cada conexão. Recusá-la cancela a conexão. Outras mensagens provenientes do gateway aparecem como notificações.</para>
+
+<para
 >O ícone da aba indica o status da conexão. Após a autenticação bem-sucedida, você pode visualizar ou controlar a área de trabalho remota.</para>
 
 <para
@@ -488,9 +483,7 @@ as Authors, publish date, the abstract, and Keywords -->
 <para
 >O padrão para todos os hosts é definido nas preferências <guilabel
 >Geral</guilabel
->. Cada host pode substituir essa configuração em suas próprias definições, em <guibutton
->Todas as configurações…</guibutton
->.</para>
+>. Cada host pode substituir isto nas suas próprias configurações.</para>
 </sect1>
 
 <sect1 id="controlling-remote">
@@ -517,11 +510,15 @@ as Authors, publish date, the abstract, and Keywords -->
 </para>
 
 <para
->Da esquerda para a direita, a barra de ferramentas contém os seguintes botões. O menu <guimenu
+>Da esquerda para a direita, a barra de ferramentas contém os seguintes botões. A opção <guimenuitem
+>Somente visualização</guimenuitem
+> encontra-se apenas no menu <guimenu
 >Sessão</guimenu
-> reúne os mesmos controles, além de <guimenuitem
+>, que contém os mesmos controles, além de <guimenuitem
 >Mostrar cursor local</guimenuitem
-> — que exibe um ponteiro de mouse local para ajudar a acompanhar sua posição sobre a área de trabalho remota — e <guimenuitem
+> — que exibe um ponteiro de mouse local para ajudar a acompanhar sua posição sobre a área de trabalho remota (a maioria dos servidores <acronym
+>VNC</acronym
+> também exibe o ponteiro remoto)— e <guimenuitem
 >Configurações do host…</guimenuitem
 > para a conexão atual.</para>
 
@@ -543,21 +540,33 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Escolha o tamanho de exibição da área de trabalho remota. O botão exibe o nível de zoom atual e abre o menu de zoom; os botões em ambos os lados servem para reduzir ou ampliar a visualização. A opção <guimenuitem
->Ajustar à Janela</guimenuitem
-> redimensiona a área de trabalho remota para ocupar a área disponível na janela; o &krdc; memoriza configurações distintas para os modos de janela e tela cheia. As opções <guimenuitem
+>Seleciona o tamanho de exibição da área de trabalho remota. O botão mostra o nível de zoom atual e abre o menu de zoom. A opção <guimenuitem
+>Ajustar à janela</guimenuitem
+> redimensiona a área de trabalho remota para caber na área disponível da janela. As opções <guimenuitem
+>Ajustar à largura</guimenuitem
+> e <guimenuitem
+>Ajustar à altura</guimenuitem
+> aplicam zoom de modo que um dos lados preencha a janela, mantendo o redimensionamento conforme o tamanho da janela; caso necessário, uma barra de rolagem é exibida para o outro lado. O &krdc; memoriza essas definições separadamente para os modos de janela e tela cheia. O controle deslizante, juntamente com as opções <guimenuitem
 >Ampliar</guimenuitem
 >, <guimenuitem
 >Reduzir</guimenuitem
 > e <guimenuitem
 >Tamanho real</guimenuitem
-> exibem a área de trabalho em um tamanho fixo — variando de 25% a 400% —, configuração que o &krdc; armazena individualmente para cada host. O zoom altera apenas o tamanho da imagem exibida e adiciona barras de rolagem, quando necessário. Ele nunca altera a resolução remota: nos casos em que a resolução acompanha a janela — como no protocolo <acronym
+>, permite definir um tamanho fixo (de 25% a 400%), configuração que o &krdc; armazena para cada host. As teclas <keycap
+>Seta para a esquerda</keycap
+>, <keycap
+>Seta para a direita</keycap
+> e a roda do mouse movem o controle deslizante nos mesmos intervalos que as opções <guimenuitem
+>Reduzir</guimenuitem
+> e <guimenuitem
+>Ampliar</guimenuitem
+>. O zoom altera apenas o tamanho da imagem exibida e adiciona barras de rolagem quando necessário. Ele nunca altera a resolução remota: quando esta acompanha o tamanho da janela — como ocorre com o <acronym
 >SPICE</acronym
-> ou ao utilizar a opção <guilabel
->Tamanho real da janela</guilabel
+> ou com a configuração de resolução <guilabel
+>Tamanho atual da janela</guilabel
 > no <acronym
 >RDP</acronym
-> —, ela permanece ajustada à janela. Os atalhos são <keycombo action="simul"
+> —, a resolução permanece sincronizada com a janela. Os atalhos são <keycombo action="simul"
 >&Ctrl;<keycap
 >+</keycap
 ></keycombo
@@ -569,7 +578,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >&Ctrl;<keycap
 >0</keycap
 ></keycombo
->. <keycombo action="simul"
+>. A combinação <keycombo action="simul"
 >&Ctrl;<keycap
 >9</keycap
 ></keycombo
@@ -580,12 +589,12 @@ as Authors, publish date, the abstract, and Keywords -->
 </varlistentry>
 <varlistentry>
 <term
-><guibutton
->Somente ver</guibutton
+><guimenuitem
+>Somente ver</guimenuitem
 ></term>
 <listitem
 ><para
->Visualiza a área de trabalho remota sem enviar comandos de teclado ou mouse. O compartilhamento da área de transferência também é desativado enquanto essa opção estiver habilitada. Clique no botão novamente para retomar o controle da área de trabalho remota.</para
+>Visualiza a área de trabalho remota sem enviar comandos de teclado ou mouse. O compartilhamento da área de transferência também é desativado enquanto essa opção estiver habilitada. Desabilite-a novamente para retomar o controle da área de trabalho remota.</para
 ></listitem>
 </varlistentry>
 <varlistentry>
@@ -657,8 +666,8 @@ as Authors, publish date, the abstract, and Keywords -->
 ></term>
 <listitem
 ><para
->Ativa ou desativa a troca de conteúdo da área de transferência entre o seu computador e a área de trabalho remota. O conteúdo suportado depende do protocolo e do servidor. A troca de conteúdo da área de transferência exige que a opção <guibutton
->Somente visualização</guibutton
+>Ativa ou desativa a troca de conteúdo da área de transferência entre o seu computador e a área de trabalho remota. O conteúdo suportado depende do protocolo e do servidor. A troca de conteúdo da área de transferência exige que a opção <guimenuitem
+>Somente visualização</guimenuitem
 > esteja desativada.</para
 ></listitem>
 </varlistentry>
@@ -685,7 +694,11 @@ as Authors, publish date, the abstract, and Keywords -->
 ><para
 >Exibe a área de trabalho remota em tela cheia. O botão muda para <guibutton
 >Sair da tela cheia</guibutton
->, o que retorna à janela normal. No modo de tela cheia, uma barra de ferramentas flutuante na parte superior da tela contém os mesmos controles. Ela fica oculta quando não está em uso, e a borda da tela brilha quando o ponteiro se aproxima. Para exibir a barra de ferramentas, mantenha o ponteiro na borda por um instante, deslize o dedo a partir da borda (em uma tela sensível ao toque) ou pressione a <link linkend="keyboard-input"
+>, o que retorna à janela normal. No modo de tela cheia, uma barra de ferramentas flutuante na parte superior da tela contém os mesmos controles, e seu botão <guibutton
+>Sessão</guibutton
+> abre o menu <guimenu
+>Sessão</guimenu
+>. Ela fica oculta quando não está em uso, e a borda da tela brilha quando o ponteiro se aproxima. Para exibir a barra de ferramentas, mantenha o ponteiro na borda por um instante, deslize o dedo a partir da borda (em uma tela sensível ao toque) ou pressione a <link linkend="keyboard-input"
 >tecla de host</link
 >. A opção <guimenuitem
 >Manter barra de ferramentas visível</guimenuitem
@@ -792,12 +805,10 @@ as Authors, publish date, the abstract, and Keywords -->
 >Favoritos e histórico de conexões</title>
 
 <para
->Para salvar uma conexão, escolha <menuchoice
-><guimenu
->Favoritos</guimenu
-><guimenuitem
->Adicionar favorito</guimenuitem
-></menuchoice
+>Para salvar uma conexão, clique com o botão direito nela na lista de conexões e marque a opção <guimenuitem
+>Favorito</guimenuitem
+>. Quando a barra de abas estiver visível, você também pode clicar com o botão direito na aba da conexão e selecionar <guimenuitem
+>Adicionar aos favoritos</guimenuitem
 >. Abra-a novamente a partir do menu <guimenu
 >Favoritos</guimenu
 > ou da lista de conexões.</para>
@@ -928,7 +939,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferências do &krdc; - página dos perfis <guilabel
+>Preferências do &krdc; - página <guilabel
 >VNC</guilabel
 ></phrase>
 	  </textobject>
@@ -949,8 +960,12 @@ as Authors, publish date, the abstract, and Keywords -->
 >Na aba <guilabel
 >Exibição</guilabel
 >, a opção <guilabel
->Escalonamento:</guilabel
-> define se a área de trabalho remota será exibida em seu tamanho original ou escalonada para se ajustar à janela. A <guilabel
+>Exibição:</guilabel
+> define se a área de trabalho remota será exibida em seu tamanho original ou redimensionada para caber na janela. A opção <guilabel
+>Redimensionar área de trabalho remota para caber na janela</guilabel
+> mantém a área de trabalho remota ajustada à janela do &krdc; conforme você a redimensiona. Isso altera a área de trabalho para todos que a utilizam e não funciona quando o modo <guimenuitem
+>Somente visualização</guimenuitem
+> está ativado. Se o servidor não permitir essa operação, a imagem será redimensionada para caber na janela, exceto no modo de tela cheia. A <guilabel
 >Profundidade de cor:</guilabel
 > segue, por padrão, a predefinição de qualidade selecionada, mas também pode ser configurada para 24 bits, 16 bits ou 8 bits.</para>
 
@@ -980,7 +995,7 @@ as Authors, publish date, the abstract, and Keywords -->
 >Compressão:</guilabel
 > e <guilabel
 >JPEG</guilabel
-> abaixo são preenchidos automaticamente; eles podem ser ajustados individualmente para criar uma configuração personalizada. As definições por host também incluem uma opção para conectar-se por meio de um túnel SSH. Alterações nas configurações de escala, entrada, compressão e JPEG são aplicadas imediatamente a uma sessão VNC aberta; já as alterações na profundidade de cor e no túnel SSH entram em vigor após a reconexão.</para>
+> abaixo são preenchidos automaticamente; eles podem ser ajustados individualmente para criar uma configuração personalizada. As definições por host também incluem uma opção para conectar-se por meio de um túnel SSH. Alterações nas configurações de escala, redimensionamento, entrada, compressão e JPEG são aplicadas imediatamente a uma sessão VNC aberta; já as alterações na profundidade de cor e no túnel SSH entram em vigor após a reconexão.</para>
 </sect1>
 
 <sect1 id="rdp-settings">
@@ -992,20 +1007,20 @@ as Authors, publish date, the abstract, and Keywords -->
 
 <para
 ><emphasis role="bold"
->Geral</emphasis
+>Exibição e recursos locais</emphasis
 ></para>
 
 <para>
 <screenshot>
 <screeninfo
->Preferências RDP do &krdc; - página Geral</screeninfo>
+>Preferências RDP do &krdc; - página Exibição</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="rdp_preferences_general.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferências do &krdc; - página geral do <guilabel
+>Preferências do &krdc; - página de exibição do <guilabel
 >RDP</guilabel
 ></phrase>
 	  </textobject>
@@ -1074,7 +1089,9 @@ as Authors, publish date, the abstract, and Keywords -->
 >Outra pasta…</guilabel
 > para selecionar qualquer pasta. Nenhuma pasta é compartilhada, a menos que você escolha uma. <guilabel
 >Cartão inteligente compartilhado:</guilabel
-> especifica o nome do cartão inteligente a ser redirecionado para o servidor.</para>
+> especifica o nome do cartão inteligente a ser redirecionado para o servidor. <guilabel
+>Impressoras:</guilabel
+> permite que programas no computador remoto imprimam em todas as impressoras disponíveis neste computador, incluindo aquelas encontradas na rede. Nenhuma impressora é compartilhada, a menos que você ative essa opção.</para>
 
 <para
 ><emphasis role="bold"
@@ -1260,7 +1277,7 @@ as Authors, publish date, the abstract, and Keywords -->
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferências do &krdc; - página dos perfis do <guilabel
+>Preferências do &krdc; - página <guilabel
 >SPICE</guilabel
 ></phrase>
 	  </textobject>
@@ -1324,18 +1341,14 @@ as Authors, publish date, the abstract, and Keywords -->
 <para>
 <screenshot>
 <screeninfo
->Preferências do &krdc; - página <guilabel
->SSH</guilabel
-></screeninfo>
+>Preferências do &krdc; - configurações do túnel SSH</screeninfo>
 	<mediaobject>
 	  <imageobject>
 	    <imagedata fileref="sshtunnel_preferences.png" format="PNG"/>
 	  </imageobject>
 	  <textobject>
 	    <phrase
->Preferências do &krdc; - página <guilabel
->SSH</guilabel
-></phrase>
+>Preferências do &krdc; - configurações do túnel SSH</phrase>
 	  </textobject>
 	</mediaobject>
 </screenshot>

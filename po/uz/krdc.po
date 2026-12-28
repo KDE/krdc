@@ -760,12 +760,10 @@ msgid "Edit &Address"
 msgstr "&Manzilni tahrirlaş"
 
 #: connectionstatuswidget.cpp:776
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit &Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Ed&it Host Settings…"
-msgstr "&Xost sozlamalarini tahrirlaş…"
+msgstr "Xost sozlamalarini &tahrirlaş…"
 
 #: connectionstatuswidget.cpp:778
 #, kde-format
@@ -780,17 +778,13 @@ msgid "Stopped reconnecting automatically"
 msgstr "Avtomatik qayta ulaniş töxtatildi"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show detai&ls"
 msgstr "&Tafsilotlarni körsatiş"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Hide detai&ls"
 msgstr "&Tafsilotlarni yaşiriş"
@@ -1881,11 +1875,10 @@ msgid "Connection tabs"
 msgstr "Ulaniş varaqlari"
 
 #: mainwindow.cpp:1339
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
-msgstr "Seanslar"
+msgstr "Seans"
 
 #: mainwindow.cpp:1395
 #, kde-format
@@ -1961,36 +1954,28 @@ msgid "Connect to the address"
 msgstr "Manzilga ulaniş"
 
 #: rdp/rdpconnection.cpp:310
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
-msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
+msgstr "“%1” şlyuz manzili yaroqsiz."
 
 #: rdp/rdpconnection.cpp:314
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
-msgstr "Uşbu fayl şlyuzni talab qiladi, lekin uning “%1” manzili yaroqsiz."
+msgstr "“%1” proksi manzili yaroqsiz."
 
 #: rdp/rdpconnection.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Invalid Gateway"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Invalid address"
-msgstr "Yaroqsiz şlyuz"
+msgstr "Yaroqsiz manzil"
 
 #: rdp/rdpconnection.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Check the RD Gateway credentials in the host settings."
+#, kde-format
 msgctxt "@info"
 msgid "Correct the address in the host settings."
-msgstr "Xost sozlamalarida RD Gateway hisob maʼlumotlarini tekşiring."
+msgstr "Xost sozlamalarida manzilni töğrilang."
 
 #: rdp/rdpconnection.cpp:352
 #, kde-format
@@ -2525,7 +2510,7 @@ msgstr "Turkça (tr)"
 
 #: rdp/rdpkeyboard.cpp:69
 msgid "Latin American Spanish (es-419)"
-msgstr ""
+msgstr "Lotin Amerikasi ispançasi (es-419)"
 
 #: rdp/rdpkeyboard.cpp:126
 #, kde-format
@@ -2536,7 +2521,7 @@ msgstr "Uşbu kompyuter bilan bir xil"
 #, kde-format
 msgctxt "@item:inlistbox a keyboard layout that is not listed"
 msgid "Other (Send as Text)"
-msgstr ""
+msgstr "Boşqa (matn sifatida yuboriş)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:33
@@ -2549,35 +2534,29 @@ msgstr "Displey"
 #. i18n: ectx: property (text), widget (QLabel, displayLabel)
 #: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:39
 #: vnc/vncpreferences.ui:39
-#, fuzzy, kde-format
-#| msgid "Display"
+#, kde-format
 msgid "Display:"
-msgstr "Displey"
+msgstr "Displey:"
 
 #. i18n: ectx: property (text), widget (QRadioButton, dynamicResolutionRadio)
 #. i18n: ectx: property (text), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: rdp/rdppreferences.ui:64 spice/spicepreferences.ui:64
 #: vnc/vncpreferences.ui:66
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "Resize remote desktop to fit window"
-msgstr "Masofaviy iş stolini oynaga moslab miqyoslaş"
+msgstr "Masofaviy iş stolini oynaga moslab ölçamini özgartiriş"
 
 #. i18n: ectx: property (text), widget (QRadioButton, fixedResolutionRadio)
 #: rdp/rdppreferences.ui:74 spice/spicepreferences.ui:77
-#, fuzzy, kde-format
-#| msgid "Resolution:"
+#, kde-format
 msgid "Fixed resolution"
-msgstr "Ekran ölçami:"
+msgstr "Qatʼiy aniqlik"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:104
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Type or click to send keys to the remote desktop."
+#, kde-format
 msgid "The fixed resolution requested from the remote desktop."
-msgstr "Tugmalarni masofaviy iş stoliga yuboriş uçun yozing yoki bosing."
+msgstr "Masofaviy iş stolidan söraladigan qatʼiy ekran aniqligi."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:111 spice/spicepreferences.ui:114
@@ -2605,10 +2584,9 @@ msgstr "Joriy oyna ölçami"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:131 spice/spicepreferences.ui:134
-#, fuzzy, kde-format
-#| msgid "Current Screen Resolution"
+#, kde-format
 msgid "Current Screen"
-msgstr "Joriy ekran aniqligi"
+msgstr "Joriy ekran"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
@@ -2622,30 +2600,24 @@ msgstr "Maxsus"
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:159 spice/spicepreferences.ui:162
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgid "Width"
-msgstr "&Qalinligi:"
+msgstr "Eni"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:165
 #, kde-format
 msgid "Width in pixels"
-msgstr ""
+msgstr "Piksellarda eni"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:165 spice/spicepreferences.ui:168
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop width. Only editable when Custom Resolution is selected "
-#| "above."
+#, kde-format
 msgid ""
 "This is the width of the remote desktop when Custom resolution is selected."
-msgstr ""
-"Ixtiyoriy iş stoli eni. Faqat yuqorida Ixtiyoriy aniqlik tanlangandagina "
-"tahrirlaş mumkin."
+msgstr "Ixtiyoriy aniqlik tanlanganda masofaviy iş stolining eni."
 
 #. i18n: ectx: property (text), widget (QLabel, customSizeSeparator)
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
@@ -2658,30 +2630,24 @@ msgstr "×"
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:185 spice/spicepreferences.ui:191
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Height"
-msgstr "&Böyi:"
+msgstr "Böyi"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:188 spice/spicepreferences.ui:194
 #, kde-format
 msgid "Height in pixels"
-msgstr ""
+msgstr "Piksellarda böyi"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:191 spice/spicepreferences.ui:197
-#, fuzzy, kde-format
-#| msgid ""
-#| "Custom desktop height. Only editable when Custom Resolution is selected "
-#| "above."
+#, kde-format
 msgid ""
 "This is the height of the remote desktop when Custom resolution is selected."
-msgstr ""
-"Ixtiyoriy iş stoli böyi. Faqat yuqorida Ixtiyoriy aniqlik tanlangandagina "
-"tahrirlaş mumkin."
+msgstr "Ixtiyoriy aniqlik tanlanganda masofaviy iş stolining böyi."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceScaleToWindow)
@@ -2691,22 +2657,21 @@ msgid ""
 "Scale the remote desktop image locally to fit inside the KRDC window instead "
 "of showing scrollbars."
 msgstr ""
+"Aylantiriş tasmalarini körsatiş örniga masofaviy iş stoli tasvirini mahalliy "
+"ravişda KRDC oynasiga moslab miqyoslaş."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:221
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "Scale to fit window"
-msgstr "Masofaviy iş stolini oynaga moslab miqyoslaş"
+msgstr "Oynaga moslab miqyoslaş"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allScreensRadio)
 #: rdp/rdppreferences.ui:225
-#, fuzzy, kde-format
-#| msgid "Use All Screens Resolution"
+#, kde-format
 msgid "Use all screens (multi-monitor)"
-msgstr "Barça ekranlar aniqligidan foydalaniş"
+msgstr "Barça ekranlardan foydalaniş (köp monitorli)"
 
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
 #: rdp/rdppreferences.ui:235
@@ -2860,17 +2825,16 @@ msgstr "&Klaviatura tartibi:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:533
-#, fuzzy, kde-format
-#| msgid ""
-#| "Use this to specify your keyboard layout. This layout setting is used to "
-#| "send the correct keyboard codes to the server."
+#, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
 "send the correct keyboard codes to the server. If your layout is not listed, "
 "choose Other (Send as Text) to send the characters you type instead."
 msgstr ""
 "Klaviatura tartibingizni belgilaş uçun bundan foydalaning. Uşbu tartib "
-"sozlamasi serverga töğri klaviatura kodlarini yuboriş uçun işlatiladi."
+"sozlamasi serverga töğri klaviatura kodlarini yuboriş uçun işlatiladi. Agar "
+"tartibingiz röyxatda bölmasa, terayotgan belgilaringizni yuboriş uçun Boşqa "
+"(matn sifatida yuboriş) bandini tanlang."
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
 #: rdp/rdppreferences.ui:540
@@ -2896,26 +2860,22 @@ msgstr "Umumiy smart-karta:"
 #: rdp/rdppreferences.ui:583
 #, kde-format
 msgid "Printers:"
-msgstr ""
+msgstr "Printerlar:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:590
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The session was disconnected from the remote computer."
+#, kde-format
 msgid "Share with the remote computer"
-msgstr "Seans masofaviy kompyuterdan uzildi."
+msgstr "Masofaviy kompyuter bilan ulaşiş"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:593
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+#, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
 msgstr ""
-"Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
-"%1 tugmasini bosing."
+"Masofaviy kompyuterdagi dasturlar uşbu kompyuterning printerlarida çop etişi "
+"mumkin."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
 #: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
@@ -3244,31 +3204,31 @@ msgstr "Uşbu sertifikatni eslab qoliş"
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
-msgstr ""
+msgstr "Şlyuzdan xabar"
 
 #: rdp/rdpview.cpp:143
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
-msgstr ""
+msgstr "%1 şlyuzi orqali ulaniş uçun uşbu xabarni qabul qilişingiz kerak:"
 
 #: rdp/rdpview.cpp:150
 #, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
-msgstr ""
+msgstr "&Qabul qiliş"
 
 #: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
-msgstr ""
+msgstr "&Rad etiş"
 
 #: rdp/rdpview.cpp:181
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
-msgstr ""
+msgstr "%1 şlyuzidan xabar"
 
 #: rdp/rdpview.cpp:537
 #, kde-format
@@ -3535,32 +3495,26 @@ msgid "Scale the remote desktop to fit the window"
 msgstr "Masofaviy iş stolini oynaga moslab miqyoslaş"
 
 #: sessionactions.cpp:148
-#, fuzzy, kde-format
-#| msgid "Fit to Window"
+#, kde-format
 msgid "Fit to Width"
-msgstr "Oynaga moslaş"
+msgstr "Eniga moslaş"
 
 #: sessionactions.cpp:149
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the width of the window"
-msgstr "Masofaviy iş stolini oynaga moslab miqyoslaş"
+msgstr "Masofaviy iş stolini oyna eniga moslab miqyoslaş"
 
 #: sessionactions.cpp:154
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Fit to Height"
-msgstr "&Böyi:"
+msgstr "Böyiga moslaş"
 
 #: sessionactions.cpp:155
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the height of the window"
-msgstr "Masofaviy iş stolini oynaga moslab miqyoslaş"
+msgstr "Masofaviy iş stolini oyna böyiga moslab miqyoslaş"
 
 #: sessionactions.cpp:161
 #, kde-format
@@ -3622,18 +3576,16 @@ msgid "Fit"
 msgstr "Moslaş"
 
 #: sessionactions.cpp:310
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Width"
-msgstr "&Qalinligi:"
+msgstr "Eniga moslaş"
 
 #: sessionactions.cpp:313
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Height"
-msgstr "&Böyi:"
+msgstr "Böyiga moslaş"
 
 #: sessionactions.cpp:317
 #, kde-format
@@ -3777,63 +3729,56 @@ msgid ""
 "Keep the remote desktop the size of the window. The guest must run spice-"
 "vdagent."
 msgstr ""
+"Masofaviy iş stolini oyna ölçamida saqlaş. Mehmon tizimda spice-vdagent "
+"işlab turgan bölişi kerak."
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: spice/spicepreferences.ui:107
-#, fuzzy, kde-format
-#| msgid ""
-#| "The resolution requested from the remote desktop. The guest must have "
-#| "spice-vdagent running for dynamic resize to work."
+#, kde-format
 msgid ""
 "The fixed resolution requested from the remote desktop. The guest must run "
 "spice-vdagent to change its resolution."
 msgstr ""
-"Masofaviy iş stolidan söralgan aniqlik. Dinamik ölçam özgartiriş işlaşi uçun "
-"mehmon tizimda spice-vdagent işlab turgan bölişi kerak."
+"Masofaviy iş stolidan söraladigan qatʼiy aniqlik. Mehmon tizim öz aniqligini "
+"özgartirişi uçun spice-vdagent işlab turgan bölişi kerak."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:254
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "&Play on this computer"
-msgstr "Uşbu kompyuterda"
+msgstr "Uşbu kompyuterda &ijro etiş"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:257
-#, fuzzy, kde-format
-#| msgid "Play audio from the remote host on this machine."
+#, kde-format
 msgid "Play audio from the remote desktop on this computer."
-msgstr "Masofaviy xostdan audioni uşbu kompyuterda ijro etiş."
+msgstr "Masofaviy iş stolidan audioni uşbu kompyuterda ijro etiş."
 
 #. i18n: ectx: property (text), widget (QLabel, microphoneLabel)
 #: spice/spicepreferences.ui:267
 #, kde-format
 msgid "Microphone:"
-msgstr ""
+msgstr "Mikrofon:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:277
 #, kde-format
 msgid "&Use this computer's microphone"
-msgstr ""
+msgstr "Uşbu kompyuterning mikrofonidan &foydalaniş"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:280
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a shortcut"
-#| msgid ""
-#| "Keys go to the remote desktop. Press %1 to use them on this computer."
+#, kde-format
 msgid "Let the remote desktop record from this computer's microphone."
 msgstr ""
-"Tugmalar masofaviy iş stoliga ketadi. Ularni uşbu kompyuterda işlatiş uçun "
-"%1 ni bosing."
+"Masofaviy iş stoliga uşbu kompyuterning mikrofonidan yozib olişga ruxsat "
+"beriş."
 
 #. i18n: ectx: property (text), widget (QLabel, imageCompressionLabel)
 #: spice/spicepreferences.ui:294
-#, fuzzy, kde-format
-#| msgid "Com&pression:"
+#, kde-format
 msgid "Image &compression:"
-msgstr "&Siqiş:"
+msgstr "Tasvirni &siqiş:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:313
@@ -3844,56 +3789,59 @@ msgid ""
 "least bandwidth; LZ4 and Off need the least processing time, for fast local "
 "networks. The server may not support every method."
 msgstr ""
+"Server tasvirlar uçun afzal körişi kerak bölgan siqiş usuli. Avtomatik "
+"rejimlar fotografik tasvirlar uçun QUIC, qolganlari uçun esa GLZ yoki LZ dan "
+"foydalanadi. GLZ eng kam tarmoq ötkaziş qobiliyatini talab qiladi; tezkor "
+"mahalliy tarmoqlar uçun LZ4 va Öçirilgan eng kam qayta işlaş vaqtini talab "
+"qiladi. Server har bir usulni qöllab-quvvatlamasligi mumkin."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:317
 #, kde-format
 msgid "Server Default"
-msgstr ""
+msgstr "Server standarti"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:322
 #, kde-format
 msgid "Off"
-msgstr ""
+msgstr "Öçirilgan"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:327
-#, fuzzy, kde-format
-#| msgid "Automatic (Match Quality)"
+#, kde-format
 msgid "Automatic (GLZ)"
-msgstr "Avtomatik (sifatga mos)"
+msgstr "Avtomatik (GLZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:332
-#, fuzzy, kde-format
-#| msgid "Automatic (Match Quality)"
+#, kde-format
 msgid "Automatic (LZ)"
-msgstr "Avtomatik (sifatga mos)"
+msgstr "Avtomatik (LZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:337
 #, kde-format
 msgid "QUIC"
-msgstr ""
+msgstr "QUIC"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:342
 #, kde-format
 msgid "GLZ"
-msgstr ""
+msgstr "GLZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:347
 #, kde-format
 msgid "LZ"
-msgstr ""
+msgstr "LZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:352
 #, kde-format
 msgid "LZ4"
-msgstr ""
+msgstr "LZ4"
 
 #: spice/spiceviewfactory.cpp:167
 #, kde-format
@@ -3922,10 +3870,9 @@ msgid "Access to the system requires a password."
 msgstr "Tizimga kiriş uçun parol talab qilinadi."
 
 #: vnc/vncconnection.cpp:233
-#, fuzzy, kde-format
-#| msgid "Authentication failed. Please try again."
+#, kde-format
 msgid "The connection was lost during the login. Please try again."
-msgstr "Autentifikatsiya amalga oşmadi. Qaytadan urinib köring."
+msgstr "Tizimga kiriş vaqtida aloqa uzildi. Iltimos, qaytadan urinib köring."
 
 #: vnc/vncconnection.cpp:288
 #, kde-format
@@ -3966,18 +3913,15 @@ msgstr "VNC serverini VNC parol autentifikatsiyasidan foydalaniş uçun sozlang.
 
 #. i18n: ectx: property (text), widget (QRadioButton, originalSizeRadio)
 #: vnc/vncpreferences.ui:49
-#, fuzzy, kde-format
-#| msgid "Original Size (No Scaling)"
+#, kde-format
 msgid "&Original size (no scaling)"
-msgstr "Asl ölçam (miqyoslaşsiz)"
+msgstr "&Asl ölçam (miqyoslaşsiz)"
 
 #. i18n: ectx: property (text), widget (QRadioButton, scaleToWindowRadio)
 #: vnc/vncpreferences.ui:59
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgid "&Scale to fit window"
-msgstr "Masofaviy iş stolini oynaga moslab miqyoslaş"
+msgstr "Oynaga &moslab miqyoslaş"
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: vnc/vncpreferences.ui:69
@@ -3987,6 +3931,9 @@ msgid ""
 "the server does not allow this, the image is scaled to fit the window, but "
 "not in full screen mode."
 msgstr ""
+"Masofaviy iş stolini undan foydalanuvçi barça uçun oyna ölçamida saqlaş. "
+"Agar server bunga ruxsat bermasa, tasvir oynaga moslab miqyoslanadi, lekin "
+"töliq ekran rejimida emas."
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:101
@@ -4168,17 +4115,16 @@ msgstr ""
 "sifat)."
 
 #: zoomslideraction.cpp:175
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@label:slider"
 msgid "Zoom"
-msgstr "Miqyas"
+msgstr "Miqyos"
 
 #: zoomslideraction.cpp:221
 #, kde-format
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
-msgstr ""
+msgstr "%1 va %2 orasida miqyoslaş uçun suring"
 
 #, fuzzy
 #~| msgid "&Scaling:"

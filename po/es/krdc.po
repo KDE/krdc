@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:10+0000\n"
-"PO-Revision-Date: 2026-12-22 18:27+0100\n"
+"PO-Revision-Date: 2026-12-26 22:42+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -769,12 +769,10 @@ msgid "Edit &Address"
 msgstr "Editar &dirección"
 
 #: connectionstatuswidget.cpp:776
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Edit &Host Settings…"
+#, kde-format
 msgctxt "@action:button"
 msgid "Ed&it Host Settings…"
-msgstr "Editar preferencias de la &máquina…"
+msgstr "Ed&itar preferencias de la máquina…"
 
 #: connectionstatuswidget.cpp:778
 #, kde-format
@@ -789,20 +787,16 @@ msgid "Stopped reconnecting automatically"
 msgstr "Se ha detenido la reconexión automática"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Show details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show detai&ls"
-msgstr "Mo&strar detalles"
+msgstr "Mostrar deta&lles"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "&Hide details"
+#, kde-format
 msgctxt "@action:button"
 msgid "Hide detai&ls"
-msgstr "&Ocultar detalles"
+msgstr "Ocultar deta&lles"
 
 #: connectiontab.cpp:27
 #, kde-format
@@ -1904,11 +1898,10 @@ msgid "Connection tabs"
 msgstr "Pestañas de conexiones"
 
 #: mainwindow.cpp:1339
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
-msgstr "Sesiones"
+msgstr "Sesión"
 
 #: mainwindow.cpp:1395
 #, kde-format
@@ -1984,42 +1977,28 @@ msgid "Connect to the address"
 msgstr "Conectar a la dirección"
 
 #: rdp/rdpconnection.cpp:310
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
-msgstr ""
-"Este archivo requiere una puerta de enlace, pero su dirección «%1» no es "
-"válida."
+msgstr "La dirección de la puerta de enlace «%1» no es válida."
 
 #: rdp/rdpconnection.cpp:314
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is a server address"
-#| msgid "This file requires a gateway, but its address “%1” is not valid."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
-msgstr ""
-"Este archivo requiere una puerta de enlace, pero su dirección «%1» no es "
-"válida."
+msgstr "La dirección del proxy «%1» no es válida."
 
 #: rdp/rdpconnection.cpp:329
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Invalid Gateway"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Invalid address"
-msgstr "Puerta de enlace no válida"
+msgstr "Dirección no válida"
 
 #: rdp/rdpconnection.cpp:330
-#, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid "Check the RD Gateway credentials in the host settings."
+#, kde-format
 msgctxt "@info"
 msgid "Correct the address in the host settings."
-msgstr ""
-"Compruebe las credenciales de la puerta de enlace RD en los ajustes de la "
-"máquina."
+msgstr "Corrija la dirección en los ajustes de la máquina."
 
 #: rdp/rdpconnection.cpp:352
 #, kde-format
@@ -2927,26 +2906,22 @@ msgstr "Tarjeta inteligente compartida:"
 #: rdp/rdppreferences.ui:583
 #, kde-format
 msgid "Printers:"
-msgstr ""
+msgstr "Impresoras:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:590
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The session was disconnected from the remote computer."
+#, kde-format
 msgid "Share with the remote computer"
-msgstr "La sesión se ha desconectado del equipo remoto."
+msgstr "Compartir con el equipo remoto"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:593
-#, fuzzy, kde-format
-#| msgctxt "@info %1 is the name of a key, such as Right Ctrl"
-#| msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
+#, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
 msgstr ""
-"Las pulsaciones de teclas se envían al escritorio remoto. Toque %1 para "
-"usarlas en este equipo."
+"Los programas del equipo remoto pueden imprimir en las impresoras de este "
+"equipo."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
 #: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
@@ -3280,31 +3255,32 @@ msgstr "Recordar este certificado"
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
-msgstr ""
+msgstr "Mensaje de la puerta de enlace"
 
 #: rdp/rdpview.cpp:143
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
 msgstr ""
+"Debe aceptar este mensaje para conectarse a través de la puerta de enlace %1:"
 
 #: rdp/rdpview.cpp:150
 #, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
-msgstr ""
+msgstr "&Aceptar"
 
 #: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
-msgstr ""
+msgstr "&Rechazar"
 
 #: rdp/rdpview.cpp:181
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
-msgstr ""
+msgstr "Mensaje de la puerta de enlace %1"
 
 #: rdp/rdpview.cpp:537
 #, kde-format
@@ -3572,32 +3548,28 @@ msgid "Scale the remote desktop to fit the window"
 msgstr "Escalar el escritorio remoto para que se ajuste a la ventana"
 
 #: sessionactions.cpp:148
-#, fuzzy, kde-format
-#| msgid "Fit to Window"
+#, kde-format
 msgid "Fit to Width"
-msgstr "Ajustar a la ventana"
+msgstr "Ajustar a la anchura"
 
 #: sessionactions.cpp:149
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the width of the window"
-msgstr "Escalar el escritorio remoto para que se ajuste a la ventana"
+msgstr ""
+"Ampliar el escritorio remoto para que se ajuste a la anchura de la ventana"
 
 #: sessionactions.cpp:154
-#, fuzzy, kde-format
-#| msgid "Height"
+#, kde-format
 msgid "Fit to Height"
-msgstr "Altura"
+msgstr "Ajustar a la altura"
 
 #: sessionactions.cpp:155
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the height of the window"
-msgstr "Escalar el escritorio remoto para que se ajuste a la ventana"
+msgstr ""
+"Ampliar el escritorio remoto para que se ajuste a la altura de la ventana"
 
 #: sessionactions.cpp:161
 #, kde-format
@@ -3659,18 +3631,16 @@ msgid "Fit"
 msgstr "Ajustar"
 
 #: sessionactions.cpp:310
-#, fuzzy, kde-format
-#| msgid "Width"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Width"
-msgstr "Anchura"
+msgstr "Ajustar a la anchura"
 
 #: sessionactions.cpp:313
-#, fuzzy, kde-format
-#| msgid "Height"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Height"
-msgstr "Altura"
+msgstr "Ajustar a la altura"
 
 #: sessionactions.cpp:317
 #, kde-format
@@ -3955,10 +3925,10 @@ msgid "Access to the system requires a password."
 msgstr "El acceso al sistema necesita una contraseña."
 
 #: vnc/vncconnection.cpp:233
-#, fuzzy, kde-format
-#| msgid "Authentication failed. Please try again."
+#, kde-format
 msgid "The connection was lost during the login. Please try again."
-msgstr "Fallo de autenticación. Vuelva a intentarlo."
+msgstr ""
+"Se ha perdido la conexión durante el inicio de sesión. Vuelva a intentarlo."
 
 #: vnc/vncconnection.cpp:288
 #, kde-format
@@ -4019,6 +3989,9 @@ msgid ""
 "the server does not allow this, the image is scaled to fit the window, but "
 "not in full screen mode."
 msgstr ""
+"Mantener el tamaño de ventana del escritorio remoto para todos los que lo "
+"usan. Si el servidor no lo permite, la imagen se escala para adaptarse a la "
+"ventana, pero no en modo de pantalla completa."
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:101
@@ -4201,8 +4174,7 @@ msgstr ""
 "calidad más baja, 9 = calidad más alta)."
 
 #: zoomslideraction.cpp:175
-#, fuzzy, kde-format
-#| msgid "Zoom"
+#, kde-format
 msgctxt "@label:slider"
 msgid "Zoom"
 msgstr "Ampliación"
@@ -4211,7 +4183,4 @@ msgstr "Ampliación"
 #, kde-format
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
-msgstr ""
-
-#~ msgid "Scaling:"
-#~ msgstr "Escalado:"
+msgstr "Arrastre para ampliar entre %1 y %2"

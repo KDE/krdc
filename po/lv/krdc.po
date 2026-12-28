@@ -5,21 +5,22 @@
 # Viesturs Zarins <viesturs.zarins@mii.lu.lv>, 2008, 2010.
 # Viesturs Zariņš <viesturs.zarins@mii.lu.lv>, 2009.
 # SPDX-FileCopyrightText: 2024, 2025 Toms Trasuns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-26 01:10+0000\n"
-"PO-Revision-Date: 2025-11-11 18:45+0200\n"
-"Last-Translator: Toms Trasuns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 25.08.2\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -50,10 +51,9 @@ msgstr "Atcerēties savienojuma vēsturi"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_WalletSupport)
 #: config/general.ui:31
-#, fuzzy, kde-format
-#| msgid "Remember passwords (KWallet)"
+#, kde-format
 msgid "Remember passwords"
-msgstr "Atcerēties paroles („KWallet“)"
+msgstr "Atcerēties paroles"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:38
@@ -62,12 +62,15 @@ msgid ""
 "When a connection is lost or the remote computer restarts, keep trying to "
 "connect again until it is back. Each host can override this in its settings."
 msgstr ""
+"Ja savienojums tiek zaudēts vai attālais dators tiek pārstartēts, turpināt "
+"mēģināt savienoties, līdz tas atkal ir pieejams. Katram resursdatoram to var "
+"pārdefinēt tā iestatījumos."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AutoReconnect)
 #: config/general.ui:41
 #, kde-format
 msgid "Reconnect automatically when a connection is lost"
-msgstr ""
+msgstr "Automātiski savienoties no jauna, ja savienojums tiek zaudēts"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SystemTrayIcon)
 #: config/general.ui:48
@@ -151,10 +154,9 @@ msgstr "vnc"
 
 #. i18n: ectx: property (title), widget (QGroupBox, keyboardGroupBox)
 #: config/general.ui:157
-#, fuzzy, kde-format
-#| msgid "&Keyboard layout:"
+#, kde-format
 msgid "Keyboard"
-msgstr "&Tastatūras izkārtojums:"
+msgstr "Tastatūra"
 
 #. i18n: ectx: property (text), widget (QLabel, keyboardLabel)
 #: config/general.ui:163
@@ -163,13 +165,14 @@ msgid ""
 "While the remote desktop has focus, every key goes to it, including "
 "shortcuts such as Alt+Tab."
 msgstr ""
+"Kamēr attālā darbvirsma ir fokusā, visi taustiņi tiek sūtīti uz to, "
+"ieskaitot saīsnes, piemēram, Alt+Tab."
 
 #. i18n: ectx: property (text), widget (QLabel, hostKeyLabel)
 #: config/general.ui:173
-#, fuzzy, kde-format
-#| msgid "Hosts"
+#, kde-format
 msgid "Host key:"
-msgstr "Datori"
+msgstr "Resursdatora taustiņš:"
 
 #. i18n: ectx: property (toolTip), widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:183
@@ -178,33 +181,30 @@ msgid ""
 "Tap this key to switch the keyboard between the remote desktop and this "
 "computer. Combined with other keys it works as normal."
 msgstr ""
+"Piespiediet šo taustiņu, lai pārslēgtu tastatūru starp attālo darbvirsmu un "
+"šo datoru. Kombinācijā ar citiem taustiņiem tas darbojas kā parasti."
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:187 core/remoteview.cpp:44
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgid "Right Ctrl"
-msgstr "Pa labi"
+msgstr "Labais Ctrl"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:192 core/remoteview.cpp:45
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgid "Right Alt"
-msgstr "Pa labi"
+msgstr "Labais Alt"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:197 core/remoteview.cpp:46
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgid "Right Meta"
-msgstr "Pa labi"
+msgstr "Labais Meta"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_HostKey)
 #: config/general.ui:202
-#, fuzzy, kde-format
-#| msgctxt "Where each displayed link comes from"
-#| msgid "None"
+#, kde-format
 msgctxt "@item:inlistbox no host key"
 msgid "None"
 msgstr "Nav"
@@ -264,27 +264,25 @@ msgid "Right"
 msgstr "Pa labi"
 
 #: config/hostpreferenceslist.cpp:26
-#, fuzzy, kde-format
-#| msgid "Configure…"
+#, kde-format
 msgid "&Configure…"
-msgstr "Konfigurēt…"
+msgstr "&Konfigurēt…"
 
 #: config/hostpreferenceslist.cpp:32
-#, fuzzy, kde-format
-#| msgid "Remove"
+#, kde-format
 msgid "&Remove"
-msgstr "Noņemt"
+msgstr "&Noņemt"
 
 #: config/preferencesdialog.cpp:24
 #, kde-format
 msgctxt "General Config"
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: config/preferencesdialog.cpp:24
 #, kde-format
 msgid "General Configuration"
-msgstr "Pamata konfigurācija"
+msgstr "Vispārīgā konfigurācija"
 
 #: config/preferencesdialog.cpp:28
 #, kde-format
@@ -340,8 +338,8 @@ msgstr[2] "Pirms %1 dienām"
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
 msgstr[0] "Vairāk nekā pirms %1 mēneša"
-msgstr[1] "Vairāk nekā pirms %1 mēnešiem"
-msgstr[2] "Vairāk nekā pirms %1 mēnešiem"
+msgstr[1] "Pirms %1 mēnešiem"
+msgstr[2] "Pirms %1 mēnešiem"
 
 #: connectiondelegate.cpp:48
 #, kde-format
@@ -352,45 +350,40 @@ msgstr[1] "Pirms %1 gadiem"
 msgstr[2] "Pirms %1 gadiem"
 
 #: connectionlistview.cpp:37
-#, fuzzy, kde-format
-#| msgid "Remote desktop:"
+#, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
-msgstr "Attālinātā darbvirsma:"
+msgstr "Attālās darbvirsmas"
 
 #: connectionlistview.cpp:143
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
-msgstr "Savienoties"
+msgstr "Savie&noties"
 
 #: connectionlistview.cpp:144
-#, fuzzy, kde-format
-#| msgid "Rename"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
-msgstr "Pārdēvēt"
+msgstr "&Pārdēvēt…"
 
 #: connectionlistview.cpp:146 mainwindow.cpp:1230
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
-msgstr "Iestatījumi"
+msgstr "&Resursdatora iestatījumi…"
 
 #: connectionlistview.cpp:149
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Favorite"
-msgstr ""
+msgstr "&Izlase"
 
 #: connectionlistview.cpp:153
-#, fuzzy, kde-format
-#| msgid "Delete"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
-msgstr "Dzēst"
+msgstr "&Dzēst"
 
 #: connectionlistview.cpp:169
 #, kde-format
@@ -416,19 +409,19 @@ msgstr "Dzēst „%1“"
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
-msgstr ""
+msgstr "Kārtot &pēc"
 
 #: connectionlistview.cpp:203
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
-msgstr ""
+msgstr "&Dilstoši"
 
 #: connectionlistview.cpp:209
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
-msgstr ""
+msgstr "&Kolonnas"
 
 #: connectionopener.cpp:41
 #, kde-format
@@ -436,6 +429,8 @@ msgid ""
 "Unable to load connection data from “%1”.\n"
 "The file may be damaged, or it is in a format KRDC does not support."
 msgstr ""
+"Nevar ielādēt savienojuma datus no „%1“.\n"
+"Datne var būt bojāta, vai arī tās formātu KRDC neatbalsta."
 
 #: connectionopener.cpp:42
 #, kde-format
@@ -449,6 +444,10 @@ msgid ""
 "\n"
 "Use the form [username@]host[:port], for example: user@192.168.1.10:5900"
 msgstr ""
+"„%1“ nav derīga adrese.\n"
+"\n"
+"Izmantojiet formu [lietotājvārds@]resursdators[:ports], piemēram: "
+"user@192.168.1.10:5900"
 
 #: connectionopener.cpp:50
 #, kde-format
@@ -461,6 +460,8 @@ msgid ""
 "No installed plugin can handle the “%1” protocol.\n"
 "Supported protocols: %2"
 msgstr ""
+"Neviens instalēts spraudnis nevar apstrādāt protokolu „%1“.\n"
+"Atbalstītie protokoli: %2"
 
 #: connectionopener.cpp:64 hostsettingseditor.cpp:43 hostsettingseditor.cpp:105
 #, kde-format
@@ -471,31 +472,31 @@ msgstr "Nelietojams URL"
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Not started"
-msgstr ""
+msgstr "Nav sākts"
 
 #: connectionstatuswidget.cpp:69
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Done"
-msgstr ""
+msgstr "Pabeigts"
 
 #: connectionstatuswidget.cpp:72
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Failed"
-msgstr ""
+msgstr "Neizdevās"
 
 #: connectionstatuswidget.cpp:75
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "Information"
-msgstr ""
+msgstr "Informācija"
 
 #: connectionstatuswidget.cpp:225
 #, kde-format
 msgctxt "@option:check"
 msgid "Reconnect a&utomatically"
-msgstr ""
+msgstr "Savienoties no jauna a&utomātiski"
 
 #: connectionstatuswidget.cpp:227
 #, kde-format
@@ -504,30 +505,30 @@ msgid ""
 "Keep trying to connect again whenever the connection to this host is lost, "
 "with longer waits between attempts. Saved in the settings of this host."
 msgstr ""
+"Turpināt mēģināt savienoties no jauna ikreiz, kad savienojums ar šo "
+"resursdatoru tiek zaudēts, ar arvien garākām pauzēm starp mēģinājumiem. Tiek "
+"saglabāts šī resursdatora iestatījumos."
 
 #: connectionstatuswidget.cpp:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy &diagnostic information"
-msgstr ""
+msgstr "Kopēt &diagnostikas informāciju"
 
 #: connectionstatuswidget.cpp:277
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Copied to Clipboard"
-msgstr "Nokopēt ekrānattēlu uz starpliktuvi"
+msgstr "Nokopēts starpliktuvē"
 
 #: connectionstatuswidget.cpp:283
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connecting to %1"
 msgstr "Savienojas ar „%1“"
 
 #: connectionstatuswidget.cpp:284
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to %1"
 msgstr "Savienojas ar „%1“"
@@ -536,233 +537,211 @@ msgstr "Savienojas ar „%1“"
 #, kde-format
 msgctxt "@action:button"
 msgid "&Cancel"
-msgstr ""
+msgstr "&Atcelt"
 
 #: connectionstatuswidget.cpp:356
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically in %1 s"
-msgstr "Savienojas ar „%1“"
+msgstr "Automātiski savienosies no jauna pēc %1 s"
 
 #: connectionstatuswidget.cpp:382
-#, fuzzy, kde-format
-#| msgid "Reconnecting."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Reconnecting automatically"
-msgstr "Savienojas no jauna."
+msgstr "Automātiski savienojas no jauna"
 
 #: connectionstatuswidget.cpp:390
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Automatic reconnection attempt %1"
-msgstr "Sagatavo savienojumu ar „%1“"
+msgstr "Automātiskās atkārtotās savienošanās mēģinājums %1"
 
 #: connectionstatuswidget.cpp:391
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Reconnecting to %1"
-msgstr "Savienojas ar „%1“"
+msgstr "Atkārtoti savienojas ar „%1“"
 
 #: connectionstatuswidget.cpp:402
 #, kde-format
 msgctxt "@info"
 msgid "Reconnecting in %1 second…"
 msgid_plural "Reconnecting in %1 seconds…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Savienosies no jauna pēc %1 sekundes…"
+msgstr[1] "Savienosies no jauna pēc %1 sekundēm…"
+msgstr[2] "Savienosies no jauna pēc %1 sekundēm…"
 
 #: connectionstatuswidget.cpp:404
 #, kde-format
 msgctxt "@info"
 msgid "%1 attempt failed so far."
 msgid_plural "%1 attempts failed so far."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Līdz šim neizdevās %1 mēģinājums."
+msgstr[1] "Līdz šim neizdevās %1 mēģinājumi."
+msgstr[2] "Līdz šim neizdevās %1 mēģinājumu."
 
 #: connectionstatuswidget.cpp:434
 #, kde-format
 msgctxt "@info:status connection step"
 msgid "In progress"
-msgstr ""
+msgstr "Notiek"
 
 #: connectionstatuswidget.cpp:510
 #, kde-format
 msgctxt "@info connection step"
 msgid "Looking up the server address"
-msgstr ""
+msgstr "Uzmeklē servera adresi"
 
 #: connectionstatuswidget.cpp:512
-#, fuzzy, kde-format
-#| msgid "Connect via SSH tunnel"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Opening the SSH tunnel"
-msgstr "Savienoties caur SSH tuneli"
+msgstr "Atver SSH tuneli"
 
 #: connectionstatuswidget.cpp:514
 #, kde-format
 msgctxt "@info connection step"
 msgid "Opening a network connection"
-msgstr ""
+msgstr "Atver tīkla savienojumu"
 
 #: connectionstatuswidget.cpp:516
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Securing the connection"
-msgstr "Sagatavo savienojumu ar „%1“"
+msgstr "Aizsargā savienojumu"
 
 #: connectionstatuswidget.cpp:518
 #, kde-format
 msgctxt "@info connection step"
 msgid "Logging in"
-msgstr ""
+msgstr "Pierakstās"
 
 #: connectionstatuswidget.cpp:520
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Starting the remote session"
-msgstr "Novērst attālas sesijas bloķēšanu"
+msgstr "Sāk attālo sesiju"
 
 #: connectionstatuswidget.cpp:522
-#, fuzzy, kde-format
-#| msgid "Reconnecting."
+#, kde-format
 msgctxt "@info connection step"
 msgid "Reconnecting"
-msgstr "Savienojas no jauna."
+msgstr "Savienojas no jauna"
 
 #: connectionstatuswidget.cpp:532
 #, kde-format
 msgctxt "@info connection step"
 msgid "Server address resolved"
-msgstr ""
+msgstr "Servera adrese atrasta"
 
 #: connectionstatuswidget.cpp:534
-#, fuzzy, kde-format
-#| msgid "SSH tunnel options"
+#, kde-format
 msgctxt "@info connection step"
 msgid "SSH tunnel established"
-msgstr "SSH tuneļa opcijas"
+msgstr "SSH tunelis izveidots"
 
 #: connectionstatuswidget.cpp:536
 #, kde-format
 msgctxt "@info connection step"
 msgid "Network connection established"
-msgstr ""
+msgstr "Tīkla savienojums izveidots"
 
 #: connectionstatuswidget.cpp:538
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Connection secured"
-msgstr "Savienojums ir noraidīts"
+msgstr "Savienojums aizsargāts"
 
 #: connectionstatuswidget.cpp:541
 #, kde-format
 msgctxt "@info connection step"
 msgid "Access granted"
-msgstr ""
+msgstr "Piekļuve atļauta"
 
 #: connectionstatuswidget.cpp:543
-#, fuzzy, kde-format
-#| msgid "KDE Remote Desktop Client started"
+#, kde-format
 msgctxt "@info connection step"
 msgid "Remote session started"
-msgstr "KDE attālās darbvirsmas klients ir palaists"
+msgstr "Attālā sesija sākta"
 
 #: connectionstatuswidget.cpp:553
-#, fuzzy, kde-format
-#| msgid "Connected to %1"
+#, kde-format
 msgctxt "@info"
 msgid "Resolved to %1."
-msgstr "Savienots ar „%1“"
+msgstr "Adrese atrisināta uz %1."
 
 #: connectionstatuswidget.cpp:565
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Local address lookup failed: %1"
-msgstr ""
+msgstr "Lokālās adreses uzmeklēšana neizdevās: %1"
 
 #: connectionstatuswidget.cpp:573
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "%1 resolved to %2"
-msgstr ""
+msgstr "%1 atrisināts uz %2"
 
 #: connectionstatuswidget.cpp:609
-#, fuzzy, kde-format
-#| msgid "Connect to a NX Remote Desktop"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connecting to the remote desktop service"
-msgstr "Pieslēgties NX attālinātai darbvirsmai"
+msgstr "Savienojas ar attālās darbvirsmas pakalpojumu"
 
 #: connectionstatuswidget.cpp:616
-#, fuzzy, kde-format
-#| msgid "Authenticating at %1"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Authenticating"
-msgstr "Autentificējas „%1“"
+msgstr "Autentificējas"
 
 #: connectionstatuswidget.cpp:620
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Preparing the session"
-msgstr "Novērst attālas sesijas bloķēšanu"
+msgstr "Sagatavo sesiju"
 
 #: connectionstatuswidget.cpp:624
-#, fuzzy, kde-format
-#| msgid "Connected."
+#, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Connected"
-msgstr "Savienojies."
+msgstr "Savienots"
 
 #: connectionstatuswidget.cpp:661
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Failed while: %1"
-msgstr ""
+msgstr "Neizdevās, kamēr: %1"
 
 #: connectionstatuswidget.cpp:743
 #, kde-format
 msgctxt "@title"
 msgid "Session with %1 ended"
-msgstr ""
+msgstr "Sesija ar „%1“ beigusies"
 
 #: connectionstatuswidget.cpp:745
-#, fuzzy, kde-format
-#| msgid "Connecting to %1"
+#, kde-format
 msgctxt "@title"
 msgid "Connection to %1 lost"
-msgstr "Savienojas ar „%1“"
+msgstr "Savienojums ar „%1“ zaudēts"
 
 #: connectionstatuswidget.cpp:747
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Could not Connect"
+#, kde-format
 msgctxt "@title"
 msgid "Could not connect to %1"
-msgstr "Nevar savienoties"
+msgstr "Nevarēja savienoties ar „%1“"
 
 #: connectionstatuswidget.cpp:762
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@action:button"
 msgid "Reconnect &Now"
-msgstr "Savienojies no jauna."
+msgstr "Savienoties no jauna &tagad"
 
 #: connectionstatuswidget.cpp:764
-#, fuzzy, kde-format
-#| msgid "Reconnecting."
+#, kde-format
 msgctxt "@action:button"
 msgid "St&op Reconnecting"
-msgstr "Savienojas no jauna."
+msgstr "Pārtraukt savien&ošanos no jauna"
 
 #: connectionstatuswidget.cpp:765
 #, kde-format
@@ -771,146 +750,135 @@ msgid ""
 "Stop trying to reconnect after this error. The host keeps reconnecting "
 "automatically next time."
 msgstr ""
+"Pārtraukt mēģināt savienoties no jauna pēc šīs kļūdas. Nākamreiz "
+"resursdators atkal automātiski savienosies no jauna."
 
 #: connectionstatuswidget.cpp:767
-#, fuzzy, kde-format
-#| msgid "Reconnected."
+#, kde-format
 msgctxt "@action:button"
 msgid "&Reconnect"
-msgstr "Savienojies no jauna."
+msgstr "Savienoties no &jauna"
 
 #: connectionstatuswidget.cpp:767
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@action:button"
 msgid "&Connect Again"
-msgstr "Savienojums"
+msgstr "Savienoties vēl&reiz"
 
 #: connectionstatuswidget.cpp:773
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action:button"
 msgid "Edit &Address"
-msgstr "Iet uz adresi"
+msgstr "Rediģēt &adresi"
 
 #: connectionstatuswidget.cpp:776
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgctxt "@action:button"
 msgid "Ed&it Host Settings…"
-msgstr "Iestatījumi"
+msgstr "Rediģēt resursdatora &iestatījumus…"
 
 #: connectionstatuswidget.cpp:778
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:button"
 msgid "Close &Tab"
-msgstr "Aizvērt cilni"
+msgstr "Aizvērt &cilni"
 
 #: connectionstatuswidget.cpp:789
 #, kde-format
 msgctxt "@info diagnostic timeline"
 msgid "Stopped reconnecting automatically"
-msgstr ""
+msgstr "Automātiskā savienošanās no jauna apturēta"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgid "Show tabs"
+#, kde-format
 msgctxt "@action:button"
 msgid "Show detai&ls"
-msgstr "Rādīt cilnes"
+msgstr "Rādīt &sīkāku informāciju"
 
 #: connectionstatuswidget.cpp:825
-#, fuzzy, kde-format
-#| msgid "Show tabs"
+#, kde-format
 msgctxt "@action:button"
 msgid "Hide detai&ls"
-msgstr "Rādīt cilnes"
+msgstr "Slēpt &sīkāku informāciju"
 
 #: connectiontab.cpp:27
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer may have shut down or restarted."
-msgstr ""
+msgstr "Attālais dators, iespējams, ir izslēgts vai pārstartēts."
 
 #: connectiontab.cpp:31
 #, kde-format
 msgctxt "@title connection error"
 msgid "Closed before the session started"
-msgstr ""
+msgstr "Aizvērts pirms sesijas sākuma"
 
 #: core/connectionerror.cpp:15
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Setting up the SSH tunnel"
-msgstr ""
+msgstr "Iestata SSH tuneli"
 
 #: core/connectionerror.cpp:17
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Looking up the host name"
-msgstr ""
+msgstr "Uzmeklē resursdatora nosaukumu"
 
 #: core/connectionerror.cpp:19
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Connecting to the server"
-msgstr "Zaudēts savienojums ar serveri."
+msgstr "Savienojas ar serveri"
 
 #: core/connectionerror.cpp:21
-#, fuzzy, kde-format
-#| msgid "Preparing connection to %1"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Securing the connection"
-msgstr "Sagatavo savienojumu ar „%1“"
+msgstr "Aizsargā savienojumu"
 
 #: core/connectionerror.cpp:23
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Logging in"
-msgstr ""
+msgstr "Pierakstās"
 
 #: core/connectionerror.cpp:25
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Starting the remote session"
-msgstr "Novērst attālas sesijas bloķēšanu"
+msgstr "Sāk attālo sesiju"
 
 #: core/connectionerror.cpp:27
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@info connection stage"
 msgid "Connection interrupted"
-msgstr "Savienojums ir noraidīts"
+msgstr "Savienojums pārtraukts"
 
 #: core/connectionerror.cpp:29
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Session ended remotely"
-msgstr ""
+msgstr "Sesiju beidza attālā puse"
 
 #: core/connectionerror.cpp:33
 #, kde-format
 msgctxt "@info connection stage"
 msgid "Unknown"
-msgstr ""
+msgstr "Nezināms"
 
 #: core/connectionerror.cpp:45
-#, fuzzy, kde-format
-#| msgid "SSH Tunnel failure"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH tunnel failed"
-msgstr "SSH tuneļa kļūme"
+msgstr "SSH tunelis neizdevās"
 
 #: core/connectionerror.cpp:47
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH tunnel user name and port in the host settings."
 msgstr ""
+"Pārbaudiet SSH tuneļa lietotājvārdu un portu resursdatora iestatījumos."
 
 #: core/connectionerror.cpp:48
 #, kde-format
@@ -919,6 +887,8 @@ msgid ""
 "Log in with an SSH client in a terminal to confirm that the server is "
 "reachable and your credentials work."
 msgstr ""
+"Pierakstieties ar SSH klientu terminālī, lai pārliecinātos, ka serveris ir "
+"sasniedzams un jūsu akreditācijas dati darbojas."
 
 #: core/connectionerror.cpp:49
 #, kde-format
@@ -926,45 +896,44 @@ msgctxt "@info"
 msgid ""
 "If you use key authentication, add the key to your SSH agent with ssh-add."
 msgstr ""
+"Ja izmantojat autentificēšanu ar atslēgu, pievienojiet atslēgu savam SSH "
+"aģentam ar ssh-add."
 
 #: core/connectionerror.cpp:50
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server allows port forwarding."
-msgstr ""
+msgstr "Pārliecinieties, ka SSH serveris atļauj portu pārsūtīšanu."
 
 #: core/connectionerror.cpp:54
-#, fuzzy, kde-format
-#| msgid "Server not found."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not found"
-msgstr "Serveris nav atrasts."
+msgstr "Serveris nav atrasts"
 
 #: core/connectionerror.cpp:56
 #, kde-format
 msgctxt "@info"
 msgid "Check the spelling of the address."
-msgstr ""
+msgstr "Pārbaudiet, vai adrese uzrakstīta pareizi."
 
 #: core/connectionerror.cpp:57
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN the computer is on."
-msgstr ""
+msgstr "Pievienojieties tīklam vai VPN, kurā atrodas dators."
 
 #: core/connectionerror.cpp:58
 #, kde-format
 msgctxt "@info"
 msgid "Try the IP address of the computer instead of its name."
-msgstr ""
+msgstr "Nosaukuma vietā mēģiniet datora IP adresi."
 
 #: core/connectionerror.cpp:65
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Server not Found"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not reachable"
-msgstr "Serveris nav atrasts."
+msgstr "Serveris nav sasniedzams"
 
 #: core/connectionerror.cpp:67 core/connectionerror.cpp:153
 #, kde-format
@@ -973,12 +942,15 @@ msgid ""
 "Make sure the remote computer is turned on, awake and connected to the "
 "network."
 msgstr ""
+"Pārliecinieties, ka attālais dators ir ieslēgts, nav miega režīmā un ir "
+"pievienots tīklam."
 
 #: core/connectionerror.cpp:68 core/connectionerror.cpp:143
 #, kde-format
 msgctxt "@info"
 msgid "Check that remote desktop sharing is enabled on the remote computer."
 msgstr ""
+"Pārbaudiet, vai attālajā datorā ir ieslēgta attālās darbvirsmas koplietošana."
 
 #: core/connectionerror.cpp:69 core/connectionerror.cpp:144
 #, kde-format
@@ -987,20 +959,20 @@ msgid ""
 "Check the port in the address. The defaults are 3389 for RDP and 5900 for "
 "VNC and SPICE."
 msgstr ""
+"Pārbaudiet portu adresē. Noklusējuma porti ir 3389 RDP un 5900 VNC un SPICE "
+"protokolam."
 
 #: core/connectionerror.cpp:70 core/connectionerror.cpp:154
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks the connection."
-msgstr ""
+msgstr "Pārbaudiet, vai savienojumu nebloķē ugunsmūris."
 
 #: core/connectionerror.cpp:76
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Secure connection failed"
-msgstr "Savienojums neizdevās"
+msgstr "Drošais savienojums neizdevās"
 
 #: core/connectionerror.cpp:78
 #, kde-format
@@ -1008,6 +980,8 @@ msgctxt "@info"
 msgid ""
 "Review the security settings for this host, or reset them to their defaults."
 msgstr ""
+"Pārskatiet šī resursdatora drošības iestatījumus vai atiestatiet tos uz "
+"noklusējuma vērtībām."
 
 #: core/connectionerror.cpp:79
 #, kde-format
@@ -1016,25 +990,29 @@ msgid ""
 "If the server certificate changed unexpectedly, confirm the change with the "
 "server administrator before accepting it."
 msgstr ""
+"Ja servera sertifikāts negaidīti mainījies, pirms tā pieņemšanas "
+"apstipriniet izmaiņu pie servera administratora."
 
 #: core/connectionerror.cpp:83
-#, fuzzy, kde-format
-#| msgid "VNC authentication failed."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Authentication failed"
-msgstr "Neveiksmīga VNC autentificēšanās."
+msgstr "Autentificēšanās neizdevās"
 
 #: core/connectionerror.cpp:85
 #, kde-format
 msgctxt "@info"
 msgid "Check the user name, password and domain, and that Caps Lock is off."
 msgstr ""
+"Pārbaudiet lietotājvārdu, paroli un domēnu, kā arī to, vai Caps Lock ir "
+"izslēgts."
 
 #: core/connectionerror.cpp:86
 #, kde-format
 msgctxt "@info"
 msgid "If you use a saved password, enter it again. It may be out of date."
 msgstr ""
+"Ja izmantojat saglabātu paroli, ievadiet to vēlreiz. Tā var būt novecojusi."
 
 #: core/connectionerror.cpp:87
 #, kde-format
@@ -1043,13 +1021,14 @@ msgid ""
 "If the account is locked or expired, contact the administrator of the remote "
 "computer."
 msgstr ""
+"Ja konts ir bloķēts vai tam beidzies derīgums, sazinieties ar attālā datora "
+"administratoru."
 
 #: core/connectionerror.cpp:91
-#, fuzzy, kde-format
-#| msgid "Session Name"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Session setup failed"
-msgstr "Sesijas nosaukums"
+msgstr "Sesijas iestatīšana neizdevās"
 
 #: core/connectionerror.cpp:93
 #, kde-format
@@ -1058,6 +1037,8 @@ msgid ""
 "Reset advanced options in the host settings, such as graphics acceleration "
 "or color depth, to their defaults."
 msgstr ""
+"Atiestatiet papildu opcijas resursdatora iestatījumos, piemēram, grafikas "
+"paātrināšanu vai krāsu dziļumu, uz noklusējuma vērtībām."
 
 #: core/connectionerror.cpp:94
 #, kde-format
@@ -1066,18 +1047,20 @@ msgid ""
 "Ask the administrator of the remote computer whether new sessions are "
 "allowed. The number of users may be limited."
 msgstr ""
+"Jautājiet attālā datora administratoram, vai jaunas sesijas ir atļautas. "
+"Lietotāju skaits var būt ierobežots."
 
 #: core/connectionerror.cpp:99
 #, kde-format
 msgctxt "@title connection error"
 msgid "Network connection interrupted"
-msgstr ""
+msgstr "Tīkla savienojums pārtraukts"
 
 #: core/connectionerror.cpp:101
 #, kde-format
 msgctxt "@info"
 msgid "Check your network connection, then reconnect."
-msgstr ""
+msgstr "Pārbaudiet tīkla savienojumu un tad savienojieties no jauna."
 
 #: core/connectionerror.cpp:102
 #, kde-format
@@ -1086,33 +1069,32 @@ msgid ""
 "If the remote computer restarted or went to sleep, wait until it is back, "
 "then reconnect."
 msgstr ""
+"Ja attālais dators tika pārstartēts vai iesnaudināts, pagaidiet, līdz tas "
+"atkal ir pieejams, un tad savienojieties no jauna."
 
 #: core/connectionerror.cpp:108
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Could not find the server."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Closed by the server"
-msgstr "Nevarēja atrast serveri."
+msgstr "Serveris aizvēra savienojumu"
 
 #: core/connectionerror.cpp:115
 #, kde-format
 msgctxt "@title connection error"
 msgid "Unexpected error"
-msgstr ""
+msgstr "Negaidīta kļūda"
 
 #: core/connectionerror.cpp:124
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then closed it before the session started."
-msgstr ""
+msgstr "Tas pieņēma savienojumu un tad to aizvēra, pirms sesija sākās."
 
 #: core/connectionerror.cpp:125
-#, fuzzy, kde-format
-#| msgid "VNC server closed connection."
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server closed the connection"
-msgstr "VNC serveris pārtrauca savienojumu."
+msgstr "Serveris aizvēra savienojumu"
 
 #: core/connectionerror.cpp:127
 #, kde-format
@@ -1121,12 +1103,15 @@ msgid ""
 "If another viewer is connected, close it. Some servers allow only one at a "
 "time."
 msgstr ""
+"Ja ir pievienots cits skatītājs, aizveriet to. Daži serveri atļauj tikai "
+"vienu vienlaikus."
 
 #: core/connectionerror.cpp:128
 #, kde-format
 msgctxt "@info"
 msgid "Check that this port belongs to the remote desktop service you expect."
 msgstr ""
+"Pārbaudiet, vai šis ports pieder gaidītajam attālās darbvirsmas pakalpojumam."
 
 #: core/connectionerror.cpp:129
 #, kde-format
@@ -1135,91 +1120,82 @@ msgid ""
 "Check the access and security settings of the server, or its log, for why it "
 "closed the connection."
 msgstr ""
+"Pārbaudiet servera piekļuves un drošības iestatījumus vai tā žurnālu, lai "
+"uzzinātu, kāpēc tas aizvēra savienojumu."
 
 #: core/connectionerror.cpp:141
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Connection Refused"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Connection refused"
-msgstr "Savienojums ir noraidīts"
+msgstr "Savienojums noraidīts"
 
 #: core/connectionerror.cpp:145
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall on the remote computer rejects the connection."
-msgstr ""
+msgstr "Pārbaudiet, vai savienojumu nenoraida ugunsmūris attālajā datorā."
 
 #: core/connectionerror.cpp:151
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Server not Found"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Server not responding"
-msgstr "Serveris nav atrasts."
+msgstr "Serveris neatbild"
 
 #: core/connectionerror.cpp:155 core/connectionerror.cpp:164
 #, kde-format
 msgctxt "@info"
 msgid "Check that the address is right."
-msgstr ""
+msgstr "Pārbaudiet, vai adrese ir pareiza."
 
 #: core/connectionerror.cpp:161
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Could not connect to the server."
+#, kde-format
 msgctxt "@title connection error"
 msgid "No route to the server"
-msgstr "Nevarēja savienoties ar serveri."
+msgstr "Nav maršruta līdz serverim"
 
 #: core/connectionerror.cpp:163
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
-msgstr ""
+msgstr "Pievienojieties tīklam vai VPN, kurā atrodas attālais dators."
 
 #: core/hostsettingsdialog.cpp:319
-#, fuzzy, kde-format
-#| msgid "Connected to %1"
+#, kde-format
 msgctxt "@title:window %1 is a host name"
 msgid "Connect to %1"
-msgstr "Savienots ar „%1“"
+msgstr "Savienoties ar „%1“"
 
 #: core/hostsettingsdialog.cpp:328
-#, fuzzy, kde-format
-#| msgid ""
-#| "Note that settings might only apply when you connect next time to this "
-#| "host."
+#, kde-format
 msgctxt "@info"
 msgid "Some changes will only take effect after you reconnect to this host."
 msgstr ""
-"Ievērojiet, ka iestatījumi stāsies spēkā tikai nākamreiz pieslēdzoties šim "
-"resursdatoram."
+"Dažas izmaiņas stāsies spēkā tikai pēc atkārtotas savienošanās ar šo "
+"resursdatoru."
 
 #: core/hostsettingsdialog.cpp:353 newconnectionpage.cpp:57
-#, fuzzy, kde-format
-#| msgid "Connect"
+#, kde-format
 msgctxt "@action:button"
 msgid "Co&nnect"
-msgstr "Savienoties"
+msgstr "Savie&noties"
 
 #: core/hostsettingsdialog.cpp:367
 #, kde-format
 msgctxt "@label:textbox Name of a remote connection"
 msgid "Na&me:"
-msgstr ""
+msgstr "Nosau&kums:"
 
 #: core/hostsettingsdialog.cpp:373
 #, kde-format
 msgctxt "@label:textbox URL of a remote connection"
 msgid "&URL:"
-msgstr ""
+msgstr "&URL:"
 
 #: core/hostsettingsdialog.cpp:429
 #, kde-format
 msgctxt "@option:check"
 msgid "&Reconnect automatically when the connection is lost"
-msgstr ""
+msgstr "Automātiski &savienoties no jauna, ja savienojums tiek zaudēts"
 
 #: core/hostsettingsdialog.cpp:431
 #, kde-format
@@ -1229,19 +1205,20 @@ msgid ""
 "keep trying to connect again until it is back. Without a change here, this "
 "follows the global setting."
 msgstr ""
+"Ja savienojums ar šo resursdatoru tiek zaudēts vai attālais dators tiek "
+"pārstartēts, turpināt mēģināt savienoties, līdz tas atkal ir pieejams. Ja "
+"šeit nekas nav mainīts, tiek izmantots vispārīgais iestatījums."
 
 #: core/hostsettingsdialog.cpp:445
-#, fuzzy, kde-format
-#| msgid "Show this dialog again for this host"
+#, kde-format
 msgid "Sho&w this dialog again for this host"
-msgstr "Arī nākamreiz šim resurdatoram rādīt šo lodziņu"
+msgstr "&Arī nākamreiz šim resursdatoram rādīt šo dialoglodziņu"
 
 #: core/hostsettingsdialog.cpp:470
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgctxt "@action:button"
 msgid "&All Settings…"
-msgstr "Iestatījumi"
+msgstr "&Visi iestatījumi…"
 
 #. i18n: ectx: label, entry (OpenSessions), group (General)
 #: core/krdc.kcfg:16
@@ -1251,11 +1228,10 @@ msgstr "Sesijas"
 
 #. i18n: ectx: label, entry (HostKey), group (General)
 #: core/krdc.kcfg:28
-#, fuzzy, kde-format
-#| msgid "Here you can specify the desktop environment of the remote desktop."
+#, kde-format
 msgid ""
 "Key that switches the keyboard between the remote desktop and this computer."
-msgstr "Šeit varat norādīt attālinātās darbvirsmas vidi."
+msgstr "Taustiņš, kas pārslēdz tastatūru starp attālo darbvirsmu un šo datoru."
 
 #. i18n: ectx: label, entry (AutoReconnect), group (General)
 #: core/krdc.kcfg:44
@@ -1263,6 +1239,8 @@ msgstr "Šeit varat norādīt attālinātās darbvirsmas vidi."
 msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
+"Automātiski savienoties no jauna, ja savienojums tiek zaudēts. Resursdatori "
+"to var pārdefinēt."
 
 #: core/remoteconnection.cpp:852
 #, kde-format
@@ -1273,27 +1251,25 @@ msgstr "Ievadiet SSH paroli."
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
-msgstr ""
+msgstr "SSH tuneli portā %1 nevarēja iestatīt."
 
 #: core/remoteconnection.cpp:869
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
-msgstr ""
+msgstr "SSH serveris nav sasniedzams"
 
 #: core/remoteconnection.cpp:870
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The server refused the connection request."
+#, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
-msgstr "Serveris noraidīja savienojuma pieprasījumu."
+msgstr "SSH serveris nepieņēma savienojumu portā %1."
 
 #: core/remoteconnection.cpp:872
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
-msgstr ""
+msgstr "Pārliecinieties, ka SSH serveris darbojas un klausās portā %1."
 
 #: core/remoteconnection.cpp:873
 #, kde-format
@@ -1301,37 +1277,38 @@ msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr ""
+"Pārbaudiet resursdatora nosaukumu un to, vai dators ir sasniedzams no šī "
+"tīkla."
 
 #: core/remoteconnection.cpp:874
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
-msgstr ""
+msgstr "Pārbaudiet, vai SSH savienojumus nebloķē ugunsmūris."
 
 #: core/remoteconnection.cpp:878
-#, fuzzy, kde-format
-#| msgid "SSH Tunnel failure"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
-msgstr "SSH tuneļa kļūme"
+msgstr "SSH pierakstīšanās neizdevās"
 
 #: core/remoteconnection.cpp:879
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
-msgstr ""
+msgstr "SSH serveris nepieņēma pierakstīšanos."
 
 #: core/remoteconnection.cpp:880
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
-msgstr ""
+msgstr "SSH serveris nepieņēma pierakstīšanos lietotājam „%1“."
 
 #: core/remoteconnection.cpp:882
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
-msgstr ""
+msgstr "Pārbaudiet SSH lietotājvārdu resursdatora iestatījumos un paroli."
 
 #: core/remoteconnection.cpp:883
 #, kde-format
@@ -1340,6 +1317,8 @@ msgid ""
 "If you use key authentication, add the key to your SSH agent with ssh-add, "
 "and make sure it is authorized on the server."
 msgstr ""
+"Ja izmantojat autentificēšanu ar atslēgu, pievienojiet atslēgu savam SSH "
+"aģentam ar ssh-add un pārliecinieties, ka tā ir autorizēta serverī."
 
 #: core/remoteconnection.cpp:884
 #, kde-format
@@ -1347,12 +1326,14 @@ msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
+"Ja SSH serveris neatļauj pierakstīšanos ar paroli, iestatiet autentificēšanu "
+"ar atslēgu."
 
 #: core/remoteconnection.cpp:888
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
-msgstr ""
+msgstr "Šajā datorā nevarēja atvērt nevienu brīvu lokālo portu tunelim."
 
 #: core/remoteconnection.cpp:890
 #, kde-format
@@ -1361,13 +1342,14 @@ msgid ""
 "Close other applications that open many network connections, then connect "
 "again."
 msgstr ""
+"Aizveriet citas lietotnes, kas atver daudz tīkla savienojumu, un tad "
+"savienojieties vēlreiz."
 
 #: core/remoteconnection.cpp:895
-#, fuzzy, kde-format
-#| msgid "Host key verification failed"
+#, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Saimniekdatora atslēgas pārbaude neveiksmīga"
+msgstr "SSH resursdatora atslēgas pārbaude neizdevās"
 
 #: core/remoteconnection.cpp:898
 #, kde-format
@@ -1376,12 +1358,14 @@ msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
+"Pirms atkārtotas savienošanās apstipriniet SSH resursdatora atslēgas pirkstu "
+"nospiedumu pie servera administratora."
 
 #: core/remoteview.cpp:407
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr ""
+msgstr "Pārbaudīt SSH resursdatora atslēgu"
 
 #: core/remoteview.cpp:411
 #, kde-format
@@ -1391,6 +1375,9 @@ msgid ""
 "\n"
 "Fingerprint: %3"
 msgstr ""
+"SSH serveris %1 portā %2 uzrādīja nezināmu resursdatora atslēgu.\n"
+"\n"
+"Pirkstu nospiedums: %3"
 
 #: core/remoteview.cpp:413
 #, kde-format
@@ -1400,16 +1387,15 @@ msgid ""
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Salīdziniet pirkstu nospiedumu ar to, ko esat saņēmis no servera "
+"administratora pa uzticamu kanālu. Ja tie sakrīt, saglabājiet atslēgu un "
+"turpiniet savienošanos."
 
 #: core/remoteview.cpp:415
-#, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
+#, kde-format
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Pēdējais savienojums"
+msgstr "Uzticēties un savienoties"
 
 #: core/sshtunnelthread.cpp:96
 #, kde-format
@@ -1419,7 +1405,7 @@ msgstr "Kļūda, savienojoties ar „%1“: %2"
 #: core/sshtunnelthread.cpp:110 core/sshtunnelthread.cpp:124
 #, kde-format
 msgid "Could not read the SSH server's host key fingerprint."
-msgstr ""
+msgstr "Nevarēja nolasīt SSH servera resursdatora atslēgas pirkstu nospiedumu."
 
 #: core/sshtunnelthread.cpp:128
 #, kde-format
@@ -1427,11 +1413,14 @@ msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
+"Pēc apstiprināšanas SSH serveris uzrādīja citu resursdatora atslēgu. "
+"Pārbaudiet izmaiņu pie servera administratora."
 
 #: core/sshtunnelthread.cpp:144
 #, kde-format
 msgid "Could not save the SSH host key to the known hosts file: %1"
 msgstr ""
+"Nevarēja saglabāt SSH resursdatora atslēgu zināmo resursdatoru datnē: %1"
 
 #: core/sshtunnelthread.cpp:154
 #, kde-format
@@ -1439,13 +1428,13 @@ msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
+"SSH serveris uzrādīja citu resursdatora atslēgu, nekā saglabāta. Pārbaudiet "
+"izmaiņu pie servera administratora."
 
 #: core/sshtunnelthread.cpp:157
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Could not Connect"
+#, kde-format
 msgid "Could not check the SSH host key: %1"
-msgstr "Nevar savienoties"
+msgstr "Nevarēja pārbaudīt SSH resursdatora atslēgu: %1"
 
 #: core/sshtunnelthread.cpp:225
 #, kde-format
@@ -1490,38 +1479,34 @@ msgid "Tunnel via loopback address"
 msgstr "Tunelis caur atgriezeniskās cilpas adresi"
 
 #: floatingtoolbar.cpp:338
-#, fuzzy, kde-format
-#| msgid "Address Toolbar"
+#, kde-format
 msgctxt "@title:menu"
 msgid "Move Toolbar"
-msgstr "Adreses rīkjosla"
+msgstr "Pārvietot rīkjoslu"
 
 #: floatingtoolbar.cpp:348
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Top"
-msgstr ""
+msgstr "&Augšā"
 
 #: floatingtoolbar.cpp:349
-#, fuzzy, kde-format
-#| msgid "Bottom"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Bottom"
-msgstr "Apakšā"
+msgstr "&Apakšā"
 
 #: floatingtoolbar.cpp:350
-#, fuzzy, kde-format
-#| msgid "Left"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Left"
-msgstr "Pa kreisi"
+msgstr "Pa &kreisi"
 
 #: floatingtoolbar.cpp:351
-#, fuzzy, kde-format
-#| msgid "Right"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Right"
-msgstr "Pa labi"
+msgstr "Pa &labi"
 
 #: hostsettingseditor.cpp:43
 #, kde-format
@@ -1529,10 +1514,9 @@ msgid "The selected host cannot be handled."
 msgstr "Nevar sadarboties ar atlasīto datoru."
 
 #: hostsettingseditor.cpp:105
-#, fuzzy, kde-format
-#| msgid "The entered address cannot be handled."
+#, kde-format
 msgid "The entered address cannot be handled by this connection type."
-msgstr "Ievadīto adresi nav iespējams apstrādāt."
+msgstr "Šis savienojuma veids nevar apstrādāt ievadīto adresi."
 
 #. i18n: ectx: Menu (session)
 #: krdcui.rc:9
@@ -1544,7 +1528,7 @@ msgstr "&Sesija"
 #: krdcui.rc:33
 #, kde-format
 msgid "Remote View Toolbar"
-msgstr "Slēpt skata rīkjoslu"
+msgstr "Attālā skata rīkjosla"
 
 #: main.cpp:35
 #, kde-format
@@ -1585,7 +1569,7 @@ msgstr "Urs Wolfer"
 #: main.cpp:47
 #, kde-format
 msgid "Developer, Maintainer"
-msgstr "Izstrādātas, uzturētājs"
+msgstr "Izstrādātājs, uzturētājs"
 
 #: main.cpp:48
 #, kde-format
@@ -1653,28 +1637,25 @@ msgstr "URL, kurām pieslēgties pēc palaišanas"
 #, kde-format
 msgctxt "@info:tooltip %1 is the tooltip of an action, %2 its shortcut"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: mainwindow.cpp:135
-#, fuzzy, kde-format
-#| msgid "Here you can specify the desktop environment of the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "While the remote desktop has focus, the shortcut goes to it."
-msgstr "Šeit varat norādīt attālinātās darbvirsmas vidi."
+msgstr "Kamēr attālā darbvirsma ir fokusā, saīsne tiek sūtīta uz to."
 
 #: mainwindow.cpp:136
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip %1 is the name of a key, such as Right Ctrl"
 msgid "While the remote desktop has focus, tap %1 first."
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "Kamēr attālā darbvirsma ir fokusā, vispirms piespiediet %1."
 
 #: mainwindow.cpp:246
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label"
 msgid "Connection tabs"
-msgstr "Savienojums"
+msgstr "Savienojumu cilnes"
 
 #: mainwindow.cpp:277
 #, kde-format
@@ -1688,8 +1669,7 @@ msgid "New Connection"
 msgstr "Jauns savienojums"
 
 #: mainwindow.cpp:332
-#, fuzzy, kde-format
-#| msgid "Goto Address"
+#, kde-format
 msgctxt "@action"
 msgid "Go to Address"
 msgstr "Iet uz adresi"
@@ -1698,31 +1678,31 @@ msgstr "Iet uz adresi"
 #, kde-format
 msgctxt "@action"
 msgid "Next Tab"
-msgstr ""
+msgstr "Nākamā cilne"
 
 #: mainwindow.cpp:355
 #, kde-format
 msgctxt "@action"
 msgid "Previous Tab"
-msgstr ""
+msgstr "Iepriekšējā cilne"
 
 #: mainwindow.cpp:367
 #, kde-format
 msgctxt "@action"
 msgid "Focus Next Area"
-msgstr ""
+msgstr "Fokusēt nākamo apgabalu"
 
 #: mainwindow.cpp:368
 #, kde-format
 msgctxt "@action"
 msgid "Focus Previous Area"
-msgstr ""
+msgstr "Fokusēt iepriekšējo apgabalu"
 
 #: mainwindow.cpp:371
 #, kde-format
 msgctxt "@action"
 msgid "Focus Session Controls"
-msgstr ""
+msgstr "Fokusēt sesijas vadīklas"
 
 #: mainwindow.cpp:389
 #, kde-format
@@ -1733,7 +1713,7 @@ msgstr "Minimizēt pilnekrāna logu"
 #, kde-format
 msgctxt "@action:button Minimize the full screen window"
 msgid "Minimize"
-msgstr ""
+msgstr "Minimizēt"
 
 #: mainwindow.cpp:403 mainwindow.cpp:1392
 #, kde-format
@@ -1741,23 +1721,20 @@ msgid "Disconnect"
 msgstr "Atvienoties"
 
 #: mainwindow.cpp:412
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Send Keyboard to Remote Desktop"
-msgstr "Pieslēgties VNC attālajai darbvirsmai"
+msgstr "Sūtīt tastatūru uz attālo darbvirsmu"
 
 #: mainwindow.cpp:413
-#, fuzzy, kde-format
-#| msgid "&Keyboard layout:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Keyboard"
-msgstr "&Tastatūras izkārtojums:"
+msgstr "Tastatūra"
 
 #: mainwindow.cpp:427
-#, fuzzy, kde-format
-#| msgid "Settings"
+#, kde-format
 msgid "Host Settings…"
-msgstr "Iestatījumi"
+msgstr "Resursdatora iestatījumi…"
 
 #: mainwindow.cpp:445
 #, kde-format
@@ -1772,7 +1749,7 @@ msgstr "Savienojas ar „%1“"
 #: mainwindow.cpp:742
 #, kde-format
 msgid "Authenticating at %1"
-msgstr "Autentificējas „%1“"
+msgstr "Autentificējas pie „%1“"
 
 #: mainwindow.cpp:746
 #, kde-format
@@ -1785,27 +1762,23 @@ msgid "Connected to %1"
 msgstr "Savienots ar „%1“"
 
 #: mainwindow.cpp:922
-#, fuzzy, kde-format
-#| msgid "Switch to Full Screen Mode"
+#, kde-format
 msgid "Exit Full Screen Mode"
-msgstr "Pārslēgties uz pilnekrāna režīmu"
+msgstr "Iziet no pilnekrāna režīma"
 
 #: mainwindow.cpp:923
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Exit Full Screen"
-msgstr "Pilnekrāns"
+msgstr "Iziet no pilnekrāna"
 
 #: mainwindow.cpp:926
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgid "Full Screen Mode"
-msgstr "Pilnekrāns"
+msgstr "Pilnekrāna režīms"
 
 #: mainwindow.cpp:927
-#, fuzzy, kde-format
-#| msgid "Full Screen"
+#, kde-format
 msgctxt "@action:button"
 msgid "Full Screen"
 msgstr "Pilnekrāns"
@@ -1815,6 +1788,8 @@ msgstr "Pilnekrāns"
 msgctxt "@info"
 msgid "Keys go to this computer. Click the remote desktop to send keys to it."
 msgstr ""
+"Taustiņi tiek sūtīti uz šo datoru. Noklikšķiniet uz attālās darbvirsmas, lai "
+"sūtītu taustiņus uz to."
 
 #: mainwindow.cpp:1036
 #, kde-format
@@ -1823,18 +1798,24 @@ msgid ""
 "Keys go to this computer. Tap %1 or click the remote desktop to send keys to "
 "it."
 msgstr ""
+"Taustiņi tiek sūtīti uz šo datoru. Piespiediet %1 vai noklikšķiniet uz "
+"attālās darbvirsmas, lai sūtītu taustiņus uz to."
 
 #: mainwindow.cpp:1044
 #, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Keys go to the remote desktop. Tap %1 to use them on this computer."
 msgstr ""
+"Taustiņi tiek sūtīti uz attālo darbvirsmu. Piespiediet %1, lai tos izmantotu "
+"šajā datorā."
 
 #: mainwindow.cpp:1052
 #, kde-format
 msgctxt "@info %1 is a shortcut"
 msgid "Keys go to the remote desktop. Press %1 to use them on this computer."
 msgstr ""
+"Taustiņi tiek sūtīti uz attālo darbvirsmu. Nospiediet %1, lai tos izmantotu "
+"šajā datorā."
 
 #: mainwindow.cpp:1055
 #, kde-format
@@ -1842,71 +1823,69 @@ msgctxt "@info"
 msgid ""
 "Keys go to the remote desktop. Click outside it to use them on this computer."
 msgstr ""
+"Taustiņi tiek sūtīti uz attālo darbvirsmu. Noklikšķiniet ārpus tās, lai tos "
+"izmantotu šajā datorā."
 
 #: mainwindow.cpp:1227
-#, fuzzy, kde-format
-#| msgid "Add Bookmark"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Add &Bookmark"
-msgstr "Pievienot grāmatzīmi"
+msgstr "Pievienot &grāmatzīmi"
 
 #: mainwindow.cpp:1247
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Backward"
-msgstr ""
+msgstr "Pārvietot cilni atpa&kaļ"
 
 #: mainwindow.cpp:1248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Move Tab &Forward"
-msgstr ""
+msgstr "Pārvietot cilni uz &priekšu"
 
 #: mainwindow.cpp:1250
-#, fuzzy, kde-format
-#| msgid "Close Tab"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "&Close Tab"
-msgstr "Aizvērt cilni"
+msgstr "&Aizvērt cilni"
 
 #: mainwindow.cpp:1283
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgctxt "@info"
 msgid "Type or click to send keys to the remote desktop."
-msgstr "Pieslēgties VNC attālajai darbvirsmai"
+msgstr "Rakstiet vai noklikšķiniet, lai sūtītu taustiņus uz attālo darbvirsmu."
 
 #: mainwindow.cpp:1284
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgctxt "@info %1 is the name of a key, such as Right Ctrl"
 msgid "Tap %1, type or click to send keys to the remote desktop."
-msgstr "Pieslēgties VNC attālajai darbvirsmai"
+msgstr ""
+"Piespiediet %1, rakstiet vai noklikšķiniet, lai sūtītu taustiņus uz attālo "
+"darbvirsmu."
 
 #: mainwindow.cpp:1300
 #, kde-format
 msgctxt "@label"
 msgid "Full screen session controls"
-msgstr ""
+msgstr "Pilnekrāna sesijas vadīklas"
 
 #: mainwindow.cpp:1307
 #, kde-format
 msgid "Keep Toolbar Visible"
-msgstr ""
+msgstr "Paturēt rīkjoslu redzamu"
 
 #: mainwindow.cpp:1313
-#, fuzzy, kde-format
-#| msgid "Connection"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Connection tabs"
-msgstr "Savienojums"
+msgstr "Savienojumu cilnes"
 
 #: mainwindow.cpp:1339
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button Opens the Session menu"
 msgid "Session"
-msgstr "Sesijas"
+msgstr "Sesija"
 
 #: mainwindow.cpp:1395
 #, kde-format
@@ -1920,6 +1899,8 @@ msgid ""
 "Sends every key, including shortcuts such as Alt+Tab, to the remote desktop "
 "while it has focus"
 msgstr ""
+"Kamēr attālā darbvirsma ir fokusā, sūta uz to visus taustiņus, ieskaitot "
+"saīsnes, piemēram, Alt+Tab"
 
 #: mainwindow.cpp:1532
 #, kde-format
@@ -1942,25 +1923,22 @@ msgid "Filter"
 msgstr "Filtrs"
 
 #: mainwindow.cpp:1768
-#, fuzzy, kde-format
-#| msgid "Remote desktop:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Filter remote desktops"
-msgstr "Attālinātā darbvirsma:"
+msgstr "Filtrēt attālās darbvirsmas"
 
 #: newconnectionpage.cpp:47
-#, fuzzy, kde-format
-#| msgid "Connect to:"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Connect &to:"
-msgstr "Pieslēgties pie:"
+msgstr "Savienoties &ar:"
 
 #: newconnectionpage.cpp:49
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Protocol"
-msgstr "Protokols:"
+msgstr "Protokols"
 
 #: newconnectionpage.cpp:53
 #, kde-format
@@ -1977,51 +1955,47 @@ msgstr ""
 "savienojuma metodēm."
 
 #: newconnectionpage.cpp:58
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Connect to the address"
-msgstr "Zaudēts savienojums ar serveri."
+msgstr "Savienoties ar adresi"
 
 #: rdp/rdpconnection.cpp:310
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The gateway address “%1” is not valid."
-msgstr ""
+msgstr "Vārtejas adrese „%1“ nav derīga."
 
 #: rdp/rdpconnection.cpp:314
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "The proxy address “%1” is not valid."
-msgstr ""
+msgstr "Starpniekservera adrese „%1“ nav derīga."
 
 #: rdp/rdpconnection.cpp:329
-#, fuzzy, kde-format
-#| msgid "Gateway"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Invalid address"
-msgstr "Vārteja"
+msgstr "Nederīga adrese"
 
 #: rdp/rdpconnection.cpp:330
 #, kde-format
 msgctxt "@info"
 msgid "Correct the address in the host settings."
-msgstr ""
+msgstr "Izlabojiet adresi resursdatora iestatījumos."
 
 #: rdp/rdpconnection.cpp:352
 #, kde-format
 msgctxt "@info"
 msgid "The saved password was not accepted."
-msgstr ""
+msgstr "Saglabātā parole netika pieņemta."
 
 #: rdp/rdpconnection.cpp:376
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Access to this system requires a username and password."
+#, kde-format
 msgctxt "@label"
 msgid "Access to the gateway and this system requires a username and password."
-msgstr "Lai piekļūtu šai sistēmai, nepieciešams lietotājvārds un parole."
+msgstr ""
+"Lai piekļūtu vārtejai un šai sistēmai, nepieciešams lietotājvārds un parole."
 
 #: rdp/rdpconnection.cpp:377
 #, kde-format
@@ -2030,12 +2004,10 @@ msgid "Access to this system requires a username and password."
 msgstr "Lai piekļūtu šai sistēmai, nepieciešams lietotājvārds un parole."
 
 #: rdp/rdpconnection.cpp:418
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Access to this system requires a username and password."
+#, kde-format
 msgctxt "@label %1 is a server address"
 msgid "Access to the gateway %1 requires a username and password."
-msgstr "Lai piekļūtu šai sistēmai, nepieciešams lietotājvārds un parole."
+msgstr "Lai piekļūtu vārtejai %1, nepieciešams lietotājvārds un parole."
 
 #: rdp/rdpconnection.cpp:431
 #, kde-format
@@ -2044,12 +2016,10 @@ msgid "Verify Certificate"
 msgstr "Verificēt sertifikātu"
 
 #: rdp/rdpconnection.cpp:432
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The certificate for this system is unknown. Do you wish to continue?"
+#, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway is unknown. Do you wish to continue?"
-msgstr "Šīs sistēmas sertifikāts nav zināms. Vai vēlaties turpināt?"
+msgstr "Šīs vārtejas sertifikāts nav zināms. Vai vēlaties turpināt?"
 
 #: rdp/rdpconnection.cpp:433
 #, kde-format
@@ -2064,13 +2034,10 @@ msgid "Certificate has Changed"
 msgstr "Sertifikāts ir mainījies"
 
 #: rdp/rdpconnection.cpp:440
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid ""
-#| "The certificate for this system has changed. Do you wish to continue?"
+#, kde-format
 msgctxt "@label"
 msgid "The certificate for this gateway has changed. Do you wish to continue?"
-msgstr "Ir mainījies šīs sistēmas sertifikāts. Vai vēlaties turpināt?"
+msgstr "Ir mainījies šīs vārtejas sertifikāts. Vai vēlaties turpināt?"
 
 #: rdp/rdpconnection.cpp:441
 #, kde-format
@@ -2096,7 +2063,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer reported a problem while logging in."
-msgstr ""
+msgstr "Attālais dators pierakstīšanās laikā ziņoja par problēmu."
 
 #: rdp/rdpconnection.cpp:502
 #, kde-format
@@ -2105,48 +2072,51 @@ msgid ""
 "Check that this user may log in to the remote computer, and that the session "
 "is not busy."
 msgstr ""
+"Pārbaudiet, vai šim lietotājam ir atļauts pierakstīties attālajā datorā un "
+"vai sesija nav aizņemta."
 
 #: rdp/rdperror.cpp:57
 #, kde-format
 msgctxt "@title connection error"
 msgid "Access denied"
-msgstr ""
+msgstr "Piekļuve liegta"
 
 #: rdp/rdperror.cpp:79
 #, kde-format
 msgctxt "@label"
 msgid "The credentials for “%1” were not accepted."
-msgstr ""
+msgstr "Lietotāja „%1“ akreditācijas dati netika pieņemti."
 
 #: rdp/rdperror.cpp:82
 #, kde-format
 msgctxt "@info"
 msgid "Check the RD Gateway credentials in the host settings."
-msgstr ""
+msgstr "Pārbaudiet RD vārtejas akreditācijas datus resursdatora iestatījumos."
 
 #: rdp/rdperror.cpp:92
 #, kde-format
 msgctxt "@label"
 msgid "The gateway or the remote computer refused this login."
-msgstr ""
+msgstr "Vārteja vai attālais dators noraidīja šo pierakstīšanos."
 
 #: rdp/rdperror.cpp:94
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
-msgstr ""
+msgstr "Šim kontam nav atļauts pierakstīties attāli."
 
 #: rdp/rdperror.cpp:96
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
-msgstr ""
+msgstr "Lietotājam „%1“ nav atļauts pierakstīties attāli."
 
 #: rdp/rdperror.cpp:101
 #, kde-format
 msgctxt "@info"
 msgid "Check whether the account is locked, disabled or expired."
 msgstr ""
+"Pārbaudiet, vai konts nav bloķēts, atspējots vai tam nav beidzies derīgums."
 
 #: rdp/rdperror.cpp:103
 #, kde-format
@@ -2155,6 +2125,8 @@ msgid ""
 "Ask the administrator of the remote computer to add the account to the "
 "Remote Desktop Users group, or log in with a different account."
 msgstr ""
+"Lūdziet attālā datora administratoram pievienot kontu grupai „Remote Desktop "
+"Users“ vai pierakstieties ar citu kontu."
 
 #: rdp/rdperror.cpp:112
 #, kde-format
@@ -2163,6 +2135,8 @@ msgid ""
 "NTLM is turned off for this host. Turn it on in the host settings unless the "
 "domain controller can be reached."
 msgstr ""
+"Šim resursdatoram NTLM ir izslēgts. Ieslēdziet to resursdatora iestatījumos, "
+"ja vien domēna kontrolleris nav sasniedzams."
 
 #: rdp/rdperror.cpp:115
 #, kde-format
@@ -2171,6 +2145,8 @@ msgid ""
 "Set the TLS security level in the host settings to “Any”. The server may not "
 "support the level selected."
 msgstr ""
+"Resursdatora iestatījumos iestatiet TLS drošības līmeni uz „Jebkāds“. "
+"Serveris, iespējams, neatbalsta izvēlēto līmeni."
 
 #: rdp/rdperror.cpp:124
 #, kde-format
@@ -2179,20 +2155,20 @@ msgid ""
 "Check the RD Gateway settings for this host. The gateway “%1” may be "
 "unreachable or reject the connection."
 msgstr ""
+"Pārbaudiet šī resursdatora RD vārtejas iestatījumus. Vārteja „%1“, "
+"iespējams, nav sasniedzama vai noraida savienojumu."
 
 #: rdp/rdperror.cpp:152
 #, kde-format
 msgctxt "@label"
 msgid "The password must be changed before it can be used to log in remotely."
-msgstr ""
+msgstr "Pirms paroli var izmantot attālai pierakstīšanai, tā ir jānomaina."
 
 #: rdp/rdperror.cpp:153
-#, fuzzy, kde-format
-#| msgctxt "@title:dialog"
-#| msgid "Password Problems"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
-msgstr "Problēma ar paroli"
+msgstr "Parolei beidzies derīgums"
 
 #: rdp/rdperror.cpp:154
 #, kde-format
@@ -2201,30 +2177,32 @@ msgid ""
 "Change the password by logging in locally on the remote computer, or ask its "
 "administrator to reset it."
 msgstr ""
+"Nomainiet paroli, pierakstoties attālajā datorā lokāli, vai lūdziet tā "
+"administratoram to atiestatīt."
 
 #: rdp/rdperror.cpp:160
 #, kde-format
 msgctxt "@label"
 msgid "The Kerberos domain controller could not be reached."
-msgstr ""
+msgstr "Nevarēja sasniegt Kerberos domēna kontrolleri."
 
 #: rdp/rdperror.cpp:162
 #, kde-format
 msgctxt "@info"
 msgid "Check the domain you entered when logging in."
-msgstr ""
+msgstr "Pārbaudiet pierakstīšanās laikā ievadīto domēnu."
 
 #: rdp/rdperror.cpp:163
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN of the domain."
-msgstr ""
+msgstr "Pievienojieties domēna tīklam vai VPN."
 
 #: rdp/rdperror.cpp:168
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this account to connect to “%1”."
-msgstr ""
+msgstr "Vārteja neatļauj šim kontam savienoties ar „%1“."
 
 #: rdp/rdperror.cpp:170
 #, kde-format
@@ -2232,6 +2210,8 @@ msgctxt "@info"
 msgid ""
 "Try the full name of the computer. The gateway may only know it by that name."
 msgstr ""
+"Mēģiniet datora pilno nosaukumu. Vārteja, iespējams, to pazīst tikai pēc šī "
+"nosaukuma."
 
 #: rdp/rdperror.cpp:171
 #, kde-format
@@ -2240,12 +2220,14 @@ msgid ""
 "Ask the administrator of the gateway to allow this account and computer in "
 "its resource authorization policy."
 msgstr ""
+"Lūdziet vārtejas administratoram atļaut šo kontu un datoru tās resursu "
+"autorizācijas politikā."
 
 #: rdp/rdperror.cpp:175
 #, kde-format
 msgctxt "@label"
 msgid "The gateway does not allow this device to connect."
-msgstr ""
+msgstr "Vārteja neatļauj šai ierīcei savienoties."
 
 #: rdp/rdperror.cpp:176
 #, kde-format
@@ -2254,12 +2236,14 @@ msgid ""
 "Ask the administrator of the gateway to check its connection authorization "
 "policy."
 msgstr ""
+"Lūdziet vārtejas administratoram pārbaudīt tās savienojumu autorizācijas "
+"politiku."
 
 #: rdp/rdperror.cpp:179
 #, kde-format
 msgctxt "@label"
 msgid "The gateway could not reach “%1”."
-msgstr ""
+msgstr "Vārteja nevarēja sasniegt „%1“."
 
 #: rdp/rdperror.cpp:180
 #, kde-format
@@ -2268,12 +2252,14 @@ msgid ""
 "Make sure the remote computer is running, and that the gateway can reach it "
 "by this name."
 msgstr ""
+"Pārliecinieties, ka attālais dators darbojas un ka vārteja to var sasniegt "
+"pēc šī nosaukuma."
 
 #: rdp/rdperror.cpp:185 spice/spiceconnection.cpp:936 vnc/vncconnection.cpp:269
 #, kde-format
 msgctxt "@label"
 msgid "No IP address was found for this name."
-msgstr ""
+msgstr "Šim nosaukumam netika atrasta neviena IP adrese."
 
 #: rdp/rdperror.cpp:199
 #, kde-format
@@ -2282,30 +2268,32 @@ msgid ""
 "Logging in to the gateway failed, or the server and KRDC could not agree on "
 "a security protocol."
 msgstr ""
+"Pierakstīšanās vārtejā neizdevās, vai arī serveris un KRDC nevarēja "
+"vienoties par drošības protokolu."
 
 #: rdp/rdperror.cpp:200
 #, kde-format
 msgctxt "@label"
 msgid "The server and KRDC could not agree on a security protocol."
-msgstr ""
+msgstr "Serveris un KRDC nevarēja vienoties par drošības protokolu."
 
 #: rdp/rdperror.cpp:208
 #, kde-format
 msgctxt "@label"
 msgid "The server requires Network Level Authentication (NLA)."
-msgstr ""
+msgstr "Serveris pieprasa tīkla līmeņa autentificēšanu (NLA)."
 
 #: rdp/rdperror.cpp:209
 #, kde-format
 msgctxt "@info"
 msgid "Enable NLA in the security settings for this host."
-msgstr ""
+msgstr "Ieslēdziet NLA šī resursdatora drošības iestatījumos."
 
 #: rdp/rdperror.cpp:217
 #, kde-format
 msgctxt "@label"
 msgid "The remote computer did not finish starting the session in time."
-msgstr ""
+msgstr "Attālais dators laikus nepabeidza sesijas sākšanu."
 
 #: rdp/rdperror.cpp:218
 #, kde-format
@@ -2314,61 +2302,63 @@ msgid ""
 "The remote computer may still be starting up or be under heavy load. Wait a "
 "minute, then connect again."
 msgstr ""
+"Attālais dators, iespējams, vēl startējas vai ir ļoti noslogots. Pagaidiet "
+"minūti un tad savienojieties vēlreiz."
 
 #: rdp/rdperror.cpp:225
 #, kde-format
 msgctxt "@label"
 msgid "It accepted the connection, then refused to start a session."
-msgstr ""
+msgstr "Tas pieņēma savienojumu un tad atteicās sākt sesiju."
 
 #: rdp/rdperror.cpp:226
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@title connection error"
 msgid "Session refused"
-msgstr "Sesijas"
+msgstr "Sesija noraidīta"
 
 #: rdp/rdperror.cpp:231
 #, kde-format
 msgctxt "@label"
 msgid "The server did not accept the options selected for this host."
-msgstr ""
+msgstr "Serveris nepieņēma šim resursdatoram izvēlētās opcijas."
 
 #: rdp/rdperror.cpp:233
 #, kde-format
 msgctxt "@label"
 msgid "An administrator or another program disconnected this session."
-msgstr ""
+msgstr "Administrators vai cita lietotne atvienoja šo sesiju."
 
 #: rdp/rdperror.cpp:235
 #, kde-format
 msgctxt "@label"
 msgid "An administrator signed this session out."
-msgstr ""
+msgstr "Administrators izrakstīja šo sesiju."
 
 #: rdp/rdperror.cpp:237
 #, kde-format
 msgctxt "@label"
 msgid "The session was disconnected from the remote computer."
-msgstr ""
+msgstr "Sesija tika atvienota no attālā datora."
 
 #: rdp/rdperror.cpp:239
 #, kde-format
 msgctxt "@label"
 msgid "Disconnected because someone else connected to this session."
-msgstr ""
+msgstr "Atvienots, jo kāds cits savienojās ar šo sesiju."
 
 #: rdp/rdperror.cpp:240
 #, kde-format
 msgctxt "@info"
 msgid "Reconnect to take the session back. This disconnects the other user."
 msgstr ""
+"Savienojieties no jauna, lai atgūtu sesiju. Tas atvienos otru lietotāju."
 
 #: rdp/rdperror.cpp:243
 #, kde-format
 msgctxt "@label"
 msgid "The session was closed after being idle for too long."
-msgstr ""
+msgstr "Sesija tika aizvērta pēc pārāk ilgas dīkstāves."
 
 #: rdp/rdperror.cpp:244
 #, kde-format
@@ -2377,6 +2367,8 @@ msgid ""
 "Reconnect to continue. The idle time limit is set by the administrator of "
 "the server."
 msgstr ""
+"Savienojieties no jauna, lai turpinātu. Dīkstāves laika ierobežojumu nosaka "
+"servera administrators."
 
 #: rdp/rdpkeyboard.cpp:32
 msgid "Arabic (ar)"
@@ -2400,7 +2392,7 @@ msgstr "Šveices vācu (de-ch)"
 
 #: rdp/rdpkeyboard.cpp:37
 msgid "American Dvorak (en-dv)"
-msgstr "Amerikāņu dvorak (en-dv)"
+msgstr "Amerikāņu Dvoraka (en-dv)"
 
 #: rdp/rdpkeyboard.cpp:38
 msgid "British English (en-gb)"
@@ -2488,7 +2480,7 @@ msgstr "Nīderlandiešu (nl)"
 
 #: rdp/rdpkeyboard.cpp:59
 msgid "Belgian Dutch (nl-be)"
-msgstr "Nīderlandes beļģu (nl-be)"
+msgstr "Beļģijas nīderlandiešu (nl-be)"
 
 #: rdp/rdpkeyboard.cpp:60
 msgid "Norwegian (no)"
@@ -2504,7 +2496,7 @@ msgstr "Portugāļu (pt)"
 
 #: rdp/rdpkeyboard.cpp:63
 msgid "Brazilian (pt-br)"
-msgstr "Brazīļu (pt-br)"
+msgstr "Brazīlijas (pt-br)"
 
 #: rdp/rdpkeyboard.cpp:64
 msgid "Russian (ru)"
@@ -2528,79 +2520,71 @@ msgstr "Turku (tr)"
 
 #: rdp/rdpkeyboard.cpp:69
 msgid "Latin American Spanish (es-419)"
-msgstr ""
+msgstr "Latīņamerikas spāņu (es-419)"
 
 #: rdp/rdpkeyboard.cpp:126
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "Same as This Computer"
-msgstr "Šajā datorā"
+msgstr "Tāds pats kā šim datoram"
 
 #: rdp/rdpkeyboard.cpp:130
 #, kde-format
 msgctxt "@item:inlistbox a keyboard layout that is not listed"
 msgid "Other (Send as Text)"
-msgstr ""
+msgstr "Cits (sūtīt kā tekstu)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, displayTab)
 #: rdp/rdppreferences.ui:33 spice/spicepreferences.ui:33
 #: vnc/vncpreferences.ui:33
 #, kde-format
 msgid "Display"
-msgstr "Attēls"
+msgstr "Ekrāns"
 
 #. i18n: ectx: property (text), widget (QLabel, resolutionLabel)
 #. i18n: ectx: property (text), widget (QLabel, displayLabel)
 #: rdp/rdppreferences.ui:39 spice/spicepreferences.ui:39
 #: vnc/vncpreferences.ui:39
-#, fuzzy, kde-format
-#| msgid "Display"
+#, kde-format
 msgid "Display:"
-msgstr "Attēls"
+msgstr "Ekrāns:"
 
 #. i18n: ectx: property (text), widget (QRadioButton, dynamicResolutionRadio)
 #. i18n: ectx: property (text), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: rdp/rdppreferences.ui:64 spice/spicepreferences.ui:64
 #: vnc/vncpreferences.ui:66
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgid "Resize remote desktop to fit window"
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "Mainīt attālās darbvirsmas izmēru atbilstoši logam"
 
 #. i18n: ectx: property (text), widget (QRadioButton, fixedResolutionRadio)
 #: rdp/rdppreferences.ui:74 spice/spicepreferences.ui:77
-#, fuzzy, kde-format
-#| msgid "Resolution"
+#, kde-format
 msgid "Fixed resolution"
-msgstr "Izšķirtspēja"
+msgstr "Fiksēta izšķirtspēja"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:104
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "The fixed resolution requested from the remote desktop."
-msgstr "Pieslēgties VNC attālajai darbvirsmai"
+msgstr "No attālās darbvirsmas pieprasītā fiksētā izšķirtspēja."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:111 spice/spicepreferences.ui:114
-#, fuzzy, kde-format
-#| msgid "Small (1280x720)"
+#, kde-format
 msgid "Small (1280×720)"
-msgstr "Maza (800×600)"
+msgstr "Mazs (1280×720)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:116 spice/spicepreferences.ui:119
-#, fuzzy, kde-format
-#| msgid "Medium (1600x900)"
+#, kde-format
 msgid "Medium (1600×900)"
-msgstr "Vidēja (1600×900)"
+msgstr "Vidējs (1600×900)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:121 spice/spicepreferences.ui:124
-#, fuzzy, kde-format
-#| msgid "Large (1920x1080)"
+#, kde-format
 msgid "Large (1920×1080)"
-msgstr "Liela (1280×1024)"
+msgstr "Liels (1920×1080)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:126 spice/spicepreferences.ui:129
@@ -2610,10 +2594,9 @@ msgstr "Pašreizējais loga izmērs"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #: rdp/rdppreferences.ui:131 spice/spicepreferences.ui:134
-#, fuzzy, kde-format
-#| msgid "Current Screen Resolution"
+#, kde-format
 msgid "Current Screen"
-msgstr "Pašreizējā ekrāna izšķirtspēja"
+msgstr "Pašreizējais ekrāns"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
@@ -2627,30 +2610,24 @@ msgstr "Pielāgots"
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:159 spice/spicepreferences.ui:162
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgid "Width"
-msgstr "&Platums:"
+msgstr "Platums"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:162 spice/spicepreferences.ui:165
 #, kde-format
 msgid "Width in pixels"
-msgstr ""
+msgstr "Platums pikseļos"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Width)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceWidth)
 #: rdp/rdppreferences.ui:165 spice/spicepreferences.ui:168
-#, fuzzy, kde-format
-#| msgid ""
-#| "This is the width of the remote desktop. You can only change this value "
-#| "manually if you select Custom as desktop resolution above."
+#, kde-format
 msgid ""
 "This is the width of the remote desktop when Custom resolution is selected."
-msgstr ""
-"Šis ir attālās darbvirsmas platums. Jūs to varat mainīt tikai tad, ja "
-"izvēlaties pielāgotu darbvirsmas izmēru."
+msgstr "Attālās darbvirsmas platums, ja izvēlēta „Pielāgota izšķirtspēja“."
 
 #. i18n: ectx: property (text), widget (QLabel, customSizeSeparator)
 #. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_ScrollMultiplier)
@@ -2658,35 +2635,29 @@ msgstr ""
 #: vnc/vncpreferences.ui:154
 #, kde-format
 msgid "×"
-msgstr ""
+msgstr "×"
 
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (accessibleName), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:185 spice/spicepreferences.ui:191
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Height"
-msgstr "Au&gstums:"
+msgstr "Augstums"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:188 spice/spicepreferences.ui:194
 #, kde-format
 msgid "Height in pixels"
-msgstr ""
+msgstr "Augstums pikseļos"
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_Height)
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_SpiceHeight)
 #: rdp/rdppreferences.ui:191 spice/spicepreferences.ui:197
-#, fuzzy, kde-format
-#| msgid ""
-#| "This is the height of the remote desktop. You can only change this value "
-#| "manually if you select Custom as desktop resolution above."
+#, kde-format
 msgid ""
 "This is the height of the remote desktop when Custom resolution is selected."
-msgstr ""
-"Šis ir attālās darbvirsmas augstums. Jūs to varat mainīt tikai, ja "
-"izvēlaties pielāgotu darbvirsmas izmēru."
+msgstr "Attālās darbvirsmas augstums, ja izvēlēta „Pielāgota izšķirtspēja“."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceScaleToWindow)
@@ -2696,21 +2667,21 @@ msgid ""
 "Scale the remote desktop image locally to fit inside the KRDC window instead "
 "of showing scrollbars."
 msgstr ""
+"Mērogot attālās darbvirsmas attēlu lokāli, lai tas ietilptu „KRDC“ logā, "
+"nevis rādīt ritjoslas."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ScaleToSize)
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceScaleToWindow)
 #: rdp/rdppreferences.ui:212 spice/spicepreferences.ui:221
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgid "Scale to fit window"
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "Mērogot atbilstoši logam"
 
 #. i18n: ectx: property (text), widget (QRadioButton, allScreensRadio)
 #: rdp/rdppreferences.ui:225
-#, fuzzy, kde-format
-#| msgid "Current Screen Resolution"
+#, kde-format
 msgid "Use all screens (multi-monitor)"
-msgstr "Pašreizējā ekrāna izšķirtspēja"
+msgstr "Izmantot visus ekrānus (vairāki monitori)"
 
 #. i18n: ectx: property (text), widget (QLabel, desktopScaleFactorLabel)
 #: rdp/rdppreferences.ui:235
@@ -2805,7 +2776,7 @@ msgstr "Izmantot labāko pieejamo"
 #: rdp/rdppreferences.ui:434
 #, kde-format
 msgid "True Color with Alpha (32 Bit)"
-msgstr "Pilnas krāsas ar alfa (24 biti)"
+msgstr "Pilnas krāsas ar alfa (32 biti)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_ColorDepth)
 #: rdp/rdppreferences.ui:439
@@ -2827,10 +2798,9 @@ msgstr "Maz krāsu (8 biti)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
 #: rdp/rdppreferences.ui:458 spice/spicepreferences.ui:238
-#, fuzzy, kde-format
-#| msgid "Local Cursor"
+#, kde-format
 msgid "Local Resources"
-msgstr "Lokālais kursors"
+msgstr "Lokālie resursi"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
 #: rdp/rdppreferences.ui:464 spice/spicepreferences.ui:244
@@ -2865,57 +2835,54 @@ msgstr "&Tastatūras izkārtojums:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:533
-#, fuzzy, kde-format
-#| msgid ""
-#| "Use this to specify your keyboard layout. This layout setting is used to "
-#| "send the correct keyboard codes to the server."
+#, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
 "send the correct keyboard codes to the server. If your layout is not listed, "
 "choose Other (Send as Text) to send the characters you type instead."
 msgstr ""
-"Šeit varat norādīt tastatūras izkārtojumu. Šo iestatījumu programma izmanto, "
-"lai uz serveri nosūtītu pareizus tastatūras kodus."
+"Šeit varat norādīt tastatūras izkārtojumu. Šo iestatījumu lietotne izmanto, "
+"lai uz serveri nosūtītu pareizus tastatūras kodus. Ja jūsu izkārtojuma "
+"sarakstā nav, izvēlieties „Cits (sūtīt kā tekstu)“, lai tā vietā nosūtītu "
+"rakstītās rakstzīmes."
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
 #: rdp/rdppreferences.ui:540
-#, fuzzy, kde-format
-#| msgid "Share Media:"
+#, kde-format
 msgid "Shared folder:"
-msgstr "Kopīgot multividi:"
+msgstr "Koplietotā mape:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
 #: rdp/rdppreferences.ui:556
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
-msgstr ""
+msgstr "Mape šajā datorā, kuru attālais dators var lasīt un rakstīt."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
 #: rdp/rdppreferences.ui:563
-#, fuzzy, kde-format
-#| msgid "Share Smartcard:"
+#, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
-msgstr "Kopīgot viedkarti:"
+msgstr "Koplietotā viedkarte:"
 
 #. i18n: ectx: property (text), widget (QLabel, printersLabel)
 #: rdp/rdppreferences.ui:583
 #, kde-format
 msgid "Printers:"
-msgstr ""
+msgstr "Printeri:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Share with the remote computer"
-msgstr ""
+msgstr "Koplietot ar attālo datoru"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
 #: rdp/rdppreferences.ui:593
 #, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
-msgstr ""
+msgstr "Attālā datora programmas var drukāt ar šī datora printeriem."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
 #: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
@@ -2926,17 +2893,15 @@ msgstr "Savienojums"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
 #: rdp/rdppreferences.ui:607
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgid "Session:"
-msgstr "Sesijas"
+msgstr "Sesija:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
 #: rdp/rdppreferences.ui:614
-#, fuzzy, kde-format
-#| msgid "Admin (or console) session"
+#, kde-format
 msgid "Connect to the console (admin) session"
-msgstr "Administrācijas (vai konsoles) sesija"
+msgstr "Savienoties ar konsoles (administratora) sesiju"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
 #: rdp/rdppreferences.ui:617
@@ -2945,13 +2910,14 @@ msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
 "instead of a new user session."
 msgstr ""
+"Jaunas lietotāja sesijas vietā savienoties ar sesiju, kuru administrators "
+"izmanto attālā datora pārvaldīšanai."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
 #: rdp/rdppreferences.ui:624
-#, fuzzy, kde-format
-#| msgid "Prevent remote session lock"
+#, kde-format
 msgid "Keep the remote session from locking"
-msgstr "Novērst attālas sesijas bloķēšanu"
+msgstr "Neļaut slēgt attālo sesiju"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
 #: rdp/rdppreferences.ui:627
@@ -2960,13 +2926,14 @@ msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
 "does not lock the session while it is idle."
 msgstr ""
+"Ik pēc dažām minūtēm pakustināt attālo peles rādītāju, lai attālais dators "
+"neslēgtu sesiju dīkstāves laikā."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
 #: rdp/rdppreferences.ui:653
-#, fuzzy, kde-format
-#| msgid "Connect to a VNC Remote Desktop"
+#, kde-format
 msgid "Connect through a Remote Desktop Gateway"
-msgstr "Pieslēgties VNC attālajai darbvirsmai"
+msgstr "Savienoties caur attālās darbvirsmas vārteju"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
@@ -3023,11 +2990,9 @@ msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
 #: rdp/rdppreferences.ui:739
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "Lost connection to the server."
+#, kde-format
 msgid "Connect through a proxy server"
-msgstr "Zaudēts savienojums ar serveri."
+msgstr "Savienoties caur starpniekserveri"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
 #: rdp/rdppreferences.ui:780
@@ -3049,10 +3014,9 @@ msgstr "Drošība"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
 #: rdp/rdppreferences.ui:832
-#, fuzzy, kde-format
-#| msgid "Protocol:"
+#, kde-format
 msgid "Protocols:"
-msgstr "Protokols:"
+msgstr "Protokoli:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
 #: rdp/rdppreferences.ui:841
@@ -3065,6 +3029,8 @@ msgstr "NLA"
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr ""
+"Tīkla līmeņa autentificēšana: pierakstīšanās notiek pirms attālās sesijas "
+"sākuma."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
 #: rdp/rdppreferences.ui:851
@@ -3077,6 +3043,7 @@ msgstr "TLS"
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr ""
+"TLS šifrēšana, pierakstīšanās notiek attālā datora pierakstīšanās ekrānā."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
 #: rdp/rdppreferences.ui:861
@@ -3088,7 +3055,7 @@ msgstr "RDP"
 #: rdp/rdppreferences.ui:864
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
-msgstr ""
+msgstr "Standarta RDP drošība — vecāka šifrēšana, kas iebūvēta protokolā."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
 #: rdp/rdppreferences.ui:871
@@ -3103,6 +3070,8 @@ msgid ""
 "Extended Network Level Authentication, which also checks that the account "
 "may sign in before the session starts."
 msgstr ""
+"Paplašinātā tīkla līmeņa autentificēšana, kas pirms sesijas sākuma pārbauda "
+"arī to, vai kontam ir atļauts pierakstīties."
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
 #: rdp/rdppreferences.ui:896
@@ -3117,13 +3086,14 @@ msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
 "to older servers."
 msgstr ""
+"Vājākā TLS šifrēšana, ko pieņemt. Ar augstāku līmeni var neizdoties "
+"savienoties ar vecākiem serveriem."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
 #: rdp/rdppreferences.ui:916
-#, fuzzy, kde-format
-#| msgid "any"
+#, kde-format
 msgid "Any"
-msgstr "jebkāda"
+msgstr "Jebkāds"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
 #: rdp/rdppreferences.ui:921
@@ -3157,10 +3127,9 @@ msgstr "256 biti"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
 #: rdp/rdppreferences.ui:949
-#, fuzzy, kde-format
-#| msgid "Authentication Package List:"
+#, kde-format
 msgid "Authentication packages:"
-msgstr "Autentifikācijas pakotņu saraksts:"
+msgstr "Autentificēšanas pakotnes:"
 
 #. i18n: ectx: property (toolTip), widget (QLabel, authPkgListLabel)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
@@ -3174,30 +3143,33 @@ msgid ""
 "packages are explicitly forbidden. For Kerberos-only authentication (e.g. "
 "Active Directory Protected Users accounts), uncheck NTLM."
 msgstr ""
+"Atzīmētās pakotnes var izmantot CredSSP/NLA saskaņošanā; neatzīmētās "
+"pakotnes ir tieši aizliegtas. Autentificēšanai tikai ar Kerberos (piemēram, "
+"Active Directory „Protected Users“ kontiem) noņemiet atzīmi no NTLM."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #: rdp/rdppreferences.ui:961
 #, kde-format
 msgid "Kerberos"
-msgstr ""
+msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #: rdp/rdppreferences.ui:971
 #, kde-format
 msgid "NTLM"
-msgstr ""
+msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
 #: rdp/rdppreferences.ui:981
 #, kde-format
 msgid "U2U"
-msgstr ""
+msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1006
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
-msgstr ""
+msgstr "Nepiesaistītiem domēniem izmantot noklusējuma Kerberos apgabalu"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
 #: rdp/rdppreferences.ui:1009
@@ -3208,6 +3180,10 @@ msgid ""
 "to that realm. Leave this unchecked if the default realm is unrelated to "
 "this connection."
 msgstr ""
+"Ieslēdziet šo alternatīvam pierakstīšanās sufiksam, kas izmanto Kerberos "
+"konfigurācijas noklusējuma apgabalu. Darbvirsmas un vārtejas pierakstīšanās "
+"vārdi var tikt nosūtīti uz šo apgabalu. Neatzīmējiet šo, ja noklusējuma "
+"apgabals nav saistīts ar šo savienojumu."
 
 #: rdp/rdpsession.cpp:1216
 #, kde-format
@@ -3221,9 +3197,9 @@ msgid ""
 msgstr ""
 "Resursdators: %1:%2\n"
 "Kopējais nosaukums: %3\n"
-"Temats: %4\n"
+"Subjekts: %4\n"
 "Izdevējs: %5\n"
-"Digitālnospiedums: %6\n"
+"Pirkstu nospiedums: %6\n"
 
 #: rdp/rdpview.cpp:125
 #, kde-format
@@ -3235,51 +3211,49 @@ msgstr "Atcerēties šo sertifikātu"
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
-msgstr ""
+msgstr "Vārtejas ziņojums"
 
 #: rdp/rdpview.cpp:143
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
-msgstr ""
+msgstr "Lai savienotos caur vārteju %1, jāpieņem šis ziņojums:"
 
 #: rdp/rdpview.cpp:150
-#, fuzzy, kde-format
-#| msgid "Accept"
+#, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
-msgstr "Pieņemt"
+msgstr "&Pieņemt"
 
 #: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
-msgstr ""
+msgstr "&Noraidīt"
 
 #: rdp/rdpview.cpp:181
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
-msgstr ""
+msgstr "Vārtejas %1 ziņojums"
 
 #: rdp/rdpview.cpp:537
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
-msgstr ""
+msgstr "KRDC – ekrāns %1"
 
 #: rdp/rdpviewfactory.cpp:187
 #, kde-format
 msgctxt "@info %1 is a server address"
 msgid "This file requires a gateway, but its address “%1” is not valid."
-msgstr ""
+msgstr "Šai datnei nepieciešama vārteja, bet tās adrese „%1“ nav derīga."
 
 #: rdp/rdpviewfactory.cpp:188
-#, fuzzy, kde-format
-#| msgid "Gateway"
+#, kde-format
 msgctxt "@title:window"
 msgid "Invalid Gateway"
-msgstr "Vārteja"
+msgstr "Nederīga vārteja"
 
 #: rdp/rdpviewfactory.cpp:197
 #, kde-format
@@ -3288,24 +3262,26 @@ msgid ""
 "This file connects through the gateway “%1”, which could capture your login "
 "details. Continue only if you trust this file."
 msgstr ""
+"Šī datne savienojas caur vārteju „%1“, kas varētu pārtvert jūsu "
+"pierakstīšanās datus. Turpiniet tikai tad, ja uzticaties šai datnei."
 
 #: rdp/rdpviewfactory.cpp:200
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Gateway from File?"
-msgstr ""
+msgstr "Izmantot vārteju no datnes?"
 
 #: rdp/sharedfolderfield.cpp:18
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Not shared"
-msgstr ""
+msgstr "Nav koplietota"
 
 #: rdp/sharedfolderfield.cpp:20
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Removable drives"
-msgstr ""
+msgstr "Noņemamie diski"
 
 #: rdp/sharedfolderfield.cpp:22
 #, kde-format
@@ -3314,60 +3290,62 @@ msgid ""
 "USB drives and memory cards, including ones plugged in during the session. "
 "Network shares are not included."
 msgstr ""
+"USB diski un atmiņas kartes, ieskaitot sesijas laikā pievienotās. Tīkla "
+"koplietojumi nav iekļauti."
 
 #: rdp/sharedfolderfield.cpp:33
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Downloads"
-msgstr ""
+msgstr "Lejupielādes"
 
 #: rdp/sharedfolderfield.cpp:34
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Documents"
-msgstr ""
+msgstr "Dokumenti"
 
 #: rdp/sharedfolderfield.cpp:36
 #, kde-format
 msgctxt "@item:inlistbox shared folder"
 msgid "Other Folder…"
-msgstr ""
+msgstr "Cita mape…"
 
 #: rdp/sharedfolderfield.cpp:65
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 a stored value"
 msgid "%1 (not supported)"
-msgstr ""
+msgstr "%1 (netiek atbalstīta)"
 
 #: rdp/sharedfolderfield.cpp:69
 #, kde-format
 msgctxt "@item:inlistbox shared folder, %1 its name, %2 its path"
 msgid "%1 (%2)"
-msgstr ""
+msgstr "%1 (%2)"
 
 #: rdp/sharedfolderfield.cpp:102
 #, kde-format
 msgctxt "@title:window"
 msgid "Choose Shared Folder"
-msgstr ""
+msgstr "Izvēlēties koplietoto mapi"
 
 #: rdp/smartcardreaderfield.cpp:33
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader, %1 is its saved name"
 msgid "%1 (not detected)"
-msgstr ""
+msgstr "%1 (nav atrasts)"
 
 #: rdp/smartcardreaderfield.cpp:50
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "Not shared"
-msgstr ""
+msgstr "Nav koplietots"
 
 #: rdp/smartcardreaderfield.cpp:51
 #, kde-format
 msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
-msgstr ""
+msgstr "Visi lasītāji"
 
 #: remotedesktopsmodel.cpp:108
 #, kde-format
@@ -3409,7 +3387,7 @@ msgstr "Pievienot „%1“ grāmatzīmēm"
 #, kde-format
 msgctxt "Header of the connections list, whether the connection is a favorite"
 msgid "Favorite"
-msgstr ""
+msgstr "Izlase"
 
 #: remotedesktopsmodel.cpp:176
 #, kde-format
@@ -3454,17 +3432,23 @@ msgid_plural ""
 "The text has %1 lines. Typing it presses Enter after each line, which can "
 "run commands."
 msgstr[0] ""
+"Tekstā ir %1 rinda. Rakstot pēc katras rindas tiek nospiests Enter, kas var "
+"palaist komandas."
 msgstr[1] ""
+"Tekstā ir %1 rindas. Rakstot pēc katras rindas tiek nospiests Enter, kas var "
+"palaist komandas."
 msgstr[2] ""
+"Tekstā ir %1 rindu. Rakstot pēc katras rindas tiek nospiests Enter, kas var "
+"palaist komandas."
 
 #: sessionactions.cpp:103
 #, kde-format
 msgctxt "@info %2 is a duration such as 2 hours and 5 minutes"
 msgid "Typing %1 character takes %2."
 msgid_plural "Typing %1 characters takes %2."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "%1 rakstzīmes ierakstīšana aizņem %2."
+msgstr[1] "%1 rakstzīmju ierakstīšana aizņem %2."
+msgstr[2] "%1 rakstzīmju ierakstīšana aizņem %2."
 
 #: sessionactions.cpp:115
 #, kde-format
@@ -3485,7 +3469,7 @@ msgstr "Tikai skatīšanās"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Watch the remote desktop without sending it keyboard or mouse input"
-msgstr ""
+msgstr "Skatīties attālo darbvirsmu, nesūtot uz to tastatūras vai peles ievadi"
 
 #: sessionactions.cpp:124
 #, kde-format
@@ -3493,11 +3477,10 @@ msgid "Clipboard Sharing"
 msgstr "Starpliktuves kopīgošana"
 
 #: sessionactions.cpp:125
-#, fuzzy, kde-format
-#| msgid "Here you can specify the desktop environment of the remote desktop."
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Share the clipboard between this computer and the remote desktop"
-msgstr "Šeit varat norādīt attālinātās darbvirsmas vidi."
+msgstr "Koplietot starpliktuvi starp šo datoru un attālo darbvirsmu"
 
 #: sessionactions.cpp:128
 #, kde-format
@@ -3510,137 +3493,126 @@ msgid "Local Cursor"
 msgstr "Lokālais kursors"
 
 #: sessionactions.cpp:143
-#, fuzzy, kde-format
-#| msgid "Switch to Window Mode"
+#, kde-format
 msgid "Fit to Window"
-msgstr "Pārslēgties uz loga režīmu"
+msgstr "Ietilpināt logā"
 
 #: sessionactions.cpp:144
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Scale the remote desktop to fit the window"
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "Mērogot attālo darbvirsmu, lai tā ietilptu logā"
 
 #: sessionactions.cpp:148
-#, fuzzy, kde-format
-#| msgid "Switch to Window Mode"
+#, kde-format
 msgid "Fit to Width"
-msgstr "Pārslēgties uz loga režīmu"
+msgstr "Ietilpināt platumā"
 
 #: sessionactions.cpp:149
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the width of the window"
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "Mērogot attālo darbvirsmu, lai tā ietilptu loga platumā"
 
 #: sessionactions.cpp:154
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgid "Fit to Height"
-msgstr "Au&gstums:"
+msgstr "Ietilpināt augstumā"
 
 #: sessionactions.cpp:155
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Zoom the remote desktop to fit the height of the window"
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "Mērogot attālo darbvirsmu, lai tā ietilptu loga augstumā"
 
 #: sessionactions.cpp:161
 #, kde-format
 msgid "Zoom In"
-msgstr ""
+msgstr "Tuvināt"
 
 #: sessionactions.cpp:166
 #, kde-format
 msgid "Zoom Out"
-msgstr ""
+msgstr "Tālināt"
 
 #: sessionactions.cpp:171
-#, fuzzy, kde-format
-#| msgid "Scale to Size:"
+#, kde-format
 msgid "Actual Size"
-msgstr "Mērogot uz izmēru:"
+msgstr "Faktiskais izmērs"
 
 #: sessionactions.cpp:182
 #, kde-format
 msgid "Zoom"
-msgstr ""
+msgstr "Tālummaiņa"
 
 #: sessionactions.cpp:202
 #, kde-format
 msgid "Send Key Combination"
-msgstr ""
+msgstr "Sūtīt taustiņu kombināciju"
 
 #: sessionactions.cpp:203
 #, kde-format
 msgctxt "@action:button Send a key combination to the remote desktop"
 msgid "Send Keys"
-msgstr ""
+msgstr "Sūtīt taustiņus"
 
 #: sessionactions.cpp:215
 #, kde-format
 msgctxt "@action %1 is a key combination, such as Ctrl+Alt+Del"
 msgid "Send %1"
-msgstr ""
+msgstr "Sūtīt %1"
 
 #: sessionactions.cpp:224 sessionactions.cpp:330
 #, kde-format
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "Ierakstīt starpliktuves tekstu"
 
 #: sessionactions.cpp:235
 #, kde-format
 msgid "Virtual Terminal"
-msgstr ""
+msgstr "Virtuālais terminālis"
 
 #: sessionactions.cpp:304 zoomslideraction.cpp:43
 #, kde-format
 msgctxt "@action:button zoom level, %1 is a percentage"
 msgid "%1%"
-msgstr ""
+msgstr "%1%"
 
 #: sessionactions.cpp:307
-#, fuzzy, kde-format
-#| msgid "Filter"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit"
-msgstr "Filtrs"
+msgstr "Ietilpināt"
 
 #: sessionactions.cpp:310
-#, fuzzy, kde-format
-#| msgid "&Width:"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Width"
-msgstr "&Platums:"
+msgstr "Ietilpināt platumā"
 
 #: sessionactions.cpp:313
-#, fuzzy, kde-format
-#| msgid "H&eight:"
+#, kde-format
 msgctxt "@action:button zoom level"
 msgid "Fit Height"
-msgstr "Au&gstums:"
+msgstr "Ietilpināt augstumā"
 
 #: sessionactions.cpp:317
 #, kde-format
 msgctxt "@info:tooltip %1 is a zoom level, such as Fit or 150%"
 msgid "Zoom: %1"
-msgstr ""
+msgstr "Tālummaiņa: %1"
 
 #: sessionactions.cpp:326
 #, kde-format
 msgctxt "@action"
 msgid "Stop Typing"
-msgstr ""
+msgstr "Pārtraukt rakstīšanu"
 
 #: sessionactions.cpp:328
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info:tooltip"
 msgid "Stop typing the clipboard text"
-msgstr "Nokopēt ekrānattēlu uz starpliktuvi"
+msgstr "Pārtraukt starpliktuves teksta ierakstīšanu"
 
 #: sessionactions.cpp:333
 #, kde-format
@@ -3649,32 +3621,32 @@ msgid ""
 "Type the text on the clipboard, for login screens and other places where "
 "pasting does not work"
 msgstr ""
+"Ierakstīt starpliktuvē esošo tekstu — pierakstīšanās ekrāniem un citām "
+"vietām, kur ielīmēšana nedarbojas"
 
 #: sessionactions.cpp:350
-#, fuzzy, kde-format
-#| msgid "Copy Screenshot to Clipboard"
+#, kde-format
 msgctxt "@info"
 msgid "Screenshot copied to the clipboard."
-msgstr "Nokopēt ekrānattēlu uz starpliktuvi"
+msgstr "Ekrānattēls nokopēts starpliktuvē."
 
 #: sessionactions.cpp:417
 #, kde-format
 msgctxt "@info"
 msgid "The clipboard contains no text."
-msgstr ""
+msgstr "Starpliktuvē nav teksta."
 
 #: sessionactions.cpp:439
 #, kde-format
 msgctxt "@title:window"
 msgid "Type Clipboard Text"
-msgstr ""
+msgstr "Ierakstīt starpliktuves tekstu"
 
 #: sessionactions.cpp:440
-#, fuzzy, kde-format
-#| msgid "Type"
+#, kde-format
 msgctxt "@action:button"
 msgid "Type Text"
-msgstr "Tips"
+msgstr "Ierakstīt tekstu"
 
 #: sessionactions.cpp:450
 #, kde-format
@@ -3686,20 +3658,26 @@ msgid_plural ""
 "%1 characters could not be typed, because the remote desktop has no key for "
 "them."
 msgstr[0] ""
+"%1 rakstzīmi nevarēja ierakstīt, jo attālajai darbvirsmai nav tai atbilstoša "
+"taustiņa."
 msgstr[1] ""
+"%1 rakstzīmes nevarēja ierakstīt, jo attālajai darbvirsmai nav tām "
+"atbilstošu taustiņu."
 msgstr[2] ""
+"%1 rakstzīmju nevarēja ierakstīt, jo attālajai darbvirsmai nav tām "
+"atbilstošu taustiņu."
 
 #: spice/spiceconnection.cpp:79
 #, kde-format
 msgctxt "@label"
 msgid "This connection needs its connection file."
-msgstr ""
+msgstr "Šim savienojumam ir nepieciešama tā savienojuma datne."
 
 #: spice/spiceconnection.cpp:80
 #, kde-format
 msgctxt "@info"
 msgid "Open a new .vv file for this virtual machine."
-msgstr ""
+msgstr "Atveriet jaunu šīs virtuālās mašīnas .vv datni."
 
 #: spice/spiceconnection.cpp:865
 #, kde-format
@@ -3708,17 +3686,19 @@ msgid ""
 "The server rejected the password in the connection file, which may have "
 "expired. Open a new file, or enter the password."
 msgstr ""
+"Serveris noraidīja savienojuma datnē esošo paroli, kurai, iespējams, "
+"beidzies derīgums. Atveriet jaunu datni vai ievadiet paroli."
 
 #: spice/spiceconnection.cpp:867
 #, kde-format
 msgid "Authentication is required to connect to <b>%1</b>."
-msgstr ""
+msgstr "Lai savienotos ar <b>%1</b>, nepieciešama autentificēšana."
 
 #: spice/spiceconnection.cpp:927
 #, kde-format
 msgctxt "@label"
 msgid "The TLS handshake failed."
-msgstr ""
+msgstr "TLS rokasspiediens neizdevās."
 
 #: spice/spiceconnection.cpp:928
 #, kde-format
@@ -3727,14 +3707,14 @@ msgid ""
 "Check whether the server accepts TLS only on a separate port, and that its "
 "certificate is trusted."
 msgstr ""
+"Pārbaudiet, vai serveris pieņem TLS tikai atsevišķā portā un vai tā "
+"sertifikāts ir uzticams."
 
 #: spice/spiceconnection.cpp:931
-#, fuzzy, kde-format
-#| msgctxt "@label"
-#| msgid "The server refused the connection request."
+#, kde-format
 msgctxt "@label"
 msgid "The server rejected the SPICE connection."
-msgstr "Serveris noraidīja savienojuma pieprasījumu."
+msgstr "Serveris noraidīja SPICE savienojumu."
 
 #: spice/spiceconnection.cpp:932
 #, kde-format
@@ -3743,6 +3723,8 @@ msgid ""
 "Check that this port belongs to a SPICE server with a compatible protocol "
 "version."
 msgstr ""
+"Pārbaudiet, vai šis ports pieder SPICE serverim ar saderīgu protokola "
+"versiju."
 
 #: spice/spiceconnection.cpp:942
 #, kde-format
@@ -3751,6 +3733,8 @@ msgid ""
 "Make sure the virtual machine is running, and its SPICE display listens on "
 "this address."
 msgstr ""
+"Pārliecinieties, ka virtuālā mašīna darbojas un tās SPICE displejs klausās "
+"šajā adresē."
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, dynamicResolutionRadio)
 #: spice/spicepreferences.ui:67
@@ -3758,7 +3742,7 @@ msgstr ""
 msgid ""
 "Keep the remote desktop the size of the window. The guest must run spice-"
 "vdagent."
-msgstr ""
+msgstr "Uzturēt attālo darbvirsmu loga izmērā. Viesī jādarbojas spice-vdagent."
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, fixedResolutionCombo)
 #: spice/spicepreferences.ui:107
@@ -3767,45 +3751,44 @@ msgid ""
 "The fixed resolution requested from the remote desktop. The guest must run "
 "spice-vdagent to change its resolution."
 msgstr ""
+"No attālās darbvirsmas pieprasītā fiksētā izšķirtspēja. Lai mainītu tās "
+"izšķirtspēju, viesī jādarbojas spice-vdagent."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:254
-#, fuzzy, kde-format
-#| msgid "On This Computer"
+#, kde-format
 msgid "&Play on this computer"
-msgstr "Šajā datorā"
+msgstr "&Atskaņot šajā datorā"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableAudio)
 #: spice/spicepreferences.ui:257
-#, fuzzy, kde-format
-#| msgid "Here you can specify the desktop environment of the remote desktop."
+#, kde-format
 msgid "Play audio from the remote desktop on this computer."
-msgstr "Šeit varat norādīt attālinātās darbvirsmas vidi."
+msgstr "Atskaņot attālās darbvirsmas audio šajā datorā."
 
 #. i18n: ectx: property (text), widget (QLabel, microphoneLabel)
 #: spice/spicepreferences.ui:267
 #, kde-format
 msgid "Microphone:"
-msgstr ""
+msgstr "Mikrofons:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:277
 #, kde-format
 msgid "&Use this computer's microphone"
-msgstr ""
+msgstr "&Izmantot šī datora mikrofonu"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SpiceEnableMicrophone)
 #: spice/spicepreferences.ui:280
 #, kde-format
 msgid "Let the remote desktop record from this computer's microphone."
-msgstr ""
+msgstr "Ļaut attālajai darbvirsmai ierakstīt no šī datora mikrofona."
 
 #. i18n: ectx: property (text), widget (QLabel, imageCompressionLabel)
 #: spice/spicepreferences.ui:294
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgid "Image &compression:"
-msgstr "Sesijas"
+msgstr "Attēlu &saspiešana:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:313
@@ -3816,54 +3799,58 @@ msgid ""
 "least bandwidth; LZ4 and Off need the least processing time, for fast local "
 "networks. The server may not support every method."
 msgstr ""
+"Saspiešana, kurai serverim attēlos jādod priekšroka. Automātiskie režīmi "
+"fotogrāfiskiem attēliem izmanto QUIC, bet pārējiem — GLZ vai LZ. GLZ vajag "
+"vismazāko joslas platumu; LZ4 un „Izslēgts“ vajag vismazāko apstrādes laiku "
+"— ātriem lokālajiem tīkliem. Serveris var neatbalstīt visas metodes."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:317
 #, kde-format
 msgid "Server Default"
-msgstr ""
+msgstr "Servera noklusējums"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:322
 #, kde-format
 msgid "Off"
-msgstr ""
+msgstr "Izslēgts"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:327
 #, kde-format
 msgid "Automatic (GLZ)"
-msgstr ""
+msgstr "Automātisks (GLZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:332
 #, kde-format
 msgid "Automatic (LZ)"
-msgstr ""
+msgstr "Automātisks (LZ)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:337
 #, kde-format
 msgid "QUIC"
-msgstr ""
+msgstr "QUIC"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:342
 #, kde-format
 msgid "GLZ"
-msgstr ""
+msgstr "GLZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:347
 #, kde-format
 msgid "LZ"
-msgstr ""
+msgstr "LZ"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_SpiceImageCompression)
 #: spice/spicepreferences.ui:352
 #, kde-format
 msgid "LZ4"
-msgstr ""
+msgstr "LZ4"
 
 #: spice/spiceviewfactory.cpp:167
 #, kde-format
@@ -3872,12 +3859,14 @@ msgid ""
 "This file connects through the proxy “%1”, which could intercept the "
 "session. Continue only if you trust this file."
 msgstr ""
+"Šī datne savienojas caur starpniekserveri „%1“, kas varētu pārtvert sesiju. "
+"Turpiniet tikai tad, ja uzticaties šai datnei."
 
 #: spice/spiceviewfactory.cpp:169
 #, kde-format
 msgctxt "@title:window"
 msgid "Use Proxy from File?"
-msgstr ""
+msgstr "Izmantot starpniekserveri no datnes?"
 
 #: vnc/vncconnection.cpp:229
 #, kde-format
@@ -3890,10 +3879,9 @@ msgid "Access to the system requires a password."
 msgstr "Lai piekļūtu šai sistēmai, nepieciešama parole."
 
 #: vnc/vncconnection.cpp:233
-#, fuzzy, kde-format
-#| msgid "Authentication failed. Please try again."
+#, kde-format
 msgid "The connection was lost during the login. Please try again."
-msgstr "Neveiksmīga autentificēšanās. Mēģiniet vēlreiz."
+msgstr "Pierakstīšanās laikā savienojums tika zaudēts. Mēģiniet vēlreiz."
 
 #: vnc/vncconnection.cpp:288
 #, kde-format
@@ -3909,38 +3897,40 @@ msgid ""
 "Wait a few minutes. The server blocks logins for a while after several "
 "failed attempts."
 msgstr ""
+"Pagaidiet dažas minūtes. Pēc vairākiem neveiksmīgiem mēģinājumiem serveris "
+"uz laiku bloķē pierakstīšanos."
 
 #: vnc/vncconnection.cpp:292
 #, kde-format
 msgctxt "@info"
 msgid "Then connect again and enter the password carefully."
-msgstr ""
+msgstr "Tad savienojieties vēlreiz un uzmanīgi ievadiet paroli."
 
 #: vnc/vncconnection.cpp:298
 #, kde-format
 msgctxt "@label"
 msgid ""
 "The server requires an authentication method that KRDC does not support."
-msgstr ""
+msgstr "Serveris pieprasa autentificēšanas metodi, ko KRDC neatbalsta."
 
 #: vnc/vncconnection.cpp:300
 #, kde-format
 msgctxt "@info"
 msgid "Configure the VNC server to use VNC password authentication."
 msgstr ""
+"Konfigurējiet VNC serveri, lai tas izmantotu VNC paroles autentificēšanu."
 
 #. i18n: ectx: property (text), widget (QRadioButton, originalSizeRadio)
 #: vnc/vncpreferences.ui:49
 #, kde-format
 msgid "&Original size (no scaling)"
-msgstr ""
+msgstr "&Sākotnējais izmērs (bez mērogošanas)"
 
 #. i18n: ectx: property (text), widget (QRadioButton, scaleToWindowRadio)
 #: vnc/vncpreferences.ui:59
-#, fuzzy, kde-format
-#| msgid "Scale Remote Screen to Fit Window Size"
+#, kde-format
 msgid "&Scale to fit window"
-msgstr "Mērogot attālo ekrānu, lai tas ietilptu logā"
+msgstr "&Mērogot atbilstoši logam"
 
 #. i18n: ectx: property (toolTip), widget (QRadioButton, kcfg_VncResizeDesktop)
 #: vnc/vncpreferences.ui:69
@@ -3950,6 +3940,9 @@ msgid ""
 "the server does not allow this, the image is scaled to fit the window, but "
 "not in full screen mode."
 msgstr ""
+"Uzturēt attālās darbvirsmas izmēru vienādu ar loga izmēru visiem, kas to "
+"izmanto. Ja serveris to neatļauj, attēls tiek mērogots atbilstoši logam, bet "
+"ne pilnekrāna režīmā."
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:101
@@ -3958,45 +3951,45 @@ msgid ""
 "Color depth requested from the VNC server. Automatic uses 24-bit color for "
 "High, Medium, and Custom quality, and 8-bit color for Low quality."
 msgstr ""
+"No VNC servera pieprasītais krāsu dziļums. Automātiskais režīms izmanto 24 "
+"bitu krāsas augstai, vidējai un pielāgotai kvalitātei un 8 bitu krāsas zemai "
+"kvalitātei."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:105
 #, kde-format
 msgid "Automatic (Match Quality)"
-msgstr ""
+msgstr "Automātisks (atbilstoši kvalitātei)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:110
-#, fuzzy, kde-format
-#| msgid "True Color (24 Bit)"
+#, kde-format
 msgid "True Color (24-bit)"
 msgstr "Pilnas krāsas (24 biti)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:115
-#, fuzzy, kde-format
-#| msgid "High Color (16 Bit)"
+#, kde-format
 msgid "High Color (16-bit)"
 msgstr "Daudz krāsu (16 biti)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_VncColorDepth)
 #: vnc/vncpreferences.ui:120
-#, fuzzy, kde-format
-#| msgid "Low Color (8 Bit)"
+#, kde-format
 msgid "Low Color (8-bit, 256 colors)"
-msgstr "Maz krāsu (8 biti)"
+msgstr "Maz krāsu (8 biti, 256 krāsas)"
 
 #. i18n: ectx: attribute (title), widget (QWidget, inputTab)
 #: vnc/vncpreferences.ui:129
 #, kde-format
 msgid "Input"
-msgstr ""
+msgstr "Ievade"
 
 #. i18n: ectx: property (text), widget (QLabel, scrollMultiplierLabel)
 #: vnc/vncpreferences.ui:135
 #, kde-format
 msgid "Scroll m&ultiplier:"
-msgstr ""
+msgstr "Ritināšanas r&eizinātājs:"
 
 #. i18n: ectx: property (toolTip), widget (QSpinBox, kcfg_ScrollMultiplier)
 #: vnc/vncpreferences.ui:148
@@ -4004,6 +3997,8 @@ msgstr ""
 msgid ""
 "Number of scroll events sent to the remote desktop for each mouse wheel step."
 msgstr ""
+"Uz attālo darbvirsmu nosūtīto ritināšanas notikumu skaits par katru peles "
+"ritenīša soli."
 
 #. i18n: ectx: property (whatsThis), widget (QSpinBox, kcfg_ScrollMultiplier)
 #: vnc/vncpreferences.ui:151
@@ -4013,45 +4008,39 @@ msgid ""
 "step. Increase this if scrolling is too slow, for example with macOS Screen "
 "Sharing."
 msgstr ""
+"Uz attālo darbvirsmu nosūtīto ritināšanas notikumu skaits par katru peles "
+"ritenīša soli. Palieliniet to, ja ritināšana ir pārāk lēna, piemēram, ar "
+"„macOS Screen Sharing“."
 
 #. i18n: ectx: property (text), widget (QLabel, clipboardLabel)
 #: vnc/vncpreferences.ui:170
-#, fuzzy, kde-format
-#| msgid "Clipboard Sharing"
+#, kde-format
 msgid "Clipboard:"
-msgstr "Starpliktuves kopīgošana"
+msgstr "Starpliktuve:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_DontCopyPasswords)
 #: vnc/vncpreferences.ui:183
-#, fuzzy, kde-format
-#| msgid ""
-#| "Don't copy passwords from supported password managers to remote hosts"
+#, kde-format
 msgid "&Block passwords from password managers"
-msgstr ""
-"Nekopēt paroles no atbalstītiem paroļu pārvaldniekiem uz attāliem "
-"resursdatoriem"
+msgstr "&Bloķēt paroles no paroļu pārvaldniekiem"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_DontCopyPasswords)
 #: vnc/vncpreferences.ui:186
-#, fuzzy, kde-format
-#| msgid ""
-#| "Supported password managers (like KeePassXC) mark copied passwords with "
-#| "an additional MIME type \"x-kde-passwordManagerHint\" which is used for "
-#| "filtering."
+#, kde-format
 msgid ""
 "Supported password managers (like KeePassXC) mark copied passwords with the "
 "MIME type \"x-kde-passwordManagerHint\", which KRDC uses to avoid sending "
 "them to the remote clipboard."
 msgstr ""
 "Atbalstītie paroļu pārvaldnieki (piemēram, „KeePassXC“) kopētās paroles "
-"marķē ar papildu MIME tipu „x-kde-passwordManagerHint“, ko izmanto "
-"filtrēšanai."
+"marķē ar MIME tipu „x-kde-passwordManagerHint“, ko KRDC izmanto, lai tās "
+"nesūtītu uz attālo starpliktuvi."
 
 #. i18n: ectx: property (text), widget (QLabel, qualityLabel)
 #: vnc/vncpreferences.ui:200
 #, kde-format
 msgid "&Quality:"
-msgstr ""
+msgstr "&Kvalitāte:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_Quality)
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_Quality)
@@ -4061,32 +4050,32 @@ msgid ""
 "Select a preset for compression and JPEG settings, or adjust the individual "
 "controls below for a custom configuration."
 msgstr ""
+"Izvēlieties saspiešanas un JPEG iestatījumu sagatavi vai pielāgotai "
+"konfigurācijai mainiet atsevišķās vadīklas zemāk."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:235
 #, kde-format
 msgid "High (Lossless)"
-msgstr ""
+msgstr "Augsta (bez zudumiem)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:240
 #, kde-format
 msgid "Medium (Balanced)"
-msgstr ""
+msgstr "Vidēja (līdzsvarota)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:245
-#, fuzzy, kde-format
-#| msgid "New Connection"
+#, kde-format
 msgid "Low (Slow Connection)"
-msgstr "Jauns savienojums"
+msgstr "Zema (lēns savienojums)"
 
 #. i18n: ectx: property (text), widget (QLabel, compressionLabel)
 #: vnc/vncpreferences.ui:258
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgid "Com&pression:"
-msgstr "Sesijas"
+msgstr "Sas&piešana:"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncCompressLevel)
 #: vnc/vncpreferences.ui:286
@@ -4094,18 +4083,20 @@ msgstr "Sesijas"
 msgid ""
 "Compression level for image updates (0 = fastest, 9 = smallest bandwidth)."
 msgstr ""
+"Attēla atjauninājumu saspiešanas līmenis (0 = ātrākais, 9 = mazākais joslas "
+"platums)."
 
 #. i18n: ectx: property (text), widget (QLabel, jpegLabel)
 #: vnc/vncpreferences.ui:327
 #, kde-format
 msgid "JPEG:"
-msgstr ""
+msgstr "JPEG:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_VncEnableJpeg)
 #: vnc/vncpreferences.ui:340
 #, kde-format
 msgid "&Allow JPEG compression"
-msgstr ""
+msgstr "&Atļaut JPEG saspiešanu"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_VncEnableJpeg)
 #: vnc/vncpreferences.ui:343
@@ -4114,12 +4105,14 @@ msgid ""
 "Use lossy JPEG sub-encoding to reduce bandwidth on 16-bit and 24-bit "
 "connections."
 msgstr ""
+"Izmantot JPEG apakškodējumu ar zudumiem, lai samazinātu joslas platumu 16 "
+"bitu un 24 bitu savienojumos."
 
 #. i18n: ectx: property (text), widget (QLabel, jpegQualityLabel)
 #: vnc/vncpreferences.ui:353
 #, kde-format
 msgid "&JPEG quality:"
-msgstr ""
+msgstr "&JPEG kvalitāte:"
 
 #. i18n: ectx: property (toolTip), widget (QSlider, kcfg_VncJpegQuality)
 #: vnc/vncpreferences.ui:381
@@ -4128,41 +4121,83 @@ msgid ""
 "JPEG image quality when JPEG compression is enabled (0 = lowest quality, 9 = "
 "highest quality)."
 msgstr ""
+"JPEG attēla kvalitāte, ja ieslēgta JPEG saspiešana (0 = zemākā kvalitāte, 9 "
+"= augstākā kvalitāte)."
 
 #: zoomslideraction.cpp:175
 #, kde-format
 msgctxt "@label:slider"
 msgid "Zoom"
-msgstr ""
+msgstr "Tālummaiņa"
 
 #: zoomslideraction.cpp:221
 #, kde-format
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
-msgstr ""
+msgstr "Velciet, lai mainītu tālummaiņu no %1 līdz %2"
 
-#, fuzzy
-#~| msgid "Scaling Factor"
 #~ msgid "Scaling:"
-#~ msgstr "Mērogošanas koeficients"
+#~ msgstr "Mērogošana:"
 
-#, fuzzy
-#~| msgid "Reconnected."
+#~ msgctxt "@info diagnostic timeline"
+#~ msgid "Connection dropped, reconnecting: %1"
+#~ msgstr "Savienojums pārtrūka, savienojas no jauna: %1"
+
 #~ msgctxt "@info diagnostic timeline"
 #~ msgid "Reconnected"
-#~ msgstr "Savienojies no jauna."
+#~ msgstr "Savienots no jauna"
 
-#, fuzzy
-#~| msgid "Connecting to %1"
+#~ msgctxt "@info"
+#~ msgid "KRDC keeps trying until the connection is back."
+#~ msgstr "KRDC turpinās mēģināt, līdz savienojums atjaunosies."
+
 #~ msgctxt "@title"
 #~ msgid "Connection to %1 interrupted"
-#~ msgstr "Savienojas ar „%1“"
+#~ msgstr "Savienojums ar „%1“ pārtraukts"
 
-#, fuzzy
-#~| msgid "Disconnect"
 #~ msgctxt "@action:button"
 #~ msgid "&Disconnect"
-#~ msgstr "Atvienoties"
+#~ msgstr "&Atvienoties"
+
+#~ msgid "Resolution:"
+#~ msgstr "Izšķirtspēja:"
+
+#~ msgid ""
+#~ "Here you can specify the resolution of the remote desktop. This "
+#~ "resolution determines the size of the desktop that will be presented to "
+#~ "you."
+#~ msgstr ""
+#~ "Šeit varat norādīt attālās darbvirsmas izmēru. Izmērs nosaka, cik liela "
+#~ "būs jums parādītā darbvirsma."
+
+#~ msgid "Small (1280x720)"
+#~ msgstr "Maza (1280×720)"
+
+#~ msgid "Medium (1600x900)"
+#~ msgstr "Vidēja (1600×900)"
+
+#~ msgid "Large (1920x1080)"
+#~ msgstr "Liela (1920×1080)"
+
+#~ msgid "Custom Resolution (…)"
+#~ msgstr "Pielāgota izšķirtspēja (…)"
+
+#~ msgid ""
+#~ "This is the width of the remote desktop. You can only change this value "
+#~ "manually if you select Custom as desktop resolution above."
+#~ msgstr ""
+#~ "Šis ir attālās darbvirsmas platums. Jūs to varat mainīt tikai tad, ja "
+#~ "izvēlaties pielāgotu darbvirsmas izmēru."
+
+#~ msgid ""
+#~ "This is the height of the remote desktop. You can only change this value "
+#~ "manually if you select Custom as desktop resolution above."
+#~ msgstr ""
+#~ "Šis ir attālās darbvirsmas augstums. Jūs to varat mainīt tikai, ja "
+#~ "izvēlaties pielāgotu darbvirsmas izmēru."
+
+#~ msgid "Scale window contents to match resolution"
+#~ msgstr "Mērogot loga saturu, lai atbilstu izšķirtspējai"
 
 #~ msgid "Connect to a Windows Remote Desktop (RDP)"
 #~ msgstr "Pieslēgties „Windows“ sistēmas attālai darbvirsmai (RDP)"
@@ -4177,25 +4212,44 @@ msgstr ""
 #~ "<html>Ievadiet adresi. Ports nav obligāts<br /><i>Piemēram: "
 #~ "„rdpserver:3389“ (resursdators:ports)</i></html>"
 
-#, fuzzy
-#~| msgid "New RDP Connection…"
+#~ msgid "Enable &audio playback"
+#~ msgstr "Ieslēgt &audio atskaņošanu"
+
+#~ msgid "Network"
+#~ msgstr "Tīkls"
+
 #~ msgid "New SPICE Connection…"
-#~ msgstr "Jauns RDP savienojums…"
+#~ msgstr "Jauns SPICE savienojums…"
 
-#, fuzzy
-#~| msgid "Connect to a VNC Remote Desktop"
 #~ msgid "Connect to a SPICE Remote Desktop"
-#~ msgstr "Pieslēgties VNC attālajai darbvirsmai"
+#~ msgstr "Pieslēgties SPICE attālajai darbvirsmai"
 
-#, fuzzy
-#~| msgid ""
-#~| "<html>Enter the address here.<br /><i>Example: nxserver (host)</i></html>"
 #~ msgid ""
 #~ "<html>Enter the address here.<br /><i>Example: spice://myhost:5900</i></"
 #~ "html>"
 #~ msgstr ""
-#~ "<html>Šeit ievadiet adresi.<br /><i>Piemēram: nxserver (resursdators)</"
-#~ "i></html>"
+#~ "<html>Šeit ievadiet adresi.<br /><i>Piemēram: spice://myhost:5900</i></"
+#~ "html>"
+
+#~ msgid ""
+#~ "Choose whether to display the remote desktop at its original size or "
+#~ "scale it to a target window size."
+#~ msgstr ""
+#~ "Izvēlieties, vai rādīt attālo darbvirsmu tās sākotnējā izmērā vai mērogot "
+#~ "to līdz mērķa loga izmēram."
+
+#~ msgid "Custom Size (…)"
+#~ msgstr "Pielāgots izmērs (…)"
+
+#~ msgid "Target scaled width in pixels when Custom Size is selected above."
+#~ msgstr ""
+#~ "Mērķa mērogotais platums pikseļos, ja augstāk ir izvēlēts „Pielāgots "
+#~ "izmērs“."
+
+#~ msgid "Target scaled height in pixels when Custom Size is selected above."
+#~ msgstr ""
+#~ "Mērķa mērogotais augstums pikseļos, ja augstāk ir izvēlēts „Pielāgots "
+#~ "izmērs“."
 
 #~ msgid "New VNC Connection…"
 #~ msgstr "Jauns VNC savienojums…"
@@ -4208,40 +4262,7 @@ msgstr ""
 #~ "screen)</i></html>"
 #~ msgstr ""
 #~ "<html>Šeit ievadiet adresi.<br /><i>Piemēram: „vncserver:1“ (resursdators:"
-#~ "ports / ekrāns )</i></html>"
-
-#, fuzzy
-#~| msgid "Resolution"
-#~ msgid "Resolution:"
-#~ msgstr "Izšķirtspēja"
-
-#~ msgid ""
-#~ "Here you can specify the resolution of the remote desktop. This "
-#~ "resolution determines the size of the desktop that will be presented to "
-#~ "you."
-#~ msgstr ""
-#~ "Šeit varat norādīt attālās darbvirsmas izmēru. Izmērs nosaka, cik liela "
-#~ "būs jums parādītā darbvirsma."
-
-#~ msgid "Small (1280x720)"
-#~ msgstr "Maza (800×600)"
-
-#~ msgid "Medium (1600x900)"
-#~ msgstr "Vidēja (1600×900)"
-
-#~ msgid "Large (1920x1080)"
-#~ msgstr "Liela (1280×1024)"
-
-#~ msgid "Custom Resolution (…)"
-#~ msgstr "Pielāgota izšķirtspēja (…)"
-
-#~ msgid "Scale window contents to match resolution"
-#~ msgstr "Mērogot loga saturu, lai atbilstu izšķirtspējai"
-
-#, fuzzy
-#~| msgid "Custom Resolution (…)"
-#~ msgid "Custom Size (…)"
-#~ msgstr "Pielāgota izšķirtspēja (…)"
+#~ "ports / ekrāns)</i></html>"
 
 #~ msgid "Scale to Size:"
 #~ msgstr "Mērogot uz izmēru:"
@@ -4306,7 +4327,6 @@ msgstr ""
 #~ msgstr "Serveris nav atrasts."
 
 #, fuzzy
-#~| msgid "Switch to Full Screen Mode"
 #~ msgid "Only in full screen mode"
 #~ msgstr "Pārslēgties uz pilnekrāna režīmu"
 
@@ -4329,7 +4349,6 @@ msgstr ""
 #~ msgstr "Sagrābt taustiņus"
 
 #, fuzzy
-#~| msgid "Remember password (KWallet)"
 #~ msgid "Remember password"
 #~ msgstr "Atcerēties paroli („KWallet“)"
 
@@ -4437,7 +4456,6 @@ msgstr ""
 #~ msgstr "Telepathy Tubes integrācija"
 
 #, fuzzy
-#~| msgid "Access to the system requires a password."
 #~ msgctxt "@label"
 #~ msgid "Access to this system requires a password."
 #~ msgstr "Lai piekļūtu šai sistēmai nepieciešama parole."
@@ -4455,7 +4473,6 @@ msgstr ""
 #~ msgstr "Papildus iestatījumi:"
 
 #, fuzzy
-#~| msgid "Here you can enter additional rdesktop options."
 #~ msgid "Here you can enter additional xfreerdp (FreeRDP) options."
 #~ msgstr "Šeit jūs varat ievadīt papildus rdesktop opcijas."
 
@@ -4478,8 +4495,6 @@ msgstr ""
 #~ msgstr "Lūdzu ievadiet lietotājvārdu ar kuru vēlaties pieteikties."
 
 #, fuzzy
-#~| msgid ""
-#~| "Could not start \"rdesktop\"; make sure rdesktop is properly installed."
 #~ msgid "Could not start \"%1\"; make sure %1 is properly installed."
 #~ msgstr ""
 #~ "Neizdevās palaist \"rdesktop\"; pārliecinieties ka rpdesktop ir pareizi "
@@ -4489,9 +4504,6 @@ msgstr ""
 #~ msgstr "RDP kļūme"
 
 #, fuzzy
-#~| msgid ""
-#~| "The version of \"rdesktop\" you are using (%1) is too old:\n"
-#~| "rdesktop 1.3.2 or greater is required."
 #~ msgid ""
 #~ "The version of \"xfreerdp\" you are using is too old.\n"
 #~ "xfreerdp 1.0.2 or greater is required."
@@ -4503,21 +4515,16 @@ msgstr ""
 #~ msgstr "Neizdevās pieslēgties datoram."
 
 #, fuzzy
-#~| msgid "Authentication failed. Please try again."
 #~ msgid "Authentication failure, check credentials."
 #~ msgstr "Neveiksmīga autenficēšana. Mēģiniet vēlreiz."
 
 #, fuzzy
-#~| msgid "Connection attempt to host failed."
 #~ msgid ""
 #~ "Connection attempt to host failed. Security negotiation or connection "
 #~ "failure."
 #~ msgstr "Neizdevās pieslēgties datoram."
 
 #, fuzzy
-#~| msgid ""
-#~| "The application \"rdesktop\" cannot be found on your system; make sure "
-#~| "it is properly installed if you need RDP support."
 #~ msgid ""
 #~ "The application \"xfreerdp\" cannot be found on your system; make sure it "
 #~ "is properly installed if you need RDP support."
@@ -4631,9 +4638,6 @@ msgstr ""
 #~ msgstr "Jauns NX savienojums..."
 
 #, fuzzy
-#~| msgid ""
-#~| "<h1>KDE Remote Desktop Client</h1><br /><br />What would you like to do?"
-#~| "<br />"
 #~ msgid ""
 #~ "<h1>KDE Remote Desktop Client</h1><br />Enter or select the address of "
 #~ "the desktop you would like to connect to."
@@ -4664,7 +4668,6 @@ msgstr ""
 #~ msgstr "KDE attālinātas darbvirsmas savienojums"
 
 #, fuzzy
-#~| msgid "Filter"
 #~ msgctxt "Verb, to remove items that don't match"
 #~ msgid "Filter"
 #~ msgstr "Filtrs"
@@ -4744,6 +4747,5 @@ msgstr ""
 #~ msgstr "NX konfigurācija"
 
 #, fuzzy
-#~| msgid "Connection Failure"
 #~ msgid "rdesktop Failure"
 #~ msgstr "Savienojuma kļūda"
