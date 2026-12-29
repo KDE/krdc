@@ -254,35 +254,6 @@ void RdpView::setRemoteCursorPosition(QPoint position)
     }
 }
 
-qreal RdpView::cursorScaleForView(qreal viewScale) const
-{
-    switch (m_rdpConnection->hostSettings()->cursorScaleFactor()) {
-    case RdpHostSettings::CursorScaleFactor::DoNotScale:
-        return 1.0;
-    case RdpHostSettings::CursorScaleFactor::Custom:
-        return viewScale * (m_rdpConnection->hostSettings()->cursorScaleFactorCustom() / 100.0);
-    case RdpHostSettings::CursorScaleFactor::Auto:
-    default:
-        return viewScale;
-    }
-}
-
-void RdpView::updateConfiguration()
-{
-    RemoteView::updateConfiguration();
-    if (localCursorState() != CursorOn) {
-        if (!m_rdpConnection->viewOnly()) {
-            updateRemoteCursor();
-        }
-        update(m_paintedCursorRect | remoteCursorRect().toAlignedRect());
-    }
-    for (QWidget *window : std::as_const(m_monitorWindows)) {
-        if (auto *monitorView = window->findChild<RdpMonitorView *>()) {
-            monitorView->refreshCursor();
-        }
-    }
-}
-
 void RdpView::updateRemoteCursor()
 {
     // When the server has moved its cursor and told where it is, the cursor is
@@ -301,7 +272,7 @@ void RdpView::updateRemoteCursor()
 
     const qreal sx = width() / static_cast<qreal>(remoteSize.width());
     const qreal sy = height() / static_cast<qreal>(remoteSize.height());
-    setCursor(scaledRemoteCursor(m_remoteCursor, cursorScaleForView(qMin(sx, sy)), devicePixelRatioF()));
+    setCursor(scaledRemoteCursor(m_remoteCursor, qMin(sx, sy), devicePixelRatioF()));
 }
 
 QRectF RdpView::remoteCursorRect() const
@@ -310,14 +281,7 @@ QRectF RdpView::remoteCursorRect() const
         return {};
     }
 
-    const QRect remote = remoteRect();
-    const QSize viewSize = size();
-    if (remote.isEmpty() || viewSize.isEmpty()) {
-        return {};
-    }
-    const qreal sx = viewSize.width() / static_cast<qreal>(remote.width());
-    const qreal sy = viewSize.height() / static_cast<qreal>(remote.height());
-    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, remote, viewSize, cursorScaleForView(qMin(sx, sy)));
+    return remoteCursorRectInView(m_remoteCursor, *m_remoteCursorPosition, remoteRect(), size());
 }
 
 bool RdpView::scaling() const
@@ -422,9 +386,7 @@ void RdpView::paintEvent(QPaintEvent *event)
             painter.drawImage(QRectF(QPointF(), size), framebuffer, QRectF(framebuffer.rect()));
         }
 
-        const QRectF cursorRect = remoteCursorRect();
-        paintRemoteCursor(painter, m_remoteCursor, cursorRect);
-        m_paintedCursorRect = cursorRect.toAlignedRect();
+        paintRemoteCursor(painter, m_remoteCursor, remoteCursorRect());
     });
 }
 

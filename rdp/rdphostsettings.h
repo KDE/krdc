@@ -81,12 +81,6 @@ public:
         Factor180
     };
 
-    enum class CursorScaleFactor {
-        Auto,
-        DoNotScale,
-        Custom
-    };
-
     explicit RdpHostSettings(const KConfigGroup &configGroup);
 
     struct RdpKeyboardLayout {
@@ -206,12 +200,6 @@ public:
 
     DeviceScaleFactor deviceScaleFactor() const;
     void setDeviceScaleFactor(DeviceScaleFactor value);
-
-    CursorScaleFactor cursorScaleFactor() const;
-    void setCursorScaleFactor(CursorScaleFactor value);
-
-    int cursorScaleFactorCustom() const;
-    void setCursorScaleFactorCustom(int value);
 };
 
 /**

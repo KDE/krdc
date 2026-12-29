@@ -52,9 +52,7 @@ inline QCursor scaledRemoteCursor(const QCursor &cursor, qreal scale, qreal devi
 
     const qreal pixelScale = scale * dpr;
     const QSize size{qMax(1, qRound(pixmap.width() * pixelScale)), qMax(1, qRound(pixmap.height() * pixelScale))};
-    const bool integerUpscale = pixelScale >= 1.0 && std::abs(pixelScale - std::round(pixelScale)) < 1e-4;
-    const Qt::TransformationMode mode = integerUpscale ? Qt::FastTransformation : Qt::SmoothTransformation;
-    QPixmap scaledPixmap = (size == pixmap.size()) ? pixmap : pixmap.scaled(size, Qt::IgnoreAspectRatio, mode);
+    QPixmap scaledPixmap = (size == pixmap.size()) ? pixmap : pixmap.scaled(size, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
     scaledPixmap.setDevicePixelRatio(dpr);
 
     const QPoint hotSpot{qRound(cursor.hotSpot().x() * scale), qRound(cursor.hotSpot().y() * scale)};
@@ -71,7 +69,7 @@ inline QCursor scaledRemoteCursor(const QCursor &cursor, qreal scale, qreal devi
  * land. The rectangle is outside the view when the cursor is on a part of the
  * desktop that it does not show.
  */
-inline QRectF remoteCursorRectInView(const QCursor &cursor, QPoint position, const QRect &remoteRect, const QSize &viewSize, qreal cursorScale = 0.0)
+inline QRectF remoteCursorRectInView(const QCursor &cursor, QPoint position, const QRect &remoteRect, const QSize &viewSize)
 {
     const QPixmap pixmap = cursor.pixmap();
     if (pixmap.isNull() || remoteRect.isEmpty() || viewSize.isEmpty()) {
@@ -80,7 +78,7 @@ inline QRectF remoteCursorRectInView(const QCursor &cursor, QPoint position, con
 
     const qreal sx = viewSize.width() / static_cast<qreal>(remoteRect.width());
     const qreal sy = viewSize.height() / static_cast<qreal>(remoteRect.height());
-    const qreal scale = cursorScale > 0.0 ? cursorScale : qMin(sx, sy);
+    const qreal scale = qMin(sx, sy);
     const QPointF local{(position.x() - remoteRect.x()) * sx, (position.y() - remoteRect.y()) * sy};
     return QRectF{local - QPointF(cursor.hotSpot()) * scale, pixmap.deviceIndependentSize() * scale};
 }
@@ -90,13 +88,7 @@ inline void paintRemoteCursor(QPainter &painter, const QCursor &cursor, const QR
 {
     if (!rect.isEmpty()) {
         const QPixmap pixmap = cursor.pixmap();
-        if (pixmap.isNull()) {
-            return;
-        }
-        const qreal dpr = painter.device() ? painter.device()->devicePixelRatioF() : 1.0;
-        const qreal pixelScale = (rect.width() * dpr) / pixmap.width();
-        const bool integerUpscale = pixelScale >= 1.0 && std::abs(pixelScale - std::round(pixelScale)) < 1e-4;
-        painter.setRenderHint(QPainter::SmoothPixmapTransform, !integerUpscale);
+        painter.setRenderHint(QPainter::SmoothPixmapTransform);
         painter.drawPixmap(rect, pixmap, QRectF(pixmap.rect()));
     }
 }

@@ -28,7 +28,6 @@ public:
 
     void showLocalCursor(bool show);
     void setRemoteCursor(const QCursor &cursor);
-    void refreshCursor();
 
     /**
      * Where the remote cursor is painted, in remote pixels, or nothing while
@@ -65,12 +64,10 @@ private:
     bool handleTouchEvent(QTouchEvent *event);
     void updateRemoteCursor();
     QRectF remoteCursorRect() const;
-    qreal cursorScaleForView(qreal viewScale) const;
 
     RdpConnection *m_connection;
     QRect m_remoteRect;
     QCursor m_remoteCursor;
     std::optional<QPoint> m_remoteCursorPosition;
-    QRect m_paintedCursorRect;
     bool m_showLocalCursor = false;
 };

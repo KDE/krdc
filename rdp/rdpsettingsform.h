@@ -97,13 +97,6 @@ inline void setupRdpSettingsForm(const Ui::RdpPreferences &ui)
     updateScaleFactor(ui.kcfg_DesktopScaleFactor->currentIndex());
     QObject::connect(ui.kcfg_DesktopScaleFactor, &QComboBox::currentIndexChanged, customScaleFactor, updateScaleFactor);
 
-    QWidget *customCursorScaleFactor = ui.kcfg_CursorScaleFactorCustom;
-    const auto updateCursorScaleFactor = [customCursorScaleFactor](int index) {
-        customCursorScaleFactor->setVisible(index == int(RdpHostSettings::CursorScaleFactor::Custom));
-    };
-    updateCursorScaleFactor(ui.kcfg_CursorScaleFactor->currentIndex());
-    QObject::connect(ui.kcfg_CursorScaleFactor, &QComboBox::currentIndexChanged, customCursorScaleFactor, updateCursorScaleFactor);
-
     // The accelerated graphics modes only work with 32-bit color.
     QComboBox *colorDepth = ui.kcfg_ColorDepth;
     const auto updateColorDepth = [colorDepth](int index) {

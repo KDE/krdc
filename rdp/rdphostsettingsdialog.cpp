@@ -32,8 +32,6 @@ QWidget *RdpHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTun
     addQuickSetting(rdpUi.resolutionField);
     addQuickSetting(rdpUi.kcfg_Sound);
     addQuickSetting(rdpUi.kcfg_ShareMedia);
-    addLiveSetting(rdpUi.kcfg_CursorScaleFactor);
-    addLiveSetting(rdpUi.kcfg_CursorScaleFactorCustom);
     const auto isValidAddress = [](const QString &address) {
         return !RdpHostSettings::parseServerAddress(address).isEmpty();
     };
@@ -51,8 +49,6 @@ QWidget *RdpHostSettingsDialog::createProtocolSpecificConfigPage(QWidget *sshTun
     rdpUi.kcfg_DesktopScaleFactor->setCurrentIndex(int(m_settings.desktopScaleFactor()));
     rdpUi.kcfg_DesktopScaleFactorCustom->setValue(m_settings.desktopScaleFactorCustom());
     rdpUi.kcfg_DeviceScaleFactor->setCurrentIndex(int(m_settings.deviceScaleFactor()));
-    rdpUi.kcfg_CursorScaleFactor->setCurrentIndex(int(m_settings.cursorScaleFactor()));
-    rdpUi.kcfg_CursorScaleFactorCustom->setValue(m_settings.cursorScaleFactorCustom());
     RdpKeyboard::fillComboBox(rdpUi.kcfg_KeyboardLayout);
     RdpKeyboard::setCurrentLayout(rdpUi.kcfg_KeyboardLayout, m_settings.keyboardLayout());
     rdpUi.kcfg_Sound->setCurrentIndex(int(m_settings.sound()));
@@ -100,8 +96,6 @@ void RdpHostSettingsDialog::acceptConfig()
     m_settings.setDesktopScaleFactor(RdpHostSettings::DesktopScaleFactor(rdpUi.kcfg_DesktopScaleFactor->currentIndex()));
     m_settings.setDesktopScaleFactorCustom(rdpUi.kcfg_DesktopScaleFactorCustom->value());
     m_settings.setDeviceScaleFactor(RdpHostSettings::DeviceScaleFactor(rdpUi.kcfg_DeviceScaleFactor->currentIndex()));
-    m_settings.setCursorScaleFactor(RdpHostSettings::CursorScaleFactor(rdpUi.kcfg_CursorScaleFactor->currentIndex()));
-    m_settings.setCursorScaleFactorCustom(rdpUi.kcfg_CursorScaleFactorCustom->value());
     m_settings.setKeyboardLayout(RdpKeyboard::currentLayout(rdpUi.kcfg_KeyboardLayout));
     m_settings.setSound(RdpHostSettings::Sound(rdpUi.kcfg_Sound->currentIndex()));
     m_settings.setShareMedia(rdpUi.kcfg_ShareMedia->folder());
