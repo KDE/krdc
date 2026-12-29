@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:10+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-11-26 09:46+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -302,12 +302,12 @@ msgstr "תוספים"
 msgid "Plugin Configuration"
 msgstr "הגדרות תוספים"
 
-#: connectiondelegate.cpp:36
+#: connectiondelegate.cpp:40
 #, kde-format
 msgid "Less than a minute ago"
 msgstr "לפני פחות מדקה"
 
-#: connectiondelegate.cpp:38
+#: connectiondelegate.cpp:42
 #, kde-format
 msgid "A minute ago"
 msgid_plural "%1 minutes ago"
@@ -316,7 +316,7 @@ msgstr[1] "לפני שתי דקות"
 msgstr[2] "לפני %1 דקות"
 msgstr[3] "לפני %1 דקות"
 
-#: connectiondelegate.cpp:40
+#: connectiondelegate.cpp:44
 #, kde-format
 msgid "An hour ago"
 msgid_plural "%1 hours ago"
@@ -325,7 +325,7 @@ msgstr[1] "לפני שעתיים"
 msgstr[2] "לפני %1 שעות"
 msgstr[3] "לפני %1 שעות"
 
-#: connectiondelegate.cpp:43
+#: connectiondelegate.cpp:47
 #, kde-format
 msgid "Yesterday"
 msgid_plural "%1 days ago"
@@ -334,7 +334,7 @@ msgstr[1] "שלשום"
 msgstr[2] "לפני %1 יום"
 msgstr[3] "לפני %1 ימים"
 
-#: connectiondelegate.cpp:46
+#: connectiondelegate.cpp:50
 #, kde-format
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
@@ -343,7 +343,7 @@ msgstr[1] "לפני חודשיים"
 msgstr[2] "לפני %1 חודשים"
 msgstr[3] "לפני %1 חודשים"
 
-#: connectiondelegate.cpp:48
+#: connectiondelegate.cpp:52
 #, kde-format
 msgid "A year ago"
 msgid_plural "%1 years ago"
@@ -352,28 +352,28 @@ msgstr[1] "לפני שנתיים"
 msgstr[2] "לפני %1 שנה"
 msgstr[3] "לפני %1 שנים"
 
-#: connectionlistview.cpp:37
+#: connectionlistview.cpp:76
 #, fuzzy, kde-format
 #| msgid "Remote Desktops"
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr "שולחנות עבודה מרוחקים"
 
-#: connectionlistview.cpp:143
+#: connectionlistview.cpp:235
 #, fuzzy, kde-format
 #| msgid "Connect"
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "התחברות"
 
-#: connectionlistview.cpp:144
+#: connectionlistview.cpp:236
 #, fuzzy, kde-format
 #| msgid "Rename"
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "שינוי שם"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1230
+#: connectionlistview.cpp:238 mainwindow.cpp:1230
 #, fuzzy, kde-format
 #| msgctxt "@action:button"
 #| msgid "Edit Host Settings…"
@@ -381,52 +381,53 @@ msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "עריכת הגדרות מארח…"
 
-#: connectionlistview.cpp:149
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Favorite"
-msgstr ""
+#: connectionlistview.cpp:242
+#, fuzzy, kde-format
+#| msgid "Bookmarks"
+msgctxt "@action:inmenu whether the connection is bookmarked"
+msgid "Boo&kmark"
+msgstr "סימניות"
 
-#: connectionlistview.cpp:153
+#: connectionlistview.cpp:246
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "מחיקה"
 
-#: connectionlistview.cpp:169
+#: connectionlistview.cpp:262
 #, kde-format
 msgid "Rename %1"
 msgstr "שינוי השם של %1"
 
-#: connectionlistview.cpp:169
+#: connectionlistview.cpp:262
 #, kde-format
 msgid "Rename %1 to"
 msgstr "שינוי השם של %1 לשם"
 
-#: connectionlistview.cpp:178
+#: connectionlistview.cpp:271
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "למחוק את %1?"
 
-#: connectionlistview.cpp:178
+#: connectionlistview.cpp:271
 #, kde-format
 msgid "Delete %1"
 msgstr "מחיקת %1"
 
-#: connectionlistview.cpp:187
+#: connectionlistview.cpp:280
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr ""
 
-#: connectionlistview.cpp:203
+#: connectionlistview.cpp:296
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr ""
 
-#: connectionlistview.cpp:209
+#: connectionlistview.cpp:302
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
@@ -1252,73 +1253,73 @@ msgid ""
 "Reconnect automatically when a connection is lost. Hosts can override it."
 msgstr ""
 
-#: core/remoteconnection.cpp:852
+#: core/remoteconnection.cpp:871
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "נא למלא את סיסמת ה־SSH."
 
-#: core/remoteconnection.cpp:866
+#: core/remoteconnection.cpp:885
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr ""
 
-#: core/remoteconnection.cpp:869
+#: core/remoteconnection.cpp:888
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "שרת ה־SSH לא נגיש"
 
-#: core/remoteconnection.cpp:870
+#: core/remoteconnection.cpp:889
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "שרת ה־SSH לא קיבל את החיבור בפתחה %1."
 
-#: core/remoteconnection.cpp:872
+#: core/remoteconnection.cpp:891
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
 msgstr "נא לוודא ששרת ה־SSH פעיל ומאזין לפתחה %1."
 
-#: core/remoteconnection.cpp:873
+#: core/remoteconnection.cpp:892
 #, kde-format
 msgctxt "@info"
 msgid ""
 "Check the host name, and that the computer is reachable from this network."
 msgstr "יש לבדוק ששם המארח תקין ושהמחשב נגיש מהרשת."
 
-#: core/remoteconnection.cpp:874
+#: core/remoteconnection.cpp:893
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "לבדוק שאף חומת אש לא חוסמת חיבורי SSH."
 
-#: core/remoteconnection.cpp:878
+#: core/remoteconnection.cpp:897
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "כניסת SSH נכשלה"
 
-#: core/remoteconnection.cpp:879
+#: core/remoteconnection.cpp:898
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "שרת ה־SSH לא קיבל את בקשת החיבור."
 
-#: core/remoteconnection.cpp:880
+#: core/remoteconnection.cpp:899
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "שרת ה־SSH לא קיבל את בקשת החיבור עבור „%1”."
 
-#: core/remoteconnection.cpp:882
+#: core/remoteconnection.cpp:901
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
 msgstr ""
 
-#: core/remoteconnection.cpp:883
+#: core/remoteconnection.cpp:902
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1326,20 +1327,20 @@ msgid ""
 "and make sure it is authorized on the server."
 msgstr ""
 
-#: core/remoteconnection.cpp:884
+#: core/remoteconnection.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
 "If the SSH server does not allow password logins, set up key authentication."
 msgstr ""
 
-#: core/remoteconnection.cpp:888
+#: core/remoteconnection.cpp:907
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 
-#: core/remoteconnection.cpp:890
+#: core/remoteconnection.cpp:909
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1347,7 +1348,7 @@ msgid ""
 "again."
 msgstr ""
 
-#: core/remoteconnection.cpp:895
+#: core/remoteconnection.cpp:914
 #, fuzzy, kde-format
 #| msgctxt "@title connection error"
 #| msgid "Authentication failed"
@@ -1355,7 +1356,7 @@ msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "האימות נכשל."
 
-#: core/remoteconnection.cpp:898
+#: core/remoteconnection.cpp:917
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2607,9 +2608,11 @@ msgstr "רזולוציית המסך הנוכחית"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: rdp/rdppreferences.ui:136 rdp/rdppreferences.ui:279
-#: spice/spicepreferences.ui:139 vnc/vncpreferences.ui:250
+#: rdp/rdppreferences.ui:501 spice/spicepreferences.ui:139
+#: vnc/vncpreferences.ui:250
 #, kde-format
 msgid "Custom"
 msgstr "מותאם אישית"
@@ -2710,15 +2713,17 @@ msgstr "מקדם קנה מידה לשולחן העבודה:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #: rdp/rdppreferences.ui:269 rdp/rdppreferences.ui:334
-#: rdp/rdppreferences.ui:718
+#: rdp/rdppreferences.ui:491 rdp/rdppreferences.ui:797
 #, kde-format
 msgid "Auto"
 msgstr "אוטומטי"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:274
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
+#: rdp/rdppreferences.ui:274 rdp/rdppreferences.ui:496
 #, kde-format
 msgid "Do not scale"
 msgstr "לא לשנות קנה מדיה"
@@ -2815,45 +2820,58 @@ msgstr "רמת צבע גבוהה (16 סיביות)"
 msgid "Low Color (8 Bit)"
 msgstr "רמת צבע נמוכה (8 סיביות)"
 
+#. i18n: ectx: property (text), widget (QLabel, cursorScaleFactorLabel)
+#: rdp/rdppreferences.ui:457
+#, fuzzy, kde-format
+#| msgid "Desktop scale factor:"
+msgid "Cursor scale factor:"
+msgstr "מקדם קנה מידה לשולחן העבודה:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CursorScaleFactorCustom)
+#: rdp/rdppreferences.ui:515
+#, no-c-format, kde-format
+msgid "%"
+msgstr ""
+
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
-#: rdp/rdppreferences.ui:458 spice/spicepreferences.ui:238
+#: rdp/rdppreferences.ui:537 spice/spicepreferences.ui:238
 #, kde-format
 msgid "Local Resources"
 msgstr "משאבים מקומיים"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:464 spice/spicepreferences.ui:244
+#: rdp/rdppreferences.ui:543 spice/spicepreferences.ui:244
 #, kde-format
 msgctxt "label for soundsettings in preferences dialog"
 msgid "Sound:"
 msgstr "שמע:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:490
+#: rdp/rdppreferences.ui:569
 #, kde-format
 msgid "On This Computer"
 msgstr "במחשב הזה"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:495
+#: rdp/rdppreferences.ui:574
 #, kde-format
 msgid "On Remote Computer"
 msgstr "במחשב המרוחק"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:500
+#: rdp/rdppreferences.ui:579
 #, kde-format
 msgid "Disable Sound"
 msgstr "השבתת שמע"
 
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:587
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "&פריסת מקלדת:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:533
+#: rdp/rdppreferences.ui:612
 #, fuzzy, kde-format
 #| msgid ""
 #| "Use this to specify your keyboard layout. This layout setting is used to "
@@ -2867,32 +2885,32 @@ msgstr ""
 "הקודים הנכונים של המקלדת לשרת."
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:540
+#: rdp/rdppreferences.ui:619
 #, kde-format
 msgid "Shared folder:"
 msgstr "תיקייה משותפת:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
-#: rdp/rdppreferences.ui:556
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:563
+#: rdp/rdppreferences.ui:642
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr "כרטיס חכם משותף:"
 
 #. i18n: ectx: property (text), widget (QLabel, printersLabel)
-#: rdp/rdppreferences.ui:583
+#: rdp/rdppreferences.ui:662
 #, kde-format
 msgid "Printers:"
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
-#: rdp/rdppreferences.ui:590
+#: rdp/rdppreferences.ui:669
 #, fuzzy, kde-format
 #| msgctxt "@label"
 #| msgid "The session was disconnected from the remote computer."
@@ -2900,7 +2918,7 @@ msgid "Share with the remote computer"
 msgstr "ההפעלה נותקה מהמחשב המרוחק."
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
-#: rdp/rdppreferences.ui:593
+#: rdp/rdppreferences.ui:672
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Check that remote desktop sharing is enabled on the remote computer."
@@ -2909,26 +2927,26 @@ msgid ""
 msgstr "כדאי לוודא ששיתוף שולחן עבודה מרוחק פעיל במחשב המרוחק."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
+#: rdp/rdppreferences.ui:680 spice/spicepreferences.ui:288
 #: vnc/vncpreferences.ui:194
 #, kde-format
 msgid "Connection"
 msgstr "חיבור"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
-#: rdp/rdppreferences.ui:607
+#: rdp/rdppreferences.ui:686
 #, kde-format
 msgid "Session:"
 msgstr "הפעלה:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:614
+#: rdp/rdppreferences.ui:693
 #, kde-format
 msgid "Connect to the console (admin) session"
 msgstr "התחברות להפעלת המסוף (ניהול)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:617
+#: rdp/rdppreferences.ui:696
 #, kde-format
 msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
@@ -2936,13 +2954,13 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:624
+#: rdp/rdppreferences.ui:703
 #, kde-format
 msgid "Keep the remote session from locking"
 msgstr "למנוע מההפעלה המרוחק להינעל"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:627
+#: rdp/rdppreferences.ui:706
 #, kde-format
 msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
@@ -2950,138 +2968,138 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
-#: rdp/rdppreferences.ui:653
+#: rdp/rdppreferences.ui:732
 #, kde-format
 msgid "Connect through a Remote Desktop Gateway"
 msgstr "חיבור דרך שער שולחנות עבודה מרוחקים"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#: rdp/rdppreferences.ui:660 rdp/rdppreferences.ui:746
+#: rdp/rdppreferences.ui:739 rdp/rdppreferences.ui:825
 #, kde-format
 msgid "Server:"
 msgstr "שרת:"
 
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#: rdp/rdppreferences.ui:667 rdp/rdppreferences.ui:753
+#: rdp/rdppreferences.ui:746 rdp/rdppreferences.ui:832
 #, kde-format
 msgid "host:port"
 msgstr "host:port"
 
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#: rdp/rdppreferences.ui:674 rdp/rdppreferences.ui:760
+#: rdp/rdppreferences.ui:753 rdp/rdppreferences.ui:839
 #, kde-format
 msgid "Username:"
 msgstr "שם משתמש:"
 
 #. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
 #. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#: rdp/rdppreferences.ui:684 rdp/rdppreferences.ui:770
+#: rdp/rdppreferences.ui:763 rdp/rdppreferences.ui:849
 #, kde-format
 msgid "Password:"
 msgstr "סיסמה:"
 
 #. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:694
+#: rdp/rdppreferences.ui:773
 #, kde-format
 msgid "Domain:"
 msgstr "שם תחום:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:704
+#: rdp/rdppreferences.ui:783
 #, kde-format
 msgid "Transport type:"
 msgstr "סוג תעבורה:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:723 rdp/rdppreferences.ui:794
+#: rdp/rdppreferences.ui:802 rdp/rdppreferences.ui:873
 #, kde-format
 msgid "HTTP"
 msgstr "HTTP"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:728
+#: rdp/rdppreferences.ui:807
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
-#: rdp/rdppreferences.ui:739
+#: rdp/rdppreferences.ui:818
 #, kde-format
 msgid "Connect through a proxy server"
 msgstr "חיבור דרך שרת מתווך"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:780
+#: rdp/rdppreferences.ui:859
 #, kde-format
 msgid "Protocol:"
 msgstr "פרוטוקול:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:799
+#: rdp/rdppreferences.ui:878
 #, kde-format
 msgid "SOCKS"
 msgstr "SOCKS"
 
 #. i18n: ectx: attribute (title), widget (QWidget, securityTab)
-#: rdp/rdppreferences.ui:826
+#: rdp/rdppreferences.ui:905
 #, kde-format
 msgid "Security"
 msgstr "אבטחה"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
-#: rdp/rdppreferences.ui:832
+#: rdp/rdppreferences.ui:911
 #, kde-format
 msgid "Protocols:"
 msgstr "פרוטוקולים:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:841
+#: rdp/rdppreferences.ui:920
 #, kde-format
 msgid "NLA"
 msgstr "NLA"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:844
+#: rdp/rdppreferences.ui:923
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:851
+#: rdp/rdppreferences.ui:930
 #, kde-format
 msgid "TLS"
 msgstr "TLS"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:854
+#: rdp/rdppreferences.ui:933
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:861
+#: rdp/rdppreferences.ui:940
 #, kde-format
 msgid "RDP"
 msgstr "RDP"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:864
+#: rdp/rdppreferences.ui:943
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:871
+#: rdp/rdppreferences.ui:950
 #, kde-format
 msgid "Ext"
 msgstr "חיצוני"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:874
+#: rdp/rdppreferences.ui:953
 #, kde-format
 msgid ""
 "Extended Network Level Authentication, which also checks that the account "
@@ -3089,13 +3107,13 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:896
+#: rdp/rdppreferences.ui:975
 #, kde-format
 msgid "TLS security level:"
 msgstr "רמת אבטחת TLS:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:906
+#: rdp/rdppreferences.ui:985
 #, kde-format
 msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
@@ -3103,43 +3121,43 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:916
+#: rdp/rdppreferences.ui:995
 #, kde-format
 msgid "Any"
 msgstr "כלשהם"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:921
+#: rdp/rdppreferences.ui:1000
 #, kde-format
 msgid "80 bit"
 msgstr "80 סיביות"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:926
+#: rdp/rdppreferences.ui:1005
 #, kde-format
 msgid "112 bit"
 msgstr "112 סיביות"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:931
+#: rdp/rdppreferences.ui:1010
 #, kde-format
 msgid "128 bit"
 msgstr "128 סיביות"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:936
+#: rdp/rdppreferences.ui:1015
 #, kde-format
 msgid "192 bit"
 msgstr "192 סיביות"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:941
+#: rdp/rdppreferences.ui:1020
 #, kde-format
 msgid "256 bit"
 msgstr "256 סיביות"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:949
+#: rdp/rdppreferences.ui:1028
 #, kde-format
 msgid "Authentication packages:"
 msgstr "חבילות אימות:"
@@ -3148,8 +3166,8 @@ msgstr "חבילות אימות:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:952 rdp/rdppreferences.ui:964
-#: rdp/rdppreferences.ui:974 rdp/rdppreferences.ui:984
+#: rdp/rdppreferences.ui:1031 rdp/rdppreferences.ui:1043
+#: rdp/rdppreferences.ui:1053 rdp/rdppreferences.ui:1063
 #, kde-format
 msgid ""
 "Checked packages may be used during CredSSP/NLA negotiation; unchecked "
@@ -3158,31 +3176,31 @@ msgid ""
 msgstr ""
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
-#: rdp/rdppreferences.ui:961
+#: rdp/rdppreferences.ui:1040
 #, kde-format
 msgid "Kerberos"
 msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
-#: rdp/rdppreferences.ui:971
+#: rdp/rdppreferences.ui:1050
 #, kde-format
 msgid "NTLM"
 msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:981
+#: rdp/rdppreferences.ui:1060
 #, kde-format
 msgid "U2U"
 msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1006
+#: rdp/rdppreferences.ui:1085
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
 msgstr ""
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1009
+#: rdp/rdppreferences.ui:1088
 #, kde-format
 msgid ""
 "Enable this for an alternate sign-in suffix that uses the default realm in "
@@ -3191,7 +3209,7 @@ msgid ""
 "this connection."
 msgstr ""
 
-#: rdp/rdpsession.cpp:1216
+#: rdp/rdpsession.cpp:1235
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3207,43 +3225,43 @@ msgstr ""
 "מנפיק: %5\n"
 "טביעת אצבע: %6\n"
 
-#: rdp/rdpview.cpp:125
+#: rdp/rdpview.cpp:127
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "שמירת האישור הזה"
 
-#: rdp/rdpview.cpp:140
+#: rdp/rdpview.cpp:142
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
 msgstr ""
 
-#: rdp/rdpview.cpp:143
+#: rdp/rdpview.cpp:145
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
 msgstr ""
 
-#: rdp/rdpview.cpp:150
+#: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
 msgstr ""
 
-#: rdp/rdpview.cpp:152
+#: rdp/rdpview.cpp:154
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
 msgstr ""
 
-#: rdp/rdpview.cpp:181
+#: rdp/rdpview.cpp:183
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
 msgstr ""
 
-#: rdp/rdpview.cpp:537
+#: rdp/rdpview.cpp:645
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3353,62 +3371,78 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr "כל הקוראים"
 
-#: remotedesktopsmodel.cpp:108
+#: remotedesktopsmodel.cpp:135
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "סימניות"
 
-#: remotedesktopsmodel.cpp:110
+#: remotedesktopsmodel.cpp:137
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "היסטוריה"
 
-#: remotedesktopsmodel.cpp:112
+#: remotedesktopsmodel.cpp:139
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Zeroconf"
 msgstr "Zeroconf"
 
-#: remotedesktopsmodel.cpp:114
+#: remotedesktopsmodel.cpp:141
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "None"
 msgstr "אין"
 
-#: remotedesktopsmodel.cpp:131
+#: remotedesktopsmodel.cpp:158
 #, kde-format
 msgctxt "Remove the selected url from the bookarks menu"
 msgid "Remove the bookmark for %1."
 msgstr "הסרת %1 מהסימניות."
 
-#: remotedesktopsmodel.cpp:133
+#: remotedesktopsmodel.cpp:160
 #, kde-format
 msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "הוספת %1 לסימניות."
 
-#: remotedesktopsmodel.cpp:169
+#: remotedesktopsmodel.cpp:200
 #, kde-format
-msgctxt "Header of the connections list, whether the connection is a favorite"
-msgid "Favorite"
+msgctxt ""
+"Group in the connections list: bookmarks and history, %1 is their number"
+msgid "Saved (%1)"
 msgstr ""
 
-#: remotedesktopsmodel.cpp:176
+#: remotedesktopsmodel.cpp:202
+#, fuzzy, kde-format
+#| msgid "Disconnected: %1."
+msgctxt ""
+"Group in the connections list: hosts found on the network, %1 is their number"
+msgid "Discovered (%1)"
+msgstr "התנתקת: %1."
+
+#: remotedesktopsmodel.cpp:208
+#, fuzzy, kde-format
+#| msgid "Bookmarks"
+msgctxt "Header of the connections list, whether the connection is bookmarked"
+msgid "Bookmark"
+msgstr "סימניות"
+
+#: remotedesktopsmodel.cpp:215
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "שולחן עבודה מרוחק"
 
-#: remotedesktopsmodel.cpp:178
+#: remotedesktopsmodel.cpp:217
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "התחברות אחרונה"
 
-#: remotedesktopsmodel.cpp:180
+#: remotedesktopsmodel.cpp:219
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3416,13 +3450,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "ביקורים"
 
-#: remotedesktopsmodel.cpp:182
+#: remotedesktopsmodel.cpp:221
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "נוצר"
 
-#: remotedesktopsmodel.cpp:184
+#: remotedesktopsmodel.cpp:223
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -4317,9 +4351,6 @@ msgstr ""
 
 #~ msgid "Low Quality (Modem, ISDN, slow Internet)"
 #~ msgstr "איכות נמוכה (מודם, ISDN, אינטרנט איטי)"
-
-#~ msgid "Disconnected: %1."
-#~ msgstr "התנתקת: %1."
 
 #~ msgid "Reconnecting."
 #~ msgstr "התחברות מחדש."

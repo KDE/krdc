@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-26 01:10+0000\n"
+"POT-Creation-Date: 2026-12-29 00:59+0000\n"
 "PO-Revision-Date: 2026-12-26 11:04+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -305,115 +305,116 @@ msgstr "Connectors"
 msgid "Plugin Configuration"
 msgstr "Configuració de connector"
 
-#: connectiondelegate.cpp:36
+#: connectiondelegate.cpp:40
 #, kde-format
 msgid "Less than a minute ago"
 msgstr "Fa menys d'un minut"
 
-#: connectiondelegate.cpp:38
+#: connectiondelegate.cpp:42
 #, kde-format
 msgid "A minute ago"
 msgid_plural "%1 minutes ago"
 msgstr[0] "Fa un minut"
 msgstr[1] "Fa %1 minuts"
 
-#: connectiondelegate.cpp:40
+#: connectiondelegate.cpp:44
 #, kde-format
 msgid "An hour ago"
 msgid_plural "%1 hours ago"
 msgstr[0] "Fa una hora"
 msgstr[1] "Fa %1 hores"
 
-#: connectiondelegate.cpp:43
+#: connectiondelegate.cpp:47
 #, kde-format
 msgid "Yesterday"
 msgid_plural "%1 days ago"
 msgstr[0] "Ahir"
 msgstr[1] "Fa %1 dies"
 
-#: connectiondelegate.cpp:46
+#: connectiondelegate.cpp:50
 #, kde-format
 msgid "Over a month ago"
 msgid_plural "%1 months ago"
 msgstr[0] "Fa un mes"
 msgstr[1] "Fa %1 mesos"
 
-#: connectiondelegate.cpp:48
+#: connectiondelegate.cpp:52
 #, kde-format
 msgid "A year ago"
 msgid_plural "%1 years ago"
 msgstr[0] "Fa un any"
 msgstr[1] "Fa %1 anys"
 
-#: connectionlistview.cpp:37
+#: connectionlistview.cpp:76
 #, kde-format
 msgctxt "@label"
 msgid "Remote desktops"
 msgstr "Escriptoris remots"
 
-#: connectionlistview.cpp:143
+#: connectionlistview.cpp:235
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Co&nnect"
 msgstr "Co&nnecta"
 
-#: connectionlistview.cpp:144
+#: connectionlistview.cpp:236
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Rename…"
 msgstr "&Reanomena…"
 
-#: connectionlistview.cpp:146 mainwindow.cpp:1230
+#: connectionlistview.cpp:238 mainwindow.cpp:1230
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Host Settings…"
 msgstr "Configuració del &servidor…"
 
-#: connectionlistview.cpp:149
-#, kde-format
-msgctxt "@action:inmenu"
-msgid "&Favorite"
-msgstr "&Preferida"
+#: connectionlistview.cpp:242
+#, fuzzy, kde-format
+#| msgid "Bookmarks"
+msgctxt "@action:inmenu whether the connection is bookmarked"
+msgid "Boo&kmark"
+msgstr "Adreces d'interès"
 
-#: connectionlistview.cpp:153
+#: connectionlistview.cpp:246
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Delete"
 msgstr "Su&primeix"
 
-#: connectionlistview.cpp:169
+#: connectionlistview.cpp:262
 #, kde-format
 msgid "Rename %1"
 msgstr "Reanomena %1"
 
-#: connectionlistview.cpp:169
+#: connectionlistview.cpp:262
 #, kde-format
 msgid "Rename %1 to"
 msgstr "Reanomena %1 a"
 
-#: connectionlistview.cpp:178
+#: connectionlistview.cpp:271
 #, kde-format
 msgid "Are you sure you want to delete %1?"
 msgstr "Esteu segur que voleu suprimir %1?"
 
-#: connectionlistview.cpp:178
+#: connectionlistview.cpp:271
 #, kde-format
 msgid "Delete %1"
 msgstr "Suprimeix %1"
 
-#: connectionlistview.cpp:187
+#: connectionlistview.cpp:280
 #, kde-format
 msgctxt "@title:menu"
 msgid "Sort &By"
 msgstr "Ordena &per"
 
-#: connectionlistview.cpp:203
+#: connectionlistview.cpp:296
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "&Descending"
 msgstr "&Descendent"
 
-#: connectionlistview.cpp:209
+#: connectionlistview.cpp:302
 #, kde-format
 msgctxt "@title:menu"
 msgid "&Columns"
@@ -1243,30 +1244,30 @@ msgstr ""
 "Torna a connectar automàticament quan es perd la connexió. Els servidors "
 "poden sobreescriure-ho."
 
-#: core/remoteconnection.cpp:852
+#: core/remoteconnection.cpp:871
 #, kde-format
 msgid "Please enter the SSH password."
 msgstr "Si us plau, introduïu la contrasenya del SSH."
 
-#: core/remoteconnection.cpp:866
+#: core/remoteconnection.cpp:885
 #, kde-format
 msgctxt "@label"
 msgid "The SSH tunnel on port %1 could not be set up."
 msgstr "No s'ha pogut configurar el túnel SSH en el port %1."
 
-#: core/remoteconnection.cpp:869
+#: core/remoteconnection.cpp:888
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH server not reachable"
 msgstr "No es pot accedir al servidor SSH"
 
-#: core/remoteconnection.cpp:870
+#: core/remoteconnection.cpp:889
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept a connection on port %1."
 msgstr "El servidor SSH no accepta una connexió al port %1."
 
-#: core/remoteconnection.cpp:872
+#: core/remoteconnection.cpp:891
 #, kde-format
 msgctxt "@info"
 msgid "Make sure the SSH server is running and listens on port %1."
@@ -1274,7 +1275,7 @@ msgstr ""
 "Assegureu-vos que el servidor SSH s'estigui executant i escolti en el port "
 "%1."
 
-#: core/remoteconnection.cpp:873
+#: core/remoteconnection.cpp:892
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1283,31 +1284,31 @@ msgstr ""
 "Comproveu el nom de l'ordinador, i que l'ordinador sigui accessible des "
 "d'aquesta xarxa."
 
-#: core/remoteconnection.cpp:874
+#: core/remoteconnection.cpp:893
 #, kde-format
 msgctxt "@info"
 msgid "Check that no firewall blocks SSH connections."
 msgstr "Comproveu que cap tallafoc bloquegi les connexions SSH."
 
-#: core/remoteconnection.cpp:878
+#: core/remoteconnection.cpp:897
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH login failed"
 msgstr "Ha fallat l'inici de sessió SSH"
 
-#: core/remoteconnection.cpp:879
+#: core/remoteconnection.cpp:898
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login."
 msgstr "El servidor SSH no accepta l'inici de sessió."
 
-#: core/remoteconnection.cpp:880
+#: core/remoteconnection.cpp:899
 #, kde-format
 msgctxt "@label"
 msgid "The SSH server did not accept the login for “%1”."
 msgstr "El servidor SSH no accepta l'inici de sessió de «%1»."
 
-#: core/remoteconnection.cpp:882
+#: core/remoteconnection.cpp:901
 #, kde-format
 msgctxt "@info"
 msgid "Check the SSH user name in the host settings, and the password."
@@ -1315,7 +1316,7 @@ msgstr ""
 "Comproveu el nom d'usuari SSH a la configuració del servidor i la "
 "contrasenya."
 
-#: core/remoteconnection.cpp:883
+#: core/remoteconnection.cpp:902
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1325,7 +1326,7 @@ msgstr ""
 "Si utilitzeu l'autenticació amb clau, afegiu la clau al vostre agent SSH amb "
 "«ssh-add» i assegureu-vos que estigui autoritzat al servidor."
 
-#: core/remoteconnection.cpp:884
+#: core/remoteconnection.cpp:903
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1334,14 +1335,14 @@ msgstr ""
 "Si el servidor SSH no permet l'inici de sessió amb contrasenya, configureu "
 "l'autenticació amb clau."
 
-#: core/remoteconnection.cpp:888
+#: core/remoteconnection.cpp:907
 #, kde-format
 msgctxt "@label"
 msgid "No free local port could be opened for the tunnel on this computer."
 msgstr ""
 "No s'ha pogut obrir cap port local lliure per al túnel en aquest ordinador."
 
-#: core/remoteconnection.cpp:890
+#: core/remoteconnection.cpp:909
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1351,13 +1352,13 @@ msgstr ""
 "Tanqueu altres aplicacions que obren moltes connexions de xarxa, després "
 "connecteu de nou."
 
-#: core/remoteconnection.cpp:895
+#: core/remoteconnection.cpp:914
 #, kde-format
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
 msgstr "Ha fallat la verificació de la clau del servidor SSH"
 
-#: core/remoteconnection.cpp:898
+#: core/remoteconnection.cpp:917
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2618,9 +2619,11 @@ msgstr "Pantalla actual"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: rdp/rdppreferences.ui:136 rdp/rdppreferences.ui:279
-#: spice/spicepreferences.ui:139 vnc/vncpreferences.ui:250
+#: rdp/rdppreferences.ui:501 spice/spicepreferences.ui:139
+#: vnc/vncpreferences.ui:250
 #, kde-format
 msgid "Custom"
 msgstr "Personalitzat"
@@ -2713,15 +2716,17 @@ msgstr "Factor d'escala de l'escriptori:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #: rdp/rdppreferences.ui:269 rdp/rdppreferences.ui:334
-#: rdp/rdppreferences.ui:718
+#: rdp/rdppreferences.ui:491 rdp/rdppreferences.ui:797
 #, kde-format
 msgid "Auto"
 msgstr "Automàtic"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#: rdp/rdppreferences.ui:274
+#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
+#: rdp/rdppreferences.ui:274 rdp/rdppreferences.ui:496
 #, kde-format
 msgid "Do not scale"
 msgstr "No canviïs l'escala"
@@ -2818,45 +2823,58 @@ msgstr "Color alt (16 bits)"
 msgid "Low Color (8 Bit)"
 msgstr "Color reduït (8 bits)"
 
+#. i18n: ectx: property (text), widget (QLabel, cursorScaleFactorLabel)
+#: rdp/rdppreferences.ui:457
+#, fuzzy, kde-format
+#| msgid "Desktop scale factor:"
+msgid "Cursor scale factor:"
+msgstr "Factor d'escala de l'escriptori:"
+
+#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CursorScaleFactorCustom)
+#: rdp/rdppreferences.ui:515
+#, no-c-format, kde-format
+msgid "%"
+msgstr ""
+
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
-#: rdp/rdppreferences.ui:458 spice/spicepreferences.ui:238
+#: rdp/rdppreferences.ui:537 spice/spicepreferences.ui:238
 #, kde-format
 msgid "Local Resources"
 msgstr "Recursos locals"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:464 spice/spicepreferences.ui:244
+#: rdp/rdppreferences.ui:543 spice/spicepreferences.ui:244
 #, kde-format
 msgctxt "label for soundsettings in preferences dialog"
 msgid "Sound:"
 msgstr "So:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:490
+#: rdp/rdppreferences.ui:569
 #, kde-format
 msgid "On This Computer"
 msgstr "En aquest ordinador"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:495
+#: rdp/rdppreferences.ui:574
 #, kde-format
 msgid "On Remote Computer"
 msgstr "A un ordinador remot"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:500
+#: rdp/rdppreferences.ui:579
 #, kde-format
 msgid "Disable Sound"
 msgstr "Desactiva el so"
 
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:508
+#: rdp/rdppreferences.ui:587
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "Disposició del &teclat:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:533
+#: rdp/rdppreferences.ui:612
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -2869,39 +2887,39 @@ msgstr ""
 "com a text)» per enviar els caràcters que escriviu."
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:540
+#: rdp/rdppreferences.ui:619
 #, kde-format
 msgid "Shared folder:"
 msgstr "Carpeta compartida:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
-#: rdp/rdppreferences.ui:556
+#: rdp/rdppreferences.ui:635
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
 msgstr ""
 "Una carpeta en aquest ordinador que l'ordinador remot pot llegir i escriure."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:563
+#: rdp/rdppreferences.ui:642
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr "Targeta intel·ligent compartida:"
 
 #. i18n: ectx: property (text), widget (QLabel, printersLabel)
-#: rdp/rdppreferences.ui:583
+#: rdp/rdppreferences.ui:662
 #, kde-format
 msgid "Printers:"
 msgstr "Impressores:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
-#: rdp/rdppreferences.ui:590
+#: rdp/rdppreferences.ui:669
 #, kde-format
 msgid "Share with the remote computer"
 msgstr "Comparteix amb l'ordinador remot"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
-#: rdp/rdppreferences.ui:593
+#: rdp/rdppreferences.ui:672
 #, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
@@ -2910,26 +2928,26 @@ msgstr ""
 "ordinador."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
+#: rdp/rdppreferences.ui:680 spice/spicepreferences.ui:288
 #: vnc/vncpreferences.ui:194
 #, kde-format
 msgid "Connection"
 msgstr "Connexió"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
-#: rdp/rdppreferences.ui:607
+#: rdp/rdppreferences.ui:686
 #, kde-format
 msgid "Session:"
 msgstr "Sessió:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:614
+#: rdp/rdppreferences.ui:693
 #, kde-format
 msgid "Connect to the console (admin) session"
 msgstr "Connecta a la sessió de consola (administració)"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:617
+#: rdp/rdppreferences.ui:696
 #, kde-format
 msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
@@ -2939,13 +2957,13 @@ msgstr ""
 "remot, en lloc d'una sessió d'usuari nova."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:624
+#: rdp/rdppreferences.ui:703
 #, kde-format
 msgid "Keep the remote session from locking"
 msgstr "Manté la sessió remota evitant el bloqueig"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:627
+#: rdp/rdppreferences.ui:706
 #, kde-format
 msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
@@ -2955,102 +2973,102 @@ msgstr ""
 "bloquegi la sessió mentre estigui inactiu."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
-#: rdp/rdppreferences.ui:653
+#: rdp/rdppreferences.ui:732
 #, kde-format
 msgid "Connect through a Remote Desktop Gateway"
 msgstr "Connecta mitjançant una passarel·la d'escriptori remot"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#: rdp/rdppreferences.ui:660 rdp/rdppreferences.ui:746
+#: rdp/rdppreferences.ui:739 rdp/rdppreferences.ui:825
 #, kde-format
 msgid "Server:"
 msgstr "Servidor:"
 
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#: rdp/rdppreferences.ui:667 rdp/rdppreferences.ui:753
+#: rdp/rdppreferences.ui:746 rdp/rdppreferences.ui:832
 #, kde-format
 msgid "host:port"
 msgstr "servidor:port"
 
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#: rdp/rdppreferences.ui:674 rdp/rdppreferences.ui:760
+#: rdp/rdppreferences.ui:753 rdp/rdppreferences.ui:839
 #, kde-format
 msgid "Username:"
 msgstr "Nom d'usuari:"
 
 #. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
 #. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#: rdp/rdppreferences.ui:684 rdp/rdppreferences.ui:770
+#: rdp/rdppreferences.ui:763 rdp/rdppreferences.ui:849
 #, kde-format
 msgid "Password:"
 msgstr "Contrasenya:"
 
 #. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:694
+#: rdp/rdppreferences.ui:773
 #, kde-format
 msgid "Domain:"
 msgstr "Domini:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:704
+#: rdp/rdppreferences.ui:783
 #, kde-format
 msgid "Transport type:"
 msgstr "Tipus de transport:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:723 rdp/rdppreferences.ui:794
+#: rdp/rdppreferences.ui:802 rdp/rdppreferences.ui:873
 #, kde-format
 msgid "HTTP"
 msgstr "HTTP"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:728
+#: rdp/rdppreferences.ui:807
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
-#: rdp/rdppreferences.ui:739
+#: rdp/rdppreferences.ui:818
 #, kde-format
 msgid "Connect through a proxy server"
 msgstr "Connecta mitjançant un servidor intermediari"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:780
+#: rdp/rdppreferences.ui:859
 #, kde-format
 msgid "Protocol:"
 msgstr "Protocol:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:799
+#: rdp/rdppreferences.ui:878
 #, kde-format
 msgid "SOCKS"
 msgstr "SOCKS"
 
 #. i18n: ectx: attribute (title), widget (QWidget, securityTab)
-#: rdp/rdppreferences.ui:826
+#: rdp/rdppreferences.ui:905
 #, kde-format
 msgid "Security"
 msgstr "Seguretat"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
-#: rdp/rdppreferences.ui:832
+#: rdp/rdppreferences.ui:911
 #, kde-format
 msgid "Protocols:"
 msgstr "Protocols:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:841
+#: rdp/rdppreferences.ui:920
 #, kde-format
 msgid "NLA"
 msgstr "NLA"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:844
+#: rdp/rdppreferences.ui:923
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr ""
@@ -3058,13 +3076,13 @@ msgstr ""
 "sessió remota."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:851
+#: rdp/rdppreferences.ui:930
 #, kde-format
 msgid "TLS"
 msgstr "TLS"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:854
+#: rdp/rdppreferences.ui:933
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr ""
@@ -3072,26 +3090,26 @@ msgstr ""
 "l'ordinador remot."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:861
+#: rdp/rdppreferences.ui:940
 #, kde-format
 msgid "RDP"
 msgstr "RDP"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:864
+#: rdp/rdppreferences.ui:943
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr ""
 "Seguretat RDP estàndard, l'encriptatge antic incorporat en el protocol."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:871
+#: rdp/rdppreferences.ui:950
 #, kde-format
 msgid "Ext"
 msgstr "Ext"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:874
+#: rdp/rdppreferences.ui:953
 #, kde-format
 msgid ""
 "Extended Network Level Authentication, which also checks that the account "
@@ -3101,13 +3119,13 @@ msgstr ""
 "pugui iniciar la sessió abans que comenci la sessió."
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:896
+#: rdp/rdppreferences.ui:975
 #, kde-format
 msgid "TLS security level:"
 msgstr "Nivell de seguretat TLS:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:906
+#: rdp/rdppreferences.ui:985
 #, kde-format
 msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
@@ -3117,43 +3135,43 @@ msgstr ""
 "connectar-se a servidors més antics."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:916
+#: rdp/rdppreferences.ui:995
 #, kde-format
 msgid "Any"
 msgstr "Qualsevol"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:921
+#: rdp/rdppreferences.ui:1000
 #, kde-format
 msgid "80 bit"
 msgstr "80 bits"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:926
+#: rdp/rdppreferences.ui:1005
 #, kde-format
 msgid "112 bit"
 msgstr "112 bits"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:931
+#: rdp/rdppreferences.ui:1010
 #, kde-format
 msgid "128 bit"
 msgstr "128 bits"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:936
+#: rdp/rdppreferences.ui:1015
 #, kde-format
 msgid "192 bit"
 msgstr "192 bits"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:941
+#: rdp/rdppreferences.ui:1020
 #, kde-format
 msgid "256 bit"
 msgstr "256 bits"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:949
+#: rdp/rdppreferences.ui:1028
 #, kde-format
 msgid "Authentication packages:"
 msgstr "Paquets d'autenticació:"
@@ -3162,8 +3180,8 @@ msgstr "Paquets d'autenticació:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:952 rdp/rdppreferences.ui:964
-#: rdp/rdppreferences.ui:974 rdp/rdppreferences.ui:984
+#: rdp/rdppreferences.ui:1031 rdp/rdppreferences.ui:1043
+#: rdp/rdppreferences.ui:1053 rdp/rdppreferences.ui:1063
 #, kde-format
 msgid ""
 "Checked packages may be used during CredSSP/NLA negotiation; unchecked "
@@ -3176,31 +3194,31 @@ msgstr ""
 "desmarqueu NTLM."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
-#: rdp/rdppreferences.ui:961
+#: rdp/rdppreferences.ui:1040
 #, kde-format
 msgid "Kerberos"
 msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
-#: rdp/rdppreferences.ui:971
+#: rdp/rdppreferences.ui:1050
 #, kde-format
 msgid "NTLM"
 msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:981
+#: rdp/rdppreferences.ui:1060
 #, kde-format
 msgid "U2U"
 msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1006
+#: rdp/rdppreferences.ui:1085
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
 msgstr "Usa el reialme de Kerberos predeterminat per als dominis sense mapa"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1009
+#: rdp/rdppreferences.ui:1088
 #, kde-format
 msgid ""
 "Enable this for an alternate sign-in suffix that uses the default realm in "
@@ -3214,7 +3232,7 @@ msgstr ""
 "això sense marcar si el reialme predeterminat no està relacionat amb aquesta "
 "connexió."
 
-#: rdp/rdpsession.cpp:1216
+#: rdp/rdpsession.cpp:1235
 #, kde-format
 msgctxt "@label"
 msgid ""
@@ -3230,44 +3248,44 @@ msgstr ""
 "Emissor: %5\n"
 "Empremta digital: %6\n"
 
-#: rdp/rdpview.cpp:125
+#: rdp/rdpview.cpp:127
 #, kde-format
 msgctxt "@label"
 msgid "Remember this certificate"
 msgstr "Recorda aquest certificat"
 
-#: rdp/rdpview.cpp:140
+#: rdp/rdpview.cpp:142
 #, kde-format
 msgctxt "@title:window"
 msgid "Message From Gateway"
 msgstr "Missatge de la passarel·la"
 
-#: rdp/rdpview.cpp:143
+#: rdp/rdpview.cpp:145
 #, kde-format
 msgctxt "@label %1 is a server address"
 msgid "To connect through the gateway %1, you have to accept this message:"
 msgstr ""
 "Per a connectar mitjançant la passarel·la %1, heu d'acceptar aquest missatge:"
 
-#: rdp/rdpview.cpp:150
+#: rdp/rdpview.cpp:152
 #, kde-format
 msgctxt "@action:button accept the terms of a gateway"
 msgid "&Accept"
 msgstr "&Accepta"
 
-#: rdp/rdpview.cpp:152
+#: rdp/rdpview.cpp:154
 #, kde-format
 msgctxt "@action:button decline the terms of a gateway"
 msgid "&Decline"
 msgstr "&Declina"
 
-#: rdp/rdpview.cpp:181
+#: rdp/rdpview.cpp:183
 #, kde-format
 msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
 msgstr "Missatge de la passarel·la %1"
 
-#: rdp/rdpview.cpp:537
+#: rdp/rdpview.cpp:645
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -3379,62 +3397,77 @@ msgctxt "@item:inlistbox smartcard reader"
 msgid "All readers"
 msgstr "Tots els lectors"
 
-#: remotedesktopsmodel.cpp:108
+#: remotedesktopsmodel.cpp:135
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Bookmarks"
 msgstr "Adreces d'interès"
 
-#: remotedesktopsmodel.cpp:110
+#: remotedesktopsmodel.cpp:137
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "History"
 msgstr "Historial"
 
-#: remotedesktopsmodel.cpp:112
+#: remotedesktopsmodel.cpp:139
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "Zeroconf"
 msgstr "Zeroconf"
 
-#: remotedesktopsmodel.cpp:114
+#: remotedesktopsmodel.cpp:141
 #, kde-format
 msgctxt "Where each displayed link comes from"
 msgid "None"
 msgstr "Cap"
 
-#: remotedesktopsmodel.cpp:131
+#: remotedesktopsmodel.cpp:158
 #, kde-format
 msgctxt "Remove the selected url from the bookarks menu"
 msgid "Remove the bookmark for %1."
 msgstr "Elimina l'adreça d'interès %1."
 
-#: remotedesktopsmodel.cpp:133
+#: remotedesktopsmodel.cpp:160
 #, kde-format
 msgctxt "Add the selected url to the bookmarks menu"
 msgid "Bookmark %1."
 msgstr "Adreça d'interès %1."
 
-#: remotedesktopsmodel.cpp:169
+#: remotedesktopsmodel.cpp:200
 #, kde-format
-msgctxt "Header of the connections list, whether the connection is a favorite"
-msgid "Favorite"
-msgstr "Preferida"
+msgctxt ""
+"Group in the connections list: bookmarks and history, %1 is their number"
+msgid "Saved (%1)"
+msgstr ""
 
-#: remotedesktopsmodel.cpp:176
+#: remotedesktopsmodel.cpp:202
+#, kde-format
+msgctxt ""
+"Group in the connections list: hosts found on the network, %1 is their number"
+msgid "Discovered (%1)"
+msgstr ""
+
+#: remotedesktopsmodel.cpp:208
+#, fuzzy, kde-format
+#| msgid "Bookmarks"
+msgctxt "Header of the connections list, whether the connection is bookmarked"
+msgid "Bookmark"
+msgstr "Adreces d'interès"
+
+#: remotedesktopsmodel.cpp:215
 #, kde-format
 msgctxt "Header of the connections list, title/url for remote connection"
 msgid "Remote Desktop"
 msgstr "Escriptori remot"
 
-#: remotedesktopsmodel.cpp:178
+#: remotedesktopsmodel.cpp:217
 #, kde-format
 msgctxt ""
 "Header of the connections list, the last time this connection was initiated"
 msgid "Last Connected"
 msgstr "Darrera connexió"
 
-#: remotedesktopsmodel.cpp:180
+#: remotedesktopsmodel.cpp:219
 #, kde-format
 msgctxt ""
 "Header of the connections list, the number of times this connection has been "
@@ -3442,13 +3475,13 @@ msgctxt ""
 msgid "Visits"
 msgstr "Visites"
 
-#: remotedesktopsmodel.cpp:182
+#: remotedesktopsmodel.cpp:221
 #, kde-format
 msgctxt "Header of the connections list, the time when this entry was created"
 msgid "Created"
 msgstr "Creat"
 
-#: remotedesktopsmodel.cpp:184
+#: remotedesktopsmodel.cpp:223
 #, kde-format
 msgctxt "Header of the connections list, where this entry comes from"
 msgid "Source"
@@ -4169,6 +4202,15 @@ msgstr "Zoom"
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
 msgstr "Arrossegueu per a fer zoom entre %1 i %2"
+
+#~ msgctxt "@action:inmenu"
+#~ msgid "&Favorite"
+#~ msgstr "&Preferida"
+
+#~ msgctxt ""
+#~ "Header of the connections list, whether the connection is a favorite"
+#~ msgid "Favorite"
+#~ msgstr "Preferida"
 
 #~ msgid "Scaling:"
 #~ msgstr "Escalat:"
