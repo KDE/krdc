@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: kdenetwork-kde4\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 02:53+0000\n"
-"PO-Revision-Date: 2026-12-26 21:24+0300\n"
+"PO-Revision-Date: 2026-12-29 22:15+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -246,7 +246,7 @@ msgstr "Genel Yapılandırma"
 #: config/preferencesdialog.cpp:28
 #, kde-format
 msgid "Hosts"
-msgstr "Ana Makineler"
+msgstr "Ana Bilgisayarlar"
 
 #: config/preferencesdialog.cpp:28 core/hostpreferences.cpp:308
 #, kde-format
@@ -266,7 +266,7 @@ msgstr "Eklenti Yapılandırması"
 #: connectiondelegate.cpp:34
 #, kde-format
 msgid "Less than a minute ago"
-msgstr "Bir dakikadan daha az"
+msgstr "Bir dakikadan az süre önce"
 
 #: connectiondelegate.cpp:35
 #, kde-format
@@ -688,7 +688,7 @@ msgstr "Adresin doğru yazıldığından emin olun."
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN the computer is on."
-msgstr "Bilgisayar açıkken ağa veya VPN’ye bağlanın."
+msgstr "Bilgisayarın bulunduğu ağa veya VPN’ye bağlanın."
 
 #: core/connectionerror.cpp:58
 #, kde-format
@@ -740,7 +740,7 @@ msgstr "Bağlantıyı, hiçbir güvenlik duvarının engellemediğinden emin olu
 #, kde-format
 msgctxt "@title connection error"
 msgid "Secure connection failed"
-msgstr "Uzak Bağlantı Yapılamadı"
+msgstr "Güvenli Bağlantı Kurulamadı"
 
 #: core/connectionerror.cpp:75
 #, kde-format
@@ -928,7 +928,7 @@ msgstr "Sunucuya Rota Yok"
 #, kde-format
 msgctxt "@info"
 msgid "Connect to the network or VPN the remote computer is on."
-msgstr "Uzak masaüstünde ağa veya VPN’ye bağlanın."
+msgstr "Uzak bilgisayarın bulunduğu ağa veya VPN’ye bağlanın."
 
 #: core/hostpreferences.cpp:306
 #, kde-format
@@ -982,7 +982,7 @@ msgstr "Oturumlar"
 #, kde-format
 msgctxt "@title:window"
 msgid "Verify SSH Host Key"
-msgstr "SSH Ana Bilgisayar Anahtarı Denetle"
+msgstr "SSH Ana Bilgisayar Anahtarını Doğrula"
 
 #: core/remoteview.cpp:718
 #, kde-format
@@ -997,23 +997,22 @@ msgstr ""
 "Parmak izi: %3"
 
 #: core/remoteview.cpp:720
-#, kde-format
+#, fuzzy, kde-format
 msgctxt "@info"
 msgid ""
 "Compare the fingerprint with one obtained from your server administrator "
 "through a trusted channel. If it matches, save the key and continue "
 "connecting."
 msgstr ""
+"Parmak izini, güvenilir bir kanal aracılığıyla sunucu yöneticinizden "
+"aldığınız parmak iziyle karşılaştırın. Eşleşiyorsa anahtarı kaydedin ve "
+"bağlanmayı sürdürün."
 
 #: core/remoteview.cpp:722
 #, fuzzy, kde-format
-#| msgctxt ""
-#| "Header of the connections list, the last time this connection was "
-#| "initiated"
-#| msgid "Last Connected"
 msgctxt "@action:button"
 msgid "Trust and Connect"
-msgstr "Son Bağlanma"
+msgstr "Güven ve Bağlan"
 
 #: core/remoteview.cpp:758
 #, kde-format
@@ -1124,25 +1123,19 @@ msgstr ""
 
 #: core/remoteview.cpp:808
 #, fuzzy, kde-format
-#| msgctxt "@title connection error"
-#| msgid "Authentication failed"
 msgctxt "@title connection error"
 msgid "SSH host key verification failed"
-msgstr "Kimlik Doğrulanamadı"
+msgstr "SSH Ana Bilgisayar Anahtarı Doğrulanamadı"
 
 #: core/remoteview.cpp:811
 #, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
 msgctxt "@info"
 msgid ""
 "Confirm the SSH host key fingerprint with the server administrator before "
 "connecting again."
 msgstr ""
-"Sunucu sertifikası beklenmedik bir şekilde değişmişse bu değişikliği kabul "
-"etmeden önce sunucu yöneticisi ile doğrulayın."
+"Yeniden bağlanmadan önce SSH ana bilgisayar anahtarı parmak izini sunucu "
+"yöneticisiyle doğrulayın."
 
 #: core/sshtunnelthread.cpp:103
 #, kde-format
@@ -1156,16 +1149,12 @@ msgstr "SSH sunucusunun ana bilgisayar anahtarı parmak izi okunamadı."
 
 #: core/sshtunnelthread.cpp:135
 #, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
 msgid ""
 "The SSH server presented a different host key after confirmation. Verify the "
 "change with the server administrator."
 msgstr ""
-"Sunucu sertifikası beklenmedik bir şekilde değişmişse bu değişikliği kabul "
-"etmeden önce sunucu yöneticisi ile doğrulayın."
+"SSH sunucusu, onaylandıktan sonra farklı bir ana bilgisayar anahtarı sundu. "
+"Değişikliği sunucu yöneticisiyle doğrulayın."
 
 #: core/sshtunnelthread.cpp:151
 #, kde-format
@@ -1176,23 +1165,17 @@ msgstr ""
 
 #: core/sshtunnelthread.cpp:161
 #, fuzzy, kde-format
-#| msgctxt "@info"
-#| msgid ""
-#| "If the server certificate changed unexpectedly, confirm the change with "
-#| "the server administrator before accepting it."
 msgid ""
 "The SSH server presented a different host key than the one on record. Verify "
 "the change with the server administrator."
 msgstr ""
-"Sunucu sertifikası beklenmedik bir şekilde değişmişse bu değişikliği kabul "
-"etmeden önce sunucu yöneticisi ile doğrulayın."
+"SSH sunucusu, kayıttakinden farklı bir ana bilgisayar anahtarı sundu. "
+"Değişikliği sunucu yöneticisiyle doğrulayın."
 
 #: core/sshtunnelthread.cpp:164
 #, fuzzy, kde-format
-#| msgctxt "@title"
-#| msgid "Could not connect to %1"
 msgid "Could not check the SSH host key: %1"
-msgstr "%1 Bağlantısı Kurulamadı"
+msgstr "SSH ana bilgisayar anahtarı denetlenemedi: %1"
 
 #: core/sshtunnelthread.cpp:230
 #, kde-format
@@ -1375,14 +1358,11 @@ msgstr "Ekran Görüntüsü"
 
 #: mainwindow.cpp:148 mainwindow.cpp:682
 #, fuzzy, kde-format
-#| msgid "Exit Full Screen Mode"
 msgid "Switch to Full Screen Mode"
-msgstr "Tam Ekran Kipinden Çık"
+msgstr "Tam Ekran Kipine Geç"
 
 #: mainwindow.cpp:149 mainwindow.cpp:683
 #, fuzzy, kde-format
-#| msgctxt "@action:button"
-#| msgid "Full Screen"
 msgid "Full Screen"
 msgstr "Tam Ekran"
 
@@ -1423,10 +1403,8 @@ msgstr "Düğmeleri Yakala"
 
 #: mainwindow.cpp:189
 #, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Scale the remote desktop to fit the window"
 msgid "Scale Remote Screen to Fit Window Size"
-msgstr "Uzak masaüstünü, pencereye sığacak biçimde ölçeklendir"
+msgstr "Uzak Ekranı, Pencere Boyutuna Sığacak Biçimde Ölçeklendir"
 
 #: mainwindow.cpp:190
 #, kde-format
@@ -1505,9 +1483,8 @@ msgstr "%1 konumuna bağlanıldı."
 
 #: mainwindow.cpp:729
 #, fuzzy, kde-format
-#| msgid "Fit to Window"
 msgid "Switch to Window Mode"
-msgstr "Pencereye Sığdır"
+msgstr "Pencere Kipine Geç"
 
 #: mainwindow.cpp:730
 #, kde-format
@@ -1526,9 +1503,8 @@ msgstr "Bağlan"
 
 #: mainwindow.cpp:995
 #, fuzzy, kde-format
-#| msgid "Rename…"
 msgid "Rename"
-msgstr "Yeniden Adlandır…"
+msgstr "Yeniden Adlandır"
 
 #: mainwindow.cpp:996
 #, kde-format
@@ -1560,7 +1536,7 @@ msgstr "Yeniden Adlandır: %1"
 #: mainwindow.cpp:1012
 #, kde-format
 msgid "Rename %1 to"
-msgstr "Farklı Yeniden Adlandır: %1"
+msgstr "%1 için yeni ad"
 
 #: mainwindow.cpp:1019
 #, kde-format
@@ -1588,9 +1564,9 @@ msgid "Minimize Full Screen Window"
 msgstr "Tam Ekran Pencereyi Küçült"
 
 #: mainwindow.cpp:1178
-#, kde-format
+#, fuzzy, kde-format
 msgid "Stick Toolbar"
-msgstr "Araç Çubuğuna Yapış"
+msgstr "Araç Çubuğunu Sabitle"
 
 #: mainwindow.cpp:1297
 #, kde-format
@@ -1618,7 +1594,7 @@ msgid ""
 "Type an IP or DNS Name here. Clear the line to get a list of connection "
 "methods."
 msgstr ""
-"Buraya bir IP veya DNS Adı girin. Bağlantı yöntenmlerinin listesini almak "
+"Buraya bir IP veya DNS Adı girin. Bağlantı yöntemlerinin listesini almak "
 "için satırı temizleyin."
 
 #: mainwindow.cpp:1470
@@ -2024,7 +2000,7 @@ msgstr "Fransızca (fr)"
 #: rdp/rdppreferences.ui:585
 #, kde-format
 msgid "Belgian (fr-be)"
-msgstr "Belçika Dili (fr-be)"
+msgstr "Belçika Fransızcası (fr-be)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:590
@@ -2042,7 +2018,7 @@ msgstr "İsviçre Fransızcası (fr-ch)"
 #: rdp/rdppreferences.ui:600
 #, kde-format
 msgid "Hebrew (he)"
-msgstr "İbrânîce (he)"
+msgstr "İbranice (he)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:605
@@ -2132,7 +2108,7 @@ msgstr "Portekizce (pt)"
 #: rdp/rdppreferences.ui:675
 #, kde-format
 msgid "Brazilian (pt-br)"
-msgstr "Brezilyaca (pt-br)"
+msgstr "Brezilya Portekizcesi (pt-br)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_KeyboardLayout)
 #: rdp/rdppreferences.ui:680
@@ -2578,7 +2554,8 @@ msgid ""
 msgstr ""
 "Önceki sertifika:\n"
 "%1\n"
-"Yeni sertifika:\\ %2"
+"Yeni sertifika:\n"
+"%2"
 
 #: rdp/rdpview.cpp:495
 #, kde-format
@@ -2647,7 +2624,7 @@ msgstr ""
 #, kde-format
 msgctxt "@title connection error"
 msgid "Password expired"
-msgstr "Parolaların Süresi Doldu"
+msgstr "Parolanın Süresi Doldu"
 
 #: rdp/rdpview.cpp:544
 #, kde-format
@@ -2797,8 +2774,8 @@ msgid ""
 "Ask the administrator of the gateway to check its connection authorization "
 "policy."
 msgstr ""
-"Ağ geçidinin yöneticisinden bağlantı yetkilendirme politikasını "
-"denetlemesini isteyin."
+"Ağ geçidinin yöneticisinden bağlantı yetkilendirme ilkesini denetlemesini "
+"isteyin."
 
 #: rdp/rdpview.cpp:627
 #, kde-format
@@ -2897,7 +2874,7 @@ msgid ""
 "is not busy."
 msgstr ""
 "Bu kullanıcının uzak bilgisayara oturum açıp açamayacağını ve oturumun "
-"meşgûl olup olmadığını denetleyin."
+"meşgul olup olmadığını denetleyin."
 
 #: rdp/rdpview.cpp:1058
 #, kde-format
@@ -3348,9 +3325,9 @@ msgstr "Yüksek Kalite (yerel ağ, doğrudan bağlantı)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:295
-#, kde-format
+#, fuzzy, kde-format
 msgid "Medium Quality (DSL, Cable, fast Internet)"
-msgstr "Orta Kaliteli (DSL, kablo ağ, hızlı İnternet)"
+msgstr "Orta Kalite (DSL, kablo ağ, hızlı İnternet)"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: vnc/vncpreferences.ui:300
