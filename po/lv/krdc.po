@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-29 00:59+0000\n"
+"POT-Creation-Date: 2026-12-30 01:09+0000\n"
 "PO-Revision-Date: 2026-12-27 16:52+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
@@ -2601,11 +2601,9 @@ msgstr "Pašreizējais ekrāns"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, fixedResolutionCombo)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Quality)
 #: rdp/rdppreferences.ui:136 rdp/rdppreferences.ui:279
-#: rdp/rdppreferences.ui:501 spice/spicepreferences.ui:139
-#: vnc/vncpreferences.ui:250
+#: spice/spicepreferences.ui:139 vnc/vncpreferences.ui:250
 #, kde-format
 msgid "Custom"
 msgstr "Pielāgots"
@@ -2694,17 +2692,15 @@ msgstr "Darbvirsmas mēroga koeficients:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DeviceScaleFactor)
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #: rdp/rdppreferences.ui:269 rdp/rdppreferences.ui:334
-#: rdp/rdppreferences.ui:491 rdp/rdppreferences.ui:797
+#: rdp/rdppreferences.ui:718
 #, kde-format
 msgid "Auto"
 msgstr "Automātisks"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_DesktopScaleFactor)
-#. i18n: ectx: property (text), item, widget (KComboBox, kcfg_CursorScaleFactor)
-#: rdp/rdppreferences.ui:274 rdp/rdppreferences.ui:496
+#: rdp/rdppreferences.ui:274
 #, kde-format
 msgid "Do not scale"
 msgstr "Bez mērogošanas"
@@ -2801,58 +2797,45 @@ msgstr "Daudz krāsu (16 biti)"
 msgid "Low Color (8 Bit)"
 msgstr "Maz krāsu (8 biti)"
 
-#. i18n: ectx: property (text), widget (QLabel, cursorScaleFactorLabel)
-#: rdp/rdppreferences.ui:457
-#, fuzzy, kde-format
-#| msgid "Desktop scale factor:"
-msgid "Cursor scale factor:"
-msgstr "Darbvirsmas mēroga koeficients:"
-
-#. i18n: ectx: property (suffix), widget (QSpinBox, kcfg_CursorScaleFactorCustom)
-#: rdp/rdppreferences.ui:515
-#, no-c-format, kde-format
-msgid "%"
-msgstr ""
-
 #. i18n: ectx: attribute (title), widget (QWidget, localResourcesTab)
-#: rdp/rdppreferences.ui:537 spice/spicepreferences.ui:238
+#: rdp/rdppreferences.ui:458 spice/spicepreferences.ui:238
 #, kde-format
 msgid "Local Resources"
 msgstr "Lokālie resursi"
 
 #. i18n: ectx: property (text), widget (QLabel, soundLabel)
-#: rdp/rdppreferences.ui:543 spice/spicepreferences.ui:244
+#: rdp/rdppreferences.ui:464 spice/spicepreferences.ui:244
 #, kde-format
 msgctxt "label for soundsettings in preferences dialog"
 msgid "Sound:"
 msgstr "Skaņa:"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:569
+#: rdp/rdppreferences.ui:490
 #, kde-format
 msgid "On This Computer"
 msgstr "Šajā datorā"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:574
+#: rdp/rdppreferences.ui:495
 #, kde-format
 msgid "On Remote Computer"
 msgstr "Attālajā datorā"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_Sound)
-#: rdp/rdppreferences.ui:579
+#: rdp/rdppreferences.ui:500
 #, kde-format
 msgid "Disable Sound"
 msgstr "Izslēgt skaņu"
 
 #. i18n: ectx: property (text), widget (QLabel, layoutLabel)
-#: rdp/rdppreferences.ui:587
+#: rdp/rdppreferences.ui:508
 #, kde-format
 msgid "&Keyboard layout:"
 msgstr "&Tastatūras izkārtojums:"
 
 #. i18n: ectx: property (whatsThis), widget (KComboBox, kcfg_KeyboardLayout)
-#: rdp/rdppreferences.ui:612
+#: rdp/rdppreferences.ui:533
 #, kde-format
 msgid ""
 "Use this to specify your keyboard layout. This layout setting is used to "
@@ -2865,64 +2848,64 @@ msgstr ""
 "rakstītās rakstzīmes."
 
 #. i18n: ectx: property (text), widget (QLabel, shareMediaLabel)
-#: rdp/rdppreferences.ui:619
+#: rdp/rdppreferences.ui:540
 #, kde-format
 msgid "Shared folder:"
 msgstr "Koplietotā mape:"
 
 #. i18n: ectx: property (toolTip), widget (SharedFolderField, kcfg_ShareMedia)
-#: rdp/rdppreferences.ui:635
+#: rdp/rdppreferences.ui:556
 #, kde-format
 msgid "A folder on this computer that the remote computer can read and write."
 msgstr "Mape šajā datorā, kuru attālais dators var lasīt un rakstīt."
 
 #. i18n: ectx: property (text), widget (QLabel, shareSmartcardLabel)
-#: rdp/rdppreferences.ui:642
+#: rdp/rdppreferences.ui:563
 #, kde-format
 msgctxt "@label:listbox"
 msgid "Shared smartcard:"
 msgstr "Koplietotā viedkarte:"
 
 #. i18n: ectx: property (text), widget (QLabel, printersLabel)
-#: rdp/rdppreferences.ui:662
+#: rdp/rdppreferences.ui:583
 #, kde-format
 msgid "Printers:"
 msgstr "Printeri:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SharePrinters)
-#: rdp/rdppreferences.ui:669
+#: rdp/rdppreferences.ui:590
 #, kde-format
 msgid "Share with the remote computer"
 msgstr "Koplietot ar attālo datoru"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SharePrinters)
-#: rdp/rdppreferences.ui:672
+#: rdp/rdppreferences.ui:593
 #, kde-format
 msgid ""
 "Programs on the remote computer can print on the printers of this computer."
 msgstr "Attālā datora programmas var drukāt ar šī datora printeriem."
 
 #. i18n: ectx: attribute (title), widget (QWidget, connectionTab)
-#: rdp/rdppreferences.ui:680 spice/spicepreferences.ui:288
+#: rdp/rdppreferences.ui:601 spice/spicepreferences.ui:288
 #: vnc/vncpreferences.ui:194
 #, kde-format
 msgid "Connection"
 msgstr "Savienojums"
 
 #. i18n: ectx: property (text), widget (QLabel, sessionLabel)
-#: rdp/rdppreferences.ui:686
+#: rdp/rdppreferences.ui:607
 #, kde-format
 msgid "Session:"
 msgstr "Sesija:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:693
+#: rdp/rdppreferences.ui:614
 #, kde-format
 msgid "Connect to the console (admin) session"
 msgstr "Savienoties ar konsoles (administratora) sesiju"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_ConsoleMode)
-#: rdp/rdppreferences.ui:696
+#: rdp/rdppreferences.ui:617
 #, kde-format
 msgid ""
 "Connect to the session an administrator uses to manage the remote computer, "
@@ -2932,13 +2915,13 @@ msgstr ""
 "izmanto attālā datora pārvaldīšanai."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:703
+#: rdp/rdppreferences.ui:624
 #, kde-format
 msgid "Keep the remote session from locking"
 msgstr "Neļaut slēgt attālo sesiju"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_PreventSessionLock)
-#: rdp/rdppreferences.ui:706
+#: rdp/rdppreferences.ui:627
 #, kde-format
 msgid ""
 "Move the remote mouse pointer every few minutes so that the remote computer "
@@ -2948,102 +2931,102 @@ msgstr ""
 "neslēgtu sesiju dīkstāves laikā."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseGateway)
-#: rdp/rdppreferences.ui:732
+#: rdp/rdppreferences.ui:653
 #, kde-format
 msgid "Connect through a Remote Desktop Gateway"
 msgstr "Savienoties caur attālās darbvirsmas vārteju"
 
 #. i18n: ectx: property (text), widget (QLabel, gServerLabel)
 #. i18n: ectx: property (text), widget (QLabel, pHostLabel)
-#: rdp/rdppreferences.ui:739 rdp/rdppreferences.ui:825
+#: rdp/rdppreferences.ui:660 rdp/rdppreferences.ui:746
 #, kde-format
 msgid "Server:"
 msgstr "Serveris:"
 
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_GatewayServer)
 #. i18n: ectx: property (placeholderText), widget (KLineEdit, kcfg_ProxyHost)
-#: rdp/rdppreferences.ui:746 rdp/rdppreferences.ui:832
+#: rdp/rdppreferences.ui:667 rdp/rdppreferences.ui:753
 #, kde-format
 msgid "host:port"
 msgstr "resursdators:ports"
 
 #. i18n: ectx: property (text), widget (QLabel, gUsernameLabel)
 #. i18n: ectx: property (text), widget (QLabel, pUsernameLabel)
-#: rdp/rdppreferences.ui:753 rdp/rdppreferences.ui:839
+#: rdp/rdppreferences.ui:674 rdp/rdppreferences.ui:760
 #, kde-format
 msgid "Username:"
 msgstr "Lietotājvārds:"
 
 #. i18n: ectx: property (text), widget (QLabel, gPasswordLabel)
 #. i18n: ectx: property (text), widget (QLabel, pPasswordLabel)
-#: rdp/rdppreferences.ui:763 rdp/rdppreferences.ui:849
+#: rdp/rdppreferences.ui:684 rdp/rdppreferences.ui:770
 #, kde-format
 msgid "Password:"
 msgstr "Parole:"
 
 #. i18n: ectx: property (text), widget (QLabel, gDomainLabel)
-#: rdp/rdppreferences.ui:773
+#: rdp/rdppreferences.ui:694
 #, kde-format
 msgid "Domain:"
 msgstr "Domēns:"
 
 #. i18n: ectx: property (text), widget (QLabel, gTransportTypeLabel)
-#: rdp/rdppreferences.ui:783
+#: rdp/rdppreferences.ui:704
 #, kde-format
 msgid "Transport type:"
 msgstr "Transporta tips:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:802 rdp/rdppreferences.ui:873
+#: rdp/rdppreferences.ui:723 rdp/rdppreferences.ui:794
 #, kde-format
 msgid "HTTP"
 msgstr "HTTP"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_GatewayTransportType)
-#: rdp/rdppreferences.ui:807
+#: rdp/rdppreferences.ui:728
 #, kde-format
 msgid "RPC"
 msgstr "RPC"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseProxy)
-#: rdp/rdppreferences.ui:818
+#: rdp/rdppreferences.ui:739
 #, kde-format
 msgid "Connect through a proxy server"
 msgstr "Savienoties caur starpniekserveri"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolLabel)
-#: rdp/rdppreferences.ui:859
+#: rdp/rdppreferences.ui:780
 #, kde-format
 msgid "Protocol:"
 msgstr "Protokols:"
 
 #. i18n: ectx: property (text), item, widget (QComboBox, kcfg_ProxyProtocol)
-#: rdp/rdppreferences.ui:878
+#: rdp/rdppreferences.ui:799
 #, kde-format
 msgid "SOCKS"
 msgstr "SOCKS"
 
 #. i18n: ectx: attribute (title), widget (QWidget, securityTab)
-#: rdp/rdppreferences.ui:905
+#: rdp/rdppreferences.ui:826
 #, kde-format
 msgid "Security"
 msgstr "Drošība"
 
 #. i18n: ectx: property (text), widget (QLabel, protocolsLabel)
-#: rdp/rdppreferences.ui:911
+#: rdp/rdppreferences.ui:832
 #, kde-format
 msgid "Protocols:"
 msgstr "Protokoli:"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:920
+#: rdp/rdppreferences.ui:841
 #, kde-format
 msgid "NLA"
 msgstr "NLA"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityNLA)
-#: rdp/rdppreferences.ui:923
+#: rdp/rdppreferences.ui:844
 #, kde-format
 msgid "Network Level Authentication: sign in before the remote session starts."
 msgstr ""
@@ -3051,38 +3034,38 @@ msgstr ""
 "sākuma."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:930
+#: rdp/rdppreferences.ui:851
 #, kde-format
 msgid "TLS"
 msgstr "TLS"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityTLS)
-#: rdp/rdppreferences.ui:933
+#: rdp/rdppreferences.ui:854
 #, kde-format
 msgid "TLS encryption, signing in on the login screen of the remote computer."
 msgstr ""
 "TLS šifrēšana, pierakstīšanās notiek attālā datora pierakstīšanās ekrānā."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:940
+#: rdp/rdppreferences.ui:861
 #, kde-format
 msgid "RDP"
 msgstr "RDP"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityRDP)
-#: rdp/rdppreferences.ui:943
+#: rdp/rdppreferences.ui:864
 #, kde-format
 msgid "Standard RDP security, the older encryption built into the protocol."
 msgstr "Standarta RDP drošība — vecāka šifrēšana, kas iebūvēta protokolā."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:950
+#: rdp/rdppreferences.ui:871
 #, kde-format
 msgid "Ext"
 msgstr "Ext"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_SecurityEXT)
-#: rdp/rdppreferences.ui:953
+#: rdp/rdppreferences.ui:874
 #, kde-format
 msgid ""
 "Extended Network Level Authentication, which also checks that the account "
@@ -3092,13 +3075,13 @@ msgstr ""
 "arī to, vai kontam ir atļauts pierakstīties."
 
 #. i18n: ectx: property (text), widget (QLabel, TlsSecLevelLabel)
-#: rdp/rdppreferences.ui:975
+#: rdp/rdppreferences.ui:896
 #, kde-format
 msgid "TLS security level:"
 msgstr "TLS drošības līmenis:"
 
 #. i18n: ectx: property (toolTip), widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:985
+#: rdp/rdppreferences.ui:906
 #, kde-format
 msgid ""
 "The weakest TLS encryption to accept. A higher level may refuse to connect "
@@ -3108,43 +3091,43 @@ msgstr ""
 "savienoties ar vecākiem serveriem."
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:995
+#: rdp/rdppreferences.ui:916
 #, kde-format
 msgid "Any"
 msgstr "Jebkāds"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1000
+#: rdp/rdppreferences.ui:921
 #, kde-format
 msgid "80 bit"
 msgstr "80 bitu"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1005
+#: rdp/rdppreferences.ui:926
 #, kde-format
 msgid "112 bit"
 msgstr "112 bitu"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1010
+#: rdp/rdppreferences.ui:931
 #, kde-format
 msgid "128 bit"
 msgstr "128 biti"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1015
+#: rdp/rdppreferences.ui:936
 #, kde-format
 msgid "192 bit"
 msgstr "192 biti"
 
 #. i18n: ectx: property (text), item, widget (KComboBox, kcfg_TlsSecLevel)
-#: rdp/rdppreferences.ui:1020
+#: rdp/rdppreferences.ui:941
 #, kde-format
 msgid "256 bit"
 msgstr "256 biti"
 
 #. i18n: ectx: property (text), widget (QLabel, authPkgListLabel)
-#: rdp/rdppreferences.ui:1028
+#: rdp/rdppreferences.ui:949
 #, kde-format
 msgid "Authentication packages:"
 msgstr "Autentificēšanas pakotnes:"
@@ -3153,8 +3136,8 @@ msgstr "Autentificēšanas pakotnes:"
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgKerberos)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgNtlm)
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:1031 rdp/rdppreferences.ui:1043
-#: rdp/rdppreferences.ui:1053 rdp/rdppreferences.ui:1063
+#: rdp/rdppreferences.ui:952 rdp/rdppreferences.ui:964
+#: rdp/rdppreferences.ui:974 rdp/rdppreferences.ui:984
 #, kde-format
 msgid ""
 "Checked packages may be used during CredSSP/NLA negotiation; unchecked "
@@ -3166,31 +3149,31 @@ msgstr ""
 "Active Directory „Protected Users“ kontiem) noņemiet atzīmi no NTLM."
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgKerberos)
-#: rdp/rdppreferences.ui:1040
+#: rdp/rdppreferences.ui:961
 #, kde-format
 msgid "Kerberos"
 msgstr "Kerberos"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgNtlm)
-#: rdp/rdppreferences.ui:1050
+#: rdp/rdppreferences.ui:971
 #, kde-format
 msgid "NTLM"
 msgstr "NTLM"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_AuthPkgU2u)
-#: rdp/rdppreferences.ui:1060
+#: rdp/rdppreferences.ui:981
 #, kde-format
 msgid "U2U"
 msgstr "U2U"
 
 #. i18n: ectx: property (text), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1085
+#: rdp/rdppreferences.ui:1006
 #, kde-format
 msgid "Use the default Kerberos realm for unmapped domains"
 msgstr "Nepiesaistītiem domēniem izmantot noklusējuma Kerberos apgabalu"
 
 #. i18n: ectx: property (toolTip), widget (QCheckBox, kcfg_UseDefaultKerberosRealm)
-#: rdp/rdppreferences.ui:1088
+#: rdp/rdppreferences.ui:1009
 #, kde-format
 msgid ""
 "Enable this for an alternate sign-in suffix that uses the default realm in "
@@ -3255,7 +3238,7 @@ msgctxt "@title %1 is a server address"
 msgid "Message from gateway %1"
 msgstr "Vārtejas %1 ziņojums"
 
-#: rdp/rdpview.cpp:645
+#: rdp/rdpview.cpp:607
 #, kde-format
 msgctxt "@title:window"
 msgid "KRDC – Screen %1"
@@ -4169,6 +4152,11 @@ msgstr "Tālummaiņa"
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
 msgstr "Velciet, lai mainītu tālummaiņu no %1 līdz %2"
+
+#, fuzzy
+#~| msgid "Desktop scale factor:"
+#~ msgid "Cursor scale factor:"
+#~ msgstr "Darbvirsmas mēroga koeficients:"
 
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Favorite"
