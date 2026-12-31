@@ -1,0 +1,1590 @@
+<?xml version="1.0" ?>
+<!DOCTYPE book PUBLIC "-//KDE//DTD DocBook XML V4.5-Based Variant V1.1//EN" "dtd/kdedbx45.dtd" [
+  <!ENTITY % addindex "IGNORE">
+  <!ENTITY % Turkish "INCLUDE"
+> <!-- ONLY If you are writing non-English 
+                                     original documentation, change 
+                                     the language here -->
+    
+  <!-- Do not define any other entities; instead, use the entities
+       from entities/general.entities and $LANG/user.entities. -->
+]>
+<!-- Based on kdoctemplate v0.9 January 10 2003 -->
+
+<book id="krdc" lang="&language;">
+
+<!-- This header contains all of the meta-information for the document such
+as Authors, publish date, the abstract, and Keywords -->
+
+<bookinfo>
+<title
+>&krdc; El Kitabı</title>
+
+<authorgroup>
+<author
+>&Brad.Hards; &Brad.Hards.mail; </author>
+<author
+><firstname
+>Urs</firstname
+> <surname
+>Wolfer</surname
+> <affiliation
+> <address
+><email
+>uwolfer @ kde.org</email
+></address>
+    </affiliation>
+</author>
+<author
+><firstname
+>Fabio</firstname
+> <surname
+>Bas</surname
+> <affiliation
+> <address
+><email
+>ctrlaltca @ gmail.com</email
+></address>
+    </affiliation>
+</author>
+<othercredit role="translator"
+><firstname
+>Emir</firstname
+><surname
+>SARI</surname
+><affiliation
+><address
+><email
+>emir_sari@icloud.com</email
+></address
+></affiliation
+><contrib
+>Çeviri</contrib
+></othercredit
+> 
+</authorgroup>
+
+<legalnotice
+>&FDLNotice;</legalnotice>
+
+<date
+>2026‒09‒24</date>
+<releaseinfo
+>KDE Gear 26.12.00</releaseinfo>
+
+<copyright>
+<year
+>2003, 2026</year>
+</copyright>
+
+<abstract>
+<para
+>&krdc;, uyumlu bir sunucu çalıştıran başka bir makinedeki masaüstü oturumunu görüntülemenizi ve hatta denetlemenizi sağlayan bir istemci uygulamasıdır. İlgili eklentiler kurulu ve etkin olduğunda <acronym
+>VNC</acronym
+>, <acronym
+>RDP</acronym
+> ve <acronym
+>SPICE</acronym
+> desteklenir. </para>
+</abstract>
+
+<keywordset>
+<keyword
+>KDE</keyword>
+<keyword
+>kdenetwork</keyword>
+<keyword
+>Krfb</keyword>
+<keyword
+>VNC</keyword>
+<keyword
+>RFB</keyword>
+<keyword
+>krdc</keyword>
+<keyword
+>Masaüstü Paylaşımı</keyword>
+<keyword
+>Uzaktan Denetim</keyword>
+<keyword
+>Uzaktan Yardım</keyword>
+<keyword
+>Uzak Masaüstü</keyword>
+<keyword
+>RDP</keyword>
+<keyword
+>SPICE</keyword>
+<keyword
+>Uzaktan Yönetim</keyword>
+</keywordset>
+
+</bookinfo>
+
+<chapter id="introduction">
+<title
+>Giriş</title>
+
+<para
+>&krdc;, başka bir bilgisayardaki masaüstünü görüntülemenizi ve denetlemenizi sağlar. Uzak bir makinede çalışmak veya başka bir kullanıcıya yardım etmek için kullanabilirsiniz. Bağlandığınız bilgisayarda uyumlu bir uzak masaüstü sunucusu çalışmalıdır; &krdc; istemcidir ve o bilgisayarda masaüstü paylaşımını etkinleştirmez.</para>
+
+<para
+>&krdc;; <acronym
+>VNC</acronym
+> (Virtual Network Computing), <acronym
+>RDP</acronym
+> (Remote Desktop Protocol) ve <acronym
+>SPICE</acronym
+> protokollerini destekler. Kurulumunuzda kullanılabilen protokoller, kurulu ve etkin eklentilere bağlıdır. Örneğin <acronym
+>VNC</acronym
+> kullanarak &krfb; ile paylaşılan bir masaüstüne, <acronym
+>RDP</acronym
+> kullanarak bir Uzak Masaüstü sunucusuna veya <acronym
+>SPICE</acronym
+> sunucusu olan bir sanal makineye bağlanabilirsiniz.</para>
+
+<para
+>&krdc; uygulamasını uygulama başlatıcınızdan başlatın veya bir uçbirimde <userinput
+><command
+>krdc</command
+></userinput
+> komutunu çalıştırın. Komut satırı örnekleri için <xref linkend="command-line"/> bölümüne bakın.</para>
+</chapter>
+
+<chapter id="supported-protocols">
+<title
+>Desteklenen Protokoller</title>
+
+<para
+>&krdc;; protokol eklentileri aracılığıyla <acronym
+>VNC</acronym
+>, <acronym
+>RDP</acronym
+> ve <acronym
+>SPICE</acronym
+> protokollerini destekler. Uzak bilgisayardaki sunucuya uygun protokolü seçin. İstemci ve sunucu, farklı işletim sistemleri çalıştırabilir.</para>
+
+<sect1 id="protocol-vnc">
+<title
+>VNC</title>
+
+<para
+><acronym
+>VNC</acronym
+>, Remote Frame Buffer (<acronym
+>RFB</acronym
+>) protokolünü kullanır. Sunucu, masaüstü görüntüsünün güncellemelerini istemciye gönderir; istemci de klavye ve işaretçi girdisini sunucuya geri gönderir. Genellikle var olan bir masaüstü oturumunu paylaşmak için kullanılır.</para>
+
+<para
+><ulink url="https://apps.kde.org/krfb/"
+>&krfb;</ulink
+>, &kde; topluluğunun masaüstü paylaşma uygulamasıdır ve bir &plasma; masaüstünü paylaşmak için <acronym
+>VNC</acronym
+> sunucusu sağlar. Masaüstünü paylaşmak istediğiniz bilgisayarda &krfb; uygulamasını başlatıp yapılandırın, ardından <acronym
+>VNC</acronym
+> kullanarak &krdc; ile ona bağlanın. Uyumlu diğer VNC sunucuları da kullanılabilir.</para>
+
+<para
+>Bağlantı hızı ve uzak ekrandaki değişiklik miktarı, yanıt verme hızını etkiler. Güncellemeler yavaşsa <xref linkend="vnc-settings"/> bölümünde daha düşük bir <acronym
+>VNC</acronym
+> kalite ayarı deneyin.</para>
+</sect1>
+
+<sect1 id="protocol-rdp">
+<title
+>RDP</title>
+
+<para
+><acronym
+>RDP</acronym
+> (Remote Desktop Protocol); ses çalma ve pano alışverişi gibi özelliklerle bir masaüstüne uzaktan erişim sağlar. Kullanılabilir özellikler, sunucuya ve sunucunun yapılandırmasına bağlıdır.</para>
+
+<para
+>&kde; &plasma;’da <ulink url="https://invent.kde.org/plasma/krdp"
+> <application
+>KRDP</application
+></ulink
+>, bir Wayland masaüstü oturumunu paylaşmak için RDP sunucusu sağlar. &plasma;’nın &systemsettings; uygulamasında uzak masaüstü erişimini yapılandırın, ardından <acronym
+>RDP</acronym
+> kullanarak &krdc; ile bağlanın.</para>
+
+<para
+><acronym
+>RDP</acronym
+>, &Microsoft; &Windows; Uzak Masaüstü tarafından da yerel olarak kullanılır. Üzerinde Uzak Masaüstü’nü etkinleştirdikten sonra bir Windows bilgisayarına bağlanabilirsiniz. Gelen bağlantıları kabul etmek için desteklenen bir sürüm gerekir; Windows Home, Uzak Masaüstü sunucusunu içermez.</para>
+
+<para
+>Görüntü, ses, paylaşım, geçit ve diğer bağlantı seçenekleri için <xref linkend="rdp-settings"/> bölümüne bakın.</para>
+</sect1>
+
+<sect1 id="protocol-spice">
+<title
+>SPICE</title>
+
+<para
+><acronym
+>SPICE</acronym
+>, genellikle bir sanal makinenin grafik konsoluna erişmek için kullanılır. <application
+>QEMU</application
+>, konuk için bir SPICE sunucusu sağlayabilir; <application
+>virt-manager</application
+> gibi araçlar da bu sunucuyu <application
+>libvirt</application
+> aracılığıyla yapılandırabilir.</para>
+
+<para
+>Sanal makine için bir SPICE görüntüsü etkinleştirin ve dinlediği adresi ve kapıyı sanallaştırma yapılandırmasından öğrenin. &krdc; içinde, QEMU çalıştıran ana bilgisayara ve o sanal makineye atanan kapıya bağlanın. Bu işlem, konuğun içinde çalışan bir uzak masaüstü sunucusuna değil, sanallaştırmayı yapan ana bilgisayar aracılığıyla konuğun konsoluna bağlanır.</para>
+
+<para
+>Konuk aracısı <application
+>spice-vdagent</application
+>, pano paylaşımı ve devingen çözünürlük değişiklikleri gibi tümleştirme özelliklerini etkinleştirir. &krdc; seçenekleri için <xref linkend="spice-settings"/> bölümüne; QEMU, virt-manager ve konuk yapılandırması için <ulink url="https://www.spice-space.org/spice-user-manual.html"
+>SPICE Kullanıcı Kılavuzu</ulink
+>’na bakın.</para>
+</sect1>
+</chapter>
+
+<chapter id="using-krdc">
+<title
+>&krdc; Kullanımı</title>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; ekran görüntüsü</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="krdc_mainwindow.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; ana penceresi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<sect1 id="compatible-versions">
+<title
+>&krdc; ile Uyumlu Sunuculara Bağlanma</title>
+
+<para
+>Bağlanmadan önce uzak bilgisayarda uygun uzak masaüstü sunucusunu etkinleştirin ve adresi ile oturum açma ayrıntılarını edinin. Sunucu, bilgisayarınızdan erişilebilir olmalı ve güvenlik duvarı gerekli bağlantıya izin vermelidir.</para>
+
+<procedure>
+<step
+><para
+>Bağlantı sayfasını açmak için <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Yeni Bağlantı</guimenuitem
+></menuchoice
+> ögesini seçin.</para
+></step>
+<step
+><para
+><guilabel
+>Şuna bağlan</guilabel
+> yanındaki protokol seçicisinden <guilabel
+>VNC</guilabel
+>, <guilabel
+>RDP</guilabel
+> veya <guilabel
+>SPICE</guilabel
+> protokolünü seçin.</para
+></step>
+<step
+><para
+>Sunucu adresini <userinput
+>[kullanıcıadı@]anabilgisayar[:kapı]</userinput
+> biçiminde girin, ardından <keycap
+>Giriş</keycap
+> düğmesine basın veya <guibutton
+>Bağlan</guibutton
+> düğmesine tıklayın. <userinput
+>rdp://megan</userinput
+> gibi bir protokolle başlayan adres, o protokolü seçer.</para
+></step>
+<step
+><para
+>İstenirse ana bilgisayar ayarlarını gözden geçirin ve sunucunun gerektirdiği kimlik bilgilerini girin. Her bağlantı bir sekmede açılır.</para
+></step>
+</procedure>
+
+<variablelist>
+<varlistentry
+><term
+><acronym
+>VNC</acronym
+></term>
+<listitem
+><para
+>Varsayılan 5900 numaralı kapı için <userinput
+>megan</userinput
+> yazın. 5901 numaralı kapıdaki 1 numaralı görüntü için <userinput
+>megan:1</userinput
+> veya <userinput
+>megan:5901</userinput
+> yazın. 100’den küçük kapı numaraları, <acronym
+>VNC</acronym
+> görüntü numarası olarak yorumlanır ve 5900’e eklenir.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; uygulamasına bir ana bilgisayar adı girme</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="address_input.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; uygulamasına bir ana bilgisayar adı girme</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para
+></listitem
+></varlistentry>
+<varlistentry
+><term
+><acronym
+>RDP</acronym
+></term>
+<listitem
+><para
+>Varsayılan 3389 numaralı kapı için <userinput
+>megan</userinput
+>, farklı bir kapı için <userinput
+>megan:3390</userinput
+> yazın. Kullanıcı adı da ekleyebilirsiniz; örneğin <userinput
+>alice@megan</userinput
+>.</para
+></listitem
+></varlistentry>
+<varlistentry
+><term
+><acronym
+>SPICE</acronym
+></term>
+<listitem
+><para
+>Sanal makinenin <acronym
+>SPICE</acronym
+> sunucusunun ana bilgisayarını ve kapısını girin; örneğin <userinput
+>vmhost:5902</userinput
+>. Varsayılan kapı 5900’dür.</para
+></listitem
+></varlistentry>
+</variablelist>
+
+<para
+>Bağlantı sayfası ayrıca yer imlerini, bağlantı geçmişini ve yerel ağda Zeroconf aracılığıyla duyurulan <acronym
+>VNC</acronym
+> hizmetlerini listeler. Yer imleri ve geçmiş <guilabel
+>Kaydedilen</guilabel
+> grubunda, diğer hizmetler <guilabel
+>Keşfedilen</guilabel
+> grubundadır. Bir grubu daraltmak veya genişletmek için okuna tıklayın; &krdc; bu seçimi anımsar. Bir bağlantıya yer imi koymak veya yer imini kaldırmak için satırın sonundaki yer imi simgesine tıklayın. Adres alanına yazmak bu listeyi süzer. Bağlanmak için listelenen bir bağlantıya çift tıklayın veya bağlam menüsünden <guimenuitem
+>Bağlan</guimenuitem
+> ögesini kullanın. Adres alanındayken listeye geçmek için <keycap
+>Aşağı</keycap
+>, ardından bağlanmak için <keycap
+>Giriş</keycap
+> veya bağlam menüsü için <keycap
+>Menu</keycap
+> düğmesine basın. Hangi sütunların gösterileceğini seçmek için sütun başlıklarına sağ tıklayın. <guilabel
+>Uzak Masaüstleri</guilabel
+> paneli, kaydedilen ve keşfedilen bağlantıları bulmanın başka bir yolunu sunar.</para>
+</sect1>
+
+<sect1 id="connection">
+<title
+>Bağlandığınızda Ne Olur?</title>
+
+<para
+>&krdc;, yeni bir ana bilgisayara bağlanmadan önce onun ayarlarını sorar. <acronym
+>RDP</acronym
+> için ilk olarak yalnızca en sık değiştirilmesi gerekenleri gösterir: görüntü boyutu, ses ve paylaşılan klasör. Bağlantı listesinin adres yerine gösterdiği <guilabel
+>Ad</guilabel
+> dâhil, ana bilgisayarın tüm ayarlarını görmek için <guibutton
+>Tüm Ayarlar…</guibutton
+> düğmesine tıklayın. Diğer protokoller, tüm ayarları hemen gösterir. Ayarlar, <guilabel
+>Eklentiler</guilabel
+> tercihlerindeki varsayılan protokol ayarlarıyla aynı biçimde gruplandırılmıştır. <xref linkend="vnc-settings"/>, <xref linkend="rdp-settings"/> ve <xref linkend="spice-settings"/> bölümlerine bakın. Seçilen ayarlarla bağlanmak için <guibutton
+>Bağlan</guibutton
+> düğmesine tıklayın. Her bağlantıda sorulmadan bunları yeniden kullanmak için <guilabel
+>Bu ana bilgisayar için bu iletişim kutusunu yeniden göster</guilabel
+> onay kutusunun işaretini kaldırın. Ayarlar, bağlantı adresiyle ilişkilendirilir; farklı bir ana bilgisayar adıyla veya IP adresiyle bağlanmak farklı bir yapılandırma kullanabilir.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>Bağlanmadan önce &krdc; ana bilgisayar ayarları</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="vnc_host_configuration.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>Bağlanmadan önce &krdc; ana bilgisayar ayarları</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+>Sunucu kimlik doğrulaması istediğinde parolanızı ve istenirse kullanıcı adınızı girin. <guilabel
+>Parolayı anımsa</guilabel
+> seçeneği, &krdc; uygulamasının kimlik doğrulaması başarılı olduktan sonra girilen parolayı QtKeychain kullanarak sistemin kimlik bilgisi deposunda saklamasına izin verir. Sunucu kaydedilen parolayı reddederse &krdc;, parolayı yeniden sorar ve kaydedileni unutur. VNC’de, kaydedilen parolayı yalnızca farklı bir parola işe yaradığında unutur; çünkü bir VNC sunucusu oturum açmayı başka gerekçelerle reddedebilir. Seçim, bu ana bilgisayar için anımsanır. Önceden kaydedilen parolalar, bu seçenek işaretli olmasa bile kullanılabilir kalır. Genel <guilabel
+>Parolaları anımsa</guilabel
+> ayarı, parolaların hem okunmasını hem de kaydedilmesini denetler; devre dışı bırakıldığında kimlik doğrulama iletişim kutusu, parolayı anımsamayı önermez.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; parola girişi</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="password_entry.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; parola girişi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><acronym
+>RDP</acronym
+> için &krdc;, bilinmeyen veya değişmiş bir sunucu sertifikasını doğrulamanızı isteyebilir. Kabul etmeden önce sertifika ayrıntılarını sunucu yöneticisiyle denetleyin. İletişim kutusu, sonraki bağlantılar için <guilabel
+>Bu sertifikayı anımsa</guilabel
+> seçeneğini sunar.</para>
+
+<para
+>Bir Uzak Masaüstü Geçidi, her bağlandığınızda kullanım koşulları gibi bir iletiyi kabul etmenizi gerektirebilir. Reddetmek bağlantıyı iptal eder. Geçitten gelen diğer iletiler bildirim olarak görünür.</para>
+
+<para
+>Sekme simgesi, bağlantı durumunu belirtir. Kimlik doğrulaması başarılı olduktan sonra uzak masaüstünü görüntüleyebilir veya denetleyebilirsiniz.</para>
+
+<para
+>Bir bağlantı kurulamazsa veya kurulu bir bağlantı koparsa sekme, neyin yanlış gittiğini ve neyin denetlenmesi gerektiğini gösterir. Aynı ayarlarla yeniden denemek için <guibutton
+>Yeniden Bağlan</guibutton
+> veya <guibutton
+>Bir Kez Daha Bağlan</guibutton
+> düğmesine tıklayın.</para>
+
+<para
+>&krdc; ayrıca, örneğin ağ kesildiğinde veya uzak bilgisayar yeniden başlatıldığında kendiliğinden yeniden bağlanabilir. Bunu bir ana bilgisayar için açmak üzere o sayfada <guilabel
+>Kendiliğinden yeniden bağlan</guilabel
+> seçeneğini işaretleyin. &krdc; bundan sonra denemeyi sürdürür; başarısız olan her denemenin ardından, bir dakikaya kadar olmak üzere daha uzun bekler. <guibutton
+>Şimdi Yeniden Bağlan</guibutton
+> beklemeyi atlar, <guibutton
+>Yeniden Bağlanmayı Durdur</guibutton
+> ise ayarı değiştirmeden denemeyi durdurur. Bağlantıyı kestikten veya parola istemini iptal ettikten sonra ya da yanlış parola gibi bir değişiklik gerektiren hatalardan sonra &krdc; kendiliğinden yeniden bağlanmaz.</para>
+
+<para
+>Tüm ana bilgisayarlar için varsayılan, <guilabel
+>Genel</guilabel
+> tercihlerinde ayarlanır. Her ana bilgisayar, kendi ayarlarında bunu geçersiz kılabilir.</para>
+</sect1>
+
+<sect1 id="controlling-remote">
+<title
+>Uzak Masaüstü Bağlantısını Denetleme</title>
+
+<para
+>Uzak masaüstünde çalışmak için bağlı bir sekmede klavyeyi ve fareyi kullanın. Aşağıda gösterilen araç çubuğu; bağlantıları açma, görünümü değiştirme ve uzak masaüstüyle etkileşim için denetimler sunar. Protokole ve bağlantı durumuna bağlı olarak bazı düğmeler kullanılamayabilir.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; araç çubuğu</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="view-toolbar.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; araç çubuğu</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+>Araç çubuğu, soldan sağa aşağıdaki düğmeleri içerir. <guimenuitem
+>Yalnızca Görüntüle</guimenuitem
+> yalnızca <guimenu
+>Oturum</guimenu
+> menüsündedir. Bu menü aynı denetimleri içerir; ayrıca uzak masaüstündeki konumunu izlemeye yardımcı olmak için yerel bir fare imleci gösteren <guimenuitem
+>Yerel Fare İmlecini Göster</guimenuitem
+> (çoğu <acronym
+>VNC</acronym
+> sunucusu bu durumda uzak imleci de gösterir) ve geçerli bağlantı için <guimenuitem
+>Ana Bilgisayar Ayarları…</guimenuitem
+> ögeleri bulunur.</para>
+
+<variablelist>
+<varlistentry>
+<term
+><guibutton
+>Yeni Bağlantı</guibutton
+></term>
+<listitem
+><para
+>Bir protokol seçmek ve sunucu adresi girmek için bağlantı sayfasını açar. Yeni bağlantı bir sekmede açılır; böylece diğer oturumları açık tutabilirsiniz.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Yakınlaştır</guibutton
+></term>
+<listitem
+><para
+>Uzak masaüstünün ne kadar büyük gösterileceğini seçin. Düğme, geçerli yakınlaştırma düzeyini gösterir ve yakınlaştırma menüsünü açar. <guimenuitem
+>Pencereye Sığdır</guimenuitem
+>, uzak masaüstünü kullanılabilir pencere alanına göre ölçeklendirir. <guimenuitem
+>Genişliğe Sığdır</guimenuitem
+> ve <guimenuitem
+>Yüksekliğe Sığdır</guimenuitem
+>, bir kenar pencereyi dolduracak biçimde yakınlaştırır ve pencere boyutunu izlemeyi sürdürür; gerektiğinde diğer kenar için sarma çubuğu gösterilir. &krdc;, bu seçimleri pencere ve tam ekran kipleri için ayrı ayrı anımsar. Sürgü, <guimenuitem
+>Yakınlaştır</guimenuitem
+>, <guimenuitem
+>Uzaklaştır</guimenuitem
+> ve <guimenuitem
+>Özgün Boyut</guimenuitem
+> ise onu %​25 ile %​400 arasında sabit bir boyutta gösterir; &krdc; bunu her ana bilgisayar için anımsar. <keycap
+>Sol Ok Düğmesi</keycap
+>, <keycap
+>Sağ Ok Düğmesi</keycap
+> ve fare tekerleği, sürgüyü <guimenuitem
+>Uzaklaştır</guimenuitem
+> ve <guimenuitem
+>Yakınlaştır</guimenuitem
+> ile aynı adımlarla hareket ettirir. Yakınlaştırma yalnızca görüntülenen görüntünün boyutunu değiştirir ve gerektiğinde sarma çubukları ekler. Uzak çözünürlüğü hiçbir zaman değiştirmez: <acronym
+>SPICE</acronym
+> ile ve <acronym
+>RDP</acronym
+> çözünürlüğü <guilabel
+>Geçerli pencere boyutu</guilabel
+> olduğunda olduğu gibi çözünürlük pencereyi izliyorsa pencereyle eşleşmeyi sürdürür. Kısayollar <keycombo action="simul"
+>&Ctrl;<keycap
+>+</keycap
+></keycombo
+>, <keycombo action="simul"
+>&Ctrl;<keycap
+>-</keycap
+></keycombo
+> ve <keycombo action="simul"
+>&Ctrl;<keycap
+>0</keycap
+></keycombo
+> biçimindedir. <keycombo action="simul"
+>&Ctrl;<keycap
+>9</keycap
+></keycombo
+>, <guimenuitem
+>Pencereye Sığdır</guimenuitem
+> seçeneğini açıp kapatır. Odak uzak masaüstündeyken önce ana bilgisayar düğmesine basın.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guimenuitem
+>Yalnızca Görüntüle</guimenuitem
+></term>
+<listitem
+><para
+>Klavye veya fare girdisi göndermeden uzak masaüstünü izleyin. Bu seçenek etkinken pano paylaşımı da engellenir. Uzak masaüstünü yeniden denetlemek için kapatın.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Klavye</guibutton
+></term>
+<listitem
+><para
+>Düğmeleriniz uzak masaüstüne giderken, yani odak ondayken işaretlidir. Araç ipucu, düğmelerin nereye gittiğini söyler. Değiştirmek için tıklayın. <xref linkend="keyboard-input"/> bölümüne bakın.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Düğme Gönder</guibutton
+></term>
+<listitem
+><para
+><guimenuitem
+>Pano Metnini Yaz</guimenuitem
+>; oturum açma ekranları ve yapıştırmanın işe yaramadığı diğer yerler için panonuzdaki metni uzak masaüstünde yazar. Uzak masaüstünün yetişebilmesi için saniyede yaklaşık 80 karakter yazar ve bitene kadar ögenin adı <guimenuitem
+>Yazmayı Durdur</guimenuitem
+> olur. Sondaki satır sonu yazılmaz. Metnin yazılması bir dakikadan uzun sürecekse veya metinde birden çok satır varsa her satır sonu <keycap
+>Giriş</keycap
+> düğmesine basacağından &krdc; önce sorar. <acronym
+>VNC</acronym
+> sunucuları ve Unicode girdisi kabul eden <acronym
+>RDP</acronym
+> sunucuları, herhangi bir karakteri yazabilir. Diğer durumlarda yalnızca ABD klavyesindeki karakterler yazılabilir ve uzak masaüstü de o yerleşimi kullanmalıdır.</para>
+<para
+>Diğer ögeler, normalde kendi bilgisayarınızın işleyeceği bir düğme birleşimini gönderir: <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Sil</keycap
+></keycombo
+>, <keycap
+>Meta</keycap
+> veya <keycap
+>Print</keycap
+>. &krdc; içinde <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Son</keycap
+></keycombo
+>, uzak masaüstüne <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Sil</keycap
+></keycombo
+> gönderir. <guisubmenu
+>Sanal Uçbirim</guisubmenu
+> alt menüsü, Linux’ta konsollar arasında geçiş yapan <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>F1</keycap
+></keycombo
+> ile <keycap
+>F12</keycap
+> arasındaki birleşimleri gönderir. Bunlara <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>Klavye Kısayollarını Yapılandır…</guimenuitem
+></menuchoice
+> ögesinden kısayollar atayabilirsiniz.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Pano Paylaşımı</guibutton
+></term>
+<listitem
+><para
+>Bilgisayarınız ile uzak masaüstü arasındaki pano alışverişini etkinleştirir veya devre dışı bırakır. Desteklenen içerik, protokole ve sunucuya bağlıdır. Pano alışverişi için <guimenuitem
+>Yalnızca Görüntüle</guimenuitem
+> kapalı olmalıdır.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Ekran Görüntüsü</guibutton
+></term>
+<listitem
+><para
+><keycombo action="simul"
+>&Ctrl;&Shift;<keycap
+>S</keycap
+></keycombo
+> ile uzak masaüstünün bir görüntüsünü yerel panoya kopyalayın. Kaydetmek için bir görsel düzenleyicisine veya başka bir uygulamaya yapıştırın.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Tam Ekran</guibutton
+></term>
+<listitem
+><para
+>Uzak masaüstünü tam ekran görüntüler. Düğme, normal pencereye dönen <guibutton
+>Tam Ekrandan Çık</guibutton
+> düğmesine dönüşür. Tam ekranda, ekranın üstünde bulunan yüzer bir araç çubuğu aynı denetimleri içerir ve çubuğun <guibutton
+>Oturum</guibutton
+> düğmesi <guimenu
+>Oturum</guimenu
+> menüsünü açar. Kullanmadığınızda gizlenir ve işaretçi yaklaştığında ekranın o kenarı parlar. Araç çubuğunu göstermek için işaretçiyi kısa bir süre kenarda tutun, dokunmatik ekranda kenardan içeri doğru kaydırın veya <link linkend="keyboard-input"
+>ana bilgisayar düğmesine</link
+> basın. <guimenuitem
+>Araç Çubuğunu Görünür Tut</guimenuitem
+> araç çubuğunun gizlenmesini engeller, <guimenuitem
+>Tam Ekran Pencereyi Küçült</guimenuitem
+> ise yerel masaüstünüze erişim sağlar.</para
+></listitem>
+</varlistentry>
+<varlistentry>
+<term
+><guibutton
+>Bağlantıyı Kes</guibutton
+></term>
+<listitem
+><para
+>Geçerli bağlantıyı kapatır. Sekmesini kapatmak da bağlantıyı keser. Bu işlem, uzak bilgisayara oturumu kapatma veya bilgisayarı kapatma komutu göndermez; uzak oturuma ne olacağı sunucuya bağlıdır.</para
+></listitem>
+</varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="keyboard-input">
+<title
+>Klavye Kısayolları</title>
+
+<para
+>Odak uzak masaüstündeyken, <keycombo action="simul"
+>&Alt;&Tab;</keycombo
+> gibi kısayollar ve &krdc; kısayolları dâhil tüm düğmeler ona gider. Diğer durumlarda tüm düğmeler kendi bilgisayarınızda çalışır. Araç çubuğundaki <guibutton
+>Klavye</guibutton
+> düğmesi, ilk durumda işaretlidir ve durum değiştiğinde kısa bir ileti hangisinin geçerli olduğunu söyler. Sisteminiz, birkaç kısayolu yine de kendine ayırabilir.</para>
+
+<para
+>Klavyeyi uzak masaüstü ile kendi bilgisayarınız arasında değiştirmek için <firstterm
+>ana bilgisayar düğmesine</firstterm
+> (varsayılan olarak sağ &Ctrl;) basıp bırakın. Basıp bırakmak, odağı <guibutton
+>Klavye</guibutton
+> düğmesine taşır; &krdc; içinde herhangi bir yerdeyken yeniden basıp bırakmak ise odağı geçerli sekmenin uzak masaüstüne geri taşır. Örneğin ana bilgisayar düğmesine basıp bırakın, sekme değiştirmek için <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> düğmelerine basın ve ana bilgisayar düğmesine yeniden basıp bırakın. Ana bilgisayar düğmesi, diğer düğmelerle birlikte basılı tutulduğunda herhangi bir düğme gibi çalışır.</para>
+
+<para
+>Ayrıca uzak masaüstüne tıklayabilir, sekmesindeyken yazabilir, orada <keycap
+>Giriş</keycap
+> düğmesine basabilir veya odağı &Tab; ya da <keycap
+>F6</keycap
+> ile ona taşıyabilirsiniz. Klavyeyi kendi bilgisayarınızda kullanmak için onun dışına tıklayın. Başka bir pencereden &krdc; uygulamasına geri döndüğünüzde odak, oturumun sekmesinde bekler; böylece sürdürmek için ana bilgisayar düğmesine basabilir, yazabilir veya tıklayabilirsiniz.</para>
+
+<para
+>Menüler ve araç çubuğu ipuçları, &krdc; kısayollarını gösterir; araç ipuçları ayrıca, odak uzak masaüstündeyken önce ana bilgisayar düğmesine basmanızı anımsatır. Kısayolları <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>Klavye Kısayollarını Yapılandır…</guimenuitem
+></menuchoice
+> ögesinden, ana bilgisayar düğmesini ise genel ayarlardan değiştirebilirsiniz. Ana bilgisayar düğmesi devre dışıysa tam ekran kipindeki yüzer araç çubuğu dâhil &krdc; denetimlerine odaklanmak için <keycombo action="simul"
+>&Ctrl;&Alt;<keycap
+>Baş</keycap
+></keycombo
+> düğmelerine basın. Bu kısayolu değiştirmek için kısayol ayarlarında <guimenuitem
+>Oturum Denetimlerine Odaklan</guimenuitem
+> ögesini arayın.</para>
+
+<para
+>Pencerenin alanları arasında geçiş yapmak için <keycap
+>F6</keycap
+> ve <keycombo action="simul"
+>&Shift;<keycap
+>F6</keycap
+></keycombo
+>, denetimler arasında geçiş yapmak için &Tab; ve <keycombo action="simul"
+>&Shift;&Tab;</keycombo
+> kullanın. Odak bir sekmede, bağlantı listesinde veya tam ekran araç çubuğundayken bağlam menüsü için <keycap
+>Menu</keycap
+> düğmesine veya <keycombo action="simul"
+>&Shift;<keycap
+>F10</keycap
+></keycombo
+> düğmelerine basın. Bağlantı listesi menüsü ayrıca listeyi sıralamanızı ve gösterilecek sütunları seçmenizi sağlar. Adres alanına odaklanmak için <keycombo action="simul"
+>&Ctrl;<keycap
+>L</keycap
+></keycombo
+> veya <menuchoice
+><guimenu
+>Dosya</guimenu
+><guimenuitem
+>Adrese Git</guimenuitem
+></menuchoice
+> kullanın. Sekme değiştirmek için <keycombo action="simul"
+>&Ctrl;&Tab;</keycombo
+> veya <keycombo action="simul"
+>&Ctrl;&Shift;&Tab;</keycombo
+> kullanın. <guimenu
+>Oturum</guimenu
+> menüsünde ayrıca <guimenuitem
+>Sonraki Sekme</guimenuitem
+> ve <guimenuitem
+>Önceki Sekme</guimenuitem
+> vardır.</para>
+</sect1>
+
+<sect1 id="bookmarks">
+<title
+>Yer İmleri ve Bağlantı Geçmişi</title>
+
+<para
+>Bir bağlantıyı kaydetmek için bağlantı listesinde ona sağ tıklayıp <guimenuitem
+>Sık Kullanılan</guimenuitem
+> ögesini işaretleyin. Sekme çubuğu gösteriliyorsa bağlantının sekmesine sağ tıklayıp <guimenuitem
+>Yer İmi Koy</guimenuitem
+> ögesini de seçebilirsiniz. <guimenu
+>Yer İmleri</guimenu
+> menüsünden veya bağlantı listesinden yeniden açın.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; yer imleri menüsü</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="bookmarks_menu.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; yer imleri menüsü</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><guilabel
+>Bağlantı geçmişini anımsa</guilabel
+> etkin olduğunda başarılı bağlantılar <menuchoice
+><guimenu
+>Yer İmleri</guimenu
+><guimenuitem
+>Geçmiş</guimenuitem
+></menuchoice
+> altına kaydedilir ve bağlantı listesinde görünür. Bağlanmak, yeniden adlandırmak, ayarlarını değiştirmek, sık kullanılan olarak imlemek veya silmek için listede kaydedilen bir ögeye sağ tıklayın.</para>
+
+<para
+>Yer imi konulmuş bir bağlantı için ayarlar iletişim kutusunda <guilabel
+>Ad</guilabel
+> ve <guilabel
+>URL</guilabel
+> de düzenlenebilir. Aynı protokolü koruyarak <userinput
+>rdp://alice@megan:3389</userinput
+> gibi tam bir URL kullanın. Bağlantı ayarlarındaki değişiklikler, yalnızca yeniden bağlandığınızda etkili olabilir.</para>
+</sect1>
+
+<sect1 id="managing-configuration">
+<title
+>&krdc; Yapılandırmasını Yönetme</title>
+
+<para
+>Uygulama tercihlerini değiştirmek için <menuchoice
+><guimenu
+>Ayarlar</guimenu
+><guimenuitem
+>KRDC Uygulamasını Yapılandır…</guimenuitem
+></menuchoice
+> ögesini açın.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; tercihleri — Genel sekmesi</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="general_preferences.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>Genel</guilabel
+> sekmesi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<variablelist>
+<varlistentry
+><term
+><guilabel
+>Genel</guilabel
+></term>
+<listitem
+><para
+>Açık oturumların başlangıçta geri yüklenip yüklenmeyeceğini, geçmişin ve parolaların anımsanıp anımsanmayacağını, <link linkend="connection"
+>bağlantı koptuğunda kendiliğinden yeniden bağlanılıp bağlanılmayacağını</link
+>, sistem tepsisi simgesinin veya durum çubuğunun görüntülenip görüntülenmeyeceğini ve ölçeklendirirken en boy oranının korunup korunmayacağını seçin. Ayrıca varsayılan protokolü, ilk ana bilgisayar yapılandırması iletişim kutusunu, pencere boyutlandırmayı, otomatik tam ekranı, <link linkend="keyboard-input"
+>klavye kısayollarını ve ana bilgisayar düğmesini</link
+>, sekmelerin görünümünü ve kapanma davranışını yapılandırabilirsiniz.</para
+></listitem
+></varlistentry>
+<varlistentry
+><term
+><guilabel
+>Ana Bilgisayarlar</guilabel
+></term>
+<listitem
+><para
+>Protokol ayarlarını değiştirmek için kaydedilen bir ana bilgisayar seçin ve <guibutton
+>Yapılandır…</guibutton
+> düğmesine tıklayın. <guibutton
+>Kaldır</guibutton
+>, kaydedilen ana bilgisayar yapılandırmasını siler. Yer imleri ve bağlantı geçmişi ayrıca yönetilir.</para
+></listitem
+></varlistentry>
+<varlistentry
+><term
+><guilabel
+>Eklentiler</guilabel
+></term>
+<listitem
+><para
+>Kurulu protokol eklentilerini etkinleştirin veya devre dışı bırakın. Hâlihazırda açık olan oturumlar çalışmayı sürdürür. Bir protokol eklentisinin yapılandırma düğmesi, varsayılan ayarlarını açar.</para
+></listitem
+></varlistentry>
+</variablelist>
+</sect1>
+
+<sect1 id="vnc-settings">
+<title
+>VNC Ayarları</title>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; tercihleri — <guilabel
+>VNC</guilabel
+> görüntü sekmesi</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="vnc_preferences.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>VNC</guilabel
+> görüntü sekmesi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+>VNC yapılandırma iletişim kutusu üç sekmeye ayrılmıştır: <guilabel
+>Görüntü</guilabel
+>, <guilabel
+>Girdi</guilabel
+> ve <guilabel
+>Bağlantı</guilabel
+>.</para>
+
+<para
+><guilabel
+>Görüntü</guilabel
+> sekmesinde <guilabel
+>Görüntü</guilabel
+>, uzak masaüstünün özgün boyutunda mı görüntüleneceğini yoksa pencereye sığacak biçimde mi ölçeklendirileceğini seçer. <guilabel
+>Uzak masaüstünü, pencereye sığacak biçimde yeniden boyutlandır</guilabel
+>, siz &krdc; penceresini yeniden boyutlandırdıkça uzak masaüstünü pencereyle eşleştirir. Bu, masaüstünü kullanan herkes için değiştirir ve <guimenuitem
+>Yalnızca Görüntüle</guimenuitem
+> açıkken yapılmaz. Sunucu buna izin vermezse görüntü bunun yerine pencereye sığacak biçimde ölçeklendirilir; ancak tam ekran kipinde bu yapılmaz. <guilabel
+>Renk derinliği</guilabel
+> varsayılan olarak seçili kalite ön ayarını izler veya 24 bit, 16 bit ya da 8 bit renge ayarlanabilir.</para>
+
+<para
+><guilabel
+>Girdi</guilabel
+> sekmesinde <guilabel
+>Sarma çarpanı</guilabel
+>, her fare tekerleği adımı için kaç sarma olayı gönderileceğini ayarlar; <guilabel
+>Parolaları, parola yöneticisinden engelle</guilabel
+> ise KeePassXC gibi desteklenen parola yöneticilerinin parola olarak imlediği pano içeriğinin gönderilmesini engeller. Bu imi sağlamayan uygulamalardan kopyalanan parolalar saptanamaz.</para>
+
+<para
+><guilabel
+>Bağlantı</guilabel
+> sekmesinde <guilabel
+>Kalite</guilabel
+>; <guilabel
+>Yüksek (kayıpsız)</guilabel
+>, <guilabel
+>Orta (dengeli)</guilabel
+>, <guilabel
+>Düşük (yavaş bağlantı)</guilabel
+> ve <guilabel
+>Özel</guilabel
+> ön ayarlarını sunar. Bir ön ayar seçmek, aşağıdaki <guilabel
+>Sıkıştırma</guilabel
+> ve <guilabel
+>JPEG</guilabel
+> denetimlerini doldurur; bunlar ayrı ayrı ayarlanarak özel bir yapılandırmaya geçilebilir. Ana bilgisayara özgü ayarlar, SSH tüneli üzerinden bağlanma seçeneğini de içerir. Ölçeklendirme, yeniden boyutlandırma, girdi, sıkıştırma ve JPEG ayarlarındaki değişiklikler açık bir VNC oturumuna hemen uygulanır; renk derinliği ve SSH tüneli değişiklikleri yeniden bağlandıktan sonra etkili olur.</para>
+</sect1>
+
+<sect1 id="rdp-settings">
+<title
+>RDP Ayarları</title>
+
+<para
+>RDP yapılandırma iletişim kutusu aşağıdaki sekmeleri içerir. Bağlantı ayarlarındaki değişiklikler, yalnızca yeniden bağlandıktan sonra etkili olabilir.</para>
+
+<para
+><emphasis role="bold"
+>Görüntü ve Yerel Özkaynaklar</emphasis
+></para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; RDP tercihleri — Görüntü sekmesi</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="rdp_preferences_general.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>RDP</guilabel
+> görüntü sekmesi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><guilabel
+>Görüntü</guilabel
+> sekmesi uzak masaüstünün görünümünü; <guilabel
+>Yerel Özkaynaklar</guilabel
+> sekmesi ise sesi, klavyeyi ve uzak oturumla paylaşılan özkaynakları denetler.</para>
+
+<para
+><guilabel
+>Görüntü</guilabel
+>, uzak masaüstünün nasıl boyutlandırılacağını denetler. <guilabel
+>Uzak masaüstünü, pencereye sığacak biçimde yeniden boyutlandır</guilabel
+>, siz &krdc; penceresini yeniden boyutlandırdıkça uzak masaüstünü pencereyle eşleştirir. <guilabel
+>Sabit çözünürlük</guilabel
+>, &krdc; penceresi değiştiğinde uzak masaüstünü yeniden boyutlandırmadan tek bir sabit boyut ister (bir ön ayar, <guilabel
+>Geçerli pencere boyutu</guilabel
+>, <guilabel
+>Geçerli ekran</guilabel
+> veya <guilabel
+>Özel</guilabel
+> bir genişlik ve yükseklik); <guilabel
+>Pencereye sığacak biçimde ölçeklendir</guilabel
+>, sarma çubukları göstermek yerine bu görüntüyü sığacak biçimde yerel olarak ölçeklendirir. <guilabel
+>Tüm ekranları kullan (birden çok monitör)</guilabel
+>, çoklu monitör oturumu ister; tam ekranda uzak monitörler, karşılık gelen yerel ekranlarda görüntülenir. Kullanılabilirliği, sunucuya ve yerel görüntü yapılandırmanıza bağlıdır.</para>
+
+<para
+><guilabel
+>Masaüstü ölçek çarpanı</guilabel
+> ve <guilabel
+>Aygıt ölçek çarpanı</guilabel
+>, sunucuya gönderilen ölçeklendirme bilgisini belirtir. Sunucunun desteklediği durumlarda, yüksek çözünürlüklü ekranlarda uzak arayüz ögelerinin boyutunu ayarlamak için bunları kullanın.</para>
+
+<para
+><guilabel
+>İvmelendirme</guilabel
+>; H.264, RemoteFX veya ivmelendirmeyi devre dışı bırakma dâhil grafik kodlama kipini seçer. <guilabel
+>Renk derinliği</guilabel
+>, uzak masaüstü için kullanılan renk sayısını denetler; bazı ivmelendirme kipleri 32 bit renk gerektirir. <guilabel
+>Klavye yerleşimi</guilabel
+>, düğme basışlarının doğru yorumlanması için kullandığınız klavyeyle eşleşmelidir. Colemak veya özel bir yerleşim gibi yerleşiminiz listede yoksa yazdığınız karakterleri göndermek için <guilabel
+>Diğer (Metin olarak gönder)</guilabel
+> seçeneğini seçin. Bu durumda kısayollar ABD yerleşimini kullanır. <guilabel
+>Bu bilgisayar ile aynı</guilabel
+>, eşdeğeri olmadığını bildiği yerleşimler için bunu kendisi yapar.</para>
+
+<para
+><guilabel
+>Ses</guilabel
+>; bu bilgisayarda çalmayı, uzak bilgisayarda çalmayı veya ses olmamasını seçer. <guilabel
+>Paylaşılan klasör</guilabel
+>, bu bilgisayardaki bir klasörü uzak oturumun kullanımına sunar; uzak oturum bu klasörü okuyabilir ve klasöre yazabilir. USB sürücülerini ve bellek kartlarını bağlandıkça kendi adlarıyla paylaşmak için <guilabel
+>Çıkarılabilir sürücüler</guilabel
+> seçeneğini seçin. <guilabel
+>İndirmeler</guilabel
+> veya <guilabel
+>Belgeler</guilabel
+> klasörünü ya da herhangi bir klasör seçmek için <guilabel
+>Başka Klasör…</guilabel
+> seçeneğini seçin. Siz seçmedikçe hiçbir klasör paylaşılmaz. <guilabel
+>Paylaşılan akıllı kart</guilabel
+>, sunucuya yönlendirilecek akıllı kartın adını belirtir. <guilabel
+>Yazıcılar</guilabel
+>, uzak bilgisayardaki programların, ağda bulunanlar dâhil bu bilgisayarda kullanılabilen tüm yazıcılarda yazdırmasını sağlar. Siz açmadıkça hiçbir yazıcı paylaşılmaz.</para>
+
+<para
+><emphasis role="bold"
+>Bağlantı</emphasis
+></para>
+
+<para
+><guilabel
+>Bağlantı</guilabel
+> sekmesi, uzak bilgisayarda hangi oturumu alacağınızı ve bağlantının oraya nasıl ulaşacağını ayarlar.</para>
+
+<para
+><guilabel
+>Konsol oturumuna (yönetici) bağlan</guilabel
+>, destekleyen sunucularda yeni bir kullanıcı oturumu yerine yönetici oturumunu ister. <guilabel
+>Uzak oturumun kilitlenmesini önle</guilabel
+>, oturumu etkin tutmak için belirli aralıklarla benzetilmiş fare etkinliği gönderir; sunucu ilkeleri yine de kilitlemeyi zorunlu tutabilir.</para>
+
+<para
+>&krdc;, varsayılan olarak uzak masaüstüne doğrudan bağlanır. Ayarlarını göstermek için yollardan birini işaretleyin; işareti kaldırmak yolu kapatır ve ayarlarını sonrası için saklar. Uzak masaüstü adresi, bağlantı sayfasına girilen adres olarak kalır.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; RDP tercihleri — Bağlantı sekmesi, geçit ayarları</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="rdp_preferences_gateway.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>RDP</guilabel
+> geçit ayarları</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><guilabel
+>Bir Uzak Masaüstü Geçidi aracılığı ile bağlan</guilabel
+>, bağlantıyı başka bir ağdaki uzak masaüstüne yol sağlayan bir RDP geçidi üzerinden yönlendirir. Geçit adresini, yöneticinizin verdiği kapıyı kullanarak <guilabel
+>Sunucu</guilabel
+> alanına <userinput
+>anabilgisayar:kapı</userinput
+> biçiminde girin.</para>
+
+<para
+>Geçit hesabının <guilabel
+>Kullanıcı adı</guilabel
+>, <guilabel
+>Parola</guilabel
+> ve <guilabel
+>Etki alanı</guilabel
+> bilgilerini gerektiği gibi girin. Bu alanlar, geçide erişim için kimlik doğrulaması yapar; uzak masaüstü ayrı kimlik bilgileri gerektirebilir.</para>
+
+<para
+><guilabel
+>Taşıma türü</guilabel
+>; <guilabel
+>Kendiliğinden</guilabel
+>, <guilabel
+>HTTP</guilabel
+> ve <guilabel
+>RPC</guilabel
+> seçeneklerini sunar. Yöneticiniz bir taşıma türü belirtmedikçe <guilabel
+>Kendiliğinden</guilabel
+> seçeneğini kullanın.</para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; RDP tercihleri — Bağlantı sekmesi, vekil sunucu ayarları</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="rdp_preferences_proxy.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>RDP</guilabel
+> vekil sunucu ayarları</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><guilabel
+>Bir vekil sunucu aracılığı ile bağlan</guilabel
+>, bağlantıyı bir ağ vekil sunucusu üzerinden yönlendirir. Vekil sunucu adresini <userinput
+>anabilgisayar:kapı</userinput
+> biçimini kullanarak <guilabel
+>Sunucu</guilabel
+> alanına girin ve <guilabel
+>Protokol</guilabel
+> için <guilabel
+>HTTP</guilabel
+> veya <guilabel
+>SOCKS</guilabel
+> seçin. Vekil sunucu kimlik doğrulaması gerektiriyorsa <guilabel
+>Kullanıcı adı</guilabel
+> ve <guilabel
+>Parola</guilabel
+> alanlarını vekil sunucu kimlik bilgileriyle doldurun. Bunlar, uzak masaüstünün kimlik bilgilerinden farklı olabilir.</para>
+
+<para
+>SSH tüneli desteği varsa ana bilgisayar yapılandırma iletişim kutusu, bu sekmede <guilabel
+>SSH tüneli ile bağlan</guilabel
+> seçeneğini de sunar. Seçenekleri için <xref linkend="ssh-tunnels"/> bölümüne bakın.</para>
+
+<para
+><emphasis role="bold"
+>Güvenlik</emphasis
+></para>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; RDP tercihleri — Güvenlik sekmesi</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="rdp_preferences_security.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>RDP</guilabel
+> güvenlik sekmesi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><guilabel
+>Güvenlik</guilabel
+> sekmesi, RDP bağlantısı kurulurken &krdc; uygulamasının hangi güvenlik yöntemlerini sunacağını denetler. <guilabel
+>Protokoller</guilabel
+> onay kutuları; Ağ Düzeyinde Kimlik Doğrulama (<guilabel
+>NLA</guilabel
+>), <guilabel
+>TLS</guilabel
+> şifrelemesi, standart <guilabel
+>RDP</guilabel
+> güvenliği ve genişletilmiş Ağ Düzeyinde Kimlik Doğrulama (<guilabel
+>Ext</guilabel
+>) yöntemlerini etkinleştirir. İstemci ve sunucunun uyumlu bir yöntem üzerinde anlaşabilmesi için birden çok yöntem etkinleştirilebilir; en az biri etkin kalır.</para>
+
+<para
+><guilabel
+>TLS güvenlik düzeyi</guilabel
+>, TLS bağlantıları için gereken şifreleme güvenliği düzeyini ayarlar. Daha yüksek bir düzey, daha sıkı gereksinimler getirir ve eski sunuculara bağlanmayı engelleyebilir.</para>
+
+<para
+><guilabel
+>Kimlik doğrulama paketleri</guilabel
+>, Ağ Düzeyinde Kimlik Doğrulama ile oturum açmak için kullanılabilecek paketleri seçer: <guilabel
+>Kerberos</guilabel
+>, <guilabel
+>NTLM</guilabel
+> ve <guilabel
+>U2U</guilabel
+>. İşaretli olmayan paketler kullanılmaz. Active Directory Protected Users hesaplarında olduğu gibi yalnızca Kerberos ile oturum açmak için <guilabel
+>NTLM</guilabel
+> seçeneğinin işaretini kaldırın.</para>
+</sect1>
+
+<sect1 id="spice-settings">
+<title
+>SPICE Ayarları</title>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; tercihleri — <guilabel
+>SPICE</guilabel
+> görüntü sekmesi</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="spice_preferences.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — <guilabel
+>SPICE</guilabel
+> görüntü sekmesi</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+><guilabel
+>Görüntü</guilabel
+> sekmesindeki <guilabel
+>Görüntü</guilabel
+>, uzak masaüstünün nasıl boyutlandırılacağını denetler. <guilabel
+>Uzak masaüstünü, pencereye sığacak biçimde yeniden boyutlandır</guilabel
+>, siz &krdc; penceresini yeniden boyutlandırdıkça uzak masaüstünü pencereyle eşleştirir. <guilabel
+>Sabit çözünürlük</guilabel
+>, &krdc; penceresi değiştiğinde uzak masaüstünü yeniden boyutlandırmadan tek bir sabit boyut ister (bir ön ayar, <guilabel
+>Geçerli pencere boyutu</guilabel
+>, <guilabel
+>Geçerli ekran</guilabel
+> veya <guilabel
+>Özel</guilabel
+> bir genişlik ve yükseklik); <guilabel
+>Pencereye sığacak biçimde ölçeklendir</guilabel
+>, sarma çubukları göstermek yerine bu görüntüyü sığacak biçimde yerel olarak ölçeklendirir. Çözünürlüğü değiştirmek için konukta <application
+>spice-vdagent</application
+> gerekir. Bu ayarlar, açık bir bağlantıya yeniden bağlanmadan uygulanır.</para>
+
+<para
+><guilabel
+>Yerel Özkaynaklar</guilabel
+> sekmesinde <guilabel
+>Ses</guilabel
+>, konuktan gelen sesi bu bilgisayarda çalar; <guilabel
+>Mikrofon</guilabel
+> ise konuğun bu bilgisayarın mikrofonundan kayıt yapmasını sağlar. Pano alışverişi, konuktaki desteğe bağlıdır.</para>
+
+<para
+><guilabel
+>Bağlantı</guilabel
+> sekmesinde <guilabel
+>Görsel sıkıştırma</guilabel
+>, sunucunun görseller için yeğlemesi gereken sıkıştırmayı seçer. <guilabel
+>Sunucu varsayılanı</guilabel
+>, seçimi sunucuya bırakır. Otomatik yöntemler, fotoğraf görüntüleri için QUIC, geri kalanlar için GLZ veya LZ kullanır. GLZ en az bant genişliğini gerektirir; LZ4 ve <guilabel
+>Kapalı</guilabel
+> ise en az işleme süresini gerektirir ve hızlı yerel ağlara uygundur.</para>
+
+<para
+>SSH tüneli desteği varsa ana bilgisayar yapılandırma iletişim kutusu, <guilabel
+>Bağlantı</guilabel
+> sekmesinde <guilabel
+>SSH tüneli ile bağlan</guilabel
+> seçeneğini de sunar. Seçenekleri için <xref linkend="ssh-tunnels"/> bölümüne bakın.</para>
+</sect1>
+
+<sect1 id="ssh-tunnels">
+<title
+>SSH Tünelleri</title>
+
+<para>
+<screenshot>
+<screeninfo
+>&krdc; tercihleri — SSH tüneli ayarları</screeninfo>
+	<mediaobject>
+	  <imageobject>
+	    <imagedata fileref="sshtunnel_preferences.png" format="PNG"/>
+	  </imageobject>
+	  <textobject>
+	    <phrase
+>&krdc; tercihleri — SSH tüneli ayarları</phrase>
+	  </textobject>
+	</mediaobject>
+</screenshot>
+</para>
+
+<para
+>Kurulumunuz SSH tüneli desteği içeriyorsa ana bilgisayar ayarları <guilabel
+>SSH tüneli ile bağlan</guilabel
+> seçeneğini sunar. Uzak masaüstü sunucusuyla aynı ana bilgisayar için SSH kapısını ve kullanıcı adını girin. SSH kimlik doğrulaması, uzak masaüstü kimlik doğrulamasından ayrıdır.</para>
+
+<para
+><guilabel
+>Geri döngü adresi ile tünel</guilabel
+>, tünelin uzak masaüstü hizmetine uzak ana bilgisayarın geri döngü adresi üzerinden bağlanmasını sağlar. Hizmet yalnızca bu adreste dinliyorsa bunu kullanın. Uzak masaüstü kapısı yine bağlantı adresinden alınır.</para>
+</sect1>
+
+
+<sect1 id="command-line">
+<title
+>Komut Satırından Bağlantı Başlatma</title>
+<para
+>Doğrudan bağlanmak için tam bir URL verin:</para>
+<screen
+><userinput
+><command
+>krdc</command
+> rdp://alice@megan</userinput>
+<userinput
+><command
+>krdc</command
+> vnc://megan:5901</userinput>
+<userinput
+><command
+>krdc</command
+> spice://vmhost:5902</userinput
+></screen>
+
+<para
+>Bir bağlantıyı tam ekran başlatmak için tek bir URL ile birlikte <option
+>--fullscreen</option
+> kullanın. Birden çok bağlantı açmak için birkaç URL de verebilirsiniz:</para>
+<screen
+><userinput
+><command
+>krdc</command
+> --fullscreen rdp://megan</userinput>
+<userinput
+><command
+>krdc</command
+> vnc://megan rdp://workstation</userinput
+></screen>
+
+<para
+>Tam bir URL’de, kullanıcı adındaki ayrılmış karakterleri yüzde ile kodlayın. Örneğin <literal
+>alice@example.org</literal
+> kullanıcı adı için <userinput
+>rdp://alice%40example.org@megan</userinput
+> kullanın.</para>
+
+<para
+>&krdc;, komut satırından verilen bir <filename
+>.rdp</filename
+> dosyasından temel bağlantı ayrıntılarını okuyabilir:</para>
+<screen
+><userinput
+><command
+>krdc</command
+> connection.rdp</userinput
+></screen>
+<para
+>Bu; sunucu adresini, kullanıcı adını, etki alanını ve varsa parola alanını okur. Kaydedilmiş ayarı olmayan bir ana bilgisayar için ayrıca görüntü boyutunu, ölçeklendirme ve ses ayarlarını, pano paylaşımının kapatılıp kapatılmayacağını ve her zaman kullanılan bir geçidi de okur; &krdc;, geçidi önce kabul etmenizi ister. Ana bilgisayar için hâlihazırda kaydedilmiş ayarlar korunur. Güvenlik için &krdc;; paylaşılan klasörleri, paylaşılan aygıtları veya güvenlik ayarlarını dosyadan içe aktarmaz. Diğer seçenekler için ana bilgisayar yapılandırma iletişim kutusunu kullanın. Komut satırı yardımı için <userinput
+><command
+>krdc</command
+> <option
+>--help</option
+></userinput
+> komutunu çalıştırın.</para>
+
+<para
+>&krdc;, Proxmox VE’den indirilen gibi bir Virt Viewer <filename
+>.vv</filename
+> dosyasından da SPICE bağlantısı açabilir:</para>
+<screen
+><userinput
+><command
+>krdc</command
+> connection.vv</userinput
+></screen>
+<para
+>Bu; sunucu adresini, kapıları, parolayı, sertifikayı ve vekil sunucuyu okur. Bunlar yalnızca bağlantının sekmesi açıkken tutulur ve kaydedilmez; bu nedenle kapattıktan sonra yeniden bağlanmak için yeni bir dosya açın. &krdc;, bir vekil sunucuyu kullanmadan önce her seferinde kabul etmenizi ister ve böyle bir bağlantıda kaydedilen parolayı hiçbir zaman göndermez. Dosyadaki diğer ayarlar yok sayılır ve dosya, silinmesini istese bile silinmez.</para>
+</sect1>
+</chapter>
+
+<chapter id="faq">
+<title
+>Sorular ve Yanıtlar</title>
+<qandaset id="faqlist">
+<qandaentry>
+<question
+><para
+>Bir protokol neden eksik veya bir adres neden reddediliyor?</para
+></question>
+<answer
+><para
+><guilabel
+>Eklentiler</guilabel
+> içinde ilgili eklentinin kurulu ve etkin olduğunu denetleyin. Yeni bir eklenti kurduktan sonra &krdc; uygulamasını yeniden başlatın. Seçili protokolü ve adresin söz dizimini <xref linkend="compatible-versions"/> bölümünden denetleyin. RDP desteği, FreeRDP kitaplıklarını doğrudan kullanır; harici bir <command
+>xfreerdp</command
+> çalıştırılabilir dosyasının başlatılmasını gerektirmez.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Uzak bilgisayara neden bağlanamıyorum?</para
+></question>
+<answer
+><para
+>Ana bilgisayar adını, kapıyı, ağ veya VPN bağlantısını ve uzak masaüstü sunucusunun çalışıp çalışmadığını denetleyin. Güvenlik duvarının bağlantıya izin verdiğinden emin olun. Kimlik doğrulama başarısız oluyorsa kullanıcı adınızı, parolanızı, etki alanınızı ve uzaktan oturum açma izninizi denetleyin. Bir vekil sunucu, geçit veya SSH tüneli kullanıyorsanız onun ayarlarını ve kimlik bilgilerini de denetleyin.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Bağlantı koptuğunda &krdc; kendiliğinden yeniden bağlanabilir mi?</para
+></question>
+<answer
+><para
+>Evet. Bağlantı koptuğunda gösterilen sayfada <guilabel
+>Kendiliğinden yeniden bağlan</guilabel
+> seçeneğini işaretleyin veya bunu <guilabel
+>Genel</guilabel
+> tercihlerinden tüm ana bilgisayarlar için açın. <xref linkend="connection"/> bölümüne bakın.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Masaüstünü neden görebiliyor, ancak denetleyemiyorum?</para
+></question>
+<answer
+><para
+><guimenu
+>Oturum</guimenu
+> menüsünde <guimenuitem
+>Yalnızca Görüntüle</guimenuitem
+> seçeneğini kapatın. Sunucu da bağlantınızı yalnızca görüntülemeyle kısıtlıyor olabilir; uzak masaüstünü yöneten kişiden izinleri denetlemesini isteyin.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Kopyalama ve yapıştırma neden çalışmıyor?</para
+></question>
+<answer
+><para
+><guimenuitem
+>Pano Paylaşımı</guimenuitem
+> seçeneğini etkinleştirin, <guimenuitem
+>Yalnızca Görüntüle</guimenuitem
+> seçeneğini devre dışı bırakın ve sunucunun kopyaladığınız içeriği desteklediğini denetleyin. VNC’de parola yöneticisi süzgeci, kopyalanan parolaları bilerek engelleyebilir. SPICE’ta konuk aracısını denetleyin.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Ana bilgisayar iletişim kutusunu gizledikten sonra ayarları nasıl değiştirebilirim?</para
+></question>
+<answer
+><para
+>Uygulama tercihlerinde <guilabel
+>Ana Bilgisayarlar</guilabel
+> sayfasını açın, ana bilgisayarı seçin ve <guibutton
+>Yapılandır…</guibutton
+> düğmesine tıklayın. <guilabel
+>Bu ana bilgisayar için bu iletişim kutusunu yeniden göster</guilabel
+> seçeneğini orada etkinleştirebilirsiniz.</para
+></answer>
+</qandaentry>
+<qandaentry>
+<question
+><para
+>Bir sorunu nereye bildirebilirim?</para
+></question>
+<answer
+><para
+>Hataları <ulink url="https://bugs.kde.org"
+>&kde; hata izleyicisine</ulink
+> bildirin. &krdc; sürümünüzü, protokolü, yerel işletim sisteminizi, sunucu yazılımını ve sorunu yeniden oluşturma adımlarını ekleyin. Parolaları ve diğer özel bağlantı ayrıntılarını yazmayın.</para
+></answer>
+</qandaentry>
+</qandaset>
+</chapter>
+
+<chapter id="credits">
+
+<title
+>Emeği Geçenler ve Lisans</title>
+
+<para
+>&krdc; </para>
+<para
+>&krdc; projesi, Tim Jansen <email
+>tim@tjansen.de</email
+> tarafından başlatılmıştır. Urs Wolfer <email
+>uwolfer @ kde.org</email
+>, bir Google Summer of Code 2007 projesi olarak &krdc; uygulamasını tümüyle yeniden yazmıştır. Bunu olanaklı kıldığı için Google’a ve bu Summer of Code projesinin harika danışmanı &Brad.Hards; &Brad.Hards.mail; adlı kişiye teşekkürler. </para>
+
+<para
+>Belgelendirme telif hakkı &copy; 2003 &Brad.Hards; &Brad.Hards.mail; Belgelendirme telif hakkı &copy; 2007 Urs Wolfer <email
+>uwolfer @ kde.org</email
+> Belgelendirme telif hakkı &copy; 2026 Fabio Bas <email
+>ctrlaltca @ gmail.com</email
+> </para>
+
+<para
+>Çeviri: Emir SARI <email
+>emir_sari@icloud.com</email
+></para
+> &underFDL; &underGPL; </chapter>
+
+&documentation.index;
+</book>
+
+<!--
+Local Variables:
+mode: xml
+sgml-minimize-attributes:nil
+sgml-general-insert-case:lower
+sgml-indent-step:0
+sgml-indent-data:nil
+End:
+
+vim:tabstop=2:shiftwidth=2:expandtab 
+-->

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:09+0000\n"
-"PO-Revision-Date: 2026-12-24 21:26+0100\n"
+"PO-Revision-Date: 2026-12-30 21:11+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -366,11 +366,10 @@ msgid "&Host Settings…"
 msgstr "Настройки на хоста…&"
 
 #: connectionlistview.cpp:242
-#, fuzzy, kde-format
-#| msgid "Bookmarks"
+#, kde-format
 msgctxt "@action:inmenu whether the connection is bookmarked"
 msgid "Boo&kmark"
-msgstr "Отметки"
+msgstr "&Отметка"
 
 #: connectionlistview.cpp:246
 #, kde-format
@@ -3400,21 +3399,20 @@ msgstr "Отмятане на %1."
 msgctxt ""
 "Group in the connections list: bookmarks and history, %1 is their number"
 msgid "Saved (%1)"
-msgstr ""
+msgstr "Запазени (%1)"
 
 #: remotedesktopsmodel.cpp:202
 #, kde-format
 msgctxt ""
 "Group in the connections list: hosts found on the network, %1 is their number"
 msgid "Discovered (%1)"
-msgstr ""
+msgstr "Открити (%1)"
 
 #: remotedesktopsmodel.cpp:208
-#, fuzzy, kde-format
-#| msgid "Bookmarks"
+#, kde-format
 msgctxt "Header of the connections list, whether the connection is bookmarked"
 msgid "Bookmark"
-msgstr "Отметки"
+msgstr "Отметка"
 
 #: remotedesktopsmodel.cpp:215
 #, kde-format
@@ -3906,10 +3904,10 @@ msgid "Access to the system requires a password."
 msgstr "Достъпът до системата изисква парола."
 
 #: vnc/vncconnection.cpp:233
-#, fuzzy, kde-format
-#| msgid "Authentication failed. Please try again."
+#, kde-format
 msgid "The connection was lost during the login. Please try again."
-msgstr "Неуспешно удостоверяване. Опитайте отново."
+msgstr ""
+"Връзката беше прекъсната по време на вписването. Моля, опитайте отново."
 
 #: vnc/vncconnection.cpp:288
 #, kde-format
@@ -4162,17 +4160,3 @@ msgstr "Мащабиране"
 msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
 msgstr "Влачене за мащабиране между %1 и %2"
-
-#, fuzzy
-#~| msgid "Desktop scale factor:"
-#~ msgid "Cursor scale factor:"
-#~ msgstr "Коефициент на мащабиране на работния плот:"
-
-#~ msgctxt "@action:inmenu"
-#~ msgid "&Favorite"
-#~ msgstr "&Любими"
-
-#~ msgctxt ""
-#~ "Header of the connections list, whether the connection is a favorite"
-#~ msgid "Favorite"
-#~ msgstr "Предпочитани"

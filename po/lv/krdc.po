@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: krdc\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:09+0000\n"
-"PO-Revision-Date: 2026-12-27 16:52+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -374,11 +374,10 @@ msgid "&Host Settings…"
 msgstr "&Resursdatora iestatījumi…"
 
 #: connectionlistview.cpp:242
-#, fuzzy, kde-format
-#| msgid "Bookmarks"
+#, kde-format
 msgctxt "@action:inmenu whether the connection is bookmarked"
 msgid "Boo&kmark"
-msgstr "Grāmatzīmes"
+msgstr "&Grāmatzīme"
 
 #: connectionlistview.cpp:246
 #, kde-format
@@ -2104,13 +2103,13 @@ msgstr "Vārteja vai attālais dators noraidīja šo pierakstīšanos."
 #, kde-format
 msgctxt "@label"
 msgid "This account may not log in remotely."
-msgstr "Šim kontam nav atļauts pierakstīties attāli."
+msgstr "Šim kontam nav atļauts pierakstīties attālināti."
 
 #: rdp/rdperror.cpp:96
 #, kde-format
 msgctxt "@label"
 msgid "“%1” may not log in remotely."
-msgstr "Lietotājam „%1“ nav atļauts pierakstīties attāli."
+msgstr "Lietotājam „%1“ nav atļauts pierakstīties attālināti."
 
 #: rdp/rdperror.cpp:101
 #, kde-format
@@ -3389,22 +3388,20 @@ msgstr "Pievienot „%1“ grāmatzīmēm"
 msgctxt ""
 "Group in the connections list: bookmarks and history, %1 is their number"
 msgid "Saved (%1)"
-msgstr ""
+msgstr "Saglabātie (%1)"
 
 #: remotedesktopsmodel.cpp:202
-#, fuzzy, kde-format
-#| msgid "Disconnected: %1."
+#, kde-format
 msgctxt ""
 "Group in the connections list: hosts found on the network, %1 is their number"
 msgid "Discovered (%1)"
-msgstr "Atvienojās: „%1“."
+msgstr "Atrastie (%1)"
 
 #: remotedesktopsmodel.cpp:208
-#, fuzzy, kde-format
-#| msgid "Bookmarks"
+#, kde-format
 msgctxt "Header of the connections list, whether the connection is bookmarked"
 msgid "Bookmark"
-msgstr "Grāmatzīmes"
+msgstr "Grāmatzīme"
 
 #: remotedesktopsmodel.cpp:215
 #, kde-format
@@ -4153,10 +4150,11 @@ msgctxt "@info:tooltip %1 and %2 are zoom levels, such as 25% and 400%"
 msgid "Drag to zoom between %1 and %2"
 msgstr "Velciet, lai mainītu tālummaiņu no %1 līdz %2"
 
-#, fuzzy
-#~| msgid "Desktop scale factor:"
 #~ msgid "Cursor scale factor:"
-#~ msgstr "Darbvirsmas mēroga koeficients:"
+#~ msgstr "Kursora mēroga koeficients:"
+
+#~ msgid "%"
+#~ msgstr "%"
 
 #~ msgctxt "@action:inmenu"
 #~ msgid "&Favorite"
